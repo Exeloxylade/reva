@@ -6,7 +6,7 @@ description: "BRANCH 2C - REVA Engineering Lab (Extensible Engine Registry, Mult
 # REVA Engineering Lab
 
 **CLI:** `python reva_lab.py ...` (or `reva-lab` / `reva lab ...`).
-**Data:** [`lab/engines.json`](../../lab/engines.json) (extensible code-callable engine registry), [`lab/library.json`](../../lab/library.json) (cross-study reusable pattern library), [`lab/kit/`](../../lab/kit/) (shared reusable CAD/diagram primitives), [`lab/patterns/`](../../lab/patterns/) (verified code snapshots + AST symbol index), and [`lab/harnesses/`](../../lab/harnesses/) (starter test-bench rigs).
+**Data:** [`lab/engines.json`](../../lab/engines.json) (extensible code-callable engine registry), [`lab/library.json`](../../lab/library.json) (cross-study reusable pattern library), [`lab/kit/`](../../lab/kit/) (shared CAD/canvas/motion/CDP render & SFX kits), [`studio/`](../../studio/DIRECTOR.md) (`DIRECTOR.md`, `TECHNIQUE.md`, `MY-STYLES.md` & the 11-section style blueprint in `studio/styles/simple-realistic/`), [`lab/patterns/`](../../lab/patterns/) (verified code snapshots + AST symbol index), and [`lab/harnesses/`](../../lab/harnesses/) (starter test-bench rigs).
 
 The Engineering Lab connects reference video measurements **and subject research** to **actual runnable tools** on your machine and compounds both visual learnings AND **actual structured code** across videos so Video 2's bench bootstraps straight from Video 1's proven modules and snapshots (`threejs_canvas.js` `RevaCanvas`, `threejs_pbr_materials.js` `RevaPBR`, `threejs_schematic.js` `RevaCAD`, `manim_schematic.py`, `lab/patterns/<id>/`, and the general [`cozy-3d-explainer`](../cozy-3d-explainer/SKILL.md) style guide) instead of blank starter cubes.
 
@@ -17,7 +17,15 @@ The Engineering Lab connects reference video measurements **and subject research
 ## Core Capabilities
 
 1. **Discover & Register Any Code-Callable Engine (`engines`, `register`)**
-   - `python reva_lab.py engines` probes CLI binaries, Python modules, Branch 1 skills (`video-automation`, `gem-3d-world`, `map-video`, `finance-charts`, `tscs-finance-explainer`), and `Automated-Lunch-Free` CLI availability (`npm run make`, `npm run map`, `npm run style-test`).
+   - `python reva_lab.py engines` probes CLI binaries, Python modules, Branch 1 skills (`video-automation`, `gem-3d-world`, `map-video`, `finance-charts`, `tscs-finance-explainer`), `Automated-Lunch-Free` CLI availability (`npm run make`, `npm run map`, `npm run style-test`), and embedded code-only **`flow2api`** (`lab/kit/reva_flow.py` + `lab/harnesses/flow2api/`).
+   - **Code-Only Flow2API (`reva_flow.py`, zero UI, auto-headless):** Invoke Nano Banana 2.1 images & Omni 1.2 Flash (3–15s) / Veo 3.1 video clips using `Automated Lunch Free`'s pre-configured local service — automatically starts `flow2api`, connects Playwright Chromium headlessly (`--headless`, no manual browser opening needed), wakes sleeping Flow tabs on retry, and tears down cleanly on exit (or uses direct `FLOW2API_URL` / `FLOW2API_KEY`):
+     ```cmd
+     python lab/kit/reva_flow.py status
+     python lab/kit/reva_flow.py accounts
+     python lab/kit/reva_flow.py models --kind video
+     python lab/kit/reva_flow.py generate --kind image --aspect 9:16 --prompt "..." --out frame.png
+     python lab/kit/reva_flow.py generate --kind video --aspect 9:16 --seconds 6 --ref frame.png --prompt "..." --out clip.mp4
+     ```
    - When a new rendering tool comes out, register it once without modifying Python code:
      ```cmd
      python reva_lab.py register my-engine --name "My Engine" --kind code-3d --strengths "pbr-3d,volumetrics" --callable-via "my-engine render" --bin my-engine --install-hint "pip install my-engine"
@@ -43,7 +51,20 @@ The Engineering Lab connects reference video measurements **and subject research
      python reva_code.py verdict my-study hero-rig --winner threejs-webgl --rejected "manim:static 3D camera" --note "Matched reference cutaway"
      ```
 
-4. **Promote Proven Patterns Back Into the Lab (`verify --promote`, `promote`, `promote-style`)**
+4. **Studio Style Blueprints (`styles list|show|init`) & Persistent Render/QA (`reva_render.py`, `reva_sfx.py`)**
+   - Currently ONE measured style: `simple-realistic`. Do NOT invent new styles; only when the user asks, learn one from a real reference study:
+     ```cmd
+     python reva_lab.py styles list
+     python reva_lab.py styles show simple-realistic
+     python reva_lab.py styles init my-new-style --from-study my-study --engine threejs-webgl
+     python lab/kit/reva_render.py still path/to/scene --at 0,1,2
+     python lab/kit/reva_render.py readcheck path/to/scene
+     python lab/kit/reva_render.py events path/to/scene --out events.json && python lab/kit/reva_sfx.py render events.json --out sfx.wav
+     python lab/kit/reva_compose.py init timeline.json && python lab/kit/reva_compose.py render timeline.json --out out.mp4
+     python lab/kit/reva_track.py track clip.mp4 --at 0.65,0.75 --out track.json && python lab/kit/reva_track.py place clip.mp4 char.png --track track.json --out tracked.mp4
+     ```
+
+5. **Promote Proven Patterns Back Into the Lab (`verify --promote`, `promote`, `promote-style`)**
    - Every verified technique or delivered style feeds back into `lab/library.json`:
      ```cmd
      python reva_code.py verify my-study hero-rig --tool blender-bpy --promote --id pbr-studio-rig --category 3d-explainer --tags "3d,pbr,lighting"
@@ -61,7 +82,8 @@ The Engineering Lab connects reference video measurements **and subject research
 | `harnesses` | List starter test-bench harnesses in `lab/harnesses/` |
 | `recommend <study> [--tags "..."] [--json]` | Match past reusable patterns and rank ready/upgrade engines for a study |
 | `library list \| search <q> \| show <id> \| code <id>` | Browse, search, inspect JSON or saved source structure + symbols |
-| `kit` | List shared modular code primitives in `lab/kit/` |
+| `kit` | List shared modular code primitives, renderer & SFX tools in `lab/kit/` |
+| `styles list \| show <slug> \| init <slug> [--from-study ...]` | Browse, inspect, or (on user request) distill 11-section studio style blueprints (`studio/styles/`) |
 | `promote <study> <technique> [...]` | Promote a verified coding technique into `lab/library.json` |
 | `promote-style <study> [...]` | Promote a completed `reva-style` style into `lab/library.json` |
 | `sync-app [--app <dir>] [--json]` | Scan `Automated-Lunch-Free/styles/*` and sync all validated styles into `lab/library.json` |

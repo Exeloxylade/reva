@@ -21,7 +21,7 @@ import reva_lab
 import reva_style
 
 _BRAIN_CMDS = {"transcribe", "research"}
-_LAB_CMDS = {"engines", "register", "harnesses", "recommend", "library", "kit", "promote", "promote-style", "sync-app"}
+_LAB_CMDS = {"engines", "register", "harnesses", "recommend", "library", "kit", "promote", "promote-style", "sync-app", "styles"}
 _STYLE_CMDS = {"doctor", "beats", "scaffold", "check", "deliver"}
 _CODE_CMDS = {"start", "measure", "add", "bench", "run-bench", "reuse", "stills", "colors", "sound", "compare", "audit", "verdict", "verify", "skill", "status"}
 _STYLE_SCRAPE_FLAGS = ("--style", "--beats", "--framing", "--app")
@@ -30,6 +30,7 @@ _STYLE_SCRAPE_FLAGS = ("--style", "--beats", "--framing", "--app")
 def _split_global_flags(argv):
     root_args = []
     lab_args = []
+    studio_args = []
     rest = []
     i = 0
     while i < len(argv):
@@ -46,27 +47,34 @@ def _split_global_flags(argv):
         elif tok.startswith("--lab-dir="):
             lab_args = [tok]
             i += 1
+        elif tok == "--studio-dir" and i + 1 < len(argv):
+            studio_args = ["--studio-dir", argv[i + 1]]
+            i += 2
+        elif tok.startswith("--studio-dir="):
+            studio_args = [tok]
+            i += 1
         else:
             rest.append(tok)
             i += 1
-    return root_args, lab_args, rest
+    return root_args, lab_args, studio_args, rest
 
 
 def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
-    root_args, lab_args, rest = _split_global_flags(args)
+    root_args, lab_args, studio_args, rest = _split_global_flags(args)
 
     if not rest or rest[0] in ("-h", "--help"):
         ap = argparse.ArgumentParser(prog="reva", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
         ap.add_argument("--root", help="override workspace root (default: ./studies or REVA_WORKSPACE)")
         ap.add_argument("--lab-dir", help="override lab directory (default: ./lab or REVA_LAB_DIR)")
+        ap.add_argument("--studio-dir", help="override studio directory (default: ./studio or REVA_STUDIO_DIR)")
         ap.add_argument("target", nargs="?", help="lab | code | style | <subcommand>")
         ap.print_help()
         return
 
     cmd = rest[0]
     if cmd == "lab":
-        return reva_lab.main(root_args + lab_args + rest[1:])
+        return reva_lab.main(root_args + lab_args + studio_args + rest[1:])
     if cmd == "code":
         return reva_code.main(root_args + rest[1:])
     if cmd == "style":
@@ -82,7 +90,7 @@ def main(argv=None):
     if cmd in _BRAIN_CMDS:
         return reva_code.main(root_args + rest)
     if cmd in _LAB_CMDS:
-        return reva_lab.main(root_args + lab_args + rest)
+        return reva_lab.main(root_args + lab_args + studio_args + rest)
     if cmd in _STYLE_CMDS:
         return reva_style.main(root_args + rest)
     if cmd in _CODE_CMDS:

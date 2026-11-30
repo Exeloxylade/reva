@@ -298,6 +298,46 @@
     return { mesh, tipA, tanA, tipB, tanB, cCorner: V(c, 0, c), R, d, lExt };
   }
 
+  function _capRodEnd(pos, dir, r, mat) {
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.98, r * 0.98, r * 0.16, 14), mat);
+    cap.position.copy(pos);
+    cap.quaternion.setFromUnitVectors(V(0, 1, 0), dir.clone().normalize());
+    cap.castShadow = true;
+    return cap;
+  }
+
+  /* Realistic 90° closed stirrup whose short hook tails lie cleanly PARALLEL along adjacent sides (no crossed chopsticks!) */
+  function buildStirrup90(c, rMain, rS, mat) {
+    const useMat = mat || clay(PALETTE.ok);
+    const R = rMain + rS;
+    const dy = rS * 1.05;
+    const hookLen = rS * 9.5;
+    const pts = [];
+    function arc(cx, cz, y0, y1, a0, a1, n) {
+      for (let i = 0; i <= n; i++) {
+        const k = i / n, a = a0 + (a1 - a0) * k;
+        pts.push(V(cx + Math.cos(a) * R, y0 + (y1 - y0) * k, cz + Math.sin(a) * R));
+      }
+    }
+    const startTip = V(c + R, dy, c - hookLen);
+    pts.push(startTip);
+    arc(c, c, dy, dy * 0.4, 0, Math.PI * 0.5, 8);
+    arc(-c, c, dy * 0.4, 0, Math.PI * 0.5, Math.PI, 8);
+    arc(-c, -c, 0, -dy * 0.4, Math.PI, Math.PI * 1.5, 8);
+    arc(c, -c, -dy * 0.4, -dy, -Math.PI * 0.5, 0, 8);
+    arc(c, c, -dy, -dy, 0, Math.PI * 0.5, 8);
+    const endTip = V(c - hookLen, -dy, c + R);
+    pts.push(endTip);
+
+    const curve = new THREE.CatmullRomCurve3(pts, false, "catmullrom", 0.08);
+    const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 140, rS, 14, false), useMat);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    mesh.add(_capRodEnd(startTip, V(0, 0, -1), rS, useMat));
+    mesh.add(_capRodEnd(endTip, V(-1, 0, 0), rS, useMat));
+    return mesh;
+  }
+
   function buildFailingHoop90(c, rMain, rS, openAmt, mat) {
     const grp = new THREE.Group();
     const useMat = mat || clay(PALETTE.bad);
@@ -321,6 +361,8 @@
     const armB = [V(c + R, -dy, c * 0.35), V(c + R + openAmt, -dy, c + 0.15), V(c + R + openAmt + 0.08, -dy, c + 0.52)];
     addMesh(grp, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(armA, false, "catmullrom", 0.2), 20, rS, 10, false), useMat);
     addMesh(grp, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(armB, false, "catmullrom", 0.2), 20, rS, 10, false), useMat);
+    grp.add(_capRodEnd(armA[2], armA[2].clone().sub(armA[1]), rS, useMat));
+    grp.add(_capRodEnd(armB[2], armB[2].clone().sub(armB[1]), rS, useMat));
     return grp;
   }
 
@@ -576,6 +618,7 @@
     hud,
     rebar: {
       buildStirrup135,
+      buildStirrup90,
       buildFailingHoop90,
       buildCoreAndCoverCutaway,
       buildBucklingColumnBar,

@@ -102,59 +102,41 @@
     return c;
   }
 
-  /* 1. OXIDIZED IRON-BROWN DEFORMED REBAR + SUBTLE DAPPLED EARTHY RUST */
+  /* Auto-linearized matte/satin PBR solid material (prevents ACES sRGB washout!) */
+  function createSimpleMat(hex, opts = {}) {
+    return new THREE.MeshStandardMaterial(
+      Object.assign({ color: _linColor(hex), roughness: 0.80, metalness: 0.0, envMapIntensity: 0.14 }, opts)
+    );
+  }
+
+  /* 1. OXIDIZED IRON-BROWN DEFORMED REBAR (Lightweight 256px, Realistic Iron Sheen) */
   function createRebarMaterial(opts = {}) {
-    const W = 512, H = 512;
-    const height = new Float32Array(W * H);
-    const n1 = makeTileNoise(6, 111), n2 = makeTileNoise(18, 112), n3 = makeTileNoise(64, 113);
-    const rustPatchA = makeTileNoise(5, 151), rustPatchB = makeTileNoise(12, 152);
+    const W = 128, H = 256;
+    const r = mulberry32(opts.seed || 19);
     const cAlb = document.createElement("canvas"); cAlb.width = W; cAlb.height = H;
-    const cRgh = document.createElement("canvas"); cRgh.width = W; cRgh.height = H;
-    const gAlb = cAlb.getContext("2d"), gRgh = cRgh.getContext("2d");
-    const iAlb = gAlb.createImageData(W, H), iRgh = gRgh.createImageData(W, H);
-
-    // Rich oxidized dark iron-brown matching FB reference rebar (#5c4e43)
-    const base = opts.rgb || [92, 78, 67];
+    const gAlb = cAlb.getContext("2d");
+    const base = opts.rgb || [76, 59, 48];
     const srgb = opts.srgb !== false;
-    const smooth = (edge0, edge1, x) => {
-      const t = Math.min(1, Math.max(0, (x - edge0) / (edge1 - edge0)));
-      return t * t * (3 - 2 * t);
-    };
-    for (let y = 0; y < H; y++) {
-      const v = y / H;
-      for (let x = 0; x < W; x++) {
-        const u = x / W;
-        const m = fbm(u, v, [n1, n2, n3]);
-        const rField = rustPatchA(u * 1.4, v * 2.2) * 0.55 + rustPatchB(u * 2.6, v * 3.8) * 0.45;
-        // Natural dappled oxidation broken up with fine high-frequency grain (zero tiger stripes)
-        const grain = 0.45 + 0.55 * n3(u * 2.0, v * 4.0);
-        const rust = smooth(0.66, 0.80, rField) * grain;
-        height[y * W + x] = m * 0.75 + rust * 0.25;
-        const sh = 0.84 + (m - 0.5) * 0.30;
-        const p = (y * W + x) * 4;
-        const rr = base[0] * sh + rust * 56;
-        const gg = base[1] * sh + rust * 18;
-        const bb = base[2] * sh - rust * 8;
-        iAlb.data[p] = Math.min(255, Math.max(0, Math.round(rr)));
-        iAlb.data[p + 1] = Math.min(255, Math.max(0, Math.round(gg)));
-        iAlb.data[p + 2] = Math.min(255, Math.max(0, Math.round(bb)));
-        iAlb.data[p + 3] = 255;
 
-        const rgh = Math.round((0.60 + (m - 0.5) * 0.22 + rust * 0.24) * 255);
-        iRgh.data[p] = iRgh.data[p + 1] = iRgh.data[p + 2] = Math.min(242, Math.max(128, rgh));
-        iRgh.data[p + 3] = 255;
-      }
+    gAlb.fillStyle = `rgb(${base[0]},${base[1]},${base[2]})`;
+    gAlb.fillRect(0, 0, W, H);
+    for (let i = 0; i < 240; i++) {
+      const d = r() > 0.5 ? 12 : -12;
+      gAlb.fillStyle = `rgba(${Math.min(255, Math.max(0, base[0] + d))},${Math.min(255, Math.max(0, base[1] + d))},${Math.min(255, Math.max(0, base[2] + d))},0.26)`;
+      gAlb.fillRect(r() * W, r() * H, 4 + r() * 14, 2 + r() * 8);
     }
-    gAlb.putImageData(iAlb, 0, 0);
-    gRgh.putImageData(iRgh, 0, 0);
+    for (let y = 0; y < H; y += 16) {
+      gAlb.fillStyle = "rgba(28, 20, 15, 0.28)";
+      gAlb.fillRect(0, y, W, 3);
+      gAlb.fillStyle = "rgba(116, 94, 78, 0.18)";
+      gAlb.fillRect(0, y + 3, W, 2);
+    }
 
     return new THREE.MeshStandardMaterial({
-      map: makeCanvasTex(cAlb, 1, 3, srgb),
-      normalMap: heightToNormalTex(height, W, H, 1.25, 1, 3),
-      roughnessMap: makeCanvasTex(cRgh, 1, 3, false),
-      metalness: opts.metalness != null ? opts.metalness : 0.24,
-      roughness: 1.0,
-      envMapIntensity: opts.envInt != null ? opts.envInt : 0.35,
+      map: makeCanvasTex(cAlb, 1, 4, srgb),
+      metalness: opts.metalness != null ? opts.metalness : 0.36,
+      roughness: opts.roughness != null ? opts.roughness : 0.46,
+      envMapIntensity: opts.envInt != null ? opts.envInt : 0.62,
     });
   }
 
@@ -207,12 +189,12 @@
   }
 
   function buildSculptedRebarCylinder(r, height, mat, ribPitch, opts = {}) {
-    const pitch = ribPitch || r * 0.62;
-    const radialSegs = 36;
-    const heightSegs = Math.max(96, Math.min(240, Math.round((height / pitch) * 4.5)));
+    const pitch = ribPitch || r * 0.68;
+    const radialSegs = opts.radialSegs || 24;
+    const heightSegs = Math.max(48, Math.min(140, Math.round((height / pitch) * 3.5)));
     const geo = new THREE.CylinderGeometry(r, r, height, radialSegs, heightSegs, true);
     const pos = geo.attributes.position;
-    const amp = r * 0.095;
+    const amp = r * (opts.ribAmp != null ? opts.ribAmp : 0.042);
 
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
@@ -230,12 +212,12 @@
     body.receiveShadow = true;
     grp.add(body);
 
-    const cutMat = createRebarCapMaterial();
-    const topCap = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.94, r * 1.01, r * 0.08, 28), cutMat);
+    const cutMat = createRebarCapMaterial({ rgb: [88, 72, 60] });
+    const topCap = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.94, r * 1.00, r * 0.08, 22), cutMat);
     topCap.position.y = height / 2 + r * 0.035;
     topCap.castShadow = true;
     grp.add(topCap);
-    const botCap = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.01, r * 0.94, r * 0.08, 28), cutMat);
+    const botCap = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.00, r * 0.94, r * 0.08, 22), cutMat);
     botCap.position.y = -height / 2 - r * 0.035;
     grp.add(botCap);
 
@@ -245,13 +227,13 @@
 
   function buildSculptedRebarTube(curve, r, mat, ribPitch, opts = {}) {
     const len = curve.getLength();
-    const pitch = ribPitch || r * 0.62;
-    const tubularSegs = Math.max(96, Math.min(240, Math.round((len / pitch) * 4.5)));
-    const radialSegs = 28;
+    const pitch = ribPitch || r * 0.68;
+    const tubularSegs = Math.max(56, Math.min(150, Math.round((len / pitch) * 3.5)));
+    const radialSegs = opts.radialSegs || 22;
     const geo = new THREE.TubeGeometry(curve, tubularSegs, r, radialSegs, false);
     const pos = geo.attributes.position;
     const uv = geo.attributes.uv;
-    const amp = r * 0.095;
+    const amp = r * (opts.ribAmp != null ? opts.ribAmp : 0.042);
 
     for (let i = 0; i <= tubularSegs; i++) {
       const uT = i / tubularSegs;
@@ -278,23 +260,21 @@
     return m;
   }
 
-  /* 2. SATIN WARM PEWTER DRAWN STEEL STIRRUP (Cylindrical Specular Highlight!) */
+  /* 2. RAW SATIN DRAWN MILD-STEEL STIRRUP (Crisp Metallic Highlight, Real Neutral Steel!) */
   function createStirrupSteelMaterial(opts = {}) {
-    const W = 256, H = 256;
-    const n1 = makeTileNoise(12, 201), n2 = makeTileNoise(48, 202);
-    const height = new Float32Array(W * H);
+    const W = 128, H = 128;
+    const n1 = makeTileNoise(10, 201), n2 = makeTileNoise(32, 202);
     const cAlb = document.createElement("canvas"); cAlb.width = W; cAlb.height = H;
     const gAlb = cAlb.getContext("2d");
     const iAlb = gAlb.createImageData(W, H);
-    const rgb = opts.rgb || [120, 113, 106];
+    const rgb = opts.rgb || [108, 101, 94];
     const srgb = opts.srgb !== false;
     for (let y = 0; y < H; y++) {
       const v = y / H;
       for (let x = 0; x < W; x++) {
         const u = x / W;
         const streak = n1(u * 2.5, v * 0.4) * 0.65 + n2(u * 4.0, v * 0.8) * 0.35;
-        height[y * W + x] = streak;
-        const sh = 0.91 + (streak - 0.5) * 0.16;
+        const sh = 0.93 + (streak - 0.5) * 0.12;
         const p = (y * W + x) * 4;
         iAlb.data[p] = Math.min(255, Math.round(rgb[0] * sh));
         iAlb.data[p + 1] = Math.min(255, Math.round(rgb[1] * sh));
@@ -306,179 +286,124 @@
 
     return new THREE.MeshStandardMaterial({
       map: makeCanvasTex(cAlb, 1, 5, srgb),
-      normalMap: heightToNormalTex(height, W, H, 0.35, 1, 5),
-      metalness: opts.metalness != null ? opts.metalness : 0.36,
-      roughness: opts.roughness != null ? opts.roughness : 0.38,
-      envMapIntensity: opts.envInt != null ? opts.envInt : 0.65,
+      metalness: opts.metalness != null ? opts.metalness : 0.46,
+      roughness: opts.roughness != null ? opts.roughness : 0.36,
+      envMapIntensity: opts.envInt != null ? opts.envInt : 0.72,
     });
   }
 
-  /* 3. CRISP POLYGONAL VORONOI AGGREGATE CONCRETE CROSS-SECTION */
+  /* 3. REALISTIC ARCHITECTURAL CUT CONCRETE (Subtle Low-Contrast Aggregate Chips — Zero Tile Mosaic!) */
   function createConcreteSectionMaterial(opts = {}) {
-    const W = 512, H = 512;
-    const r = mulberry32(opts.seed || 401);
-    const n1 = makeTileNoise(10, 415), n2 = makeTileNoise(36, 416), n3 = makeTileNoise(96, 417);
-    const G = opts.density || 12;
-    const pts = [];
-    for (let gy = 0; gy < G; gy++) {
-      for (let gx = 0; gx < G; gx++) {
-        pts.push({
-          x: (gx + 0.14 + r() * 0.72) / G,
-          y: (gy + 0.14 + r() * 0.72) / G,
-          tone: r(),
-          warm: r(),
-          isStone: r() < 0.82,
-        });
-      }
-    }
-
+    const W = 256, H = 256;
+    const r = mulberry32(opts.seed || 41);
     const cAlb = document.createElement("canvas"); cAlb.width = W; cAlb.height = H;
     const gAlb = cAlb.getContext("2d");
-    const iAlb = gAlb.createImageData(W, H);
-    const height = new Float32Array(W * H);
 
-    const mortarRGB = opts.mortarRGB || [218, 214, 206];
+    const mortarRGB = opts.mortarRGB || [205, 198, 188];
     const tintRGB = opts.tintRGB || null;
     const tintAmt = opts.tintAmt || 0;
     const srgb = opts.srgb !== false;
 
-    for (let y = 0; y < H; y++) {
-      const v = y / H;
-      const gy0 = Math.floor(v * G);
-      for (let x = 0; x < W; x++) {
-        const u = x / W;
-        const gx0 = Math.floor(u * G);
-        let d1 = 99, d2 = 99, best = null;
-        for (let oy = -1; oy <= 1; oy++) {
-          const gy = (gy0 + oy + G) % G;
-          for (let ox = -1; ox <= 1; ox++) {
-            const gx = (gx0 + ox + G) % G;
-            const pt = pts[gy * G + gx];
-            let dx = pt.x - u, dy = pt.y - v;
-            if (dx > 0.5) dx -= 1; if (dx < -0.5) dx += 1;
-            if (dy > 0.5) dy -= 1; if (dy < -0.5) dy += 1;
-            const d = Math.hypot(dx, dy);
-            if (d < d1) { d2 = d1; d1 = d; best = pt; }
-            else if (d < d2) { d2 = d; }
-          }
-        }
-        const edgeGap = (d2 - d1) * G;
-        const micro = fbm(u, v, [n1, n2, n3]);
-        const sand = n3(u * 2.5, v * 2.5);
-        // Crisp polygonal gravel facet transition matching full_29.png
-        const smoothStone = best.isStone ? Math.min(1, Math.max(0, (edgeGap - 0.045) / 0.05)) : 0;
-
-        const mK = 1.00 + (micro - 0.5) * 0.06;
-        const mr = mortarRGB[0] * mK, mg = mortarRGB[1] * mK, mb = mortarRGB[2] * mK;
-        const sK = 0.68 + best.tone * 0.25 + (micro - 0.5) * 0.05 + (sand - 0.5) * 0.04;
-        const sr = mortarRGB[0] * sK + (best.warm - 0.5) * 26;
-        const sg = mortarRGB[1] * sK + (best.warm - 0.5) * 14;
-        const sb = mortarRGB[2] * sK - (best.warm - 0.5) * 10;
-
-        let rr = mr + (sr - mr) * smoothStone;
-        let gg = mg + (sg - mg) * smoothStone;
-        let bb = mb + (sb - mb) * smoothStone;
-        if (tintRGB && tintAmt > 0) {
-          rr = rr * (1 - tintAmt) + tintRGB[0] * tintAmt;
-          gg = gg * (1 - tintAmt) + tintRGB[1] * tintAmt;
-          bb = bb * (1 - tintAmt) + tintRGB[2] * tintAmt;
-        }
-        height[y * W + x] = 0.44 + smoothStone * 0.16 + (micro - 0.5) * 0.10;
-        const p = (y * W + x) * 4;
-        iAlb.data[p] = Math.min(255, Math.max(0, Math.round(rr)));
-        iAlb.data[p + 1] = Math.min(255, Math.max(0, Math.round(gg)));
-        iAlb.data[p + 2] = Math.min(255, Math.max(0, Math.round(bb)));
-        iAlb.data[p + 3] = 255;
-      }
+    let br = mortarRGB[0], bg = mortarRGB[1], bb = mortarRGB[2];
+    if (tintRGB && tintAmt > 0) {
+      br = Math.round(br * (1 - tintAmt) + tintRGB[0] * tintAmt);
+      bg = Math.round(bg * (1 - tintAmt) + tintRGB[1] * tintAmt);
+      bb = Math.round(bb * (1 - tintAmt) + tintRGB[2] * tintAmt);
     }
-    gAlb.putImageData(iAlb, 0, 0);
+    gAlb.fillStyle = `rgb(${br},${bg},${bb})`;
+    gAlb.fillRect(0, 0, W, H);
 
-    const rep = opts.rep || 1.25;
-    return new THREE.MeshStandardMaterial({
-      map: makeCanvasTex(cAlb, rep, rep, srgb),
-      normalMap: heightToNormalTex(height, W, H, 1.05, rep, rep),
-      metalness: 0.0,
-      roughness: 0.90,
-      envMapIntensity: 0.12,
-    });
-  }
-
-  /* 4. SPECKLED CAST CONCRETE (Warm Light Grey + Angular Dark Flecks & Air-Void Pinholes) */
-  function createCastConcreteMaterial(opts = {}) {
-    const W = 512, H = 512;
-    const n1 = makeTileNoise(8, 301), n2 = makeTileNoise(24, 302), n3 = makeTileNoise(64, 303);
-    const r = mulberry32(opts.seed || 309);
-    const height = new Float32Array(W * H);
-    const cAlb = document.createElement("canvas"); cAlb.width = W; cAlb.height = H;
-    const gAlb = cAlb.getContext("2d");
-    const iAlb = gAlb.createImageData(W, H);
-    const base = opts.rgb || [206, 203, 196];
-    const srgb = opts.srgb !== false;
-
-    for (let y = 0; y < H; y++) {
-      for (let x = 0; x < W; x++) {
-        const m = fbm(x / W, y / H, [n1, n2, n3]);
-        height[y * W + x] = 0.5 + (m - 0.5) * 0.25;
-        const sh = 0.94 + (m - 0.5) * 0.12;
-        const p = (y * W + x) * 4;
-        iAlb.data[p] = Math.min(255, Math.round(base[0] * sh));
-        iAlb.data[p + 1] = Math.min(255, Math.round(base[1] * sh));
-        iAlb.data[p + 2] = Math.min(255, Math.round(base[2] * sh));
-        iAlb.data[p + 3] = 255;
-      }
+    // Soft natural cement mottling
+    for (let i = 0; i < 65; i++) {
+      gAlb.fillStyle = r() > 0.5 ? "rgba(246,241,234,0.09)" : "rgba(110,104,95,0.07)";
+      gAlb.beginPath();
+      gAlb.arc(r() * W, r() * H, 14 + r() * 34, 0, Math.PI * 2);
+      gAlb.fill();
     }
-    gAlb.putImageData(iAlb, 0, 0);
-
-    // Paint crisp scattered angular dark aggregate flecks & pinholes (tiled across wrap boundaries)
-    const drawWrappedPoly = (cx, cy, rad, verts, col) => {
+    // Fine subtle aggregate chips tiled cleanly across boundaries
+    const drawChip = (cx, cy, rad, verts, col) => {
       for (const ox of [-W, 0, W]) {
         for (const oy of [-H, 0, H]) {
           gAlb.fillStyle = col;
           gAlb.beginPath();
           verts.forEach(([vx, vy], idx) => {
             const px = cx + ox + vx * rad, py = cy + oy + vy * rad;
-            if (idx === 0) gAlb.moveTo(px, py);
-            else gAlb.lineTo(px, py);
+            if (idx === 0) gAlb.moveTo(px, py); else gAlb.lineTo(px, py);
           });
           gAlb.closePath();
           gAlb.fill();
         }
       }
     };
-    for (let i = 0; i < 260; i++) {
+    const count = opts.count || 210;
+    for (let i = 0; i < count; i++) {
       const cx = r() * W, cy = r() * H;
-      const rad = 2.0 + r() * 3.8;
-      const nV = 4 + Math.floor(r() * 3);
+      const rad = 2.8 + r() * 5.6;
+      const nv = 4 + Math.floor(r() * 3);
       const verts = [];
-      for (let k = 0; k < nV; k++) {
-        const a = (k / nV) * Math.PI * 2 + r() * 0.4;
-        const rr = 0.55 + r() * 0.45;
+      for (let k = 0; k < nv; k++) {
+        const a = (k / nv) * Math.PI * 2 + r() * 0.45, rr = 0.62 + r() * 0.38;
         verts.push([Math.cos(a) * rr, Math.sin(a) * rr]);
       }
-      const shade = Math.round(128 + r() * 34);
-      drawWrappedPoly(cx, cy, rad, verts, `rgba(${shade}, ${shade - 3}, ${shade - 7}, 0.82)`);
-    }
-    for (let i = 0; i < 140; i++) {
-      const cx = r() * W, cy = r() * H, pr = 0.9 + r() * 1.5;
-      for (const ox of [-W, 0, W]) {
-        for (const oy of [-H, 0, H]) {
-          gAlb.fillStyle = "rgba(112, 108, 102, 0.82)";
-          gAlb.beginPath();
-          gAlb.arc(cx + ox, cy + oy, pr, 0, Math.PI * 2);
-          gAlb.fill();
-        }
+      let tr = Math.round(140 + r() * 44) + Math.round((r() - 0.5) * 14);
+      let tg = Math.round(140 + r() * 44);
+      let tb = Math.max(0, tg - 6);
+      if (tintRGB && tintAmt > 0) {
+        tr = Math.round(tr * (1 - tintAmt * 0.7) + tintRGB[0] * tintAmt * 0.7);
+        tg = Math.round(tg * (1 - tintAmt * 0.7) + tintRGB[1] * tintAmt * 0.7);
+        tb = Math.round(tb * (1 - tintAmt * 0.7) + tintRGB[2] * tintAmt * 0.7);
       }
+      const alpha = (0.40 + r() * 0.24).toFixed(2);
+      drawChip(cx, cy, rad, verts, `rgba(${Math.min(255, tr)},${Math.min(255, tg)},${Math.min(255, tb)},${alpha})`);
+    }
+    for (let i = 0; i < 110; i++) {
+      gAlb.fillStyle = "rgba(104, 98, 90, 0.40)";
+      gAlb.fillRect(r() * W, r() * H, 1.8, 1.8);
     }
 
-    const rep = opts.rep || 1.4;
+    const rep = opts.rep || 1.65;
     return new THREE.MeshStandardMaterial({
       map: makeCanvasTex(cAlb, rep, rep, srgb),
-      normalMap: heightToNormalTex(height, W, H, 0.45, rep, rep),
+      metalness: 0.0,
+      roughness: 0.90,
+      envMapIntensity: 0.08,
+    });
+  }
+
+  /* 4. CAST ARCHITECTURAL CONCRETE (Warm Light Stone + Fine Subtle Flecks & Pinholes) */
+  function createCastConcreteMaterial(opts = {}) {
+    const W = 256, H = 256;
+    const r = mulberry32(opts.seed || 73);
+    const cAlb = document.createElement("canvas"); cAlb.width = W; cAlb.height = H;
+    const gAlb = cAlb.getContext("2d");
+    const base = opts.rgb || [199, 193, 184];
+    const srgb = opts.srgb !== false;
+
+    gAlb.fillStyle = `rgb(${base[0]},${base[1]},${base[2]})`;
+    gAlb.fillRect(0, 0, W, H);
+    for (let i = 0; i < 60; i++) {
+      gAlb.fillStyle = r() > 0.5 ? "rgba(246,241,234,0.08)" : "rgba(110,104,95,0.06)";
+      gAlb.beginPath(); gAlb.arc(r() * W, r() * H, 14 + r() * 32, 0, Math.PI * 2); gAlb.fill();
+    }
+    for (let i = 0; i < 120; i++) {
+      const cx = r() * W, cy = r() * H, rad = 1.4 + r() * 3.4;
+      const tone = Math.round(138 + r() * 40);
+      gAlb.fillStyle = `rgba(${tone},${tone - 3},${tone - 7},${(0.32 + r() * 0.22).toFixed(2)})`;
+      gAlb.beginPath(); gAlb.arc(cx, cy, rad, 0, Math.PI * 2); gAlb.fill();
+    }
+    for (let i = 0; i < 95; i++) {
+      gAlb.fillStyle = "rgba(104, 98, 90, 0.38)";
+      gAlb.fillRect(r() * W, r() * H, 1.6, 1.6);
+    }
+
+    const rep = opts.rep || 1.5;
+    return new THREE.MeshStandardMaterial({
+      map: makeCanvasTex(cAlb, rep, rep, srgb),
       metalness: 0.0,
       roughness: 0.90,
       transparent: !!opts.transparent,
       opacity: opts.opacity != null ? opts.opacity : 1.0,
-      envMapIntensity: 0.12,
+      envMapIntensity: 0.08,
     });
   }
 
@@ -598,41 +523,28 @@
     });
   }
 
-  /* 8. COZY SATIN-MATTE HONEY-PINE TIMBER FORMWORK (Subtle Natural Grain, Zero Harsh Sine Rings) */
+  /* 8. WARM HONEY-PINE TIMBER FORMWORK (Lightweight 256px Natural Straight Grain) */
   function createTimberFormworkMaterial(opts = {}) {
-    const W = 512, H = 512;
+    const W = 256, H = 256;
     const isClamp = opts.tone === "clamp";
-    const base = opts.rgb || (isClamp ? [208, 138, 54] : [220, 178, 102]);
-    const nLong = makeTileNoise(8, isClamp ? 611 : 601);
-    const nFine = makeTileNoise(48, isClamp ? 612 : 602);
-    const height = new Float32Array(W * H);
+    const base = opts.rgb || (isClamp ? [175, 112, 42] : [199, 149, 79]);
+    const streakRgb = isClamp ? "92, 50, 14" : "120, 72, 22";
+    const r = mulberry32(opts.seed || (isClamp ? 611 : 601));
     const cAlb = document.createElement("canvas"); cAlb.width = W; cAlb.height = H;
     const gAlb = cAlb.getContext("2d");
-    const img = gAlb.createImageData(W, H);
-
-    for (let y = 0; y < H; y++) {
-      const v = y / H;
-      for (let x = 0; x < W; x++) {
-        const u = x / W;
-        const streak = nLong(u * 5.0, v * 0.25) * 0.68 + nFine(u * 3.5, v * 0.45) * 0.32;
-        const wood = 0.94 + (streak - 0.5) * 0.12;
-        height[y * W + x] = 0.5 + (streak - 0.5) * 0.16;
-        const p = (y * W + x) * 4;
-        img.data[p] = Math.min(255, Math.round(base[0] * wood));
-        img.data[p + 1] = Math.min(255, Math.round(base[1] * wood));
-        img.data[p + 2] = Math.min(255, Math.round(base[2] * wood));
-        img.data[p + 3] = 255;
-      }
+    gAlb.fillStyle = `rgb(${base[0]},${base[1]},${base[2]})`;
+    gAlb.fillRect(0, 0, W, H);
+    for (let i = 0; i < 95; i++) {
+      gAlb.fillStyle = `rgba(${streakRgb},${(0.05 + r() * 0.09).toFixed(2)})`;
+      gAlb.fillRect(r() * W, 0, 2 + r() * 8, H);
     }
-    gAlb.putImageData(img, 0, 0);
 
     const rep = opts.rep || 1.0;
     return new THREE.MeshStandardMaterial({
       map: makeCanvasTex(cAlb, rep, rep, opts.srgb !== false),
-      normalMap: heightToNormalTex(height, W, H, 0.30, rep, rep),
       metalness: 0.0,
-      roughness: 0.72,
-      envMapIntensity: 0.16,
+      roughness: 0.68,
+      envMapIntensity: 0.12,
     });
   }
 
@@ -655,11 +567,11 @@
 
     return new THREE.ShaderMaterial({
       uniforms: {
-        uColor: { value: _linColor(opts.color || 0x6fb4e2) },
-        uRimColor: { value: _linColor(opts.rimColor || 0x9fd0ee) },
+        uColor: { value: _linColor(opts.color || 0x5aa4d8) },
+        uRimColor: { value: _linColor(opts.rimColor || 0x9cd2f4) },
         uMap: { value: makeCanvasTex(cFrost, 1, 2, false) },
-        uCenterAlpha: { value: opts.centerAlpha != null ? opts.centerAlpha : 0.16 },
-        uEdgeAlpha: { value: opts.edgeAlpha != null ? opts.edgeAlpha : 0.58 },
+        uCenterAlpha: { value: opts.centerAlpha != null ? opts.centerAlpha : 0.24 },
+        uEdgeAlpha: { value: opts.edgeAlpha != null ? opts.edgeAlpha : 0.60 },
       },
       vertexShader: `
         varying vec2 vUv;
@@ -700,47 +612,37 @@
     });
   }
 
-  /* 10. OCHRE CLAY SOIL WITH PALE RIVER PEBBLES (Matches full_46.png cutaway base!) */
+  /* 10. SMOOTH LAYERED NATURAL OCHRE CLAY EARTH (Clean Natural Strata — Zero Polka-Dot Ovals!) */
   function createSoilCutawayMaterial(opts = {}) {
-    const W = 512, H = 512;
-    const n1 = makeTileNoise(8, 801), n2 = makeTileNoise(24, 802);
-    const r = mulberry32(opts.seed || 803);
+    const W = 256, H = 256;
+    const r = mulberry32(opts.seed || 91);
     const cAlb = document.createElement("canvas"); cAlb.width = W; cAlb.height = H;
     const gAlb = cAlb.getContext("2d");
-    const img = gAlb.createImageData(W, H);
-    const base = opts.rgb || [156, 118, 76];
-    for (let y = 0; y < H; y++) {
-      for (let x = 0; x < W; x++) {
-        const m = fbm(x / W, y / H, [n1, n2]);
-        const sh = 0.90 + (m - 0.5) * 0.20;
-        const p = (y * W + x) * 4;
-        img.data[p] = Math.min(255, Math.round(base[0] * sh));
-        img.data[p + 1] = Math.min(255, Math.round(base[1] * sh));
-        img.data[p + 2] = Math.min(255, Math.round(base[2] * sh));
-        img.data[p + 3] = 255;
-      }
+    const gr = gAlb.createLinearGradient(0, 0, 0, H);
+    if (opts.rgb) {
+      const b = opts.rgb;
+      gr.addColorStop(0.0, `rgb(${b[0]},${b[1]},${b[2]})`);
+      gr.addColorStop(0.55, `rgb(${Math.round(b[0]*0.91)},${Math.round(b[1]*0.90)},${Math.round(b[2]*0.88)})`);
+      gr.addColorStop(1.0, `rgb(${Math.round(b[0]*0.76)},${Math.round(b[1]*0.74)},${Math.round(b[2]*0.70)})`);
+    } else {
+      gr.addColorStop(0.0, "#946b3f");
+      gr.addColorStop(0.55, "#875f36");
+      gr.addColorStop(1.0, "#704d2a");
     }
-    gAlb.putImageData(img, 0, 0);
-    for (let i = 0; i < 48; i++) {
-      const px = r() * W, py = r() * H;
-      const rx = 5 + r() * 14, ry = 3 + r() * 9;
-      const ang = r() * Math.PI;
-      const tone = 186 + Math.round(r() * 34);
-      gAlb.save();
-      gAlb.translate(px, py);
-      gAlb.rotate(ang);
-      gAlb.fillStyle = `rgb(${tone}, ${tone - 10}, ${tone - 24})`;
+    gAlb.fillStyle = gr;
+    gAlb.fillRect(0, 0, W, H);
+    for (let i = 0; i < 42; i++) {
+      gAlb.fillStyle = r() > 0.5 ? "rgba(176, 136, 88, 0.12)" : "rgba(74, 48, 24, 0.10)";
       gAlb.beginPath();
-      gAlb.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+      gAlb.ellipse(r() * W, r() * H, 22 + r() * 48, 6 + r() * 14, (r() - 0.5) * 0.25, 0, Math.PI * 2);
       gAlb.fill();
-      gAlb.restore();
     }
-    const rep = opts.rep || 1.5;
+    const rep = opts.rep || 1.0;
     return new THREE.MeshStandardMaterial({
       map: makeCanvasTex(cAlb, rep, rep, opts.srgb !== false),
       metalness: 0.0,
-      roughness: 0.94,
-      envMapIntensity: 0.08,
+      roughness: 0.95,
+      envMapIntensity: 0.05,
     });
   }
 
@@ -820,6 +722,7 @@
   }
 
   global.RevaPBR = {
+    createSimpleMat,
     createRebarMaterial,
     buildSculptedRebarCylinder,
     buildSculptedRebarTube,

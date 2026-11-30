@@ -27,6 +27,14 @@ def lab_dir(override=None):
     return os.path.join(REPO_ROOT, "lab")
 
 
+def studio_dir(override=None):
+    """Return the active REVA Studio root directory holding DIRECTOR.md and styles/."""
+    raw = override or os.environ.get("REVA_STUDIO_DIR")
+    if raw:
+        return os.path.abspath(os.path.expanduser(raw))
+    return os.path.join(REPO_ROOT, "studio")
+
+
 def find_branch1_roots():
     """Return existing directories that hold Branch 1 video-making skills."""
     home = os.path.expanduser("~")

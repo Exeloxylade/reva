@@ -280,6 +280,36 @@
       ],
       "harness": "lab/harnesses/web-browser",
       "install_hint": "Install Microsoft Edge or Google Chrome (or set REVA_BROWSER)"
+    },
+    {
+      "id": "flow2api",
+      "name": "Flow2API Code-Only Media Engine (Nano Banana / Omni 1.2 Flash / Veo 3.1)",
+      "kind": "ai-gen",
+      "callable_via": "python lab/kit/reva_flow.py generate --kind image|video --prompt \"...\" --out <file>",
+      "probes": {
+        "app_check": "automated-lunch-free",
+        "win_globs": [
+          "%APPDATA%\\Free Lunch\\tools\\flow2api\\python\\python.exe"
+        ]
+      },
+      "strengths": [
+        "ai-image",
+        "ai-video",
+        "omni-1.2-flash",
+        "nano-banana",
+        "veo-3.1",
+        "photoreal-plates",
+        "reference-to-video",
+        "image-to-video",
+        "illustration",
+        "b-roll"
+      ],
+      "limitations": [
+        "Generative model output; non-deterministic pixels — pair with Three.js/HyperFrames when exact pixel/CAD tolerances are required",
+        "Requires an active connected Google Flow account inside Flow2API (or FLOW2API_URL + FLOW2API_KEY)"
+      ],
+      "harness": "lab/harnesses/flow2api",
+      "install_hint": "Ensure Automated-Lunch-Free has flow2api installed or set FLOW2API_URL + FLOW2API_KEY"
     }
   ]
 }

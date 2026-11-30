@@ -76,14 +76,78 @@ def _has_module(name):
         return False
 
 
+def _find_whisper_cli():
+    """Locate whisper.cpp CLI binary (`REVA_WHISPER_CLI`, PATH, or Automated Lunch Free)."""
+    env_cli = os.environ.get("REVA_WHISPER_CLI")
+    if env_cli and os.path.isfile(env_cli):
+        return os.path.abspath(env_cli)
+    for name in ("whisper-cli", "whisper-cli.exe"):
+        hit = shutil.which(name)
+        if hit:
+            return os.path.abspath(hit)
+    app = C.find_app()
+    if app:
+        cand = os.path.join(app, "resources", "whisper", "whisper-cli.exe")
+        if os.path.isfile(cand):
+            return os.path.abspath(cand)
+        cand_unix = os.path.join(app, "resources", "whisper", "whisper-cli")
+        if os.path.isfile(cand_unix):
+            return os.path.abspath(cand_unix)
+    return None
+
+
+def _find_whisper_model(model_hint=None):
+    """Locate a whisper.cpp ggml `.bin` model (`REVA_WHISPER_MODEL` or Free Lunch models)."""
+    if model_hint and os.path.isfile(str(model_hint)):
+        return os.path.abspath(str(model_hint))
+    env_mdl = os.environ.get("REVA_WHISPER_MODEL")
+    if env_mdl and os.path.isfile(env_mdl):
+        return os.path.abspath(env_mdl)
+
+    search_dirs = []
+    appdata = os.environ.get("APPDATA") or ""
+    if appdata:
+        search_dirs.append(os.path.join(appdata, "Free Lunch", "models", "whisper"))
+    home = os.path.expanduser("~")
+    search_dirs.extend([
+        os.path.join(home, ".cache", "whisper"),
+        os.path.join(C.REPO_ROOT, "models", "whisper"),
+    ])
+    cli = _find_whisper_cli()
+    if cli:
+        search_dirs.append(os.path.join(os.path.dirname(cli), "models"))
+
+    bins = []
+    for d in search_dirs:
+        if d and os.path.isdir(d):
+            for fname in sorted(os.listdir(d)):
+                fp = os.path.join(d, fname)
+                if fname.lower().endswith(".bin") and os.path.isfile(fp) and os.path.getsize(fp) >= 1_000_000:
+                    bins.append(fp)
+    if not bins:
+        return None
+    if model_hint:
+        key = str(model_hint).strip().lower()
+        for fp in bins:
+            if key in os.path.basename(fp).lower():
+                return fp
+    for pref in ("ggml-small", "ggml-medium", "ggml-large", "ggml-base", "ggml-tiny"):
+        for fp in bins:
+            if os.path.basename(fp).lower().startswith(pref):
+                return fp
+    return bins[0]
+
+
 def detect_backends():
     """Probe available transcription backends without requiring heavy optional installs."""
     has_genai = _has_module("google.genai")
     gemini_key = bool(os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY"))
+    has_ct2_cli = bool(shutil.which("whisper-ctranslate2"))
+    has_cpp_cli = bool(_find_whisper_cli() and _find_whisper_model())
     return {
         "faster-whisper": _has_module("faster_whisper"),
         "whisper": _has_module("whisper") or bool(shutil.which("whisper")),
-        "whisper-cli": bool(shutil.which("whisper-cli") or shutil.which("whisper-ctranslate2")),
+        "whisper-cli": has_ct2_cli or has_cpp_cli,
         "gemini": bool(has_genai and gemini_key),
         "groq": bool(os.environ.get("GROQ_API_KEY")),
         "openai": bool(os.environ.get("OPENAI_API_KEY")),
@@ -363,6 +427,59 @@ def _run_whisper(audio_path, lang=None, model="base"):
         return cues, res.get("language") or lang
 
 
+def _run_whisper_cli(audio_path, lang=None, model=None):
+    """Run local whisper-cli.exe (whisper.cpp + ggml model) or whisper-ctranslate2."""
+    ct2 = shutil.which("whisper-ctranslate2")
+    cli = _find_whisper_cli()
+    mdl = _find_whisper_model(model)
+    if cli and mdl:
+        with tempfile.TemporaryDirectory(prefix="reva_wcli_") as tmp:
+            out_base = os.path.join(tmp, "out")
+            threads = str(max(2, min(8, (os.cpu_count() or 4) // 2)))
+            cmd = [
+                cli,
+                "-m", mdl,
+                "-f", os.path.abspath(audio_path),
+                "-l", lang or "auto",
+                "-sns",
+                "-oj",
+                "-of", out_base,
+                "-np",
+                "-t", threads,
+            ]
+            r = C.run_cmd(cmd)
+            jpath = out_base + ".json"
+            if r.returncode != 0 or not os.path.exists(jpath):
+                raise RuntimeError((r.stderr or r.stdout)[-600:] or f"whisper-cli failed ({r.returncode})")
+            res = _read_json(jpath) or {}
+            det_lang = (res.get("result") or {}).get("language") or lang
+            cues = []
+            for seg in res.get("transcription") or []:
+                txt = re.sub(r"\s+", " ", str(seg.get("text") or "")).strip()
+                if not txt or re.fullmatch(r"\[(?:BLANK_AUDIO|SILENCE|MUSIC|APPLAUSE|NOISE)\]", txt, re.I):
+                    continue
+                off = seg.get("offsets") or {}
+                t0 = float(off.get("from", 0.0)) / 1000.0
+                t1 = float(off.get("to", max(off.get("from", 0.0) + 500.0, 0.0))) / 1000.0
+                cues.append({"start": round(t0, 3), "end": round(max(t0 + 0.05, t1), 3), "text": txt})
+            return cues, det_lang
+
+    if ct2:
+        with tempfile.TemporaryDirectory(prefix="reva_wh_") as tmp:
+            cmd = [ct2, audio_path, "--model", model or "small", "--output_format", "json", "--output_dir", tmp]
+            if lang:
+                cmd += ["--language", lang]
+            r = C.run_cmd(cmd)
+            if r.returncode != 0:
+                raise RuntimeError((r.stderr or r.stdout)[-600:] or "whisper-ctranslate2 CLI failed")
+            stem = os.path.splitext(os.path.basename(audio_path))[0]
+            res = _read_json(os.path.join(tmp, stem + ".json")) or {}
+            cues = [{"start": float(s["start"]), "end": float(s["end"]), "text": s["text"].strip()} for s in res.get("segments", []) if s.get("text", "").strip()]
+            return cues, res.get("language") or lang
+
+    raise RuntimeError("whisper-cli binary + ggml model not available")
+
+
 def _run_gemini(audio_path, lang=None, model="gemini-2.5-flash"):
     from google import genai
     from google.genai import types
@@ -492,7 +609,7 @@ def transcribe_study(
     if backend == "audio-only":
         chosen = []
     elif backend == "auto":
-        chosen = [b for b in ("faster-whisper", "whisper", "gemini", "groq", "openai") if avail.get(b)]
+        chosen = [b for b in ("faster-whisper", "whisper", "whisper-cli", "gemini", "groq", "openai") if avail.get(b)]
     else:
         if not avail.get(backend):
             raise SystemExit(
@@ -508,6 +625,8 @@ def transcribe_study(
                 cues, det_lang = _run_faster_whisper(audio_path, lang=lang, model=model or "base")
             elif b == "whisper":
                 cues, det_lang = _run_whisper(audio_path, lang=lang, model=model or "base")
+            elif b == "whisper-cli":
+                cues, det_lang = _run_whisper_cli(audio_path, lang=lang, model=model)
             elif b == "gemini":
                 cues, det_lang = _run_gemini(audio_path, lang=lang, model=model or "gemini-2.5-flash")
             elif b == "groq":
@@ -555,7 +674,7 @@ def transcribe_study(
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("study_dir", help="path to studies/<study>")
-    ap.add_argument("--backend", default="auto", choices=["auto", "subs", "faster-whisper", "whisper", "gemini", "groq", "openai", "audio-only"])
+    ap.add_argument("--backend", default="auto", choices=["auto", "subs", "faster-whisper", "whisper", "whisper-cli", "gemini", "groq", "openai", "audio-only"])
     ap.add_argument("--lang")
     ap.add_argument("--model")
     ap.add_argument("--from-file")

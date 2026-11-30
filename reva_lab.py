@@ -14,6 +14,7 @@ import _common as C
 import lab_engine
 import lab_library
 import study_ops as O
+import studio_styles
 import style_kit
 
 
@@ -254,10 +255,51 @@ def cmd_sync_app(a, root):
         print(f"  skipped ({len(res['skipped'])}): " + ", ".join(f"{x['id']} ({x['reason']})" for x in res["skipped"]))
 
 
+def cmd_styles(a, root):
+    if a.styles_cmd == "list":
+        rows = studio_styles.list_styles(studio_root=a.studio_dir)
+        if a.json:
+            print(json.dumps({"studio_dir": C.studio_dir(a.studio_dir), "styles": rows}, indent=2))
+            return
+        print(f"=== REVA STUDIO STYLES ({len(rows)}) ===")
+        for r in rows:
+            print(f"  * {r['slug']:22} — {r['title']}")
+            if r["essence"]:
+                print(f"    {r['essence'][:110]}")
+        return
+
+    if a.styles_cmd == "show":
+        try:
+            print(studio_styles.read_style(a.slug, studio_root=a.studio_dir))
+        except FileNotFoundError as exc:
+            raise SystemExit(str(exc))
+        return
+
+    if a.styles_cmd == "init":
+        study_dir = None
+        if a.from_study:
+            O.load_study(root, a.from_study)
+            study_dir = O.sdir(root, a.from_study)
+        try:
+            meta = studio_styles.init_style(
+                a.slug,
+                engine=a.engine,
+                from_study=a.from_study,
+                study_dir=study_dir,
+                studio_root=a.studio_dir,
+                force=a.force,
+            )
+        except (ValueError, FileExistsError) as exc:
+            raise SystemExit(str(exc))
+        print(f"initialized studio style '{meta['slug']}' -> {meta['path']}")
+        return
+
+
 def build_parser():
     ap = argparse.ArgumentParser(prog="reva-lab", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", help="override workspace root (default: ./studies or REVA_WORKSPACE)")
     ap.add_argument("--lab-dir", help="override lab directory (default: ./lab or REVA_LAB_DIR)")
+    ap.add_argument("--studio-dir", help="override studio directory (default: ./studio or REVA_STUDIO_DIR)")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     s = sub.add_parser("engines", help="probe all registered engines and Branch 1 skills on this machine")
@@ -325,6 +367,18 @@ def build_parser():
     s.add_argument("--app")
     s.add_argument("--json", action="store_true")
 
+    st_p = sub.add_parser("styles", help="list, inspect, or scaffold 11-section studio styles in studio/styles/")
+    st_sub = st_p.add_subparsers(dest="styles_cmd", required=True)
+    sl = st_sub.add_parser("list", help="list all available REVA Studio visual styles")
+    sl.add_argument("--json", action="store_true")
+    ss = st_sub.add_parser("show", help="print full 11-section STYLE.md for a studio style")
+    ss.add_argument("slug")
+    si = st_sub.add_parser("init", help="scaffold a new 11-section STYLE.md (optionally pre-filled from a REVA study)")
+    si.add_argument("slug")
+    si.add_argument("--engine", default="threejs-webgl")
+    si.add_argument("--from-study", help="measured REVA study slug to extract palette, WPM, aspect, and cuts")
+    si.add_argument("--force", action="store_true")
+
     return ap
 
 
@@ -342,6 +396,7 @@ def main(argv=None):
         "promote": cmd_promote,
         "promote-style": cmd_promote_style,
         "sync-app": cmd_sync_app,
+        "styles": cmd_styles,
     }
     handlers[a.cmd](a, root)
 

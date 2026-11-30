@@ -513,7 +513,7 @@ def add_brain_subparsers(sub):
 
     tr = sub.add_parser("transcribe", help="Step 1 (Brain): transcribe spoken audio or mark silent before measuring/cloning")
     tr.add_argument("study")
-    tr.add_argument("--backend", default="auto", choices=["auto", "subs", "faster-whisper", "whisper", "gemini", "groq", "openai", "audio-only"])
+    tr.add_argument("--backend", default="auto", choices=["auto", "subs", "faster-whisper", "whisper", "whisper-cli", "gemini", "groq", "openai", "audio-only"])
     tr.add_argument("--lang")
     tr.add_argument("--model")
     tr.add_argument("--from-file", help="import existing .srt/.vtt/.txt/.json transcript (or timing.json)")

@@ -804,16 +804,18 @@
       "category": "3d-explainer-style",
       "tags": [
         "3d-explainer",
+        "simple-realistic",
+        "architectural-realism",
         "cozy-3d",
-        "blender-style",
         "threejs-webgl",
         "general-style",
         "diorama",
         "gtao",
-        "silhouette-ink",
+        "no-cartoon-ink",
         "fresnel-cutaway",
         "vertical-9x16",
         "continuous-camera",
+        "do-and-dont",
         "hud"
       ],
       "winning_engine": "threejs-webgl",
@@ -821,23 +823,36 @@
       "rejected_engines": [],
       "target_skill": "skills/cozy-3d-explainer/SKILL.md",
       "template": "skills/cozy-3d-explainer/SKILL.md",
-      "summary": "General topic-agnostic Cozy 3D Explainer style guide (16-tap Depth GTAO, silhouette ink, Fresnel X-ray cutaways, continuous-camera arc, and reference-calibrated PBR + HUD) built on RevaCanvas + RevaPBR",
+      "summary": "Topic-agnostic Simple-Realistic Architectural 3D Explainer style, video direction, and strict DO/DON'T rulebook (zero cartoon ink by default, calibrated daylight + 16-tap Contact AO, lightweight 256px realistic materials, true slender proportions, Fresnel cutaways, and minimal 3D-tracked HUD) built on RevaCanvas + RevaPBR + RevaCAD",
       "code_dir": "",
       "code_files": [
         "lab/kit/threejs_canvas.js",
         "lab/kit/threejs_pbr_materials.js",
-        "lab/kit/threejs_schematic.js"
+        "lab/kit/threejs_schematic.js",
+        "lab/kit/reva_motion.js"
       ],
       "code_symbols": [
         "RevaCanvas.boot",
+        "RevaCanvas.STYLES",
+        "RevaCanvas.registerStyle",
+        "RevaCanvas.setCam",
+        "RevaCanvas.setSunAzimuth",
+        "RevaCanvas.setDof",
+        "RevaCanvas.setTiltBand",
         "RevaCanvas.createMinimalHud",
         "RevaCanvas.buildCozyGrassDiorama",
-        "RevaCanvas.markNoInk",
+        "RevaMotion.monotone",
+        "RevaMotion.camTrack",
+        "RevaMotion.createTimeline",
+        "RevaPBR.createSimpleMat",
         "RevaPBR.createConcreteCoverGlassMaterial",
+        "RevaPBR.createConcreteSectionMaterial",
         "RevaPBR.createStirrupSteelMaterial",
         "RevaPBR.buildBeveledBox",
         "RevaPBR.buildFracturedChunk",
-        "RevaPBR.buildWorkerFigure"
+        "RevaPBR.buildWorkerFigure",
+        "RevaCAD.rebar.buildStirrup90",
+        "RevaCAD.rebar.buildStirrup135"
       ],
       "code_libraries": [
         "three.min.js"
@@ -848,17 +863,122 @@
         "cuts_per_min": 0.0,
         "audio_lufs": -14.11,
         "palette": [
-          "#c8c8c2",
-          "#9fcc70",
-          "#b7b9b6",
-          "#d6dfdf",
-          "#785f49"
+          "#cdc6bc",
+          "#769c46",
+          "#6c655e",
+          "#4c3b30",
+          "#c7954f",
+          "#946b3f"
         ]
       },
       "used_in": [
         "beton-fb-test"
       ],
       "updated_at": "2026-11-28"
+    },
+    {
+      "id": "reva-studio-core",
+      "category": "studio-architecture",
+      "tags": [
+        "director",
+        "technique",
+        "simple-realistic",
+        "persistent-cdp",
+        "readcheck",
+        "sfx-ev",
+        "monotone-cubic",
+        "threejs-webgl"
+      ],
+      "winning_engine": "threejs-webgl",
+      "secondary_engines": [
+        "hyperframes-2d"
+      ],
+      "rejected_engines": [],
+      "target_skill": "skills/cozy-3d-explainer/SKILL.md",
+      "template": "studio/DIRECTOR.md",
+      "summary": "REVA Studio core: DIRECTOR/TECHNIQUE guides, page contract, persistent Edge CDP capture with WATCH_GL_LOST, automated readcheck, monotone cubic camera splines and window.EV procedural foley sync. Hosts the one measured style (simple-realistic); new styles only via reference study + user approval.",
+      "code_dir": "",
+      "code_files": [
+        "studio/DIRECTOR.md",
+        "studio/TECHNIQUE.md",
+        "studio/MY-STYLES.md",
+        "lab/kit/threejs_canvas.js",
+        "lab/kit/reva_motion.js",
+        "lab/kit/reva_render.py",
+        "lab/kit/reva_sfx.py"
+      ],
+      "code_symbols": [
+        "RevaCanvas.STYLES",
+        "RevaCanvas.registerStyle",
+        "RevaCanvas.getTexts",
+        "RevaMotion.camTrack",
+        "RevaMotion.createTimeline",
+        "reva_render.BrowserSession",
+        "reva_sfx.render_events"
+      ],
+      "code_libraries": [
+        "three.min.js"
+      ],
+      "baseline": {
+        "aspect_ratio": "9:16",
+        "fps": 24.0,
+        "audio_lufs": -14.0,
+        "styles": [
+          "simple-realistic"
+        ]
+      },
+      "used_in": [
+        "beton-fb-test"
+      ],
+      "updated_at": "2026-11-28"
+    },
+    {
+      "id": "flow2api-code-engine",
+      "category": "ai-gen",
+      "tags": [
+        "flow2api",
+        "omni-1.2-flash",
+        "nano-banana",
+        "veo-3.1",
+        "ai-image",
+        "ai-video",
+        "reference-to-video",
+        "photoreal-plates",
+        "b-roll"
+      ],
+      "winning_engine": "flow2api",
+      "secondary_engines": [
+        "automated-lunch-free"
+      ],
+      "rejected_engines": [],
+      "target_skill": "skills/reva-lab/SKILL.md",
+      "template": "lab/harnesses/flow2api/render_bench.py",
+      "summary": "Scraped and embedded code-only Flow2API client & headless Automated-Lunch-Free bridge supporting Nano Banana 2.1 images (2k/4k, reference images) and Omni 1.2 Flash (3-15s) / Veo 3.1 video clips directly in REVA Lab with zero UI.",
+      "code_dir": "",
+      "code_files": [
+        "lab/kit/reva_flow.py",
+        "lab/harnesses/flow2api/flow_bridge.js",
+        "lab/harnesses/flow2api/render_bench.py"
+      ],
+      "code_symbols": [
+        "reva_flow.get_status",
+        "reva_flow.list_models",
+        "reva_flow.list_accounts",
+        "reva_flow.generate",
+        "reva_flow.image_request_model",
+        "reva_flow.video_request_model",
+        "reva_flow.clip_length_for"
+      ],
+      "code_libraries": [],
+      "baseline": {
+        "default_image_model": "gemini-3.1-flash-image",
+        "default_video_model": "omni-1.2-flash",
+        "omni_clip_seconds": "3-15s"
+      },
+      "used_in": [
+        "reva-lab"
+      ],
+      "updated_at": "2026-11-29"
     }
   ]
 }

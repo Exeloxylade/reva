@@ -228,11 +228,11 @@ def _find_three_js():
     cands = [
         os.environ.get("REVA_THREE_JS"),
         os.path.join(C.REPO_ROOT, "lab", "harnesses", "threejs-webgl", "three.min.js"),
-        os.path.join(home, ".kiro", "crew", "skills", "gem-3d-world", "lib", "three.min.js"),
         os.path.join(C.REPO_ROOT, "node_modules", "three", "build", "three.min.js"),
     ]
     if appdata:
         cands.append(os.path.join(appdata, "npm", "node_modules", "three", "build", "three.min.js"))
+    cands.append(os.path.join(home, ".kiro", "crew", "skills", "gem-3d-world", "lib", "three.min.js"))
     cands.extend(sorted(glob.glob(os.path.join(home, ".kiro", "crew", "workspace", "videos", "*", "lib", "three.min.js"))))
     for c in cands:
         if c and os.path.exists(c):
@@ -240,11 +240,43 @@ def _find_three_js():
     return None
 
 
+def _stage_npm_js_libs(engine_id, bench_dir):
+    """Copy local/global npm browser bundles (d3, gsap, topojson-client) into 2D/map benches when present."""
+    if engine_id not in ("hyperframes-2d", "animated-map", "d3-charts"):
+        return []
+    appdata = os.environ.get("APPDATA") or ""
+    roots = [os.path.join(C.REPO_ROOT, "node_modules")]
+    if appdata:
+        roots.append(os.path.join(appdata, "npm", "node_modules"))
+    want = {
+        "d3.min.js": os.path.join("d3", "dist", "d3.min.js"),
+        "gsap.min.js": os.path.join("gsap", "dist", "gsap.min.js"),
+        "topojson-client.min.js": os.path.join("topojson-client", "dist", "topojson-client.min.js"),
+    }
+    staged = []
+    for dst_name, rel in want.items():
+        dst = os.path.join(bench_dir, dst_name)
+        if os.path.exists(dst):
+            continue
+        for root in roots:
+            src = os.path.join(root, rel)
+            if os.path.isfile(src):
+                shutil.copy2(src, dst)
+                staged.append(dst_name)
+                break
+    return staged
+
+
 def _stage_kit_files(engine_id, bench_dir, lab_root=None):
     """Copy matching shared starter primitives from lab/kit/ into a bench directory."""
     kit_map = {
-        "threejs-webgl": ("threejs_schematic.js", "threejs_canvas.js", "threejs_pbr_materials.js"),
+        "threejs-webgl": ("threejs_schematic.js", "threejs_canvas.js", "threejs_pbr_materials.js", "reva_motion.js"),
+        "hyperframes-2d": ("reva_motion.js",),
+        "animated-map": ("reva_motion.js",),
+        "d3-charts": ("reva_motion.js",),
         "manim": ("manim_schematic.py",),
+        "flow2api": ("reva_flow.py",),
+        "ffmpeg-compositor": ("reva_compose.py", "reva_track.py"),
     }
     needed = kit_map.get(engine_id) or ()
     k_dir = lab_library.kit_dir(lab_root=lab_root)
@@ -255,6 +287,7 @@ def _stage_kit_files(engine_id, bench_dir, lab_root=None):
         if os.path.isfile(src):
             shutil.copy2(src, dst)
             staged.append(fname)
+    staged.extend(_stage_npm_js_libs(engine_id, bench_dir))
     return staged
 
 
@@ -371,6 +404,30 @@ def init_bench(study_dir, technique, engine_id, aspect=None, lab_root=None, from
     }
     bench_json = os.path.join(bench_dir, "bench.json")
     _write_json(bench_json, bench_cfg)
+
+    if eng["id"] == "flow2api":
+        bp_path = os.path.join(bench_dir, "bench_prompt.json")
+        existing_txt = ""
+        if os.path.isfile(bp_path):
+            with open(bp_path, encoding="utf-8", errors="replace") as fp:
+                existing_txt = fp.read()
+        if not existing_txt or "Clean studio architectural/mechanical cutaway plate" in existing_txt:
+            desc_bits = [s.get("anatomy") or s.get("check") for s in (specs or [])[:3] if isinstance(s, dict)]
+            rc_sum = bench_cfg.get("research_context") or {}
+            what = (rc_sum.get("what_is_it") if isinstance(rc_sum, dict) else "") or technique
+            prompt_hint = "; ".join([b for b in desc_bits if b]) or str(what)
+            _write_json(
+                bp_path,
+                {
+                    "kind": "image",
+                    "aspect": "9:16" if chosen_aspect == "9:16" else "16:9",
+                    "model": "gemini-3.1-flash-image",
+                    "size": "",
+                    "seconds": max(3, min(15, round(dur_sec))),
+                    "prompt": f"Clean studio visual plate for '{technique}': {prompt_hint}. Simple realistic composition, zero overlaid text.",
+                    "refs": [],
+                },
+            )
 
     return {
         "bench_dir": bench_dir,

@@ -63,7 +63,8 @@ Never reverse-engineer pixels blindly without knowing what the narrator is expla
    python reva_code.py run-bench my-study stirrup-hook --tool threejs-webgl --at 0,1,2 --ref-at 22.5,27.5,37.0
    python reva_code.py verdict my-study stirrup-hook --winner threejs-webgl --note "Continuous TubeGeometry 135-deg hook"
    ```
-   *(Or run steps individually: `bench` -> `render_bench.py --at 0,1,2` -> `compare` -> `compare --crop ...`.)*
+   *(Or run steps individually: `bench` -> `render_bench.py --at 0,1,2` [uses persistent CDP via `reva_render.py`] -> `compare` -> `compare --crop ...`.)*
+   - Pair studio direction with [`studio/DIRECTOR.md`](../../studio/DIRECTOR.md) (`TREATMENT.md` before full builds), `python lab/kit/reva_render.py readcheck`, `window.EV` -> `reva_sfx.py`, or turn a studied video into a reusable studio style via `python reva_lab.py styles init <slug> --from-study <study>`.
    - Visually inspect BOTH `compare_<tool>.jpg` and `compare_<tool>_zoom.jpg`. Record pass/fail per `must_show` checkpoint — `verify` **blocks** until every visual audit item passes:
    ```cmd
    python reva_code.py audit my-study stirrup-hook --show

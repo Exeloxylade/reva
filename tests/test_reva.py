@@ -1115,6 +1115,724 @@ class TestRevaSplitTools(unittest.TestCase):
         self.assertEqual(len(sh_res["downloaded"]), 1)
         self.assertTrue(os.path.exists(os.path.join(sdir, sh_res["downloaded"][0]["local_asset"])))
 
+    def test_16_studio_styles_sfx_and_persistent_cdp_render(self):
+        import wave
+        from PIL import Image
+
+        # 1. Verify studio/styles list & show on repo studio blueprints.
+        ls_out = run_cli(REVA_LAB_PY, self.ws, "styles", "list", lab_dir=self.lab_dir)
+        self.assertIn("simple-realistic", ls_out.stdout)
+        self.assertIn("(1)", ls_out.stdout)
+
+        show_out = run_cli(REVA_LAB_PY, self.ws, "styles", "show", "simple-realistic", lab_dir=self.lab_dir)
+        self.assertIn("## 1. Essence, and what it is not", show_out.stdout)
+        self.assertIn("## 11. Variation space", show_out.stdout)
+
+        # 2. Verify `styles init --from-study` populates real measured data into an isolated studio dir.
+        run_cli(REVA_PY, self.ws, "code", "scrape", "style-src", self.wide_mp4, lab_dir=self.lab_dir)
+        tmp_studio = os.path.join(self.tmp.name, "studio_isolated")
+        shutil.copytree(os.path.join(REPO, "studio"), tmp_studio)
+        init_out = run_cli(
+            REVA_LAB_PY,
+            self.ws,
+            "--studio-dir",
+            tmp_studio,
+            "styles",
+            "init",
+            "test-viral-style",
+            "--from-study",
+            "style-src",
+            "--engine",
+            "threejs-webgl",
+            lab_dir=self.lab_dir,
+        )
+        self.assertIn("test-viral-style", init_out.stdout)
+        created_md = os.path.join(tmp_studio, "styles", "test-viral-style", "STYLE.md")
+        self.assertTrue(os.path.isfile(created_md))
+        with open(created_md, encoding="utf-8") as fp:
+            md_txt = fp.read()
+        self.assertIn("Derived from REVA study `style-src`", md_txt)
+        self.assertIn("16:9", md_txt)
+        self.assertIn("## 11. Variation space", md_txt)
+
+        # 3. Verify `reva_sfx.py` synthesizes a valid stereo 48kHz WAV from events.json.
+        kit_dir = os.path.join(REPO, "lab", "kit")
+        if kit_dir not in sys.path:
+            sys.path.insert(0, kit_dir)
+        import reva_sfx
+        import reva_render
+
+        ev_path = os.path.join(self.tmp.name, "sfx_events.json")
+        wav_out = os.path.join(self.tmp.name, "sfx_out.wav")
+        with open(ev_path, "w", encoding="utf-8") as fp:
+            json.dump(
+                {
+                    "dur": 2.2,
+                    "ev": [
+                        {"t": 0.1, "type": "pop", "pan": -0.4},
+                        {"t": 0.5, "type": "whoosh", "pan": 0.0},
+                        {"t": 1.0, "type": "metal_ping", "pan": 0.35},
+                        {"t": 1.4, "type": "concrete_crack"},
+                        {"t": 1.8, "type": "thump"},
+                    ],
+                },
+                fp,
+            )
+        sfx_res = reva_sfx.render_events(ev_path, wav_out)
+        self.assertTrue(os.path.isfile(wav_out))
+        self.assertGreater(sfx_res["peak"], 0.1)
+        with wave.open(wav_out, "rb") as wf:
+            self.assertEqual(wf.getnchannels(), 2)
+            self.assertEqual(wf.getframerate(), 48000)
+            self.assertGreater(wf.getnframes(), 96000)
+
+        # 4. Verify `reva_render.py` (events, readcheck pass & fail, persistent CDP still, sheet).
+        cdp_dir = os.path.join(self.tmp.name, "cdp_demo")
+        os.makedirs(cdp_dir, exist_ok=True)
+        html_path = os.path.join(cdp_dir, "index.html")
+        with open(html_path, "w", encoding="utf-8") as fp:
+            fp.write(
+                """<!doctype html><html><body style="margin:0;background:#1e293b;">
+                <canvas id="c" width="320" height="240"></canvas>
+                <div id="lbl" style="position:fixed;left:24px;top:24px;color:#fff;font:bold 18px sans-serif;">Clean OK</div>
+                <script>
+                  const qs = new URLSearchParams(location.search);
+                  const bad = qs.get('bad_read') === '1';
+                  window.DUR = 3.0;
+                  window.EV = [{ t: 0.25, type: 'pop' }, { t: 1.5, type: 'click' }];
+                  window.render = (t) => {
+                    const c = document.getElementById('c');
+                    const g = c.getContext('2d');
+                    g.fillStyle = '#1e293b'; g.fillRect(0, 0, 320, 240);
+                    g.fillStyle = '#248bf0'; g.fillRect(40 + t * 40, 80, 90, 90);
+                    const lbl = document.getElementById('lbl');
+                    if (bad) {
+                      lbl.style.display = (t >= 0.4 && t <= 0.8) ? 'block' : 'none';
+                      lbl.textContent = 'This label flashes too briefly to read safely!';
+                    } else {
+                      lbl.style.display = 'block';
+                      lbl.textContent = 'Clean OK';
+                    }
+                  };
+                  window.TEXTS = (t) => {
+                    const lbl = document.getElementById('lbl');
+                    if (lbl.style.display === 'none') return [];
+                    const r = lbl.getBoundingClientRect();
+                    return [{ id: 'lbl', text: lbl.textContent, x0: r.left, y0: r.top, x1: r.right, y1: r.bottom }];
+                  };
+                  window.render(0);
+                  window.READY = true;
+                </script></body></html>"""
+            )
+
+        ev_json = os.path.join(self.tmp.name, "cdp_events.json")
+        r_ev = subprocess.run(
+            [sys.executable, os.path.join(kit_dir, "reva_render.py"), "events", cdp_dir, "--size", "320x240", "--gl", "none", "--out", ev_json],
+            cwd=REPO, capture_output=True, text=True,
+        )
+        self.assertEqual(r_ev.returncode, 0, msg=r_ev.stderr)
+        with open(ev_json, encoding="utf-8") as fp:
+            ev_data = json.load(fp)
+        self.assertEqual(ev_data["dur"], 3.0)
+        self.assertEqual(len(ev_data["ev"]), 2)
+
+        r_rc_ok = subprocess.run(
+            [sys.executable, os.path.join(kit_dir, "reva_render.py"), "readcheck", cdp_dir, "--size", "320x240", "--gl", "none", "--step", "0.1"],
+            cwd=REPO, capture_output=True, text=True,
+        )
+        self.assertEqual(r_rc_ok.returncode, 0, msg=r_rc_ok.stdout + r_rc_ok.stderr)
+
+        r_rc_bad = subprocess.run(
+            [sys.executable, os.path.join(kit_dir, "reva_render.py"), "readcheck", cdp_dir, "--size", "320x240", "--gl", "none", "--step", "0.1", "--q", "bad_read=1"],
+            cwd=REPO, capture_output=True, text=True,
+        )
+        self.assertEqual(r_rc_bad.returncode, 1, msg=r_rc_bad.stdout + r_rc_bad.stderr)
+
+        stills_dir = os.path.join(self.tmp.name, "cdp_stills")
+        r_st = subprocess.run(
+            [sys.executable, os.path.join(kit_dir, "reva_render.py"), "still", cdp_dir, "--at", "0.2,1.5", "--size", "320x240", "--gl", "none", "--out", stills_dir],
+            cwd=REPO, capture_output=True, text=True,
+        )
+        self.assertEqual(r_st.returncode, 0, msg=r_st.stderr)
+        img0 = os.path.join(stills_dir, "t_0.2.jpg")
+        img1 = os.path.join(stills_dir, "t_1.5.jpg")
+        self.assertTrue(os.path.isfile(img0) and os.path.getsize(img0) > 1000)
+        self.assertTrue(os.path.isfile(img1) and os.path.getsize(img1) > 1000)
+
+        sheet_out = os.path.join(self.tmp.name, "cdp_sheet.jpg")
+        r_sh = subprocess.run(
+            [sys.executable, os.path.join(kit_dir, "reva_render.py"), "sheet", sheet_out, img0, img1, "--cols", "2", "--w", "320", "--labels", "t0,t1"],
+            cwd=REPO, capture_output=True, text=True,
+        )
+        self.assertEqual(r_sh.returncode, 0, msg=r_sh.stderr)
+        with Image.open(sheet_out) as sh_im:
+            self.assertEqual(sh_im.size, (640, 266))
+
+    def test_17_flow2api_client_models_mock_sse_and_bench(self):
+        import http.server
+        import threading
+
+        kit_dir = os.path.join(REPO, "lab", "kit")
+        if kit_dir not in sys.path:
+            sys.path.insert(0, kit_dir)
+        import reva_flow
+
+        # 1. Offline model ID & Omni 1.2 / Veo 3.1 clip-duration resolution parity.
+        self.assertEqual(reva_flow.image_request_model("gemini-3.1-flash-image", "9:16"), "gemini-3.1-flash-image-portrait")
+        self.assertEqual(reva_flow.image_request_model("gemini-3.1-flash-image-landscape-2k", "9:16"), "gemini-3.1-flash-image-portrait-2k")
+        self.assertEqual(reva_flow.image_request_model("gemini-3.0-pro-image", "1:1", size="4k"), "gemini-3.0-pro-image-square-4k")
+        self.assertEqual(reva_flow.clip_length_for(6.4, reva_flow.supported_clip_seconds("omni-1.2-flash")), 6)
+        self.assertEqual(reva_flow.clip_length_for(12.2, reva_flow.supported_clip_seconds("omni-1.2-flash")), 12)
+        self.assertEqual(reva_flow.video_request_model("omni-1.2-flash", "9:16", 7.0), "omni-1.2-flash-7s-portrait")
+        self.assertEqual(reva_flow.video_request_model("veo_3_1_i2v_s_fast_portrait_fl", "9:16", 6.0), "veo_3_1_i2v_s_fast_portrait_fl")
+
+        opts_img = reva_flow.model_options(
+            [
+                {"id": "gemini-3.1-flash-image-landscape", "display_name": "Nano Banana 2.1"},
+                {"id": "gemini-3.1-flash-image-portrait", "display_name": "Nano Banana 2.1"},
+                {"id": "omni-1.2-flash-6s-portrait", "display_name": "Omni 1.2 Flash · 6s · portrait"},
+            ],
+            kind="image",
+        )
+        self.assertEqual(len(opts_img), 1)
+        self.assertEqual(opts_img[0]["id"], "gemini-3.1-flash-image")
+        opts_vid = reva_flow.model_options(
+            [
+                {"id": "omni-1.2-flash-6s-portrait", "display_name": "Omni 1.2 Flash · 6s · portrait"},
+                {"id": "omni-1.2-flash-8s-landscape", "display_name": "Omni 1.2 Flash · 8s · landscape"},
+            ],
+            kind="video",
+        )
+        self.assertEqual([o["id"] for o in opts_vid], ["omni-1.2-flash"])
+
+        # 2. Local OpenAI-compatible HTTP/SSE mock Flow2API server.
+        seen_requests = []
+        fake_png = b"\x89PNG\r\n\x1a\n" + (b"MOCKPNGDATA" * 160)
+        fake_mp4 = b"\x00\x00\x00\x18ftypmp42" + (b"MOCKMP4DATA" * 200)
+
+        class _FlowMockHandler(http.server.BaseHTTPRequestHandler):
+            def log_message(self, fmt, *args):
+                return
+
+            def do_GET(self):
+                if self.headers.get("Authorization") != "Bearer test-flow-secret":
+                    self.send_response(401)
+                    self.end_headers()
+                    return
+                if self.path == "/v1/models":
+                    payload = json.dumps({
+                        "data": [
+                            {"id": "gemini-3.1-flash-image-portrait", "display_name": "Nano Banana 2.1"},
+                            {"id": "omni-1.2-flash-6s-portrait", "display_name": "Omni 1.2 Flash · 6s · portrait"},
+                        ]
+                    }).encode("utf-8")
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json")
+                    self.send_header("Content-Length", str(len(payload)))
+                    self.end_headers()
+                    self.wfile.write(payload)
+                elif self.path == "/tmp/mock_frame.png":
+                    self.send_response(200)
+                    self.send_header("Content-Type", "image/png")
+                    self.send_header("Content-Length", str(len(fake_png)))
+                    self.end_headers()
+                    self.wfile.write(fake_png)
+                elif self.path == "/tmp/mock_clip.mp4":
+                    self.send_response(200)
+                    self.send_header("Content-Type", "video/mp4")
+                    self.send_header("Content-Length", str(len(fake_mp4)))
+                    self.end_headers()
+                    self.wfile.write(fake_mp4)
+                else:
+                    self.send_response(404)
+                    self.end_headers()
+
+            def do_POST(self):
+                if self.headers.get("Authorization") != "Bearer test-flow-secret":
+                    self.send_response(401)
+                    self.end_headers()
+                    return
+                length = int(self.headers.get("Content-Length") or 0)
+                body = json.loads(self.rfile.read(length).decode("utf-8"))
+                seen_requests.append(body)
+                model = body.get("model", "")
+                self.send_response(200)
+                self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+                self.end_headers()
+                if "image" in model:
+                    ev1 = json.dumps({"choices": [{"delta": {"content": "![generated](/tmp/mock_frame.png)"}}]})
+                else:
+                    ev0 = json.dumps({"choices": [{"delta": {"reasoning_content": "[account-failover] switched cleanly"}}]})
+                    self.wfile.write(f"data: {ev0}\n\n".encode("utf-8"))
+                    ev1 = json.dumps({"choices": [{"delta": {"content": '<video src="/tmp/mock_clip.mp4"></video>'}}]})
+                self.wfile.write(f"data: {ev1}\n\n".encode("utf-8"))
+                self.wfile.write(b"data: [DONE]\n\n")
+
+        srv = http.server.HTTPServer(("127.0.0.1", 0), _FlowMockHandler)
+        port = srv.server_address[1]
+        th = threading.Thread(target=srv.serve_forever, daemon=True)
+        th.start()
+        try:
+            mock_url = f"http://127.0.0.1:{port}"
+            mods = reva_flow.list_models(kind="video", url=mock_url, api_key="test-flow-secret", backend="http")
+            self.assertEqual([m["id"] for m in mods["models"]], ["omni-1.2-flash"])
+
+            out_img = os.path.join(self.tmp.name, "flow_gen.png")
+            r_img = reva_flow.generate(
+                "Studio hydraulic valve cutaway",
+                out_img,
+                kind="image",
+                aspect="9:16",
+                url=mock_url,
+                api_key="test-flow-secret",
+                backend="http",
+            )
+            self.assertEqual(r_img["model"], "gemini-3.1-flash-image-portrait")
+            self.assertTrue(os.path.isfile(out_img))
+            with open(out_img, "rb") as fp:
+                self.assertEqual(fp.read(), fake_png)
+
+            out_vid = os.path.join(self.tmp.name, "flow_gen.mp4")
+            failover_logs = []
+            r_vid = reva_flow.generate(
+                "Smooth camera push on valve seal",
+                out_vid,
+                kind="video",
+                aspect="9:16",
+                seconds=6.0,
+                refs=[out_img],
+                url=mock_url,
+                api_key="test-flow-secret",
+                backend="http",
+                log_fn=failover_logs.append,
+            )
+            self.assertEqual(r_vid["model"], "omni-1.2-flash-6s-portrait")
+            self.assertTrue(os.path.isfile(out_vid))
+            with open(out_vid, "rb") as fp:
+                self.assertEqual(fp.read(), fake_mp4)
+            self.assertTrue(any("[account-failover]" in x for x in failover_logs))
+            # Reference image was encoded cleanly as data:image/png;base64,... URI.
+            vid_parts = seen_requests[-1]["messages"][0]["content"]
+            self.assertEqual(vid_parts[1]["type"], "image_url")
+            self.assertTrue(vid_parts[1]["image_url"]["url"].startswith("data:image/png;base64,"))
+
+            # 3. Verify `flow2api` engine registration & REVA bench harness integration.
+            eng_out = run_cli(REVA_LAB_PY, self.ws, "engines", "--json", lab_dir=self.lab_dir)
+            eng_ids = [e["id"] for e in json.loads(eng_out.stdout)["engines"]]
+            self.assertIn("flow2api", eng_ids)
+
+            run_cli(REVA_CODE_PY, self.ws, "scrape", "flow-bench-study", self.short_mp4, lab_dir=self.lab_dir)
+            run_cli(REVA_CODE_PY, self.ws, "add", "flow-bench-study", "hero-plate", "--from", "0", "--to", "3", lab_dir=self.lab_dir)
+            b_res = run_cli(REVA_CODE_PY, self.ws, "bench", "flow-bench-study", "hero-plate", "--tool", "flow2api", lab_dir=self.lab_dir)
+            self.assertIn("flow_bridge.js", b_res.stdout)
+            bdir = os.path.join(self.ws, "flow-bench-study", "hero-plate", "bench", "flow2api")
+            for reqf in ("reva_flow.py", "flow_bridge.js", "render_bench.py", "bench_prompt.json", "bench.json"):
+                self.assertTrue(os.path.isfile(os.path.join(bdir, reqf)), f"missing {reqf}")
+
+            env = os.environ.copy()
+            env["FLOW2API_URL"] = mock_url
+            env["FLOW2API_KEY"] = "test-flow-secret"
+            rr = subprocess.run(
+                [sys.executable, os.path.join(bdir, "render_bench.py"), "--at", "0"],
+                cwd=bdir,
+                env=env,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(rr.returncode, 0, msg=rr.stdout + rr.stderr)
+            self.assertTrue(os.path.isfile(os.path.join(bdir, "out_0.png")))
+            self.assertIn("reva_code.py compare flow-bench-study hero-plate --tool flow2api", rr.stdout)
+        finally:
+            srv.shutdown()
+            srv.server_close()
+
+    def test_18_flow2api_headless_bridge_and_retry(self):
+        """Verify headless ALF connectCli default, wakeFlow retry, models zero-browser path, and shutdown cleanup."""
+        import importlib.util
+
+        rf_path = os.path.join(REPO, "lab", "kit", "reva_flow.py")
+        spec = importlib.util.spec_from_file_location("reva_flow_mod2", rf_path)
+        reva_flow = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(reva_flow)
+
+        ap = reva_flow.build_parser()
+        acc_def = ap.parse_args(["accounts"])
+        self.assertTrue(acc_def.connect)
+        self.assertFalse(acc_def.visible)
+        acc_no_conn = ap.parse_args(["accounts", "--no-connect", "--visible"])
+        self.assertFalse(acc_no_conn.connect)
+        self.assertTrue(acc_no_conn.visible)
+        gen_def = ap.parse_args(["generate", "--kind", "image", "--prompt", "hi", "--out", "o.png"])
+        self.assertFalse(gen_def.visible)
+        gen_vis = ap.parse_args(["generate", "--kind", "image", "--prompt", "hi", "--out", "o.png", "--visible"])
+        self.assertTrue(gen_vis.visible)
+
+        node = shutil.which("node")
+        if not node:
+            return
+        bridge_js = os.path.join(REPO, "lab", "harnesses", "flow2api", "flow_bridge.js")
+        chk = subprocess.run([node, "--check", bridge_js], capture_output=True, text=True)
+        self.assertEqual(chk.returncode, 0, msg=chk.stderr)
+
+        with tempfile.TemporaryDirectory() as td:
+            app_dir = os.path.join(td, "mock-alf")
+            main_dir = os.path.join(app_dir, "src", "main")
+            os.makedirs(main_dir, exist_ok=True)
+            trace_file = os.path.join(td, "trace.json")
+
+            with open(os.path.join(main_dir, "settings.js"), "w", encoding="utf-8") as fp:
+                fp.write(
+                    "exports.getSettings = () => ({ flowLocalEnabled: true, flowHeadless: true, imageModel: 'gemini-3.1-flash-image', videoModel: 'omni-1.2-flash' });\n"
+                    "exports.getSecret = k => ({ flowLocalKey: 'sec-local-key', flowAdmin: 'sec-admin-pass', flowKey: '' }[k] || '');\n"
+                )
+            with open(os.path.join(main_dir, "providers.js"), "w", encoding="utf-8") as fp:
+                fp.write(
+                    "exports.safeError = (err, secrets=[]) => {\n"
+                    "  let s = String(err && err.message ? err.message : err);\n"
+                    "  for (const k of secrets) if (k) s = s.split(k).join('[redacted]');\n"
+                    "  return s;\n"
+                    "};\n"
+                )
+            with open(os.path.join(main_dir, "flowModels.js"), "w", encoding="utf-8") as fp:
+                fp.write(
+                    "exports.imageRequestModel = (m, aspect) => `${m}-${aspect === '9:16' ? 'portrait' : 'landscape'}`;\n"
+                    "exports.modelOptions = (list, kind) => list.filter(x => kind === 'video' ? x.id.includes('omni') : x.id.includes('image'));\n"
+                )
+            with open(os.path.join(main_dir, "flowBrowser.js"), "w", encoding="utf-8") as fp:
+                fp.write(
+                    "exports.hasProfile = () => true;\n"
+                )
+            with open(os.path.join(main_dir, "flowSetup.js"), "w", encoding="utf-8") as fp:
+                fp.write(
+                    "const fs = require('fs');\n"
+                    "const tracePath = process.env.TRACE_FILE;\n"
+                    "const record = (ev) => {\n"
+                    "  const arr = fs.existsSync(tracePath) ? JSON.parse(fs.readFileSync(tracePath, 'utf8')) : [];\n"
+                    "  arr.push(ev);\n"
+                    "  fs.writeFileSync(tracePath, JSON.stringify(arr));\n"
+                    "};\n"
+                    "const flowBrowser = require('./flowBrowser');\n"
+                    "let st = { state: 'installed', installed: true, accountReady: false, activeAccounts: 0, accounts: [] };\n"
+                    "exports.localFlowUrl = () => 'http://127.0.0.1:1';\n"
+                    "exports.status = () => st;\n"
+                    "exports.start = async () => {\n"
+                    "  record({ fn: 'start', hasProfile: flowBrowser.hasProfile('flow1') });\n"
+                    "  st = { ...st, state: 'running' };\n"
+                    "};\n"
+                    "exports.connectCli = async ({ headless, log }) => {\n"
+                    "  record({ fn: 'connectCli', headless });\n"
+                    "  if (typeof log === 'function') log('token=sec-local-key ready');\n"
+                    "  st = { state: 'running', installed: true, accountReady: true, activeAccounts: 1, accounts: [{ id: 1, enabled: true, connected: true, ready: true, credits: 1050, profileId: 'flow1', problem: '' }] };\n"
+                    "  return { ownFlow: true };\n"
+                    "};\n"
+                    "exports.check = async () => st;\n"
+                    "exports.checkAccounts = async () => { record({ fn: 'checkAccounts' }); return st; };\n"
+                    "exports.wakeFlow = async ({ log }) => { record({ fn: 'wakeFlow' }); if (typeof log === 'function') log('woke headless'); };\n"
+                    "exports.shutdown = () => { record({ fn: 'shutdown' }); st = { ...st, state: 'installed' }; };\n"
+                    "exports.stop = () => { record({ fn: 'stop' }); };\n"
+                )
+            with open(os.path.join(main_dir, "flow.js"), "w", encoding="utf-8") as fp:
+                fp.write(
+                    "const fs = require('fs');\n"
+                    "let tries = 0;\n"
+                    "exports.imageModel = aspect => aspect === '9:16' ? 'gemini-3.1-flash-image-portrait' : 'gemini-3.1-flash-image-landscape';\n"
+                    "exports.videoModel = () => 'omni-1.2-flash-6s-landscape';\n"
+                    "exports.clipSeconds = s => Math.round(s);\n"
+                    "exports.orientation = a => a === '9:16' ? 'portrait' : 'landscape';\n"
+                    "exports.listModels = async () => [{ id: 'omni-1.2-flash', name: 'Omni' }, { id: 'gemini-3.1-flash-image', name: 'Img' }];\n"
+                    "exports.generate = async ({ outFile }) => {\n"
+                    "  tries += 1;\n"
+                    "  if (tries === 1) throw new Error('page_not_ready: Flow studio is not ready');\n"
+                    "  fs.writeFileSync(outFile, Buffer.alloc(2048, 7));\n"
+                    "};\n"
+                )
+
+            runner = os.path.join(td, "run_bridge.js")
+            with open(runner, "w", encoding="utf-8") as fp:
+                fp.write(
+                    "const Module = require('module');\n"
+                    "const origLoad = Module._load;\n"
+                    "Module._load = function(request, parent, isMain) {\n"
+                    "  if (request === 'electron') {\n"
+                    "    return { app: { setPath: () => {}, on: () => {}, whenReady: () => Promise.resolve(), exit: code => process.exit(code) } };\n"
+                    "  }\n"
+                    "  return origLoad.apply(this, arguments);\n"
+                    "};\n"
+                    "require(process.env.BRIDGE_JS);\n"
+                )
+
+            def _invoke(cmd_obj):
+                if os.path.exists(trace_file):
+                    os.remove(trace_file)
+                cmd_p = os.path.join(td, "cmd.json")
+                res_p = os.path.join(td, "res.json")
+                with open(cmd_p, "w", encoding="utf-8") as fp:
+                    json.dump(cmd_obj, fp)
+                env = os.environ.copy()
+                env["REVA_APP"] = app_dir
+                env["FL_USER_DATA"] = td
+                env["TRACE_FILE"] = trace_file
+                env["BRIDGE_JS"] = bridge_js
+                p = subprocess.run(
+                    [node, runner, "--cmd-file", cmd_p, "--result-file", res_p],
+                    capture_output=True,
+                    text=True,
+                    env=env,
+                    timeout=20,
+                )
+                self.assertEqual(p.returncode, 0, msg=p.stdout + p.stderr)
+                with open(res_p, encoding="utf-8") as fp1, open(trace_file, encoding="utf-8") as fp2:
+                    return json.load(fp1), json.load(fp2)
+
+            res_acc, tr_acc = _invoke({"action": "accounts"})
+            self.assertTrue(res_acc["ok"])
+            self.assertTrue(res_acc["headless"])
+            self.assertEqual(res_acc["activeAccounts"], 1)
+            self.assertTrue(any(e.get("fn") == "connectCli" and e.get("headless") is True for e in tr_acc))
+            self.assertTrue(any(e.get("fn") == "shutdown" for e in tr_acc))
+            self.assertFalse(any("sec-local-key" in l for l in res_acc.get("logs", [])))
+
+            res_mod, tr_mod = _invoke({"action": "models", "kind": "video"})
+            self.assertTrue(res_mod["ok"])
+            self.assertEqual([m["id"] for m in res_mod["models"]], ["omni-1.2-flash"])
+            self.assertTrue(any(e.get("fn") == "start" and e.get("hasProfile") is False for e in tr_mod))
+            self.assertTrue(any(e.get("fn") == "shutdown" for e in tr_mod))
+
+            out_img = os.path.join(td, "out_retry.png")
+            res_gen, tr_gen = _invoke({"action": "generate", "kind": "image", "prompt": "Test valve", "outFile": out_img, "retryWaitMs": 10})
+            self.assertTrue(res_gen["ok"])
+            self.assertTrue(os.path.isfile(out_img))
+            self.assertEqual([e.get("fn") for e in tr_gen], ["connectCli", "wakeFlow", "shutdown"])
+
+    def test_19_whisper_cli_and_mixed_media_compose(self):
+        """Verify local whisper-cli discovery/JSON parser, npm JS lib staging, and reva_compose footage+image+doc pipeline."""
+        import importlib.util
+        from unittest.mock import patch
+        from PIL import Image, ImageDraw
+        import transcribe
+        import lab_engine
+
+        # 1. whisper-cli parser & auto-backend integration (mocked runner, isolated temp audio/model)
+        with tempfile.TemporaryDirectory() as wtmp:
+            fake_cli = os.path.join(wtmp, "whisper-cli.exe")
+            fake_mdl = os.path.join(wtmp, "ggml-small.bin")
+            fake_aud = os.path.join(wtmp, "sample.mp3")
+            with open(fake_cli, "wb") as fp:
+                fp.write(b"MZ")
+            with open(fake_mdl, "wb") as fp:
+                fp.write(b"\0" * 1_100_000)
+            with open(fake_aud, "wb") as fp:
+                fp.write(b"ID3")
+
+            old_cli = os.environ.get("REVA_WHISPER_CLI")
+            old_mdl = os.environ.get("REVA_WHISPER_MODEL")
+            os.environ["REVA_WHISPER_CLI"] = fake_cli
+            os.environ["REVA_WHISPER_MODEL"] = fake_mdl
+            try:
+                avail = transcribe.detect_backends()
+                self.assertTrue(avail["whisper-cli"])
+                self.assertIn("whisper-cli", transcribe.ready_backend_names(avail))
+
+                def _fake_run(cmd, cwd=None):
+                    self.assertIn("-oj", cmd)
+                    self.assertIn("-sns", cmd)
+                    of_idx = cmd.index("-of")
+                    jout = cmd[of_idx + 1] + ".json"
+                    with open(jout, "w", encoding="utf-8") as fp:
+                        json.dump({
+                            "result": {"language": "id"},
+                            "transcription": [
+                                {"offsets": {"from": 0, "to": 600}, "text": "[BLANK_AUDIO]"},
+                                {"offsets": {"from": 600, "to": 2500}, "text": " Tekanan katup hidrolik meningkat."},
+                            ],
+                        }, fp)
+                    return subprocess.CompletedProcess(cmd, 0, "", "")
+
+                with patch.object(C, "run_cmd", side_effect=_fake_run):
+                    cues, det_lang = transcribe._run_whisper_cli(fake_aud)
+                self.assertEqual(det_lang, "id")
+                self.assertEqual(len(cues), 1)
+                self.assertEqual(cues[0]["text"], "Tekanan katup hidrolik meningkat.")
+                self.assertAlmostEqual(cues[0]["start"], 0.6, places=2)
+            finally:
+                if old_cli is None:
+                    os.environ.pop("REVA_WHISPER_CLI", None)
+                else:
+                    os.environ["REVA_WHISPER_CLI"] = old_cli
+                if old_mdl is None:
+                    os.environ.pop("REVA_WHISPER_MODEL", None)
+                else:
+                    os.environ["REVA_WHISPER_MODEL"] = old_mdl
+
+        # 2. Mixed-media compositor: real footage + still photo + inline document card + scanned doc + audio + run-bench
+        rc_path = os.path.join(REPO, "lab", "kit", "reva_compose.py")
+        spec = importlib.util.spec_from_file_location("reva_compose_mod", rc_path)
+        reva_compose = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(reva_compose)
+
+        with tempfile.TemporaryDirectory() as ctmp:
+            photo = os.path.join(ctmp, "photo.png")
+            im = Image.new("RGB", (640, 360), (210, 220, 230))
+            ImageDraw.Draw(im).rectangle([120, 60, 520, 300], fill=(45, 95, 160))
+            im.save(photo)
+
+            scan_doc = os.path.join(ctmp, "scan_doc.png")
+            dim = Image.new("RGB", (800, 500), (250, 248, 242))
+            dd = ImageDraw.Draw(dim)
+            dd.rectangle([40, 40, 760, 460], outline=(60, 60, 70), width=4)
+            dd.rectangle([100, 160, 700, 210], fill=(225, 225, 225))
+            dim.save(scan_doc)
+
+            bed_wav = os.path.join(ctmp, "bed.wav")
+            ff = reva_compose.find_ffmpeg()
+            subprocess.run([ff, "-hide_banner", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=220:sample_rate=48000:duration=6", bed_wav], check=True)
+
+            out_mp4 = os.path.join(ctmp, "mixed.mp4")
+            tl = {
+                "width": 640,
+                "height": 360,
+                "fps": 24,
+                "shots": [
+                    {"type": "video", "src": self.wide_mp4, "trim_start": 0.0, "dur": 1.6, "fit": "card", "caption": "Real footage shot"},
+                    {"type": "image", "src": photo, "dur": 1.5, "fit": "card", "tilt_deg": -2.5, "zoom_from": 1.0, "zoom_to": 1.08, "transition": "fade", "trans_dur": 0.25},
+                    {
+                        "type": "document",
+                        "kicker": "Clause 25.3",
+                        "title": "Seismic Hook Spec",
+                        "excerpt": "Hooks require 135-degree bend extensions inside the confined core.",
+                        "source": "SNI 2847",
+                        "highlight_text": "135-degree bend extensions",
+                        "dur": 1.6,
+                        "transition": "wipeleft",
+                        "trans_dur": 0.25,
+                    },
+                    {"type": "document", "src": scan_doc, "dur": 1.4, "highlight_box": [0.15, 0.35, 0.7, 0.1], "transition": "cut"},
+                ],
+                "audio": {"bed": bed_wav, "bed_gain": 0.25, "loudnorm": True},
+            }
+            comp_res = reva_compose.compose(tl, out_mp4, base_dir=ctmp, stills=[0.5, 2.5, 4.5])
+            self.assertTrue(os.path.isfile(out_mp4))
+            self.assertEqual(len(comp_res["stills"]), 3)
+            meta = C.probe_media(out_mp4)
+            self.assertEqual((meta["width"], meta["height"]), (640, 360))
+            self.assertTrue(meta["has_audio"])
+
+        # 3. `ffmpeg-compositor` now supports `reva-code run-bench` + npm bundle staging
+        run_cli(REVA_CODE_PY, self.ws, "scrape", "comp-study", self.wide_mp4, lab_dir=self.lab_dir)
+        run_cli(REVA_CODE_PY, self.ws, "add", "comp-study", "mixed-seq", "--from", "0", "--to", "3", lab_dir=self.lab_dir)
+        rb_comp = run_cli(
+            REVA_CODE_PY, self.ws, "run-bench", "comp-study", "mixed-seq",
+            "--tool", "ffmpeg-compositor", "--at", "0.4,1.2", "--ref-at", "0.5,2.5",
+            lab_dir=self.lab_dir,
+        )
+        self.assertIn("composed starter plate", rb_comp.stdout + rb_comp.stderr)
+        tech_comp = os.path.join(self.ws, "comp-study", "mixed-seq")
+        self.assertTrue(os.path.isfile(os.path.join(tech_comp, "compare_ffmpeg-compositor.jpg")))
+        self.assertTrue(os.path.isfile(os.path.join(tech_comp, "bench", "ffmpeg-compositor", "reva_compose.py")))
+        self.assertTrue(lab_engine._find_three_js())
+
+    def test_20_motion_track_pdf_and_rembg_cutout(self):
+        """Verify OpenCV optical-flow anchor tracking, tracked character overlay, PyMuPDF document ingestion, and rembg availability."""
+        import importlib.util
+        import numpy as np
+        import pymupdf
+        from PIL import Image, ImageDraw
+
+        rt_path = os.path.join(REPO, "lab", "kit", "reva_track.py")
+        spec_t = importlib.util.spec_from_file_location("reva_track_mod20", rt_path)
+        reva_track = importlib.util.module_from_spec(spec_t)
+        spec_t.loader.exec_module(reva_track)
+
+        rc_path = os.path.join(REPO, "lab", "kit", "reva_compose.py")
+        spec_c = importlib.util.spec_from_file_location("reva_compose_mod20", rc_path)
+        reva_compose = importlib.util.module_from_spec(spec_c)
+        spec_c.loader.exec_module(reva_compose)
+
+        # 1. Cross-interpreter rembg availability check (Python 3.13)
+        self.assertTrue(reva_track.find_rembg_python())
+
+        with tempfile.TemporaryDirectory() as td:
+            # 2. Build textured panning scene where features drift right by +4px/frame
+            pan_mp4 = os.path.join(td, "pan_scene.mp4")
+            ff = reva_track.find_ffmpeg()
+            W, H = 480, 270
+            nframes = 18
+            cmd = [
+                ff, "-hide_banner", "-v", "error", "-y",
+                "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", "24", "-i", "-",
+                "-c:v", "libx264", "-pix_fmt", "yuv420p", "-an", pan_mp4,
+            ]
+            proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            for i in range(nframes):
+                dx = i * 4
+                img = Image.new("RGB", (W, H), (210, 214, 220))
+                d = ImageDraw.Draw(img)
+                # Rich checkerboard / floor tiles shifting by dx
+                for gx in range(-40, W + 40, 28):
+                    for gy in range(40, H - 20, 28):
+                        col = (120, 130, 145) if ((gx // 28 + gy // 28) % 2 == 0) else (175, 182, 190)
+                        d.rectangle([gx + dx, gy, gx + dx + 22, gy + 22], fill=col)
+                d.rectangle([140 + dx, 150, 172 + dx, 182], fill=(200, 40, 50))
+                arr = np.array(img)[:, :, ::-1]
+                proc.stdin.write(arr.tobytes())
+            proc.stdin.close()
+            self.assertEqual(proc.wait(timeout=30), 0)
+
+            tdata = reva_track.track(pan_mp4, anchor_norm=(156 / W, 166 / H), out_json=os.path.join(td, "track.json"))
+            self.assertEqual(tdata["frame_count"], nframes)
+            shift_x = tdata["frames"][-1]["x"] - tdata["frames"][0]["x"]
+            self.assertGreater(shift_x, 45.0, msg=f"expected tracker to follow +68px rightward pan, got dx={shift_x}")
+
+            # 3. Transparent character sprite placed onto moving footage + PyMuPDF multi-page PDF document shot
+            char_png = os.path.join(td, "char_rgba.png")
+            cim = Image.new("RGBA", (120, 180), (0, 0, 0, 0))
+            cd = ImageDraw.Draw(cim)
+            cd.ellipse([36, 12, 84, 60], fill=(35, 95, 200, 255))
+            cd.rectangle([42, 62, 78, 130], fill=(35, 95, 200, 255))
+            cd.line([(48, 130), (42, 174)], fill=(20, 40, 70, 255), width=8)
+            cd.line([(72, 130), (78, 174)], fill=(20, 40, 70, 255), width=8)
+            cim.save(char_png)
+
+            pdf_path = os.path.join(td, "spec.pdf")
+            doc = pymupdf.open()
+            pg = doc.new_page(width=595, height=420)
+            pg.insert_text((48, 80), "SNI 2847 Clause 25.3 - Minimum 135-deg Hook Extension", fontsize=18)
+            doc.save(pdf_path)
+            doc.close()
+
+            out_comp = os.path.join(td, "tracked_plus_pdf.mp4")
+            comp = reva_compose.compose(
+                {
+                    "width": 640,
+                    "height": 360,
+                    "fps": 24,
+                    "shots": [
+                        {
+                            "type": "video",
+                            "src": pan_mp4,
+                            "dur": 0.75,
+                            "overlay": {"src": char_png, "at": [156 / W, 166 / H], "scale": 0.42, "shadow": True},
+                        },
+                        {
+                            "type": "document",
+                            "src": pdf_path,
+                            "page": 1,
+                            "dur": 1.2,
+                            "highlight_box": [0.15, 0.25, 0.65, 0.1],
+                            "transition": "fade",
+                            "trans_dur": 0.2,
+                        },
+                    ],
+                },
+                out_comp,
+                base_dir=td,
+                stills=[0.2, 1.2],
+            )
+            self.assertTrue(os.path.isfile(out_comp))
+            self.assertEqual(len(comp["stills"]), 2)
+            meta = C.probe_media(out_comp)
+            self.assertEqual((meta["width"], meta["height"]), (640, 360))
+
 
 if __name__ == "__main__":
     unittest.main()

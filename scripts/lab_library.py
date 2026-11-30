@@ -14,7 +14,19 @@ except ImportError:
 
 _CODE_EXTS = (".py", ".js", ".jsx", ".tsx", ".html", ".css")
 _SKIP_DIRS = {"__pycache__", "_manim_media", "node_modules", ".git"}
-_SKIP_SNAPSHOT_FILES = {"three.min.js", "threejs_schematic.js", "manim_schematic.py", "bench.json", "pattern.json", "out.mp4"}
+_SKIP_SNAPSHOT_FILES = {
+    "three.min.js",
+    "threejs_schematic.js",
+    "threejs_canvas.js",
+    "threejs_pbr_materials.js",
+    "reva_motion.js",
+    "reva_flow.py",
+    "flow_bridge.js",
+    "manim_schematic.py",
+    "bench.json",
+    "pattern.json",
+    "out.mp4",
+}
 
 
 def _read_json(path):

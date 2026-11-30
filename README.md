@@ -4,8 +4,8 @@ An **Engineering Lab** and video reverse-engineering toolkit for Kiro Crew, Code
 
 | Tool / Skill | Purpose | Target |
 |---|---|---|
-| **[`reva-lab`](skills/reva-lab/SKILL.md)** (`reva_lab.py` / `reva-lab.cmd`) | **Engineering Lab** — probe available engines (`11`), inspect shared `lab/kit/`, search & reuse structured-code patterns (`lab/patterns/`) | `lab/engines.json`, `lab/kit/` & `lab/library.json` |
-| **[`cozy-3d-explainer`](skills/cozy-3d-explainer/SKILL.md)** | **General 3D Explainer Style** — topic-agnostic Cozy Blender-Matte + 16-tap GTAO + silhouette ink + Fresnel cutaways + HUD guide | Any `threejs-webgl` scene (`RevaCanvas` + `RevaPBR`) |
+| **[`reva-lab`](skills/reva-lab/SKILL.md)** (`reva_lab.py` / `reva-lab.cmd`) | **Engineering Lab & Studio** — probe engines, inspect `lab/kit/` (`reva_render.py`, `reva_sfx.py`, `reva_motion.js`), manage `studio/styles/` blueprints, search & reuse patterns | `lab/engines.json`, `lab/kit/`, `studio/` & `lab/library.json` |
+| **[`cozy-3d-explainer`](skills/cozy-3d-explainer/SKILL.md)** | **Simple-Realistic 3D Explainer Style** — the one measured style (calibrated daylight, Contact AO, zero cartoon ink) driven by `studio/DIRECTOR.md`; reference videos are calibration tests, the goal is the style on any topic | Any `threejs-webgl` scene (`RevaCanvas` + `RevaMotion` + `RevaPBR`) |
 | **[`reva-browse`](skills/reva-browse/SKILL.md)** (`reva.py research browse\|shop`) | **Web Browse & Ingredient Sourcer** — headless Edge/Chrome JS DOM + screenshot capture and 6-aisle external asset shop (`docs`, `images`, `footage`, `audio`, `models3d`, `data`) | `research/assets/` & `research/brief.{json,md}` |
 | **[`reva-code`](skills/reva-code/SKILL.md)** (`reva_code.py` / `reva-code.cmd`) | **Pure coding skills** — `--grid` px rulers, 5 fps motion strips, hex palettes, stereo L-R SFX, test-bench bake-offs (`bench`, `compare --tool`, `verdict`), `verify --promote`, Branch 1 export | [`Exeloxylade/video-making-skills`](https://github.com/Exeloxylade/video-making-skills) (Branch 1) |
 | **[`reva-style`](skills/reva-style/SKILL.md)** (`reva_style.py` / `reva-style.cmd`) | **Prompt-style cloning** — cut cadence, still-vs-moving ratio, WPM, palette, 8 golden beats, `<id>.style.json` scaffold, local dry-run `check`, CLI delivery & promotion | `Automated-Lunch-Free` CLI (`styles/<id>/`) |
@@ -37,14 +37,21 @@ python reva.py research complete my-study --what "..." --domain "..." --implicat
 python reva.py audit my-study <technique> --show
 ```
 
-### Engineering Lab (`reva-lab`)
+### Engineering Lab & Studio (`reva-lab` + `studio/`)
 ```cmd
 python reva_lab.py engines
 python reva_lab.py kit
+python reva_lab.py styles list
+python reva_lab.py styles init my-style --from-study my-study
 python reva_lab.py library search "stirrup"
 python reva_lab.py library code sni-stirrup-135-cutaway
 python reva_lab.py recommend my-study --tags "animated-map,route"
 python reva_lab.py register my-engine --name "My Engine" --kind code-3d --strengths "pbr-3d,physics" --bin my-engine
+python lab/kit/reva_render.py still path/to/scene --at 0,1.5 --q "style=simple-realistic"
+python lab/kit/reva_render.py readcheck path/to/scene
+python lab/kit/reva_flow.py status
+python lab/kit/reva_flow.py models --kind video
+python lab/kit/reva_flow.py generate --kind image --aspect 9:16 --prompt "..." --out frame.png
 ```
 
 ### Pure Coding & Test-Bench Bake-Off (`reva-code`)
@@ -74,13 +81,15 @@ python reva_style.py deliver my-study --promote
 | File | Job |
 |---|---|
 | [`SKILL.md`](SKILL.md) | Router directing to [`skills/reva-lab/SKILL.md`](skills/reva-lab/SKILL.md), [`skills/cozy-3d-explainer/SKILL.md`](skills/cozy-3d-explainer/SKILL.md), [`skills/reva-code/SKILL.md`](skills/reva-code/SKILL.md), and [`skills/reva-style/SKILL.md`](skills/reva-style/SKILL.md) |
-| [`reva_lab.py`](reva_lab.py) / [`reva-lab.cmd`](reva-lab.cmd) | Engineering Lab CLI (`engines`, `register`, `harnesses`, `recommend`, `library`, `promote`, `promote-style`, `sync-app`) |
+| [`reva_lab.py`](reva_lab.py) / [`reva-lab.cmd`](reva-lab.cmd) | Engineering Lab & Studio CLI (`engines`, `register`, `harnesses`, `recommend`, `library`, `kit`, `styles`, `promote`, `promote-style`, `sync-app`) |
 | [`reva_code.py`](reva_code.py) / [`reva-code.cmd`](reva-code.cmd) | Pure coding & test-bench CLI (`add`, `bench`, `reuse`, `stills --grid`, `colors`, `sound`, `compare --tool`, `verdict`, `verify --promote`, `skill`) |
 | [`reva_style.py`](reva_style.py) / [`reva-style.cmd`](reva-style.cmd) | Prompt-style cloning CLI (`scrape`, `beats`, `scaffold`, local dry-run `check`, `deliver`) |
 | [`reva.py`](reva.py) / [`reva.cmd`](reva.cmd) | Unified thin router (`reva lab ...` / `reva code ...` / `reva style ...` + top-level shortcuts) |
-| [`lab/engines.json`](lab/engines.json) | Extensible declarative registry of code-callable render/AI engines |
+| [`studio/`](studio/DIRECTOR.md) | Studio directing guide (`DIRECTOR.md`), page/QA contract (`TECHNIQUE.md`), style fork rules (`MY-STYLES.md`), and the one measured style (`studio/styles/simple-realistic/STYLE.md`) |
+| [`lab/kit/`](lab/kit) | Zero-dependency shared modules: `threejs_canvas.js` (WebGL renderer), `reva_motion.js`, `threejs_pbr_materials.js`, `threejs_schematic.js`, `reva_render.py` (CDP runner), `reva_sfx.py` (48kHz foley), `reva_flow.py` (code-only Flow2API client), `web_capture.py` |
+| [`lab/engines.json`](lab/engines.json) | Extensible declarative registry of code-callable render/AI engines (including `flow2api`) |
 | [`lab/library.json`](lab/library.json) | Cross-study Reusable Pattern Library seeded with proven patterns |
-| [`lab/harnesses/`](lab/harnesses) | Minimal starter test-bench harnesses (`ffmpeg-probe`, `hyperframes-2d`, `threejs-webgl`, `blender-bpy`, `automated-lunch-free`) |
+| [`lab/harnesses/`](lab/harnesses) | Minimal starter test-bench harnesses (`ffmpeg-probe`, `hyperframes-2d`, `threejs-webgl`, `blender-bpy`, `automated-lunch-free`, `flow2api`) |
 | [`scripts/_common.py`](scripts/_common.py) | FFmpeg/ffprobe lookup, workspace/lab/Branch-1 discovery, cut detection, rolling VTT/SRT parser, Pillow palette & badges |
 | [`scripts/transcribe.py`](scripts/transcribe.py) | Step 1 Brain: `ref/audio.mp3` extraction, `.srt`/`.vtt`/`.json`/`.txt` import, optional STT backends (`faster-whisper`, `whisper`, `gemini`, `groq`, `openai`) |
 | [`scripts/research.py`](scripts/research.py) | Step 2 Brain: transcript claim extraction, multi-provider web search (`Wikipedia`/`OpenAlex`/`DDG`), Wikimedia image lookup, `fetch` page cache, `mechanism`/`specs`/visual-anatomy logging & evidence gate (`research/brief.{json,md}`) |
