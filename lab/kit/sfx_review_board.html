@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>REVA SFX Speed Review Board (28 Ear-Approved Sounds)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f8fafc; color: #0f172a; padding: 20px; max-width: 1120px; margin: 0 auto;
+  }
+  header {
+    position: sticky; top: 0; z-index: 10; background: #ffffff;
+    border: 2px solid #0f172a; border-radius: 14px; padding: 14px 18px;
+    margin-bottom: 18px; box-shadow: 0 6px 20px rgba(15,23,42,0.08);
+  }
+  .top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  h1 { font-size: 20px; font-weight: 800; }
+  .stats { display: flex; gap: 10px; font-size: 13px; font-weight: 700; }
+  .pill { padding: 4px 10px; border-radius: 999px; border: 1.5px solid #cbd5e1; background: #f1f5f9; }
+  .pill.good { background: #dcfce7; border-color: #16a34a; color: #166534; }
+  .pill.bad { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+  .pill.todo { background: #fef9c3; border-color: #ca8a04; color: #854d0e; }
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center;
+  }
+  button {
+    cursor: pointer; border: 2px solid #0f172a; border-radius: 9px;
+    padding: 7px 13px; font-weight: 700; font-size: 13px; background: #fff; color: #0f172a;
+    transition: transform 0.08s, background 0.1s;
+  }
+  button:hover { transform: translateY(-1px); background: #f1f5f9; }
+  button.primary { background: #0f172a; color: #fff; }
+  button.primary:hover { background: #1e293b; }
+  button.good-btn { background: #22c55e; color: #fff; border-color: #15803d; }
+  button.bad-btn { background: #ef4444; color: #fff; border-color: #b91c1c; }
+  button.active-filter { background: #2563eb; color: #fff; border-color: #1d4ed8; }
+  .keys {
+    margin-top: 10px; font-size: 12.5px; color: #475569;
+    display: flex; flex-wrap: wrap; gap: 14px;
+  }
+  kbd {
+    background: #e2e8f0; border: 1px solid #94a3b8; border-radius: 5px;
+    padding: 1px 6px; font-family: monospace; font-weight: 700; color: #0f172a;
+  }
+  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
+  .card {
+    background: #fff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 12px 14px;
+    display: flex; flex-direction: column; gap: 8px; transition: border-color 0.12s, box-shadow 0.12s;
+  }
+  .card.selected { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.22); }
+  .card.v-good { border-color: #16a34a; background: #f0fdf4; }
+  .card.v-bad { border-color: #dc2626; background: #fef2f2; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .name { font-weight: 800; font-size: 15px; font-family: ui-monospace, monospace; }
+  .meta { font-size: 12px; color: #475569; }
+  .usage { font-size: 12.5px; color: #334155; line-height: 1.35; min-height: 32px; }
+  .actions { display: flex; gap: 6px; align-items: center; }
+  .actions button { flex: 1; padding: 6px 8px; font-size: 12.5px; }
+  .note-in {
+    width: 100%; border: 1.5px solid #cbd5e1; border-radius: 7px; padding: 5px 8px;
+    font-size: 12px; background: #fff;
+  }
+  .toast {
+    position: fixed; bottom: 22px; right: 22px; background: #0f172a; color: #fff;
+    padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 13px;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s;
+  }
+  .toast.show { opacity: 1; }
+  textarea#exportBox {
+    width: 100%; margin-top: 16px; min-height: 120px; border: 2px solid #0f172a;
+    border-radius: 10px; padding: 10px; font-family: ui-monospace, monospace; font-size: 12.5px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top-row">
+    <h1>REVA SFX Speed Review Board (<span id="totalCnt">33</span> Sounds)</h1>
+    <div class="stats">
+      <span class="pill good">GOOD: <span id="goodCnt">0</span></span>
+      <span class="pill bad">BAD: <span id="badCnt">0</span></span>
+      <span class="pill todo">LEFT: <span id="todoCnt">0</span></span>
+    </div>
+  </div>
+  <div class="controls">
+    <button class="primary" id="btnStart">▶ Start Unreviewed</button>
+    <button id="btnMode">Source: BAKED (scee-pro-v1)</button>
+    <button id="btnAuto">Auto-Next: ON</button>
+    <button class="good-btn" id="btnCopy">📋 Copy Report for Antigravity</button>
+    <span style="margin-left:auto; display:flex; gap:6px; flex-wrap:wrap;" id="filters">
+      <button data-f="all" class="active-filter">All</button>
+      <button data-f="todo">Unreviewed</button>
+      <button data-f="good">Good</button>
+      <button data-f="bad">Bad</button>
+    </span>
+  </div>
+  <div class="keys">
+    <span><kbd>Space</kbd> / <kbd>R</kbd> Play</span>
+    <span><kbd>G</kbd> Good + Next</span>
+    <span><kbd>B</kbd> Bad + Next</span>
+    <span><kbd>←</kbd> / <kbd>→</kbd> Prev / Next</span>
+    <span><kbd>T</kbd> Toggle Baked vs Raw</span>
+  </div>
+</header>
+
+<div class="list" id="list"></div>
+
+<textarea id="exportBox" readonly placeholder="Your review summary updates live here — click 'Copy Report for Antigravity' and paste it back in chat!"></textarea>
+<div class="toast" id="toast">Copied! Paste into chat.</div>
+
+<script>
+const SAMPLES = [
+  {
+    "id": "mouse_click",
+    "file": "mouse_click.wav",
+    "cat": "docs_ui",
+    "dur": 0.164,
+    "usage": "Crisp real mouse click (calendar / UI click)"
+  },
+  {
+    "id": "ui_click",
+    "file": "ui_click.wav",
+    "cat": "docs_ui",
+    "dur": 0.194,
+    "usage": "Minimal dry UI click (data tick / counter)"
+  },
+  {
+    "id": "keyboard",
+    "file": "keyboard.wav",
+    "cat": "docs_ui",
+    "dur": 1.454,
+    "usage": "Real mechanical keyboard burst (FRED search / terminal)"
+  },
+  {
+    "id": "paper_rustle",
+    "file": "paper_rustle.wav",
+    "cat": "docs_ui",
+    "dur": 0.4,
+    "usage": "Real tactile paper drop / handling on cutting mat"
+  },
+  {
+    "id": "paper_swipe",
+    "file": "paper_swipe.wav",
+    "cat": "docs_ui",
+    "dur": 0.4,
+    "usage": "Crisp page flip / paper tear swipe"
+  },
+  {
+    "id": "camera_shutter",
+    "file": "camera_shutter.wav",
+    "cat": "docs_ui",
+    "dur": 0.123,
+    "usage": "Clean SLR camera shutter snap (photo / evidence)"
+  },
+  {
+    "id": "camera_snap",
+    "file": "camera_snap.wav",
+    "cat": "docs_ui",
+    "dur": 0.4,
+    "usage": "Classic DSLR shutter + wind (archival flash)"
+  },
+  {
+    "id": "cash_chime",
+    "file": "cash_chime.wav",
+    "cat": "finance",
+    "dur": 0.339,
+    "usage": "Crisp short cash register cha-ching"
+  },
+  {
+    "id": "money_counter",
+    "file": "money_counter.wav",
+    "cat": "finance",
+    "dur": 1.774,
+    "usage": "Real high-speed bill-counting machine ($1.33T / +$1B)"
+  },
+  {
+    "id": "coin_clink",
+    "file": "coin_clink.wav",
+    "cat": "finance",
+    "dur": 0.45,
+    "usage": "Bright metallic coin clink"
+  },
+  {
+    "id": "apple_pay",
+    "file": "apple_pay.wav",
+    "cat": "finance",
+    "dur": 0.45,
+    "usage": "Clean modern digital payment double-ping"
+  },
+  {
+    "id": "whoosh_light",
+    "file": "whoosh_light.wav",
+    "cat": "transition",
+    "dur": 0.45,
+    "usage": "Tight airy whip-pan / card flick"
+  },
+  {
+    "id": "whoosh_deep",
+    "file": "whoosh_deep.wav",
+    "cat": "transition",
+    "dur": 0.45,
+    "usage": "Smooth cinematic crimson slash transition"
+  },
+  {
+    "id": "whoosh_sweep",
+    "file": "whoosh_sweep.wav",
+    "cat": "transition",
+    "dur": 0.45,
+    "usage": "Modern sleek cinema sweep"
+  },
+  {
+    "id": "swish",
+    "file": "swish.wav",
+    "cat": "transition",
+    "dur": 0.302,
+    "usage": "Fast nimble arrow / highlight swish"
+  },
+  {
+    "id": "tension_riser",
+    "file": "tension_riser.wav",
+    "cat": "tension",
+    "dur": 0.915,
+    "usage": "Dark ColdFusion build riser (5.1% Trap buildup)"
+  },
+  {
+    "id": "cinema_boom",
+    "file": "cinema_boom.wav",
+    "cat": "impact",
+    "dur": 0.6,
+    "usage": "Deep dark obsidian chapter / stat impact"
+  },
+  {
+    "id": "clock_ticking",
+    "file": "clock_ticking.wav",
+    "cat": "tension",
+    "dur": 2.751,
+    "usage": "Moody mechanical clock ticks (Impossible Bind)"
+  },
+  {
+    "id": "glass_crack",
+    "file": "glass_crack.wav",
+    "cat": "impact",
+    "dur": 0.6,
+    "usage": "Sharp glass/ceiling break (5.1% ceiling / tear)"
+  },
+  {
+    "id": "heavy_lever",
+    "file": "heavy_lever.wav",
+    "cat": "mech",
+    "dur": 0.5,
+    "usage": "Heavy stone/vault mechanical shift (Fed rate lever)"
+  },
+  {
+    "id": "pop_clean",
+    "file": "pop_clean.wav",
+    "cat": "comedy",
+    "dur": 0.247,
+    "usage": "Bouncy friendly pop (bars / badges / icons)"
+  },
+  {
+    "id": "bubble_pop",
+    "file": "bubble_pop.wav",
+    "cat": "comedy",
+    "dur": 0.233,
+    "usage": "Crisp playful bubble pop"
+  },
+  {
+    "id": "anvil_drop",
+    "file": "anvil_drop.wav",
+    "cat": "comedy",
+    "dur": 0.35,
+    "usage": "Heavy comic metal slam (mortgage bill onto Dave)"
+  },
+  {
+    "id": "crickets",
+    "file": "crickets.wav",
+    "cat": "comedy",
+    "dur": 2.45,
+    "usage": "Dry comedic crickets (Dave's empty wallet + moth)"
+  },
+  {
+    "id": "bell_ding",
+    "file": "bell_ding.wav",
+    "cat": "ui",
+    "dur": 0.175,
+    "usage": "Crisp classic emphasis ding"
+  },
+  {
+    "id": "marker_scribble",
+    "file": "marker_scribble.wav",
+    "cat": "docs_ui",
+    "dur": 0.778,
+    "usage": "Natural whiteboard marker scribble stroke (handwritten charts/labels; full natural tail)"
+  },
+  {
+    "id": "comic_boing",
+    "file": "comic_boing.wav",
+    "cat": "comedy",
+    "dur": 0.826,
+    "usage": "Classic cartoon spring boing (full natural bounce; use SPARINGLY on true bounce/rebound punchlines only)"
+  },
+  {
+    "id": "comic_fart",
+    "file": "comic_fart.wav",
+    "cat": "comedy",
+    "dur": 0.591,
+    "usage": "Dry short comedic cartoon deflation/fart (full natural envelope; use SPARINGLY on deadpan bubble-pop/crash gags only)"
+  }
+];
+const STORE_KEY = "reva_sfx_review_v2";
+const DEFAULT_VERDICTS = {};
+
+let state = { verdicts: { ...DEFAULT_VERDICTS }, notes: {} };
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+  if (saved && saved.verdicts) {
+    state.verdicts = { ...DEFAULT_VERDICTS, ...saved.verdicts };
+    state.notes = saved.notes || {};
+  }
+} catch (_) {}
+
+let useRaw = false;
+let autoNext = true;
+let filterMode = "all";
+let selectedId = SAMPLES[0].id;
+let activeAudio = null;
+
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (_) {}
+}
+
+function visibleSamples() {
+  return SAMPLES.filter(s => {
+    const v = state.verdicts[s.id] || "";
+    if (filterMode === "todo") return !v;
+    if (filterMode === "good") return v === "good";
+    if (filterMode === "bad") return v === "bad";
+    return true;
+  });
+}
+
+function playSample(id) {
+  const s = SAMPLES.find(x => x.id === id);
+  if (!s) return;
+  selectedId = id;
+  if (activeAudio) { activeAudio.pause(); activeAudio.currentTime = 0; }
+  const src = (useRaw ? "sfx_vault/raw/" : "sfx_vault/") + s.file;
+  activeAudio = new Audio(src);
+  activeAudio.play().catch(err => console.error("Play failed:", src, err));
+  render();
+  const card = document.querySelector(`[data-id="${id}"]`);
+  if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function mark(id, verdict) {
+  if (state.verdicts[id] === verdict) delete state.verdicts[id];
+  else state.verdicts[id] = verdict;
+  saveState();
+  render();
+  if (autoNext && state.verdicts[id]) {
+    const vis = visibleSamples();
+    let idx = vis.findIndex(x => x.id === id);
+    let next = vis[idx + 1] || SAMPLES.find(x => !state.verdicts[x.id]);
+    if (next) setTimeout(() => playSample(next.id), 120);
+  }
+}
+
+function step(delta) {
+  const vis = visibleSamples();
+  if (!vis.length) return;
+  let idx = vis.findIndex(x => x.id === selectedId);
+  if (idx < 0) idx = 0;
+  else idx = (idx + delta + vis.length) % vis.length;
+  playSample(vis[idx].id);
+}
+
+function buildReport() {
+  const good = SAMPLES.filter(s => state.verdicts[s.id] === "good").map(s => s.id);
+  const bad = SAMPLES.filter(s => state.verdicts[s.id] === "bad").map(s => s.id);
+  const todo = SAMPLES.filter(s => !state.verdicts[s.id]).map(s => s.id);
+  const notes = Object.entries(state.notes).filter(([_, v]) => v && v.trim()).map(([k, v]) => `  - ${k}: ${v.trim()}`);
+  let out = `SFX REVIEW (${good.length} GOOD / ${bad.length} BAD / ${todo.length} UNREVIEWED)\n`;
+  out += `GOOD: ${good.join(", ") || "(none)"}\n`;
+  out += `BAD: ${bad.join(", ") || "(none)"}\n`;
+  if (todo.length) out += `UNREVIEWED: ${todo.join(", ")}\n`;
+  if (notes.length) out += `NOTES:\n${notes.join("\n")}\n`;
+  return out;
+}
+
+function render() {
+  const goodCnt = SAMPLES.filter(s => state.verdicts[s.id] === "good").length;
+  const badCnt = SAMPLES.filter(s => state.verdicts[s.id] === "bad").length;
+  document.getElementById("totalCnt").textContent = SAMPLES.length;
+  document.getElementById("goodCnt").textContent = goodCnt;
+  document.getElementById("badCnt").textContent = badCnt;
+  document.getElementById("todoCnt").textContent = SAMPLES.length - goodCnt - badCnt;
+
+  const list = document.getElementById("list");
+  const vis = visibleSamples();
+  list.innerHTML = vis.map((s, i) => {
+    const v = state.verdicts[s.id] || "";
+    const note = (state.notes[s.id] || "").replace(/"/g, "&quot;");
+    const cls = ["card", s.id === selectedId ? "selected" : "", v ? "v-" + v : ""].join(" ");
+    return `<div class="${cls}" data-id="${s.id}">
+      <div class="card-head">
+        <span class="name">#${SAMPLES.indexOf(s) + 1} ${s.id}</span>
+        <span class="meta">${s.cat} · ${s.dur}s</span>
+      </div>
+      <div class="usage">${s.usage}</div>
+      <div class="actions">
+        <button onclick="playSample('${s.id}')">▶ Play</button>
+        <button class="${v === 'good' ? 'good-btn' : ''}" onclick="mark('${s.id}','good')">✓ Good</button>
+        <button class="${v === 'bad' ? 'bad-btn' : ''}" onclick="mark('${s.id}','bad')">✕ Bad</button>
+      </div>
+      <input class="note-in" placeholder="Optional note (e.g. cut too hard, too quiet, replace)" value="${note}" oninput="setNote('${s.id}', this.value)" />
+    </div>`;
+  }).join("");
+
+  document.getElementById("exportBox").value = buildReport();
+}
+
+function setNote(id, val) {
+  state.notes[id] = val;
+  saveState();
+  document.getElementById("exportBox").value = buildReport();
+}
+
+document.getElementById("btnStart").onclick = () => {
+  const first = SAMPLES.find(s => !state.verdicts[s.id]) || SAMPLES[0];
+  playSample(first.id);
+};
+document.getElementById("btnMode").onclick = (e) => {
+  useRaw = !useRaw;
+  e.target.textContent = useRaw ? "Source: RAW (un-EQ'd)" : "Source: BAKED (scee-pro-v1)";
+  playSample(selectedId);
+};
+document.getElementById("btnAuto").onclick = (e) => {
+  autoNext = !autoNext;
+  e.target.textContent = autoNext ? "Auto-Next: ON" : "Auto-Next: OFF";
+};
+document.getElementById("btnCopy").onclick = () => {
+  const txt = buildReport();
+  navigator.clipboard?.writeText(txt).catch(() => {});
+  const box = document.getElementById("exportBox");
+  box.select(); document.execCommand("copy");
+  const t = document.getElementById("toast");
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 1800);
+};
+document.querySelectorAll("#filters button").forEach(btn => {
+  btn.onclick = () => {
+    filterMode = btn.dataset.f;
+    document.querySelectorAll("#filters button").forEach(b => b.classList.remove("active-filter"));
+    btn.classList.add("active-filter");
+    render();
+  };
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+  const k = e.key.toLowerCase();
+  if (k === " " || k === "r") { e.preventDefault(); playSample(selectedId); }
+  else if (k === "g" || k === "1") { e.preventDefault(); mark(selectedId, "good"); }
+  else if (k === "b" || k === "2") { e.preventDefault(); mark(selectedId, "bad"); }
+  else if (k === "arrowright" || k === "arrowdown" || k === "s") { e.preventDefault(); step(1); }
+  else if (k === "arrowleft" || k === "arrowup") { e.preventDefault(); step(-1); }
+  else if (k === "t") { e.preventDefault(); document.getElementById("btnMode").click(); }
+});
+
+render();
+</script>
+</body>
+</html>

@@ -39,7 +39,7 @@
 - **Fast, Punchy British Clear 2 Voiceover (`voice_ku4zdthyaei6`, `--format short`):** Sweet spot **`165–195 WPM`** (PASS `150–200 WPM`, hook `0:00–0:10` `<= 205 WPM`; `v4_vo.wav` at `151.1 WPM` is acceptable baseline, target faster Casual Finance `187` / Monkey `167` energy), `-18.5 LUFS`, `48 kHz` stereo — **never** use sluggish Long-form `"speaking slowly"` prompts. Verify with `wp_audio_qc.py --format short`.
 - **Light, Playful Micro-SFX ONLY (`8–10` hits per 60s):**
   - **NO** `cinema_boom`, **NO** `glass_crack`, **NO** dramatic movie-trailer clangs!
-  - Use ONLY gentle cartoon/paper micro-foley (`pop_clean`, `bubble_pop`, `wood_knock`, `paper_rustle`, `paper_swipe`, `swish`, `cash_chime`).
+  - Use ONLY gentle ear-approved cartoon/paper micro-foley (`pop_clean`, `bubble_pop`, `paper_rustle`, `paper_swipe`, `swish`, `cash_chime`, `marker_scribble`, plus `comic_boing`/`comic_fart` sparingly on genuine punchlines only).
   - **4th-Order Warm LPF (`1,400–1,950 Hz`) + Voice-Pocket Carve (`-5.5 dB @ 2.2 kHz`) + `-5.0 dB` Speech-Envelope Ducking** -> measured **`~512 Hz` centroid, `0.05%` harshness, `-25 dB` vs active VO**.
 
 ---

@@ -53,9 +53,6 @@ EXEMPT_LONG_BEDS = {
     "keyboard",
     # Natural-tail whiteboard & comedy SFX (never chopped to 0.35s/0.40s!)
     "marker_scribble",
-    "highlighter_sweep",
-    "rubber_stamp",
-    "pencil_write",
     "comic_boing",
     "comic_fart",
 }

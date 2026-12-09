@@ -262,19 +262,6 @@
       },
       "active_rms_dbfs": -20.0
     },
-    "wood_knock": {
-      "file": "wood_knock.wav",
-      "category": "mech",
-      "dur": 0.435,
-      "usage": "Crisp woody bamboo hit (domino / comic bonk)",
-      "eq": {
-        "hpf": 55,
-        "lpf": 1500,
-        "bell_db": -5.5,
-        "bell_hz": 2200
-      },
-      "active_rms_dbfs": -20.0
-    },
     "pop_clean": {
       "file": "pop_clean.wav",
       "category": "comedy",
@@ -327,19 +314,6 @@
       },
       "active_rms_dbfs": -20.0
     },
-    "suspense_sting": {
-      "file": "suspense_sting.wav",
-      "category": "comedy",
-      "dur": 0.158,
-      "usage": "Snappy comedic freeze sting ('WAIT A SECOND.')",
-      "eq": {
-        "hpf": 55,
-        "lpf": 1700,
-        "bell_db": -5.5,
-        "bell_hz": 2200
-      },
-      "active_rms_dbfs": -20.0
-    },
     "bell_ding": {
       "file": "bell_ding.wav",
       "category": "ui",
@@ -358,45 +332,6 @@
       "category": "docs_ui",
       "dur": 0.778,
       "usage": "Natural whiteboard marker scribble stroke (handwritten charts/labels; full natural tail)",
-      "eq": {
-        "hpf": 55,
-        "lpf": 1800,
-        "bell_db": -5.5,
-        "bell_hz": 2200
-      },
-      "active_rms_dbfs": -20.0
-    },
-    "highlighter_sweep": {
-      "file": "highlighter_sweep.wav",
-      "category": "docs_ui",
-      "dur": 0.44,
-      "usage": "Soft real highlighter pen sweep across SEC/Fed primary filings (full natural tail)",
-      "eq": {
-        "hpf": 55,
-        "lpf": 1800,
-        "bell_db": -5.5,
-        "bell_hz": 2200
-      },
-      "active_rms_dbfs": -20.0
-    },
-    "rubber_stamp": {
-      "file": "rubber_stamp.wav",
-      "category": "docs_ui",
-      "dur": 0.335,
-      "usage": "Crisp office rubber ink-stamp hit + release for LATE!/HIKE/BUST stamps (natural tail)",
-      "eq": {
-        "hpf": 55,
-        "lpf": 1800,
-        "bell_db": -5.5,
-        "bell_hz": 2200
-      },
-      "active_rms_dbfs": -20.0
-    },
-    "pencil_write": {
-      "file": "pencil_write.wav",
-      "category": "docs_ui",
-      "dur": 0.647,
-      "usage": "Tactile pencil writing stroke on white paper for handwritten math/captions (natural tail)",
       "eq": {
         "hpf": 55,
         "lpf": 1800,
@@ -433,5 +368,7 @@
     }
   },
   "eq_profile": "scee-pro-v1",
-  "raw_dir": "raw"
+  "raw_dir": "raw",
+  "ear_verified_at": "2026-12-10",
+  "ear_verified_count": 28
 }
