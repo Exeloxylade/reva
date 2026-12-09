@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Weird Protocol v3 · Ch4 — Duration Math & FRED 10Y vs Nasdaq</title>
+<link rel="stylesheet" href="shared/weird_protocol.css">
+<style>
+  html, body { margin:0; padding:0; width:1920px; height:1080px; overflow:hidden; background:#fff; }
+  .scene { position:absolute; inset:0; width:1920px; height:1080px; display:none; }
+  .scene.active { display:block; }
+</style>
+</head>
+<body>
+
+<!-- SCENE 1 (0.00 - 34.60s): Two Bombs Recap -> ONE WORD: DURATION + Little Weirdo -->
+<div class="scene active" id="sc1">
+  <svg id="svg1" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+</div>
+
+<!-- SCENE 2 (34.60 - 80.50s): Interactive DCF Lab — Steel Rate Piston (4.25%) on Co A vs Co B -->
+<div class="scene" id="sc2">
+  <svg id="svg2" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+</div>
+
+<!-- SCENE 3 (80.50 - 111.250s): Real FRED 10Y Yield vs Live FRED Nasdaq (24,026.10) -->
+<div class="scene" id="sc3">
+  <svg id="svg3" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+</div>
+
+<script src="shared/weird_protocol_kit.js"></script>
+<script>
+const DUR = 111.250;
+const el = WP.el, txt = WP.txt, seg = WP.seg, eo = WP.eo, eio = WP.eio, lerp = WP.lerp, clamp = WP.clamp;
+
+["assets/docs/fred_dgs10_plate.png", "assets/docs/fred_nasdaq_plate.png"].forEach(WP.preloadImage);
+
+/* ================= SCENE 1: ONE WORD — DURATION (0.00 - 34.60s) ================= */
+const svg1 = document.getElementById("svg1");
+WP.createEditorialBackdrop(svg1, "04 · RATES UP VS STOCKS DOWN", "WHY BOTH BOMBS MULTIPLIED");
+
+// Top recap strip (0 - 17s)
+const recapG = el("g", {}, svg1);
+el("rect", { x: 160, y: 146, width: 740, height: 150, rx: 14, fill: "#ffffff", stroke: "#111215", "stroke-width": 2.5 }, recapG);
+el("rect", { x: 160, y: 146, width: 12, height: 150, rx: 4, fill: "#dc2626" }, recapG);
+txt("BOMB #1 · WASHINGTON", { x: 204, y: 192, "font-size": 16, "font-weight": 900, fill: "#b91c1c", class: "mono" }, recapG);
+txt("Fed Hiked to 4.25%", { "data-qc": "1", x: 204, y: 248, "font-size": 36, "font-weight": 900, fill: "#111215", class: "ui" }, recapG);
+
+txt("×", { x: 960, y: 244, "text-anchor": "middle", "font-size": 64, "font-weight": 900, fill: "#b91c1c", class: "ui" }, recapG);
+
+el("rect", { x: 1020, y: 146, width: 740, height: 150, rx: 14, fill: "#ffffff", stroke: "#111215", "stroke-width": 2.5 }, recapG);
+el("rect", { x: 1020, y: 146, width: 12, height: 150, rx: 4, fill: "#f5b700" }, recapG);
+txt("BOMB #2 · SANTA CLARA", { x: 1064, y: 192, "font-size": 16, "font-weight": 900, fill: "#b45309", class: "mono" }, recapG);
+txt("SEC Control Crack + Shelf Risk", { "data-qc": "1", x: 1064, y: 248, "font-size": 34, "font-weight": 900, fill: "#111215", class: "ui" }, recapG);
+
+// Center-right hero reveal: ONE WORD: DURATION (x=540..1760 -> leaves x=120..480 clean for Little Weirdo!)
+const durHero = el("g", { opacity: 0 }, svg1);
+el("rect", { x: 540, y: 350, width: 1220, height: 320, rx: 20, fill: "#0f1013" }, durHero);
+el("rect", { x: 540, y: 350, width: 1220, height: 10, rx: 4, fill: "#f5b700" }, durHero);
+txt("ONE SINGLE WORD EXPLAINS THE COLLISION", { x: 1150, y: 418, "text-anchor": "middle", "font-size": 20, "font-weight": 900, fill: "#f5b700", "letter-spacing": 2.4, class: "mono" }, durHero);
+txt("DURATION", { "data-qc": "1", x: 1150, y: 564, "text-anchor": "middle", "font-size": 134, "font-weight": 900, fill: "#ffffff", "letter-spacing": 8.0, class: "ui" }, durHero);
+txt("Respected by every bond trader · Ignored by almost every hype trader", { x: 1150, y: 632, "text-anchor": "middle", "font-size": 22, "font-weight": 500, fill: "#cbd5e1", class: "ui" }, durHero);
+
+// Formula Bar below DURATION (appears at 26.8s)
+const formBar = el("g", { opacity: 0 }, svg1);
+el("rect", { x: 540, y: 716, width: 1220, height: 190, rx: 16, fill: "#f8fafc", stroke: "#111215", "stroke-width": 2.5 }, formBar);
+txt("THE CORE RULE OF EVERY STOCK PRICE ON EARTH", { x: 590, y: 764, "font-size": 16, "font-weight": 900, fill: "#b91c1c", "letter-spacing": 1.4, class: "mono" }, formBar);
+txt("STOCK PRICE  =  PRESENT VALUE OF FUTURE CASH FLOWS", { "data-qc": "1", x: 590, y: 824, "font-size": 31, "font-weight": 900, fill: "#111215", class: "mono" }, formBar);
+txt("Discounted back to today using the risk-free interest rate (Fed Funds / 10Y Treasury)", { x: 590, y: 874, "font-size": 22, "font-weight": 500, fill: "#475569", class: "ui" }, formBar);
+
+// Restrained Little Weirdo calmly talking & pointing from clean bottom-left zone (x=310, y=912)
+const weirdoDur = WP.createWeirdoActor(svg1, { pose: "deadpan_pointer", height: 325, dir: "shared/sprites" });
+const wipeIn = WP.createSeamlessBridgeWipe(svg1, DUR, { enter: true, accent: "#b91c1c" });
+
+/* ================= SCENE 2: STEEL HYDRAULIC RATE PISTON (34.60 - 80.50s) ================= */
+const svg2 = document.getElementById("svg2");
+WP.createEditorialBackdrop(svg2, "04 · INTERACTIVE DCF DURATION LAB", "4.25% RATE PRESS · SHORT VS LONG DURATION");
+
+// Top Rate Slider Bar
+el("rect", { x: 112, y: 112, width: 1696, height: 108, rx: 14, fill: "#f8fafc", stroke: "#cbd5e1", "stroke-width": 2 }, svg2);
+txt("FEDERAL FUNDS / RISK-FREE RATE", { x: 152, y: 148, "font-size": 15, "font-weight": 800, fill: "#64748b", class: "mono" }, svg2);
+const sliderVal = txt("1.00%", { "data-qc": "1", x: 152, y: 202, "font-size": 46, "font-weight": 900, fill: "#b91c1c", class: "mono" }, svg2);
+el("rect", { x: 460, y: 158, width: 860, height: 16, rx: 8, fill: "#e2e8f0" }, svg2);
+const sliderFill = el("rect", { x: 460, y: 158, width: 120, height: 16, rx: 8, fill: "#dc2626" }, svg2);
+const sliderKnob = el("rect", { x: 560, y: 142, width: 32, height: 48, rx: 8, fill: "#111215", stroke: "#ffffff", "stroke-width": 3 }, svg2);
+txt("1.0%", { x: 460, y: 200, "font-size": 14, "font-weight": 800, fill: "#64748b", class: "mono" }, svg2);
+txt("2.5%", { x: 870, y: 200, "font-size": 14, "font-weight": 800, fill: "#64748b", class: "mono" }, svg2);
+txt("4.25% HIKE", { x: 1320, y: 200, "text-anchor": "end", "font-size": 15, "font-weight": 900, fill: "#b91c1c", class: "mono" }, svg2);
+
+el("rect", { x: 1396, y: 128, width: 382, height: 76, rx: 10, fill: "#0f1013" }, svg2);
+txt("YR-10 DISCOUNT FACTOR", { x: 1424, y: 158, "font-size": 13, "font-weight": 800, fill: "#94a3b8", class: "mono" }, svg2);
+const divTxt = txt("1.10x", { x: 1752, y: 184, "text-anchor": "end", "font-size": 32, "font-weight": 900, fill: "#f5b700", class: "mono" }, svg2);
+
+// LEFT CARD: Company A — Boring Supermarket
+el("rect", { x: 112, y: 252, width: 824, height: 720, rx: 16, fill: "#ffffff", stroke: "#cbd5e1", "stroke-width": 2.5 }, svg2);
+el("rect", { x: 112, y: 252, width: 824, height: 10, rx: 4, fill: "#15803d" }, svg2);
+txt("COMPANY A · BORING SUPERMARKET", { "data-qc": "1", x: 154, y: 310, "font-size": 28, "font-weight": 900, fill: "#111215", class: "ui" }, svg2);
+txt("SHORT DURATION · REAL CASH PAID IN YEARS 1–3", { x: 154, y: 344, "font-size": 16, "font-weight": 800, fill: "#15803d", class: "mono" }, svg2);
+el("line", { x1: 156, y1: 806, x2: 892, y2: 806, stroke: "#111215", "stroke-width": 3 }, svg2);
+
+const coAData = [
+  { yr: "YR 1", x: 194, h0: 310, h1: 302, lbl: "$100" },
+  { yr: "YR 2", x: 334, h0: 294, h1: 282, lbl: "$95" },
+  { yr: "YR 3", x: 474, h0: 278, h1: 264, lbl: "$90" },
+  { yr: "YR 5", x: 614, h0: 96,  h1: 88,  lbl: "$30" },
+  { yr: "YR 10", x: 754, h0: 66, h1: 56,  lbl: "$20" }
+];
+const coABars = coAData.map((d) => {
+  el("rect", { x: d.x, y: 806 - d.h0, width: 92, height: d.h0, rx: 6, fill: "none", stroke: "#86efac", "stroke-width": 2, "stroke-dasharray": "6 5" }, svg2);
+  const r = el("rect", { x: d.x, y: 806 - d.h0, width: 92, height: d.h0, rx: 6, fill: "#15803d" }, svg2);
+  const l = txt(d.lbl, { x: d.x + 46, y: 806 - d.h0 - 14, "text-anchor": "middle", "font-size": 20, "font-weight": 900, fill: "#14532d", class: "mono" }, svg2);
+  txt(d.yr, { x: d.x + 46, y: 838, "text-anchor": "middle", "font-size": 16, "font-weight": 800, fill: "#475569", class: "mono" }, svg2);
+  return { r, l, d };
+});
+el("rect", { x: 154, y: 874, width: 740, height: 68, rx: 12, fill: "#f0fdf4", stroke: "#15803d", "stroke-width": 2.5 }, svg2);
+const coAFoot = txt("FAIR VALUE IMPACT: BARELY TWITCHES (0%)", { "data-qc": "1", x: 524, y: 917, "text-anchor": "middle", "font-size": 24, "font-weight": 900, fill: "#15803d", class: "mono" }, svg2);
+
+// RIGHT CARD: Company B — 40x AI Superstar + BESPOKE STEEL HYDRAULIC RATE PISTON (clipped cleanly below header!)
+el("rect", { x: 984, y: 252, width: 824, height: 720, rx: 16, fill: "#ffffff", stroke: "#cbd5e1", "stroke-width": 2.5 }, svg2);
+el("rect", { x: 984, y: 252, width: 824, height: 10, rx: 4, fill: "#dc2626" }, svg2);
+txt("COMPANY B · 40x AI SUPERSTAR", { "data-qc": "1", x: 1026, y: 310, "font-size": 28, "font-weight": 900, fill: "#111215", class: "ui" }, svg2);
+txt("LONG DURATION · BIGGEST PROFITS IN YEARS 5, 7 & 10", { x: 1026, y: 344, "font-size": 16, "font-weight": 800, fill: "#b91c1c", class: "mono" }, svg2);
+el("line", { x1: 1028, y1: 806, x2: 1764, y2: 806, stroke: "#111215", "stroke-width": 3 }, svg2);
+
+const coBData = [
+  { yr: "YR 1", x: 1066, h0: 36,  h1: 35,  lbl: "$10",  cut: "" },
+  { yr: "YR 2", x: 1206, h0: 76,  h1: 70,  lbl: "$25",  cut: "" },
+  { yr: "YR 5", x: 1346, h0: 174, h1: 132, lbl: "$65",  cut: "-24%" },
+  { yr: "YR 7", x: 1486, h0: 278, h1: 194, lbl: "$140", cut: "-30%" },
+  { yr: "YR 10", x: 1626, h0: 366, h1: 226, lbl: "$220", cut: "-38%" }
+];
+const coBBars = coBData.map((d, i) => {
+  el("rect", { x: d.x, y: 806 - d.h0, width: 92, height: d.h0, rx: 6, fill: "#fee2e2", stroke: "#dc2626", "stroke-width": 2, "stroke-dasharray": "6 5" }, svg2);
+  const r = el("rect", { x: d.x, y: 806 - d.h0, width: 92, height: d.h0, rx: 6, fill: "#b91c1c" }, svg2);
+  const inside = i >= 2;
+  const l = txt(d.lbl, {
+    x: d.x + 46, y: inside ? (806 - d.h0 + 34) : (806 - d.h0 - 14),
+    "text-anchor": "middle", "font-size": 20, "font-weight": 900,
+    fill: inside ? "#ffffff" : "#991b1b", class: "mono"
+  }, svg2);
+  const c = d.cut ? txt(d.cut, {
+    x: d.x + 46, y: 806 - d.h0 + 66,
+    "text-anchor": "middle", "font-size": 19, "font-weight": 900,
+    fill: "#fde047", class: "mono", opacity: 0
+  }, svg2) : null;
+  txt(d.yr, { x: d.x + 46, y: 838, "text-anchor": "middle", "font-size": 16, "font-weight": 800, fill: "#475569", class: "mono" }, svg2);
+  return { r, l, c, d, inside };
+});
+
+// Clipped Hydraulic Steel Rate Piston descending cleanly onto Years 5-10!
+el("clipPath", { id: "clipPressZone" }, svg2);
+el("rect", { x: 1320, y: 364, width: 454, height: 440 }, document.getElementById("clipPressZone"));
+const pressClip = el("g", { "clip-path": "url(#clipPressZone)" }, svg2);
+const pressHead = el("g", { transform: "translate(1532, 320)", opacity: 0 }, pressClip);
+el("rect", { x: -24, y: -260, width: 48, height: 264, fill: "#64748b", stroke: "#111215", "stroke-width": 3.5 }, pressHead);
+el("rect", { x: -196, y: 0, width: 392, height: 54, rx: 8, fill: "#1e293b", stroke: "#111215", "stroke-width": 4 }, pressHead);
+el("rect", { x: -196, y: 42, width: 392, height: 12, rx: 3, fill: "#dc2626" }, pressHead);
+txt("FED RATE PRESS · 4.25%", { x: 0, y: 32, "text-anchor": "middle", "font-size": 21, "font-weight": 900, fill: "#f5b700", "letter-spacing": 1.5, class: "mono" }, pressHead);
+
+el("rect", { x: 1026, y: 874, width: 740, height: 68, rx: 12, fill: "#fef2f2", stroke: "#dc2626", "stroke-width": 2.5 }, svg2);
+const coBFoot = txt("WAITING FOR 4.25% DISCOUNT PRESS...", { "data-qc": "1", x: 1396, y: 917, "text-anchor": "middle", "font-size": 24, "font-weight": 900, fill: "#b91c1c", class: "mono" }, svg2);
+
+/* ================= SCENE 3: OFFICIAL FRED 10Y VS LIVE NASDAQ (80.50 - 111.250s) ================= */
+const svg3 = document.getElementById("svg3");
+WP.createEditorialBackdrop(svg3, "04 · REAL-WORLD PROOF — RATES VS TECH", "ST. LOUIS FED (FRED) · DGS10 & NASDAQCOM");
+
+txt("When Risk-Free Yields Surge, Multiples Compress First", { "data-qc": "1", x: 960, y: 148, "text-anchor": "middle", "font-size": 44, "font-weight": 900, fill: "#111215", class: "ui" }, svg3);
+
+// Left: FRED DGS10 (1170x1250 -> exact 564x602 crisp frame!)
+const f3a = el("g", { opacity: 0 }, svg3);
+el("rect", { x: 112, y: 186, width: 584, height: 622, rx: 14, fill: "#ffffff", stroke: "#cbd5e1", "stroke-width": 2.5 }, f3a);
+el("image", { href: "assets/docs/fred_dgs10_plate.png", x: 122, y: 196, width: 564, height: 602, preserveAspectRatio: "xMidYMid meet" }, f3a);
+el("rect", { x: 136, y: 210, width: 256, height: 40, rx: 6, fill: "#b91c1c" }, f3a);
+txt("10-YEAR TREASURY YIELD", { x: 264, y: 236, "text-anchor": "middle", "font-size": 15, "font-weight": 900, fill: "#ffffff", class: "mono" }, f3a);
+
+// Center-right: Live FRED NASDAQCOM (1185x945 -> exact 760x606 crisp frame!)
+const f3b = el("g", { opacity: 0 }, svg3);
+el("rect", { x: 734, y: 186, width: 780, height: 622, rx: 14, fill: "#ffffff", stroke: "#111215", "stroke-width": 2.5 }, f3b);
+el("image", { href: "assets/docs/fred_nasdaq_plate.png", x: 744, y: 194, width: 760, height: 606, preserveAspectRatio: "xMidYMid meet" }, f3b);
+el("rect", { x: 1146, y: 210, width: 344, height: 46, rx: 6, fill: "#0f1013" }, f3b);
+txt("NASDAQ: 24,026.10 (DEC 2026)", { "data-qc": "1", x: 1318, y: 239, "text-anchor": "middle", "font-size": 16, "font-weight": 900, fill: "#f5b700", class: "mono" }, f3b);
+
+// Bottom Synthesis Bar (x=112..1514 -> leaving far right x=1560..1820 cleanly open for Dollar Guy!)
+const multBar = el("g", { opacity: 0 }, svg3);
+el("rect", { x: 112, y: 836, width: 1402, height: 136, rx: 16, fill: "#0f1013" }, multBar);
+el("rect", { x: 112, y: 836, width: 14, height: 136, rx: 4, fill: "#dc2626" }, multBar);
+txt("THE MULTIPLIER EFFECT", { x: 156, y: 878, "font-size": 16, "font-weight": 900, fill: "#f5b700", class: "mono" }, multBar);
+txt("1. Rising yields drain valuation cushion  ->  2. Governance crack hits with zero trampoline", { "data-qc": "1", x: 156, y: 924, "font-size": 25, "font-weight": 900, fill: "#ffffff", class: "ui" }, multBar);
+txt("A Fed hike + a late 10-Q didn't add together — they MULTIPLIED.", { x: 156, y: 956, "font-size": 19, "font-weight": 700, fill: "#fca5a5", class: "ui" }, multBar);
+
+// Restrained Supportive Macro Character: Dollar Guy shrugging nervously in far-right pocket (x=1688, y=940)
+const dollarActor = WP.createSupportActor(svg3, { pose: "dollar_guy", poses: ["dollar_guy"], height: 250, dir: "shared/sprites" });
+const wipeOut = WP.createSeamlessBridgeWipe(svg3, DUR, { exit: true, accent: "#b91c1c" });
+
+// 22 Surgical Curated SFX (11.9 SFX/min)
+const EV = [
+  { t: 0.05,  sample: "whoosh_deep",    gain: 0.62 },
+  { t: 3.00,  sample: "pop_clean",      gain: 0.48 },
+  { t: 7.50,  sample: "pop_clean",      gain: 0.48 },
+  { t: 18.0,  sample: "cinema_boom",    gain: 0.72 },
+  { t: 26.8,  sample: "ui_click",       gain: 0.55 },
+  { t: 34.6,  sample: "whoosh_deep",    gain: 0.65 },
+  { t: 38.8,  sample: "pop_clean",      gain: 0.50 },
+  { t: 44.8,  sample: "heavy_lever",    gain: 0.55, dur: 1.0 },
+  { t: 49.5,  sample: "bell_ding",      gain: 0.46 },
+  { t: 55.5,  sample: "pop_clean",      gain: 0.50 },
+  { t: 62.6,  sample: "heavy_lever",    gain: 0.68, dur: 1.4 },
+  { t: 69.5,  sample: "anvil_drop",     gain: 0.62 },
+  { t: 72.5,  sample: "glass_crack",    gain: 0.55, dur: 0.9 },
+  { t: 80.5,  sample: "whoosh_deep",    gain: 0.65 },
+  { t: 81.2,  sample: "paper_rustle",   gain: 0.55, dur: 0.9 },
+  { t: 84.5,  sample: "camera_shutter", gain: 0.52 },
+  { t: 92.8,  sample: "ui_click",       gain: 0.52 },
+  { t: 98.5,  sample: "wood_knock",     gain: 0.52 },
+  { t: 105.2, sample: "cinema_boom",    gain: 0.68 },
+  { t: 111.0, sample: "whoosh_deep",    gain: 0.65 }
+];
+
+const scenes = ["sc1", "sc2", "sc3"].map((id) => document.getElementById(id));
+function setActive(idx) { scenes.forEach((s, i) => s.classList.toggle("active", i === idx)); }
+
+WP.registerPage(DUR, EV, (t) => {
+  if (t < 34.60) {
+    setActive(0);
+    recapG.setAttribute("opacity", eo(seg(t, 0.0, 0.55)).toFixed(3));
+    durHero.setAttribute("opacity", eo(seg(t, 17.8, 18.6)).toFixed(3));
+    formBar.setAttribute("opacity", eo(seg(t, 26.6, 27.4)).toFixed(3));
+    if (t >= 17.5) {
+      weirdoDur.update(t, {
+        pose: "deadpan_pointer",
+        action: t >= 26.5 ? "pointTap" : "idle",
+        talking: (t >= 18.0 && t <= 25.8) || (t >= 27.0 && t <= 34.0),
+        autoBlink: true,
+        x: 310, y: 912,
+        pop: WP.springPop(t, 17.5, 0.35),
+        speech: t < 26.0 ? "One word!" : ""
+      });
+    } else {
+      weirdoDur.update(t, { opacity: 0 });
+    }
+    wipeIn.update(t);
+  } else if (t < 80.50) {
+    setActive(1);
+    // Smooth rate slider climbs 1.0% -> 4.25% cleanly across Company A (44.5-49.5s), holds 4.25% for Company B press!
+    const rateU = eio(seg(t, 44.2, 49.6));
+    const curRate = lerp(1.00, 4.25, rateU);
+    sliderVal.textContent = `${curRate.toFixed(2)}%`;
+    const barW = lerp(40, 860, rateU);
+    sliderFill.setAttribute("width", barW.toFixed(1));
+    sliderKnob.setAttribute("x", (460 + barW - 16).toFixed(1));
+    divTxt.textContent = `${lerp(1.10, 1.52, rateU).toFixed(2)}x`;
+
+    // Company A bars twitch slightly (-4%)
+    coABars.forEach(({ r, l, d }) => {
+      const h = lerp(d.h0, d.h1, rateU);
+      r.setAttribute("y", (806 - h).toFixed(1));
+      r.setAttribute("height", h.toFixed(1));
+      l.setAttribute("y", (806 - h - 14).toFixed(1));
+    });
+    if (rateU > 0.75) {
+      coAFoot.textContent = "FAIR VALUE IMPACT: -4% · BARELY TWITCHES";
+    } else {
+      coAFoot.textContent = "FAIR VALUE IMPACT: CASH FRONT-LOADED IN YRS 1–3";
+    }
+
+    // Company B: Unhurried Steel Hydraulic Rate Piston stays glued flush atop YR 10 — zero label overlap!
+    const pressIn = eo(seg(t, 61.2, 62.6));
+    const crushU = eio(seg(t, 62.6, 73.8));
+    pressHead.setAttribute("opacity", pressIn.toFixed(3));
+    const yr10Top = 806 - lerp(366, 226, crushU);
+    const pressY = lerp(310, yr10Top - 54, pressIn);
+    pressHead.setAttribute("transform", `translate(1532, ${pressY.toFixed(1)})`);
+
+    coBBars.forEach(({ r, l, c, d, inside }) => {
+      const h = lerp(d.h0, d.h1, crushU);
+      r.setAttribute("y", (806 - h).toFixed(1));
+      r.setAttribute("height", h.toFixed(1));
+      l.setAttribute("y", (inside ? (806 - h + 34) : (806 - h - 14)).toFixed(1));
+      if (c) {
+        c.setAttribute("y", (806 - h + 66).toFixed(1));
+        c.setAttribute("opacity", eo(seg(crushU, 0.35, 0.80)).toFixed(2));
+      }
+    });
+    if (crushU > 0.1) {
+      const dropPct = Math.round(lerp(0, 28, crushU));
+      coBFoot.textContent = dropPct >= 28 ? "FAIR VALUE CRUSHED: -28% (20-YR BOND MATH!)" : `DISCOUNT MATH COMPRESSING: -${dropPct}%`;
+    } else {
+      coBFoot.textContent = "LONG DURATION · PROFITS BACK-LOADED IN YRS 5–10";
+    }
+  } else {
+    setActive(2);
+    f3a.setAttribute("opacity", eo(seg(t, 80.7, 81.5)).toFixed(3));
+    f3b.setAttribute("opacity", eo(seg(t, 82.8, 83.6)).toFixed(3));
+    multBar.setAttribute("opacity", eo(seg(t, 92.6, 93.4)).toFixed(3));
+    if (t >= 97.5) {
+      dollarActor.update(t, {
+        pose: "dollar_guy",
+        fx: "sweat",
+        x: 1688, y: 940,
+        pop: WP.springPop(t, 97.5, 0.35),
+        speech: t >= 104.5 ? "Multiplied!" : ""
+      });
+    } else {
+      dollarActor.update(t, { opacity: 0 });
+    }
+    wipeOut.update(t);
+  }
+});
+</script>
+</body>
+</html>

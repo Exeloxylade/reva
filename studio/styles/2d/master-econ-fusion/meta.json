@@ -1,0 +1,120 @@
+{
+  "slug": "master-econ-fusion",
+  "parent_style": "simple-chart-econ-explainer",
+  "format": "long",
+  "dimension": "2d",
+  "status": "approved",
+  "modify_guard": {
+    "required": "triple_confirm",
+    "rule": "Ask the user 3 explicit confirmations (Confirm, Confirm, Confirm) and run wp_backup.py save before modifying this locked 6-channel style blueprint."
+  },
+  "status_note": "Permanent 6-Channel Hybrid Visual Style Blueprint synthesized from all 18 reverse-engineered studies (Casual Finance, Primate Economics, How Money Works, Monkey Explains, TSCS, ColdFusion). Serves as the visual craft foundation for Weird Protocol.",
+  "engine": "hyperframes-2d",
+  "channels": [
+    {
+      "name": "Casual Finance",
+      "studies": [
+        "studies/casual-finance-ai-bubble",
+        "studies/casual-finance-safe-place",
+        "studies/casual-finance-housing-crisis"
+      ],
+      "extracted": [
+        "Pure #FFFFFF crisp white evidence canvas",
+        "3D scrolling real .gov/FRED/SEC browser viewports",
+        "Word-synced neon/yellow multiply highlighter sweeps",
+        "Isolated-row table ghosting (opacity 0.06 -> bold red live math)",
+        "Upside-down top-edge character peek"
+      ]
+    },
+    {
+      "name": "Primate Economics",
+      "studies": [
+        "studies/primate-ai-bubble",
+        "studies/primate-401k",
+        "studies/primate-inflation"
+      ],
+      "extracted": [
+        "Naked-white physical comedy skits with zero UI boxes",
+        "10x camera scale zoom-outs & crowd escalation",
+        "Deadpan extreme face close-ups + tiny side caption",
+        "Literal physical props (scissors, safes, piggybanks, weights)"
+      ]
+    },
+    {
+      "name": "How Money Works",
+      "studies": [
+        "studies/hmw-only-variable",
+        "studies/hmw-jensen-huang",
+        "studies/hmw-bullshit-jobs"
+      ],
+      "extracted": [
+        "Walnut + matte teal-green (#1E5E49) architect's cutting mat desk with pencil & mug",
+        "Tilted official paper receipts & jagged torn-paper callouts with blur(5px) DoF zoom",
+        "Wood-framed whiteboards & thumbtacked corkboard charts",
+        "Whip-pan motion blur & circular green iris wipes"
+      ]
+    },
+    {
+      "name": "Monkey Explains",
+      "studies": [
+        "studies/monkey-ai-bankrupt",
+        "studies/monkey-nvidia-china",
+        "studies/monkey-ai-bubble-pop"
+      ],
+      "extracted": [
+        "Hyper-snappy 1.5-2.5s comedy beat cuts (p90 = 2.6s)",
+        "Instant framing swaps (wide -> face close-up -> prop insert)",
+        "High-energy meme comedic timing"
+      ]
+    },
+    {
+      "name": "TSCS",
+      "studies": [
+        "studies/tscs-ai-encryption",
+        "studies/tscs-stock-market",
+        "studies/tscs-indonesia-crash"
+      ],
+      "extracted": [
+        "Falling domino physics cascade",
+        "Mechanical split-flap odometer counters",
+        "3D isometric 10x10 percentage cube grids",
+        "Crimson area-fill FRED charts & forking bezier decision curves",
+        "Obsidian numbered chapter dividers + 0.35s diagonal crimson slash wipes"
+      ],
+      "excluded": [
+        "Topographic contour-line backgrounds (replaced by original crisp #FFFFFF micro-dot matrix)",
+        "TSCS Analysis watermark"
+      ]
+    },
+    {
+      "name": "ColdFusion",
+      "studies": [
+        "studies/cf-volkswagen",
+        "studies/cf-xbox",
+        "studies/cf-apollo13"
+      ],
+      "extracted": [
+        "Matte obsidian (#0F1013) dark-cinematic stakes scenes",
+        "Glowing liquid-fill hollow hero typography",
+        "Minimalist 1-in-100 proportion square/dot matrices",
+        "Horizontal scrolling crisis timelines",
+        "Selective-focus document gray-out & 2.5s italic pull-quote breathers"
+      ]
+    }
+  ],
+  "reference": {
+    "master_video": "projects/fed-rate-trap-12min/out/fed_rate_trap_12min_v4_master.mp4",
+    "montage": "projects/fed-rate-trap-12min/out/fed_rate_trap_v4_montage.jpg",
+    "chapters": "projects/fed-rate-trap-12min/ch1_fusion.html..ch6_fusion.html",
+    "shared_css": "lab/kit/fusion_style.css"
+  },
+  "updated_at": "2026-12-09",
+  "showcase": {
+    "pictures": [
+      "showcase/pic_1.jpg",
+      "showcase/pic_2.jpg",
+      "showcase/pic_3.jpg"
+    ],
+    "video": "showcase/demo.mp4"
+  }
+}

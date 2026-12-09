@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Weird Protocol v3 · Ch6 — Who Wins & 3 Evergreen Weird Protocol Rules</title>
+<link rel="stylesheet" href="shared/weird_protocol.css">
+<style>
+  html, body { margin:0; padding:0; width:1920px; height:1080px; overflow:hidden; background:#fff; }
+  .scene { position:absolute; inset:0; width:1920px; height:1080px; display:none; }
+  .scene.active { display:block; }
+  .broll-cv { position:absolute; inset:0; width:1920px; height:1080px; }
+  .mat-bg { background: radial-gradient(circle at 50% 42%, #266c53 0%, #194f3c 65%, #11382a 100%); }
+</style>
+</head>
+<body>
+
+<!-- SCENE 1 (0.00 - 26.80s): Capital Rotation Flow Pipeline -->
+<div class="scene active" id="sc1">
+  <svg id="svg1" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+</div>
+
+<!-- SCENE 2 (26.80 - 53.50s): Winner #1 — $8.44T FRED Money Market Funds + Capybara Comedy Peak -->
+<div class="scene" id="sc2">
+  <svg id="svg2" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+</div>
+
+<!-- SCENE 3 (53.50 - 88.50s): Winner #2 (Fortress Compounders 3D Cubes + Fed DFA) & Winner #3 -->
+<div class="scene" id="sc3">
+  <svg id="svg3" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+</div>
+
+<!-- SCENE 4 (88.50 - 111.80s): Pre-Graded NYSE B-Roll — Evergreen Pattern (2000 -> 2022 -> 2026) -->
+<div class="scene" id="sc4" style="background:#0f1013">
+  <canvas id="nyseEndCv" class="broll-cv" width="960" height="540"></canvas>
+  <svg id="svg4" viewBox="0 0 1920 1080" width="1920" height="1080" style="position:relative;z-index:2"></svg>
+</div>
+
+<!-- SCENE 5 (111.80 - 147.00s): 3 Timeless Weird Protocol Rules + Little Weirdo -->
+<div class="scene" id="sc5">
+  <svg id="svg5" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+</div>
+
+<!-- SCENE 6 (147.00 - 158.750s): Cutting-Mat Primary Receipt Close ("IN PLAIN SIGHT.") -->
+<div class="scene mat-bg" id="sc6">
+  <svg id="svg6" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+</div>
+
+<script src="shared/weird_protocol_kit.js"></script>
+<script>
+const DUR = 158.750;
+const el = WP.el, txt = WP.txt, seg = WP.seg, eo = WP.eo, lerp = WP.lerp, clamp = WP.clamp;
+
+[
+  "assets/docs/fred_mmf_plate.png",
+  "assets/docs/fed_dfa_plate.png",
+  "assets/docs/fed_act_2a_plate.png",
+  "assets/docs/nvda_nt10q_cover_plate.png"
+].forEach(WP.preloadImage);
+
+const nyseEndPlayer = WP.createBrollPlayer(document.getElementById("nyseEndCv"), {
+  dir: "assets/frames/nyse_broll_graded", count: 96, fps: 12
+});
+
+/* ================= SCENE 1: CAPITAL ROTATION FLOW (0.00 - 26.80s) ================= */
+const svg1 = document.getElementById("svg1");
+WP.createEditorialBackdrop(svg1, "06 · WHO WINS WHEN FED HIKES + AI CRASHES?", "CAPITAL ROTATION · THREE QUIET WINNERS");
+
+txt("Wealth Rarely Vanishes — It Quietly Rotates", { "data-qc": "1", x: 960, y: 158, "text-anchor": "middle", "font-size": 48, "font-weight": 900, fill: "#111215", class: "ui" }, svg1);
+
+// Left Outflow Block
+el("rect", { x: 112, y: 294, width: 470, height: 484, rx: 18, fill: "#0f1013", stroke: "#dc2626", "stroke-width": 3 }, svg1);
+el("rect", { x: 112, y: 294, width: 470, height: 10, rx: 4, fill: "#dc2626" }, svg1);
+txt("OUTFLOW SOURCE", { x: 152, y: 350, "font-size": 16, "font-weight": 900, fill: "#f87171", class: "mono" }, svg1);
+txt("MOMENTUM AI", { "data-qc": "1", x: 152, y: 406, "font-size": 38, "font-weight": 900, fill: "#ffffff", class: "ui" }, svg1);
+txt("-42.9%", { "data-qc": "1", x: 152, y: 504, "font-size": 76, "font-weight": 900, fill: "#ef4444", class: "mono" }, svg1);
+el("line", { x1: 152, y1: 544, x2: 542, y2: 544, stroke: "#334155", "stroke-width": 2 }, svg1);
+txt("CAPITAL ROTATING OUT", { x: 152, y: 594, "font-size": 15, "font-weight": 800, fill: "#94a3b8", class: "mono" }, svg1);
+txt("$2.5T+ SHIFT", { "data-qc": "1", x: 152, y: 668, "font-size": 52, "font-weight": 900, fill: "#f5b700", class: "mono" }, svg1);
+txt("Fed Funds 4.25% + NT 10-Q Shock", { x: 152, y: 730, "font-size": 19, "font-weight": 600, fill: "#cbd5e1", class: "ui" }, svg1);
+
+// 3 Smooth Curved Rotation Streams -> 3 Winner Cards on Right
+const winTargets = [
+  { y: 244, num: "01", title: "CASH & T-BILL KINGS", sub: "$8.44T Money Market Funds · 4.25% Risk-Free" },
+  { y: 468, num: "02", title: "FORTRESS COMPOUNDERS", sub: "Cash-Heavy Giants Waiting for -40% Liquidation Sales" },
+  { y: 692, num: "03", title: "CASH-FLOW & VOL DESKS", sub: "Short-Duration Real Profits + Options Panic Premiums" }
+];
+const rotPaths = [];
+const rotCards = winTargets.map((wt, i) => {
+  const cy = wt.y + 84;
+  const p = el("path", {
+    d: `M 582 536 C 740 536, 760 ${cy}, 934 ${cy}`,
+    fill: "none", stroke: "#15803d", "stroke-width": 12, "stroke-linecap": "round",
+    "stroke-dasharray": 520, "stroke-dashoffset": 520, opacity: 0.85
+  }, svg1);
+  rotPaths.push(p);
+
+  const g = el("g", { opacity: 0 }, svg1);
+  el("rect", { x: 946, y: wt.y, width: 862, height: 168, rx: 16, fill: "#ffffff", stroke: "#15803d", "stroke-width": 2.5 }, g);
+  el("rect", { x: 946, y: wt.y, width: 84, height: 168, rx: 14, fill: "#15803d" }, g);
+  txt(wt.num, { x: 988, y: wt.y + 98, "text-anchor": "middle", "font-size": 34, "font-weight": 900, fill: "#ffffff", class: "mono" }, g);
+  txt(wt.title, { "data-qc": "1", x: 1064, y: wt.y + 72, "font-size": 30, "font-weight": 900, fill: "#111215", class: "ui" }, g);
+  txt(wt.sub, { x: 1064, y: wt.y + 122, "font-size": 21, "font-weight": 600, fill: "#166534", class: "ui" }, g);
+  return g;
+});
+const wipeIn = WP.createSeamlessBridgeWipe(svg1, DUR, { enter: true, accent: "#b91c1c" });
+
+/* ================= SCENE 2: WINNER #1 — $8.44T CASH KINGS + CAPYBARA PEAK (26.80 - 53.50s) ================= */
+const svg2 = document.getElementById("svg2");
+WP.createEditorialBackdrop(svg2, "06 · WINNER #1 — CASH & TREASURY-BILL KINGS", "FEDERAL RESERVE MONEY MARKET FUNDS");
+
+txt("Guaranteed 4%+ Yields — Zero Filing Drama", { "data-qc": "1", x: 960, y: 148, "text-anchor": "middle", "font-size": 46, "font-weight": 900, fill: "#111215", class: "ui" }, svg2);
+
+// Left: Real FRED MMF Plate (1170x1250 -> exact 634x678 clean card!)
+const mmfG = el("g", { opacity: 0 }, svg2);
+el("rect", { x: 112, y: 186, width: 654, height: 700, rx: 14, fill: "#ffffff", stroke: "#cbd5e1", "stroke-width": 2.5 }, mmfG);
+el("image", { href: "assets/docs/fred_mmf_plate.png", x: 122, y: 196, width: 634, height: 678, preserveAspectRatio: "xMidYMid meet" }, mmfG);
+el("rect", { x: 400, y: 212, width: 342, height: 78, rx: 10, fill: "#15803d" }, mmfG);
+txt("$8.44 TRILLION", { "data-qc": "1", x: 571, y: 256, "text-anchor": "middle", "font-size": 32, "font-weight": 900, fill: "#ffffff", class: "mono" }, mmfG);
+txt("PARKED IN SHORT-TERM CASH", { x: 571, y: 280, "text-anchor": "middle", "font-size": 13, "font-weight": 800, fill: "#bbf7d0", class: "mono" }, mmfG);
+txt("SOURCE: ST. LOUIS FED (FRED) · MONEY MARKET FUNDS LEDGER", { x: 118, y: 928, "font-size": 14, "font-weight": 700, fill: "#64748b", class: "mono" }, mmfG);
+
+// Right Top: Clean 3-Check Benefits Card (y=186..522 -> leaving y=570..948 completely open for Capybara + This-Is-Fine Weirdo!)
+const benCard = el("g", { opacity: 0 }, svg2);
+el("rect", { x: 822, y: 186, width: 986, height: 326, rx: 16, fill: "#f0fdf4", stroke: "#15803d", "stroke-width": 2.5 }, benCard);
+txt("WHAT PATIENT CASH HOLDERS WAKE UP TO AT 4.25%", { x: 864, y: 236, "font-size": 17, "font-weight": 900, fill: "#15803d", class: "mono" }, benCard);
+const checks = [
+  "✓  Guaranteed 4%+ risk-free annual yield paid passively",
+  "✓  Zero SEC Form NT 10-Q governance surprises",
+  "✓  Zero -42.9% peak-to-trough drawdowns or margin calls"
+];
+checks.forEach((ck, i) => {
+  txt(ck, { "data-qc": "1", x: 864, y: 304 + i * 70, "font-size": 28, "font-weight": 800, fill: "#14532d", class: "ui" }, benCard);
+});
+
+// Right Bottom: EARNED COMEDY PEAK — Chill Capybara vs Burning-Chair Little Weirdo!
+const capyActor = WP.createSupportActor(svg2, { pose: "capy_coffee", poses: ["capy_coffee", "capy_money"], height: 285, dir: "shared/sprites" });
+const fineWeirdo = WP.createWeirdoActor(svg2, { pose: "this_is_fine", poses: ["this_is_fine"], height: 270, dir: "shared/sprites" });
+
+/* ================= SCENE 3: WINNER #2 (FORTRESS COMPOUNDERS) & WINNER #3 (53.50 - 88.50s) ================= */
+const svg3 = document.getElementById("svg3");
+WP.createEditorialBackdrop(svg3, "06 · WINNERS #2 & #3 — FORTRESS BALANCE SHEETS", "FEDERAL RESERVE DFA · 3D WEALTH CUBES");
+
+// Left: Real Federal Reserve DFA plate (1230x1203 -> exact 640x626 clean card!)
+const dfaG = el("g", { opacity: 0 }, svg3);
+el("rect", { x: 112, y: 146, width: 660, height: 646, rx: 14, fill: "#ffffff", stroke: "#cbd5e1", "stroke-width": 2.5 }, dfaG);
+el("image", { href: "assets/docs/fed_dfa_plate.png", x: 122, y: 156, width: 640, height: 626, preserveAspectRatio: "xMidYMid meet" }, dfaG);
+el("rect", { x: 112, y: 816, width: 660, height: 130, rx: 14, fill: "#0f1013" }, dfaG);
+txt("WHO BUYS THE -40% LIQUIDATION SALE?", { x: 146, y: 858, "font-size": 15, "font-weight": 900, fill: "#f5b700", class: "mono" }, dfaG);
+txt("Fortress balance sheets collecting passive T-bill interest.", { "data-qc": "1", x: 146, y: 908, "font-size": 22, "font-weight": 800, fill: "#ffffff", class: "ui" }, dfaG);
+
+// Right Top: Winner #2 Card with 3D 10x10 Fortress Wealth Cubes (clean left/right separation, zero overlap!)
+const w2Card = el("g", { opacity: 0 }, svg3);
+el("rect", { x: 824, y: 146, width: 984, height: 422, rx: 16, fill: "#ffffff", stroke: "#111215", "stroke-width": 2.5 }, w2Card);
+el("rect", { x: 824, y: 146, width: 984, height: 10, rx: 4, fill: "#15803d" }, w2Card);
+txt("WINNER #2 · FORTRESS COMPOUNDERS", { x: 864, y: 198, "font-size": 16, "font-weight": 900, fill: "#15803d", class: "mono" }, w2Card);
+txt("Hundreds of Billions", { "data-qc": "1", x: 864, y: 248, "font-size": 34, "font-weight": 900, fill: "#111215", class: "ui" }, w2Card);
+txt("in Treasury Bills", { "data-qc": "1", x: 864, y: 288, "font-size": 34, "font-weight": 900, fill: "#15803d", class: "ui" }, w2Card);
+txt("Collecting passive interest every", { x: 864, y: 344, "font-size": 21, "font-weight": 500, fill: "#475569", class: "ui" }, w2Card);
+txt("quarter while waiting for margin", { x: 864, y: 378, "font-size": 21, "font-weight": 500, fill: "#475569", class: "ui" }, w2Card);
+txt("sellers to discount great assets.", { x: 864, y: 412, "font-size": 21, "font-weight": 500, fill: "#475569", class: "ui" }, w2Card);
+el("rect", { x: 864, y: 446, width: 356, height: 48, rx: 10, fill: "#f0fdf4", stroke: "#15803d", "stroke-width": 2 }, w2Card);
+txt("TOP 1% = 33% OF U.S. WEALTH", { x: 1042, y: 477, "text-anchor": "middle", "font-size": 15, "font-weight": 900, fill: "#15803d", class: "mono" }, w2Card);
+const cubeTray = WP.createIsoCubeGrid100(w2Card, { cx: 0, cy: 0, greenCount: 33, redCount: 0 });
+cubeTray.root.setAttribute("transform", "translate(1542, 376) scale(0.76)");
+
+// Right Bottom: Winner #3 Card (x=824..1480, y=598..946 -> leaving bottom-right x=1530..1810 clean for Sleeping Cat!)
+const w3Card = el("g", { opacity: 0 }, svg3);
+el("rect", { x: 824, y: 598, width: 676, height: 348, rx: 16, fill: "#f8fafc", stroke: "#111215", "stroke-width": 2.5 }, w3Card);
+el("rect", { x: 824, y: 598, width: 12, height: 348, rx: 4, fill: "#f5b700" }, w3Card);
+txt("WINNER #3 · CASH-FLOW & VOLATILITY DESKS", { x: 864, y: 648, "font-size": 16, "font-weight": 900, fill: "#b45309", class: "mono" }, w3Card);
+txt("Real Cash Today + Panic Premiums", { "data-qc": "1", x: 864, y: 702, "font-size": 30, "font-weight": 900, fill: "#111215", class: "ui" }, w3Card);
+txt("• Boring cash-flow machines with locked-in low debt", { x: 864, y: 762, "font-size": 21, "font-weight": 600, fill: "#334155", class: "ui" }, w3Card);
+txt("• Zero reliance on an SEC automatic shelf", { x: 864, y: 808, "font-size": 21, "font-weight": 600, fill: "#334155", class: "ui" }, w3Card);
+txt("• Options desks harvesting record volatility spikes", { x: 864, y: 854, "font-size": 21, "font-weight": 600, fill: "#334155", class: "ui" }, w3Card);
+
+const sleepCat = WP.createSupportActor(svg3, { pose: "cat_sleeping", poses: ["cat_sleeping"], height: 215, dir: "shared/sprites" });
+
+/* ================= SCENE 4: EVERGREEN CYCLE 2000 -> 2022 -> 2026 OVER NYSE B-ROLL (88.50 - 111.80s) ================= */
+const svg4 = document.getElementById("svg4");
+el("rect", { x: 64, y: 46, width: 1792, height: 988, fill: "none", stroke: "rgba(255,255,255,0.16)", "stroke-width": 1.5 }, svg4);
+txt("06 · THE EVERGREEN CYCLE", { x: 96, y: 98, "font-size": 17, "font-weight": 900, fill: "#f5b700", "letter-spacing": 1.8, class: "mono" }, svg4);
+txt("FOOTAGE: NEW YORK STOCK EXCHANGE · BROAD ST", { x: 1824, y: 1018, "text-anchor": "end", "font-size": 13, "font-weight": 700, fill: "#94a3b8", class: "mono" }, svg4);
+
+txt("THE EXACT SAME DOUBLE SHOCK", { "data-qc": "1", x: 960, y: 238, "text-anchor": "middle", "font-size": 62, "font-weight": 900, fill: "#ffffff", "letter-spacing": 1.6, class: "ui" }, svg4);
+txt("Sticky inflation forces the Fed to raise the floor right as a market darling cracks", { x: 960, y: 292, "text-anchor": "middle", "font-size": 25, "font-weight": 500, fill: "#cbd5e1", class: "ui" }, svg4);
+
+const eras = [
+  { x: 146, yr: "2000", tag: "TELECOM FIBER MANIA", sub: "Fed hiked to 6.5% + accounting cracks", col: "#94a3b8" },
+  { x: 702, yr: "2022", tag: "CLOUD SOFTWARE BOOM", sub: "0% -> 5.25% valuation compression", col: "#f5b700" },
+  { x: 1258, yr: "2026", tag: "AI SILICON BOOM",    sub: "Fed 4.25% + Nvidia NT 10-Q shock", col: "#ef4444" }
+];
+const eraNodes = eras.map((er) => {
+  const g = el("g", { opacity: 0 }, svg4);
+  el("rect", { x: er.x, y: 376, width: 516, height: 420, rx: 18, fill: "rgba(15,16,19,0.88)", stroke: er.col, "stroke-width": 3 }, g);
+  txt(er.yr, { "data-qc": "1", x: er.x + 258, y: 494, "text-anchor": "middle", "font-size": 86, "font-weight": 900, fill: er.col, class: "mono" }, g);
+  el("line", { x1: er.x + 56, y1: 538, x2: er.x + 460, y2: 538, stroke: "#334155", "stroke-width": 2 }, g);
+  txt(er.tag, { "data-qc": "1", x: er.x + 258, y: 604, "text-anchor": "middle", "font-size": 24, "font-weight": 900, fill: "#ffffff", class: "mono" }, g);
+  txt(er.sub, { x: er.x + 258, y: 668, "text-anchor": "middle", "font-size": 22, "font-weight": 600, fill: "#e2e8f0", class: "ui" }, g);
+  return g;
+});
+
+/* ================= SCENE 5: 3 TIMELESS RULES + LITTLE WEIRDO (111.80 - 147.00s) ================= */
+const svg5 = document.getElementById("svg5");
+WP.createEditorialBackdrop(svg5, "06 · THREE TIMELESS RULES", "WEIRD PROTOCOL · SURVIVAL CHECKLIST");
+
+txt("Tape These Three Rules Above Your Screen", { "data-qc": "1", x: 960, y: 152, "text-anchor": "middle", "font-size": 46, "font-weight": 900, fill: "#111215", class: "ui" }, svg5);
+
+// 3 Clean Rule Cards on Left (x=112..1380 -> leaving right x=1440..1808 completely open for Little Weirdo!)
+const rules = [
+  { y: 204, num: "RULE 01", title: "Never Confuse Revenue With Governance", sub: "$115.8B in quarterly sales still fell -42% when an NT 10-Q questioned tone at the top.", accent: "#dc2626" },
+  { y: 446, num: "RULE 02", title: "Respect The Risk-Free Discount Rate",   sub: "Above 4% Fed Funds, holding cash is not dead weight — it is paid patience.",         accent: "#15803d" },
+  { y: 688, num: "RULE 03", title: "Read Primary Filings Before Hype",       sub: "Verify on federalreserve.gov & sec.gov before trusting the loudest hype account.",  accent: "#f5b700" }
+];
+const ruleNodes = rules.map((rl) => {
+  const g = el("g", { opacity: 0 }, svg5);
+  el("rect", { x: 112, y: rl.y, width: 1268, height: 204, rx: 16, fill: "#ffffff", stroke: "#111215", "stroke-width": 2.5 }, g);
+  el("rect", { x: 112, y: rl.y, width: 16, height: 204, rx: 4, fill: rl.accent }, g);
+  txt(rl.num, { x: 164, y: rl.y + 50, "font-size": 17, "font-weight": 900, fill: rl.accent === "#f5b700" ? "#b45309" : rl.accent, class: "mono" }, g);
+  txt(rl.title, { "data-qc": "1", x: 164, y: rl.y + 106, "font-size": 34, "font-weight": 900, fill: "#111215", class: "ui" }, g);
+  txt(rl.sub, { x: 164, y: rl.y + 158, "font-size": 22, "font-weight": 500, fill: "#475569", class: "ui" }, g);
+  return g;
+});
+
+const weirdoRules = WP.createWeirdoActor(svg5, { pose: "deadpan_pointer", height: 340, dir: "shared/sprites" });
+
+/* ================= SCENE 6: FINAL CUTTING-MAT RECEIPTS — "IN PLAIN SIGHT." (147.00 - 158.750s) ================= */
+const svg6 = document.getElementById("svg6");
+WP.addDeskProps(svg6);
+// Both real primary receipts side-by-side cleanly on cutting mat
+el("rect", { x: 244, y: 116, width: 660, height: 590, rx: 10, fill: "#ffffff", filter: "drop-shadow(0 18px 28px rgba(0,0,0,0.42))" }, svg6);
+el("image", { href: "assets/docs/fed_act_2a_plate.png", x: 254, y: 126, width: 640, height: 570, preserveAspectRatio: "xMidYMid meet" }, svg6);
+
+el("rect", { x: 1016, y: 116, width: 660, height: 590, rx: 10, fill: "#ffffff", filter: "drop-shadow(0 18px 28px rgba(0,0,0,0.42))" }, svg6);
+el("image", { href: "assets/docs/nvda_nt10q_cover_plate.png", x: 1026, y: 126, width: 640, height: 570, preserveAspectRatio: "xMidYMid meet" }, svg6);
+
+const closeBar = el("g", { opacity: 0 }, svg6);
+el("rect", { x: 244, y: 760, width: 1432, height: 204, rx: 18, fill: "#0f1013", stroke: "#f5b700", "stroke-width": 3 }, closeBar);
+txt("SITTING RIGHT THERE IN PLAIN SIGHT.", { "data-qc": "1", x: 960, y: 844, "text-anchor": "middle", "font-size": 48, "font-weight": 900, fill: "#ffffff", "letter-spacing": 2.0, class: "ui" }, closeBar);
+txt("FEDERALRESERVE.GOV   ·   SEC.GOV   ·   WEIRD PROTOCOL", { "data-qc": "1", x: 960, y: 912, "text-anchor": "middle", "font-size": 24, "font-weight": 900, fill: "#f5b700", "letter-spacing": 2.2, class: "mono" }, closeBar);
+
+// 26 Surgical Curated SFX (9.8 SFX/min)
+const EV = [
+  { t: 0.05,  sample: "whoosh_deep",    gain: 0.62 },
+  { t: 11.6,  sample: "pop_clean",      gain: 0.50 },
+  { t: 14.5,  sample: "swish",          gain: 0.50 },
+  { t: 17.5,  sample: "swish",          gain: 0.50 },
+  { t: 21.0,  sample: "swish",          gain: 0.50 },
+  { t: 26.8,  sample: "whoosh_deep",    gain: 0.65 },
+  { t: 29.8,  sample: "paper_rustle",   gain: 0.55, dur: 0.9 },
+  { t: 33.8,  sample: "cash_chime",     gain: 0.55 },
+  { t: 40.0,  sample: "bell_ding",      gain: 0.48 },
+  { t: 53.5,  sample: "whoosh_deep",    gain: 0.65 },
+  { t: 54.5,  sample: "paper_rustle",   gain: 0.55, dur: 0.9 },
+  { t: 60.0,  sample: "pop_clean",      gain: 0.50 },
+  { t: 68.0,  sample: "ui_click",       gain: 0.52 },
+  { t: 74.0,  sample: "bell_ding",      gain: 0.45 },
+  { t: 88.5,  sample: "whoosh_deep",    gain: 0.65 },
+  { t: 95.8,  sample: "wood_knock",     gain: 0.55 },
+  { t: 98.5,  sample: "wood_knock",     gain: 0.58 },
+  { t: 101.2, sample: "cinema_boom",    gain: 0.68 },
+  { t: 111.8, sample: "whoosh_deep",    gain: 0.65 },
+  { t: 114.8, sample: "ui_click",       gain: 0.55 },
+  { t: 131.6, sample: "ui_click",       gain: 0.55 },
+  { t: 141.1, sample: "bell_ding",      gain: 0.52 },
+  { t: 147.0, sample: "whoosh_deep",    gain: 0.65 },
+  { t: 148.0, sample: "paper_rustle",   gain: 0.55, dur: 0.9 },
+  { t: 152.0, sample: "cinema_boom",    gain: 0.65 }
+];
+
+const scenes = ["sc1", "sc2", "sc3", "sc4", "sc5", "sc6"].map((id) => document.getElementById(id));
+function setActive(idx) { scenes.forEach((s, i) => s.classList.toggle("active", i === idx)); }
+
+WP.registerPage(DUR, EV, (t) => {
+  if (t < 26.80) {
+    setActive(0);
+    rotPaths.forEach((p, i) => {
+      const u = eo(seg(t, 3.6 + i * 4.2, 6.2 + i * 4.2));
+      p.setAttribute("stroke-dashoffset", (520 * (1 - u)).toFixed(1));
+      rotCards[i].setAttribute("opacity", eo(seg(t, 4.6 + i * 4.2, 6.0 + i * 4.2)).toFixed(3));
+    });
+    wipeIn.update(t);
+  } else if (t < 53.50) {
+    setActive(1);
+    mmfG.setAttribute("opacity", eo(seg(t, 27.0, 27.8)).toFixed(3));
+    benCard.setAttribute("opacity", eo(seg(t, 33.5, 34.4)).toFixed(3));
+    capyActor.update(t, {
+      pose: t < 41.0 ? "capy_coffee" : "capy_money",
+      action: "nod",
+      fx: t < 41.0 ? "steam" : "sparkles",
+      x: 1120, y: 942,
+      pop: WP.springPop(t, 31.0, 0.35),
+      speech: t >= 39.5 ? "4.25% risk-free." : ""
+    });
+    if (t >= 44.0) {
+      fineWeirdo.update(t, {
+        pose: "this_is_fine",
+        x: 1580, y: 942,
+        pop: WP.springPop(t, 44.0, 0.35),
+        speech: "This is fine."
+      });
+    } else {
+      fineWeirdo.update(t, { opacity: 0 });
+    }
+  } else if (t < 88.50) {
+    setActive(2);
+    dfaG.setAttribute("opacity", eo(seg(t, 53.8, 54.6)).toFixed(3));
+    w2Card.setAttribute("opacity", eo(seg(t, 54.4, 55.2)).toFixed(3));
+    cubeTray.update(eo(seg(t, 55.5, 62.5)), 0, t);
+    w3Card.setAttribute("opacity", eo(seg(t, 67.8, 68.6)).toFixed(3));
+    if (t >= 73.5) {
+      sleepCat.update(t, {
+        pose: "cat_sleeping",
+        x: 1665, y: 942,
+        pop: WP.springPop(t, 73.5, 0.35),
+        speech: "Zzz... 4.25%"
+      });
+    } else {
+      sleepCat.update(t, { opacity: 0 });
+    }
+  } else if (t < 111.80) {
+    setActive(3);
+    nyseEndPlayer.draw(t - 88.50, { zoom: 1.04 + 0.04 * ((t - 88.5) / 23.3), overlay: "rgba(12,13,18,0.72)", desat: 0, contrast: 1, bright: 1 });
+    eraNodes[0].setAttribute("opacity", eo(seg(t, 95.6, 96.4)).toFixed(3));
+    eraNodes[1].setAttribute("opacity", eo(seg(t, 98.2, 99.0)).toFixed(3));
+    eraNodes[2].setAttribute("opacity", eo(seg(t, 100.8, 101.6)).toFixed(3));
+  } else if (t < 147.00) {
+    setActive(4);
+    ruleNodes[0].setAttribute("opacity", eo(seg(t, 114.6, 115.4)).toFixed(3));
+    ruleNodes[1].setAttribute("opacity", eo(seg(t, 131.4, 132.2)).toFixed(3));
+    ruleNodes[2].setAttribute("opacity", eo(seg(t, 140.8, 141.6)).toFixed(3));
+    const smugNow = t >= 136.0;
+    weirdoRules.update(t, {
+      pose: smugNow ? "smug_shades" : "deadpan_pointer",
+      action: smugNow ? "nod" : "pointTap",
+      talking: !smugNow && ((t >= 114.8 && t <= 130.5) || (t >= 132.0 && t <= 135.8)),
+      autoBlink: true,
+      fx: smugNow ? "steam" : "none",
+      x: 1615, y: 924,
+      flipX: true,
+      pop: WP.springPop(t, 112.4, 0.35),
+      speech: smugNow ? "Read the filings." : ""
+    });
+  } else {
+    setActive(5);
+    closeBar.setAttribute("opacity", eo(seg(t, 148.0, 149.2)).toFixed(3));
+  }
+});
+</script>
+</body>
+</html>

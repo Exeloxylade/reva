@@ -1,0 +1,80 @@
+{
+  "slug": "weird-protocol",
+  "parent_style": "simple-chart-econ-explainer",
+  "format": "long",
+  "dimension": "2d",
+  "status": "approved",
+  "modify_guard": {
+    "required": "triple_confirm",
+    "rule": "Before modifying locked Weird Protocol / 6-channel styles, branding, cast sprites, voice, or core lab/kit scripts, ALWAYS ask the user 3 explicit confirmations (Confirm 1: exact scope, Confirm 2: backup checkpoint via wp_backup.py save, Confirm 3: final go-ahead)."
+  },
+  "status_note": "Flagship Weird Protocol 2D channel style anchored directly on all 6 reverse-engineered channels (18 studies in studies/ + studio/styles/2d/master-econ-fusion/) + proven 6-channel fusion code (16:9 long-form & 9:16 Shorts) + reusable libraries (40 animated sprites, HD YouTube branding, 5 CC-BY music beds, 27 curated SFX WAVs, British Clear 2 voice).",
+  "engine": "hyperframes-2d",
+  "six_reference_channels": {
+    "casual_finance": [
+      "studies/casual-finance-ai-bubble",
+      "studies/casual-finance-safe-place",
+      "studies/casual-finance-housing-crisis"
+    ],
+    "primate_economics": [
+      "studies/primate-ai-bubble",
+      "studies/primate-401k",
+      "studies/primate-inflation"
+    ],
+    "how_money_works": [
+      "studies/hmw-only-variable",
+      "studies/hmw-jensen-huang",
+      "studies/hmw-bullshit-jobs"
+    ],
+    "monkey_explains": [
+      "studies/monkey-ai-bankrupt",
+      "studies/monkey-nvidia-china",
+      "studies/monkey-ai-bubble-pop"
+    ],
+    "tscs": [
+      "studies/tscs-ai-encryption",
+      "studies/tscs-stock-market",
+      "studies/tscs-indonesia-crash"
+    ],
+    "coldfusion": [
+      "studies/cf-volkswagen",
+      "studies/cf-xbox",
+      "studies/cf-apollo13"
+    ]
+  },
+  "reference": {
+    "style_guide": "studio/styles/2d/master-econ-fusion/STYLE.md",
+    "style_meta": "studio/styles/2d/master-econ-fusion/meta.json",
+    "master_video_16x9": "projects/fed-rate-trap-12min/out/fed_rate_trap_12min_v4_master.mp4",
+    "montage_16x9": "projects/fed-rate-trap-12min/out/fed_rate_trap_v4_montage.jpg",
+    "chapters_16x9": "projects/fed-rate-trap-12min/ch1_fusion.html..ch6_fusion.html",
+    "master_video_short_9x16": "projects/short-fed-nvidia-week/out/weird_protocol_short_fed_nvidia_v2_nomusic.mp4",
+    "code_short_9x16": "projects/short-fed-nvidia-week/ch1.html"
+  },
+  "branding": {
+    "profile_hd": "studio/styles/2d/weird-protocol/youtube/weird_protocol_youtube_profile_B_HD.png",
+    "banner_hd": "studio/styles/2d/weird-protocol/youtube/weird_protocol_youtube_banner_HD_2560x1440.png",
+    "thumbnail_rule": "Pure crisp #FFFFFF dot-grid background matching the white video canvas (1280x720 for 16:9, 1080x1920 for 9:16 Shorts)."
+  },
+  "voice": {
+    "id": "voice_ku4zdthyaei6",
+    "label": "British Male Clear 2 (gemini-3.8-flash-tts, Key #1)"
+  },
+  "libraries": {
+    "sprites": "studio/styles/2d/weird-protocol/assets/sprites/",
+    "cast_sheets": [
+      "showcase/little_weirdo_pack.jpg",
+      "showcase/support_cast_pack.jpg"
+    ],
+    "music_vault": "lab/kit/music_vault/manifest.json",
+    "sfx_vault": "lab/kit/sfx_vault/manifest.json",
+    "kit_js": "lab/kit/weird_protocol_kit.js",
+    "fusion_css": "lab/kit/fusion_style.css",
+    "cli_new": "lab/kit/wp_new_episode.py",
+    "cli_whisper": "lab/kit/wp_whisper.py",
+    "cli_master_mix": "lab/kit/wp_master_mix.py",
+    "cli_stitch": "lab/kit/wp_stitch.py",
+    "cli_backup": "lab/kit/wp_backup.py"
+  },
+  "updated_at": "2026-12-09"
+}

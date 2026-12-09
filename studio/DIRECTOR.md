@@ -69,3 +69,12 @@ Never burn full-length renders blind:
 1. Render **style frames & key timestamps first** (`python lab/kit/reva_render.py still` + `sheet` or `reva-code compare --crop`).
 2. Check side-by-side against `STYLE.md` and `must_show` checkpoints (`reva-code audit`).
 3. Only after every checked frame looks credible, cohesive, and legible should you render the full timeline (`reva_render.py video`) and run final audio/black-frame QA (`reva_render.py qa-video`).
+
+---
+
+## 6. Director-Coordinated QA/QC Gate Before User Handoff (`studio/QA.md`)
+
+QC coordinates directly with your Director plan (`TREATMENT.md` / beat sheet) to confirm **what was intended actually shows up cleanly on screen** — fast and focused, without stalling on bloated checklists:
+1. Run `python lab/kit/reva_render.py qc <target> --at <planned_beat_times>` (or `--samples 9`) to capture the planned beats into `qc/qc_sheet.jpg` and verify technical health (`qc/qc_report.json`: `0` errors, smooth `p95_ms` frame time, `0` blanks/crops).
+2. Hand `TREATMENT.md` (planned intent per beat), user constraints, `qc_report.json`, and `qc_sheet.jpg` to an **independent read-only QA/QC Critic subagent** (`skills/reva-qa/SKILL.md`).
+3. If the Critic spots real **Planned vs. Observed** mismatches or technical/visual breaks (`VERDICT: FAIL`), fix them internally, re-run `qc`, and re-confirm (max 2 lean rounds). Deliver to the user once `VERDICT: PASS`.

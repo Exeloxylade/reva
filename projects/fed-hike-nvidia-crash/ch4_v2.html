@@ -1,0 +1,1127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Weird Protocol Ep1 Ch4 — Rates Up vs Stocks Down (The Duration Trap)</title>
+<link rel="stylesheet" href="shared/weird_protocol.css" />
+</head>
+<body>
+<div id="stage">
+
+  <!-- S1 (0.00 -> 22.40): Pure #FFFFFF Editorial — Two Bombs -> Question -> Giant DURATION -> DCF Formula -->
+  <div id="s1" class="scene">
+    <svg id="s1-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S2 (22.40 -> 71.50): Pure #FFFFFF Interactive Split-Screen — Boring Supermarket vs 40x AI Superstar -->
+  <div id="s2" class="scene">
+    <svg id="s2-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S3 (71.50 -> 83.20): Pure #FFFFFF Primary-Source Evidence — REAL FRED 10Y Yield vs REAL FRED Nasdaq -->
+  <div id="s3" class="scene">
+    <svg id="s3-bg-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+
+    <!-- Left Real FRED DGS10 Capture (1170x1250, H/W=1.0684 -> w=660 => imgH=705px; boxH=642px, scroll -44px => ZERO void) -->
+    <div id="s3-left-wrap" style="position:absolute; inset:0; perspective:1400px; pointer-events:none;">
+      <div id="s3-left-doc" class="doc-viewport" style="left:88px; top:154px; width:660px; height:678px;">
+        <div class="doc-chrome">
+          <span class="doc-dot" style="background:#ef4444;"></span>
+          <span class="doc-dot" style="background:#f59e0b;"></span>
+          <span class="doc-dot" style="background:#22c55e;"></span>
+          <span class="doc-url">fred.stlouisfed.org/series/DGS10 — 10-Year Treasury Yield</span>
+        </div>
+        <div class="doc-scroll-box">
+          <div id="s3-left-inner" class="doc-inner">
+            <img src="assets/docs/fred_dgs10_plate.png" alt="FRED 10-Year Treasury Constant Maturity Rate DGS10" />
+            <!-- Pixel-verified Observations 2026-12-07: 5.01 -->
+            <div id="s3-dgs-obs" class="doc-callout-box" style="border-color:#dc2626; background:rgba(220,38,38,0.10); left:1.8%; top:23.5%; width:24.0%; height:8.6%; opacity:0;"></div>
+            <!-- Pixel-verified 2026 yield surge to 5.01% -->
+            <div id="s3-dgs-surge" class="doc-callout-box" style="border-color:#dc2626; background:rgba(220,38,38,0.12); left:83.6%; top:37.4%; width:14.4%; height:15.2%; opacity:0;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Real FRED NASDAQCOM Capture (1185x945, H/W=0.7975 -> w=1048 => imgH=836px; boxH=642px, scroll -84px => ZERO void) -->
+    <div id="s3-right-wrap" style="position:absolute; inset:0; perspective:1400px; pointer-events:none;">
+      <div id="s3-right-doc" class="doc-viewport" style="left:784px; top:154px; width:1048px; height:678px;">
+        <div class="doc-chrome">
+          <span class="doc-dot" style="background:#ef4444;"></span>
+          <span class="doc-dot" style="background:#f59e0b;"></span>
+          <span class="doc-dot" style="background:#22c55e;"></span>
+          <span class="doc-url">fred.stlouisfed.org/series/NASDAQCOM — NASDAQ Composite (Live Dec 8, 2026)</span>
+        </div>
+        <div class="doc-scroll-box">
+          <div id="s3-right-inner" class="doc-inner">
+            <img src="assets/docs/fred_nasdaq_plate.png" alt="FRED NASDAQ Composite Live December 8 2026 Cliff" />
+            <!-- Pixel-verified Observations 2026-12-08: 24,026.100 -->
+            <div id="s3-ndx-obs" class="doc-callout-box" style="border-color:#dc2626; background:rgba(220,38,38,0.10); left:6.2%; top:11.2%; width:23.6%; height:10.6%; opacity:0;"></div>
+            <!-- Pixel-verified December 2026 cliff drop on right edge -->
+            <div id="s3-ndx-cliff" class="doc-callout-box" style="border-color:#dc2626; background:rgba(220,38,38,0.12); left:91.4%; top:29.8%; width:8.2%; height:26.8%; opacity:0;"></div>
+            <div id="s3-ndx-tag" data-qc-html="1"
+                 style="position:absolute; left:62.5%; top:25.2%; padding:7px 14px; border-radius:6px; background:#b91c1c; color:#ffffff; font-family:'Segoe UI',Arial,sans-serif; font-size:17px; font-weight:900; letter-spacing:0.6px; box-shadow:0 8px 20px rgba(185,28,28,0.35); opacity:0; white-space:nowrap;">
+              DEC 8 CLIFF: 24,026.10 →
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <svg id="s3-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S4 (83.20 -> 89.625): Obsidian #0F1013 Real 12fps NYSE B-Roll — The Shrinking Gravitational Ceiling -->
+  <div id="s4" class="scene" style="background:#0f1013;">
+    <canvas id="s4-broll-cv" class="broll-canvas" width="1280" height="720"></canvas>
+    <div class="credit-pill">FOOTAGE: NEW YORK STOCK EXCHANGE · BROAD ST</div>
+    <svg id="s4-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- Global Diagonal Crimson Slash Wipe Overlay -->
+  <svg id="slash-svg" class="layer" viewBox="0 0 1920 1080" style="z-index:50; pointer-events:none;"></svg>
+
+</div>
+
+<script src="shared/weird_protocol_kit.js"></script>
+<script>
+(function () {
+  "use strict";
+  const {
+    clamp, lerp, seg, eo, eio, springPop, shakeXY, el, txt,
+    createEditorialBackdrop, createBrollPlayer, createCrimsonSlashWipe,
+    buildFedBuilding, buildGpuChipCharacter, registerPage
+  } = window.WP;
+
+  const DUR = 89.625;
+
+  /* =========================================================================
+     CURATED STUDIO SFX CUE SHEET (56 Frame-Locked Zero-Latency Cues)
+     Uses ONLY verified sample keys from lab/kit/sfx_vault/manifest.json
+     ========================================================================= */
+  const EV = [
+    // S1 (0.00 -> 22.40): Both bombs -> Question -> Giant DURATION -> DCF Formula
+    { t: 0.08, sample: "whoosh_light", pitch: 1.02, gain: 0.56, pan: 0.00 },
+    { t: 0.25, sample: "pop_clean", pitch: 0.96, gain: 0.72, pan: -0.40 },
+    { t: 0.55, sample: "pop_clean", pitch: 1.06, gain: 0.72, pan: 0.40 },
+    { t: 1.25, sample: "wood_knock", pitch: 0.94, gain: 0.60, pan: -0.40, dur: 0.28 },
+    { t: 2.45, sample: "ui_click", pitch: 1.08, gain: 0.74, pan: 0.40 },
+    { t: 5.55, sample: "swish", pitch: 1.02, gain: 0.66, pan: 0.00 },
+    { t: 7.55, sample: "suspense_sting", pitch: 1.00, gain: 0.72, pan: 0.00 },
+    { t: 8.65, sample: "pop_clean", pitch: 0.94, gain: 0.66, pan: -0.35 },
+    { t: 9.05, sample: "pop_clean", pitch: 1.08, gain: 0.68, pan: 0.35 },
+    { t: 11.82, sample: "ui_click", pitch: 1.00, gain: 0.80, pan: 0.00 },
+    { t: 12.60, sample: "cinema_boom", pitch: 0.92, gain: 0.88, pan: 0.00 },
+    { t: 12.64, sample: "whoosh_light", pitch: 1.10, gain: 0.68, pan: 0.00 },
+    { t: 13.85, sample: "whoosh_sweep", pitch: 1.02, gain: 0.62, pan: 0.00, dur: 0.95 },
+    { t: 14.85, sample: "pop_clean", pitch: 1.02, gain: 0.70, pan: -0.38 },
+    { t: 16.45, sample: "cash_chime", pitch: 1.04, gain: 0.72, pan: 0.18 },
+    { t: 19.10, sample: "heavy_lever", pitch: 0.96, gain: 0.68, pan: 0.25, dur: 1.15 },
+    { t: 20.30, sample: "bell_ding", pitch: 0.98, gain: 0.60, pan: 0.20 },
+
+    // S2 (22.40 -> 71.50): Interactive Split-Screen — Company A Supermarket vs Company B 40x AI Superstar
+    { t: 22.24, sample: "whoosh_deep", pitch: 1.00, gain: 0.72, pan: 0.00 },
+    { t: 22.70, sample: "ui_click", pitch: 1.04, gain: 0.76, pan: 0.00 },
+    { t: 24.15, sample: "pop_clean", pitch: 0.96, gain: 0.70, pan: -0.45 },
+    { t: 25.55, sample: "bubble_pop", pitch: 0.92, gain: 0.66, pan: -0.55 },
+    { t: 26.10, sample: "bubble_pop", pitch: 0.98, gain: 0.66, pan: -0.45 },
+    { t: 26.65, sample: "bubble_pop", pitch: 1.04, gain: 0.66, pan: -0.35 },
+    { t: 27.20, sample: "bubble_pop", pitch: 1.10, gain: 0.62, pan: -0.25 },
+    { t: 27.75, sample: "bubble_pop", pitch: 1.16, gain: 0.62, pan: -0.15 },
+    { t: 29.00, sample: "cash_chime", pitch: 1.00, gain: 0.72, pan: -0.40 },
+    { t: 31.55, sample: "heavy_lever", pitch: 1.08, gain: 0.56, pan: -0.15, dur: 0.85 },
+    { t: 33.15, sample: "bell_ding", pitch: 1.06, gain: 0.62, pan: -0.40 },
+    { t: 35.55, sample: "whoosh_light", pitch: 1.04, gain: 0.62, pan: 0.40 },
+    { t: 36.20, sample: "pop_clean", pitch: 1.08, gain: 0.72, pan: 0.45 },
+    { t: 41.30, sample: "bubble_pop", pitch: 0.88, gain: 0.62, pan: 0.15 },
+    { t: 41.95, sample: "bubble_pop", pitch: 0.96, gain: 0.64, pan: 0.25 },
+    { t: 42.75, sample: "pop_clean", pitch: 1.02, gain: 0.70, pan: 0.35 },
+    { t: 43.75, sample: "pop_clean", pitch: 1.10, gain: 0.74, pan: 0.45 },
+    { t: 44.75, sample: "cash_chime", pitch: 1.06, gain: 0.78, pan: 0.52 },
+    { t: 49.55, sample: "heavy_lever", pitch: 0.90, gain: 0.86, pan: 0.00 },
+    { t: 51.10, sample: "tension_riser", pitch: 1.00, gain: 0.64, pan: 0.15 },
+    { t: 54.05, sample: "ui_click", pitch: 1.14, gain: 0.78, pan: 0.40 },
+    { t: 56.40, sample: "wood_knock", pitch: 0.96, gain: 0.64, pan: 0.30, dur: 0.26 },
+    { t: 58.15, sample: "wood_knock", pitch: 0.88, gain: 0.70, pan: 0.42, dur: 0.28 },
+    { t: 59.80, sample: "wood_knock", pitch: 0.82, gain: 0.76, pan: 0.52, dur: 0.32 },
+    { t: 63.55, sample: "glass_crack", pitch: 1.00, gain: 0.84, pan: 0.35 },
+    { t: 64.05, sample: "anvil_drop", pitch: 0.96, gain: 0.88, pan: 0.35 },
+    { t: 68.72, sample: "wood_knock", pitch: 0.90, gain: 0.76, pan: 0.00, dur: 0.28 },
+    { t: 68.88, sample: "bell_ding", pitch: 0.94, gain: 0.64, pan: 0.00 },
+
+    // S3 (71.50 -> 83.20): Side-by-side REAL FRED DGS10 & NASDAQCOM Evidence
+    { t: 71.36, sample: "whoosh_deep", pitch: 1.02, gain: 0.70, pan: 0.00 },
+    { t: 71.75, sample: "paper_rustle", pitch: 1.00, gain: 0.66, pan: -0.40, dur: 0.95 },
+    { t: 72.35, sample: "paper_swipe", pitch: 1.04, gain: 0.64, pan: 0.40, dur: 0.85 },
+    { t: 73.30, sample: "keyboard", pitch: 1.00, gain: 0.56, pan: 0.00, dur: 1.15 },
+    { t: 74.55, sample: "ui_click", pitch: 1.06, gain: 0.82, pan: -0.35 },
+    { t: 75.45, sample: "camera_shutter", pitch: 1.00, gain: 0.84, pan: 0.42 },
+    { t: 76.55, sample: "swish", pitch: 1.02, gain: 0.62, pan: 0.00 },
+    { t: 78.60, sample: "pop_clean", pitch: 0.98, gain: 0.74, pan: 0.00 },
+    { t: 80.05, sample: "wood_knock", pitch: 0.92, gain: 0.68, pan: 0.00, dur: 0.28 },
+
+    // S4 (83.20 -> 89.625): Obsidian NYSE B-Roll + Shrinking Gravitational Ceiling
+    { t: 83.06, sample: "whoosh_deep", pitch: 0.96, gain: 0.74, pan: 0.00 },
+    { t: 83.35, sample: "cinema_boom", pitch: 0.90, gain: 0.84, pan: 0.00 },
+    { t: 84.10, sample: "pop_clean", pitch: 0.96, gain: 0.68, pan: -0.35 },
+    { t: 84.90, sample: "tension_riser", pitch: 1.02, gain: 0.66, pan: 0.15 },
+    { t: 85.65, sample: "heavy_lever", pitch: 0.94, gain: 0.72, pan: 0.10, dur: 1.05 },
+    { t: 86.75, sample: "anvil_drop", pitch: 0.92, gain: 0.86, pan: 0.35 },
+    { t: 87.35, sample: "cinema_boom", pitch: 0.88, gain: 0.82, pan: 0.00 }
+  ];
+
+  const slashSvg = document.getElementById("slash-svg");
+  const slashWipe = createCrimsonSlashWipe(slashSvg, { accent: "#b91c1c" });
+  const SLASH_MARKS = [22.24, 71.36, 83.06];
+
+  /* =========================================================================
+     BUILD SCENE 1 (0.00 -> 22.40): One Word: DURATION + DCF Formula
+     ========================================================================= */
+  const s1Svg = document.getElementById("s1-svg");
+  createEditorialBackdrop(s1Svg, "04 · RATES UP VS STOCKS DOWN", "DISCOUNTED CASH FLOW · DURATION MATH");
+
+  const s1Shake = el("g", {}, s1Svg);
+
+  // Kicker pill (Phase 1A)
+  const s1KickerG = el("g", { opacity: 0 }, s1Shake);
+  el("rect", { x: 650, y: 102, width: 620, height: 38, rx: 6, fill: "#111215" }, s1KickerG);
+  txt("MACRO MATH  ·  BOTH BOMBS ON ONE CANVAS", {
+    x: 960, y: 127, "text-anchor": "middle", "font-size": 17, "font-weight": 800,
+    fill: "#ffc400", "letter-spacing": 2.0, class: "mono", "data-qc": "1"
+  }, s1KickerG);
+
+  // Main Question Headline (persists cleanly at top of Phase 1B too)
+  const s1QuestionG = el("g", { opacity: 0 }, s1Shake);
+  const s1QuestionTxt = txt("WHY DOES A +0.25% FED HIKE HIT AI 10x HARDER?", {
+    x: 960, y: 204, "text-anchor": "middle", "font-size": 46, "font-weight": 900,
+    fill: "#111215", "letter-spacing": -0.5, class: "ui", "data-qc": "1"
+  }, s1QuestionG);
+
+  // Phase 1A: Two Bomb Cards + Center Multiplier + Bottom Contrast Chips
+  const s1PhaseA = el("g", {}, s1Shake);
+
+  // Left Card: Bomb 1 Fed Hike
+  const s1CardL = el("g", { opacity: 0 }, s1PhaseA);
+  el("rect", {
+    x: 150, y: 268, width: 670, height: 492, rx: 14,
+    fill: "#ffffff", stroke: "#111215", "stroke-width": 3,
+    filter: "drop-shadow(0 16px 32px rgba(15,23,42,0.10))"
+  }, s1CardL);
+  el("rect", { x: 150, y: 268, width: 670, height: 10, rx: 4, fill: "#b91c1c" }, s1CardL);
+  txt("BOMB 1  ·  FEDERAL RESERVE 2:00 PM ET", {
+    x: 485, y: 318, "text-anchor": "middle", "font-size": 19, "font-weight": 800,
+    fill: "#b91c1c", "letter-spacing": 1.6, class: "mono", "data-qc": "1"
+  }, s1CardL);
+  const s1Fed = buildFedBuilding(485, 512, 0.78, "THE FED");
+  s1CardL.appendChild(s1Fed.g);
+  el("rect", { x: 220, y: 664, width: 530, height: 64, rx: 10, fill: "#b91c1c" }, s1CardL);
+  txt("+0.25% HIKE  →  4.25%", {
+    x: 485, y: 707, "text-anchor": "middle", "font-size": 32, "font-weight": 900,
+    fill: "#ffffff", "letter-spacing": 1.2, class: "mono", "data-qc": "1"
+  }, s1CardL);
+
+  // Right Card: Bomb 2 AI Giant
+  const s1CardR = el("g", { opacity: 0 }, s1PhaseA);
+  el("rect", {
+    x: 1100, y: 268, width: 670, height: 492, rx: 14,
+    fill: "#ffffff", stroke: "#111215", "stroke-width": 3,
+    filter: "drop-shadow(0 16px 32px rgba(15,23,42,0.10))"
+  }, s1CardR);
+  el("rect", { x: 1100, y: 268, width: 670, height: 10, rx: 4, fill: "#111215" }, s1CardR);
+  txt("BOMB 2  ·  LONG-DURATION AI MULTIPLE", {
+    x: 1435, y: 318, "text-anchor": "middle", "font-size": 19, "font-weight": 800,
+    fill: "#111215", "letter-spacing": 1.6, class: "mono", "data-qc": "1"
+  }, s1CardR);
+  const s1Gpu = buildGpuChipCharacter(1435, 505, 0.78, "AI GPU");
+  s1CardR.appendChild(s1Gpu.g);
+  el("rect", { x: 1170, y: 664, width: 530, height: 64, rx: 10, fill: "#111215" }, s1CardR);
+  txt("40x EARNINGS  ·  -42% CRASH", {
+    x: 1435, y: 707, "text-anchor": "middle", "font-size": 28, "font-weight": 900,
+    fill: "#f8fafc", "letter-spacing": 0.9, class: "mono", "data-qc": "1"
+  }, s1CardR);
+
+  // Center bridge badge (+ -> 10x)
+  const s1Bridge = el("g", { transform: "translate(960, 514) scale(0)" }, s1PhaseA);
+  const s1BridgeCircle = el("circle", { cx: 0, cy: 0, r: 58, fill: "#111215", stroke: "#ffffff", "stroke-width": 5 }, s1Bridge);
+  const s1BridgeTxt = txt("+", {
+    x: 0, y: 16, "text-anchor": "middle", "font-size": 46, "font-weight": 900,
+    fill: "#ffffff", class: "mono", "data-qc": "1"
+  }, s1Bridge);
+
+  // Bottom Contrast Chips (8.60s)
+  const s1ChipL = el("g", { opacity: 0 }, s1PhaseA);
+  el("rect", { x: 190, y: 814, width: 630, height: 78, rx: 10, fill: "#f0fdf4", stroke: "#15803d", "stroke-width": 3 }, s1ChipL);
+  txt("BORING GROCERY CHAIN:  BARELY TWITCHES", {
+    x: 505, y: 862, "text-anchor": "middle", "font-size": 24, "font-weight": 900,
+    fill: "#15803d", class: "ui", "data-qc": "1"
+  }, s1ChipL);
+
+  const s1ChipR = el("g", { opacity: 0 }, s1PhaseA);
+  el("rect", { x: 1100, y: 814, width: 630, height: 78, rx: 10, fill: "#fef2f2", stroke: "#b91c1c", "stroke-width": 3 }, s1ChipR);
+  txt("HIGH-MULTIPLE AI GIANT:  10x HARDER HIT", {
+    x: 1415, y: 862, "text-anchor": "middle", "font-size": 24, "font-weight": 900,
+    fill: "#b91c1c", class: "ui", "data-qc": "1"
+  }, s1ChipR);
+
+  // Phase 1B (11.80 -> 22.40): ONE WORD -> DURATION -> DCF Formula Bar
+  const s1PhaseB = el("g", { opacity: 0 }, s1Shake);
+
+  const s1OneWord = el("g", { opacity: 0 }, s1PhaseB);
+  el("rect", { x: 820, y: 214, width: 280, height: 42, rx: 6, fill: "#fef2f2", stroke: "#b91c1c", "stroke-width": 2.5 }, s1OneWord);
+  txt("ONE WORD:", {
+    x: 960, y: 243, "text-anchor": "middle", "font-size": 24, "font-weight": 900,
+    fill: "#b91c1c", "letter-spacing": 3.5, class: "mono", "data-qc": "1"
+  }, s1OneWord);
+
+  const s1DurationG = el("g", { transform: "translate(960, 422) scale(0)" }, s1PhaseB);
+  txt("DURATION", {
+    x: 0, y: 28, "text-anchor": "middle", "font-size": 196, "font-weight": 900,
+    fill: "#111215", "letter-spacing": 12, class: "ui", "data-qc": "1"
+  }, s1DurationG);
+
+  const s1DurRule = el("rect", { x: 320, y: 474, width: 0, height: 12, rx: 3, fill: "#b91c1c" }, s1PhaseB);
+  const s1DurSub = txt("HOW FAR IN THE FUTURE YOU MUST WAIT TO COLLECT YOUR CASH", {
+    x: 960, y: 530, "text-anchor": "middle", "font-size": 23, "font-weight": 800,
+    fill: "#475569", "letter-spacing": 1.6, class: "ui", opacity: 0, "data-qc": "1"
+  }, s1PhaseB);
+
+  // DCF Present-Value Formula Card (y = 592..910)
+  const s1DcfG = el("g", { opacity: 0 }, s1PhaseB);
+  el("rect", {
+    x: 118, y: 592, width: 1684, height: 322, rx: 14,
+    fill: "#0f1013", stroke: "#1e293b", "stroke-width": 3,
+    filter: "drop-shadow(0 22px 42px rgba(15,23,42,0.22))"
+  }, s1DcfG);
+  el("rect", { x: 118, y: 592, width: 14, height: 322, rx: 4, fill: "#b91c1c" }, s1DcfG);
+  txt("DISCOUNTED CASH FLOW (DCF) PRESENT-VALUE FORMULA", {
+    x: 162, y: 638, "font-size": 18, "font-weight": 800,
+    fill: "#94a3b8", "letter-spacing": 2.2, class: "mono", "data-qc": "1"
+  }, s1DcfG);
+
+  // Left Term: PRESENT VALUE
+  const s1PvBox = el("rect", {
+    x: 168, y: 682, width: 410, height: 124, rx: 10,
+    fill: "rgba(255,255,255,0.05)", stroke: "#334155", "stroke-width": 2.5
+  }, s1DcfG);
+  txt("PRESENT VALUE", {
+    x: 373, y: 758, "text-anchor": "middle", "font-size": 40, "font-weight": 900,
+    fill: "#ffffff", "letter-spacing": 1.0, class: "ui", "data-qc": "1"
+  }, s1DcfG);
+  const s1PvSub = txt("TODAY'S STOCK PRICE", {
+    x: 373, y: 848, "text-anchor": "middle", "font-size": 19, "font-weight": 800,
+    fill: "#cbd5e1", "letter-spacing": 1.6, class: "mono", opacity: 0, "data-qc": "1"
+  }, s1DcfG);
+
+  // Equals Sign
+  txt("=", {
+    x: 632, y: 766, "text-anchor": "middle", "font-size": 62, "font-weight": 900,
+    fill: "#ffc400", class: "mono"
+  }, s1DcfG);
+
+  // Right Fraction: FUTURE CASH / (1 + RATE)^YEARS
+  const s1NumBox = el("rect", {
+    x: 860, y: 666, width: 700, height: 70, rx: 8,
+    fill: "rgba(34,197,94,0.10)", stroke: "#15803d", "stroke-width": 2, opacity: 0
+  }, s1DcfG);
+  txt("FUTURE CASH", {
+    x: 1210, y: 716, "text-anchor": "middle", "font-size": 44, "font-weight": 900,
+    fill: "#4ade80", "letter-spacing": 2.0, class: "ui", "data-qc": "1"
+  }, s1DcfG);
+
+  el("line", { x1: 720, y1: 752, x2: 1700, y2: 752, stroke: "#ffffff", "stroke-width": 4.5, "stroke-linecap": "round" }, s1DcfG);
+
+  const s1DenBox = el("rect", {
+    x: 740, y: 768, width: 940, height: 76, rx: 10,
+    fill: "rgba(220,38,38,0.16)", stroke: "#ef4444", "stroke-width": 3, opacity: 0
+  }, s1DcfG);
+  txt("( 1  +  RATE ) ^ YEARS", {
+    x: 1210, y: 822, "text-anchor": "middle", "font-size": 46, "font-weight": 900,
+    fill: "#f87171", "letter-spacing": 2.2, class: "mono", "data-qc": "1"
+  }, s1DcfG);
+
+  const s1DenSub = txt("RISK-FREE RATE COMPOUNDED EVERY YEAR YOU WAIT", {
+    x: 1210, y: 886, "text-anchor": "middle", "font-size": 19, "font-weight": 800,
+    fill: "#ffc400", "letter-spacing": 1.6, class: "mono", opacity: 0, "data-qc": "1"
+  }, s1DcfG);
+
+  /* =========================================================================
+     BUILD SCENE 2 (22.40 -> 71.50): Interactive Split-Screen — Supermarket vs AI
+     ========================================================================= */
+  const s2Svg = document.getElementById("s2-svg");
+  createEditorialBackdrop(s2Svg, "04 · RATES UP VS STOCKS DOWN", "INTERACTIVE DCF DURATION LAB");
+
+  const s2Shake = el("g", {}, s2Svg);
+
+  // Top Interactive Risk-Free Rate Control Deck (y = 96..218)
+  const s2Deck = el("g", { opacity: 0 }, s2Shake);
+  el("rect", {
+    x: 96, y: 96, width: 1728, height: 122, rx: 12,
+    fill: "#f8fafc", stroke: "#cbd5e1", "stroke-width": 2.5
+  }, s2Deck);
+  txt("FED FUNDS / RISK-FREE RATE", {
+    x: 128, y: 136, "font-size": 16, "font-weight": 800,
+    fill: "#475569", "letter-spacing": 1.6, class: "mono", "data-qc": "1"
+  }, s2Deck);
+  const s2RateVal = txt("1.00%", {
+    x: 128, y: 196, "font-size": 52, "font-weight": 900,
+    fill: "#15803d", class: "mono", "data-qc": "1"
+  }, s2Deck);
+
+  // Slider Track (x = 468..1318, len = 850px, representing 1.00% -> 4.25%)
+  const SL_X0 = 468, SL_W = 850, SL_Y = 148;
+  el("rect", { x: SL_X0, y: SL_Y - 8, width: SL_W, height: 16, rx: 8, fill: "#e2e8f0" }, s2Deck);
+  const s2SlFill = el("rect", { x: SL_X0, y: SL_Y - 8, width: 0, height: 16, rx: 8, fill: "#15803d" }, s2Deck);
+  const slTicks = [
+    { r: 1.00, lbl: "1.0%" },
+    { r: 2.00, lbl: "2.0%" },
+    { r: 3.00, lbl: "3.0%" },
+    { r: 4.25, lbl: "4.25% HIKE" }
+  ];
+  for (const tk of slTicks) {
+    const tx = SL_X0 + ((tk.r - 1.0) / 3.25) * SL_W;
+    el("line", { x1: tx.toFixed(1), y1: SL_Y + 14, x2: tx.toFixed(1), y2: SL_Y + 24, stroke: tk.r === 4.25 ? "#b91c1c" : "#94a3b8", "stroke-width": 2.5 }, s2Deck);
+    txt(tk.lbl, {
+      x: tx.toFixed(1), y: SL_Y + 46, "text-anchor": "middle", "font-size": 16, "font-weight": 800,
+      fill: tk.r === 4.25 ? "#b91c1c" : "#64748b", class: "mono", "data-qc": "1"
+    }, s2Deck);
+  }
+  const s2Knob = el("g", { transform: `translate(${SL_X0}, ${SL_Y})` }, s2Deck);
+  el("rect", { x: -18, y: -24, width: 36, height: 48, rx: 8, fill: "#111215", stroke: "#ffffff", "stroke-width": 3, filter: "drop-shadow(0 4px 10px rgba(0,0,0,0.28))" }, s2Knob);
+  el("line", { x1: -6, y1: -10, x2: -6, y2: 10, stroke: "#cbd5e1", "stroke-width": 2.2, "stroke-linecap": "round" }, s2Knob);
+  el("line", { x1: 0, y1: -10, x2: 0, y2: 10, stroke: "#cbd5e1", "stroke-width": 2.2, "stroke-linecap": "round" }, s2Knob);
+  el("line", { x1: 6, y1: -10, x2: 6, y2: 10, stroke: "#cbd5e1", "stroke-width": 2.2, "stroke-linecap": "round" }, s2Knob);
+
+  // Right Live DCF Denominator Telemetry Box inside Deck (x = 1384..1796)
+  el("rect", { x: 1384, y: 112, width: 412, height: 90, rx: 8, fill: "#111215" }, s2Deck);
+  txt("10Y YIELD:", { x: 1408, y: 146, "font-size": 17, "font-weight": 800, fill: "#94a3b8", class: "mono", "data-qc": "1" }, s2Deck);
+  const s2TenYrTxt = txt("1.80%", { x: 1772, y: 146, "text-anchor": "end", "font-size": 22, "font-weight": 900, fill: "#4ade80", class: "mono", "data-qc": "1" }, s2Deck);
+  txt("YR-10 DIVISOR:", { x: 1408, y: 184, "font-size": 17, "font-weight": 800, fill: "#94a3b8", class: "mono", "data-qc": "1" }, s2Deck);
+  const s2DivTxt = txt("1.10x", { x: 1772, y: 184, "text-anchor": "end", "font-size": 22, "font-weight": 900, fill: "#ffc400", class: "mono", "data-qc": "1" }, s2Deck);
+
+  // Vertical Split Divider + subtle right-side architectural blueprint frame before Company B illuminates
+  el("line", { x1: 960, y1: 238, x2: 960, y2: 916, stroke: "#cbd5e1", "stroke-width": 2.5, "stroke-dasharray": "9 9" }, s2Shake);
+  el("rect", {
+    x: 984, y: 236, width: 840, height: 682, rx: 14,
+    fill: "rgba(248,250,252,0.55)", stroke: "#e2e8f0", "stroke-width": 2.5, "stroke-dasharray": "10 8"
+  }, s2Shake);
+
+  // ---- LEFT HALF: COMPANY A · BORING SUPERMARKET ----
+  const s2Left = el("g", { opacity: 0 }, s2Shake);
+  el("rect", {
+    x: 96, y: 236, width: 840, height: 682, rx: 14,
+    fill: "#ffffff", stroke: "#cbd5e1", "stroke-width": 2.5,
+    filter: "drop-shadow(0 12px 26px rgba(15,23,42,0.06))"
+  }, s2Left);
+  el("rect", { x: 96, y: 236, width: 840, height: 9, rx: 4, fill: "#15803d" }, s2Left);
+
+  txt("COMPANY A  ·  BORING SUPERMARKET", {
+    x: 128, y: 286, "font-size": 27, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1"
+  }, s2Left);
+  txt("SHORT DURATION  ·  CASH FRONT-LOADED IN YRS 1–3", {
+    x: 128, y: 318, "font-size": 17, "font-weight": 800, fill: "#15803d", "letter-spacing": 0.9, class: "mono", "data-qc": "1"
+  }, s2Left);
+
+  // Clean vector supermarket / dividend receipt badge (upper-right open zone above tiny Yr 5 & 10 bars!)
+  const s2ShopIcon = el("g", { transform: "translate(755, 488)" }, s2Left);
+  el("rect", { x: -76, y: -56, width: 152, height: 118, rx: 10, fill: "#f0fdf4", stroke: "#15803d", "stroke-width": 4.5 }, s2ShopIcon);
+  // Awning stripes
+  el("path", { d: "M -84 -56 L 84 -56 L 76 -22 L -76 -22 Z", fill: "#15803d", stroke: "#111215", "stroke-width": 4 }, s2ShopIcon);
+  for (const ax of [-44, 0, 44]) {
+    el("rect", { x: ax - 11, y: -54, width: 22, height: 30, fill: "#ffffff" }, s2ShopIcon);
+  }
+  el("rect", { x: -46, y: -4, width: 92, height: 48, rx: 4, fill: "#ffffff", stroke: "#15803d", "stroke-width": 3 }, s2ShopIcon);
+  txt("CASH NOW", { x: 0, y: 26, "text-anchor": "middle", "font-size": 16, "font-weight": 900, fill: "#15803d", class: "mono" }, s2ShopIcon);
+
+  // Left Chart Baseline & Grid
+  const BASE_Y = 768;
+  el("line", { x1: 136, y1: BASE_Y, x2: 896, y2: BASE_Y, stroke: "#111215", "stroke-width": 3 }, s2Left);
+  for (const gy of [668, 568, 468]) {
+    el("line", { x1: 136, y1: gy, x2: 896, y2: gy, stroke: "#f1f5f9", "stroke-width": 1.6 }, s2Left);
+  }
+
+  // Company A Bars: YR 1 ($100), YR 2 ($95), YR 3 ($90), YR 5 ($30), YR 10 ($20)
+  const barsA = [
+    { yr: "YR 1", cash: 100, h0: 310, shrinkMax: 0.032, tPop: 25.55 },
+    { yr: "YR 2", cash: 95,  h0: 294, shrinkMax: 0.056, tPop: 26.10 },
+    { yr: "YR 3", cash: 90,  h0: 279, shrinkMax: 0.080, tPop: 26.65 },
+    { yr: "YR 5", cash: 30,  h0: 93,  shrinkMax: 0.130, tPop: 27.20 },
+    { yr: "YR 10", cash: 20, h0: 62,  shrinkMax: 0.220, tPop: 27.75 }
+  ].map((b, i) => {
+    const cx = 216 + i * 150;
+    const bw = 90;
+    const ghost = el("rect", {
+      x: cx - bw / 2, y: BASE_Y - b.h0, width: bw, height: b.h0, rx: 6,
+      fill: "rgba(21,128,61,0.06)", stroke: "#86efac", "stroke-width": 2.5, "stroke-dasharray": "6 5", opacity: 0
+    }, s2Left);
+    const bar = el("rect", {
+      x: cx - bw / 2, y: BASE_Y, width: bw, height: 0, rx: 6,
+      fill: "#15803d", stroke: "#14532d", "stroke-width": 2.5
+    }, s2Left);
+    const valTxt = txt(`$${b.cash}`, {
+      x: cx, y: BASE_Y - b.h0 - 14, "text-anchor": "middle", "font-size": 24, "font-weight": 900,
+      fill: "#15803d", class: "mono", opacity: 0, "data-qc": "1"
+    }, s2Left);
+    txt(b.yr, {
+      x: cx, y: BASE_Y + 34, "text-anchor": "middle", "font-size": 19, "font-weight": 800,
+      fill: "#475569", class: "mono", "data-qc": "1"
+    }, s2Left);
+    return { ...b, cx, bw, ghost, bar, valTxt };
+  });
+
+  // Left Verdict Box (y = 828..896)
+  const s2VerdictABox = el("rect", {
+    x: 128, y: 828, width: 776, height: 68, rx: 10,
+    fill: "#f1f5f9", stroke: "#cbd5e1", "stroke-width": 2.5
+  }, s2Left);
+  const s2VerdictATxt = txt("BASELINE FAIR VALUE:  100%  (STEADY DIVIDENDS)", {
+    x: 516, y: 871, "text-anchor": "middle", "font-size": 24, "font-weight": 900,
+    fill: "#334155", class: "ui", "data-qc": "1"
+  }, s2Left);
+
+  // ---- RIGHT HALF: COMPANY B · 40x AI SUPERSTAR ----
+  const s2Right = el("g", { opacity: 0 }, s2Shake);
+  const s2CardB = el("rect", {
+    x: 984, y: 236, width: 840, height: 682, rx: 14,
+    fill: "#ffffff", stroke: "#cbd5e1", "stroke-width": 2.5,
+    filter: "drop-shadow(0 12px 26px rgba(15,23,42,0.06))"
+  }, s2Right);
+  const s2StripeB = el("rect", { x: 984, y: 236, width: 840, height: 9, rx: 4, fill: "#1e293b" }, s2Right);
+
+  txt("COMPANY B  ·  40x AI SUPERSTAR", {
+    x: 1016, y: 286, "font-size": 27, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1"
+  }, s2Right);
+  txt("LONG DURATION  ·  PROFITS BACK-LOADED IN YRS 5, 7 & 10", {
+    x: 1016, y: 318, "font-size": 17, "font-weight": 800, fill: "#b91c1c", "letter-spacing": 0.8, class: "mono", "data-qc": "1"
+  }, s2Right);
+
+  // Expressive AI GPU Chip Character in the wide-open upper-left area above tiny Yr 1 & Yr 2 bars!
+  const s2GpuHolder = el("g", { transform: "translate(1156, 486)" }, s2Right);
+  const s2Gpu = buildGpuChipCharacter(0, 0, 0.64, "AI GPU");
+  s2GpuHolder.appendChild(s2Gpu.g);
+
+  // Right Chart Baseline & Grid
+  el("line", { x1: 1024, y1: BASE_Y, x2: 1784, y2: BASE_Y, stroke: "#111215", "stroke-width": 3 }, s2Right);
+  for (const gy of [668, 568, 468]) {
+    el("line", { x1: 1024, y1: gy, x2: 1784, y2: gy, stroke: "#f1f5f9", "stroke-width": 1.6 }, s2Right);
+  }
+
+  // Company B Bars: YR 1 ($10), YR 2 ($25), YR 5 ($65), YR 7 ($140), YR 10 ($220)
+  const barsB = [
+    { yr: "YR 1",  cash: 10,  h0: 22,  shrinkMax: 0.04, tPop: 41.30, lossLbl: "" },
+    { yr: "YR 2",  cash: 25,  h0: 46,  shrinkMax: 0.08, tPop: 41.95, lossLbl: "" },
+    { yr: "YR 5",  cash: 65,  h0: 112, shrinkMax: 0.22, tPop: 42.75, lossLbl: "" },
+    { yr: "YR 7",  cash: 140, h0: 228, shrinkMax: 0.30, tPop: 43.75, lossLbl: "-30%" },
+    { yr: "YR 10", cash: 220, h0: 350, shrinkMax: 0.38, tPop: 44.75, lossLbl: "-38%" }
+  ].map((b, i) => {
+    const cx = 1104 + i * 150;
+    const bw = 90;
+    const ghost = el("rect", {
+      x: cx - bw / 2, y: BASE_Y - b.h0, width: bw, height: b.h0, rx: 6,
+      fill: "rgba(220,38,38,0.08)", stroke: "#ef4444", "stroke-width": 2.5, "stroke-dasharray": "7 5", opacity: 0
+    }, s2Right);
+    const bar = el("rect", {
+      x: cx - bw / 2, y: BASE_Y, width: bw, height: 0, rx: 6,
+      fill: "#1e293b", stroke: "#0f172a", "stroke-width": 2.5
+    }, s2Right);
+    const valTxt = txt(`$${b.cash}`, {
+      x: cx, y: BASE_Y - b.h0 - 14, "text-anchor": "middle", "font-size": 24, "font-weight": 900,
+      fill: "#1e293b", class: "mono", opacity: 0, "data-qc": "1"
+    }, s2Right);
+    const lossTxt = b.lossLbl ? txt(b.lossLbl, {
+      x: cx, y: BASE_Y - b.h0 + 36, "text-anchor": "middle", "font-size": 22, "font-weight": 900,
+      fill: "#b91c1c", class: "mono", opacity: 0, "data-qc": "1"
+    }, s2Right) : null;
+    txt(b.yr, {
+      x: cx, y: BASE_Y + 34, "text-anchor": "middle", "font-size": 19, "font-weight": 800,
+      fill: "#475569", class: "mono", "data-qc": "1"
+    }, s2Right);
+    return { ...b, cx, bw, ghost, bar, valTxt, lossTxt };
+  });
+
+  // Right Verdict Box (y = 828..896)
+  const s2VerdictBBox = el("rect", {
+    x: 1016, y: 828, width: 776, height: 68, rx: 10,
+    fill: "#f1f5f9", stroke: "#cbd5e1", "stroke-width": 2.5
+  }, s2Right);
+  const s2VerdictBTxt = txt("40x P/E  ·  PRICED FOR FUTURE DECADE GROWTH", {
+    x: 1404, y: 871, "text-anchor": "middle", "font-size": 24, "font-weight": 900,
+    fill: "#334155", class: "ui", "data-qc": "1"
+  }, s2Right);
+
+  // Bottom Silence-Gap Punchline Banner (68.55 -> 71.50, y = 934..1002)
+  const s2PunchG = el("g", { opacity: 0 }, s2Shake);
+  el("rect", { x: 96, y: 934, width: 1728, height: 68, rx: 10, fill: "#111215" }, s2PunchG);
+  el("rect", { x: 96, y: 934, width: 14, height: 68, rx: 4, fill: "#b91c1c" }, s2PunchG);
+  txt("NEXT QUARTER EARNINGS: NEVER MISS BY A PENNY   ·   STOCK VALUE: STILL -28%", {
+    x: 960, y: 977, "text-anchor": "middle", "font-size": 26, "font-weight": 900,
+    fill: "#ffc400", "letter-spacing": 1.1, class: "ui", "data-qc": "1"
+  }, s2PunchG);
+
+  /* =========================================================================
+     BUILD SCENE 3 (71.50 -> 83.20): Primary-Source Evidence — FRED DGS10 vs NASDAQ
+     ========================================================================= */
+  const s3BgSvg = document.getElementById("s3-bg-svg");
+  createEditorialBackdrop(s3BgSvg, "04 · RATES UP VS STOCKS DOWN", "PRIMARY-SOURCE EVIDENCE · FRED.STLOUISFED.ORG");
+
+  const s3Svg = document.getElementById("s3-svg");
+
+  // Top Header Pills above the two real FRED browser viewports (y = 100..142)
+  const s3HdrL = el("g", { opacity: 0 }, s3Svg);
+  el("rect", { x: 88, y: 100, width: 660, height: 42, rx: 6, fill: "#b91c1c" }, s3HdrL);
+  txt("FRED · 10-YEAR TREASURY YIELD (DGS10)  ▲ 5.01%", {
+    x: 418, y: 128, "text-anchor": "middle", "font-size": 20, "font-weight": 900,
+    fill: "#ffffff", "letter-spacing": 0.8, class: "mono", "data-qc": "1"
+  }, s3HdrL);
+
+  const s3HdrR = el("g", { opacity: 0 }, s3Svg);
+  el("rect", { x: 784, y: 100, width: 1048, height: 42, rx: 6, fill: "#111215" }, s3HdrR);
+  txt("FRED · NASDAQ COMPOSITE (NASDAQCOM)  ▼ DEC 8 CLIFF: 24,026.10", {
+    x: 1308, y: 128, "text-anchor": "middle", "font-size": 20, "font-weight": 900,
+    fill: "#ffffff", "letter-spacing": 0.8, class: "mono", "data-qc": "1"
+  }, s3HdrR);
+
+  // Center inverse-correlation connector medallion over the 36px gutter (x = 766, y = 492)
+  const s3Link = el("g", { transform: "translate(766, 492) scale(0)" }, s3Svg);
+  el("circle", { cx: 0, cy: 0, r: 30, fill: "#111215", stroke: "#ffffff", "stroke-width": 4, filter: "drop-shadow(0 6px 14px rgba(0,0,0,0.35))" }, s3Link);
+  txt("⇄", { x: 0, y: 12, "text-anchor": "middle", "font-size": 34, "font-weight": 900, fill: "#ffc400", class: "ui" }, s3Link);
+
+  // Bottom Synthesis Bar (y = 864..958)
+  const s3SynthG = el("g", { opacity: 0 }, s3Svg);
+  el("rect", {
+    x: 88, y: 864, width: 1744, height: 92, rx: 10,
+    fill: "#111215", filter: "drop-shadow(0 16px 32px rgba(15,23,42,0.18))"
+  }, s3SynthG);
+  el("rect", { x: 88, y: 864, width: 14, height: 92, rx: 4, fill: "#b91c1c" }, s3SynthG);
+  txt("WHEN RISK-FREE YIELDS SURGE  →  VALUATIONS COMPRESS FIRST · STORIES BREAK SECOND", {
+    x: 960, y: 920, "text-anchor": "middle", "font-size": 28, "font-weight": 900,
+    fill: "#ffffff", "letter-spacing": 0.7, class: "ui", "data-qc": "1"
+  }, s3SynthG);
+
+  const s3SrcTxt = txt("PRIMARY SOURCES: FEDERAL RESERVE BANK OF ST. LOUIS (FRED DGS10 & NASDAQCOM · DEC 2026)", {
+    x: 1832, y: 992, "text-anchor": "end", "font-size": 16, "font-weight": 700,
+    fill: "#64748b", class: "mono", opacity: 0, "data-qc": "1"
+  }, s3Svg);
+
+  const s3LeftDoc = document.getElementById("s3-left-doc");
+  const s3LeftInner = document.getElementById("s3-left-inner");
+  const s3DgsObs = document.getElementById("s3-dgs-obs");
+  const s3DgsSurge = document.getElementById("s3-dgs-surge");
+
+  const s3RightDoc = document.getElementById("s3-right-doc");
+  const s3RightInner = document.getElementById("s3-right-inner");
+  const s3NdxObs = document.getElementById("s3-ndx-obs");
+  const s3NdxCliff = document.getElementById("s3-ndx-cliff");
+  const s3NdxTag = document.getElementById("s3-ndx-tag");
+
+  /* =========================================================================
+     BUILD SCENE 4 (83.20 -> 89.625): Obsidian Real 12fps NYSE B-Roll — Gravitational Ceiling
+     ========================================================================= */
+  const s4Canvas = document.getElementById("s4-broll-cv");
+  const s4Player = createBrollPlayer(s4Canvas, { dir: "assets/frames/nyse_broll", count: 96, fps: 12 });
+  const s4Svg = document.getElementById("s4-svg");
+
+  const s4Shake = el("g", {}, s4Svg);
+
+  // Dark editorial masthead
+  el("rect", { x: 72, y: 38, width: 10, height: 24, rx: 1, fill: "#dc2626" }, s4Shake);
+  txt("04 · THE GRAVITATIONAL CEILING", {
+    x: 96, y: 58, "font-size": 20, "font-weight": 800, fill: "#ffffff", "letter-spacing": 1.6, class: "ui"
+  }, s4Shake);
+  txt("FED FUNDS 4.25% · MULTIPLE COMPRESSION", {
+    x: 1848, y: 57, "text-anchor": "end", "font-size": 16, "font-weight": 700, fill: "#cbd5e1", "letter-spacing": 1.4, class: "mono"
+  }, s4Shake);
+  el("line", { x1: 72, y1: 78, x2: 1848, y2: 78, stroke: "rgba(255,255,255,0.28)", "stroke-width": 2 }, s4Shake);
+
+  // Top Title & Live Fed Funds Rate Pill (y = 102..166)
+  txt("HIGHER RATES SHRINK EVERY AI MULTIPLE", {
+    x: 96, y: 148, "font-size": 46, "font-weight": 900, fill: "#ffffff", "letter-spacing": -0.4, class: "ui", "data-qc": "1"
+  }, s4Shake);
+
+  el("rect", { x: 1392, y: 100, width: 440, height: 64, rx: 8, fill: "#b91c1c", stroke: "rgba(255,255,255,0.30)", "stroke-width": 2 }, s4Shake);
+  const s4FedPillTxt = txt("FED FUNDS: 1.00%", {
+    x: 1612, y: 143, "text-anchor": "middle", "font-size": 30, "font-weight": 900,
+    fill: "#ffffff", "letter-spacing": 1.2, class: "mono", "data-qc": "1"
+  }, s4Shake);
+
+  // Translucent Obsidian Architectural Chart Panel (x = 96..1824, y = 196..938)
+  el("rect", {
+    x: 96, y: 196, width: 1728, height: 742, rx: 14,
+    fill: "rgba(15,16,19,0.78)", stroke: "rgba(255,255,255,0.22)", "stroke-width": 2
+  }, s4Shake);
+
+  // Top-left Compression Progression Pill inside Chart (x = 136..780, y = 224..280)
+  el("rect", { x: 136, y: 222, width: 650, height: 52, rx: 8, fill: "rgba(255,255,255,0.08)", stroke: "rgba(255,196,0,0.55)", "stroke-width": 2 }, s4Shake);
+  txt("AI MULTIPLE COMPRESSION:  42x  →  35x  →  26x", {
+    x: 461, y: 257, "text-anchor": "middle", "font-size": 24, "font-weight": 900,
+    fill: "#ffc400", "letter-spacing": 0.8, class: "mono", "data-qc": "1"
+  }, s4Shake);
+
+  // Chart Axis Mapping: y = 840 (0x) up to y = 290 (48x) -> 11.458 px per 1x
+  const C4_BASE = 840;
+  const mapMulY = (m) => C4_BASE - m * 11.45;
+
+  for (const mTick of [15, 25, 35, 45]) {
+    const gy = mapMulY(mTick);
+    el("line", { x1: 224, y1: gy.toFixed(1), x2: 1744, y2: gy.toFixed(1), stroke: "rgba(255,255,255,0.14)", "stroke-width": 1.5, "stroke-dasharray": "6 8" }, s4Shake);
+    txt(`${mTick}x`, {
+      x: 204, y: (gy + 7).toFixed(1), "text-anchor": "end", "font-size": 20, "font-weight": 700,
+      fill: "#94a3b8", class: "mono", "data-qc": "1"
+    }, s4Shake);
+  }
+  el("line", { x1: 224, y1: C4_BASE, x2: 1744, y2: C4_BASE, stroke: "rgba(255,255,255,0.65)", "stroke-width": 3 }, s4Shake);
+
+  // Three AI Multiple Columns (cx = 470, 960, 1450; w = 220px)
+  const s4Cols = [
+    { cx: 470,  startM: 42, targetM: 42, rateLbl: "1.00% RATE  ·  LOW FLOOR", fill: "#64748b", stroke: "#cbd5e1", tIn: 83.40 },
+    { cx: 960,  startM: 42, targetM: 35, rateLbl: "2.75% RATE  ·  SQUEEZE",   fill: "#d97706", stroke: "#fde68a", tIn: 84.35 },
+    { cx: 1450, startM: 42, targetM: 26, rateLbl: "4.25% TODAY ·  CRUSHED",   fill: "#dc2626", stroke: "#fca5a5", tIn: 85.15 }
+  ].map((c) => {
+    const bw = 220;
+    const ghostTop = mapMulY(42);
+    const ghost = el("rect", {
+      x: c.cx - bw / 2, y: ghostTop.toFixed(1), width: bw, height: (C4_BASE - ghostTop).toFixed(1), rx: 8,
+      fill: "rgba(255,255,255,0.03)", stroke: "rgba(255,255,255,0.32)", "stroke-width": 2.5, "stroke-dasharray": "8 7", opacity: 0
+    }, s4Shake);
+    const bar = el("rect", {
+      x: c.cx - bw / 2, y: C4_BASE, width: bw, height: 0, rx: 8,
+      fill: c.fill, stroke: c.stroke, "stroke-width": 3
+    }, s4Shake);
+    const numTxt = txt(`${c.targetM}x`, {
+      x: c.cx, y: (mapMulY(c.targetM) + 64).toFixed(1), "text-anchor": "middle", "font-size": 58, "font-weight": 900,
+      fill: "#ffffff", class: "mono", opacity: 0, "data-qc": "1"
+    }, s4Shake);
+    txt(c.rateLbl, {
+      x: c.cx, y: C4_BASE + 46, "text-anchor": "middle", "font-size": 20, "font-weight": 800,
+      fill: "#e2e8f0", class: "mono", "data-qc": "1"
+    }, s4Shake);
+    return { ...c, bw, ghost, bar, numTxt };
+  });
+
+  // Diagonal Compression Slope Line connecting the shrinking tops
+  const s4Slope = el("polyline", {
+    points: "", fill: "none", stroke: "#ffffff", "stroke-width": 4.5, "stroke-dasharray": "10 8", opacity: 0
+  }, s4Shake);
+
+  // Heavy Descending White + Crimson GRAVITATIONAL CEILING Beam over Column 3 (x = 1210..1690)
+  const s4BeamG = el("g", { opacity: 0 }, s4Shake);
+  // Downward force chevrons
+  for (const ax of [1310, 1450, 1590]) {
+    el("polygon", { points: `${ax - 16},-44 ${ax + 16},-44 ${ax},-16`, fill: "#ef4444" }, s4BeamG);
+  }
+  // High-contrast label pill cleanly mounted above the arrows (never touches Col 2 or Col 3 text!)
+  el("rect", { x: 1210, y: -110, width: 480, height: 52, rx: 8, fill: "#dc2626", stroke: "#ffffff", "stroke-width": 3 }, s4BeamG);
+  txt("GRAVITATIONAL CEILING", {
+    x: 1450, y: -75, "text-anchor": "middle", "font-size": 26, "font-weight": 900,
+    fill: "#ffffff", "letter-spacing": 2.0, class: "ui", "data-qc": "1"
+  }, s4BeamG);
+  // Heavy Steel I-Beam Pressing Down Directly onto Column 3 Top
+  el("rect", { x: 1200, y: -12, width: 500, height: 18, rx: 4, fill: "#ffffff", stroke: "#b91c1c", "stroke-width": 4, filter: "drop-shadow(0 6px 18px rgba(220,38,38,0.55))" }, s4BeamG);
+
+  /* =========================================================================
+     MASTER DETERMINISTIC RENDER LOOP (t in [0, 89.625])
+     ========================================================================= */
+  const scenes = [
+    { el: document.getElementById("s1"), a: 0.00,  b: 22.40 },
+    { el: document.getElementById("s2"), a: 22.40, b: 71.50 },
+    { el: document.getElementById("s3"), a: 71.50, b: 83.20 },
+    { el: document.getElementById("s4"), a: 83.20, b: DUR + 1 }
+  ];
+
+  function setActive(t) {
+    for (const sc of scenes) {
+      const on = t >= sc.a && t < sc.b;
+      sc.el.classList.toggle("active", on);
+    }
+  }
+
+  function render(tRaw) {
+    const t = clamp(Number(tRaw) || 0, 0, DUR);
+    setActive(t);
+
+    if (t < 22.40) {
+      // ---- SCENE 1 ----
+      const [sx, sy] = shakeXY(t, 12.60, 14, 9);
+      s1Shake.setAttribute("transform", `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
+
+      const outA = 1 - eo(seg(t, 11.25, 11.70));
+      s1KickerG.setAttribute("opacity", (lerp(0.65, 1.0, eo(seg(t, 0.00, 0.28))) * outA).toFixed(2));
+      s1PhaseA.setAttribute("opacity", outA.toFixed(2));
+
+      // Question headline enters at 5.55s and glides slightly up when Phase 1B enters
+      const qIn = eo(seg(t, 5.50, 6.05));
+      const qShift = eio(seg(t, 11.40, 11.95));
+      s1QuestionG.setAttribute("opacity", qIn.toFixed(2));
+      s1QuestionTxt.setAttribute("y", lerp(204, 152, qShift).toFixed(1));
+      s1QuestionTxt.setAttribute("font-size", lerp(46, 36, qShift).toFixed(1));
+      s1QuestionTxt.setAttribute("fill", qShift > 0.5 ? "#475569" : "#111215");
+
+      // Phase 1A bomb cards enter immediately on the opening hook beat
+      const lIn = eo(seg(t, 0.05, 0.55));
+      s1CardL.setAttribute("opacity", lIn.toFixed(2));
+      s1CardL.setAttribute("transform", `translate(${lerp(-32, 0, lIn).toFixed(1)}, 0)`);
+
+      const rIn = eo(seg(t, 0.35, 0.90));
+      s1CardR.setAttribute("opacity", rIn.toFixed(2));
+      s1CardR.setAttribute("transform", `translate(${lerp(32, 0, rIn).toFixed(1)}, 0)`);
+
+      // Subtle animated pupils + sweat on Fed & AI GPU
+      const gaze = Math.sin(t * 2.4) * 3.0;
+      s1Fed.pupL.setAttribute("cx", (-18 + gaze).toFixed(1));
+      s1Fed.pupR.setAttribute("cx", (26 + gaze).toFixed(1));
+      s1Gpu.pupL.setAttribute("cx", (-28 - (t > 6.5 ? 5 : 0)).toFixed(1));
+      s1Gpu.pupR.setAttribute("cx", (28 - (t > 6.5 ? 5 : 0)).toFixed(1));
+      s1Gpu.sweat.setAttribute("opacity", t > 7.4 ? "0.95" : "0");
+
+      // Bridge badge transitions from + to crimson 10x at 7.55s
+      const bPop = springPop(t, 0.30, 0.40);
+      const b10 = t >= 7.52;
+      const bPop2 = b10 ? (1 + (springPop(t, 7.52, 0.36) - 1) * 0.45) : 1;
+      s1Bridge.setAttribute("transform", `translate(960, 514) scale(${(bPop * bPop2).toFixed(3)})`);
+      s1BridgeCircle.setAttribute("fill", b10 ? "#b91c1c" : "#111215");
+      s1BridgeTxt.textContent = b10 ? "10x" : "+";
+      s1BridgeTxt.setAttribute("font-size", b10 ? "38" : "46");
+
+      s1ChipL.setAttribute("opacity", eo(seg(t, 8.60, 9.05)).toFixed(2));
+      s1ChipR.setAttribute("opacity", eo(seg(t, 9.00, 9.45)).toFixed(2));
+
+      // Phase 1B: ONE WORD: -> GIANT DURATION -> DCF Formula
+      const inB = eo(seg(t, 11.68, 12.00));
+      s1PhaseB.setAttribute("opacity", inB.toFixed(2));
+      s1OneWord.setAttribute("opacity", eo(seg(t, 11.78, 12.10)).toFixed(2));
+
+      const durSc = springPop(t, 12.58, 0.42);
+      s1DurationG.setAttribute("transform", `translate(960, 422) scale(${durSc.toFixed(3)})`);
+      const ruleW = eo(seg(t, 12.66, 13.15)) * 1280;
+      s1DurRule.setAttribute("x", (960 - ruleW * 0.5).toFixed(1));
+      s1DurRule.setAttribute("width", ruleW.toFixed(1));
+      s1DurSub.setAttribute("opacity", eo(seg(t, 13.00, 13.55)).toFixed(2));
+
+      // DCF Formula Card glides cleanly up at 13.80s
+      const dcfU = eo(seg(t, 13.80, 14.45));
+      s1DcfG.setAttribute("opacity", dcfU.toFixed(2));
+      s1DcfG.setAttribute("transform", `translate(0, ${lerp(36, 0, dcfU).toFixed(1)})`);
+
+      // Sequential highlights on formula terms matching speech
+      const pvHi = eo(seg(t, 14.80, 15.25));
+      s1PvBox.setAttribute("stroke", pvHi > 0.3 ? "#ffc400" : "#334155");
+      s1PvBox.setAttribute("fill", `rgba(255,196,0,${(0.04 + pvHi * 0.12).toFixed(2)})`);
+      s1PvSub.setAttribute("opacity", pvHi.toFixed(2));
+
+      s1NumBox.setAttribute("opacity", eo(seg(t, 16.40, 16.90)).toFixed(2));
+
+      const denHi = eo(seg(t, 19.05, 19.60));
+      const pulse = t > 19.4 ? (0.85 + Math.sin(t * 7.0) * 0.15) : 1;
+      s1DenBox.setAttribute("opacity", (denHi * pulse).toFixed(2));
+      s1DenSub.setAttribute("opacity", eo(seg(t, 20.20, 20.75)).toFixed(2));
+
+    } else if (t < 71.50) {
+      // ---- SCENE 2: INTERACTIVE SPLIT-SCREEN ----
+      const [sx, sy] = shakeXY(t, 64.05, 13, 8);
+      s2Shake.setAttribute("transform", `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
+
+      s2Deck.setAttribute("opacity", eo(seg(t, 22.45, 22.95)).toFixed(2));
+      s2Left.setAttribute("opacity", eo(seg(t, 22.85, 23.45)).toFixed(2));
+      s2Right.setAttribute("opacity", eo(seg(t, 35.40, 36.05)).toFixed(2));
+
+      // Compute active Risk-Free Rate across Scene 2 timeline:
+      // 22.40 -> 31.50: 1.00%
+      // 31.50 -> 33.10: nudges to 2.00% ("Raise interest rates by one percent")
+      // 33.10 -> 35.00: holds 2.00%
+      // 35.00 -> 35.70: returns smoothly to 1.00% to introduce Company B baseline
+      // 35.70 -> 49.50: 1.00%
+      // 49.50 -> 57.20: cranks aggressively 1.00% -> 4.25% ("Fed hikes back to 4.25%")
+      // 57.20 -> 71.50: locked at 4.25%!
+      let rate = 1.00;
+      if (t >= 31.50 && t < 35.00) {
+        rate = lerp(1.00, 2.00, eio(seg(t, 31.50, 33.10)));
+      } else if (t >= 35.00 && t < 35.75) {
+        rate = lerp(2.00, 1.00, eio(seg(t, 35.00, 35.75)));
+      } else if (t >= 49.50) {
+        rate = lerp(1.00, 4.25, eio(seg(t, 49.50, 57.20)));
+      }
+      const rateFrac = clamp((rate - 1.00) / 3.25); // 0 at 1.00%, 1 at 4.25%
+
+      // Update slider UI & telemetry
+      const knobX = SL_X0 + rateFrac * SL_W;
+      const isHigh = rate >= 2.60;
+      const slCol = isHigh ? "#b91c1c" : (rate > 1.35 ? "#d97706" : "#15803d");
+      s2RateVal.textContent = `${rate.toFixed(2)}%`;
+      s2RateVal.setAttribute("fill", slCol);
+      s2SlFill.setAttribute("width", (rateFrac * SL_W).toFixed(1));
+      s2SlFill.setAttribute("fill", slCol);
+      s2Knob.setAttribute("transform", `translate(${knobX.toFixed(1)}, ${SL_Y})`);
+
+      const tenYr = lerp(1.80, 5.01, rateFrac);
+      const yr10Div = Math.pow(1 + rate / 100, 10);
+      s2TenYrTxt.textContent = `${tenYr.toFixed(2)}%`;
+      s2TenYrTxt.setAttribute("fill", isHigh ? "#f87171" : "#4ade80");
+      s2DivTxt.textContent = `${yr10Div.toFixed(2)}x`;
+
+      // Update Company A Bars (front-loaded emerald, barely shrink!)
+      // Use small twitch during 31.5..35.0 AND mild -4% total during 49.5..71.5
+      const shrinkA = rateFrac;
+      barsA.forEach((b) => {
+        const popU = eo(seg(t, b.tPop, b.tPop + 0.45));
+        const curH = b.h0 * popU * (1 - b.shrinkMax * shrinkA);
+        b.bar.setAttribute("y", (BASE_Y - curH).toFixed(1));
+        b.bar.setAttribute("height", Math.max(0, curH).toFixed(1));
+        b.ghost.setAttribute("opacity", (popU * clamp(shrinkA * 1.4)).toFixed(2));
+        b.valTxt.setAttribute("opacity", popU.toFixed(2));
+        b.valTxt.setAttribute("y", (BASE_Y - b.h0 * popU - 14).toFixed(1));
+      });
+
+      // Company A Verdict
+      const showATwitch = (t >= 32.80 && t < 35.40) || t >= 55.00;
+      if (showATwitch) {
+        s2VerdictABox.setAttribute("fill", "#f0fdf4");
+        s2VerdictABox.setAttribute("stroke", "#15803d");
+        s2VerdictATxt.setAttribute("fill", "#15803d");
+        s2VerdictATxt.textContent = "-4% FAIR VALUE  ·  BARELY TWITCHES";
+      } else {
+        s2VerdictABox.setAttribute("fill", "#f1f5f9");
+        s2VerdictABox.setAttribute("stroke", "#cbd5e1");
+        s2VerdictATxt.setAttribute("fill", "#334155");
+        s2VerdictATxt.textContent = "BASELINE FAIR VALUE:  100%  (REAL CASH NOW)";
+      }
+
+      // Update Company B Bars (back-loaded AI superstar — collapses dramatically at 4.25%!)
+      // Cascade the bar collapse across 51.0 -> 62.5s so each Year 5/7/10 collapse hits cleanly!
+      const collapseP = t < 49.50 ? 0 : eio(seg(t, 50.20, 62.20));
+      barsB.forEach((b, idx) => {
+        const popU = eo(seg(t, b.tPop, b.tPop + 0.50));
+        const delay = idx * 0.08;
+        const barDrop = clamp((collapseP - delay) / (1 - delay));
+        const curH = b.h0 * popU * (1 - b.shrinkMax * barDrop);
+        b.bar.setAttribute("y", (BASE_Y - curH).toFixed(1));
+        b.bar.setAttribute("height", Math.max(0, curH).toFixed(1));
+        const barCol = barDrop > 0.25 ? "#b91c1c" : "#1e293b";
+        b.bar.setAttribute("fill", barCol);
+        b.bar.setAttribute("stroke", barDrop > 0.25 ? "#7f1d1d" : "#0f172a");
+        b.ghost.setAttribute("opacity", (popU * clamp(barDrop * 1.6)).toFixed(2));
+        b.valTxt.setAttribute("opacity", popU.toFixed(2));
+        // Keep original cash value cleanly above the ghost top and center the crimson % loss inside the empty void!
+        if (b.lossTxt) {
+          const voidH = b.h0 - curH;
+          const showLoss = barDrop > 0.45 && voidH > 44;
+          b.lossTxt.setAttribute("opacity", showLoss ? eo(clamp((barDrop - 0.45) / 0.30)).toFixed(2) : "0");
+          b.lossTxt.setAttribute("y", (BASE_Y - b.h0 + voidH * 0.5 + 8).toFixed(1));
+          b.valTxt.setAttribute("y", (BASE_Y - b.h0 * popU - 12).toFixed(1));
+          b.valTxt.setAttribute("fill", barDrop > 0.35 ? "#64748b" : "#1e293b");
+        } else {
+          b.valTxt.setAttribute("y", (BASE_Y - b.h0 * popU - 14).toFixed(1));
+          b.valTxt.setAttribute("fill", barDrop > 0.25 ? "#b91c1c" : "#1e293b");
+        }
+      });
+
+      // AI GPU Character reacts dynamically to its collapsing bars!
+      const gpuStress = clamp((t - 51.0) / 10.0);
+      const jitterX = gpuStress > 0.35 && t < 66.5 ? Math.sin(t * 36) * 2.5 * gpuStress : 0;
+      const bobY = Math.sin(t * 3.4) * 3.5;
+      s2GpuHolder.setAttribute("transform", `translate(${(1156 + jitterX).toFixed(1)}, ${(486 + bobY).toFixed(1)})`);
+      s2Gpu.pupL.setAttribute("cx", (-25 + 6 * gpuStress).toFixed(1));
+      s2Gpu.pupR.setAttribute("cx", (31 + 6 * gpuStress).toFixed(1));
+      s2Gpu.pupL.setAttribute("cy", (4 + 4 * gpuStress).toFixed(1));
+      s2Gpu.pupR.setAttribute("cy", (4 + 4 * gpuStress).toFixed(1));
+      s2Gpu.sweat.setAttribute("opacity", gpuStress > 0.22 ? "0.95" : "0");
+
+      // Company B Card & Verdict transition into CRUSHED state
+      const crushed = t >= 63.50;
+      s2StripeB.setAttribute("fill", collapseP > 0.25 ? "#b91c1c" : "#1e293b");
+      s2CardB.setAttribute("stroke", crushed ? "#dc2626" : "#cbd5e1");
+      if (crushed) {
+        s2VerdictBBox.setAttribute("fill", "#fef2f2");
+        s2VerdictBBox.setAttribute("stroke", "#b91c1c");
+        s2VerdictBTxt.setAttribute("fill", "#b91c1c");
+        s2VerdictBTxt.textContent = "-28% FAIR VALUE CRUSHED!";
+      } else if (collapseP > 0.10) {
+        const pct = Math.round(lerp(0, -28, collapseP));
+        s2VerdictBBox.setAttribute("fill", "#fff7ed");
+        s2VerdictBBox.setAttribute("stroke", "#ea580c");
+        s2VerdictBTxt.setAttribute("fill", "#c2410c");
+        s2VerdictBTxt.textContent = `FAIR VALUE FALLING:  ${pct}%  (RATE ${rate.toFixed(2)}%)`;
+      } else {
+        s2VerdictBBox.setAttribute("fill", "#f1f5f9");
+        s2VerdictBBox.setAttribute("stroke", "#cbd5e1");
+        s2VerdictBTxt.setAttribute("fill", "#334155");
+        s2VerdictBTxt.textContent = "40x P/E  ·  PRICED FOR FUTURE DECADE GROWTH";
+      }
+
+      // Silence-gap punchline banner (68.55 -> 71.50)
+      const punchU = eo(seg(t, 68.55, 69.05));
+      s2PunchG.setAttribute("opacity", punchU.toFixed(2));
+      s2PunchG.setAttribute("transform", `translate(0, ${lerp(24, 0, punchU).toFixed(1)})`);
+
+    } else if (t < 83.20) {
+      // ---- SCENE 3: REAL FRED DGS10 vs REAL FRED NASDAQCOM ----
+      const inL = eo(seg(t, 71.58, 72.18));
+      const inR = eo(seg(t, 72.05, 72.65));
+
+      s3HdrL.setAttribute("opacity", inL.toFixed(2));
+      s3HdrR.setAttribute("opacity", inR.toFixed(2));
+
+      s3LeftDoc.style.opacity = inL.toFixed(2);
+      s3LeftDoc.style.transform = `translateY(${lerp(28, 0, inL).toFixed(1)}px) rotateY(${lerp(5, 0, inL).toFixed(2)}deg)`;
+      const scL = lerp(0, -44, eio(seg(t, 73.00, 77.50)));
+      s3LeftInner.style.transform = `translateY(${scL.toFixed(1)}px)`;
+
+      s3RightDoc.style.opacity = inR.toFixed(2);
+      s3RightDoc.style.transform = `translateY(${lerp(28, 0, inR).toFixed(1)}px) rotateY(${lerp(-5, 0, inR).toFixed(2)}deg)`;
+      const scR = lerp(-16, -84, eio(seg(t, 73.20, 77.80)));
+      s3RightInner.style.transform = `translateY(${scR.toFixed(1)}px)`;
+
+      // Pixel-verified highlights pulse crisply onto the actual FRED numbers & curves
+      s3DgsObs.style.opacity = eo(seg(t, 73.60, 74.10)).toFixed(2);
+      s3DgsSurge.style.opacity = eo(seg(t, 74.55, 75.05)).toFixed(2);
+
+      s3NdxObs.style.opacity = eo(seg(t, 74.20, 74.70)).toFixed(2);
+      const cliffOp = eo(seg(t, 74.85, 75.35));
+      s3NdxCliff.style.opacity = cliffOp.toFixed(2);
+      s3NdxTag.style.opacity = cliffOp.toFixed(2);
+
+      const linkSc = springPop(t, 75.00, 0.40);
+      s3Link.setAttribute("transform", `translate(766, 492) scale(${linkSc.toFixed(3)})`);
+
+      const synU = eo(seg(t, 75.15, 75.75));
+      s3SynthG.setAttribute("opacity", synU.toFixed(2));
+      s3SynthG.setAttribute("transform", `translate(0, ${lerp(22, 0, synU).toFixed(1)})`);
+      s3SrcTxt.setAttribute("opacity", eo(seg(t, 75.35, 75.95)).toFixed(2));
+
+    } else {
+      // ---- SCENE 4: OBSIDIAN 12FPS NYSE B-ROLL + GRAVITATIONAL CEILING ----
+      const lt = t - 83.20;
+      const [sx, sy] = shakeXY(t, 86.75, 11, 7);
+      s4Shake.setAttribute("transform", `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
+
+      // Deterministic 12fps real NYSE Broad Street B-roll with gentle documentary drift
+      s4Player.draw(lt, {
+        zoom: 1.05 + lt * 0.008,
+        panX: -lt * 3.5,
+        panY: 0,
+        overlay: "rgba(15,16,19,0.58)",
+        desat: 0.65,
+        contrast: 1.20,
+        bright: 0.78,
+        vignette: true
+      });
+
+      // Live Fed Funds readout climbs 1.00% -> 4.25% across 83.5 -> 86.8s
+      const rateP = eio(seg(t, 83.50, 86.80));
+      const curFed = lerp(1.00, 4.25, rateP);
+      s4FedPillTxt.textContent = `FED FUNDS: ${curFed.toFixed(2)}%`;
+
+      // Animate the 3 AI Valuation Multiple Columns (42x -> 35x -> 26x)
+      const tops = [];
+      s4Cols.forEach((c, i) => {
+        const riseU = eo(seg(t, c.tIn, c.tIn + 0.55));
+        const pressU = i === 0 ? 0 : eio(seg(t, c.tIn + 0.50, c.tIn + 1.55));
+        const curM = lerp(c.startM, c.targetM, pressU);
+        const topY = lerp(C4_BASE, mapMulY(curM), riseU);
+        const h = Math.max(0, C4_BASE - topY);
+
+        c.bar.setAttribute("y", topY.toFixed(1));
+        c.bar.setAttribute("height", h.toFixed(1));
+        c.ghost.setAttribute("opacity", (riseU * (i === 0 ? 0.25 : 0.85)).toFixed(2));
+        c.numTxt.setAttribute("opacity", riseU.toFixed(2));
+        c.numTxt.setAttribute("y", (topY + 64).toFixed(1));
+        c.numTxt.textContent = `${Math.round(curM)}x`;
+        tops.push([c.cx, topY]);
+      });
+
+      // Diagonal compression slope line linking the shrinking ceilings
+      const slopeOp = eo(seg(t, 85.40, 86.10));
+      s4Slope.setAttribute("opacity", slopeOp.toFixed(2));
+      s4Slope.setAttribute("points", tops.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" "));
+
+      // Heavy GRAVITATIONAL CEILING beam presses straight down onto Column 3 (42x -> 26x)
+      const beamIn = eo(seg(t, 84.85, 85.30));
+      const beamPress = eio(seg(t, 85.65, 86.75));
+      const beamY = lerp(mapMulY(42) - 8, mapMulY(26) - 6, beamPress);
+      s4BeamG.setAttribute("opacity", beamIn.toFixed(2));
+      s4BeamG.setAttribute("transform", `translate(0, ${beamY.toFixed(1)})`);
+    }
+
+    slashWipe.update(t, SLASH_MARKS);
+  }
+
+  
+  // === WEIRD PROTOCOL V2 WHISPER TIME-LOCK + FUN CHARACTER OVERLAY + SEAMLESS BRIDGE ===
+  const V2_DUR = 66.500;
+  const V2_PTS = [[0.0, 0.0], [11.4, 12.6], [21.0, 22.4], [35.9, 50.2], [54.8, 71.5], [61.1, 83.2], [66.5, 89.625]];
+  function v2MapT(t) {
+    if (t <= V2_PTS[0][0]) return V2_PTS[0][1];
+    for (let i = 0; i < V2_PTS.length - 1; i++) {
+      const [a0, b0] = V2_PTS[i], [a1, b1] = V2_PTS[i + 1];
+      if (t <= a1) return b0 + ((t - a0) / Math.max(1e-6, a1 - a0)) * (b1 - b0);
+    }
+    return V2_PTS[V2_PTS.length - 1][1];
+  }
+  function v2InvT(origT) {
+    if (origT <= V2_PTS[0][1]) return V2_PTS[0][0];
+    for (let i = 0; i < V2_PTS.length - 1; i++) {
+      const [a0, b0] = V2_PTS[i], [a1, b1] = V2_PTS[i + 1];
+      if (origT <= b1) return a0 + ((origT - b0) / Math.max(1e-6, b1 - b0)) * (a1 - a0);
+    }
+    return V2_PTS[V2_PTS.length - 1][0];
+  }
+  const V2_EV = (EV).map(e => Object.assign({}, e, { t: Number(v2InvT(e.t).toFixed(3)) }))
+    .concat([{"t": 0.04, "sample": "whoosh_deep", "amp": 0.9}, {"t": 11.45, "sample": "cinema_boom", "amp": 0.96}, {"t": 29.8, "sample": "heavy_lever", "amp": 0.95}, {"t": 43.2, "sample": "anvil_drop", "amp": 0.98}, {"t": 43.3, "sample": "glass_crack", "amp": 0.94}, {"t": 66.28, "sample": "whoosh_deep", "amp": 0.92}])
+    .filter(e => e.t >= 0 && e.t <= V2_DUR - 0.05)
+    .sort((a, b) => a.t - b.t);
+
+  // --- V2 BESPOKE STEEL 4.25% HYDRAULIC PRESS + FUN MASCOT + SEAMLESS BRIDGES (CH4) ---
+  const v2Svg = WP.el("svg", { class: "layer", viewBox: "0 0 1920 1080", style: "z-index:88; pointer-events:none;" });
+  document.getElementById("stage").appendChild(v2Svg);
+
+  // BRAND-NEW CREATIVE TOY: Giant Brushed-Steel Hydraulic Press Head clipped strictly inside Company B card (clear of title!)
+  const v2Defs = WP.el("defs", {}, v2Svg);
+  const pClip = WP.el("clipPath", { id: "v2-press-clip" }, v2Defs);
+  WP.el("rect", { x: 1005, y: 400, width: 810, height: 370 }, pClip);
+  const pressClipped = WP.el("g", { "clip-path": "url(#v2-press-clip)" }, v2Svg);
+  const pressG = WP.el("g", { opacity: 0 }, pressClipped);
+  WP.el("rect", { x: 1388, y: 210, width: 48, height: 220, fill: "#64748b", stroke: "#111215", "stroke-width": 5 }, pressG);
+  WP.el("rect", { x: 1250, y: 405, width: 330, height: 54, rx: 8, fill: "#1e293b", stroke: "#111215", "stroke-width": 5 }, pressG);
+  WP.el("rect", { x: 1250, y: 447, width: 330, height: 12, fill: "#dc2626" }, pressG);
+  WP.txt("FED PRESS · 4.25%", { x: 1415, y: 438, "text-anchor": "middle", "font-size": 19, "font-weight": 900, fill: "#ffc400", "letter-spacing": 1.4, class: "mono" }, pressG);
+
+  const v2HostW = WP.el("g", { transform: "translate(1745, 285)", opacity: 0 }, v2Svg);
+  const v2Host = WP.createWeirdMascotActor(v2HostW, { imgSrc: "shared/mascot_badge.png", scale: 0.56 });
+  const v2Bridge = WP.createSeamlessBridgeWipe(v2Svg, V2_DUR, { enter: true, exit: true, accent: "#b91c1c" });
+
+  function updateV2Overlay(t) {
+    v2Bridge.update(t);
+    // Hydraulic press descends cleanly inside Company B clear of title & bars across 40.5 -> 54.4s!
+    if (t >= 39.5 && t < 54.5) {
+      const pDown = WP.eo(WP.seg(t, 41.2, 44.2));
+      const py = WP.lerp(-55, 62, pDown);
+      pressG.setAttribute("opacity", WP.eo(WP.seg(t, 39.5, 40.3)).toFixed(2));
+      pressG.setAttribute("transform", `translate(0, ${py.toFixed(1)})`);
+    } else {
+      pressG.setAttribute("opacity", "0");
+    }
+    // Fun Weird Protocol Mascot pops in at duration punch (11.5..20.6s) and in clean open left-bottom pocket of Company B (44.0..54.4s)!
+    if (t >= 11.5 && t < 20.6) {
+      const p = WP.springPop(t, 11.6, 0.34);
+      v2HostW.setAttribute("opacity", p > 0.05 ? "1" : "0");
+      v2HostW.setAttribute("transform", `translate(1715, 395) scale(${p.toFixed(3)})`);
+      v2Host.update(t, { mood: "smug", speech: "PURE MATH!", speechScale: WP.springPop(t, 12.1, 0.32) });
+    } else if (t >= 44.0 && t < 54.4) {
+      const p = WP.springPop(t, 44.2, 0.34);
+      v2HostW.setAttribute("opacity", p > 0.05 ? "1" : "0");
+      v2HostW.setAttribute("transform", `translate(1152, 650) scale(${(p * 0.72).toFixed(3)})`);
+      v2Host.update(t, { mood: "shock", speech: "SQUASHED!", speechScale: WP.springPop(t, 44.6, 0.30) });
+    } else {
+      v2HostW.setAttribute("opacity", "0");
+    }
+  }
+
+  const _origRenderFn = render;
+  function v2Render(t) {
+    _origRenderFn(v2MapT(t));
+    updateV2Overlay(t);
+  }
+  WP.registerPage(V2_DUR, V2_EV, v2Render);
+
+})();
+</script>
+</body>
+</html>

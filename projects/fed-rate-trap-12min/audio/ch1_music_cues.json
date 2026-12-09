@@ -1,0 +1,85 @@
+{
+  "dur": 112.0,
+  "cues": [
+    {
+      "bed": "investigative",
+      "start": 0.0,
+      "end": 19.70,
+      "offset": 4.0,
+      "fade_in": 0.75,
+      "fade_out": 0.12,
+      "gain": 0.95,
+      "note": "S1-S3A: FOMC briefing, FRED FEDFUNDS, dominoes -> hard drop before Dave's empty wallet!"
+    },
+    {
+      "bed": "dark_tension",
+      "start": 24.95,
+      "end": 33.90,
+      "offset": 14.0,
+      "fade_in": 0.45,
+      "fade_out": 0.55,
+      "gain": 1.05,
+      "note": "S4B: Obsidian NYSE ticker + molten 7.21% / 21.19%"
+    },
+    {
+      "bed": "investigative",
+      "start": 33.85,
+      "end": 40.05,
+      "offset": 24.0,
+      "fade_in": 0.40,
+      "fade_out": 0.08,
+      "gain": 0.90,
+      "note": "S5A: Real FOMC statement on cutting mat -> HARD SILENCE DROP right on 40.10s paper rip!"
+    },
+    {
+      "bed": "investigative",
+      "start": 42.65,
+      "end": 61.20,
+      "offset": 38.0,
+      "fade_in": 0.55,
+      "fade_out": 0.45,
+      "gain": 0.95,
+      "note": "S6-S7A: Real FRED DGS10, hanging Dave, $1.33T split-flap odometer"
+    },
+    {
+      "bed": "dark_tension",
+      "start": 61.15,
+      "end": 69.90,
+      "offset": 42.0,
+      "fade_in": 0.40,
+      "fade_out": 0.55,
+      "gain": 1.15,
+      "note": "S7B-S8: Molten 5.1% TRAP over Wall Street ticker + 01 / The Impossible Bind over Eccles photo"
+    },
+    {
+      "bed": "investigative",
+      "start": 69.85,
+      "end": 88.30,
+      "offset": 62.0,
+      "fade_in": 0.50,
+      "fade_out": 0.65,
+      "gain": 0.90,
+      "note": "S9: Forking Option A vs Option B decision curve"
+    },
+    {
+      "bed": "dark_tension",
+      "start": 88.25,
+      "end": 93.92,
+      "offset": 78.0,
+      "fade_in": 0.60,
+      "fade_out": 0.10,
+      "gain": 1.10,
+      "note": "S10A: Archival NYSE pull-quote -> HARD SILENCE DROP right before 'Not even close.'"
+    },
+    {
+      "bed": "dry_comedy",
+      "start": 95.30,
+      "end": 112.0,
+      "offset": 8.0,
+      "fade_in": 0.40,
+      "fade_out": 0.85,
+      "gain": 0.92,
+      "note": "S10B-S11: Fed DFA + 3D cubes -> Dave vs Richard wealth machine finale!"
+    }
+  ]
+}

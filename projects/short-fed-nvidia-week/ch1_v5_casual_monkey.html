@@ -1,0 +1,1220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Weird Protocol Short v5 — Casual Finance x Monkey Explains (56.0s)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px; height: 1920px; overflow: hidden;
+    background: #ffffff;
+  }
+  #fx {
+    display: block; width: 1080px; height: 1920px; background: #ffffff;
+  }
+</style>
+</head>
+<body>
+<canvas id="fx" width="1080" height="1920"></canvas>
+
+<script>
+window.DUR = 56.0;
+window.EV = [{"t": 1.22, "sfx": "pop_clean", "note": "$65B doodle pop"}, {"t": 4.55, "sfx": "wood_knock", "note": "-42% crayon crash bonk"}, {"t": 6.72, "sfx": "bubble_pop", "note": "Deadpan Cat cut pop"}, {"t": 9.8, "sfx": "paper_rustle", "note": "Real SEC NT 10-Q slides in"}, {"t": 15.53, "sfx": "wood_knock", "note": "LATE! rubber stamp"}, {"t": 23.45, "sfx": "wood_knock", "note": "Cartoon shop shutter drops"}, {"t": 27.2, "sfx": "paper_swipe", "note": "12 calendar pages rip"}, {"t": 34.4, "sfx": "swish", "note": "Cartoon AI car skid"}, {"t": 44.22, "sfx": "cash_chime", "note": "Winner #1 Cash Kings crown"}];
+const WORDS = [{"word": "A", "start": 0.08, "end": 0.08}, {"word": "machine", "start": 0.5, "end": 0.63}, {"word": "earning", "start": 0.63, "end": 1.18}, {"word": "$65", "start": 1.18, "end": 1.66}, {"word": "billion", "start": 1.74, "end": 2.28}, {"word": "in", "start": 2.28, "end": 2.44}, {"word": "quarterly", "start": 2.44, "end": 3.15}, {"word": "profit", "start": 3.15, "end": 3.55}, {"word": "does", "start": 3.79, "end": 3.98}, {"word": "not", "start": 3.98, "end": 4.09}, {"word": "crash", "start": 4.19, "end": 4.54}, {"word": "42%", "start": 4.67, "end": 5.09}, {"word": "because", "start": 5.09, "end": 5.46}, {"word": "customers", "start": 5.72, "end": 6.32}, {"word": "got", "start": 6.49, "end": 6.65}, {"word": "bored", "start": 6.82, "end": 7.2}, {"word": "of", "start": 7.2, "end": 7.42}, {"word": "GPUs.", "start": 7.42, "end": 8.2}, {"word": "So", "start": 8.33, "end": 8.33}, {"word": "what", "start": 8.37, "end": 8.59}, {"word": "cracked", "start": 8.7, "end": 9.04}, {"word": "the", "start": 9.04, "end": 9.22}, {"word": "dam?", "start": 9.28, "end": 9.64}, {"word": "Pull up", "start": 9.81, "end": 10.13}, {"word": "NVIDIA's", "start": 10.14, "end": 10.66}, {"word": "real", "start": 10.72, "end": 10.96}, {"word": "SEC", "start": 10.98, "end": 11.17}, {"word": "EDGAR", "start": 11.25, "end": 11.54}, {"word": "filing", "start": 11.54, "end": 11.97}, {"word": "from", "start": 11.97, "end": 12.24}, {"word": "December", "start": 12.25, "end": 12.82}, {"word": "4th", "start": 12.82, "end": 13.16}, {"word": "Form", "start": 13.17, "end": 13.44}, {"word": "NT 10-Q,", "start": 13.45, "end": 14.16}, {"word": "notification", "start": 14.31, "end": 15.1}, {"word": "of", "start": 15.24, "end": 15.24}, {"word": "late", "start": 15.53, "end": 15.68}, {"word": "filing.", "start": 15.86, "end": 16.38}, {"word": "The", "start": 16.57, "end": 16.57}, {"word": "chips", "start": 16.58, "end": 16.79}, {"word": "were", "start": 16.9, "end": 17.09}, {"word": "selling,", "start": 17.09, "end": 17.6}, {"word": "the", "start": 17.6, "end": 17.77}, {"word": "corporate", "start": 17.77, "end": 18.29}, {"word": "controls", "start": 18.29, "end": 18.75}, {"word": "were", "start": 18.75, "end": 18.98}, {"word": "cracking.", "start": 18.98, "end": 19.68}, {"word": "Miss", "start": 19.85, "end": 19.92}, {"word": "the", "start": 19.92, "end": 20.08}, {"word": "5-day", "start": 20.18, "end": 20.52}, {"word": "Rule", "start": 20.52, "end": 20.7}, {"word": "12b-25", "start": 20.76, "end": 21.54}, {"word": "deadline,", "start": 21.55, "end": 22.13}, {"word": "and", "start": 22.16, "end": 22.33}, {"word": "the", "start": 22.33, "end": 22.51}, {"word": "security", "start": 22.51, "end": 22.99}, {"word": "shutter", "start": 23.0, "end": 23.23}, {"word": "slams", "start": 23.47, "end": 23.73}, {"word": "shut.", "start": 23.73, "end": 24.22}, {"word": "You", "start": 24.41, "end": 24.51}, {"word": "become", "start": 24.74, "end": 25.06}, {"word": "an", "start": 25.06, "end": 25.24}, {"word": "untimely", "start": 25.24, "end": 25.91}, {"word": "filer.", "start": 25.98, "end": 26.69}, {"word": "Automatic", "start": 26.89, "end": 27.09}, {"word": "WKSI", "start": 27.09, "end": 27.29}, {"word": "shelf", "start": 27.29, "end": 27.49}, {"word": "privileges", "start": 27.5, "end": 28.16}, {"word": "vanish", "start": 28.16, "end": 28.51}, {"word": "for", "start": 28.59, "end": 28.77}, {"word": "12", "start": 28.88, "end": 29.17}, {"word": "full", "start": 29.17, "end": 29.42}, {"word": "months.", "start": 29.42, "end": 30.08}, {"word": "This", "start": 30.25, "end": 30.31}, {"word": "week,", "start": 30.35, "end": 30.65}, {"word": "the", "start": 30.65, "end": 30.82}, {"word": "Federal", "start": 30.82, "end": 31.22}, {"word": "Reserve", "start": 31.22, "end": 31.61}, {"word": "slammed", "start": 31.69, "end": 32.0}, {"word": "the", "start": 32.02, "end": 32.13}, {"word": "brakes,", "start": 32.24, "end": 32.64}, {"word": "while", "start": 32.64, "end": 32.92}, {"word": "Silicon", "start": 32.92, "end": 33.3}, {"word": "Valley", "start": 33.35, "end": 33.63}, {"word": "was", "start": 33.84, "end": 33.84}, {"word": "already", "start": 33.87, "end": 34.31}, {"word": "skidding", "start": 34.32, "end": 34.6}, {"word": "sideways", "start": 34.86, "end": 35.07}, {"word": "across", "start": 35.18, "end": 35.49}, {"word": "the", "start": 35.49, "end": 35.66}, {"word": "motorway.", "start": 35.66, "end": 36.32}, {"word": "Two", "start": 36.49, "end": 36.63}, {"word": "bombs,", "start": 36.82, "end": 37.34}, {"word": "one", "start": 37.4, "end": 37.64}, {"word": "week.", "start": 37.65, "end": 38.37}, {"word": "So", "start": 38.53, "end": 38.53}, {"word": "while", "start": 38.58, "end": 38.79}, {"word": "leveraged", "start": 38.9, "end": 39.42}, {"word": "traders", "start": 39.47, "end": 39.93}, {"word": "stared", "start": 40.01, "end": 40.37}, {"word": "at", "start": 40.37, "end": 40.44}, {"word": "red", "start": 40.56, "end": 40.7}, {"word": "screens", "start": 40.7, "end": 41.18}, {"word": "this", "start": 41.18, "end": 41.45}, {"word": "week,", "start": 41.45, "end": 41.8}, {"word": "who", "start": 41.86, "end": 41.95}, {"word": "actually", "start": 42.19, "end": 42.6}, {"word": "won?", "start": 42.6, "end": 43.08}, {"word": "Winner", "start": 43.25, "end": 43.665}, {"word": "#1.", "start": 43.665, "end": 44.08}, {"word": "The", "start": 44.24, "end": 44.24}, {"word": "Cash", "start": 44.25, "end": 44.45}, {"word": "and", "start": 44.58, "end": 44.61}, {"word": "Treasury", "start": 44.61, "end": 45.04}, {"word": "Bill", "start": 45.04, "end": 45.25}, {"word": "Kings.", "start": 45.25, "end": 45.72}, {"word": "Above", "start": 45.9, "end": 46.11}, {"word": "4%", "start": 46.22, "end": 46.54}, {"word": "Fed", "start": 46.54, "end": 46.81}, {"word": "funds,", "start": 46.81, "end": 47.45}, {"word": "cash", "start": 47.46, "end": 47.77}, {"word": "isn't", "start": 47.88, "end": 48.26}, {"word": "dead", "start": 48.26, "end": 48.62}, {"word": "weight,", "start": 48.62, "end": 49.27}, {"word": "it", "start": 49.51, "end": 49.52}, {"word": "is", "start": 49.53, "end": 49.71}, {"word": "paid", "start": 49.71, "end": 50.07}, {"word": "patience.", "start": 50.07, "end": 51.16}, {"word": "Read", "start": 51.16, "end": 51.33}, {"word": "the", "start": 51.33, "end": 51.55}, {"word": "primary", "start": 51.66, "end": 51.83}, {"word": "filings", "start": 51.83, "end": 52.3}, {"word": "before", "start": 52.3, "end": 52.69}, {"word": "trusting", "start": 52.79, "end": 53.21}, {"word": "the", "start": 53.32, "end": 53.47}, {"word": "loudest", "start": 53.47, "end": 53.92}, {"word": "hype", "start": 53.92, "end": 54.22}, {"word": "account", "start": 54.22, "end": 54.52}, {"word": "online.", "start": 54.52, "end": 54.98}];
+
+// Math & deterministic hand-drawn wobble helpers
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, u) => a + (b - a) * u;
+const inv = (t, a, b) => clamp((t - a) / Math.max(0.0001, b - a), 0, 1);
+const easeOut = u => 1 - Math.pow(1 - clamp(u, 0, 1), 3);
+const easeBack = u => {
+  const c1 = 1.70158, c3 = c1 + 1, x = clamp(u, 0, 1);
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+};
+const easeInOut = u => { const x = clamp(u, 0, 1); return x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x+2,3)/2; };
+function rand(seed) {
+  let x = Math.sin(seed * 127.1 + 311.7) * 43758.5453123;
+  return x - Math.floor(x);
+}
+
+// Verified original Weird Protocol sprites + real SEC/Fed primary filings
+const IMG_PATHS = {
+  weirdo_talk: "shared/sprites/weirdo_idle_talk.png",
+  weirdo_blink: "shared/sprites/weirdo_idle_blink.png",
+  weirdo_pointer: "shared/sprites/weirdo_deadpan_pointer.png",
+  weirdo_peek: "shared/sprites/weirdo_upside_down_peek.png",
+  weirdo_wrecked: "shared/sprites/weirdo_trader_wrecked.png",
+  weirdo_lawyer: "shared/sprites/weirdo_lawyer_sweat.png",
+  weirdo_panic_a: "shared/sprites/weirdo_panic_fire.png",
+  weirdo_panic_b: "shared/sprites/weirdo_panic_fire_b.png",
+  weirdo_shock: "shared/sprites/weirdo_shock_head_grab.png",
+  weirdo_reading: "shared/sprites/weirdo_reading_doc.png",
+  weirdo_banker: "shared/sprites/weirdo_banker_lever.png",
+  weirdo_fine: "shared/sprites/weirdo_this_is_fine.png",
+  weirdo_thinking: "shared/sprites/weirdo_thinking_glasses.png",
+  weirdo_smug: "shared/sprites/weirdo_smug_shades.png",
+  weirdo_lounger: "shared/sprites/weirdo_rich_lounger.png",
+  cat_deadpan: "shared/sprites/cat_unimpressed.png",
+  cat_scream: "shared/sprites/cat_scream.png",
+  capy_chill: "shared/sprites/capy_chill.png",
+  capy_money: "shared/sprites/capy_money.png",
+  frog_greedy: "shared/sprites/frog_greedy.png",
+  frog_panic: "shared/sprites/frog_panic.png",
+  robot_ai: "shared/sprites/robot_ai.png",
+  fed_temple: "shared/sprites/fed_temple.png",
+  // Real primary-source filings
+  nt10q_cover: "assets/docs/nvda_nt10q_cover_plate.png",
+  nt10q_part3: "assets/docs/nvda_nt10q_part3_plate.png",
+  sec_12b25: "assets/docs/sec_rule_12b25_plate.png",
+  sec_wksi: "assets/docs/sec_rule_405_wksi_plate.png",
+  fomc_plate: "assets/docs/fomc_statement_plate.png",
+};
+
+const IMGS = {};
+function loadAll() {
+  return Promise.all(Object.entries(IMG_PATHS).map(([k, src]) => new Promise(res => {
+    const im = new Image();
+    im.onload = () => { IMGS[k] = im; res(); };
+    im.onerror = () => { console.error("IMG FAIL", src); res(); };
+    im.src = src;
+  })));
+}
+
+const canvas = document.getElementById("fx");
+const ctx = canvas.getContext("2d");
+const W = 1080, H = 1920;
+const INK = "#111827";
+const HAND_FONT = `"Segoe Print", "Comic Sans MS", cursive`;
+const MARKER_FONT = `"Comic Sans MS", "Segoe Print", cursive`;
+
+// 6-fps hand-drawn animation "boil" (authentic Casual Finance / Monkey Explains sketch warmth!)
+let BOIL = 0;
+const jitter = (seed, amp = 2.2) => (rand(seed + BOIL * 37.3) - 0.5) * 2 * amp;
+
+function clearWhite() {
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, W, H);
+}
+
+function drawSprite(key, cx, cy, targetW, rot = 0, flipX = false, scaleY = 1, alpha = 1) {
+  const im = IMGS[key];
+  if (!im) return;
+  const h = targetW * (im.height / im.width);
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.translate(cx, cy);
+  ctx.rotate(rot);
+  ctx.scale(flipX ? -1 : 1, scaleY);
+  ctx.drawImage(im, -targetW / 2, -h / 2, targetW, h);
+  ctx.restore();
+}
+
+// Hand-drawn wobbly ink rectangle (bold 5-6px comic outlines like Monkey Explains & Casual Finance!)
+function sketchRect(x, y, w, h, fill = null, stroke = INK, lw = 5.5, seed = 1) {
+  const x1 = x + jitter(seed, 2), y1 = y + jitter(seed + 1, 2);
+  const x2 = x + w + jitter(seed + 2, 2), y2 = y + jitter(seed + 3, 2);
+  const x3 = x + w + jitter(seed + 4, 2), y3 = y + h + jitter(seed + 5, 2);
+  const x4 = x + jitter(seed + 6, 2), y4 = y + h + jitter(seed + 7, 2);
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.quadraticCurveTo((x1+x2)/2, (y1+y2)/2 + jitter(seed+8, 2.5), x2, y2);
+  ctx.quadraticCurveTo((x2+x3)/2 + jitter(seed+9, 2.5), (y2+y3)/2, x3, y3);
+  ctx.quadraticCurveTo((x3+x4)/2, (y3+y4)/2 + jitter(seed+10, 2.5), x4, y4);
+  ctx.quadraticCurveTo((x4+x1)/2 + jitter(seed+11, 2.5), (y4+y1)/2, x1, y1);
+  ctx.closePath();
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke && lw > 0) {
+    ctx.strokeStyle = stroke; ctx.lineWidth = lw;
+    ctx.lineJoin = "round"; ctx.lineCap = "round"; ctx.stroke();
+  }
+}
+
+function sketchLine(x1, y1, x2, y2, stroke = INK, lw = 5.5, seed = 1) {
+  const mx = (x1 + x2) / 2 + jitter(seed, 3);
+  const my = (y1 + y2) / 2 + jitter(seed + 5, 3);
+  ctx.save();
+  ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo(mx, my, x2, y2); ctx.stroke();
+  ctx.restore();
+}
+
+// Hand-drawn comic speech bubble (Casual Finance + Monkey Explains staple!)
+function drawSpeechBubble(cx, cy, w, h, tailX, tailY, text, fontSize = 36, col = INK, seed = 10) {
+  ctx.save();
+  ctx.fillStyle = "#ffffff";
+  ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.lineJoin = "round";
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, w / 2, h / 2, 0, 0, Math.PI * 2);
+  ctx.fill(); ctx.stroke();
+  // Tail triangle
+  const ang = Math.atan2(tailY - cy, tailX - cx);
+  const bx1 = cx + Math.cos(ang - 0.25) * (w * 0.42);
+  const by1 = cy + Math.sin(ang - 0.25) * (h * 0.42);
+  const bx2 = cx + Math.cos(ang + 0.25) * (w * 0.42);
+  const by2 = cy + Math.sin(ang + 0.25) * (h * 0.42);
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath(); ctx.moveTo(bx1, by1); ctx.lineTo(tailX, tailY); ctx.lineTo(bx2, by2); ctx.closePath();
+  ctx.fill();
+  ctx.beginPath(); ctx.moveTo(bx1, by1); ctx.lineTo(tailX, tailY); ctx.lineTo(bx2, by2); ctx.stroke();
+  // Erase seam inside bubble
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath(); ctx.ellipse(cx, cy, w / 2 - 4, h / 2 - 4, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = col;
+  ctx.font = `700 ${fontSize}px ${HAND_FONT}`;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  const lines = text.split("\n");
+  lines.forEach((ln, idx) => {
+    ctx.fillText(ln, cx, cy + (idx - (lines.length - 1) / 2) * (fontSize * 1.18));
+  });
+  ctx.restore();
+}
+
+// Hand-drawn Casual Finance dollar bill doodle
+function drawCashBill(x, y, rot = 0, sc = 1, label = "$", tint = "#86efac") {
+  ctx.save();
+  ctx.translate(x, y); ctx.rotate(rot); ctx.scale(sc, sc);
+  sketchRect(-48, -26, 96, 52, tint, INK, 4.5, Math.floor(x + y));
+  ctx.fillStyle = "#166534";
+  ctx.font = `900 28px ${MARKER_FONT}`;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(label, 0, 1);
+  ctx.restore();
+}
+
+// Hand-drawn green GPU silicon chip doodle
+function drawGpuChip(x, y, rot = 0, sc = 1) {
+  ctx.save();
+  ctx.translate(x, y); ctx.rotate(rot); ctx.scale(sc, sc);
+  // Gold contact pins
+  ctx.strokeStyle = "#d97706"; ctx.lineWidth = 4;
+  for (let i = -30; i <= 30; i += 15) {
+    ctx.beginPath();
+    ctx.moveTo(i, -48); ctx.lineTo(i, -34);
+    ctx.moveTo(i, 34); ctx.lineTo(i, 48);
+    ctx.moveTo(-48, i); ctx.lineTo(-34, i);
+    ctx.moveTo(34, i); ctx.lineTo(48, i);
+    ctx.stroke();
+  }
+  sketchRect(-36, -36, 72, 72, "#22c55e", INK, 4.5, 91);
+  sketchRect(-20, -20, 40, 40, "#1e293b", INK, 3.5, 92);
+  ctx.fillStyle = "#86efac"; ctx.font = "900 16px Arial Black, sans-serif";
+  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("GPU", 0, 1);
+  ctx.restore();
+}
+
+// Casual Finance hand-drawn sketched document icon (like their red-header DEBT / LOAN / CONTRACT papers!)
+function drawSketchedPaper(cx, cy, w, h, header, headerCol = "#dc2626", rot = 0, seed = 40) {
+  ctx.save();
+  ctx.translate(cx, cy); ctx.rotate(rot);
+  sketchRect(-w / 2, -h / 2, w, h, "#fffbeb", INK, 5, seed);
+  ctx.fillStyle = headerCol;
+  ctx.font = `900 ${Math.round(w * 0.21)}px ${MARKER_FONT}`;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(header, 0, -h * 0.28);
+  // Squiggly hand-drawn text lines
+  ctx.strokeStyle = "#334155"; ctx.lineWidth = 3.5; ctx.lineCap = "round";
+  for (let row = 0; row < 4; row++) {
+    const ly = -h * 0.04 + row * (h * 0.14);
+    ctx.beginPath();
+    ctx.moveTo(-w * 0.34, ly);
+    for (let sx = -w * 0.24; sx <= w * 0.34; sx += 16) {
+      ctx.lineTo(sx, ly + ((Math.round(sx) % 32 === 0) ? -3 : 3));
+    }
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// Casual Finance foreground wooden desk & laptop (exact short-cf_cas-2 iconic framing!)
+function drawCasualDesk(deskY = 1280) {
+  ctx.save();
+  // Desk top surface (flat hand-drawn wood brown)
+  ctx.fillStyle = "#a16207";
+  ctx.strokeStyle = INK; ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.moveTo(-20, deskY + 42); ctx.lineTo(W + 20, deskY - 22);
+  ctx.lineTo(W + 20, H + 20); ctx.lineTo(-20, H + 20);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  // Wood grain sketch lines
+  ctx.strokeStyle = "rgba(17,24,39,0.22)"; ctx.lineWidth = 3;
+  sketchLine(40, deskY + 115, 760, deskY + 80, "rgba(17,24,39,0.22)", 3, 201);
+  sketchLine(160, deskY + 185, 980, deskY + 145, "rgba(17,24,39,0.22)", 3, 202);
+  // Angled hand-drawn gray laptop on right side of desk
+  ctx.fillStyle = "#94a3b8"; ctx.strokeStyle = INK; ctx.lineWidth = 5.5;
+  ctx.beginPath();
+  ctx.moveTo(760, deskY - 125); ctx.lineTo(1080, deskY - 160);
+  ctx.lineTo(1080, deskY + 95); ctx.lineTo(800, deskY + 120);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#64748b";
+  ctx.beginPath();
+  ctx.moveTo(725, deskY + 120); ctx.lineTo(1080, deskY + 95);
+  ctx.lineTo(1080, deskY + 165); ctx.lineTo(680, deskY + 178);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.restore();
+}
+
+// Hand-drawn bold marker X cross-out (Casual Finance staple!)
+function drawRedMarkerX(cx, cy, w, h, progress = 1, col = "#dc2626", lw = 15) {
+  const u1 = clamp(progress * 2, 0, 1);
+  const u2 = clamp(progress * 2 - 1, 0, 1);
+  ctx.save();
+  ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = "round";
+  if (u1 > 0) {
+    ctx.beginPath();
+    ctx.moveTo(cx - w/2, cy - h/2);
+    ctx.lineTo(lerp(cx - w/2, cx + w/2, u1), lerp(cy - h/2, cy + h/2, u1));
+    ctx.stroke();
+  }
+  if (u2 > 0) {
+    ctx.beginPath();
+    ctx.moveTo(cx + w/2, cy - h/2);
+    ctx.lineTo(lerp(cx + w/2, cx - w/2, u2), lerp(cy - h/2, cy + h/2, u2));
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// =========================================================================
+// CASUAL FINANCE LIVE HANDWRITTEN STORYTELLER ENGINE
+// Draws conversational handwritten lines word-by-word directly on the pure white
+// canvas — with inline huge red/green hand-marker callout words!
+// =========================================================================
+let LAST_ACTIVE_TEXT = "";
+
+function drawHandStory(t, lines, startY, lineGap = 78, halo = false) {
+  // lines = [ [ { txt, at, size, col, bold, tilt, strikeAt }, ... ], ... ]
+  let visibleJoined = [];
+  for (let r = 0; r < lines.length; r++) {
+    const row = lines[r];
+    const items = [];
+    let totalW = 0;
+    for (const seg of row) {
+      if (t < seg.at) continue;
+      const fs = seg.size || 54;
+      const font = seg.bold ? `900 ${fs}px ${MARKER_FONT}` : `700 ${fs}px ${HAND_FONT}`;
+      ctx.font = font;
+      const tw = ctx.measureText(seg.txt).width;
+      const pop = easeBack(inv(t, seg.at, seg.at + 0.14));
+      items.push({ ...seg, fs, font, tw, pop });
+      totalW += tw + 18;
+      visibleJoined.push(seg.txt);
+    }
+    if (!items.length) continue;
+    totalW -= 18;
+    // Auto-scale row smoothly if wider than safe 940px margin
+    const rowScale = totalW > 940 ? (940 / totalW) : 1.0;
+    const cy = startY + r * lineGap;
+    ctx.save();
+    ctx.translate(W / 2, cy);
+    ctx.scale(rowScale, rowScale);
+    let x = -totalW / 2;
+    for (const it of items) {
+      const cx = x + it.tw / 2;
+      ctx.save();
+      ctx.translate(cx, 0);
+      ctx.rotate(it.tilt || 0);
+      const sc = lerp(0.76, 1.0, it.pop);
+      ctx.scale(sc, sc);
+      ctx.font = it.font;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      if (halo) {
+        ctx.lineJoin = "round"; ctx.lineWidth = 14; ctx.strokeStyle = "#ffffff";
+        ctx.strokeText(it.txt, 0, 0);
+      }
+      ctx.fillStyle = it.col || INK;
+      ctx.fillText(it.txt, 0, 0);
+      // Optional hand-drawn red strike-through on specific comedic word (e.g. "bored", "dead weight")
+      if (it.strikeAt !== undefined && t >= it.strikeAt) {
+        const su = easeOut(inv(t, it.strikeAt, it.strikeAt + 0.24));
+        ctx.strokeStyle = it.strikeCol || "#dc2626";
+        ctx.lineWidth = 11; ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(-it.tw / 2 - 8, 6);
+        ctx.lineTo(lerp(-it.tw / 2 - 8, it.tw / 2 + 8, su), -6);
+        ctx.stroke();
+      }
+      ctx.restore();
+      x += it.tw + 18;
+    }
+    ctx.restore();
+  }
+  if (visibleJoined.length) LAST_ACTIVE_TEXT = visibleJoined.join(" ");
+}
+
+// Draw a RAW full-width real SEC/Fed primary filing directly onto pure #FFFFFF white (Casual Finance staple!)
+function drawRawFiling(imgKey, x, y, w, h, zoom = 1.0, panY = 0, highlights = []) {
+  const im = IMGS[imgKey];
+  if (!im) return;
+  ctx.save();
+  ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  const baseSc = (w / im.width) * zoom;
+  const dw = im.width * baseSc, dh = im.height * baseSc;
+  const dx = x + (w - dw) / 2;
+  const dy = y + panY;
+  ctx.drawImage(im, dx, dy, dw, dh);
+  // Bright translucent Casual Finance highlighter strips (mint green or neon yellow!)
+  for (const hl of highlights) {
+    if (hl.u <= 0) continue;
+    ctx.fillStyle = hl.col || "rgba(250, 204, 21, 0.45)";
+    ctx.fillRect(dx + dw * hl.rx, dy + dh * hl.ry, dw * hl.rw * clamp(hl.u, 0, 1), dh * hl.rh);
+  }
+  ctx.restore();
+}
+
+// =========================================================================
+// 14 PURE CASUAL FINANCE x MONKEY EXPLAINS HAND-DRAWN SKITS (56.0s)
+// =========================================================================
+
+// SKIT 1 (0.00 - 3.79s): Casual Finance Whiteboard Math + Monkey Cash-Printer GPU Machine!
+function renderSkit1(t) {
+  clearWhite();
+
+  // Handwritten whiteboard phrase appearing organically word-by-word (exact Casual Finance!)
+  drawHandStory(t, [
+    [
+      { txt: "A", at: 0.05 },
+      { txt: "machine", at: 0.48 },
+      { txt: "earning", at: 0.65 },
+    ],
+    [
+      { txt: "$65 BILLION", at: 1.15, size: 108, col: "#15803d", bold: true, tilt: -0.025 },
+    ],
+    [
+      { txt: "in", at: 2.25 },
+      { txt: "quarterly", at: 2.42 },
+      { txt: "profit", at: 3.10, col: "#15803d", bold: true },
+    ],
+  ], 225, 96);
+
+  // Cheeky Casual Finance whiteboard micro-math scribble popping in at 1.85s
+  if (t >= 1.85) {
+    const mu = easeOut(inv(t, 1.85, 2.25));
+    ctx.save(); ctx.globalAlpha = mu;
+    ctx.fillStyle = "#64748b"; ctx.font = `700 32px ${HAND_FONT}`; ctx.textAlign = "center";
+    ctx.fillText("(= $725M every single day!!)", W / 2, 505);
+    ctx.restore();
+  }
+
+  // Hand-drawn chunky cartoon GPU money-printer machine on right-center (Monkey Explains comedy prop!)
+  const machX = 680 + Math.sin(t * 28) * 3;
+  const machY = 895 + Math.cos(t * 24) * 2.5;
+  ctx.save();
+  ctx.translate(machX, machY);
+  // Machine body
+  sketchRect(-175, -145, 350, 290, "#dcfce7", INK, 6, 11);
+  // Top hopper funnel
+  ctx.fillStyle = "#86efac"; ctx.strokeStyle = INK; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.moveTo(-110, -145); ctx.lineTo(-145, -225); ctx.lineTo(145, -225); ctx.lineTo(110, -145); ctx.closePath();
+  ctx.fill(); ctx.stroke();
+  drawGpuChip(0, -200 + Math.sin(t * 10) * 8, 0.15, 0.85);
+  // Machine dial & slot
+  ctx.fillStyle = "#15803d"; ctx.font = `900 40px ${MARKER_FONT}`; ctx.textAlign = "center";
+  ctx.fillText("AI PROFIT", 0, -52);
+  sketchRect(-115, 10, 230, 34, "#111827", INK, 4, 12);
+  // Spinning gear doodle on side
+  ctx.save(); ctx.translate(185, 40); ctx.rotate(t * 4);
+  ctx.fillStyle = "#cbd5e1"; ctx.strokeStyle = INK; ctx.lineWidth = 4.5;
+  ctx.beginPath(); ctx.arc(0, 0, 34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(0, 0, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.restore();
+  // Comic "BRRRR!" doodle
+  ctx.save(); ctx.translate(155, -165); ctx.rotate(0.18);
+  ctx.fillStyle = "#15803d"; ctx.font = `900 34px ${MARKER_FONT}`; ctx.fillText("BRRRR!", 0, 0);
+  ctx.restore();
+  ctx.restore();
+
+  // Hand-drawn $ bills spitting straight out of the machine slot!
+  for (let i = 0; i < 9; i++) {
+    const phase = ((t * 1.45 + i * 0.23) % 1.4) / 1.4;
+    const bx = machX - 40 + (rand(i * 7.3) - 0.35) * 420 * phase;
+    const by = machY + 35 + phase * 310 + Math.sin(phase * Math.PI) * -90;
+    drawCashBill(bx, by, (rand(i * 11.1) - 0.5) * 1.5 + phase * 2.2, 0.85, "$");
+  }
+
+  // BIG expressive Little Weirdo talking & blinking on left-bottom!
+  const wKey = (Math.floor(t * 5) % 4 === 0) ? "weirdo_blink" : "weirdo_talk";
+  const wPop = easeBack(inv(t, 0.0, 0.32));
+  drawSprite(wKey, 275, 1110 + Math.sin(t * 5) * 8, 450 * wPop, Math.sin(t * 3) * 0.03);
+}
+
+// SKIT 2 (3.79 - 5.70s): Casual Finance Red Marker "-42%" + Monkey Jagged Crayon Crash Bonk!
+function renderSkit2(t) {
+  clearWhite();
+  drawHandStory(t, [
+    [
+      { txt: "does", at: 3.79 },
+      { txt: "not", at: 3.96, col: "#dc2626", bold: true },
+      { txt: "crash", at: 4.16, col: "#dc2626", bold: true },
+    ],
+    [
+      { txt: "-42%", at: 4.55, size: 138, col: "#dc2626", bold: true, tilt: -0.04 },
+      { txt: "because...", at: 5.06, size: 48 },
+    ],
+  ], 235, 110);
+
+  // Hand-drawn jagged red crayon crash arrow plunging right onto Little Weirdo!
+  const u = easeOut(inv(t, 3.88, 4.78));
+  const pts = [
+    [120, 620], [270, 560], [390, 650], [510, 585],
+    [605, 760], [670, 725], [755, 960]
+  ];
+  const segF = u * (pts.length - 1);
+  const lastI = Math.floor(segF), fr = segF - lastI;
+  ctx.save();
+  ctx.strokeStyle = "#dc2626"; ctx.lineWidth = 14; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i <= lastI; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+  if (lastI < pts.length - 1) {
+    ctx.lineTo(lerp(pts[lastI][0], pts[lastI+1][0], fr), lerp(pts[lastI][1], pts[lastI+1][1], fr));
+  }
+  ctx.stroke();
+  // Arrowhead at tip
+  if (u > 0.85) {
+    ctx.beginPath(); ctx.moveTo(715, 935); ctx.lineTo(758, 965); ctx.lineTo(776, 912); ctx.stroke();
+  }
+  ctx.restore();
+
+  // Squish bonk on Little Weirdo at 4.55s + spinning cartoon dizzy stars!
+  const bonk = inv(t, 4.55, 4.88);
+  const sqY = bonk > 0 ? lerp(0.84, 1.0, easeBack(bonk)) : 1.0;
+  drawSprite("weirdo_wrecked", 740, 1170 + (1 - sqY) * 80, 420, Math.sin(t * 14) * 0.05, false, sqY);
+
+  if (t >= 4.55) {
+    for (let i = 0; i < 3; i++) {
+      const a = t * 5 + i * 2.1;
+      const sx = 735 + Math.cos(a) * 115;
+      const sy = 960 + Math.sin(a) * 28;
+      ctx.fillStyle = "#facc15"; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+      ctx.font = "900 38px Arial, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("★", sx, sy);
+    }
+  }
+}
+
+// SKIT 3 (5.70 - 8.33s): Monkey Comedy Skit ("I love me some chips") -> Hard Cut Giant Deadpan Cat!
+function renderSkit3(t) {
+  clearWhite();
+  if (t < 6.72) {
+    drawHandStory(t, [
+      [
+        { txt: "customers", at: 5.70 },
+        { txt: "got", at: 6.45 },
+      ],
+    ], 245, 80);
+    // Robot & Greedy Frog hugging a pile of hand-drawn GPU chips!
+    drawSprite("robot_ai", 340, 960 + Math.sin(t * 9) * 10, 380, -0.04);
+    drawSprite("frog_greedy", 745, 985 - Math.sin(t * 9) * 10, 380, 0.04);
+    for (let i = 0; i < 6; i++) {
+      drawGpuChip(380 + i * 68, 1160 + (i % 2) * 32, (i - 2.5) * 0.15, 0.92);
+    }
+    // Classic Casual Finance micro-doodle caption ("I love me some chips")!
+    drawSpeechBubble(780, 680, 340, 115, 730, 815, "I love me\nsome GPUs!!", 30, "#15803d");
+  } else {
+    // HARD JUMP-CUT to GIANT DEADPAN CAT staring straight at the viewer!
+    drawHandStory(t, [
+      [
+        { txt: "bored", at: 6.72, size: 78, col: "#dc2626", bold: true, strikeAt: 7.02 },
+        { txt: "of", at: 7.18, size: 62 },
+        { txt: "GPUs.", at: 7.40, size: 74, col: "#15803d", bold: true },
+      ],
+    ], 255, 86);
+
+    const sc = lerp(1.12, 1.0, easeOut(inv(t, 6.72, 7.00)));
+    ctx.save(); ctx.translate(W / 2, 920); ctx.scale(sc, sc);
+    drawSprite("cat_deadpan", 0, 0, 760, -0.015);
+    ctx.restore();
+
+    const bu = easeBack(inv(t, 7.15, 7.48));
+    if (bu > 0.01) {
+      ctx.save(); ctx.translate(825, 535); ctx.scale(bu, bu);
+      drawSpeechBubble(0, 0, 270, 115, -80, 115, "yeah, no.", 40, INK);
+      ctx.restore();
+    }
+  }
+}
+
+// SKIT 4 (8.33 - 9.78s): Monkey Explains Physical Metaphor — Cartoon $65B Dam Cracks Open!
+function renderSkit4(t) {
+  clearWhite();
+  drawHandStory(t, [
+    [
+      { txt: "So", at: 8.33 },
+      { txt: "what", at: 8.37 },
+      { txt: "cracked", at: 8.68, col: "#dc2626", bold: true, size: 68, tilt: -0.03 },
+      { txt: "the", at: 9.02 },
+      { txt: "dam?", at: 9.25, bold: true },
+    ],
+  ], 240, 80);
+
+  // Hand-drawn cartoon blue water lake behind concrete dam wall
+  const crU = easeOut(inv(t, 8.68, 9.55));
+  ctx.save();
+  // Water pool left
+  ctx.fillStyle = "#93c5fd"; ctx.strokeStyle = INK; ctx.lineWidth = 5.5;
+  ctx.beginPath();
+  ctx.moveTo(85, 820);
+  for (let x = 85; x <= 415; x += 40) {
+    ctx.lineTo(x, 820 + Math.sin(x * 0.05 + t * 8) * 8);
+  }
+  ctx.lineTo(415, 1185); ctx.lineTo(85, 1185); ctx.closePath();
+  ctx.fill(); ctx.stroke();
+
+  // Concrete trapezoid dam wall
+  ctx.fillStyle = "#cbd5e1";
+  ctx.beginPath();
+  ctx.moveTo(395, 710); ctx.lineTo(545, 710); ctx.lineTo(630, 1185); ctx.lineTo(395, 1185);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = "#15803d"; ctx.font = `900 44px ${MARKER_FONT}`; ctx.textAlign = "center";
+  ctx.fillText("$65B", 495, 920);
+
+  // Jagged comic crack + bursting cartoon water jets!
+  if (crU > 0.01) {
+    ctx.strokeStyle = "#111827"; ctx.lineWidth = 8; ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(470, 715); ctx.lineTo(lerp(470, 515, crU), lerp(715, 855, crU));
+    ctx.lineTo(lerp(515, 455, crU), lerp(855, 1005, crU));
+    ctx.lineTo(lerp(455, 520, crU), lerp(1005, 1175, crU));
+    ctx.stroke();
+
+    // Blue water jets spraying right!
+    ctx.strokeStyle = "#3b82f6"; ctx.lineWidth = 14;
+    ctx.beginPath();
+    ctx.moveTo(525, 865); ctx.quadraticCurveTo(640, 810, 525 + crU * 235, 960);
+    ctx.moveTo(510, 985); ctx.quadraticCurveTo(635, 960, 510 + crU * 265, 1125);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Screaming Cat holding a Monkey-Explains-style wooden picket "?" sign!
+  const qPop = easeBack(inv(t, 8.75, 9.15));
+  ctx.save(); ctx.translate(820, 995); ctx.scale(qPop, qPop);
+  sketchRect(-72, -235, 144, 155, "#ffffff", INK, 6, 44);
+  sketchLine(0, -80, 0, 90, "#92400e", 11, 45);
+  ctx.fillStyle = "#dc2626"; ctx.font = `900 112px ${MARKER_FONT}`;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("?", 0, -155);
+  drawSprite("cat_scream", -25, 115, 310, 0.05);
+  ctx.restore();
+}
+
+// SKIT 5 (9.78 - 13.35s): PURE CASUAL FINANCE — RAW REAL SEC NT 10-Q COVER + POINTER STICK!
+function renderSkit5(t) {
+  clearWhite();
+  const zoom = lerp(1.02, 1.12, inv(t, 9.78, 13.35));
+  const panY = lerp(15, -35, inv(t, 9.78, 13.35));
+  // RAW real SEC filing sitting right on pure white with bright neon highlighter sweeping!
+  drawRawFiling("nt10q_cover", 40, 155, 1000, 770, zoom, panY, [
+    { rx: 0.08, ry: 0.24, rw: 0.84, rh: 0.08, u: inv(t, 10.75, 11.75), col: "rgba(110, 231, 183, 0.55)" },
+    { rx: 0.08, ry: 0.36, rw: 0.72, rh: 0.07, u: inv(t, 12.15, 12.95), col: "rgba(250, 204, 21, 0.55)" },
+  ]);
+
+  // BIG Little Weirdo standing right in front tapping the real SEC page with a pointer stick!
+  const pPop = easeBack(inv(t, 9.85, 10.30));
+  // Draw pointer stick BEFORE text so it never cuts across letters!
+  if (pPop > 0.5) {
+    sketchLine(340, 1275, 520, 560, "#92400e", 8.5, 55);
+  }
+  drawSprite("weirdo_pointer", 225, 1395, 405 * pPop, Math.sin(t * 3.5) * 0.025);
+
+  // Casual Finance handwritten narration cleanly on top with crisp white halo
+  drawHandStory(t, [
+    [
+      { txt: "Pull up", at: 9.78 },
+      { txt: "NVIDIA's", at: 10.14, bold: true },
+      { txt: "real", at: 10.70, col: "#dc2626", bold: true },
+    ],
+    [
+      { txt: "SEC EDGAR", at: 10.95, col: "#15803d", bold: true, size: 60 },
+      { txt: "filing", at: 11.52 },
+      { txt: "from", at: 11.95 },
+    ],
+    [
+      { txt: "December 4th", at: 12.24, col: "#dc2626", bold: true, size: 62, tilt: -0.02 },
+    ],
+  ], 985, 80, true);
+}
+
+// SKIT 6 (13.35 - 16.55s): PURE CASUAL FINANCE AT-THE-DESK REACTION + REAL PART III + LATE PAPER!
+function renderSkit6(t) {
+  clearWhite();
+  const panY = lerp(25, -85, inv(t, 13.35, 16.55));
+  drawRawFiling("nt10q_part3", 30, 135, 1020, 990, 1.08, panY, [
+    { rx: 0.08, ry: 0.30, rw: 0.84, rh: 0.09, u: inv(t, 13.70, 14.95), col: "rgba(250, 204, 21, 0.55)" },
+    { rx: 0.08, ry: 0.43, rw: 0.78, rh: 0.08, u: inv(t, 15.10, 15.85), col: "rgba(248, 113, 113, 0.45)" },
+  ]);
+
+  // Handwritten callout cleanly above the desk with generous air over Weirdo's hair!
+  drawHandStory(t, [
+    [
+      { txt: "Form", at: 13.15 },
+      { txt: "NT 10-Q,", at: 13.42, size: 76, col: "#dc2626", bold: true, tilt: -0.03 },
+    ],
+    [
+      { txt: "notification of", at: 14.28, size: 46 },
+      { txt: "LATE FILING.", at: 15.50, size: 62, col: "#dc2626", bold: true },
+    ],
+  ], 865, 78, true);
+
+  // Foreground wooden desk + laptop + BIG sweating Weirdo holding red-header LATE paper!
+  drawCasualDesk(1395);
+  drawSprite("weirdo_lawyer", 515, 1320, 395, Math.sin(t * 9) * 0.03);
+  const papU = easeBack(inv(t, 15.48, 15.82));
+  if (papU > 0.01) {
+    ctx.save(); ctx.translate(210, 1285); ctx.scale(papU, papU);
+    drawSketchedPaper(0, 0, 200, 240, "LATE!", "#dc2626", -0.09, 61);
+    ctx.restore();
+  }
+}
+
+// SKIT 7 (16.55 - 19.83s): Crooked Whiteboard Split — Chips Selling vs Controls Cracking!
+function renderSkit7(t) {
+  clearWhite();
+
+  // Top Half: Chips Selling ✓
+  drawHandStory(t, [
+    [
+      { txt: "The", at: 16.55 },
+      { txt: "chips", at: 16.58, col: "#15803d", bold: true },
+      { txt: "were", at: 16.88 },
+      { txt: "selling,", at: 17.08, col: "#15803d", bold: true },
+    ],
+  ], 235, 76);
+
+  drawSprite("robot_ai", 310, 560, 315, Math.sin(t * 5) * 0.04);
+  drawGpuChip(555, 565 + Math.sin(t * 7) * 10, -0.1, 1.35);
+  drawCashBill(770, 540, 0.14, 1.25, "$");
+  drawCashBill(825, 620, -0.12, 1.15, "$");
+  ctx.fillStyle = "#15803d"; ctx.font = `900 84px ${MARKER_FONT}`; ctx.textAlign = "center";
+  ctx.fillText("✓", 880, 445);
+
+  // Crooked hand-drawn horizontal marker line dividing the whiteboard!
+  const divU = easeOut(inv(t, 17.65, 17.95));
+  if (divU > 0) {
+    sketchLine(70, 775, lerp(70, 1010, divU), 790, INK, 6, 70);
+  }
+
+  // Bottom Half: Corporate Controls Cracking!
+  if (t >= 17.65) {
+    drawHandStory(t, [
+      [
+        { txt: "the", at: 17.65 },
+        { txt: "corporate", at: 17.75, bold: true },
+        { txt: "controls", at: 18.28, col: "#dc2626", bold: true },
+      ],
+      [
+        { txt: "were", at: 18.74 },
+        { txt: "cracking.", at: 18.96, size: 68, col: "#dc2626", bold: true, tilt: -0.02 },
+      ],
+    ], 875, 78);
+
+    // Hand-drawn cracking filing cabinet ("CONTROLS") spitting papers out!
+    const cr = easeOut(inv(t, 18.55, 19.55));
+    ctx.save(); ctx.translate(310, 1210);
+    // Left half
+    ctx.save(); ctx.translate(-cr * 18, 0); ctx.rotate(-cr * 0.09);
+    sketchRect(-115, -135, 110, 270, "#e2e8f0", INK, 5.5, 71);
+    sketchRect(-92, -100, 68, 52, "#cbd5e1", INK, 3.5, 72);
+    sketchRect(-92, -20, 68, 52, "#cbd5e1", INK, 3.5, 73);
+    ctx.restore();
+    // Right half
+    ctx.save(); ctx.translate(cr * 18, 0); ctx.rotate(cr * 0.09);
+    sketchRect(5, -135, 110, 270, "#e2e8f0", INK, 5.5, 74);
+    sketchRect(24, -100, 68, 52, "#cbd5e1", INK, 3.5, 75);
+    sketchRect(24, -20, 68, 52, "#cbd5e1", INK, 3.5, 76);
+    ctx.restore();
+    // Red jagged crack down the middle
+    ctx.strokeStyle = "#dc2626"; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.moveTo(0, -140); ctx.lineTo(-14, -40); ctx.lineTo(16, 45); ctx.lineTo(-8, 140); ctx.stroke();
+    ctx.restore();
+
+    // 2-frame flaming panicking Little Weirdo!
+    const fk = (Math.floor(t * 7) % 2 === 0) ? "weirdo_panic_a" : "weirdo_panic_b";
+    drawSprite(fk, 745, 1210 + Math.sin(t * 16) * 8, 355, Math.sin(t * 12) * 0.06);
+  }
+}
+
+// SKIT 8 (19.83 - 23.42s): Casual Finance Real Rule 12b-25 + Upside-Down Peek + 5 Sketched X Boxes!
+function renderSkit8(t) {
+  clearWhite();
+  drawRawFiling("sec_12b25", 50, 225, 980, 540, 1.04, 10, [
+    { rx: 0.08, ry: 0.25, rw: 0.82, rh: 0.14, u: inv(t, 20.15, 21.35), col: "rgba(110, 231, 183, 0.55)" },
+  ]);
+
+  // Iconic Casual Finance upside-down Little Weirdo peeking cleanly down from top-right edge!
+  const pkU = easeBack(inv(t, 19.88, 20.32));
+  drawSprite("weirdo_peek", 915, lerp(-90, 74, pkU) + Math.sin(t * 4) * 5, 235, -0.05);
+
+  // 5 chunky hand-drawn sketched calendar squares crossed off with red marker X's!
+  for (let i = 0; i < 5; i++) {
+    const bx = 152 + i * 194;
+    const by = 895;
+    const xAt = 20.15 + i * 0.42;
+    const is5 = i === 4;
+    sketchRect(bx - 76, by - 88, 152, 176, is5 && t >= xAt ? "#fee2e2" : "#ffffff", INK, 5, 80 + i);
+    // Red calendar top bar
+    sketchRect(bx - 76, by - 88, 152, 36, is5 ? "#dc2626" : "#f87171", INK, 4, 85 + i);
+    ctx.fillStyle = "#ffffff"; ctx.font = `900 18px ${MARKER_FONT}`; ctx.textAlign = "center";
+    ctx.fillText(is5 ? "LATE!" : `DAY ${i+1}`, bx, by - 69);
+    ctx.fillStyle = INK; ctx.font = `900 66px ${MARKER_FONT}`;
+    ctx.fillText(String(i + 1), bx, by + 22);
+    if (t >= xAt) {
+      drawRedMarkerX(bx, by + 18, 94, 94, inv(t, xAt, xAt + 0.20), "#dc2626", 11);
+    }
+  }
+
+  drawHandStory(t, [
+    [
+      { txt: "Miss the", at: 19.83 },
+      { txt: "5-day", at: 20.16, size: 68, col: "#dc2626", bold: true },
+      { txt: "Rule 12b-25", at: 20.52, col: "#15803d", bold: true },
+    ],
+    [
+      { txt: "deadline,", at: 21.52, bold: true },
+      { txt: "and the security shutter...", at: 22.15, size: 46 },
+    ],
+  ], 1135, 82);
+}
+
+// SKIT 9 (23.42 - 26.85s): Monkey Explains Hand-Drawn Comic Metal Shop Shutter Slams Down!
+function renderSkit9(t) {
+  clearWhite();
+  drawHandStory(t, [
+    [
+      { txt: "slams", at: 23.42, size: 78, col: "#dc2626", bold: true, tilt: -0.03 },
+      { txt: "shut.", at: 23.70, size: 78, col: "#dc2626", bold: true },
+    ],
+    [
+      { txt: "You become an", at: 24.40, size: 48 },
+      { txt: "untimely filer.", at: 25.22, size: 62, col: "#dc2626", bold: true },
+    ],
+  ], 220, 92);
+
+  // Hand-drawn comic storefront frame ("SEC FAST LANE")
+  const fx = 165, fy = 455, fw = 750, fh = 710;
+  sketchRect(fx, fy, fw, fh, "#fef9c3", INK, 7, 90);
+  sketchRect(fx - 25, fy - 58, fw + 50, 74, "#15803d", INK, 6, 91);
+  ctx.fillStyle = "#ffffff"; ctx.font = `900 34px ${MARKER_FONT}`; ctx.textAlign = "center";
+  ctx.fillText("SEC FAST-LANE SHELF", W / 2, fy - 20);
+
+  // Hand-drawn rolling gray cartoon shutter slamming down with comic bounce!
+  const slam = easeBack(inv(t, 23.42, 23.82));
+  const shutH = clamp(slam, 0, 1.03) * (fh - 10);
+  ctx.save();
+  ctx.beginPath(); ctx.rect(fx + 4, fy + 16, fw - 8, Math.min(fh - 20, shutH)); ctx.clip();
+  ctx.fillStyle = "#94a3b8"; ctx.fillRect(fx, fy, fw, fh);
+  for (let sy = fy + 24; sy < fy + fh; sy += 62) {
+    sketchLine(fx + 10, sy, fx + fw - 10, sy, "#475569", 4.5, sy);
+  }
+  ctx.restore();
+  // Bottom yellow-black caution bar on shutter
+  const barY = fy + 16 + Math.min(fh - 55, shutH) - 42;
+  if (shutH > 60) {
+    sketchRect(fx + 6, barY, fw - 12, 46, "#facc15", INK, 5, 92);
+  }
+
+  // Crooked taped red warning paper slapped onto closed shutter at 24.70s!
+  if (t >= 24.65) {
+    const pu = easeBack(inv(t, 24.65, 25.00));
+    ctx.save(); ctx.translate(W / 2, 795); ctx.rotate(-0.08); ctx.scale(pu, pu);
+    sketchRect(-255, -88, 510, 176, "#fef2f2", "#dc2626", 8, 93);
+    ctx.fillStyle = "#dc2626"; ctx.font = `900 56px ${MARKER_FONT}`; ctx.textAlign = "center";
+    ctx.fillText("UNTIMELY FILER", 0, 6);
+    ctx.restore();
+  }
+
+  // Shocked Little Weirdo grabbing head in front!
+  drawSprite("weirdo_shock", 815, 1185, 365, 0.05);
+}
+
+// SKIT 10 (26.85 - 30.22s): Casual Finance Raw WKSI Law + Monkey Explains Ripping 2026 Calendar!
+function renderSkit10(t) {
+  clearWhite();
+  // Soft raw real WKSI statute behind top half
+  ctx.save(); ctx.globalAlpha = 0.28;
+  drawRawFiling("sec_wksi", 60, 155, 960, 520, 1.0, 0, [
+    { rx: 0.06, ry: 0.28, rw: 0.88, rh: 0.14, u: inv(t, 27.00, 27.85), col: "rgba(250, 204, 21, 0.7)" },
+  ]);
+  ctx.restore();
+
+  drawHandStory(t, [
+    [
+      { txt: "Automatic", at: 26.85 },
+      { txt: "WKSI", at: 27.05, size: 68, col: "#dc2626", bold: true },
+      { txt: "shelf privileges", at: 27.26, size: 46 },
+    ],
+    [
+      { txt: "vanish for", at: 28.14, size: 50 },
+      { txt: "12 FULL MONTHS.", at: 28.82, size: 70, col: "#dc2626", bold: true, tilt: -0.02 },
+    ],
+  ], 225, 86, true);
+
+  // Chunky hand-drawn 2026 Wall Calendar ripping pages away (direct nod to Monkey Explains 00:24!)
+  const months = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+  const rip = inv(t, 27.10, 29.55);
+  const curIdx = Math.min(11, Math.floor(rip * 12));
+
+  // Base calendar block
+  sketchRect(310, 560, 330, 365, "#ffffff", INK, 6, 100);
+  sketchRect(310, 560, 330, 92, "#dc2626", INK, 6, 101);
+  // Metal binder rings
+  for (let r = 0; r < 4; r++) {
+    sketchRect(352 + r * 74, 535, 22, 46, "#64748b", INK, 4, 102 + r);
+  }
+  ctx.fillStyle = "#ffffff"; ctx.font = `900 44px ${MARKER_FONT}`; ctx.textAlign = "center";
+  ctx.fillText(months[curIdx], 475, 612);
+  ctx.fillStyle = INK; ctx.font = `900 128px ${MARKER_FONT}`;
+  ctx.fillText(String(curIdx + 1), 475, 795);
+
+  // Ripping calendar pages fluttering cleanly off the right edge (never hiding the calendar face!)
+  for (let i = 0; i < 6; i++) {
+    const p = ((rip * 6 + i * 0.17) % 1);
+    if (rip < 0.04) continue;
+    ctx.save();
+    ctx.globalAlpha = 1 - p * 0.85;
+    ctx.translate(650 + p * 340, 710 - Math.sin(p * Math.PI) * 140 + p * 230);
+    ctx.rotate(p * (i % 2 ? 1.4 : -1.1));
+    sketchRect(-58, -68, 116, 136, "#fffbeb", INK, 4, 110 + i);
+    sketchRect(-58, -68, 116, 32, "#f87171", INK, 3.5, 120 + i);
+    ctx.restore();
+  }
+
+  // Little Weirdo reading the law looking shocked bottom-left!
+  drawSprite("weirdo_reading", 250, 1175, 365, -0.04);
+  drawSpeechBubble(690, 1135, 340, 125, 450, 1140, "1 whole year\nlocked out?!", 32, "#dc2626");
+}
+
+// SKIT 11 (30.22 - 36.46s): PURE MONKEY EXPLAINS CARTOON ACTION ON PURE WHITE!
+function renderSkit11(t) {
+  clearWhite();
+  if (t < 33.30) {
+    // Beat 11A: Federal Reserve yanks giant red 4.25% brake lever!
+    drawHandStory(t, [
+      [
+        { txt: "This week, the", at: 30.22, size: 48 },
+        { txt: "Federal Reserve", at: 30.80, bold: true, size: 54 },
+      ],
+      [
+        { txt: "slammed the", at: 31.66, size: 52 },
+        { txt: "BRAKES!", at: 32.18, size: 84, col: "#dc2626", bold: true, tilt: -0.03 },
+      ],
+    ], 225, 92);
+
+    // Fed Temple + Banker Weirdo yanking HIS OWN built-in rate lever (zero duplicate lever!)
+    const pullShake = (t >= 31.62 && t <= 32.05) ? Math.sin(t * 70) * 10 : 0;
+    drawSprite("fed_temple", 340, 725, 440, -0.02);
+    drawSprite("weirdo_banker", 725 + pullShake, 1085, 455, 0);
+
+    // Big red hand-drawn rate gauge + 4.25% + comic SCREEECH!
+    ctx.save(); ctx.translate(310, 1110); ctx.rotate(-0.06);
+    ctx.fillStyle = "#dc2626"; ctx.font = `900 118px ${MARKER_FONT}`; ctx.textAlign = "center";
+    ctx.fillText("4.25%", 0, 0);
+    ctx.fillStyle = "#475569"; ctx.font = `700 32px ${HAND_FONT}`;
+    ctx.fillText("↑ rate hike brake", 0, 74);
+    ctx.restore();
+    if (t >= 31.65) {
+      drawSpeechBubble(765, 735, 310, 110, 735, 865, "SCREEECH!!", 38, "#dc2626");
+    }
+  } else {
+    // Beat 11B (33.30 - 36.46s): Silicon Valley Skidding Sideways Across White Motorway!
+    const lt = t - 33.30;
+    drawHandStory(t, [
+      [
+        { txt: "while", at: 32.64 },
+        { txt: "Silicon Valley", at: 32.92, col: "#15803d", bold: true },
+      ],
+      [
+        { txt: "was already", at: 33.84 },
+        { txt: "skidding sideways", at: 34.30, col: "#dc2626", bold: true, size: 58 },
+      ],
+      [
+        { txt: "across the motorway.", at: 35.16, size: 48 },
+      ],
+    ], 215, 76);
+
+    // Simple hand-drawn horizontal road & brick FED 4.25% wall on right!
+    sketchLine(40, 1080, 1040, 1080, INK, 6, 140);
+    sketchLine(40, 1095, 1040, 1095, "#94a3b8", 4, 141);
+
+    // Hand-drawn cartoon brick wall labeled FED 4.25% on right
+    sketchRect(845, 725, 185, 355, "#fca5a5", INK, 6, 142);
+    for (let wy = 785; wy < 1070; wy += 60) sketchLine(848, wy, 1028, wy, "#dc2626", 3.5, wy);
+    ctx.fillStyle = "#991b1b"; ctx.font = `900 42px ${MARKER_FONT}`; ctx.textAlign = "center";
+    ctx.fillText("FED", 938, 865); ctx.fillText("4.25%", 938, 925);
+
+    // Chunky hand-drawn green AI convertible sliding sideways with cartoon smoke puffs!
+    const sk = easeInOut(inv(t, 33.35, 36.15));
+    const cx = lerp(195, 650, sk);
+    const cy = 965 + Math.sin(lt * 16) * 5;
+    // Squiggly crayon skid tracks
+    ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(60, 1068); ctx.quadraticCurveTo(cx * 0.55, 1035, cx - 55, 1068); ctx.stroke();
+
+    // Puffy Monkey-Explains gray cartoon smoke clouds behind wheels!
+    for (let i = 0; i < 6; i++) {
+      const sm = ((lt * 2.0 + i * 0.17) % 1);
+      ctx.fillStyle = "#cbd5e1"; ctx.strokeStyle = INK; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(cx - 125 - sm * 145, 1035 - sm * 95, 22 + sm * 28, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+    }
+
+    // Panicking Frog waving arms out of the AI sports car!
+    drawSprite("frog_panic", cx - 10, cy - 115, 200, -0.18 + Math.sin(lt * 18) * 0.08);
+    // Hand-drawn comic emerald AI car body
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(lerp(-0.04, -0.14, sk));
+    sketchRect(-145, -35, 290, 95, "#22c55e", INK, 6, 145);
+    sketchRect(-65, -78, 145, 52, "#bae6fd", INK, 5, 146);
+    ctx.fillStyle = "#ffffff"; ctx.font = `900 38px ${MARKER_FONT}`; ctx.textAlign = "center";
+    ctx.fillText("AI TECH", 0, 22);
+    // Wheels
+    ctx.fillStyle = "#1e293b"; ctx.strokeStyle = INK; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.arc(-85, 65, 36, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(85, 65, 36, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+}
+
+// SKIT 12 (36.46 - 38.51s): Hand-Drawn Cartoon Double Bombs on Pure White!
+function renderSkit12(t) {
+  clearWhite();
+  drawHandStory(t, [
+    [
+      { txt: "Two bombs,", at: 36.48, size: 82, col: "#dc2626", bold: true, tilt: -0.03 },
+    ],
+    [
+      { txt: "one week.", at: 37.36, size: 82, col: INK, bold: true, tilt: 0.02 },
+    ],
+  ], 245, 102);
+
+  // Two chunky hand-drawn ink cartoon bombs dropping with bounce!
+  const drawSketchBomb = (bx, by, label, col, u, seed) => {
+    ctx.save(); ctx.translate(bx, by); ctx.scale(u, u);
+    // Fuse + spark star
+    sketchLine(0, -125, 55, -185, "#b45309", 9, seed);
+    ctx.fillStyle = "#facc15"; ctx.strokeStyle = "#ea580c"; ctx.lineWidth = 4;
+    ctx.font = "900 58px Arial, sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("✴", 66, -188 + Math.sin(t * 24) * 5);
+    // Bomb sphere
+    ctx.fillStyle = "#334155"; ctx.strokeStyle = INK; ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.arc(0, 0, 128, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    sketchRect(-34, -142, 68, 28, "#475569", INK, 5, seed + 1);
+    ctx.fillStyle = col; ctx.font = `900 50px ${MARKER_FONT}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(label, 0, 4);
+    ctx.restore();
+  };
+
+  drawSketchBomb(305, 815, "+4.25%", "#facc15", easeBack(inv(t, 36.50, 36.90)), 150);
+  drawSketchBomb(775, 815, "-42%", "#f87171", easeBack(inv(t, 37.25, 37.65)), 155);
+  drawSprite("cat_scream", W / 2, 1175, 355, Math.sin(t * 15) * 0.05);
+}
+
+// SKIT 13 (38.51 - 45.88s): Red Monitors -> Detective Magnifying Glass -> Cash & T-Bill Kings Crown!
+function renderSkit13(t) {
+  clearWhite();
+  if (t < 41.70) {
+    // Beat 13A: Leveraged traders staring at hand-drawn red screens ("This Is Fine")!
+    drawHandStory(t, [
+      [
+        { txt: "So while", at: 38.51 },
+        { txt: "leveraged traders", at: 38.88, bold: true },
+      ],
+      [
+        { txt: "stared at", at: 40.00 },
+        { txt: "red screens", at: 40.52, size: 66, col: "#dc2626", bold: true },
+        { txt: "this week,", at: 41.16 },
+      ],
+    ], 225, 82);
+
+    // 3 crooked hand-drawn glowing red monitors behind desk!
+    const mons = [
+      { x: 235, y: 695, txt: "-42%", rot: -0.06 },
+      { x: 540, y: 665, txt: "MARGIN\nCALL", rot: 0.01 },
+      { x: 845, y: 695, txt: "R.I.P.", rot: 0.06 },
+    ];
+    for (let i = 0; i < mons.length; i++) {
+      const m = mons[i];
+      ctx.save(); ctx.translate(m.x, m.y); ctx.rotate(m.rot);
+      sketchRect(-130, -95, 260, 190, "#1e293b", INK, 6, 160 + i);
+      sketchRect(-114, -79, 228, 158, "#ef4444", INK, 4, 165 + i);
+      ctx.fillStyle = "#ffffff"; ctx.font = `900 40px ${MARKER_FONT}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      m.txt.split("\n").forEach((ln, li, arr) => ctx.fillText(ln, 0, (li - (arr.length - 1)/2) * 44));
+      ctx.restore();
+    }
+    drawCasualDesk(1240);
+    drawSprite("weirdo_fine", W / 2, 1110, 455, 0);
+  } else if (t < 43.25) {
+    // Beat 13B: EXACT Casual Finance Detective Move — Thinking Weirdo + Hand-Drawn Magnifying Glass + "?"!
+    drawHandStory(t, [
+      [
+        { txt: "who", at: 41.80, size: 70 },
+        { txt: "actually", at: 42.15, size: 70, col: "#15803d", bold: true },
+        { txt: "won?", at: 42.58, size: 84, col: "#15803d", bold: true },
+      ],
+    ], 265, 85);
+
+    const u = easeBack(inv(t, 41.72, 42.12));
+    drawSprite("weirdo_thinking", 355, 980, 455 * u, -0.03);
+    // Giant hand-drawn magnifying glass cleanly to his right (zero head overlap!)
+    ctx.save(); ctx.translate(715, 845); ctx.rotate(Math.sin(t * 5) * 0.06);
+    sketchLine(70, 70, 165, 175, "#92400e", 18, 170);
+    ctx.fillStyle = "rgba(186, 230, 253, 0.42)"; ctx.strokeStyle = INK; ctx.lineWidth = 10;
+    ctx.beginPath(); ctx.arc(0, 0, 105, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#15803d"; ctx.font = `900 112px ${MARKER_FONT}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("?", 0, 4);
+    ctx.restore();
+  } else {
+    // Beat 13C (43.25 - 45.88s): WINNER #1 — Cash & Treasury Bill Kings with Falling Crown!
+    drawHandStory(t, [
+      [
+        { txt: "Winner #1.", at: 43.25, size: 78, col: "#d97706", bold: true },
+      ],
+      [
+        { txt: "The", at: 44.22 },
+        { txt: "Cash", at: 44.25, size: 68, col: "#15803d", bold: true },
+        { txt: "and", at: 44.56 },
+        { txt: "T-Bill Kings.", at: 44.61, size: 68, col: "#15803d", bold: true },
+      ],
+    ], 235, 92);
+
+    // Hand-drawn golden crown dropping onto Smug Weirdo!
+    const crY = lerp(420, 685, easeBack(inv(t, 43.55, 44.15)));
+    ctx.save(); ctx.translate(335, crY); ctx.rotate(-0.12);
+    ctx.fillStyle = "#facc15"; ctx.strokeStyle = INK; ctx.lineWidth = 5.5;
+    ctx.beginPath();
+    ctx.moveTo(-65, 35); ctx.lineTo(-75, -30); ctx.lineTo(-28, 5);
+    ctx.lineTo(0, -42); ctx.lineTo(28, 5); ctx.lineTo(75, -30); ctx.lineTo(65, 35);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.restore();
+
+    drawSprite("weirdo_smug", 345, 955, 395, -0.04);
+    drawSprite("capy_money", 745, 975, 415, 0.04);
+
+    // Cheerful scattered hand-drawn 4.25% bills below them
+    drawCashBill(240, 1235, -0.14, 1.25, "4.25%", "#fef08a");
+    drawCashBill(540, 1265, 0.06, 1.35, "T-BILL", "#86efac");
+    drawCashBill(835, 1230, 0.16, 1.25, "4.25%", "#fef08a");
+  }
+}
+
+// SKIT 14 (45.88 - 56.00s): Dead Weight Iron Ball Crossed Out -> Paid Patience Lounger -> Primary Filings Beat Hype!
+function renderSkit14(t) {
+  clearWhite();
+  if (t < 51.15) {
+    const paid = t >= 49.45;
+    drawHandStory(t, [
+      [
+        { txt: "Above", at: 45.88 },
+        { txt: "4%", at: 46.20, size: 74, col: "#15803d", bold: true },
+        { txt: "Fed funds,", at: 46.52 },
+      ],
+      [
+        { txt: "cash isn't", at: 47.45 },
+        { txt: "dead weight,", at: 48.24, col: "#64748b", bold: true, strikeAt: 49.35, strikeCol: "#15803d" },
+      ],
+      [
+        { txt: "it is", at: 49.48 },
+        { txt: "PAID PATIENCE.", at: 49.68, size: 74, col: "#15803d", bold: true, tilt: -0.02 },
+      ],
+    ], 225, 88);
+
+    if (!paid) {
+      // Cartoon 100-ton iron ball ("DEAD WEIGHT") next to chill Capybara
+      ctx.save(); ctx.translate(540, 880);
+      ctx.fillStyle = "#475569"; ctx.strokeStyle = INK; ctx.lineWidth = 7;
+      ctx.beginPath(); ctx.arc(0, 20, 148, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      sketchRect(-54, -162, 108, 42, "#334155", INK, 6, 180);
+      ctx.fillStyle = "#ffffff"; ctx.font = `900 44px ${MARKER_FONT}`; ctx.textAlign = "center";
+      ctx.fillText("DEAD", 0, 5); ctx.fillText("WEIGHT", 0, 58);
+      ctx.restore();
+      drawSprite("capy_chill", 245, 1120, 295, 0);
+    } else {
+      // Draw drifting 4.25% bills BEHIND the foreground lounging characters!
+      for (let i = 0; i < 6; i++) {
+        const by = 560 + ((t * 140 + i * 115) % 620);
+        const bx = 145 + i * 160 + Math.sin(t * 3 + i) * 20;
+        drawCashBill(bx, by, Math.sin(t * 3 + i) * 0.4, 0.88, "4.25%", "#fef08a");
+      }
+      const pu = easeBack(inv(t, 49.45, 49.88));
+      drawSprite("weirdo_lounger", 465, 910, 505 * pu, 0);
+      drawSprite("capy_chill", 835, 1135, 295 * pu, 0.04);
+    }
+  } else {
+    // Beat 14B (51.15 - 56.00s): Read the primary filings vs Loudest Hype Account!
+    drawHandStory(t, [
+      [
+        { txt: "Read the", at: 51.15 },
+        { txt: "primary filings", at: 51.62, size: 64, col: "#15803d", bold: true },
+      ],
+      [
+        { txt: "before trusting the", at: 52.28, size: 46 },
+      ],
+      [
+        { txt: "loudest hype account", at: 53.45, size: 56, col: "#dc2626", bold: true },
+        { txt: "online.", at: 54.50, size: 48 },
+      ],
+    ], 215, 80);
+
+    // Left: RAW real SEC + FOMC pages + smiling Weirdo Reading Doc + green ✓!
+    const lPop = easeBack(inv(t, 51.18, 51.62));
+    ctx.save(); ctx.translate(295, 820); ctx.scale(lPop, lPop);
+    if (IMGS.nt10q_cover) {
+      ctx.save(); ctx.rotate(-0.06);
+      sketchRect(-165, -210, 330, 420, "#ffffff", INK, 5, 190);
+      ctx.drawImage(IMGS.nt10q_cover, -155, -200, 310, 400);
+      ctx.restore();
+    }
+    ctx.fillStyle = "#15803d"; ctx.font = `900 102px ${MARKER_FONT}`; ctx.textAlign = "center";
+    ctx.fillText("✓", 145, -175);
+    drawSprite("weirdo_reading", -15, 310, 325, 0);
+    ctx.restore();
+
+    // Right (enters 52.80s): Hand-drawn smartphone with screaming Frog "100X NOW!!" crossed out with big red X!
+    if (t >= 52.75) {
+      const rPop = easeBack(inv(t, 52.75, 53.18));
+      ctx.save(); ctx.translate(785, 895); ctx.scale(rPop, rPop);
+      sketchRect(-165, -265, 330, 530, "#1e293b", INK, 7, 195);
+      sketchRect(-145, -220, 290, 425, "#fef2f2", INK, 4, 196);
+      drawSprite("frog_panic", 0, 55, 250, -0.04);
+      drawSpeechBubble(0, -125, 245, 95, 0, -45, "100X NOW!!", 32, "#dc2626");
+      // Aggressive red marker X slashing the hype phone!
+      drawRedMarkerX(0, 0, 320, 420, inv(t, 53.65, 54.25), "#dc2626", 18);
+      ctx.restore();
+    }
+  }
+}
+
+window.TEXTS = function(t) {
+  return [{ id: "story", text: LAST_ACTIVE_TEXT || "Casual Finance x Monkey Explains", opacity: 1 }];
+};
+
+window.render = function(t) {
+  t = clamp(Number(t) || 0, 0, window.DUR);
+  BOIL = Math.floor(t * 6) % 2;
+  LAST_ACTIVE_TEXT = "";
+
+  if      (t < 3.79)  renderSkit1(t);
+  else if (t < 5.70)  renderSkit2(t);
+  else if (t < 8.33)  renderSkit3(t);
+  else if (t < 9.78)  renderSkit4(t);
+  else if (t < 13.35) renderSkit5(t);
+  else if (t < 16.55) renderSkit6(t);
+  else if (t < 19.83) renderSkit7(t);
+  else if (t < 23.42) renderSkit8(t);
+  else if (t < 26.85) renderSkit9(t);
+  else if (t < 30.22) renderSkit10(t);
+  else if (t < 36.46) renderSkit11(t);
+  else if (t < 38.51) renderSkit12(t);
+  else if (t < 45.88) renderSkit13(t);
+  else                renderSkit14(t);
+};
+window.setTime = window.render;
+
+loadAll().then(() => {
+  for (const wt of [0, 2.5, 4.8, 7.2, 11.5, 15.8, 22.0, 28.5, 34.5, 42.4, 44.8, 50.2, 54.4, 0]) {
+    window.render(wt);
+  }
+  window.READY = true;
+  document.body.dataset.ready = "1";
+});
+</script>
+</body>
+</html>

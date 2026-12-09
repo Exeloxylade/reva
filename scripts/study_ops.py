@@ -270,9 +270,72 @@ def run_transcribe(root, study, a, focus="all"):
 
 def run_research(root, study, a, focus="all"):
     """Manage Phase 2 subject understanding & web research (`<study>/research/brief.{json,md}`)."""
+    rcmd = a.res_cmd
+
+    # Directory & live news radar work with OR without an existing study!
+    if rcmd == "sources":
+        hits = research.recommend_sources(
+            query=getattr(a, "query", ""),
+            domain=getattr(a, "domain", ""),
+            category=getattr(a, "category", ""),
+            video_only=getattr(a, "video_only", False),
+            rss_only=getattr(a, "rss_only", False),
+            max_results=getattr(a, "max_results", 12),
+        )
+        if getattr(a, "json", False):
+            print(json.dumps(hits, indent=2, ensure_ascii=False))
+            return hits
+        dom_lbl = f" domain={a.domain}" if getattr(a, "domain", "") else ""
+        q_lbl = f" query={a.query!r}" if getattr(a, "query", "") else ""
+        print(f"=== REVA BROWSE SOURCE DIRECTORY ({len(hits)} recommended{dom_lbl}{q_lbl}) ===")
+        for idx, s in enumerate(hits, 1):
+            flags = []
+            if s.get("has_primary_video"):
+                flags.append("VIDEO")
+            if s.get("rss"):
+                flags.append("RSS")
+            if s.get("api"):
+                flags.append("API")
+            f_str = f" [{'|'.join(flags)}]" if flags else ""
+            print(f"  {idx:2d}. [{s.get('category', '?')}] {s.get('name')} ({s.get('id')}){f_str}")
+            print(f"      url : {s.get('url')}")
+            if s.get("rss"):
+                print(f"      rss : {s['rss']}")
+            if s.get("youtube"):
+                print(f"      yt  : {s['youtube']}")
+            if s.get("why_visit"):
+                print(f"      why : {s['why_visit']}")
+        return hits
+
+    if rcmd == "news":
+        src_ids = [x.strip() for x in (getattr(a, "source", "") or "").split(",") if x.strip()]
+        res = research.discover_news(
+            query=getattr(a, "query", ""),
+            domain=getattr(a, "domain", ""),
+            source_ids=src_ids or None,
+            max_results=getattr(a, "max_results", 12),
+            max_feeds=getattr(a, "max_feeds", 6),
+        )
+        if getattr(a, "json", False):
+            print(json.dumps(res, indent=2, ensure_ascii=False))
+            return res
+        print(f"=== LIVE TECH & SCIENCE NEWS RADAR ({len(res['items'])} stories from {len(res['feeds_checked'])} feeds) ===")
+        for idx, it in enumerate(res["items"], 1):
+            v_tag = " [VIDEO-RICH]" if it.get("has_primary_video") else ""
+            print(f"  {idx:2d}. [{it['source_id']}]{v_tag} {it['title']}")
+            print(f"      url : {it['url']}")
+            if it.get("published"):
+                print(f"      date: {it['published']}")
+            if it.get("summary"):
+                print(f"      sum : {it['summary'][:180]}")
+            if it.get("project_links"):
+                print(f"      proj: {', '.join(it['project_links'])}")
+        for er in res.get("errors") or []:
+            print(f"  [warn] {er}")
+        return res
+
     st = load_study(root, study)
     s_dir = sdir(root, study)
-    rcmd = a.res_cmd
 
     if rcmd == "init":
         brief = research.init_brief(s_dir, overwrite=getattr(a, "overwrite", False))
@@ -477,7 +540,49 @@ def run_research(root, study, a, focus="all"):
             links = res.get("media_links") or {}
             for bucket, urls in links.items():
                 if urls:
-                    print(f"  links[{bucket}] ({len(urls)}): {', '.join(urls[:3])}")
+                    lim = 8 if bucket in ("videos", "embeds", "project_pages") else 4
+                    print(f"  links[{bucket}] ({len(urls)}): {', '.join(urls[:lim])}")
+        return res
+
+    if rcmd == "hunt":
+        res = research.hunt_primary_footage(
+            s_dir,
+            query=getattr(a, "query", ""),
+            seed_urls=getattr(a, "url", None) or [],
+            max_yt=getattr(a, "max_yt", 4),
+            max_pages=getattr(a, "max_pages", 3),
+            download_mp4=getattr(a, "download_mp4", 0),
+            download_yt=getattr(a, "download_yt", 0),
+            contact_sheets=not getattr(a, "no_sheets", False),
+        )
+        if res.get("downloaded"):
+            refresh_dossier(root, study, focus=focus)
+        if getattr(a, "json", False):
+            print(json.dumps(res, indent=2, ensure_ascii=False))
+            return res
+        print(f"=== PRIMARY-SOURCE FOOTAGE HUNT ({study}) ===")
+        if res.get("recommended_directories"):
+            dirs_str = ", ".join(f"{d['name']} ({d['url']})" for d in res["recommended_directories"][:3])
+            print(f"  directories : {dirs_str}")
+        print(f"  youtube     : {len(res['youtube_hits'])} hit(s)")
+        for idx, yv in enumerate(res["youtube_hits"], 1):
+            dur_s = f" [{yv['duration']}s]" if yv.get("duration") else ""
+            print(f"    YT-{idx}: {yv['title']} ({yv['channel']}){dur_s} -> {yv['url']}")
+            if yv.get("project_pages"):
+                print(f"          desc project links: {', '.join(yv['project_pages'][:4])}")
+        print(f"  direct mp4s : {len(res['direct_videos'])} found across {len(res['browsed_pages'])} browsed page(s)")
+        for idx, vu in enumerate(res["direct_videos"], 1):
+            print(f"    MP4-{idx}: {vu}")
+        if res.get("embedded_videos"):
+            print(f"  embeds      : {', '.join(res['embedded_videos'][:6])}")
+        if res.get("downloaded"):
+            print(f"  downloaded  : {len(res['downloaded'])} file(s)")
+            for d in res["downloaded"]:
+                sh = f" | sheet: {d['contact_sheet']}" if d.get("contact_sheet") else ""
+                print(f"    [saved] {d['local_asset']}{sh}")
+        print(f"  manifest    : {res['manifest_asset']}")
+        for er in res.get("errors") or []:
+            print(f"  [warn] {er}")
         return res
 
     if rcmd == "shop":
@@ -583,6 +688,34 @@ def add_brain_subparsers(sub):
     p.add_argument("--max-results", type=int, default=5)
     p.add_argument("--download", type=int, default=0, help="download top N items with direct URLs into research/assets/")
     p.add_argument("--query", default="", help="rank extracted paragraphs by keyword relevance to this query")
+
+    p = rsub.add_parser("sources", help="list recommended primary-source websites, university labs, RSS feeds & open media directories")
+    p.add_argument("--query", default="", help="topic keywords to rank best websites/directories to visit")
+    p.add_argument("--domain", default="", help="filter by domain (e.g. robotics-drones, space-aviation, architecture-civil, energy-climate)")
+    p.add_argument("--category", default="", help="filter by category (university-lab, press-room, tech-news, paper-hub, open-media)")
+    p.add_argument("--video-only", action="store_true", help="show only directories known for primary-source video footage")
+    p.add_argument("--rss-only", action="store_true", help="show only sources with live RSS/Atom feeds")
+    p.add_argument("--max-results", type=int, default=12)
+    p.add_argument("--json", action="store_true")
+
+    p = rsub.add_parser("news", help="scan live RSS/Atom feeds from curated tech/science labs & press wires for fresh stories")
+    p.add_argument("--query", default="", help="filter stories matching topic keywords")
+    p.add_argument("--domain", default="", help="domain filter (e.g. robotics-drones, space-aviation, engineering-hardware)")
+    p.add_argument("--source", default="", help="comma-separated source IDs from `reva research sources` (e.g. ieee-spectrum,mit-robotics)")
+    p.add_argument("--max-results", type=int, default=12)
+    p.add_argument("--max-feeds", type=int, default=6)
+    p.add_argument("--json", action="store_true")
+
+    p = rsub.add_parser("hunt", help="2-hop primary-source footage hunter: YouTube + description links -> headless DOM MP4 harvest + contact sheets")
+    p.add_argument("study")
+    p.add_argument("query", nargs="?", default="", help="topic/project query (e.g. 'AVERO drone ETH Zurich')")
+    p.add_argument("--url", action="append", help="optional seed URL (news article or official project site); repeatable")
+    p.add_argument("--max-yt", type=int, default=4, help="max YouTube candidates to inspect for description project links")
+    p.add_argument("--max-pages", type=int, default=3, help="max official project/press pages to headless-browse for direct MP4s")
+    p.add_argument("--download-mp4", type=int, default=0, help="download top N raw direct MP4 files into research/assets/footage/")
+    p.add_argument("--download-yt", type=int, default=0, help="download top N YouTube clips (<=720p) into research/assets/footage/")
+    p.add_argument("--no-sheets", action="store_true", help="skip ffmpeg contact-sheet JPG generation for downloaded clips")
+    p.add_argument("--json", action="store_true")
 
     p = rsub.add_parser("add-concept", help="record learned term + physical mechanism/specs + visual anatomy & must-show rules")
     p.add_argument("study")

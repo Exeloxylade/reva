@@ -1,0 +1,75 @@
+{
+  "dur": 93.250,
+  "cues": [
+    {
+      "bed": "dry_comedy",
+      "start": 0.0,
+      "end": 6.10,
+      "offset": 4.0,
+      "fade_in": 0.45,
+      "fade_out": 0.12,
+      "gain": 0.90,
+      "note": "S1A: Playful 'five days late, send it next Monday' setup -> HARD SILENCE DROP #1 (6.10-8.05) before & across 'Not so fast.'"
+    },
+    {
+      "bed": "investigative",
+      "start": 8.05,
+      "end": 18.00,
+      "offset": 8.0,
+      "fade_in": 0.25,
+      "fade_out": 0.35,
+      "gain": 0.94,
+      "note": "S1B: Hidden SEC penalty reveal — TRAPDOOR: LOSE YOUR SHELF & steel SEC shelf diagram"
+    },
+    {
+      "bed": "investigative",
+      "start": 18.00,
+      "end": 44.00,
+      "offset": 28.0,
+      "fade_in": 0.40,
+      "fade_out": 0.40,
+      "gain": 0.92,
+      "note": "S2: Primary-source 17 CFR 230.405 WKSI capture + VIP Fast-Lane Shelf Form S-3ASR explainer"
+    },
+    {
+      "bed": "investigative",
+      "start": 44.00,
+      "end": 61.95,
+      "offset": 56.0,
+      "fade_in": 0.40,
+      "fade_out": 0.10,
+      "gain": 0.94,
+      "note": "S3A: Cutting mat Rule 12b-25 + General Instruction I.A.3 12-month streak -> HARD SILENCE DROP #2 (61.95-65.15) on 'Miss today's December ninth grace deadline...'"
+    },
+    {
+      "bed": "dark_tension",
+      "start": 65.15,
+      "end": 70.00,
+      "offset": 10.0,
+      "fade_in": 0.20,
+      "fade_out": 0.30,
+      "gain": 1.08,
+      "note": "S3B: Trapdoor snaps open — Nvidia becomes an untimely filer (12-month shelf ban)"
+    },
+    {
+      "bed": "dark_tension",
+      "start": 70.00,
+      "end": 84.00,
+      "offset": 24.0,
+      "fade_in": 0.30,
+      "fade_out": 0.35,
+      "gain": 1.12,
+      "note": "S4A: Obsidian Wall Street ticker B-roll — Form S-3ASR revoked vs Form S-1 slow lane + Negative Watch + Fed hike"
+    },
+    {
+      "bed": "dark_tension",
+      "start": 84.00,
+      "end": 93.250,
+      "offset": 52.0,
+      "fade_in": 0.25,
+      "fade_out": 0.65,
+      "gain": 1.16,
+      "note": "S4B: Santa Clara war room — glowing [ UPLOAD 10-Q TO EDGAR ] console beside ticking Dec 9 5:30 PM ET clock bomb"
+    }
+  ]
+}

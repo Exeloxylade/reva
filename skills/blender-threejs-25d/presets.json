@@ -1,0 +1,72 @@
+{
+  "schema": "reva-blender-threejs-25d-presets",
+  "version": "1.0.0",
+  "updated_at": "2026-12-07",
+  "threejs": {
+    "version": "0.187.0",
+    "renderer": "WebGPURenderer",
+    "toneMapping": "AgXToneMapping",
+    "outputColorSpace": "SRGBColorSpace",
+    "shadowMapType": "PCFShadowMap",
+    "importMap": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js",
+      "three/webgpu": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js",
+      "three/tsl": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.tsl.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+    }
+  },
+  "postProcessing": {
+    "pipeline": "THREE.RenderPipeline",
+    "gtao": { "resolutionScale": 0.5, "radius": 0.42, "thickness": 1.0, "samples": 16, "blend": 0.58, "denoised": true },
+    "dof": { "focalLength": 40.0, "bokehDaylight": 1.05, "bokehOvercast": 0.25 },
+    "bloom": { "strength": 0.10, "radius": 0.26, "threshold": 1.85 },
+    "grade": { "saturation": 1.16, "gammaPow": 1.10, "gain": 1.04 }
+  },
+  "lightingPresets": {
+    "golden_daylight": {
+      "hdri": "lab/assets/hdri/daylight_clear_1k.hdr",
+      "environmentIntensity": 0.44,
+      "exposure": 1.07,
+      "background": "#c0d6ec",
+      "fog": { "color": "#c8d9ea", "near": 38, "far": 115 },
+      "hemi": { "sky": "#96c8ff", "ground": "#1b2a4f", "intensity": 0.46 },
+      "keySun": { "color": "#ffe29c", "intensity": 4.55, "position": [18, 16, 6] }
+    },
+    "bright_overcast_rain": {
+      "hdri": "lab/assets/hdri/overcast_rain_1k.hdr",
+      "environmentIntensity": 0.58,
+      "exposure": 1.05,
+      "background": "#cfd6de",
+      "fog": { "color": "#cfd6de", "near": 26, "far": 56 },
+      "hemi": { "sky": "#dce7f4", "ground": "#222a36", "intensity": 0.60 },
+      "keySun": { "color": "#f5f8ff", "intensity": 2.80, "position": [9, 26, 14] }
+    }
+  },
+  "characters25d": {
+    "format": "SVG -> 1024x1024 RGBA PNG via msedge --headless=new --default-background-color=00000000",
+    "material": "MeshBasicMaterial",
+    "alphaTest": 0.12,
+    "side": "DoubleSide",
+    "billboardMode": "cylindrical_Y_faceCameraY",
+    "castShadow": false,
+    "receiveShadow": false,
+    "inkColor": "#14161c"
+  },
+  "blenderExport": {
+    "blenderVersion": "5.3",
+    "uvProjection": "bmesh_world_box_uv",
+    "directPrincipledLinksOnly": true,
+    "convertCurvesToMesh": true,
+    "format": "GLB",
+    "railContract": { "TRACK_GAUGE": 1.44, "RAIL_HALF": 0.72, "RAIL_TOP_Z": 0.24, "PARALLEL_Y": 3.90 }
+  },
+  "renderDefaults": {
+    "size": "1080x1920",
+    "fps": 30,
+    "workers": 4,
+    "crf": 18,
+    "grain": 0,
+    "gl": "gpu",
+    "measuredSpeedSecPerFrame": 0.32
+  }
+}

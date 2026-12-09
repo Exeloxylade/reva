@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ch1 — The Dec 9 Shock & The 5.1% Trap</title>
+<link rel="stylesheet" href="shared/cf_style.css">
+<style>
+  .myth-card {
+    position: absolute; background: #ffffff; border: 4px solid #0d0d0d; border-radius: 14px;
+    padding: 20px 28px; box-shadow: 7px 7px 0 #0d0d0d;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- S1 (0.00 -> 14.05s): FEDFUNDS U-Turn + Cartoon Fed Building pulling 4.25% lever -->
+  <div class="scene" id="s1">
+    <svg class="layer" id="s1-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S2 (14.05 -> 22.50s): Household Shockwave — Bills dropping onto stickman -->
+  <div class="scene" id="s2">
+    <svg class="layer" id="s2-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S3 (22.50 -> 42.60s): Why Hike Again?! + Busting the "Cool Everyone Equally" Myth -->
+  <div class="scene" id="s3">
+    <svg class="layer" id="s3-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S4 (42.60 -> 66.10s): Live 10-Year Treasury DGS10 hitting 5.08% under 5.1% TRAP -->
+  <div class="scene" id="s4">
+    <svg class="layer" id="s4-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S5 (66.10 -> 70.00s): Classroom Green Chalkboard Pivot #1: The 5.1% Trap -->
+  <div class="scene" id="s5">
+    <svg class="layer" id="s5-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S6 (70.00 -> 88.30s): The Two-Branch Impossible Bind (Don't Hike vs Do Hike) -->
+  <div class="scene" id="s6">
+    <svg class="layer" id="s6-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S7 (88.30 -> 112.00s): 10-Minute Roadmap — The Hidden Wealth-Transfer Machine -->
+  <div class="scene" id="s7">
+    <svg class="layer" id="s7-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+</div>
+
+<script src="shared/fred_compact.js"></script>
+<script src="shared/cf_kit.js"></script>
+<script>
+(function () {
+  "use strict";
+  const {
+    clamp, lerp, seg, eo, eio, step8, springPop, dropBounce, shakeXY,
+    el, txt, createLivingHost, buildFedBuilding, buildHouse, buildCreditCard,
+    buildDollarBill, buildMiniStickman, buildPercentCoin, buildChalkboardScene,
+    createFredChart, registerPageContract
+  } = window.CF;
+  const FD = window.FRED_DATA;
+
+  const SCENES = [
+    ["s1", 0.00, 14.05],
+    ["s2", 14.05, 22.50],
+    ["s3", 22.50, 42.60],
+    ["s4", 42.60, 66.10],
+    ["s5", 66.10, 70.00],
+    ["s6", 70.00, 88.30],
+    ["s7", 88.30, 112.00]
+  ];
+  const sceneEls = Object.fromEntries(SCENES.map(([id]) => [id, document.getElementById(id)]));
+
+  /* =========================================================================
+     SCENE 1 (0.00 -> 14.05s): LIVE FEDFUNDS U-TURN + FED LEVER + 4.25% HIKE
+     ========================================================================= */
+  const s1Svg = document.getElementById("s1-svg");
+  const s1ShakeG = el("g", {}, s1Svg);
+
+  // Date badge top-left (generous spacing above chart title)
+  const s1DateG = el("g", { transform: "translate(150, 48)" }, s1ShakeG);
+  el("rect", { x: 0, y: 0, width: 320, height: 50, rx: 8, fill: "#fef2f2", stroke: "#dc1e22", "stroke-width": 4 }, s1DateG);
+  txt("DEC 9, 2026 · FOMC", { x: 160, y: 33, "text-anchor": "middle", "font-size": 22, "font-weight": 800, fill: "#dc1e22", class: "ui", "data-qc": "1" }, s1DateG);
+
+  const s1Chart = createFredChart(s1ShakeG, {
+    x: 150, y: 245, w: 1080, h: 610,
+    title: "Federal Funds Rate — Raising Rates AGAIN",
+    subtitle: "Effective Federal Funds Rate (FEDFUNDS, 2019–Dec 9, 2026)",
+    source: "Source: Board of Governors / FRED (FEDFUNDS) · Dec 9, 2026 FOMC Hike to 4.25%",
+    series: [{ data: FD.fedfunds_recent, color: "#1d6fb8", strokeWidth: 8, dotColor: "#dc1e22" }],
+    yMin: 0, yMax: 6.0,
+    yTicks: [0, 1, 2, 3, 4, 5, 6],
+    xLabels: [
+      { idxFrac: 0.00, text: "2019" }, { idxFrac: 0.14, text: "2020" }, { idxFrac: 0.29, text: "2021" },
+      { idxFrac: 0.43, text: "2022" }, { idxFrac: 0.57, text: "2023" }, { idxFrac: 0.72, text: "2024" },
+      { idxFrac: 0.86, text: "2025" }, { idxFrac: 0.99, text: "Dec '26" }
+    ]
+  });
+
+  // Annotations on chart: 5.33% peak, 3.63% cut, 4.25% Dec 9 spike
+  const s1PeakLbl = el("g", { opacity: 0 }, s1ShakeG);
+  txt("5.33% Peak", { x: 840, y: s1Chart.mapY(5.33) - 24, "text-anchor": "middle", "font-size": 26, fill: "#475569", class: "hand", "data-qc": "1" }, s1PeakLbl);
+  const s1CutLbl = el("g", { opacity: 0 }, s1ShakeG);
+  txt("Cut to 3.63%", { x: 1085, y: s1Chart.mapY(3.63) + 52, "text-anchor": "middle", "font-size": 24, fill: "#48a54e", class: "hand", "data-qc": "1" }, s1CutLbl);
+
+  // Giant red U-Turn Burst at final point
+  const endPt1 = s1Chart.lines[0].endPt;
+  const s1BurstG = el("g", { transform: `translate(${endPt1[0] - 20}, ${endPt1[1] - 115}) scale(0)` }, s1ShakeG);
+  el("rect", { x: -165, y: -46, width: 330, height: 86, rx: 14, fill: "#dc1e22", stroke: "#0d0d0d", "stroke-width": 6 }, s1BurstG);
+  txt("4.25% · 2ND HIKE!", { x: 0, y: 8, "text-anchor": "middle", "font-size": 31, "font-weight": 800, fill: "#ffffff", class: "ui", "data-qc": "1" }, s1BurstG);
+  el("path", { d: "M 0 40 L 18 76 L 34 40 Z", fill: "#dc1e22", stroke: "#0d0d0d", "stroke-width": 4 }, s1BurstG);
+
+  // Cartoon Fed Building + Giant Rate Lever on the right
+  const s1FedWrap = el("g", { transform: "translate(1590, 390)" }, s1ShakeG);
+  const s1Fed = buildFedBuilding(0, 0, 0.92);
+  s1FedWrap.appendChild(s1Fed.g);
+  // Lever mechanism attached to Fed Building left side
+  const s1LeverBase = el("g", { transform: "translate(1380, 440)" }, s1ShakeG);
+  el("rect", { x: -24, y: -12, width: 48, height: 68, rx: 8, fill: "#475569", stroke: "#0d0d0d", "stroke-width": 5 }, s1LeverBase);
+  const s1LeverArm = el("g", { transform: "rotate(-40)" }, s1LeverBase);
+  el("line", { x1: 0, y1: 0, x2: 0, y2: -135, stroke: "#0d0d0d", "stroke-width": 12, "stroke-linecap": "round" }, s1LeverArm);
+  el("circle", { cx: 0, cy: -145, r: 22, fill: "#dc1e22", stroke: "#0d0d0d", "stroke-width": 5 }, s1LeverArm);
+  txt("RATE LEVER", { x: 0, y: 86, "text-anchor": "middle", "font-size": 20, "font-weight": 800, fill: "#0d0d0d", class: "ui", "data-qc": "1" }, s1LeverBase);
+
+  // Living Host bottom-right pointing toward the chart
+  const s1HostG = el("g", { transform: "translate(1600, 770)" }, s1ShakeG);
+  const s1Host = createLivingHost(s1HostG, { pointer: "left", scale: 0.72 });
+
+  function renderS1(t) {
+    const [sx, sy] = shakeXY(t, 7.2, 12, 9);
+    s1ShakeG.setAttribute("transform", `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
+
+    // 0->5.5s draws up to late 2025/mid 2026 (~0.92); 6.0->8.5s rockets the Sept + Dec 9 hike U-turn
+    const pA = eo(seg(t, 0.3, 5.4)) * 0.91;
+    const pB = eo(seg(t, 6.2, 8.3)) * 0.09;
+    const p = pA + pB;
+    s1Chart.update([p], t, { zoom: 1.0 + eo(seg(t, 6.0, 10.5)) * 0.025 });
+
+    s1PeakLbl.setAttribute("opacity", eo(seg(t, 3.0, 3.6)).toFixed(2));
+    s1CutLbl.setAttribute("opacity", eo(seg(t, 4.8, 5.4)).toFixed(2));
+
+    // Lever slams UP from -42 deg to +32 deg when narrator says "raising interest rates AGAIN"
+    const levP = eo(seg(t, 6.3, 7.25));
+    s1LeverArm.setAttribute("transform", `rotate(${lerp(-42, 32, levP).toFixed(1)})`);
+
+    // Burst pops right at 7.25s
+    const bPop = springPop(t, 7.25, 0.42);
+    s1BurstG.setAttribute("transform", `translate(${(endPt1[0] - 20).toFixed(1)}, ${(endPt1[1] - 115).toFixed(1)}) scale(${bPop.toFixed(3)})`);
+
+    // Fed Building bounces slightly on pull
+    const fedBounce = Math.sin(t * 5) * 4;
+    s1FedWrap.setAttribute("transform", `translate(1590, ${(390 + fedBounce).toFixed(1)})`);
+    s1Fed.sweat.setAttribute("opacity", (t > 7.5 ? 0.85 : 0).toFixed(2));
+
+    const expr = t < 6.5 ? "smile" : (t < 10.5 ? "shock" : "frown");
+    s1Host.update(t, { expr, headTilt: t > 7.2 ? -6 : 3, armAngle: Math.sin(t * 4) * 5, gazeX: -8, gazeY: -4 });
+  }
+
+  /* =========================================================================
+     SCENE 2 (14.05 -> 22.50s): HOUSEHOLD SHOCKWAVE — BILLS SLAMMING STICKMAN
+     ========================================================================= */
+  const s2Svg = document.getElementById("s2-svg");
+  const s2Root = el("g", {}, s2Svg);
+
+  txt("Every Part of Your Budget Just Got More Expensive", {
+    x: 960, y: 112, "text-anchor": "middle", "font-size": 48, "font-weight": 800, fill: "#0d0d0d", class: "ui", "data-qc": "1"
+  }, s2Root);
+
+  // Ground line
+  el("line", { x1: 220, y1: 890, x2: 1440, y2: 890, stroke: "#0d0d0d", "stroke-width": 7, "stroke-linecap": "round" }, s2Root);
+
+  // Center stickman worker getting squished as 4 heavy bills drop around/above him
+  const s2ManWrap = el("g", { transform: "translate(830, 815)" }, s2Root);
+  const s2Man = buildMiniStickman(0, 0, 1.55, "sad");
+  s2ManWrap.appendChild(s2Man);
+
+  // 4 dropping bill items (well-spaced left-to-right arc above stickman!)
+  const s2Bill1 = el("g", { opacity: 0 }, s2Root);
+  s2Bill1.appendChild(buildHouse(0, 0, 0.92, "#f2d8ce", false, "7.21% MORTGAGE"));
+
+  const s2Bill2 = el("g", { opacity: 0 }, s2Root);
+  s2Bill2.appendChild(buildCreditCard(0, 0, 0.95, "21.19% APR"));
+
+  const s2Bill3 = el("g", { opacity: 0 }, s2Root);
+  // Hand-drawn Car Loan pill + little car doodle
+  el("rect", { x: -118, y: -62, width: 236, height: 124, rx: 16, fill: "#fde68a", stroke: "#0d0d0d", "stroke-width": 6 }, s2Bill3);
+  el("path", { d: "M -58 6 L -38 -24 L 38 -24 L 58 6 Z", fill: "#60a5fa", stroke: "#0d0d0d", "stroke-width": 5, "stroke-linejoin": "round" }, s2Bill3);
+  el("rect", { x: -74, y: 4, width: 148, height: 28, rx: 8, fill: "#3b82f6", stroke: "#0d0d0d", "stroke-width": 5 }, s2Bill3);
+  el("circle", { cx: -42, cy: 34, r: 13, fill: "#1e293b", stroke: "#0d0d0d", "stroke-width": 4 }, s2Bill3);
+  el("circle", { cx: 42, cy: 34, r: 13, fill: "#1e293b", stroke: "#0d0d0d", "stroke-width": 4 }, s2Bill3);
+  txt("CAR LOANS", { x: 0, y: -34, "text-anchor": "middle", "font-size": 21, "font-weight": 800, fill: "#0d0d0d", class: "ui", "data-qc": "1" }, s2Bill3);
+
+  const s2Bill4 = el("g", { opacity: 0 }, s2Root);
+  // Briefcase / Job Market Tightening
+  el("rect", { x: -120, y: -62, width: 240, height: 124, rx: 16, fill: "#e2e8f0", stroke: "#0d0d0d", "stroke-width": 6 }, s2Bill4);
+  el("path", { d: "M -28 -26 L -28 -44 L 28 -44 L 28 -26", fill: "none", stroke: "#0d0d0d", "stroke-width": 6 }, s2Bill4);
+  el("rect", { x: -58, y: -26, width: 116, height: 70, rx: 8, fill: "#72533e", stroke: "#0d0d0d", "stroke-width": 5 }, s2Bill4);
+  txt("JOB MARKET", { x: 0, y: 20, "text-anchor": "middle", "font-size": 20, "font-weight": 800, fill: "#ffffff", class: "ui", "data-qc": "1" }, s2Bill4);
+
+  // Heavy red downward pressure arrows over stickman
+  const s2ArrowG = el("g", { opacity: 0 }, s2Root);
+  el("path", { d: "M 830 430 L 830 585 M 792 545 L 830 595 L 868 545", fill: "none", stroke: "#dc1e22", "stroke-width": 12, "stroke-linecap": "round", "stroke-linejoin": "round" }, s2ArrowG);
+  txt("ALL MORE EXPENSIVE", { x: 830, y: 642, "text-anchor": "middle", "font-size": 34, fill: "#dc1e22", class: "hand", "data-qc": "1" }, s2ArrowG);
+
+  const s2HostG = el("g", { transform: "translate(1640, 620)" }, s2Root);
+  const s2Host = createLivingHost(s2HostG, { pointer: "left", scale: 0.88 });
+
+  const s2Drops = [
+    { g: s2Bill1, t0: 14.55, x: 350, y: 390 },
+    { g: s2Bill2, t0: 15.85, x: 670, y: 310 },
+    { g: s2Bill3, t0: 17.05, x: 1000, y: 310 },
+    { g: s2Bill4, t0: 18.25, x: 1320, y: 390 }
+  ];
+
+  function renderS2(t) {
+    let shX = 0, shY = 0;
+    let squish = 0;
+    for (const d of s2Drops) {
+      const db = dropBounce(t, d.t0, -140, d.y, 0.56);
+      d.g.setAttribute("opacity", db.op.toFixed(2));
+      d.g.setAttribute("transform", `translate(${d.x}, ${db.y.toFixed(1)}) scale(${db.sx.toFixed(3)}, ${db.sy.toFixed(3)})`);
+      const [ax, ay] = shakeXY(t, d.t0 + 0.28, 7, 6);
+      shX += ax; shY += ay;
+      if (t > d.t0 + 0.25) squish += 0.045;
+    }
+    s2Root.setAttribute("transform", `translate(${shX.toFixed(1)}, ${shY.toFixed(1)})`);
+    const sx = 1 + squish, sy = 1 - squish * 0.8;
+    s2ManWrap.setAttribute("transform", `translate(830, ${(815 + squish * 38).toFixed(1)}) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`);
+    s2ArrowG.setAttribute("opacity", eo(seg(t, 19.3, 20.1)).toFixed(2));
+    s2Host.update(t, { expr: t > 18.5 ? "frown" : "neutral", headTilt: -5, armAngle: Math.sin(t * 4.5) * 6, gazeX: -9, gazeY: -2 });
+  }
+
+  /* =========================================================================
+     SCENE 3 (22.50 -> 42.60s): WHY HIKE AGAIN?! + BUSTING THE SIMPLE MYTH
+     ========================================================================= */
+  const s3Svg = document.getElementById("s3-svg");
+  const s3ShakeG = el("g", {}, s3Svg);
+
+  // Phase A (22.5 -> 33.8s): Giant shocked question + real mortgage & card rate badges
+  const s3PhaseA = el("g", {}, s3ShakeG);
+  txt("Wait a second... WHY hike rates again?!", {
+    x: 960, y: 150, "text-anchor": "middle", "font-size": 52, "font-weight": 800, fill: "#0d0d0d", class: "ui", "data-qc": "1"
+  }, s3PhaseA);
+
+  const s3Card1 = el("g", { transform: "translate(540, 480) scale(0)" }, s3PhaseA);
+  el("rect", { x: -245, y: -165, width: 490, height: 330, rx: 18, fill: "#fff7ed", stroke: "#0d0d0d", "stroke-width": 7 }, s3Card1);
+  txt("30-YEAR MORTGAGE", { x: 0, y: -96, "text-anchor": "middle", "font-size": 26, "font-weight": 800, fill: "#64748b", class: "ui", "data-qc": "1" }, s3Card1);
+  txt("7.21%", { x: 0, y: 24, "text-anchor": "middle", "font-size": 112, "font-weight": 800, fill: "#dc1e22", class: "ui", "data-qc": "1" }, s3Card1);
+  txt("Freddie Mac / FRED · Dec 2026", { x: 0, y: 112, "text-anchor": "middle", "font-size": 21, fill: "#475569", class: "ui", "data-qc": "1" }, s3Card1);
+
+  const s3Card2 = el("g", { transform: "translate(1150, 480) scale(0)" }, s3PhaseA);
+  el("rect", { x: -245, y: -165, width: 490, height: 330, rx: 18, fill: "#fef2f2", stroke: "#0d0d0d", "stroke-width": 7 }, s3Card2);
+  txt("AVERAGE CREDIT CARD", { x: 0, y: -96, "text-anchor": "middle", "font-size": 26, "font-weight": 800, fill: "#64748b", class: "ui", "data-qc": "1" }, s3Card2);
+  txt("21.19%", { x: 0, y: 24, "text-anchor": "middle", "font-size": 112, "font-weight": 800, fill: "#dc1e22", class: "ui", "data-qc": "1" }, s3Card2);
+  txt("Federal Reserve G.19 · Q3 2026", { x: 0, y: 112, "text-anchor": "middle", "font-size": 21, fill: "#475569", class: "ui", "data-qc": "1" }, s3Card2);
+
+  // Phase B (33.8 -> 42.6s): "THE SIMPLE HEADLINE STORY" -> Giant Red X Slash!
+  const s3PhaseB = el("g", { opacity: 0 }, s3ShakeG);
+  txt("What Most Headlines Tell You:", {
+    x: 820, y: 145, "text-anchor": "middle", "font-size": 46, "font-weight": 800, fill: "#475569", class: "ui", "data-qc": "1"
+  }, s3PhaseB);
+
+  // Simple equation box: [Inflation Up] -> [Fed Taps Brakes] -> [Everyone Cools Equally]
+  const s3Box1 = el("g", { transform: "translate(320, 480)" }, s3PhaseB);
+  el("rect", { x: -165, y: -100, width: 330, height: 200, rx: 16, fill: "#ffffff", stroke: "#0d0d0d", "stroke-width": 6 }, s3Box1);
+  txt("INFLATION UP", { x: 0, y: -18, "text-anchor": "middle", "font-size": 30, "font-weight": 800, fill: "#dc1e22", class: "ui", "data-qc": "1" }, s3Box1);
+  txt("3.72% CPI", { x: 0, y: 38, "text-anchor": "middle", "font-size": 34, fill: "#0d0d0d", class: "hand", "data-qc": "1" }, s3Box1);
+
+  el("path", { d: "M 505 480 L 605 480 M 580 456 L 610 480 L 580 504", fill: "none", stroke: "#0d0d0d", "stroke-width": 8, "stroke-linecap": "round" }, s3PhaseB);
+
+  const s3Box2 = el("g", { transform: "translate(800, 480)" }, s3PhaseB);
+  el("rect", { x: -165, y: -100, width: 330, height: 200, rx: 16, fill: "#f1f5f9", stroke: "#0d0d0d", "stroke-width": 6 }, s3Box2);
+  txt("FED TAPS", { x: 0, y: -18, "text-anchor": "middle", "font-size": 30, "font-weight": 800, fill: "#1e3a5f", class: "ui", "data-qc": "1" }, s3Box2);
+  txt("THE BRAKES", { x: 0, y: 38, "text-anchor": "middle", "font-size": 32, "font-weight": 800, fill: "#1e3a5f", class: "ui", "data-qc": "1" }, s3Box2);
+
+  el("path", { d: "M 985 480 L 1085 480 M 1060 456 L 1090 480 L 1060 504", fill: "none", stroke: "#0d0d0d", "stroke-width": 8, "stroke-linecap": "round" }, s3PhaseB);
+
+  const s3Box3 = el("g", { transform: "translate(1285, 480)" }, s3PhaseB);
+  el("rect", { x: -175, y: -100, width: 350, height: 200, rx: 16, fill: "#ecfdf5", stroke: "#0d0d0d", "stroke-width": 6 }, s3Box3);
+  txt("EVERYONE COOLS", { x: 0, y: -18, "text-anchor": "middle", "font-size": 28, "font-weight": 800, fill: "#15803d", class: "ui", "data-qc": "1" }, s3Box3);
+  txt("EQUALLY (?)", { x: 0, y: 40, "text-anchor": "middle", "font-size": 34, fill: "#15803d", class: "hand", "data-qc": "1" }, s3Box3);
+
+  // Giant Animated Red X Slashing Box 3 + "ONLY HALF THE TRUTH!"
+  const s3Slash1 = el("line", { x1: 1120, y1: 350, x2: 1450, y2: 610, stroke: "#dc1e22", "stroke-width": 18, "stroke-linecap": "round", "stroke-dasharray": 420, "stroke-dashoffset": 420 }, s3PhaseB);
+  const s3Slash2 = el("line", { x1: 1450, y1: 350, x2: 1120, y2: 610, stroke: "#dc1e22", "stroke-width": 18, "stroke-linecap": "round", "stroke-dasharray": 420, "stroke-dashoffset": 420 }, s3PhaseB);
+  const s3HalfTruth = txt("EXCEPT... ONLY HALF THE TRUTH!", {
+    x: 820, y: 780, "text-anchor": "middle", "font-size": 52, fill: "#dc1e22", class: "hand", opacity: 0, "data-qc": "1"
+  }, s3PhaseB);
+
+  // Host right side (for Phase A & B)
+  const s3HostG = el("g", { transform: "translate(1660, 625)" }, s3ShakeG);
+  const s3Host = createLivingHost(s3HostG, { pointer: "left", scale: 0.84 });
+
+  function renderS3(t) {
+    const [sx, sy] = shakeXY(t, 40.15, 11, 8);
+    s3ShakeG.setAttribute("transform", `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
+
+    const inB = t >= 33.75;
+    s3PhaseA.setAttribute("opacity", inB ? "0" : "1");
+    s3PhaseB.setAttribute("opacity", inB ? "1" : "0");
+
+    if (!inB) {
+      const p1 = springPop(t, 26.2, 0.42);
+      const p2 = springPop(t, 29.8, 0.42);
+      s3Card1.setAttribute("transform", `translate(520, 480) scale(${p1.toFixed(3)})`);
+      s3Card2.setAttribute("transform", `translate(1110, 480) scale(${p2.toFixed(3)})`);
+      s3Host.update(t, { expr: t < 26 ? "neutral" : "shock", headTilt: 5, armAngle: Math.sin(t * 3.5) * 6, gazeX: -8, gazeY: -4 });
+    } else {
+      const sl1 = eo(seg(t, 40.05, 40.42));
+      const sl2 = eo(seg(t, 40.35, 40.72));
+      s3Slash1.setAttribute("stroke-dashoffset", ((1 - sl1) * 420).toFixed(1));
+      s3Slash2.setAttribute("stroke-dashoffset", ((1 - sl2) * 420).toFixed(1));
+      s3HalfTruth.setAttribute("opacity", eo(seg(t, 40.5, 41.0)).toFixed(2));
+      s3Host.update(t, { expr: t >= 40.0 ? "smirk" : "neutral", headTilt: t >= 40.0 ? -7 : 2, armAngle: t >= 40.0 ? -12 : 4, gazeX: -6, gazeY: 0 });
+    }
+  }
+
+  /* =========================================================================
+     SCENE 4 (42.60 -> 66.10s): LIVE DGS10 BOND CHART HITTING THE 5.1% TRAP
+     ========================================================================= */
+  const s4Svg = document.getElementById("s4-svg");
+  const s4ShakeG = el("g", {}, s4Svg);
+
+  const s4Chart = createFredChart(s4ShakeG, {
+    x: 155, y: 215, w: 1100, h: 650,
+    title: "The Real Panic Button: 10-Year U.S. Treasury Yield",
+    subtitle: "Daily Market Yield on U.S. Treasury Securities at 10-Year Constant Maturity (DGS10)",
+    source: "Source: Federal Reserve Board / FRED (DGS10) · Hit 5.27% Oct '26, 5.08% Dec 3, 5.01% Dec 7",
+    series: [{ data: FD.dgs10, color: "#1d6fb8", strokeWidth: 7.5, dotColor: "#dc1e22" }],
+    yMin: 0, yMax: 6.0,
+    yTicks: [0, 1, 2, 3, 4, 5, 6],
+    xLabels: [
+      { idxFrac: 0.00, text: "2020" }, { idxFrac: 0.17, text: "2021" }, { idxFrac: 0.33, text: "2022" },
+      { idxFrac: 0.50, text: "2023" }, { idxFrac: 0.67, text: "2024" }, { idxFrac: 0.83, text: "2025" },
+      { idxFrac: 0.99, text: "Dec '26" }
+    ],
+    refLines: [{ val: 5.1, color: "#dc1e22", label: "5.1% TRAP CEILING", dash: "14 10", labelLeft: true }]
+  });
+
+  // Live 5.08% tag right near end point
+  const endPt4 = s4Chart.lines[0].endPt;
+  const s4Tag508 = el("g", { transform: `translate(${endPt4[0] - 90}, ${endPt4[1] + 68}) scale(0)` }, s4ShakeG);
+  el("rect", { x: -108, y: -32, width: 216, height: 60, rx: 10, fill: "#dc1e22", stroke: "#0d0d0d", "stroke-width": 4.5 }, s4Tag508);
+  txt("~5.08% DEC '26", { x: 0, y: 8, "text-anchor": "middle", "font-size": 24, "font-weight": 800, fill: "#ffffff", class: "ui", "data-qc": "1" }, s4Tag508);
+
+  // Upside-down living host peeking down from top-right margin!
+  const s4HostTop = el("g", { transform: "translate(1590, -180)" }, s4ShakeG);
+  const s4Host = createLivingHost(s4HostTop, { pointer: "none", scale: 0.78, upsideDown: true, bodyVisible: false });
+
+  // Right-side US Federal Interest Explosion Card ($544B -> $1.33T/yr) appearing at 55.5s
+  const s4IntCard = el("g", { transform: "translate(1585, 580) scale(0)" }, s4ShakeG);
+  el("rect", { x: -245, y: -210, width: 490, height: 420, rx: 18, fill: "#fef2f2", stroke: "#0d0d0d", "stroke-width": 6 }, s4IntCard);
+  txt("U.S. FEDERAL INTEREST", { x: 0, y: -154, "text-anchor": "middle", "font-size": 24, "font-weight": 800, fill: "#64748b", class: "ui", "data-qc": "1" }, s4IntCard);
+  // Two bars: 2020 ($544B) vs 2026 ($1.33T)
+  el("rect", { x: -150, y: 20, width: 110, height: 110, rx: 6, fill: "#94a3b8", stroke: "#0d0d0d", "stroke-width": 4 }, s4IntCard);
+  txt("$544B", { x: -95, y: 4, "text-anchor": "middle", "font-size": 24, "font-weight": 800, fill: "#475569", class: "ui" }, s4IntCard);
+  txt("2020", { x: -95, y: 162, "text-anchor": "middle", "font-size": 22, "font-weight": 700, fill: "#475569", class: "ui" }, s4IntCard);
+
+  const s4Bar26 = el("rect", { x: 40, y: 130, width: 110, height: 0, rx: 6, fill: "#dc1e22", stroke: "#0d0d0d", "stroke-width": 5 }, s4IntCard);
+  txt("$1.33T", { x: 95, y: -102, "text-anchor": "middle", "font-size": 32, "font-weight": 800, fill: "#dc1e22", class: "ui", "data-qc": "1" }, s4IntCard);
+  txt("2026 (+144%)", { x: 95, y: 162, "text-anchor": "middle", "font-size": 21, "font-weight": 800, fill: "#dc1e22", class: "ui" }, s4IntCard);
+  txt("PER YEAR · FRED A091RC", { x: 0, y: 194, "text-anchor": "middle", "font-size": 16, "font-weight": 700, fill: "#64748b", class: "ui" }, s4IntCard);
+
+  // Hand-drawn stamp at 61.4s: "THE 5.1% TRAP"
+  const s4TrapStamp = el("g", { transform: "translate(1585, 880) scale(0)" }, s4ShakeG);
+  el("rect", { x: -215, y: -44, width: 430, height: 88, rx: 12, fill: "#0d0d0d" }, s4TrapStamp);
+  txt("THE 5.1% TRAP", { x: 0, y: 15, "text-anchor": "middle", "font-size": 42, fill: "#e2ff32", class: "hand", "data-qc": "1" }, s4TrapStamp);
+
+  function renderS4(t) {
+    const [sx, sy] = shakeXY(t, 50.5, 10, 7);
+    s4ShakeG.setAttribute("transform", `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
+
+    const p = eo(seg(t, 44.2, 51.0));
+    const refP = eo(seg(t, 49.5, 51.2));
+    s4Chart.update([p], t, { zoom: 1.0 + eo(seg(t, 49.0, 56.0)) * 0.025, refProgs: [refP] });
+
+    const tagPop = springPop(t, 50.6, 0.38);
+    s4Tag508.setAttribute("transform", `translate(${(endPt4[0] - 90).toFixed(1)}, ${(endPt4[1] + 68).toFixed(1)}) scale(${tagPop.toFixed(3)})`);
+
+    // Upside-down host drops in smoothly from top at 47.2s
+    const hostY = lerp(-180, 128, eo(seg(t, 47.2, 48.1)));
+    s4HostTop.setAttribute("transform", `translate(1590, ${hostY.toFixed(1)})`);
+    s4Host.update(t, { expr: t > 50.2 ? "shock" : "neutral", headTilt: Math.sin(t * 3) * 4, gazeX: -8, gazeY: 6 });
+
+    // Interest card pops at 55.5s
+    const cPop = springPop(t, 55.5, 0.44);
+    s4IntCard.setAttribute("transform", `translate(1585, 555) scale(${cPop.toFixed(3)})`);
+    const barH = eo(seg(t, 56.0, 58.2)) * 215;
+    s4Bar26.setAttribute("y", (130 - barH).toFixed(1));
+    s4Bar26.setAttribute("height", barH.toFixed(1));
+
+    // Trap stamp pops at 61.4s
+    const stPop = springPop(t, 61.4, 0.38);
+    s4TrapStamp.setAttribute("transform", `translate(1585, 880) scale(${stPop.toFixed(3)})`);
+  }
+
+  /* =========================================================================
+     SCENE 5 (66.10 -> 70.00s): CLASSROOM CHALKBOARD PIVOT #1 — THE 5.1% TRAP
+     ========================================================================= */
+  const s5Svg = document.getElementById("s5-svg");
+  const s5Board = buildChalkboardScene(s5Svg, "s5-host", "The 5.1%", "Trap", "ch1-s5");
+
+  /* =========================================================================
+     SCENE 6 (70.00 -> 88.30s): TWO-BRANCH IMPOSSIBLE BIND FOR THE FED
+     ========================================================================= */
+  const s6Svg = document.getElementById("s6-svg");
+  const s6Root = el("g", {}, s6Svg);
+
+  txt("The Impossible Bind Facing the Fed Today", {
+    x: 960, y: 108, "text-anchor": "middle", "font-size": 48, "font-weight": 800, fill: "#0d0d0d", class: "ui", "data-qc": "1"
+  }, s6Root);
+
+  // Sweating Fed Building top-center
+  const s6FedWrap = el("g", { transform: "translate(960, 290)" }, s6Root);
+  const s6Fed = buildFedBuilding(0, 0, 0.72);
+  s6FedWrap.appendChild(s6Fed.g);
+
+  // Fork arrows left & right
+  const s6ArrowL = el("path", { d: "M 820 355 Q 610 385 520 475", fill: "none", stroke: "#dc1e22", "stroke-width": 10, "stroke-linecap": "round", "stroke-dasharray": 360, "stroke-dashoffset": 360 }, s6Root);
+  const s6ArrowR = el("path", { d: "M 1100 355 Q 1310 385 1400 475", fill: "none", stroke: "#1d6fb8", "stroke-width": 10, "stroke-linecap": "round", "stroke-dasharray": 360, "stroke-dashoffset": 360 }, s6Root);
+
+  // LEFT BRANCH: DON'T HIKE
+  const s6LeftG = el("g", { transform: "translate(490, 710) scale(0)" }, s6Root);
+  el("rect", { x: -370, y: -210, width: 740, height: 420, rx: 20, fill: "#fef2f2", stroke: "#dc1e22", "stroke-width": 7 }, s6LeftG);
+  txt("OPTION A: DON'T HIKE", { x: 0, y: -145, "text-anchor": "middle", "font-size": 32, "font-weight": 800, fill: "#dc1e22", class: "ui", "data-qc": "1" }, s6LeftG);
+  txt("1. Inflation creeps higher", { x: -315, y: -62, "font-size": 30, fill: "#1e293b", class: "hand", "data-qc": "1" }, s6LeftG);
+  txt("2. Bond market loses faith", { x: -315, y: 8, "font-size": 30, fill: "#1e293b", class: "hand", "data-qc": "1" }, s6LeftG);
+  txt("3. 10Y Treasury breaks > 5.1%", { x: -315, y: 78, "font-size": 30, fill: "#dc1e22", class: "hand", "data-qc": "1" }, s6LeftG);
+  txt("-> 8.0% MORTGAGES ANYWAY!", { x: 0, y: 158, "text-anchor": "middle", "font-size": 34, "font-weight": 800, fill: "#dc1e22", class: "ui", "data-qc": "1" }, s6LeftG);
+
+  // RIGHT BRANCH: DO HIKE TO 4.25%
+  const s6RightG = el("g", { transform: "translate(1430, 710) scale(0)" }, s6Root);
+  el("rect", { x: -370, y: -210, width: 740, height: 420, rx: 20, fill: "#eff6ff", stroke: "#1d6fb8", "stroke-width": 7 }, s6RightG);
+  txt("OPTION B: HIKE TO 4.25%", { x: 0, y: -145, "text-anchor": "middle", "font-size": 32, "font-weight": 800, fill: "#1d6fb8", class: "ui", "data-qc": "1" }, s6RightG);
+  txt("1. Signals inflation toughness", { x: -315, y: -62, "font-size": 30, fill: "#1e293b", class: "hand", "data-qc": "1" }, s6RightG);
+  txt("2. Keeps 10Y under 5.1%... maybe", { x: -315, y: 8, "font-size": 30, fill: "#1e293b", class: "hand", "data-qc": "1" }, s6RightG);
+  txt("3. Triggers something STRANGER", { x: -315, y: 78, "font-size": 30, fill: "#1d6fb8", class: "hand", "data-qc": "1" }, s6RightG);
+  txt("UNDERNEATH THE ECONOMY...", { x: 0, y: 158, "text-anchor": "middle", "font-size": 32, "font-weight": 800, fill: "#0d0d0d", class: "ui", "data-qc": "1" }, s6RightG);
+
+  function renderS6(t) {
+    const pL = eo(seg(t, 70.4, 71.2));
+    s6ArrowL.setAttribute("stroke-dashoffset", ((1 - pL) * 360).toFixed(1));
+    const popL = springPop(t, 71.0, 0.45);
+    s6LeftG.setAttribute("transform", `translate(490, 710) scale(${popL.toFixed(3)})`);
+
+    const pR = eo(seg(t, 80.7, 81.5));
+    s6ArrowR.setAttribute("stroke-dashoffset", ((1 - pR) * 360).toFixed(1));
+    const popR = springPop(t, 81.3, 0.45);
+    s6RightG.setAttribute("transform", `translate(1430, 710) scale(${popR.toFixed(3)})`);
+
+    // Fed eyes dart left during Option A, right during Option B!
+    const lookX = t < 80.7 ? -6 : 6;
+    s6Fed.pupL.setAttribute("cx", (-22 + lookX).toFixed(1));
+    s6Fed.pupR.setAttribute("cx", (22 + lookX).toFixed(1));
+    s6Fed.sweat.setAttribute("opacity", "0.9");
+    s6FedWrap.setAttribute("transform", `translate(960, ${(290 + Math.sin(t * 6) * 3.5).toFixed(1)})`);
+  }
+
+  /* =========================================================================
+     SCENE 7 (88.30 -> 112.00s): 10-MINUTE ROADMAP — THE WEALTH-TRANSFER MACHINE
+     ========================================================================= */
+  const s7Svg = document.getElementById("s7-svg");
+  const s7Root = el("g", {}, s7Svg);
+
+  txt("Same Rate Hike. Two Completely Different Economies.", {
+    x: 960, y: 105, "text-anchor": "middle", "font-size": 46, "font-weight": 800, fill: "#0d0d0d", class: "ui", "data-qc": "1"
+  }, s7Root);
+
+  // Center Hub: "4.25% FED RATE HIKE"
+  const s7Hub = el("g", { transform: "translate(740, 275)" }, s7Root);
+  el("rect", { x: -200, y: -56, width: 400, height: 112, rx: 18, fill: "#1e3a5f", stroke: "#0d0d0d", "stroke-width": 7 }, s7Hub);
+  txt("4.25% FED HIKE", { x: 0, y: 12, "text-anchor": "middle", "font-size": 40, "font-weight": 800, fill: "#ffffff", class: "ui", "data-qc": "1" }, s7Hub);
+
+  // Split pipes
+  const s7PipeL = el("path", { d: "M 620 331 L 390 435", fill: "none", stroke: "#dc1e22", "stroke-width": 12, "stroke-linecap": "round", "stroke-dasharray": 340, "stroke-dashoffset": 340 }, s7Root);
+  const s7PipeR = el("path", { d: "M 860 331 L 1090 435", fill: "none", stroke: "#15803d", "stroke-width": 12, "stroke-linecap": "round", "stroke-dasharray": 340, "stroke-dashoffset": 340 }, s7Root);
+
+  // LEFT CARD: BOTTOM 50% PAYS THE BILL
+  const s7BotCard = el("g", { transform: "translate(385, 675) scale(0)" }, s7Root);
+  el("rect", { x: -295, y: -225, width: 590, height: 450, rx: 20, fill: "#fef2f2", stroke: "#dc1e22", "stroke-width": 7 }, s7BotCard);
+  txt("BOTTOM 50% PAYS", { x: 0, y: -156, "text-anchor": "middle", "font-size": 34, "font-weight": 800, fill: "#dc1e22", class: "ui", "data-qc": "1" }, s7BotCard);
+  s7BotCard.appendChild(buildMiniStickman(-182, 12, 1.32, "sad"));
+  txt("• 7.21% Mortgages", { x: -80, y: -55, "font-size": 28, fill: "#0d0d0d", class: "hand", "data-qc": "1" }, s7BotCard);
+  txt("• 21.19% Credit Cards", { x: -80, y: 15, "font-size": 28, fill: "#0d0d0d", class: "hand", "data-qc": "1" }, s7BotCard);
+  txt("• Fewer Job Openings", { x: -80, y: 85, "font-size": 28, fill: "#0d0d0d", class: "hand", "data-qc": "1" }, s7BotCard);
+  txt("ONLY 2.3% OF WEALTH", { x: 0, y: 175, "text-anchor": "middle", "font-size": 28, "font-weight": 800, fill: "#dc1e22", class: "ui", "data-qc": "1" }, s7BotCard);
+
+  // RIGHT CARD: TOP 1% COLLECTS RISK-FREE CASH
+  const s7TopCard = el("g", { transform: "translate(1095, 675) scale(0)" }, s7Root);
+  el("rect", { x: -295, y: -225, width: 590, height: 450, rx: 20, fill: "#f0fdf4", stroke: "#15803d", "stroke-width": 7 }, s7TopCard);
+  txt("TOP 1% COLLECTS", { x: 0, y: -156, "text-anchor": "middle", "font-size": 34, "font-weight": 800, fill: "#15803d", class: "ui", "data-qc": "1" }, s7TopCard);
+  s7TopCard.appendChild(buildMiniStickman(-182, 12, 1.32, "smile"));
+  txt("• $8.44T Cash Funds", { x: -80, y: -55, "font-size": 28, fill: "#0d0d0d", class: "hand", "data-qc": "1" }, s7TopCard);
+  txt("• 4.37% Risk-Free T-Bills", { x: -80, y: 15, "font-size": 28, fill: "#0d0d0d", class: "hand", "data-qc": "1" }, s7TopCard);
+  txt("• $1 BILLION / DAY!", { x: -80, y: 85, "font-size": 28, fill: "#15803d", class: "hand", "data-qc": "1" }, s7TopCard);
+  txt("32.5% OF ALL WEALTH", { x: 0, y: 175, "text-anchor": "middle", "font-size": 28, "font-weight": 800, fill: "#15803d", class: "ui", "data-qc": "1" }, s7TopCard);
+
+  // Floating animated dollar bills over Top 1% card
+  const s7Bills = [0, 1, 2, 3].map((i) => {
+    const b = buildDollarBill(930 + i * 110, 405, -12 + i * 9, 0.72);
+    b.setAttribute("opacity", "0");
+    s7Root.appendChild(b);
+    return { node: b, x: 930 + i * 110, rot: -12 + i * 9, idx: i };
+  });
+
+  // Living Host right edge pointing cleanly to the green card edge (zero text overlap)
+  const s7HostG = el("g", { transform: "translate(1735, 650)" }, s7Root);
+  const s7Host = createLivingHost(s7HostG, { pointer: "left", scale: 0.74 });
+
+  function renderS7(t) {
+    const pL = eo(seg(t, 92.2, 93.2));
+    const pR = eo(seg(t, 96.8, 97.8));
+    s7PipeL.setAttribute("stroke-dashoffset", ((1 - pL) * 340).toFixed(1));
+    s7PipeR.setAttribute("stroke-dashoffset", ((1 - pR) * 340).toFixed(1));
+
+    const popL = springPop(t, 92.8, 0.45);
+    const popR = springPop(t, 97.4, 0.45);
+    s7BotCard.setAttribute("transform", `translate(385, 675) scale(${popL.toFixed(3)})`);
+    s7TopCard.setAttribute("transform", `translate(1095, 675) scale(${popR.toFixed(3)})`);
+
+    const billsOn = eo(seg(t, 107.0, 108.0));
+    for (const b of s7Bills) {
+      const yOff = Math.sin(t * 3.8 + b.idx * 1.4) * 14;
+      b.node.setAttribute("opacity", billsOn.toFixed(2));
+      b.node.setAttribute("transform", `translate(${b.x}, ${(405 + yOff).toFixed(1)}) rotate(${b.rot}) scale(0.72)`);
+    }
+    s7Host.update(t, { expr: t > 106 ? "smirk" : "smile", headTilt: t > 106 ? -5 : 3, armAngle: Math.sin(t * 3.5) * 6, gazeX: -8, gazeY: -2 });
+  }
+
+  /* =========================================================================
+     MASTER ROUTER
+     ========================================================================= */
+  function render(t) {
+    t = clamp(Number(t) || 0, 0, 112.000);
+    let activeId = "s7";
+    for (const [id, a, b] of SCENES) {
+      if (t >= a && t < b) { activeId = id; break; }
+    }
+    for (const [id] of SCENES) sceneEls[id].classList.toggle("active", id === activeId);
+
+    if (activeId === "s1") renderS1(t);
+    else if (activeId === "s2") renderS2(t);
+    else if (activeId === "s3") renderS3(t);
+    else if (activeId === "s4") renderS4(t);
+    else if (activeId === "s5") s5Board.update(t, 66.10);
+    else if (activeId === "s6") renderS6(t);
+    else renderS7(t);
+  }
+
+  registerPageContract(112.000, render);
+})();
+</script>
+</body>
+</html>

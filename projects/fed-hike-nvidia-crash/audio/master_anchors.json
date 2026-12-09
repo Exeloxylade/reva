@@ -1,0 +1,709 @@
+{
+  "dur": 577.625,
+  "anchors": {
+    "HOOK_BOOM": [
+      1.35,
+      2.0
+    ],
+    "HOOK_WAIT": [
+      26.46,
+      27.52
+    ],
+    "HOOK_WHY": [
+      41.58,
+      42.35
+    ],
+    "ACT1_FED": [
+      45.42,
+      47.1
+    ],
+    "ACT1_CPI": [
+      62.13,
+      63.71
+    ],
+    "ACT1_BOND": [
+      77.26,
+      78.53
+    ],
+    "ACT2_NVDA": [
+      106.16,
+      107.96
+    ],
+    "ACT2_READ": [
+      143.16,
+      144.33
+    ],
+    "ACT2_EDGAR": [
+      156.34,
+      157.02
+    ],
+    "ACT2_PART3": [
+      179.58,
+      181.48
+    ],
+    "ACT3_SHELF": [
+      205.45,
+      206.33
+    ],
+    "ACT3_NOTSOFAST": [
+      214.15,
+      215.43
+    ],
+    "ACT3_INST": [
+      255.43,
+      256.8
+    ],
+    "ACT3_MISS": [
+      268.12,
+      268.73
+    ],
+    "ACT4_CHARTS": [
+      294.73,
+      296.18
+    ],
+    "ACT4_DURATION": [
+      306.03,
+      307.14
+    ],
+    "ACT4_PRESS": [
+      315.84,
+      317.2
+    ],
+    "ACT4_FRED": [
+      349.52,
+      350.15
+    ],
+    "ACT5_NVDA_CHART": null,
+    "ACT5_FLOOR": [
+      385.91,
+      387.56
+    ],
+    "ACT5_DOMINO": null,
+    "ACT5_LEVERAGE": null,
+    "ACT6_WINNERS": null,
+    "ACT6_W1": null,
+    "ACT6_W2": null,
+    "ACT6_W3": null,
+    "ACT7_EVERGREEN": [
+      515.71,
+      517.04
+    ],
+    "ACT7_RULES": [
+      538.73,
+      540.61
+    ],
+    "ACT7_R1": [
+      543.35,
+      544.19
+    ],
+    "ACT7_R2": [
+      555.48,
+      556.31
+    ],
+    "ACT7_R3": [
+      563.82,
+      564.63
+    ],
+    "ACT7_CLOSE": [
+      569.05,
+      570.41
+    ]
+  },
+  "sentences": [
+    {
+      "t0": 0.2,
+      "t1": 2.21,
+      "text": "3 , 2 , 1 , boom ."
+    },
+    {
+      "t0": 2.59,
+      "t1": 8.74,
+      "text": "Today , Wednesday , December 9 th , two massive financial bombs are coll iding on Wall Street on the exact same afternoon ."
+    },
+    {
+      "t0": 8.79,
+      "t1": 13.06,
+      "text": "At 2 pm Eastern , the Federal Reserve is hiking interest rates back up to 4 ."
+    },
+    {
+      "t0": 13.06,
+      "t1": 26.6,
+      "text": "25 %. And on the exact same clock , Nvidia , the und is put ed king of the AI boom , already down 42 % from its October peak , faces a drop - de ad SEC deadline to file its overd ue form 10 Q or lose its automatic shelf registration ."
+    },
+    {
+      "t0": 26.92,
+      "t1": 27.7,
+      "text": "Wait a second ."
+    },
+    {
+      "t0": 27.89,
+      "t1": 35.82,
+      "text": "Usually , when the market 's biggest company is t umbling off a cliff , the central bank rush es in with emergency rate cuts and a warm blanket ."
+    },
+    {
+      "t0": 36.11,
+      "t1": 36.7,
+      "text": "Not today ."
+    },
+    {
+      "t0": 36.7,
+      "t1": 41.86,
+      "text": "Today , the Fed is slam ming the brakes , while Silicon Valley is already sliding sideways off the highway ."
+    },
+    {
+      "t0": 42.0,
+      "t1": 45.66,
+      "text": "So why on earth is the Fed raising rates while Nvidia is collapsing ?"
+    },
+    {
+      "t0": 45.86,
+      "t1": 48.5,
+      "text": "Pull up the Federal Reserve 's Act ual Rule book ."
+    },
+    {
+      "t0": 48.77,
+      "t1": 51.18,
+      "text": "Section 2 A of the Federal Reserve Act ."
+    },
+    {
+      "t0": 51.18,
+      "t1": 53.66,
+      "text": "Congress gave the Fed two legal jobs ."
+    },
+    {
+      "t0": 54.05,
+      "t1": 57.52,
+      "text": "Maxim um employment and stable prices at 2 %."
+    },
+    {
+      "t0": 57.52,
+      "t1": 59.44,
+      "text": "Notice what is not on that page ."
+    },
+    {
+      "t0": 59.63,
+      "t1": 62.44,
+      "text": "Res c uing tech stock portfol ios ."
+    },
+    {
+      "t0": 62.44,
+      "t1": 65.52,
+      "text": "Look at the official FRE D inflation rece ipts ."
+    },
+    {
+      "t0": 65.52,
+      "t1": 67.97,
+      "text": "In fl ation was supposed to be dead and buried ."
+    },
+    {
+      "t0": 68.11,
+      "t1": 71.64,
+      "text": "Instead , headline CP I turned straight back up toward 3 ."
+    },
+    {
+      "t0": 71.65,
+      "t1": 77.6,
+      "text": "7 % and Core P CE , the Fed 's favourite gauge , climbed four straight months ."
+    },
+    {
+      "t0": 77.6,
+      "t1": 84.81,
+      "text": "Meanwhile , the real boss of Wall Street , the bond market , started sho ving the 10 - year Treasury yield danger ously close to the 5 ."
+    },
+    {
+      "t0": 84.9,
+      "t1": 90.1,
+      "text": "1 % cliff , where government interest bills spiral and mort g ages freeze solid ."
+    },
+    {
+      "t0": 90.49,
+      "t1": 97.31,
+      "text": "If the Fed bl inks today , just to save AI stocks , bond vigil antes revolt and push yields even higher anyway ."
+    },
+    {
+      "t0": 97.67,
+      "t1": 98.8,
+      "text": "So the Fed is trapped ."
+    },
+    {
+      "t0": 98.8,
+      "t1": 102.77,
+      "text": "At 2 pm today , they hike 25 basis points to 4 - 4 ."
+    },
+    {
+      "t0": 103.18,
+      "t1": 106.39,
+      "text": "25 %, no matter what Nvidia is doing ."
+    },
+    {
+      "t0": 106.67,
+      "t1": 113.6,
+      "text": "Now swing over to Santa Clara for bomb number two , because this might be the weirdest financial paradox of the decade ."
+    },
+    {
+      "t0": 113.6,
+      "t1": 117.88,
+      "text": "Pull up Nvidia 's actual third quarter fiscal 20 27 numbers ."
+    },
+    {
+      "t0": 117.88,
+      "t1": 121.87,
+      "text": "On paper , the business is printing money like a sci - fi superv ill ain ."
+    },
+    {
+      "t0": 121.87,
+      "t1": 124.87,
+      "text": "Quarter ly revenue exploded to $ 1 15 ."
+    },
+    {
+      "t0": 124.87,
+      "t1": 128.68,
+      "text": "8 billion , up 103 % year over year ."
+    },
+    {
+      "t0": 128.68,
+      "t1": 132.2,
+      "text": "Dat ac enter sales alone hit $ 10 7 ."
+    },
+    {
+      "t0": 132.25,
+      "t1": 136.7,
+      "text": "6 billion as Vera Rub in R ack 's shipped non - stop ."
+    },
+    {
+      "t0": 137.07,
+      "t1": 139.41,
+      "text": "Net profit topped $ 65 ."
+    },
+    {
+      "t0": 139.43,
+      "t1": 141.54,
+      "text": "3 billion at 74 ."
+    },
+    {
+      "t0": 141.54,
+      "t1": 143.6,
+      "text": "8 % gross margins ."
+    },
+    {
+      "t0": 143.6,
+      "t1": 144.58,
+      "text": "Read that again ."
+    },
+    {
+      "t0": 144.68,
+      "t1": 153.51,
+      "text": "A machine generating $ 65 billion in quarterly profit does not crash 42 % because customers stopped buying GPU s ."
+    },
+    {
+      "t0": 153.87,
+      "t1": 156.66,
+      "text": "So why is Wall Street freaking out ?"
+    },
+    {
+      "t0": 156.66,
+      "t1": 161.55,
+      "text": "Open Nvidia 's real SEC Edgar filing from December 4 th form NT 10 Q ."
+    },
+    {
+      "t0": 161.55,
+      "t1": 169.27,
+      "text": "Nvidia officially admitted it could not file its quarterly form 10 Q on time without unreasonable effort or expense ."
+    },
+    {
+      "t0": 169.28,
+      "t1": 179.72,
+      "text": "Under SEC rule 12 B - 25 , filing that late notice buys you exactly five calendar days of grace , putting the hard deadline square ly onto day , December 9 th ."
+    },
+    {
+      "t0": 179.99,
+      "t1": 183.24,
+      "text": "And buried right inside part three is the real grenade ."
+    },
+    {
+      "t0": 183.24,
+      "t1": 189.33,
+      "text": "An independent board investigation uncovered material weaknesses in internal control over financial reporting ."
+    },
+    {
+      "t0": 189.33,
+      "t1": 202.71,
+      "text": "In plain black and white , the filing admits senior management failed to set an appropriate tone at the top , flag ging un es cal ated speak up hot line reports , conflict of interest laps es , and congressional export control scrutiny ."
+    },
+    {
+      "t0": 202.71,
+      "t1": 205.49,
+      "text": "The chips were selling , the controls were cracking ."
+    },
+    {
+      "t0": 205.8,
+      "t1": 213.68,
+      "text": "Now , maybe you 're thinking , alright , the paperwork is five days late , big deal , email it to the SEC on Monday , grab a coffee , move on ."
+    },
+    {
+      "t0": 213.68,
+      "t1": 215.8,
+      "text": "Yeah , not so fast ."
+    },
+    {
+      "t0": 216.0,
+      "t1": 225.08,
+      "text": "Incor por ate finance , missing that five day 10 Q grace period , triggers one of the nast iest kid in trap doors in SEC law , losing your shelf ."
+    },
+    {
+      "t0": 225.15,
+      "t1": 227.46,
+      "text": "Let 's translate that out of lawyer speak ."
+    },
+    {
+      "t0": 227.54,
+      "t1": 231.8,
+      "text": "A giant like Nvidia normally enjoys well known seasoned iss uer status ."
+    },
+    {
+      "t0": 231.8,
+      "t1": 234.33,
+      "text": "We see under SEC rule 40 5 ."
+    },
+    {
+      "t0": 234.33,
+      "t1": 239.72,
+      "text": "That VIP badge un locks an automatic shelf registration called Form S 3 AS R ."
+    },
+    {
+      "t0": 239.72,
+      "t1": 243.46,
+      "text": "Picture an open express shelf at the capital market ."
+    },
+    {
+      "t0": 243.46,
+      "t1": 255.76,
+      "text": "Need to issue $ 5 billion in bonds overnight , roll over debts or sell equity before breakfast , you grab securities right off the shelf , effective instantly , zero SEC waiting room ."
+    },
+    {
+      "t0": 255.76,
+      "t1": 258.36,
+      "text": "Now , read general instruction one A 3 of Form S 3 ."
+    },
+    {
+      "t0": 258.68,
+      "t1": 262.21,
+      "text": "There is one iron cl ad rule to eat that VIP shelf ."
+    },
+    {
+      "t0": 262.24,
+      "t1": 268.44,
+      "text": "You must file every single 10 K and 10 Q on time for 12 consecutive months ."
+    },
+    {
+      "t0": 268.44,
+      "t1": 271.89,
+      "text": "Miss today 's December 9 th deadline and the trap door snaps open ."
+    },
+    {
+      "t0": 271.89,
+      "t1": 273.98,
+      "text": "Nvidia becomes an unt im ely fil er ."
+    },
+    {
+      "t0": 274.27,
+      "t1": 279.12,
+      "text": "Aut omatic we see shelf privileges vanish for 12 full months ."
+    },
+    {
+      "t0": 279.12,
+      "t1": 288.32,
+      "text": "Any new public offering gets sho ved back into slow manual Form S 1 staff reviews , right as credit agencies put the company on negative watch and the Fed h ikes borrowing costs ."
+    },
+    {
+      "t0": 288.32,
+      "t1": 295.0,
+      "text": "That is why every corporate lawyer in Santa Clara is staring at the Edgar upload button sweating bullets today ."
+    },
+    {
+      "t0": 295.2,
+      "t1": 300.75,
+      "text": "Now put both bombs onto the exact same chart because math does not care about AI hype ."
+    },
+    {
+      "t0": 300.92,
+      "t1": 306.31,
+      "text": "Why does a quarter point Fed h ikes smash an AI giant 10 times harder than a boring supermarket ?"
+    },
+    {
+      "t0": 306.52,
+      "t1": 308.52,
+      "text": "One word , duration ."
+    },
+    {
+      "t0": 308.85,
+      "t1": 316.12,
+      "text": "Every stock price on earth is just the present value of future cash flows discount ed back to today using the risk free interest rate ."
+    },
+    {
+      "t0": 316.12,
+      "t1": 319.02,
+      "text": "Put two companies under a giant steel hydraulic press ."
+    },
+    {
+      "t0": 319.44,
+      "t1": 324.02,
+      "text": "Company A is a dull grocery chain paying you real cash over the next two or three years ."
+    },
+    {
+      "t0": 324.43,
+      "t1": 324.79,
+      "text": "Drop a 4 ."
+    },
+    {
+      "t0": 325.15,
+      "t1": 329.26,
+      "text": "25 % Fed rate weight on it and its fair value barely twitch es ."
+    },
+    {
+      "t0": 329.45,
+      "t1": 331.04,
+      "text": "Min us 4 %."
+    },
+    {
+      "t0": 331.04,
+      "t1": 336.73,
+      "text": "Company B is a 40 times earnings AI superstar whose biggest profits live in years 5 , 7 and 10 ."
+    },
+    {
+      "t0": 336.75,
+      "t1": 338.31,
+      "text": "Drop that exact same 4 ."
+    },
+    {
+      "t0": 338.31,
+      "t1": 349.72,
+      "text": "25 % rate weight on company B and every distant future dollar gets crushed by compound ing discount math , wiping 28 % off its fair value even if next quarter 's earnings never miss by a penny ."
+    },
+    {
+      "t0": 349.92,
+      "t1": 353.56,
+      "text": "Pull up Fred 's 10 year treasury yield next to the Nas da q composite ."
+    },
+    {
+      "t0": 353.56,
+      "t1": 355.89,
+      "text": "Every single cycle tells the exact same story ."
+    },
+    {
+      "t0": 356.2,
+      "t1": 361.68,
+      "text": "When risk free yields surge valu ations compress first and hype stories crack second ."
+    },
+    {
+      "t0": 361.68,
+      "t1": 371.3,
+      "text": "Now zoom straight into N VID IA 's 20 26 price chart because the cliff shows how brutally fast sentiment flips when macro tightening sl ams into a governance shock ."
+    },
+    {
+      "t0": 371.49,
+      "t1": 374.08,
+      "text": "For nine months N VID IA looked invincible ."
+    },
+    {
+      "t0": 374.08,
+      "t1": 382.68,
+      "text": "January at 194 , May sur ging to 23 6 , October 6 th hitting an all time record high of $ 24 3 ."
+    },
+    {
+      "t0": 382.75,
+      "t1": 386.12,
+      "text": "37 , nearly a $ 6 trillion tit an ."
+    },
+    {
+      "t0": 386.42,
+      "t1": 387.82,
+      "text": "Then the floor vanished ."
+    },
+    {
+      "t0": 388.01,
+      "t1": 389.37,
+      "text": "November cracked down through 210 ."
+    },
+    {
+      "t0": 389.43,
+      "t1": 398.91,
+      "text": "December 1 st opened near 160 and after the form NT 10 Q hit the wire , shares plung ed straight into the 130 s , closing around $ 13 8 ."
+    },
+    {
+      "t0": 398.91,
+      "t1": 400.83,
+      "text": "81 , a savage 42 ."
+    },
+    {
+      "t0": 400.83,
+      "t1": 404.94,
+      "text": "9 % collapse in 60 days , vapor izing over $ 2 ."
+    },
+    {
+      "t0": 404.94,
+      "t1": 407.28,
+      "text": "5 trillion in peak value ."
+    },
+    {
+      "t0": 407.48,
+      "t1": 410.08,
+      "text": "Watch the three dom ino es that turned a pull back into an av alan che ."
+    },
+    {
+      "t0": 410.08,
+      "t1": 412.36,
+      "text": "Dom ino one , the Fed pivot ing back to 4 ."
+    },
+    {
+      "t0": 412.36,
+      "t1": 416.53,
+      "text": "25 % compressed multiples across every mega cap AI stock ."
+    },
+    {
+      "t0": 416.66,
+      "t1": 421.36,
+      "text": "Dom ino two , the IC FR material weakness tri pped strict institutional risk char ters ."
+    },
+    {
+      "t0": 421.39,
+      "t1": 427.44,
+      "text": "Giant pension funds literally cannot hold full positions when prior internal control sign - offs can no longer be relied upon ."
+    },
+    {
+      "t0": 427.44,
+      "t1": 428.85,
+      "text": "Dom ino three , leverage ."
+    },
+    {
+      "t0": 428.85,
+      "t1": 436.93,
+      "text": "Bill ions jam med into two times lever aged single stock N VID IA ETF s and retail margin accounts hit automated liquid ation triggers all the way down ."
+    },
+    {
+      "t0": 437.0,
+      "t1": 441.32,
+      "text": "Fore selling doesn 't rev ere Rub in gross margins , it just hits the bid ."
+    },
+    {
+      "t0": 441.46,
+      "t1": 447.71,
+      "text": "So when the Fed h ikes rates and the world 's favorite AI stock plung es 42 %, did $ 2 ."
+    },
+    {
+      "t0": 447.71,
+      "t1": 450.68,
+      "text": "5 trillion vanish into outer space ?"
+    },
+    {
+      "t0": 450.68,
+      "t1": 455.88,
+      "text": "Nope , wealth never evapor ates , it quietly rotates into somebody else 's pocket ."
+    },
+    {
+      "t0": 456.07,
+      "t1": 463.16,
+      "text": "Meet the three quiet winners cas hing in today while lever aged AI traders stare at red screens ."
+    },
+    {
+      "t0": 463.16,
+      "t1": 465.36,
+      "text": "Win ner one , the cash and T - b ill Kings ."
+    },
+    {
+      "t0": 465.36,
+      "t1": 468.16,
+      "text": "Look at the official Fred Money Market Fund led ger ."
+    },
+    {
+      "t0": 468.16,
+      "t1": 469.04,
+      "text": "Over $ 8 ."
+    },
+    {
+      "t0": 469.04,
+      "t1": 472.15,
+      "text": "44 trillion parked in short - term cash ."
+    },
+    {
+      "t0": 472.22,
+      "t1": 473.84,
+      "text": "Every time the Fed h ikes to 4 ."
+    },
+    {
+      "t0": 473.84,
+      "t1": 485.35,
+      "text": "25 %, those sa vers wake up to a guaranteed risk - free yield north of 4 %, zero volatility , zero SEC 10 Q drama , zero 42 % draw down s ."
+    },
+    {
+      "t0": 485.42,
+      "t1": 496.59,
+      "text": "Win ner two , fortress balance and sheet compound ers , sitting on hundreds of billions in treasury bills , collecting passive interest while patiently waiting for a 40 % liquid ation sale on quality businesses ."
+    },
+    {
+      "t0": 496.8,
+      "t1": 515.74,
+      "text": "Win ner three , short - d uration cash flow machines and Wall Street volatility des ks , boring deeply profitable companies earning real cash today , with locked - in low - rate debt and zero dependence on an SEC shelf , quietly absorb institutional rotation , while options des ks harvest panic premium s every time volatility spikes ."
+    },
+    {
+      "t0": 515.74,
+      "t1": 520.74,
+      "text": "Here is why this story matters long after December 9 leaves the headlines ."
+    },
+    {
+      "t0": 520.75,
+      "t1": 531.48,
+      "text": "Whether it was Tele com F ib re in 2000 , Cloud Software in 2022 or AI Silicon in 20 26 , the exact same double shock repeats every decade ."
+    },
+    {
+      "t0": 531.48,
+      "t1": 538.82,
+      "text": "St icky inflation forces the central bank to raise the risk - free floor at the exact moment a market darling reveals a governance crack ."
+    },
+    {
+      "t0": 539.15,
+      "t1": 543.67,
+      "text": "So tape three timeless wear protocol rules above your screen ."
+    },
+    {
+      "t0": 543.67,
+      "t1": 548.32,
+      "text": "Rule one , never confuse monstr ous revenue with bullet proof governance ."
+    },
+    {
+      "t0": 548.32,
+      "t1": 555.73,
+      "text": "$ 1 15 billion in sales still drops 42 % the afternoon an NT 10 Q questions tone at the top ."
+    },
+    {
+      "t0": 555.73,
+      "t1": 559.16,
+      "text": "Rule two , respect the risk - free discount rate ."
+    },
+    {
+      "t0": 559.16,
+      "t1": 564.1,
+      "text": "Above 4 % Fed funds , cash isn 't dead weight , it 's paid patience ."
+    },
+    {
+      "t0": 564.12,
+      "t1": 569.32,
+      "text": "And rule three , read the primary fil ings before trusting the loud est hype account online ."
+    },
+    {
+      "t0": 569.32,
+      "t1": 575.4,
+      "text": "The biggest traps on Wall Street aren 't locked in secret back rooms , they 're sitting right there in plain sight on federal res erve ."
+    },
+    {
+      "t0": 575.68,
+      "t1": 576.37,
+      "text": "gov and sec ."
+    },
+    {
+      "t0": 576.37,
+      "t1": 576.68,
+      "text": "gov ."
+    }
+  ]
+}

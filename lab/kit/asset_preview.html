@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>REVA Asset Studio Preview</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #dfe6ee; font-family: 'Segoe UI', system-ui, sans-serif; color: #16202e; }
+    #c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+    #hud {
+      position: fixed; left: 16px; bottom: 14px; right: 16px;
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;
+      pointer-events: none;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(22, 32, 46, 0.16);
+      border-radius: 10px;
+      padding: 8px 12px;
+      box-shadow: 0 6px 20px rgba(15, 25, 40, 0.12);
+    }
+    .title { font-size: 15px; font-weight: 800; color: #101824; }
+    .meta { font-size: 11px; color: #3c4d63; margin-top: 2px; font-family: Consolas, monospace; }
+    .badge {
+      display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; padding: 2px 7px; border-radius: 999px;
+      background: #1b6b8f; color: #fff; margin-right: 6px; vertical-align: middle;
+    }
+    .lbl-row {
+      position: fixed; top: 10px; left: 0; right: 0; display: grid;
+      grid-template-columns: 1fr 1fr 1fr; pointer-events: none;
+    }
+    .lbl { text-align: center; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: rgba(22,32,46,0.65); text-transform: uppercase; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <div class="lbl-row" id="angles">
+    <div class="lbl">3/4 Hero</div>
+    <div class="lbl">Front</div>
+    <div class="lbl">Side / Top</div>
+  </div>
+  <div id="hud">
+    <div class="card">
+      <div class="title"><span class="badge" id="b-kind">ASSET</span><span id="b-name">Loading...</span></div>
+      <div class="meta" id="b-meta"></div>
+    </div>
+    <div class="card">
+      <div class="meta" id="b-lic"></div>
+    </div>
+  </div>
+  <!--REVA_ASSET_CONFIG-->
+  <script type="module">
+    import * as THREE from 'three';
+    import { createAssetLoader } from '/@kit/threejs_assets.js';
+
+    const params = new URLSearchParams(location.search);
+    const assetCfg = window.__REVA_PREVIEW_ASSET__ || { id: params.get('id') || 'wooden_crate_01', kind: params.get('kind') || 'model' };
+
+    const canvas = document.getElementById('c');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#dfe6ee');
+
+    const hemi = new THREE.HemisphereLight(0xf2f7ff, 0x7b838c, 0.9);
+    scene.add(hemi);
+    const key = new THREE.DirectionalLight(0xfff6e5, 2.3);
+    key.position.set(5, 8, 6);
+    key.castShadow = true;
+    key.shadow.mapSize.set(1024, 1024);
+    key.shadow.camera.near = 0.5;
+    key.shadow.camera.far = 30;
+    key.shadow.camera.left = -4; key.shadow.camera.right = 4;
+    key.shadow.camera.top = 4; key.shadow.camera.bottom = -4;
+    scene.add(key);
+
+    const fill = new THREE.DirectionalLight(0xcce2ff, 0.7);
+    fill.position.set(-5, 4, -4);
+    scene.add(fill);
+
+    // Subtle studio floor + grid
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(24, 24),
+      new THREE.MeshStandardMaterial({ color: 0xe6ebf0, roughness: 0.92, metalness: 0.0 })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    const grid = new THREE.GridHelper(12, 24, 0x9aa8b8, 0xc8d2dc);
+    grid.position.y = 0.002;
+    scene.add(grid);
+
+    const assets = await createAssetLoader({ THREE, scene, renderer, baseUrl: '/@assets' });
+    const entry = assets.getEntry(assetCfg.id) || assetCfg;
+
+    document.getElementById('b-kind').textContent = (entry.kind || 'asset').toUpperCase();
+    document.getElementById('b-name').textContent = `${entry.id} — ${entry.name || entry.id}`;
+    document.getElementById('b-lic').textContent = `${entry.provider || 'local'} | ${entry.license || ''}`;
+
+    // Try loading local daylight HDRI for realistic reflections if available
+    if (entry.kind !== 'hdri' && assets.getEntry('daylight_clear_1k')) {
+      try { await assets.loadHDRI('daylight_clear_1k', { intensity: 0.45, background: false }); } catch (_) {}
+    }
+
+    let isThreeView = true;
+    let subjectCenter = new THREE.Vector3(0, 0.55, 0);
+    let subjectRadius = 0.95;
+
+    if (entry.kind === 'model') {
+      const obj = await assets.loadModel(entry.id, { maxDim: 1.8, groundY: 0, centerXZ: true, castShadow: true, receiveShadow: true });
+      scene.add(obj);
+      const box = new THREE.Box3().setFromObject(obj);
+      const sphere = new THREE.Sphere();
+      box.getBoundingSphere(sphere);
+      subjectCenter.copy(sphere.center);
+      subjectRadius = Math.max(0.35, sphere.radius);
+      const gltf = entry.gltf || {};
+      const sz = gltf.size_m ? `${gltf.size_m[0].toFixed(2)}x${gltf.size_m[1].toFixed(2)}x${gltf.size_m[2].toFixed(2)}m` : '?';
+      const anims = (gltf.animations || []).length ? ` | anims: ${gltf.animations.slice(0, 4).join(', ')}` : '';
+      document.getElementById('b-meta').textContent = `raw ${sz} | ${gltf.triangles || '?'} tris | ${gltf.mesh_count || '?'} meshes${anims}`;
+      if (obj.userData.revaAsset.clips.length) {
+        assets.playClip(obj, 0);
+      }
+    } else if (entry.kind === 'texture') {
+      isThreeView = false;
+      document.getElementById('angles').style.display = 'none';
+      const mat = await assets.loadPBR(entry.id, { repeat: [2, 2] });
+      const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.85, 64, 48), mat);
+      sphere.position.set(-0.95, 0.9, 0);
+      sphere.castShadow = true;
+      scene.add(sphere);
+      const tileMat = await assets.loadPBR(entry.id, { repeat: [3, 3] });
+      const cube = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.4, 1.4), tileMat);
+      cube.position.set(0.95, 0.72, 0);
+      cube.rotation.y = 0.45;
+      cube.castShadow = true;
+      scene.add(cube);
+      document.getElementById('b-meta').textContent = `PBR maps: ${Object.keys(entry.maps || {}).join(', ')}`;
+    } else if (entry.kind === 'hdri') {
+      isThreeView = false;
+      document.getElementById('angles').style.display = 'none';
+      floor.visible = false; grid.visible = false;
+      await assets.loadHDRI(entry.id, { intensity: 1.0, background: true });
+      const chrome = new THREE.Mesh(new THREE.SphereGeometry(0.65, 48, 32), new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 1.0, roughness: 0.04 }));
+      chrome.position.set(-0.85, 0.65, 0);
+      scene.add(chrome);
+      const matte = new THREE.Mesh(new THREE.SphereGeometry(0.65, 48, 32), new THREE.MeshStandardMaterial({ color: 0xd8d8d8, metalness: 0.0, roughness: 0.72 }));
+      matte.position.set(0.85, 0.65, 0);
+      scene.add(matte);
+      document.getElementById('b-meta').textContent = `HDRI (${entry.format || 'hdr'}) | ${entry.file_size_kb || '?'} KB`;
+    }
+
+    const cam = new THREE.PerspectiveCamera(34, 1, 0.05, 100);
+
+    function drawFrame(t = 0) {
+      assets.setTime(t);
+      const W = window.innerWidth, H = window.innerHeight;
+      renderer.setSize(W, H, false);
+      if (isThreeView) {
+        const panelW = Math.floor(W / 3);
+        const aspect = panelW / H;
+        const vRad = (cam.fov * Math.PI) / 180;
+        const hRad = 2 * Math.atan(Math.tan(vRad / 2) * aspect);
+        const fitDist = (subjectRadius / Math.sin(Math.min(vRad, hRad) / 2)) * 1.24;
+        const c = subjectCenter;
+        const dirs = [
+          new THREE.Vector3(0.72, 0.38, 0.78).normalize(),
+          new THREE.Vector3(0.0, 0.16, 1.0).normalize(),
+          new THREE.Vector3(0.92, 0.56, 0.04).normalize(),
+        ];
+        const panels = [
+          { x: 0, w: panelW, dir: dirs[0] },
+          { x: panelW, w: panelW, dir: dirs[1] },
+          { x: panelW * 2, w: W - panelW * 2, dir: dirs[2] },
+        ];
+        renderer.setScissorTest(true);
+        for (const p of panels) {
+          renderer.setViewport(p.x, 0, p.w, H);
+          renderer.setScissor(p.x, 0, p.w, H);
+          cam.aspect = p.w / H;
+          cam.updateProjectionMatrix();
+          cam.position.copy(c).addScaledVector(p.dir, fitDist);
+          cam.lookAt(c);
+          renderer.render(scene, cam);
+        }
+        renderer.setScissorTest(false);
+      } else {
+        renderer.setViewport(0, 0, W, H);
+        cam.aspect = W / H;
+        cam.updateProjectionMatrix();
+        cam.position.set(0, 1.55, 4.4);
+        cam.lookAt(0, 0.78, 0);
+        renderer.render(scene, cam);
+      }
+    }
+
+    window.DUR = 1.0;
+    window.render = drawFrame;
+    drawFrame(0);
+    window.READY = true;
+    document.body.dataset.ready = '1';
+  </script>
+</body>
+</html>

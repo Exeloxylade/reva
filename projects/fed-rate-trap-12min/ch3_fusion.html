@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Ch3 Fusion v4 — Channel 1: The Variable-Debt Squeeze (Who Pays the Bill?)</title>
+<link rel="stylesheet" href="shared/fusion_style.css" />
+<style>
+  /* S4 Printed Bank Loan Disclosure Sheet on Cutting Mat (Ch3-local only) */
+  .loan-sheet {
+    position: absolute;
+    left: 255px;
+    top: 56px;
+    width: 1410px;
+    height: 492px;
+    overflow: hidden;
+    background: #faf8f2;
+    border-radius: 6px;
+    border: 1.5px solid #cbd5e1;
+    box-shadow: 0 24px 52px rgba(0,0,0,0.44), 0 4px 12px rgba(0,0,0,0.26);
+    will-change: transform, opacity;
+  }
+  .loan-head {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #14161a;
+    color: #f8fafc;
+    padding: 13px 26px;
+    border-bottom: 4px solid #b91c1c;
+  }
+  .loan-brand { font-size: 19px; font-weight: 800; letter-spacing: 0.8px; }
+  .loan-sub { font-family: "Consolas", "Courier New", monospace; font-size: 14px; color: #cbd5e1; letter-spacing: 0.6px; }
+  .loan-colhead {
+    position: relative;
+    z-index: 4;
+    padding: 0 22px;
+    background: #f3f0e8;
+    border-bottom: 2px solid #cbd5e1;
+  }
+  .loan-viewport { position: relative; height: 396px; overflow: hidden; padding: 0 22px; }
+  .loan-scroll { will-change: transform; }
+  table.loan-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 20px; }
+  table.loan-tbl th {
+    text-align: left; font-size: 13px; text-transform: uppercase; letter-spacing: 0.9px;
+    color: #475569; padding: 10px 12px; background: #f3f0e8;
+  }
+  table.loan-tbl td {
+    padding: 13px 12px; border-bottom: 1px solid #e5e0d5; color: #1e293b; font-weight: 600;
+  }
+  table.loan-tbl th.num, table.loan-tbl td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.row-keep td { font-weight: 800; color: #0f172a; font-size: 22px; background: rgba(255,255,255,0.68); }
+  tr.row-ghost { will-change: opacity; }
+  .cell-hl { position: relative; display: inline-block; padding: 3px 10px; }
+  .cell-box-svg { position: absolute; inset: -4px; width: calc(100% + 8px); height: calc(100% + 8px); overflow: visible; pointer-events: none; }
+  .hl-mark {
+    position: relative; display: inline-block; padding: 2px 6px;
+  }
+  .hl-mark-bar {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 0%;
+    background: #f5e042; mix-blend-mode: multiply; border-radius: 3px; pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- S1 (0.00 -> 15.95): Textbook Thermostat vs. Basement Freeze / Penthouse Fireplace -->
+  <div id="s1" class="scene">
+    <svg id="s1-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S2 (15.95 -> 20.80): Obsidian Chapter Divider (03 / Who Pays the Bill?) Over Real NYSE Wall Street Photo -->
+  <div id="s2" class="scene" style="background:#0f1013;">
+    <img id="s2-photo" src="assets/photos/nyse_wall_street.jpg" alt="New York Stock Exchange Wall Street"
+         style="position:absolute; inset:0; width:1920px; height:1080px; object-fit:cover; filter:grayscale(88%) contrast(1.18) brightness(0.30); transform-origin:50% 45%;" />
+    <div style="position:absolute; inset:0; background:linear-gradient(95deg, rgba(15,16,19,0.93) 0%, rgba(15,16,19,0.74) 55%, rgba(15,16,19,0.86) 100%);"></div>
+    <svg id="s2-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+    <div class="credit-pill">PHOTO: NEW YORK STOCK EXCHANGE · BROAD ST (WIKIMEDIA CC)</div>
+  </div>
+
+  <!-- S3 (20.80 -> 36.60): Real FRED MORTGAGE30US Browser Proof -> Interactive Crimson Chart (2.73% -> 7.21%) -->
+  <div id="s3" class="scene">
+    <svg id="s3-bg-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+    <div id="s3-doc-wrap" style="position:absolute; inset:0; perspective:1500px; pointer-events:none;">
+      <div id="s3-doc" class="doc-viewport" style="left:330px; top:112px; width:1260px; height:876px;">
+        <div class="doc-chrome">
+          <span class="doc-dot" style="background:#ef4444;"></span>
+          <span class="doc-dot" style="background:#f59e0b;"></span>
+          <span class="doc-dot" style="background:#22c55e;"></span>
+          <span class="doc-url">https://fred.stlouisfed.org/series/MORTGAGE30US — 30-Year Fixed Mortgage</span>
+        </div>
+        <div class="doc-scroll-box">
+          <div id="s3-doc-inner" class="doc-inner">
+            <img src="assets/docs/fred_mortgage30_plate.png" alt="FRED MORTGAGE30US" />
+            <!-- Locked over Observations 2026-12-03: 7.21 (blue_rule_pct 20.5%) -->
+            <div id="s3-doc-hl1" class="doc-callout-box" style="left:1.8%; top:21.2%; width:25.0%; height:9.0%; opacity:0;"></div>
+            <!-- Locked over 2021-2026 mortgage rate cliff on right side of FRED chart -->
+            <div id="s3-doc-hl2" class="doc-callout-box" style="left:85.2%; top:52.2%; width:12.2%; height:13.2%; opacity:0;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <svg id="s3-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S4 (36.60 -> 74.15): HMW Cutting Mat + Ghosted Bank Loan Sheet + +$1,089/MO & Split-Flap +$392K Odometer -->
+  <div id="s4" class="scene">
+    <div class="desk-stage">
+      <div class="desk-grid"></div>
+      <div id="s4-sheet" class="loan-sheet">
+        <div class="loan-head">
+          <span class="loan-brand">LOAN ESTIMATE · $400,000 30-YEAR FIXED MORTGAGE COMPARISON</span>
+          <span class="loan-sub">PRINCIPAL &amp; INTEREST SCHEDULE · FRED: MORTGAGE30US</span>
+        </div>
+        <div class="loan-colhead">
+          <table class="loan-tbl">
+            <thead>
+              <tr>
+                <th style="width:40%;">Loan Scenario / Disclosure Line Item</th>
+                <th class="num" style="width:14%;">Rate</th>
+                <th class="num" style="width:22%;">Monthly P&amp;I</th>
+                <th class="num" style="width:24%;">30-Yr Total Interest</th>
+              </tr>
+            </thead>
+          </table>
+        </div>
+        <div class="loan-viewport">
+          <div id="s4-scroll" class="loan-scroll">
+            <table class="loan-tbl">
+              <colgroup>
+                <col style="width:40%;" />
+                <col style="width:14%;" />
+                <col style="width:22%;" />
+                <col style="width:24%;" />
+              </colgroup>
+              <tbody>
+                <tr class="row-ghost"><td>Origination &amp; Underwriting Fee (Est.)</td><td class="num">0.75%</td><td class="num">—</td><td class="num">$3,000</td></tr>
+                <tr class="row-ghost"><td>Title Insurance &amp; Settlement Services</td><td class="num">—</td><td class="num">—</td><td class="num">$2,450</td></tr>
+                <tr class="row-keep" id="s4-row-2021">
+                  <td>Jan 2021 — $400,000 Fixed Mortgage</td>
+                  <td class="num" style="color:#15803d;">2.73%</td>
+                  <td class="num">
+                    <span class="cell-hl" data-qc-html="1">$1,629 / mo
+                      <svg class="cell-box-svg" viewBox="0 0 170 46" preserveAspectRatio="none">
+                        <rect id="s4-b1" x="2" y="2" width="166" height="42" rx="6" fill="none" stroke="#15803d" stroke-width="5" stroke-dasharray="420" stroke-dashoffset="420"/>
+                      </svg>
+                    </span>
+                  </td>
+                  <td class="num"><span class="hl-mark"><span id="s4-hl1" class="hl-mark-bar"></span>$186,440</span></td>
+                </tr>
+                <tr class="row-ghost"><td>Property Tax &amp; Hazard Escrow Reserve</td><td class="num">—</td><td class="num">$485 / mo</td><td class="num">Escrow</td></tr>
+                <tr class="row-ghost"><td>Private Mortgage Insurance (20% Down)</td><td class="num">0.00%</td><td class="num">$0 / mo</td><td class="num">$0</td></tr>
+                <tr class="row-keep" id="s4-row-2026">
+                  <td>Dec 2026 — Exact Same $400,000 House</td>
+                  <td class="num" style="color:#b91c1c;">7.21%</td>
+                  <td class="num">
+                    <span class="cell-hl" data-qc-html="1">$2,718 / mo
+                      <svg class="cell-box-svg" viewBox="0 0 170 46" preserveAspectRatio="none">
+                        <rect id="s4-b2" x="2" y="2" width="166" height="42" rx="6" fill="none" stroke="#b91c1c" stroke-width="5" stroke-dasharray="420" stroke-dashoffset="420"/>
+                      </svg>
+                    </span>
+                  </td>
+                  <td class="num" style="color:#b91c1c;"><span class="hl-mark"><span id="s4-hl2" class="hl-mark-bar"></span>$578,480</span></td>
+                </tr>
+                <tr class="row-ghost"><td>Optional 1-Point Buydown Quote</td><td class="num">6.96%</td><td class="num">$2,650 / mo</td><td class="num">$554,000</td></tr>
+                <tr class="row-ghost"><td>Recording &amp; Flood Certification</td><td class="num">—</td><td class="num">—</td><td class="num">$420</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="credit-pill" style="left:62px; right:auto; bottom:48px;">CALCULATION: 30-YR FIXED P&amp;I AMORTIZATION · FRED MORTGAGE30US</div>
+    </div>
+    <svg id="s4-svg" class="layer" viewBox="0 0 1920 1080" style="pointer-events:none;"></svg>
+  </div>
+
+  <!-- S5 (74.15 -> 101.20): Real FRED TERMCBCCALLNS Browser -> Crimson cc_apr Chart -> Obsidian Liquid-Fill 21.19% & $1.105T Over Ticker B-Roll -->
+  <div id="s5" class="scene">
+    <svg id="s5-bg-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+    <div id="s5-doc-wrap" style="position:absolute; inset:0; perspective:1500px; pointer-events:none;">
+      <div id="s5-doc" class="doc-viewport" style="left:330px; top:112px; width:1260px; height:876px;">
+        <div class="doc-chrome">
+          <span class="doc-dot" style="background:#ef4444;"></span>
+          <span class="doc-dot" style="background:#f59e0b;"></span>
+          <span class="doc-dot" style="background:#22c55e;"></span>
+          <span class="doc-url">https://fred.stlouisfed.org/series/TERMCBCCALLNS — Credit Card APR</span>
+        </div>
+        <div class="doc-scroll-box">
+          <div id="s5-doc-inner" class="doc-inner">
+            <img src="assets/docs/fred_ccapr_plate.png" alt="FRED TERMCBCCALLNS" />
+            <!-- Locked over Observations Aug 2026: 21.19 -->
+            <div id="s5-doc-hl1" class="doc-callout-box" style="left:1.8%; top:21.2%; width:26.0%; height:9.0%; opacity:0;"></div>
+            <!-- Locked over right-side 2022-2026 APR vertical surge -->
+            <div id="s5-doc-hl2" class="doc-callout-box" style="left:82.5%; top:34.2%; width:15.2%; height:16.5%; opacity:0;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Phase C Full-Bleed Real Moving Wall Street Ticker B-Roll -->
+    <canvas id="s5-broll-cv" class="broll-canvas" width="1280" height="720" style="opacity:0;"></canvas>
+    <div id="s5-credit" class="credit-pill" style="opacity:0;">FOOTAGE: WALL STREET MARKET TICKER · FED G.19 CONSUMER CREDIT</div>
+    <svg id="s5-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S6 (101.20 -> 115.20): Dave's Credit-Card Bonfire ($8,000 -> $1,695/yr) -> Zoom Out to ~$234 BILLION/YR (2.83% Delinquency) -->
+  <div id="s6" class="scene">
+    <svg id="s6-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S7 (115.20 -> 130.00): The Rate-Lock Wall Comedy Skit (2.7% Padlock vs. Dave & 7.21% Brick Wall) -->
+  <div id="s7" class="scene">
+    <svg id="s7-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- Global Diagonal Crimson Slash Transition Layer -->
+  <svg id="slash-svg" class="layer" viewBox="0 0 1920 1080" style="z-index:50; pointer-events:none;"></svg>
+
+</div>
+
+<script src="shared/fred_compact.js"></script>
+<script src="shared/fusion_kit.js"></script>
+<script>
+(function () {
+  "use strict";
+  const {
+    clamp, lerp, seg, eo, eio, springPop, shakeXY, el, txt,
+    createEditorialBackdrop, createBrollPlayer, addDeskProps,
+    createCrimsonFredChart, createSplitFlapOdometer,
+    createLiquidFillStat, createCrimsonSlashWipe,
+    createCastCharacter, buildDollarBill, registerFusionPage
+  } = window.FUSION;
+  const FD = window.FRED_DATA;
+  const DUR = 130.000;
+
+  /* =========================================================================
+     GLOBAL CURATED STUDIO SFX CUE SHEET (69 Frame-Locked Zero-Latency Cues)
+     Uses ONLY verified samples from lab/kit/sfx_vault/
+     ========================================================================= */
+  const EV = [
+    // S1 (0.00-15.95): Textbook thermostat -> Reality basement freeze & penthouse fireplace
+    { t: 0.10, sample: "whoosh_light", pitch: 1.02, gain: 0.52, pan: -0.30 },
+    { t: 2.60, sample: "ui_click", pitch: 1.00, gain: 0.78, pan: -0.35 },
+    { t: 3.15, sample: "clock_ticking", pitch: 1.02, gain: 0.44, pan: -0.35, dur: 2.35 },
+    { t: 6.80, sample: "ui_click", pitch: 0.94, gain: 0.80, pan: -0.35 },
+    { t: 9.78, sample: "suspense_sting", pitch: 1.00, gain: 0.72, pan: 0.00 },
+    { t: 10.05, sample: "whoosh_light", pitch: 0.98, gain: 0.58, pan: 0.25 },
+    { t: 11.20, sample: "heavy_lever", pitch: 1.08, gain: 0.58, pan: 0.20, dur: 0.70 },
+    { t: 12.60, sample: "glass_crack", pitch: 1.15, gain: 0.44, pan: 0.20, dur: 0.45 },
+    { t: 13.75, sample: "cash_chime", pitch: 1.02, gain: 0.70, pan: 0.30 },
+    { t: 14.55, sample: "coin_clink", pitch: 1.06, gain: 0.48, pan: 0.32, dur: 0.80 },
+
+    // S2 (15.95-20.80): Obsidian Chapter Divider 03 / Who Pays the Bill?
+    { t: 15.90, sample: "whoosh_deep", pitch: 1.00, gain: 0.66, pan: 0.00 },
+    { t: 16.08, sample: "cinema_boom", pitch: 0.92, gain: 0.74, pan: 0.00 },
+    { t: 16.65, sample: "clock_ticking", pitch: 1.00, gain: 0.48, pan: 0.20, dur: 1.90 },
+    { t: 19.05, sample: "pop_clean", pitch: 1.04, gain: 0.72, pan: 0.35 },
+
+    // S3 (20.80-36.60): Real FRED MORTGAGE30US browser -> Interactive crimson 2.73% -> 7.21% chart
+    { t: 20.72, sample: "whoosh_deep", pitch: 1.02, gain: 0.64, pan: 0.00 },
+    { t: 21.10, sample: "keyboard", pitch: 1.02, gain: 0.66, pan: -0.10, dur: 1.05 },
+    { t: 21.85, sample: "ui_click", pitch: 1.04, gain: 0.85, pan: -0.25 },
+    { t: 22.90, sample: "ui_click", pitch: 1.14, gain: 0.85, pan: 0.35 },
+    { t: 24.38, sample: "swish", pitch: 1.00, gain: 0.65, pan: 0.00 },
+    { t: 27.10, sample: "pop_clean", pitch: 0.98, gain: 0.72, pan: -0.35 },
+    { t: 29.80, sample: "tension_riser", pitch: 1.00, gain: 0.56, pan: 0.15, dur: 1.80 },
+    { t: 31.60, sample: "cinema_boom", pitch: 1.02, gain: 0.72, pan: 0.25 },
+    { t: 32.45, sample: "bubble_pop", pitch: 1.06, gain: 0.68, pan: 0.45 },
+    { t: 33.20, sample: "swish", pitch: 1.08, gain: 0.62, pan: 0.35 },
+    { t: 33.65, sample: "bell_ding", pitch: 1.00, gain: 0.58, pan: 0.40 },
+
+    // S4 (36.60-74.15): HMW Cutting Mat Loan Sheet -> Ghost Clutter -> +$1,089/MO & Split-Flap +$392K
+    { t: 36.60, sample: "whoosh_light", pitch: 0.96, gain: 0.58, pan: 0.00 },
+    { t: 36.95, sample: "paper_rustle", pitch: 1.00, gain: 0.82, pan: 0.00, dur: 1.15 },
+    { t: 40.80, sample: "paper_swipe", pitch: 1.02, gain: 0.80, pan: 0.00 },
+    { t: 45.20, sample: "swish", pitch: 1.04, gain: 0.62, pan: -0.10 },
+    { t: 46.20, sample: "ui_click", pitch: 1.04, gain: 0.82, pan: -0.10 },
+    { t: 50.45, sample: "swish", pitch: 1.12, gain: 0.60, pan: 0.25 },
+    { t: 57.90, sample: "swish", pitch: 0.94, gain: 0.64, pan: -0.10 },
+    { t: 59.10, sample: "glass_crack", pitch: 1.02, gain: 0.58, pan: 0.20, dur: 0.55 },
+    { t: 64.10, sample: "whoosh_light", pitch: 1.00, gain: 0.58, pan: -0.25 },
+    { t: 64.80, sample: "anvil_drop", pitch: 0.98, gain: 0.82, pan: -0.25 },
+    { t: 67.45, sample: "money_counter", pitch: 1.00, gain: 0.60, pan: 0.28, dur: 2.25 },
+    { t: 69.80, sample: "money_counter", pitch: 1.08, gain: 0.56, pan: 0.28, dur: 1.30 },
+    { t: 71.15, sample: "bell_ding", pitch: 1.00, gain: 0.64, pan: 0.28 },
+    { t: 71.40, sample: "wood_knock", pitch: 0.96, gain: 0.64, pan: 0.00, dur: 0.28 },
+
+    // S5 (74.15-101.20): Real FRED TERMCBCCALLNS -> Crimson cc_apr -> Obsidian Ticker B-Roll + Molten 21.19% & $1.105T
+    { t: 74.15, sample: "whoosh_light", pitch: 1.00, gain: 0.58, pan: 0.00 },
+    { t: 75.20, sample: "keyboard", pitch: 1.00, gain: 0.66, pan: -0.10, dur: 1.05 },
+    { t: 76.40, sample: "ui_click", pitch: 1.02, gain: 0.85, pan: -0.25 },
+    { t: 78.20, sample: "ui_click", pitch: 1.12, gain: 0.85, pan: 0.35 },
+    { t: 80.15, sample: "swish", pitch: 0.98, gain: 0.65, pan: 0.00 },
+    { t: 81.20, sample: "heavy_lever", pitch: 1.06, gain: 0.58, pan: 0.42, dur: 0.70 },
+    { t: 88.20, sample: "pop_clean", pitch: 0.96, gain: 0.70, pan: -0.25 },
+    { t: 91.80, sample: "whoosh_deep", pitch: 0.98, gain: 0.68, pan: 0.00 },
+    { t: 92.20, sample: "tension_riser", pitch: 0.98, gain: 0.58, pan: -0.30, dur: 2.40 },
+    { t: 95.20, sample: "cinema_boom", pitch: 1.04, gain: 0.70, pan: -0.30 },
+    { t: 96.25, sample: "tension_riser", pitch: 1.06, gain: 0.58, pan: 0.30, dur: 2.40 },
+    { t: 99.40, sample: "cinema_boom", pitch: 0.96, gain: 0.76, pan: 0.30 },
+
+    // S6 (101.20-115.20): Dave's Credit-Card Bonfire -> ~$234 BILLION/YR Drain + 2.83% Delinquency
+    { t: 101.12, sample: "whoosh_deep", pitch: 1.02, gain: 0.64, pan: 0.00 },
+    { t: 101.70, sample: "pop_clean", pitch: 0.96, gain: 0.68, pan: -0.40 },
+    { t: 103.15, sample: "ui_click", pitch: 1.04, gain: 0.82, pan: -0.35 },
+    { t: 104.35, sample: "swish", pitch: 1.04, gain: 0.64, pan: 0.00 },
+    { t: 106.40, sample: "cinema_boom", pitch: 0.96, gain: 0.78, pan: 0.20 },
+    { t: 106.65, sample: "money_counter", pitch: 1.02, gain: 0.58, pan: 0.20, dur: 2.00 },
+    { t: 109.20, sample: "cash_chime", pitch: 0.96, gain: 0.66, pan: -0.25 },
+    { t: 111.50, sample: "apple_pay", pitch: 0.94, gain: 0.68, pan: 0.20 },
+    { t: 112.40, sample: "bell_ding", pitch: 1.02, gain: 0.60, pan: 0.42 },
+
+    // S7 (115.20-130.00): Rate-Lock Wall Comedy Skit — 2.7% Padlock vs Dave slamming 7.21% Brick Wall
+    { t: 115.20, sample: "whoosh_light", pitch: 1.00, gain: 0.56, pan: 0.00 },
+    { t: 115.85, sample: "pop_clean", pitch: 1.04, gain: 0.70, pan: -0.40 },
+    { t: 118.40, sample: "heavy_lever", pitch: 1.12, gain: 0.62, pan: -0.35, dur: 0.65 },
+    { t: 119.10, sample: "bell_ding", pitch: 1.08, gain: 0.58, pan: -0.35 },
+    { t: 122.40, sample: "whoosh_light", pitch: 0.92, gain: 0.60, pan: 0.40 },
+    { t: 124.25, sample: "anvil_drop", pitch: 1.00, gain: 0.86, pan: 0.35 },
+    { t: 124.30, sample: "wood_knock", pitch: 1.05, gain: 0.74, pan: 0.35, dur: 0.30 },
+    { t: 125.10, sample: "crickets", pitch: 1.00, gain: 0.56, pan: 0.25, dur: 2.45 },
+    { t: 128.15, sample: "cinema_boom", pitch: 0.92, gain: 0.76, pan: 0.00 }
+  ];
+
+  const SLASH_MARKS = [15.92, 20.74, 91.80, 101.14];
+  const slashWipe = createCrimsonSlashWipe(document.getElementById("slash-svg"));
+
+  /* =========================================================================
+     PRELOAD REAL VIDEO B-ROLL PLAYER (Wall Street Ticker @ 12fps)
+     ========================================================================= */
+  const brollTicker = createBrollPlayer(document.getElementById("s5-broll-cv"), {
+    dir: "assets/frames/ticker_broll", count: 78, fps: 12
+  });
+
+  /* =========================================================================
+     S1 (0.00 -> 15.95): Textbook Thermostat vs. Basement Freeze / Penthouse Fireplace
+     Pure #FFFFFF Editorial Canvas — Zero PowerPoint Boxes
+     ========================================================================= */
+  const s1Svg = document.getElementById("s1-svg");
+  createEditorialBackdrop(s1Svg, "03 · the rate-hike illusion", "THEORY VS. REALITY");
+  txt("What Textbooks Say vs. What Actually Happens", {
+    x: 960, y: 152, "text-anchor": "middle", "font-size": 46, "font-weight": 800,
+    fill: "#111215", class: "ui", "data-qc": "1"
+  }, s1Svg);
+
+  // Left Editorial Plate: Economics Textbook Thermostat
+  const s1Left = el("g", { transform: "translate(465, 560)" }, s1Svg);
+  el("line", { x1: -320, y1: -350, x2: 320, y2: -350, stroke: "#1d6fb8", "stroke-width": 4 }, s1Left);
+  txt("ECONOMICS TEXTBOOK", { x: 0, y: -308, "text-anchor": "middle", "font-size": 25, "font-weight": 800, fill: "#1d6fb8", "letter-spacing": 1.6, class: "ui", "data-qc": "1" }, s1Left);
+  txt("“Smoothly cools the whole living room”", { x: 0, y: -266, "text-anchor": "middle", "font-size": 24, "font-style": "italic", fill: "#57534e", class: "editorial", "data-qc": "1" }, s1Left);
+
+  // Precision Brushed-Steel Thermostat Dial
+  el("circle", { cx: 0, cy: -18, r: 176, fill: "#f8fafc", stroke: "#cbd5e1", "stroke-width": 3, filter: "drop-shadow(0 16px 32px rgba(15,23,42,0.10))" }, s1Left);
+  el("circle", { cx: 0, cy: -18, r: 150, fill: "#ffffff", stroke: "#18191d", "stroke-width": 6 }, s1Left);
+  el("circle", { cx: 0, cy: -18, r: 118, fill: "#eff6ff", stroke: "#93c5fd", "stroke-width": 3 }, s1Left);
+  for (let i = 0; i < 13; i++) {
+    const a = (-150 + i * 25) * Math.PI / 180;
+    const x1 = Math.cos(a) * 124, y1 = -18 + Math.sin(a) * 124;
+    const x2 = Math.cos(a) * 140, y2 = -18 + Math.sin(a) * 140;
+    el("line", { x1: x1.toFixed(1), y1: y1.toFixed(1), x2: x2.toFixed(1), y2: y2.toFixed(1), stroke: i < 5 ? "#1d6fb8" : "#94a3b8", "stroke-width": 3.5, "stroke-linecap": "round" }, s1Left);
+  }
+  const s1CoolArc = el("circle", {
+    cx: 0, cy: -18, r: 118, fill: "none", stroke: "#1d6fb8", "stroke-width": 8,
+    "stroke-dasharray": "741", "stroke-dashoffset": "741", transform: "rotate(120 0 -18)"
+  }, s1Left);
+  const s1Needle = el("line", { x1: 0, y1: -18, x2: 64, y2: -86, stroke: "#b91c1c", "stroke-width": 8, "stroke-linecap": "round" }, s1Left);
+  el("circle", { cx: 0, cy: -18, r: 14, fill: "#18191d" }, s1Left);
+  const s1TempTxt = txt("74°F", { x: 0, y: 222, "text-anchor": "middle", "font-size": 58, "font-weight": 900, fill: "#1d6fb8", class: "mono", "data-qc": "1" }, s1Left);
+  txt("Uniform −6°F across every household", { x: 0, y: 274, "text-anchor": "middle", "font-size": 21, "font-weight": 600, fill: "#64748b", class: "ui" }, s1Left);
+
+  // Center VS Divider
+  const s1Vs = el("g", { transform: "translate(855, 560) scale(0)" }, s1Svg);
+  el("line", { x1: 0, y1: -340, x2: 0, y2: 340, stroke: "#cbd5e1", "stroke-width": 2.5, "stroke-dasharray": "10 10" }, s1Vs);
+  el("circle", { cx: 0, cy: -20, r: 34, fill: "#111215" }, s1Vs);
+  txt("VS", { x: 0, y: -10, "text-anchor": "middle", "font-size": 24, "font-weight": 900, fill: "#ffffff", class: "ui" }, s1Vs);
+
+  // Right Editorial Plate: Two-Story Architectural Cutaway (Penthouse Fireplace + Basement Freeze)
+  const s1Right = el("g", { transform: "translate(1255, 560)", opacity: 0 }, s1Svg);
+  el("line", { x1: -335, y1: -350, x2: 335, y2: -350, stroke: "#b91c1c", "stroke-width": 4 }, s1Right);
+  txt("IN REALITY", { x: 0, y: -308, "text-anchor": "middle", "font-size": 25, "font-weight": 800, fill: "#b91c1c", "letter-spacing": 1.6, class: "ui", "data-qc": "1" }, s1Right);
+  txt("Two completely different temperatures", { x: 0, y: -266, "text-anchor": "middle", "font-size": 24, "font-style": "italic", fill: "#57534e", class: "editorial", "data-qc": "1" }, s1Right);
+
+  // Architectural building frame (2 cutaway stories)
+  // Upper story: Penthouse Fireplace
+  el("rect", { x: -320, y: -230, width: 640, height: 270, rx: 6, fill: "#fff7ed", stroke: "#18191d", "stroke-width": 5 }, s1Right);
+  el("rect", { x: -320, y: -230, width: 640, height: 42, fill: "#c2410c" }, s1Right);
+  txt("THE PENTHOUSE · FIREPLACE CRANKED UP", { x: -296, y: -202, "font-size": 19, "font-weight": 800, fill: "#ffffff", "letter-spacing": 1.2, class: "ui", "data-qc": "1" }, s1Right);
+  txt("82°F", { x: 296, y: -202, "text-anchor": "end", "font-size": 20, "font-weight": 900, fill: "#fef08a", class: "mono" }, s1Right);
+
+  // Fireplace masonry + animated flames
+  el("rect", { x: -278, y: -124, width: 144, height: 164, rx: 4, fill: "#9a3412", stroke: "#18191d", "stroke-width": 4.5 }, s1Right);
+  el("rect", { x: -292, y: -138, width: 172, height: 18, rx: 3, fill: "#7c2d12", stroke: "#18191d", "stroke-width": 4 }, s1Right);
+  el("path", { d: "M -248 40 Q -248 -68 -206 -68 Q -164 -68 -164 40 Z", fill: "#1c1917", stroke: "#18191d", "stroke-width": 4 }, s1Right);
+  const s1FlameOut = el("path", { d: "M -230 34 Q -206 -58 -182 34 Q -206 4 -230 34 Z", fill: "#f97316" }, s1Right);
+  const s1FlameIn = el("path", { d: "M -218 34 Q -206 -26 -194 34 Z", fill: "#fde047" }, s1Right);
+
+  // Richard enjoying the penthouse warmth + fluttering dollar bills!
+  const s1RichWrap = el("g", { transform: "translate(55, -86)" }, s1Right);
+  const s1Rich = createCastCharacter(s1RichWrap, { role: "richard", scale: 0.26 });
+  const s1PentBills = [
+    buildDollarBill(195, -96, -12, 0.72),
+    buildDollarBill(230, -32, 10, 0.72),
+    buildDollarBill(-70, -108, 14, 0.64)
+  ];
+  s1PentBills.forEach(b => s1Right.appendChild(b));
+
+  // Lower story: Basement Heating Turned Off
+  el("rect", { x: -320, y: 66, width: 640, height: 274, rx: 6, fill: "#eff6ff", stroke: "#18191d", "stroke-width": 5 }, s1Right);
+  el("rect", { x: -320, y: 66, width: 640, height: 42, fill: "#1e3a8a" }, s1Right);
+  txt("THE BASEMENT · HEATING TURNED OFF", { x: -296, y: 94, "font-size": 19, "font-weight": 800, fill: "#ffffff", "letter-spacing": 1.2, class: "ui", "data-qc": "1" }, s1Right);
+  txt("38°F", { x: 296, y: 94, "text-anchor": "end", "font-size": 20, "font-weight": 900, fill: "#bfdbfe", class: "mono" }, s1Right);
+
+  // Shut-off radiator + crimson OFF tag
+  el("rect", { x: -282, y: 215, width: 118, height: 112, rx: 6, fill: "#cbd5e1", stroke: "#18191d", "stroke-width": 4 }, s1Right);
+  for (let rx = -264; rx <= -180; rx += 21) {
+    el("line", { x1: rx, y1: 224, x2: rx, y2: 318, stroke: "#64748b", "stroke-width": 4.5, "stroke-linecap": "round" }, s1Right);
+  }
+  const s1OffTag = el("g", { transform: "translate(-223, 180) rotate(-6) scale(0)" }, s1Right);
+  el("rect", { x: -48, y: -20, width: 96, height: 40, rx: 6, fill: "#b91c1c", stroke: "#18191d", "stroke-width": 3.5 }, s1OffTag);
+  txt("OFF", { x: 0, y: 8, "text-anchor": "middle", "font-size": 22, "font-weight": 900, fill: "#ffffff", class: "ui" }, s1OffTag);
+
+  // Shivering Dave in basement + crisp snowflakes
+  const s1DaveWrap = el("g", { transform: "translate(15, 214)" }, s1Right);
+  const s1Dave = createCastCharacter(s1DaveWrap, { role: "dave", scale: 0.26 });
+  const s1FrostG = el("g", { opacity: 0 }, s1Right);
+  for (const [fx, fy] of [[-118, 166], [-95, 286], [156, 174], [244, 245]]) {
+    el("path", { d: `M ${fx-15} ${fy} L ${fx+15} ${fy} M ${fx} ${fy-15} L ${fx} ${fy+15} M ${fx-10} ${fy-10} L ${fx+10} ${fy+10} M ${fx+10} ${fy-10} L ${fx-10} ${fy+10}`, stroke: "#2563eb", "stroke-width": 3.5, "stroke-linecap": "round" }, s1FrostG);
+  }
+  txt("BRRR...", { x: 165, y: 282, "text-anchor": "middle", "font-size": 30, fill: "#1d4ed8", class: "hand" }, s1FrostG);
+
+  // Host observing cleanly on right margin
+  const s1HostWrap = el("g", { transform: "translate(1755, 650)" }, s1Svg);
+  const s1Host = createCastCharacter(s1HostWrap, { role: "host", scale: 0.48, pointer: "left" });
+
+  /* =========================================================================
+     S2 (15.95 -> 20.80): Obsidian Chapter Divider Over Real NYSE Wall Street Photo
+     ========================================================================= */
+  const s2Photo = document.getElementById("s2-photo");
+  const s2Svg = document.getElementById("s2-svg");
+  const s2Content = el("g", {}, s2Svg);
+  txt("03", { x: 210, y: 395, "font-size": 94, "font-weight": 900, fill: "#dc2626", class: "ui", "data-qc": "1" }, s2Content);
+  txt("Who Pays the Bill?", { x: 210, y: 505, "font-size": 84, "font-weight": 800, fill: "#ffffff", class: "ui", "data-qc": "1" }, s2Content);
+  txt("01   30-Year Fixed Mortgage  →  2.73% to 7.21%", { x: 214, y: 608, "font-size": 30, "font-weight": 600, fill: "#e2e8f0", class: "ui", "data-qc": "1" }, s2Content);
+  txt("02   Floating Credit Card APR  →  14.51% to 21.19%", { x: 214, y: 666, "font-size": 30, "font-weight": 600, fill: "#e2e8f0", class: "ui", "data-qc": "1" }, s2Content);
+
+  const s2RingG = el("g", { transform: "translate(1475, 520)" }, s2Content);
+  el("circle", { cx: 0, cy: 0, r: 178, fill: "rgba(15,16,19,0.58)", stroke: "rgba(255,255,255,0.14)", "stroke-width": 12 }, s2RingG);
+  const s2Arc = el("circle", { cx: 0, cy: 0, r: 178, fill: "none", stroke: "#dc2626", "stroke-width": 12, "stroke-dasharray": "1118", "stroke-dashoffset": "1118", transform: "rotate(-90)" }, s2RingG);
+  txt("CHANNEL 1", { x: 0, y: -38, "text-anchor": "middle", "font-size": 21, "font-weight": 800, fill: "#94a3b8", "letter-spacing": 3, class: "ui" }, s2RingG);
+  const s2RingVal = txt("DEBT", { x: 0, y: 28, "text-anchor": "middle", "font-size": 68, "font-weight": 900, fill: "#ffffff", class: "ui" }, s2RingG);
+  const s2RingSub = txt("THE BOTTOM 50%", { x: 0, y: 74, "text-anchor": "middle", "font-size": 19, "font-weight": 700, fill: "#fecaca", "letter-spacing": 1.6, class: "ui" }, s2RingG);
+
+  /* =========================================================================
+     S3 (20.80 -> 36.60): Real FRED MORTGAGE30US Proof -> Interactive Crimson Chart
+     ========================================================================= */
+  createEditorialBackdrop(document.getElementById("s3-bg-svg"), "03 · channel 1: housing squeeze", "FRED: MORTGAGE30US");
+  const s3DocWrap = document.getElementById("s3-doc-wrap");
+  const s3Doc = document.getElementById("s3-doc");
+  const s3DocInner = document.getElementById("s3-doc-inner");
+  const s3DocHl1 = document.getElementById("s3-doc-hl1");
+  const s3DocHl2 = document.getElementById("s3-doc-hl2");
+
+  const s3Svg = document.getElementById("s3-svg");
+  const s3PhaseB = el("g", { opacity: 0 }, s3Svg);
+  const s3Shake = el("g", {}, s3PhaseB);
+
+  const s3Chart = createCrimsonFredChart(s3Shake, {
+    x: 155, y: 225, w: 1190, h: 630,
+    title: "U.S. 30-Year Fixed Mortgage Rate (2020–Dec 2026)",
+    subtitle: "Freddie Mac Primary Mortgage Market Survey — Nearly +4.5 Percentage Points Higher",
+    source: "Source: Freddie Mac / Federal Reserve Bank of St. Louis (FRED: MORTGAGE30US)",
+    data: FD.mortgage30, color: "#b91c1c", fillTop: "rgba(185,28,28,0.20)",
+    yMin: 2.0, yMax: 8.5, yTicks: [2, 3, 4, 5, 6, 7, 8],
+    xLabels: [
+      { idxFrac: 0.000, text: "2020" }, { idxFrac: 0.155, text: "2021" },
+      { idxFrac: 0.298, text: "2022" }, { idxFrac: 0.440, text: "2023" },
+      { idxFrac: 0.583, text: "2024" }, { idxFrac: 0.726, text: "2025" },
+      { idxFrac: 0.869, text: "2026" }, { idxFrac: 1.000, text: "Dec '26" }
+    ],
+    idPrefix: "s3m30"
+  });
+
+  // 2.73% callout locked cleanly ABOVE Jan 2021 trough (pts[13])
+  const pt273 = s3Chart.pts[13];
+  const s3LowG = el("g", { transform: `translate(${(pt273[0] + 10).toFixed(1)}, ${(pt273[1] - 155).toFixed(1)}) scale(0)` }, s3Chart.cam);
+  el("line", { x1: -10, y1: 30, x2: -10, y2: 148, stroke: "#15803d", "stroke-width": 3.5, "stroke-dasharray": "5 4" }, s3LowG);
+  el("rect", { x: -135, y: -30, width: 270, height: 60, rx: 8, fill: "#dcfce7", stroke: "#15803d", "stroke-width": 4 }, s3LowG);
+  txt("2.73% · JAN 2021", { x: 0, y: 9, "text-anchor": "middle", "font-size": 25, "font-weight": 800, fill: "#14532d", class: "ui", "data-qc": "1" }, s3LowG);
+
+  // 7.21% callout locked cleanly above Dec 2026 endpoint
+  const pt721 = s3Chart.endPt;
+  const s3HiG = el("g", { transform: `translate(${(pt721[0] - 92).toFixed(1)}, ${(pt721[1] - 78).toFixed(1)}) scale(0)` }, s3Chart.cam);
+  el("line", { x1: 92, y1: 32, x2: 92, y2: 72, stroke: "#b91c1c", "stroke-width": 4, "stroke-dasharray": "5 4" }, s3HiG);
+  el("rect", { x: -145, y: -34, width: 290, height: 68, rx: 8, fill: "#b91c1c", stroke: "#0d0d0d", "stroke-width": 4 }, s3HiG);
+  txt("7.21% · DEC 2026", { x: 0, y: 10, "text-anchor": "middle", "font-size": 27, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s3HiG);
+
+  // Right-side vertical delta bracket + "+4.48 PTS" crimson badge
+  const yLow = s3Chart.mapY(2.73);
+  const yHi = s3Chart.mapY(7.21);
+  const yMid = (yLow + yHi) * 0.5;
+  const s3GapG = el("g", { opacity: 0 }, s3Chart.cam);
+  el("line", { x1: 1418, y1: yLow, x2: 1418, y2: yHi, stroke: "#b91c1c", "stroke-width": 7, "stroke-linecap": "round" }, s3GapG);
+  el("path", { d: `M 1400 ${(yHi + 22).toFixed(1)} L 1418 ${yHi.toFixed(1)} L 1436 ${(yHi + 22).toFixed(1)}`, fill: "none", stroke: "#b91c1c", "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round" }, s3GapG);
+  el("line", { x1: 1396, y1: yLow, x2: 1440, y2: yLow, stroke: "#15803d", "stroke-width": 4 }, s3GapG);
+  el("rect", { x: 1455, y: yMid - 54, width: 325, height: 108, rx: 10, fill: "#b91c1c", stroke: "#0d0d0d", "stroke-width": 4.5, filter: "drop-shadow(0 12px 24px rgba(185,28,28,0.22))" }, s3GapG);
+  txt("+4.48 PTS", { x: 1617, y: yMid - 4, "text-anchor": "middle", "font-size": 44, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s3GapG);
+  txt("NEARLY +4.5% JUMP", { x: 1617, y: yMid + 32, "text-anchor": "middle", "font-size": 20, "font-weight": 800, fill: "#fecaca", "letter-spacing": 1.2, class: "ui" }, s3GapG);
+
+  // Shocked Dave peering up at the 7.21% cliff on lower-right
+  const s3DaveWrap = el("g", { transform: "translate(1625, 1180)" }, s3Shake);
+  const s3Dave = createCastCharacter(s3DaveWrap, { role: "dave", scale: 0.44 });
+
+  /* =========================================================================
+     S4 (36.60 -> 74.15): HMW Cutting Mat + Ghosted Bank Loan Sheet + +$1,089/MO & +$392K Odometer
+     ========================================================================= */
+  const s4Sheet = document.getElementById("s4-sheet");
+  const s4Scroll = document.getElementById("s4-scroll");
+  const s4GhostRows = Array.from(document.querySelectorAll("#s4 tr.row-ghost"));
+  const s4B1 = document.getElementById("s4-b1");
+  const s4B2 = document.getElementById("s4-b2");
+  const s4Hl1 = document.getElementById("s4-hl1");
+  const s4Hl2 = document.getElementById("s4-hl2");
+  const s4Svg = document.getElementById("s4-svg");
+  addDeskProps(s4Svg);
+
+  const s4Lower = el("g", { opacity: 0 }, s4Svg);
+  const s4Shake = el("g", {}, s4Lower);
+
+  // Left sleek matte-obsidian ledger card: +$1,089 / MO breakdown (x=255..895, y=590..940)
+  const s4MathCard = el("g", { transform: "translate(575, 765)" }, s4Shake);
+  el("rect", {
+    x: -320, y: -175, width: 640, height: 350, rx: 14,
+    fill: "#14161a", stroke: "#0b0c0e", "stroke-width": 5,
+    filter: "drop-shadow(0 18px 34px rgba(0,0,0,0.38))"
+  }, s4MathCard);
+  el("rect", { x: -320, y: -175, width: 640, height: 8, rx: 2, fill: "#dc2626" }, s4MathCard);
+  txt("MONTHLY PAYMENT JUMP ($400K LOAN)", { x: 0, y: -124, "text-anchor": "middle", "font-size": 21, "font-weight": 800, fill: "#94a3b8", "letter-spacing": 1.6, class: "ui", "data-qc": "1" }, s4MathCard);
+  const s4EqTxt = txt("$2,718 / mo   −   $1,629 / mo", { x: 0, y: -62, "text-anchor": "middle", "font-size": 33, "font-weight": 700, fill: "#e2e8f0", class: "mono", opacity: 0, "data-qc": "1" }, s4MathCard);
+  const s4Rule = el("line", { x1: -245, y1: -30, x2: -245, y2: -30, stroke: "#dc2626", "stroke-width": 4, "stroke-linecap": "round" }, s4MathCard);
+  const s4MoHero = el("g", { transform: "translate(0, 52) scale(0)" }, s4MathCard);
+  txt("+$1,089 / MO", { x: 0, y: 12, "text-anchor": "middle", "font-size": 76, "font-weight": 900, fill: "#ef4444", class: "ui", "data-qc": "1" }, s4MoHero);
+  const s4MoSub = txt("EVERY SINGLE MONTH · +66.9% HIGHER", { x: 0, y: 132, "text-anchor": "middle", "font-size": 21, "font-weight": 800, fill: "#f5e042", "letter-spacing": 1.4, class: "ui", opacity: 0, "data-qc": "1" }, s4MathCard);
+
+  // Right side: Mechanical Split-Flap Odometer ticking up to +$392K! (clean 52px gap from coffee mug!)
+  const s4OdoWrap = el("g", { transform: "translate(1285, 705) scale(0.84) translate(-1285, -705)", opacity: 0 }, s4Shake);
+  const s4Odo = createSplitFlapOdometer(s4OdoWrap, { cx: 1285, cy: 705, chars: 6, suffix: "30-YR EXTRA INTEREST" });
+  s4Odo.setText("+$000K");
+
+  // Full-width gold-on-obsidian punchline stamp directly under odometer (x=975..1595, clean 52px margin from mug!)
+  const s4RoofStamp = el("g", { transform: "translate(1285, 910) scale(0)" }, s4Shake);
+  el("rect", { x: -310, y: -32, width: 620, height: 64, rx: 10, fill: "#14161a", stroke: "#f5e042", "stroke-width": 4, filter: "drop-shadow(0 12px 24px rgba(0,0,0,0.34))" }, s4RoofStamp);
+  txt("EXTRA FOR THE EXACT SAME HOUSE", { x: 0, y: 10, "text-anchor": "middle", "font-size": 26, "font-weight": 900, fill: "#f5e042", "letter-spacing": 1.4, class: "ui", "data-qc": "1" }, s4RoofStamp);
+
+  /* =========================================================================
+     S5 (74.15 -> 101.20): Real FRED TERMCBCCALLNS -> Crimson cc_apr -> Molten Liquid-Fill
+     ========================================================================= */
+  createEditorialBackdrop(document.getElementById("s5-bg-svg"), "03 · renting doesn't save you", "FRED: TERMCBCCALLNS");
+  const s5DocWrap = document.getElementById("s5-doc-wrap");
+  const s5Doc = document.getElementById("s5-doc");
+  const s5DocInner = document.getElementById("s5-doc-inner");
+  const s5DocHl1 = document.getElementById("s5-doc-hl1");
+  const s5DocHl2 = document.getElementById("s5-doc-hl2");
+  const s5BrollCv = document.getElementById("s5-broll-cv");
+  const s5Credit = document.getElementById("s5-credit");
+  const s5Svg = document.getElementById("s5-svg");
+
+  // Phase B: Interactive Crimson cc_apr Chart (2019 -> Aug 2026) + Floating Prime Rate Mechanism
+  const s5PhaseB = el("g", { opacity: 0 }, s5Svg);
+  const ccApr19 = FD.cc_apr.filter(d => d[0] >= "2019-01-01");
+  const s5Chart = createCrimsonFredChart(s5PhaseB, {
+    x: 155, y: 225, w: 1135, h: 630,
+    title: "Commercial Bank Credit Card Interest Rate (APR)",
+    subtitle: "Variable balances float automatically with the Fed's prime rate",
+    source: "Source: Federal Reserve Board G.19 / FRED (TERMCBCCALLNS)",
+    data: ccApr19, color: "#b91c1c", fillTop: "rgba(185,28,28,0.22)",
+    yMin: 12, yMax: 24, yTicks: [12, 14, 16, 18, 20, 22, 24],
+    xLabels: [
+      { idxFrac: 0.000, text: "2019" }, { idxFrac: 0.133, text: "2020" },
+      { idxFrac: 0.267, text: "2021" }, { idxFrac: 0.400, text: "2022" },
+      { idxFrac: 0.533, text: "2023" }, { idxFrac: 0.667, text: "2024" },
+      { idxFrac: 0.800, text: "2025" }, { idxFrac: 1.000, text: "Q3 '26" }
+    ],
+    idPrefix: "s5cc"
+  });
+
+  // 14.51% (Nov 2021 -> idx 11) callout
+  const pt1451 = s5Chart.pts[11];
+  const s5LowG = el("g", { transform: `translate(${pt1451[0].toFixed(1)}, ${(pt1451[1] + 74).toFixed(1)}) scale(0)` }, s5Chart.cam);
+  el("line", { x1: 0, y1: -72, x2: 0, y2: -32, stroke: "#475569", "stroke-width": 3.5 }, s5LowG);
+  el("rect", { x: -125, y: -30, width: 250, height: 60, rx: 8, fill: "#f1f5f9", stroke: "#475569", "stroke-width": 3.5 }, s5LowG);
+  txt("14.51% · 2021", { x: 0, y: 9, "text-anchor": "middle", "font-size": 25, "font-weight": 800, fill: "#1e293b", class: "ui", "data-qc": "1" }, s5LowG);
+
+  // 21.19% endpoint badge
+  const pt2119 = s5Chart.endPt;
+  const s5HiG = el("g", { transform: `translate(${(pt2119[0] - 115).toFixed(1)}, ${(pt2119[1] - 78).toFixed(1)}) scale(0)` }, s5Chart.cam);
+  el("rect", { x: -135, y: -32, width: 270, height: 64, rx: 8, fill: "#b91c1c", stroke: "#0d0d0d", "stroke-width": 4 }, s5HiG);
+  txt("21.19% · TODAY", { x: 0, y: 9, "text-anchor": "middle", "font-size": 26, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s5HiG);
+
+  // Right Column: Clean Editorial "FLOATING RATE CHAIN" Schematic (x=1375..1815, y=225..855)
+  const s5Chain = el("g", { transform: "translate(1595, 535)" }, s5PhaseB);
+  el("line", { x1: -200, y1: -305, x2: 200, y2: -305, stroke: "#18191d", "stroke-width": 3.5 }, s5Chain);
+  txt("WHY CARDS FLOAT", { x: 0, y: -268, "text-anchor": "middle", "font-size": 22, "font-weight": 800, fill: "#18191d", "letter-spacing": 1.6, class: "ui", "data-qc": "1" }, s5Chain);
+
+  const s5Step1 = el("g", { transform: "translate(0, -172)", opacity: 0 }, s5Chain);
+  el("rect", { x: -185, y: -48, width: 370, height: 96, rx: 8, fill: "#14161a" }, s5Step1);
+  txt("FED FUNDS RATE", { x: 0, y: -8, "text-anchor": "middle", "font-size": 20, "font-weight": 800, fill: "#94a3b8", "letter-spacing": 1.4, class: "ui" }, s5Step1);
+  txt("HIKED TO 4.25%", { x: 0, y: 28, "text-anchor": "middle", "font-size": 28, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s5Step1);
+
+  const s5Arr1 = el("path", { d: "M 0 -114 L 0 -58 M -14 -72 L 0 -58 L 14 -72", fill: "none", stroke: "#b91c1c", "stroke-width": 6, "stroke-linecap": "round", "stroke-linejoin": "round", opacity: 0 }, s5Chain);
+
+  const s5Step2 = el("g", { transform: "translate(0, 6)", opacity: 0 }, s5Chain);
+  el("rect", { x: -185, y: -48, width: 370, height: 96, rx: 8, fill: "#f8fafc", stroke: "#18191d", "stroke-width": 3.5 }, s5Step2);
+  txt("BANK PRIME RATE", { x: 0, y: -8, "text-anchor": "middle", "font-size": 20, "font-weight": 800, fill: "#64748b", "letter-spacing": 1.4, class: "ui" }, s5Step2);
+  txt("FED RATE + 3.00%", { x: 0, y: 28, "text-anchor": "middle", "font-size": 28, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1" }, s5Step2);
+
+  const s5Arr2 = el("path", { d: "M 0 64 L 0 120 M -14 106 L 0 120 L 14 106", fill: "none", stroke: "#b91c1c", "stroke-width": 6, "stroke-linecap": "round", "stroke-linejoin": "round", opacity: 0 }, s5Chain);
+
+  const s5Step3 = el("g", { transform: "translate(0, 192)", opacity: 0 }, s5Chain);
+  el("rect", { x: -185, y: -56, width: 370, height: 112, rx: 8, fill: "#b91c1c", stroke: "#0d0d0d", "stroke-width": 4 }, s5Step3);
+  txt("VARIABLE CARD APR", { x: 0, y: -12, "text-anchor": "middle", "font-size": 20, "font-weight": 800, fill: "#fecaca", "letter-spacing": 1.4, class: "ui" }, s5Step3);
+  txt("REPRICES IN 1 CYCLE", { x: 0, y: 28, "text-anchor": "middle", "font-size": 26, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s5Step3);
+
+  // Phase C: Obsidian Molten Liquid-Fill 21.19% & $1.105T over Real Moving Ticker B-Roll!
+  const s5PhaseC = el("g", { opacity: 0 }, s5Svg);
+  el("line", { x1: 96, y1: 108, x2: 1824, y2: 108, stroke: "rgba(255,255,255,0.18)", "stroke-width": 1.5 }, s5PhaseC);
+  txt("FEDERAL RESERVE G.19 CONSUMER CREDIT · RECORD REVOLVING SQUEEZE", {
+    x: 960, y: 84, "text-anchor": "middle", "font-size": 22, "font-weight": 700,
+    fill: "#cbd5e1", "letter-spacing": 2.6, class: "ui", "data-qc": "1"
+  }, s5PhaseC);
+  el("line", { x1: 960, y1: 205, x2: 960, y2: 880, stroke: "rgba(255,255,255,0.16)", "stroke-width": 2 }, s5PhaseC);
+  const s5Liq1 = createLiquidFillStat(s5PhaseC, {
+    cx: 485, cy: 590, label: "21.19%", sub: "AVERAGE CREDIT CARD APR · FED G.19",
+    fontSize: 210, fillCol: "#dc2626", idPrefix: "s5apr"
+  });
+  const s5Liq2 = createLiquidFillStat(s5PhaseC, {
+    cx: 1435, cy: 590, label: "$1.105T", sub: "REVOLVING CARD DEBT · ALL-TIME HIGH",
+    fontSize: 210, fillCol: "#e85d38", idPrefix: "s5debt"
+  });
+
+  /* =========================================================================
+     S6 (101.20 -> 115.20): Dave's Credit-Card Bonfire -> Zoom Out to ~$234 BILLION/YR
+     ========================================================================= */
+  const s6Svg = document.getElementById("s6-svg");
+  createEditorialBackdrop(s6Svg, "03 · the annual card drain", "HOUSEHOLD CASHFLOW SQUEEZE");
+  const s6Shake = el("g", {}, s6Svg);
+
+  txt("From One Household Balance to a $234 Billion National Drain", {
+    x: 960, y: 152, "text-anchor": "middle", "font-size": 44, "font-weight": 800,
+    fill: "#111215", class: "ui", "data-qc": "1"
+  }, s6Shake);
+
+  // LEFT PANEL (x=105..670): Dave's Credit-Card Bonfire Skit
+  const s6Left = el("g", { opacity: 0 }, s6Shake);
+  el("line", { x1: 105, y1: 208, x2: 675, y2: 208, stroke: "#b91c1c", "stroke-width": 4 }, s6Left);
+  txt("ONE TYPICAL HOUSEHOLD", { x: 105, y: 244, "font-size": 21, "font-weight": 800, fill: "#b91c1c", "letter-spacing": 1.6, class: "ui", "data-qc": "1" }, s6Left);
+
+  // Dave holding oversized crimson credit card
+  const s6DaveWrap = el("g", { transform: "translate(230, 445)" }, s6Left);
+  const s6Dave = createCastCharacter(s6DaveWrap, { role: "dave", scale: 0.50 });
+
+  // Oversized credit card in front of Dave
+  const s6Card = el("g", { transform: "translate(495, 360) rotate(-7)" }, s6Left);
+  el("rect", { x: -136, y: -84, width: 272, height: 168, rx: 14, fill: "#b91c1c", stroke: "#0d0d0d", "stroke-width": 5, filter: "drop-shadow(0 12px 20px rgba(185,28,28,0.22))" }, s6Card);
+  el("rect", { x: -136, y: -48, width: 272, height: 30, fill: "#18191d" }, s6Card);
+  el("rect", { x: -112, y: -4, width: 42, height: 30, rx: 5, fill: "#f5e042", stroke: "#0d0d0d", "stroke-width": 3 }, s6Card);
+  txt("$8,000 BAL", { x: 112, y: 18, "text-anchor": "end", "font-size": 25, "font-weight": 900, fill: "#ffffff", class: "mono", "data-qc": "1" }, s6Card);
+  txt("21.19% VARIABLE APR", { x: 0, y: 62, "text-anchor": "middle", "font-size": 17, "font-weight": 800, fill: "#fecaca", "letter-spacing": 1.2, class: "ui" }, s6Card);
+
+  // Bonfire of burning dollar bills right below the card (cx=495, cy=672)
+  const s6FireG = el("g", { transform: "translate(495, 672)" }, s6Left);
+  el("ellipse", { cx: 0, cy: 36, rx: 92, ry: 18, fill: "#e5e7eb" }, s6FireG);
+  // Crossed logs / scorched statement
+  el("rect", { x: -72, y: 14, width: 144, height: 22, rx: 6, fill: "#7c2d12", stroke: "#0d0d0d", "stroke-width": 4, transform: "rotate(-10)" }, s6FireG);
+  el("rect", { x: -72, y: 14, width: 144, height: 22, rx: 6, fill: "#92400e", stroke: "#0d0d0d", "stroke-width": 4, transform: "rotate(12)" }, s6FireG);
+  const s6FlameA = el("path", { d: "M -58 22 Q -68 -48 -18 -72 Q -4 -116 14 -68 Q 62 -46 54 22 Z", fill: "#ea580c", stroke: "#0d0d0d", "stroke-width": 4, "stroke-linejoin": "round" }, s6FireG);
+  const s6FlameB = el("path", { d: "M -32 22 Q -30 -32 0 -58 Q 32 -28 28 22 Z", fill: "#facc15" }, s6FireG);
+  const s6BurnBills = [0, 1, 2].map((i) => {
+    const b = buildDollarBill(-36 + i * 36, -55 - i * 24, -18 + i * 16, 0.58);
+    s6FireG.appendChild(b);
+    return { b, bx: -36 + i * 36, ph: i * 1.4 };
+  });
+
+  // Dave's annual interest-only cost readout
+  const s6DaveStat = el("g", { transform: "translate(390, 825)", opacity: 0 }, s6Left);
+  el("rect", { x: -285, y: -58, width: 570, height: 146, rx: 10, fill: "#fff1f2", stroke: "#b91c1c", "stroke-width": 3.5 }, s6DaveStat);
+  txt("$1,695 / YR", { x: 0, y: 2, "text-anchor": "middle", "font-size": 52, "font-weight": 900, fill: "#b91c1c", class: "ui", "data-qc": "1" }, s6DaveStat);
+  txt("JUST IN INTEREST — ZERO PRINCIPAL PAID", { x: 0, y: 44, "text-anchor": "middle", "font-size": 20, "font-weight": 800, fill: "#475569", "letter-spacing": 1.0, class: "ui", "data-qc": "1" }, s6DaveStat);
+
+  // CENTER ZOOM-OUT BRIDGE ARROW (x=695..810)
+  const s6Bridge = el("g", { opacity: 0 }, s6Shake);
+  el("path", { d: "M 700 540 L 792 540 M 772 518 L 798 540 L 772 562", fill: "none", stroke: "#18191d", "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round" }, s6Bridge);
+  txt("ZOOM OUT", { x: 748, y: 500, "text-anchor": "middle", "font-size": 17, "font-weight": 800, fill: "#64748b", "letter-spacing": 1.3, class: "ui" }, s6Bridge);
+  txt("U.S. TOTAL", { x: 748, y: 594, "text-anchor": "middle", "font-size": 17, "font-weight": 800, fill: "#b91c1c", "letter-spacing": 1.3, class: "ui" }, s6Bridge);
+
+  // RIGHT PANEL (x=835..1825): Macro Arithmetic + FRED cc_debt_b Sparkline + 2.83% Delinquency
+  const s6Right = el("g", {}, s6Shake);
+  el("line", { x1: 835, y1: 208, x2: 1825, y2: 208, stroke: "#18191d", "stroke-width": 4 }, s6Right);
+  txt("AGGREGATE U.S. REVOLVING INTEREST DRAIN", { x: 835, y: 244, "font-size": 21, "font-weight": 800, fill: "#18191d", "letter-spacing": 1.6, class: "ui", "data-qc": "1" }, s6Right);
+
+  const s6Eq = el("g", { transform: "translate(1330, 326) scale(0)" }, s6Right);
+  txt("$1.105 TRILLION   ×   21.19% APR", { x: 0, y: 0, "text-anchor": "middle", "font-size": 44, "font-weight": 800, fill: "#1e293b", class: "mono", "data-qc": "1" }, s6Eq);
+
+  const s6Hero = el("g", { transform: "translate(1330, 466) scale(0)" }, s6Right);
+  el("rect", { x: -495, y: -80, width: 990, height: 156, rx: 14, fill: "#14161a", stroke: "#dc2626", "stroke-width": 5, filter: "drop-shadow(0 18px 32px rgba(0,0,0,0.22))" }, s6Hero);
+  txt("~$234 BILLION / YR", { x: 0, y: 8, "text-anchor": "middle", "font-size": 76, "font-weight": 900, fill: "#ef4444", class: "ui", "data-qc": "1" }, s6Hero);
+  txt("DRAINING STRAIGHT OUT OF HOUSEHOLD PAYCHEQUES EVERY 12 MONTHS", { x: 0, y: 52, "text-anchor": "middle", "font-size": 20, "font-weight": 700, fill: "#e2e8f0", "letter-spacing": 1.2, class: "ui", "data-qc": "1" }, s6Hero);
+
+  // Mini FRED cc_debt_b sparkline (2020 -> Nov '26, $742B -> $1.105T)
+  const ccDebt20 = FD.cc_debt_b.filter(d => d[0] >= "2020-01-01");
+  const s6SparkG = el("g", { opacity: 0 }, s6Right);
+  const s6Spark = createCrimsonFredChart(s6SparkG, {
+    x: 895, y: 632, w: 545, h: 220,
+    subtitle: "Revolving Card Balances (FRED: CCLACBW027SBOG)",
+    source: "2020 ($849B) → Nov 2026 ($1.105T)",
+    data: ccDebt20, color: "#b91c1c", fillTop: "rgba(185,28,28,0.22)",
+    yMin: 700, yMax: 1180, yTicks: [800, 1000, 1150], yFmt: (v) => `$${v}B`,
+    xLabels: [
+      { idxFrac: 0.000, text: "2020" }, { idxFrac: 0.439, text: "2023" }, { idxFrac: 1.000, text: "Nov '26" }
+    ],
+    idPrefix: "s6debt"
+  });
+
+  // 2.83% Delinquency Alert Card right beside sparkline (x=1485..1825, y=628..865)
+  const s6Delinq = el("g", { transform: "translate(1655, 745) scale(0)" }, s6Right);
+  el("rect", { x: -168, y: -115, width: 336, height: 230, rx: 12, fill: "#fef3c7", stroke: "#d97706", "stroke-width": 4.5 }, s6Delinq);
+  txt("CARD DELINQUENCY", { x: 0, y: -64, "text-anchor": "middle", "font-size": 21, "font-weight": 800, fill: "#92400e", "letter-spacing": 1.3, class: "ui", "data-qc": "1" }, s6Delinq);
+  txt("2.83%", { x: 0, y: 22, "text-anchor": "middle", "font-size": 78, "font-weight": 900, fill: "#b45309", class: "ui", "data-qc": "1" }, s6Delinq);
+  txt("FRED: DRCCLACBS", { x: 0, y: 74, "text-anchor": "middle", "font-size": 19, "font-weight": 700, fill: "#78350f", class: "mono" }, s6Delinq);
+
+  /* =========================================================================
+     S7 (115.20 -> 130.00): The Rate-Lock Wall Comedy Skit
+     Cozy 2.7% Padlocked House (Left) vs. Dave + Towering 7.21% Brick Wall (Right)
+     ========================================================================= */
+  const s7Svg = document.getElementById("s7-svg");
+  createEditorialBackdrop(s7Svg, "03 · the rate-lock wall", "TWO AMERICAS · ONE HIKE");
+  const s7Shake = el("g", {}, s7Svg);
+
+  txt("The Two Americas Created by One Rate Hike", {
+    x: 960, y: 150, "text-anchor": "middle", "font-size": 46, "font-weight": 800,
+    fill: "#111215", class: "ui", "data-qc": "1"
+  }, s7Shake);
+
+  // Subtle vertical split hairline
+  el("line", { x1: 960, y1: 196, x2: 960, y2: 878, stroke: "#cbd5e1", "stroke-width": 3, "stroke-dasharray": "12 12" }, s7Shake);
+
+  // LEFT HALF: Cozy Pre-2022 Homeowners Behind a Golden 2.7% Fixed-Rate Padlock
+  const s7Left = el("g", { transform: "translate(490, 540) scale(0)" }, s7Shake);
+  txt("BOUGHT BEFORE 2022", { x: 0, y: -304, "text-anchor": "middle", "font-size": 28, "font-weight": 800, fill: "#15803d", "letter-spacing": 1.6, class: "ui", "data-qc": "1" }, s7Left);
+
+  // Soft warm glow halo behind house
+  el("circle", { cx: -20, cy: -10, r: 220, fill: "#fef9c3", opacity: 0.55 }, s7Left);
+  // Ground line
+  el("line", { x1: -335, y1: 215, x2: 335, y2: 215, stroke: "#94a3b8", "stroke-width": 4, "stroke-linecap": "round" }, s7Left);
+
+  // Cozy House illustration (chimney + roof + warm picture window with smiling couple!)
+  el("rect", { x: 64, y: -195, width: 42, height: 85, fill: "#9a3412", stroke: "#0d0d0d", "stroke-width": 5 }, s7Left);
+  const s7Puff = el("g", { opacity: 0.65 }, s7Left);
+  el("circle", { cx: 88, cy: -222, r: 16, fill: "#e2e8f0" }, s7Puff);
+  el("circle", { cx: 108, cy: -248, r: 21, fill: "#f1f5f9" }, s7Puff);
+  el("rect", { x: -205, y: -55, width: 340, height: 270, rx: 6, fill: "#f5efe6", stroke: "#0d0d0d", "stroke-width": 7 }, s7Left);
+  el("polygon", { points: "-245,-50 -35,-210 175,-50", fill: "#15803d", stroke: "#0d0d0d", "stroke-width": 7, "stroke-linejoin": "round" }, s7Left);
+  // Warm glowing window + smiling couple inside
+  el("rect", { x: -165, y: -15, width: 195, height: 128, rx: 8, fill: "#fef08a", stroke: "#0d0d0d", "stroke-width": 5 }, s7Left);
+  // Person 1 smiling inside window
+  el("circle", { cx: -108, cy: 48, r: 26, fill: "#fad6b6", stroke: "#0d0d0d", "stroke-width": 4 }, s7Left);
+  el("circle", { cx: -116, cy: 42, r: 3.5, fill: "#0d0d0d" }, s7Left);
+  el("circle", { cx: -100, cy: 42, r: 3.5, fill: "#0d0d0d" }, s7Left);
+  el("path", { d: "M -118 54 Q -108 66 -98 54", fill: "none", stroke: "#0d0d0d", "stroke-width": 3.5, "stroke-linecap": "round" }, s7Left);
+  // Person 2 smiling inside window
+  el("circle", { cx: -28, cy: 48, r: 26, fill: "#fad6b6", stroke: "#0d0d0d", "stroke-width": 4 }, s7Left);
+  el("circle", { cx: -36, cy: 42, r: 3.5, fill: "#0d0d0d" }, s7Left);
+  el("circle", { cx: -20, cy: 42, r: 3.5, fill: "#0d0d0d" }, s7Left);
+  el("path", { d: "M -38 54 Q -28 66 -18 54", fill: "none", stroke: "#0d0d0d", "stroke-width": 3.5, "stroke-linecap": "round" }, s7Left);
+  // Window mullion & warm door
+  el("line", { x1: -165, y1: 113, x2: 30, y2: 113, stroke: "#0d0d0d", "stroke-width": 5 }, s7Left);
+  el("rect", { x: 52, y: 82, width: 64, height: 133, rx: 4, fill: "#92400e", stroke: "#0d0d0d", "stroke-width": 5 }, s7Left);
+  el("circle", { cx: 102, cy: 152, r: 5, fill: "#facc15" }, s7Left);
+
+  // Gleaming Golden Brass Padlock (2.7% FIXED) guarding doorstep!
+  const s7Lock = el("g", { transform: "translate(198, 118) scale(0)" }, s7Left);
+  el("path", { d: "M -46 -32 L -46 -78 A 46 46 0 0 1 46 -78 L 46 -32", fill: "none", stroke: "#ca8a04", "stroke-width": 18, "stroke-linecap": "round" }, s7Lock);
+  el("path", { d: "M -46 -32 L -46 -78 A 46 46 0 0 1 46 -78 L 46 -32", fill: "none", stroke: "#0d0d0d", "stroke-width": 4.5, "stroke-linecap": "round" }, s7Lock);
+  el("rect", { x: -74, y: -36, width: 148, height: 122, rx: 14, fill: "#facc15", stroke: "#0d0d0d", "stroke-width": 6, filter: "drop-shadow(0 12px 22px rgba(202,138,4,0.28))" }, s7Lock);
+  txt("2.7%", { x: 0, y: 20, "text-anchor": "middle", "font-size": 48, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1" }, s7Lock);
+  txt("LOCKED IN", { x: 0, y: 58, "text-anchor": "middle", "font-size": 20, "font-weight": 900, fill: "#713f12", "letter-spacing": 1.2, class: "ui" }, s7Lock);
+
+  txt("Safely shielded behind a 2.7% fixed-rate padlock", {
+    x: 0, y: 282, "text-anchor": "middle", "font-size": 25, "font-weight": 600, fill: "#475569", class: "ui", "data-qc": "1"
+  }, s7Left);
+
+  // RIGHT HALF: Dave vs. Towering Crimson 7.21% Brick Wall
+  const s7Right = el("g", { opacity: 0 }, s7Shake);
+  txt("YOUNGER & LOWER-INCOME BUYERS", {
+    x: 1420, y: 236, "text-anchor": "middle", "font-size": 28, "font-weight": 800,
+    fill: "#b91c1c", "letter-spacing": 1.4, class: "ui", "data-qc": "1"
+  }, s7Right);
+  el("line", { x1: 1030, y1: 755, x2: 1810, y2: 755, stroke: "#94a3b8", "stroke-width": 4, "stroke-linecap": "round" }, s7Right);
+
+  // Towering Crimson Masonry Brick Wall (x=1505..1765, y=285..755)
+  const s7Wall = el("g", { transform: "translate(1505, 285)" }, s7Right);
+  el("rect", { x: 0, y: 0, width: 256, height: 470, rx: 6, fill: "#b91c1c", stroke: "#0d0d0d", "stroke-width": 7, filter: "drop-shadow(0 16px 28px rgba(0,0,0,0.18))" }, s7Wall);
+  for (let row = 0; row < 10; row++) {
+    const ry = row * 47;
+    el("line", { x1: 0, y1: ry, x2: 256, y2: ry, stroke: "rgba(254,202,202,0.55)", "stroke-width": 3 }, s7Wall);
+    const off = (row % 2) * 42;
+    for (let cx = off + 44; cx < 245; cx += 84) {
+      el("line", { x1: cx, y1: ry, x2: cx, y2: Math.min(470, ry + 47), stroke: "rgba(254,202,202,0.55)", "stroke-width": 3 }, s7Wall);
+    }
+  }
+  // Plaque mounted onto brick wall
+  el("rect", { x: 24, y: 158, width: 208, height: 132, rx: 10, fill: "#ffffff", stroke: "#0d0d0d", "stroke-width": 5 }, s7Wall);
+  txt("7.21%", { x: 128, y: 222, "text-anchor": "middle", "font-size": 56, "font-weight": 900, fill: "#b91c1c", class: "ui", "data-qc": "1" }, s7Wall);
+  txt("BRICK WALL", { x: 128, y: 266, "text-anchor": "middle", "font-size": 22, "font-weight": 800, fill: "#111215", "letter-spacing": 1.2, class: "ui" }, s7Wall);
+
+  // Dave sprinting right -> slams into wall -> recoils!
+  const s7DaveWrap = el("g", { transform: "translate(1100, 505)" }, s7Right);
+  const s7Dave = createCastCharacter(s7DaveWrap, { role: "dave", scale: 0.54 });
+
+  // Comic impact burst on wall slam
+  const s7Bonk = el("g", { transform: "translate(1485, 455)", opacity: 0 }, s7Right);
+  el("path", { d: "M 18 14 L -26 -24 M 18 14 L -38 14 M 18 14 L -22 48", stroke: "#f59e0b", "stroke-width": 7, "stroke-linecap": "round" }, s7Bonk);
+  txt("BONK!", { x: -115, y: -48, "font-size": 38, fill: "#b91c1c", class: "hand" }, s7Bonk);
+
+  // Deadpan punchline beat above Dave (125.10s, pure silence + crickets!)
+  const s7Deadpan = txt("dave does not love this", {
+    x: 1245, y: 344, "text-anchor": "middle", "font-size": 34, "font-weight": 600,
+    fill: "#57534e", class: "ui", opacity: 0, "data-qc": "1"
+  }, s7Right);
+
+  txt("Slamming face-first into 7.21% mortgages & 21% cards", {
+    x: 1420, y: 822, "text-anchor": "middle", "font-size": 25, "font-weight": 600,
+    fill: "#475569", class: "ui", "data-qc": "1"
+  }, s7Right);
+
+  // Closing Obsidian Broadcast Tease Bar (128.15 -> 130.00)
+  const s7Tease = el("g", { transform: "translate(960, 956) scale(0)" }, s7Svg);
+  el("rect", { x: -490, y: -38, width: 980, height: 76, rx: 10, fill: "#111215", stroke: "#dc2626", "stroke-width": 4, filter: "drop-shadow(0 14px 26px rgba(0,0,0,0.22))" }, s7Tease);
+  txt("AND THAT'S ONLY HALF OF THE WEALTH GAP  →", {
+    x: 0, y: 12, "text-anchor": "middle", "font-size": 31, "font-weight": 900,
+    fill: "#f5e042", "letter-spacing": 1.6, class: "ui", "data-qc": "1"
+  }, s7Tease);
+
+  /* =========================================================================
+     MASTER DETERMINISTIC ZERO-REFLOW RENDERER
+     ========================================================================= */
+  const SCENES = [
+    ["s1", 0.00, 15.95],
+    ["s2", 15.95, 20.80],
+    ["s3", 20.80, 36.60],
+    ["s4", 36.60, 74.15],
+    ["s5", 74.15, 101.20],
+    ["s6", 101.20, 115.20],
+    ["s7", 115.20, DUR + 1]
+  ];
+
+  function render(t) {
+    t = clamp(t, 0, DUR);
+    for (const [id, a, b] of SCENES) {
+      document.getElementById(id).classList.toggle("active", t >= a && t < b);
+    }
+
+    if (t < 15.95) {
+      // S1: Textbook Thermostat -> Reality Penthouse / Basement Cutaway
+      const lp = eo(seg(t, 0.05, 0.55));
+      s1Left.setAttribute("opacity", lp.toFixed(2));
+      s1Left.setAttribute("transform", `translate(465, ${(560 + (1 - lp) * 24).toFixed(1)})`);
+
+      const coolP = eio(seg(t, 2.75, 8.60));
+      const ang = lerp(-48, -142, coolP) * Math.PI / 180;
+      s1Needle.setAttribute("x2", (Math.cos(ang) * 94).toFixed(1));
+      s1Needle.setAttribute("y2", (-18 + Math.sin(ang) * 94).toFixed(1));
+      s1CoolArc.setAttribute("stroke-dashoffset", (741 * (1 - coolP * 0.28)).toFixed(1));
+      s1TempTxt.textContent = `${Math.round(lerp(74, 68, coolP))}°F`;
+
+      s1Vs.setAttribute("transform", `translate(855, 560) scale(${springPop(t, 9.80, 0.36).toFixed(3)})`);
+      const rp = eo(seg(t, 9.95, 10.50));
+      s1Right.setAttribute("opacity", rp.toFixed(2));
+      s1Right.setAttribute("transform", `translate(${lerp(1295, 1255, rp).toFixed(1)}, 560)`);
+
+      const flk = 1 + Math.sin(t * 20) * 0.13;
+      s1FlameOut.setAttribute("transform", `translate(-206, 34) scale(1, ${flk.toFixed(3)}) translate(206, -34)`);
+      s1FlameIn.setAttribute("transform", `translate(-206, 34) scale(1, ${(1 + Math.cos(t * 25) * 0.16).toFixed(3)}) translate(206, -34)`);
+      s1Rich.update(t, { expr: "smirk", headTilt: 4, gazeX: -8 });
+      s1PentBills.forEach((b, idx) => {
+        const yw = Math.sin(t * 4.2 + idx * 1.8) * 6;
+        const bx = idx === 0 ? 195 : (idx === 1 ? 230 : -70);
+        const by = idx === 0 ? -96 : (idx === 1 ? -32 : -108);
+        b.setAttribute("transform", `translate(${bx}, ${(by + yw).toFixed(1)}) rotate(${(-12 + idx * 12 + Math.sin(t * 3 + idx) * 6).toFixed(1)}) scale(${idx === 2 ? 0.64 : 0.72})`);
+      });
+
+      s1OffTag.setAttribute("transform", `translate(-223, 180) rotate(-6) scale(${springPop(t, 11.20, 0.36).toFixed(3)})`);
+      s1FrostG.setAttribute("opacity", eo(seg(t, 12.40, 13.00)).toFixed(2));
+      const shiv = t >= 11.4 ? Math.sin(t * 46) * 4.5 : 0;
+      s1DaveWrap.setAttribute("transform", `translate(${(15 + shiv).toFixed(1)}, 214)`);
+      s1Dave.update(t, { expr: "frown", headTilt: -5, gazeX: -6, showSweat: false });
+      s1Host.update(t, { expr: t >= 10.0 ? "smirk" : "smile", headTilt: t >= 10.0 ? -6 : 3, gazeX: -10 });
+
+    } else if (t < 20.80) {
+      // S2: Obsidian Chapter Divider Over Real NYSE Wall Street Photo
+      const dt = t - 15.95;
+      const zm = lerp(0.985, 1.022, dt / 4.85);
+      s2Photo.style.transform = `scale(${lerp(1.01, 1.08, dt / 4.85).toFixed(4)})`;
+      s2Content.setAttribute("transform", `translate(960,540) scale(${zm.toFixed(4)}) translate(-960,-540)`);
+      s2Arc.setAttribute("stroke-dashoffset", ((1 - eio(seg(dt, 0.20, 2.30)) * 0.85) * 1118).toFixed(1));
+      const onHousing = t >= 19.00;
+      s2RingVal.textContent = onHousing ? "7.21%" : "DEBT";
+      s2RingVal.setAttribute("fill", onHousing ? "#ef4444" : "#ffffff");
+      s2RingSub.textContent = onHousing ? "START WITH HOUSING" : "THE BOTTOM 50%";
+
+    } else if (t < 36.60) {
+      // S3: Phase A (20.80..24.40) Real FRED MORTGAGE30US Browser -> Phase B (24.40..36.60) Crimson Chart
+      const inB = t >= 24.40;
+      s3DocWrap.style.opacity = inB ? "0" : (1 - eo(seg(t, 24.05, 24.40))).toFixed(2);
+      s3PhaseB.setAttribute("opacity", inB ? eo(seg(t, 24.40, 24.70)).toFixed(2) : "0");
+      if (!inB) {
+        const u = eio(seg(t, 20.80, 24.10));
+        s3Doc.style.transform = `rotateX(${lerp(5, 1.5, u).toFixed(2)}deg) rotateY(${lerp(-4, -1, u).toFixed(2)}deg) scale(${lerp(0.96, 1.025, u).toFixed(3)})`;
+        s3DocInner.style.transform = `translateY(${lerp(0, -168, u).toFixed(1)}px)`;
+        s3DocHl1.style.opacity = eo(seg(t, 21.85, 22.35)).toFixed(2);
+        s3DocHl2.style.opacity = eo(seg(t, 22.90, 23.40)).toFixed(2);
+      } else {
+        const [sx, sy] = shakeXY(t, 31.60, 10, 7);
+        s3Shake.setAttribute("transform", `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
+        const p1 = eio(seg(t, 24.50, 28.10)) * 0.18;
+        const p2 = eio(seg(t, 28.20, 32.10)) * 0.82;
+        s3Chart.update(p1 + p2, t, { zoom: lerp(1.0, 1.028, seg(t, 24.50, 36.60)) });
+        s3LowG.setAttribute("transform", `translate(${(pt273[0] + 10).toFixed(1)}, ${(pt273[1] - 155).toFixed(1)}) scale(${springPop(t, 27.10, 0.38).toFixed(3)})`);
+        s3HiG.setAttribute("transform", `translate(${(pt721[0] - 92).toFixed(1)}, ${(pt721[1] - 78).toFixed(1)}) scale(${springPop(t, 31.60, 0.38).toFixed(3)})`);
+        s3GapG.setAttribute("opacity", eo(seg(t, 33.20, 33.85)).toFixed(2));
+        const dIn = eo(seg(t, 32.40, 33.05));
+        s3DaveWrap.setAttribute("transform", `translate(1625, ${lerp(1160, 775, dIn).toFixed(1)})`);
+        s3Dave.update(t, { expr: "shock", headTilt: -8 + Math.sin(t * 7) * 2.5, gazeX: -12, gazeY: -10, showSweat: true });
+      }
+
+    } else if (t < 74.15) {
+      // S4: HMW Cutting Mat Loan Sheet -> Ghost Clutter -> +$1,089/MO & Split-Flap +$392K
+      const whipIn = eo(seg(t, 36.60, 37.35));
+      s4Sheet.style.transform = `translateY(${lerp(-620, 0, whipIn).toFixed(1)}px) rotate(${lerp(-2.4, -0.4, whipIn).toFixed(2)}deg)`;
+      s4Sheet.style.opacity = whipIn.toFixed(2);
+
+      const scrY = lerp(0, -46, eio(seg(t, 38.20, 40.60)));
+      s4Scroll.style.transform = `translateY(${scrY.toFixed(1)}px)`;
+
+      const gOp = lerp(1.0, 0.08, eio(seg(t, 40.80, 42.60)));
+      for (const r of s4GhostRows) r.style.opacity = gOp.toFixed(3);
+
+      s4B1.setAttribute("stroke-dashoffset", ((1 - eo(seg(t, 45.20, 46.50))) * 420).toFixed(1));
+      s4Hl1.style.width = `${(eo(seg(t, 50.45, 51.65)) * 100).toFixed(1)}%`;
+      s4B2.setAttribute("stroke-dashoffset", ((1 - eo(seg(t, 57.90, 59.20))) * 420).toFixed(1));
+      s4Hl2.style.width = `${(eo(seg(t, 60.40, 61.60)) * 100).toFixed(1)}%`;
+
+      const [sx, sy] = shakeXY(t, 64.80, 11, 7);
+      s4Shake.setAttribute("transform", `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
+      s4Lower.setAttribute("opacity", eo(seg(t, 63.95, 64.55)).toFixed(2));
+      s4EqTxt.setAttribute("opacity", eo(seg(t, 64.15, 64.65)).toFixed(2));
+      s4Rule.setAttribute("x2", lerp(-245, 245, eo(seg(t, 64.45, 65.10))).toFixed(1));
+      s4MoHero.setAttribute("transform", `translate(0, 52) scale(${springPop(t, 64.80, 0.40).toFixed(3)})`);
+      s4MoSub.setAttribute("opacity", eo(seg(t, 65.45, 66.05)).toFixed(2));
+
+      s4OdoWrap.setAttribute("opacity", eo(seg(t, 67.20, 67.75)).toFixed(2));
+      const odoU = eio(seg(t, 67.45, 71.15));
+      const odoK = Math.round(lerp(0, 392, odoU));
+      s4Odo.setText(`+$${String(odoK).padStart(3, "0")}K`);
+      s4RoofStamp.setAttribute("transform", `translate(1285, 910) scale(${springPop(t, 71.35, 0.42).toFixed(3)})`);
+
+    } else if (t < 101.20) {
+      // S5: Phase A (74.15..80.20) Real FRED TERMCBCCALLNS -> Phase B (80.20..91.90) Crimson cc_apr -> Phase C (91.90..101.20) Obsidian Liquid-Fill
+      const inB = t >= 80.20 && t < 91.90;
+      const inC = t >= 91.90;
+      s5DocWrap.style.opacity = (!inB && !inC) ? (1 - eo(seg(t, 79.85, 80.20))).toFixed(2) : "0";
+      s5PhaseB.setAttribute("opacity", inB ? eo(seg(t, 80.20, 80.50)).toFixed(2) : "0");
+      s5PhaseC.setAttribute("opacity", inC ? "1" : "0");
+      s5BrollCv.style.opacity = inC ? "1" : "0";
+      s5Credit.style.opacity = inC ? "1" : "0";
+
+      if (!inB && !inC) {
+        const u = eio(seg(t, 74.15, 79.80));
+        s5Doc.style.transform = `rotateX(${lerp(5, 1.5, u).toFixed(2)}deg) rotateY(${lerp(4, 1, u).toFixed(2)}deg) scale(${lerp(0.96, 1.025, u).toFixed(3)})`;
+        s5DocInner.style.transform = `translateY(${lerp(0, -168, u).toFixed(1)}px)`;
+        s5DocHl1.style.opacity = eo(seg(t, 76.40, 76.95)).toFixed(2);
+        s5DocHl2.style.opacity = eo(seg(t, 78.20, 78.75)).toFixed(2);
+      } else if (inB) {
+        const p1 = eio(seg(t, 80.35, 88.20)) * 0.40;
+        const p2 = eio(seg(t, 88.40, 91.70)) * 0.60;
+        s5Chart.update(p1 + p2, t, { zoom: lerp(1.0, 1.028, seg(t, 80.20, 91.90)) });
+        s5LowG.setAttribute("transform", `translate(${pt1451[0].toFixed(1)}, ${(pt1451[1] + 74).toFixed(1)}) scale(${springPop(t, 88.20, 0.38).toFixed(3)})`);
+        s5HiG.setAttribute("transform", `translate(${(pt2119[0] - 115).toFixed(1)}, ${(pt2119[1] - 78).toFixed(1)}) scale(${springPop(t, 91.15, 0.36).toFixed(3)})`);
+
+        s5Step1.setAttribute("opacity", eo(seg(t, 80.80, 81.35)).toFixed(2));
+        s5Arr1.setAttribute("opacity", eo(seg(t, 81.50, 81.95)).toFixed(2));
+        s5Step2.setAttribute("opacity", eo(seg(t, 82.10, 82.65)).toFixed(2));
+        s5Arr2.setAttribute("opacity", eo(seg(t, 82.90, 83.35)).toFixed(2));
+        s5Step3.setAttribute("opacity", eo(seg(t, 83.55, 84.10)).toFixed(2));
+      } else {
+        const dt = t - 91.90;
+        brollTicker.draw(dt * 0.95, {
+          zoom: lerp(1.04, 1.13, dt / 9.30),
+          overlay: "rgba(13,14,18,0.78)", desat: 0.78, contrast: 1.22, bright: 0.78
+        });
+        s5Liq1.update(eio(seg(t, 92.20, 95.30)), t);
+        s5Liq2.update(eio(seg(t, 96.25, 99.50)), t);
+      }
+
+    } else if (t < 115.20) {
+      // S6: Dave's Credit-Card Bonfire -> Zoom Out to ~$234 BILLION/YR Drain + 2.83% Delinquency
+      const [sx, sy] = shakeXY(t, 106.40, 11, 7);
+      s6Shake.setAttribute("transform", `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
+
+      s6Left.setAttribute("opacity", eo(seg(t, 101.25, 101.85)).toFixed(2));
+      s6DaveStat.setAttribute("opacity", eo(seg(t, 102.95, 103.55)).toFixed(2));
+      s6Dave.update(t, { expr: t >= 106.40 ? "shock" : "frown", headTilt: -5, gazeX: 10, showSweat: true });
+
+      const flkA = 1 + Math.sin(t * 21) * 0.14;
+      const flkB = 1 + Math.cos(t * 27) * 0.18;
+      s6FlameA.setAttribute("transform", `translate(0, 22) scale(1, ${flkA.toFixed(3)}) translate(0, -22)`);
+      s6FlameB.setAttribute("transform", `translate(0, 22) scale(1, ${flkB.toFixed(3)}) translate(0, -22)`);
+      for (const item of s6BurnBills) {
+        const cyc = ((t - 101.2) * 0.75 + item.ph) % 1;
+        const yUp = -10 - cyc * 105;
+        const xSw = item.bx + Math.sin(t * 5 + item.ph) * 14;
+        const op = Math.sin(cyc * Math.PI) * 0.92;
+        item.b.setAttribute("opacity", op.toFixed(2));
+        item.b.setAttribute("transform", `translate(${xSw.toFixed(1)}, ${yUp.toFixed(1)}) rotate(${(-18 + cyc * 34).toFixed(1)}) scale(0.56)`);
+      }
+
+      s6Bridge.setAttribute("opacity", eo(seg(t, 104.25, 104.80)).toFixed(2));
+      s6Eq.setAttribute("transform", `translate(1330, 326) scale(${springPop(t, 104.60, 0.38).toFixed(3)})`);
+      s6Hero.setAttribute("transform", `translate(1330, 466) scale(${springPop(t, 106.40, 0.42).toFixed(3)})`);
+
+      s6SparkG.setAttribute("opacity", eo(seg(t, 108.40, 109.10)).toFixed(2));
+      s6Spark.update(eio(seg(t, 108.60, 112.20)), t, { zoom: lerp(1.0, 1.02, seg(t, 108.60, 115.20)) });
+      s6Delinq.setAttribute("transform", `translate(1655, 745) scale(${springPop(t, 112.35, 0.40).toFixed(3)})`);
+
+    } else {
+      // S7: Rate-Lock Wall Comedy Skit — Cozy 2.7% Padlock vs Dave Slamming 7.21% Brick Wall
+      const [sx, sy] = shakeXY(t, 124.25, 14, 9);
+      s7Shake.setAttribute("transform", `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
+
+      s7Left.setAttribute("transform", `translate(490, 540) scale(${springPop(t, 115.55, 0.44).toFixed(3)})`);
+      s7Puff.setAttribute("transform", `translate(${(Math.sin(t * 2.2) * 6).toFixed(1)}, ${(-((t * 14) % 24)).toFixed(1)})`);
+      s7Lock.setAttribute("transform", `translate(198, 118) scale(${springPop(t, 118.40, 0.42).toFixed(3)})`);
+
+      s7Right.setAttribute("opacity", eo(seg(t, 122.25, 122.85)).toFixed(2));
+
+      // Dave sprints toward 7.21% brick wall -> slams at 124.25s -> recoils into deadpan!
+      let dx = 1100;
+      if (t < 124.25) {
+        dx = lerp(1100, 1435, eio(seg(t, 122.55, 124.25)));
+      } else {
+        dx = lerp(1435, 1245, eo(seg(t, 124.25, 125.05)));
+      }
+      const runHop = t >= 122.55 && t < 124.25 ? Math.abs(Math.sin((t - 122.55) * 18)) * -18 : 0;
+      s7DaveWrap.setAttribute("transform", `translate(${dx.toFixed(1)}, ${(505 + runHop).toFixed(1)})`);
+      const dExpr = t >= 125.00 ? "deadpan" : (t >= 124.20 ? "shock" : "frown");
+      s7Dave.update(t, { expr: dExpr, headTilt: t >= 125.00 ? -6 : (t >= 124.20 ? -12 : 4), gazeX: 12, showSweat: t >= 124.25 });
+
+      const bonkOp = t >= 124.20 && t < 126.20 ? Math.max(0, 1 - (t - 124.75) / 1.45) : 0;
+      s7Bonk.setAttribute("opacity", bonkOp.toFixed(2));
+      s7Deadpan.setAttribute("opacity", eo(seg(t, 125.10, 125.60)).toFixed(2));
+
+      s7Tease.setAttribute("transform", `translate(960, 956) scale(${springPop(t, 128.15, 0.42).toFixed(3)})`);
+    }
+
+    slashWipe.update(t, SLASH_MARKS);
+  }
+
+  registerFusionPage(DUR, EV, render);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "dur": 732.25,
+  "design_note": "ONE consistent prestige documentary track across the entire 12m 12s film (Manager Rule #14): Ghostrifter Official - Hot Coffee with seamless 4.0s equal-power loop crossfade.",
+  "cues": [
+    {
+      "bed": "investigative",
+      "start": 0.0,
+      "end": 732.25,
+      "offset": 0.0,
+      "fade_in": 0.7,
+      "fade_out": 2.4,
+      "loop_xfade": 4.0,
+      "gain": 0.94
+    }
+  ]
+}

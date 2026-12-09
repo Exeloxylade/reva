@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Weird Protocol Short v2 — Explosive Hook & Full Animated Comedy</title>
+<link rel="stylesheet" href="shared/fusion_style.css" />
+<style>
+  html, body, #stage, .scene, svg.layer { width: 1080px; height: 1920px; }
+  .broll-canvas { width: 1080px; height: 1920px; }
+  .v-dots {
+    position: absolute; inset: 0; background: #ffffff;
+    background-image: radial-gradient(#cbd5e1 1.7px, transparent 1.7px);
+    background-size: 38px 38px;
+  }
+  .cap-wrap {
+    position: absolute; left: 42px; right: 118px; top: 1368px;
+    display: flex; justify-content: center; align-items: center;
+    pointer-events: none; z-index: 45;
+  }
+  .cap-pill {
+    display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 15px;
+    padding: 14px 26px; border-radius: 18px;
+    background: rgba(12, 14, 18, 0.94);
+    border: 3.5px solid #f5b700;
+    box-shadow: 0 16px 34px rgba(0,0,0,0.38);
+    font-family: "Segoe UI", "Inter", Arial, sans-serif;
+    font-size: 42px; font-weight: 900; line-height: 1.12;
+    text-transform: uppercase; color: #ffffff;
+  }
+  .cap-w { display: inline-block; transition: none; color: #e2e8f0; padding: 0 2px; }
+  .cap-w.active { transform: scale(1.13) rotate(-1deg); color: #f5b700; text-shadow: 0 3px 0 #111215; padding: 0 6px; }
+  .cap-w.active.red { color: #ff4d4d; }
+  .cap-w.active.grn { color: #4ade80; }
+  .cap-w.done { color: #ffffff; }
+  .top-tag {
+    position: absolute; left: 50px; top: 158px; z-index: 35;
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 18px; border-radius: 9px;
+    background: #111215; color: #ffffff; border: 2px solid rgba(255,255,255,0.16);
+    font-family: "Consolas", monospace; font-size: 19px; font-weight: 900;
+    letter-spacing: 1.4px; pointer-events: none;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+  }
+  .top-tag .dot { width: 11px; height: 11px; border-radius: 50%; background: #dc2626; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- BEAT 1 (0.00 -> 5.00): EXPLOSIVE COMEDY HOOK — TWO SIZZLING CARTOON BOMBS + FIRE-HEAD LITTLE WEIRDO SPRINT! -->
+  <div id="s1" class="scene">
+    <div class="v-dots"></div>
+    <svg id="svg1" class="layer" viewBox="0 0 1080 1920"></svg>
+  </div>
+
+  <!-- BEAT 2 (5.00 -> 11.20): FED LEVER YANK + REAL FOMC B-ROLL + DOLLAR GUY GETTING SQUASHED FLAT! -->
+  <div id="s2" class="scene">
+    <div class="v-dots"></div>
+    <div id="s2-broll-card" class="broll-card" style="left:56px; top:226px; width:924px; height:430px;">
+      <canvas id="fomcCv2" width="924" height="430"></canvas>
+      <div style="position:absolute; left:16px; top:14px; display:flex; align-items:center; gap:9px; background:rgba(15,16,19,0.86); padding:6px 14px; border-radius:6px;">
+        <span style="width:10px; height:10px; border-radius:50%; background:#dc2626;"></span>
+        <span style="font-size:15px; font-weight:900; letter-spacing:1.3px; color:#ffffff;">FEDERAL RESERVE · FOMC LIVE</span>
+      </div>
+      <div class="credit-pill" style="right:14px; bottom:12px; font-size:12px;">FOOTAGE: FEDERAL RESERVE</div>
+    </div>
+    <svg id="svg2" class="layer" viewBox="0 0 1080 1920"></svg>
+  </div>
+
+  <!-- BEAT 3 (11.20 -> 22.90): TRADER WEIRDO LITERALLY RIDES THE NVIDIA ROLLERCOASTER INTO -42% + SEC NT 10-Q DROP! -->
+  <div id="s3" class="scene">
+    <canvas id="tickCv3" class="broll-canvas" width="1080" height="1920"></canvas>
+    <svg id="svg3" class="layer" viewBox="0 0 1080 1920"></svg>
+  </div>
+
+  <!-- BEAT 4 (22.90 -> 32.25): CLIFF PARACHUTE GAG -> GIANT SCISSORS SNIP! -> NOT THIS WEEK + UPSIDE-DOWN WEIRDO! -->
+  <div id="s4" class="scene">
+    <div class="v-dots"></div>
+    <svg id="svg4" class="layer" viewBox="0 0 1080 1920"></svg>
+  </div>
+
+  <!-- BEAT 5 (32.25 -> 42.85): $65B CASH FOUNTAIN RAIN + FROG GREEDY + CAT SCREAM + BURSTING CONCRETE DAM! -->
+  <div id="s5" class="scene">
+    <div class="v-dots"></div>
+    <svg id="svg5" class="layer" viewBox="0 0 1080 1920"></svg>
+  </div>
+
+  <!-- BEAT 6 (42.85 -> 47.45): 3D SCROLLING REAL SEC NT 10-Q + MAGNIFYING GLASS + ROBOT AI VS BURNING THIS-IS-FINE! -->
+  <div id="s6" class="scene">
+    <div class="v-dots"></div>
+    <div style="position:absolute; inset:0; perspective:1400px; pointer-events:none;">
+      <div id="s6-doc" class="doc-viewport" style="left:54px; top:224px; width:912px; height:620px;">
+        <div class="doc-chrome">
+          <span class="doc-dot" style="background:#ef4444;"></span>
+          <span class="doc-dot" style="background:#f59e0b;"></span>
+          <span class="doc-dot" style="background:#22c55e;"></span>
+          <span class="doc-url">sec.gov/Archives/edgar · NVIDIA FORM NT 10-Q</span>
+        </div>
+        <div class="doc-scroll-box">
+          <div id="s6-doc-inner" class="doc-inner">
+            <img src="assets/docs/nvda_nt10q_raw.png" alt="Real SEC Form NT 10-Q" />
+            <div id="s6-hl1" class="doc-hl-bar" style="left:5%; top:58.2%; width:0%; height:1.9%;"></div>
+            <div id="s6-hl2" class="doc-hl-bar" style="left:5%; top:62.5%; width:0%; height:1.9%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <svg id="svg6" class="layer" viewBox="0 0 1080 1920"></svg>
+  </div>
+
+  <!-- BEAT 7 (47.45 -> 55.20): CUTTING MAT + SPARKING STEEL SHUTTER SLAM + LAWYER SWEAT & FROG PANIC! -->
+  <div id="s7" class="scene">
+    <div class="desk-stage"><div class="desk-grid"></div></div>
+    <svg id="svg7" class="layer" viewBox="0 0 1080 1920"></svg>
+  </div>
+
+  <!-- BEAT 8 (55.20 -> 59.00): 12 MONTHS BANNED + CAPYBARA ON CASH + SMUG SHADES WEIRDO RELATED-VIDEO CTA! -->
+  <div id="s8" class="scene">
+    <div class="desk-stage"><div class="desk-grid"></div></div>
+    <svg id="svg8" class="layer" viewBox="0 0 1080 1920"></svg>
+  </div>
+
+  <!-- Top Editorial Tag -->
+  <div id="topTag" class="top-tag"><span class="dot"></span><span id="topTagTxt">WEIRD PROTOCOL · WALL STREET</span></div>
+
+  <!-- Word-by-Word Whisper Karaoke Pop Captions -->
+  <div class="cap-wrap"><div id="capPill" class="cap-pill" style="opacity:0;"></div></div>
+</div>
+
+<script src="shared/weird_protocol_kit.js"></script>
+<script>
+const DUR = 59.000;
+const el = WP.el, txt = WP.txt, seg = WP.seg, eo = WP.eo, eio = WP.eio, lerp = WP.lerp, clamp = WP.clamp;
+
+[
+  "assets/docs/nvda_nt10q_cover_plate.png",
+  "assets/docs/nvda_nt10q_raw.png",
+  "assets/docs/sec_rule_12b25_plate.png"
+].forEach(WP.preloadImage);
+
+const fomcP = WP.createBrollPlayer(document.getElementById("fomcCv2"), { dir: "assets/frames/fed_fomc_podium_graded", count: 96, fps: 12 });
+const tickP = WP.createBrollPlayer(document.getElementById("tickCv3"), { dir: "assets/frames/ticker_broll_graded", count: 78, fps: 12 });
+
+function shakeOffset(t, tHit, amp = 18, dur = 0.42) {
+  const dt = t - tHit;
+  if (dt < 0 || dt > dur) return [0, 0];
+  const decay = 1 - dt / dur;
+  return [Math.sin(dt * 95) * amp * decay, Math.cos(dt * 78) * amp * 0.7 * decay];
+}
+
+// Helper: Draw a classic chunky cartoon black bomb with sizzling sparking fuse!
+function createCartoonBomb(parent, { label, accent = "#dc2626", sub = "" }) {
+  const g = el("g", {}, parent);
+  // Metal collar + curvy burning fuse
+  el("rect", { x: -24, y: -124, width: 48, height: 24, rx: 6, fill: "#475569", stroke: "#111215", "stroke-width": 6 }, g);
+  el("path", { d: "M 0 -124 Q 26 -166 66 -156", fill: "none", stroke: "#d97706", "stroke-width": 8, "stroke-linecap": "round" }, g);
+  // Sizzling spark star at fuse tip
+  const spark = el("g", { transform: "translate(68, -156)" }, g);
+  el("polygon", { points: "0,-24 6,-7 24,0 6,7 0,24 -6,7 -24,0 -6,-7", fill: "#f5b700", stroke: "#dc2626", "stroke-width": 3 }, spark);
+  el("circle", { cx: 0, cy: 0, r: 8, fill: "#ffffff" }, spark);
+  // Chunky matte-ink bomb sphere + glossy highlight
+  el("circle", { cx: 0, cy: 0, r: 108, fill: "#18191d", stroke: "#0d0d0d", "stroke-width": 8, filter: "drop-shadow(0 16px 20px rgba(0,0,0,0.28))" }, g);
+  el("ellipse", { cx: -38, cy: -42, rx: 22, ry: 12, fill: "rgba(255,255,255,0.22)", transform: "rotate(-32 -38 -42)" }, g);
+  el("rect", { x: -86, y: -32, width: 172, height: 64, rx: 12, fill: accent, stroke: "#111215", "stroke-width": 4.5 }, g);
+  txt(label, { x: 0, y: 14, "text-anchor": "middle", "font-size": 40, "font-weight": 900, fill: "#ffffff", class: "mono" }, g);
+  if (sub) txt(sub, { x: 0, y: 66, "text-anchor": "middle", "font-size": 22, "font-weight": 900, fill: "#f5b700", class: "mono" }, g);
+  return { g, spark };
+}
+
+/* ============================================================================
+   BEAT 1 (0.00 - 5.00): EXPLOSIVE COMEDY HOOK — SIZZLING BOMBS + HEAD-ON-FIRE SPRINT!
+   ============================================================================ */
+const svg1 = document.getElementById("svg1");
+const cam1 = el("g", {}, svg1);
+
+// Radial comic speed lines (faint gold/red bursts when bombs land!)
+const speedLines1 = el("g", { opacity: 0 }, cam1);
+for (let i = 0; i < 16; i++) {
+  const a = (i * Math.PI * 2) / 16;
+  el("line", {
+    x1: (520 + Math.cos(a) * 280).toFixed(1), y1: (760 + Math.sin(a) * 280).toFixed(1),
+    x2: (520 + Math.cos(a) * 620).toFixed(1), y2: (760 + Math.sin(a) * 620).toFixed(1),
+    stroke: i % 2 === 0 ? "#f5b700" : "#dc2626", "stroke-width": 8, "stroke-linecap": "round", opacity: 0.25
+  }, speedLines1);
+}
+
+// Huge kinetic bouncy Hook Headline (top safe zone y=290..465)
+const h1Top = el("g", { opacity: 0 }, cam1);
+txt("TWO FINANCIAL", { "data-qc": "1", x: 520, y: 315, "text-anchor": "middle", "font-size": 78, "font-weight": 900, fill: "#111215", class: "ui" }, h1Top);
+const h1Bomb = el("g", { opacity: 0 }, cam1);
+el("rect", { x: 138, y: 342, width: 764, height: 136, rx: 20, fill: "#dc2626", stroke: "#111215", "stroke-width": 7, filter: "drop-shadow(0 12px 0 #111215)" }, h1Bomb);
+txt("BOMBS. 1 WEEK.", { "data-qc": "1", x: 520, y: 444, "text-anchor": "middle", "font-size": 84, "font-weight": 900, fill: "#f5b700", "letter-spacing": 2, class: "ui" }, h1Bomb);
+
+// Two sizzling cartoon bombs dropping from the sky!
+const bombFed  = createCartoonBomb(cam1, { label: "4.25%", accent: "#b91c1c", sub: "FED HIKE" });
+const bombNvda = createCartoonBomb(cam1, { label: "-42%",  accent: "#15803d", sub: "NVIDIA" });
+
+// Expanding shockwave rings on impact (t=1.65s!)
+const shock1 = el("circle", { cx: 280, cy: 740, r: 20, fill: "none", stroke: "#f5b700", "stroke-width": 16, opacity: 0 }, cam1);
+const shock2 = el("circle", { cx: 760, cy: 740, r: 20, fill: "none", stroke: "#dc2626", "stroke-width": 16, opacity: 0 }, cam1);
+
+// Floor line + bouncing dust clouds + Little Weirdo sprinting with head on fire!
+el("line", { x1: 60, y1: 1272, x2: 960, y2: 1272, stroke: "#111215", "stroke-width": 7, "stroke-linecap": "round" }, cam1);
+const dust1 = [0,1,2].map(() => el("circle", { cx: 0, cy: 1255, r: 16, fill: "#cbd5e1", stroke: "#111215", "stroke-width": 3, opacity: 0 }, cam1));
+const weirdo1 = WP.createWeirdoActor(cam1, { pose: "panic_fire", poses: ["panic_fire", "panic_fire_b", "running_panic"], height: 345, dir: "shared/sprites" });
+
+/* ============================================================================
+   BEAT 2 (5.00 - 11.20): FED LEVER YANK + REAL FOMC B-ROLL + DOLLAR GUY SQUASHED!
+   ============================================================================ */
+const svg2 = document.getElementById("svg2");
+const cam2 = el("g", {}, svg2);
+txt("BOMB #1 · WASHINGTON D.C.", { x: 58, y: 718, "font-size": 25, "font-weight": 900, fill: "#b91c1c", "letter-spacing": 1.6, class: "mono" }, cam2);
+txt("THE FED YANKED RATES UP", { "data-qc": "1", x: 58, y: 780, "font-size": 54, "font-weight": 900, fill: "#111215", class: "ui" }, cam2);
+
+// Big animated crimson rate odometer + vertical hydraulic thermometer bar
+const rateBig2 = txt("3.75%", { x: 58, y: 944, "font-size": 146, "font-weight": 900, fill: "#dc2626", class: "mono" }, cam2);
+el("rect", { x: 58, y: 984, width: 510, height: 32, rx: 16, fill: "#e2e8f0", stroke: "#111215", "stroke-width": 4 }, cam2);
+const rateFill2 = el("rect", { x: 62, y: 988, width: 100, height: 24, rx: 12, fill: "#dc2626" }, cam2);
+txt("TARGET: 4.00% – 4.25% (+25 BPS)", { x: 58, y: 1054, "font-size": 24, "font-weight": 900, fill: "#475569", class: "mono" }, cam2);
+
+// Comedic physical action: Banker Lever Weirdo + Fed Temple cranking a heavy red lever that SQUASHES Dollar Guy!
+const banker2 = WP.createWeirdoActor(cam2, { pose: "banker_lever", poses: ["banker_lever"], height: 238, dir: "shared/sprites" });
+const fed2    = WP.createSupportActor(cam2, { pose: "fed_temple", poses: ["fed_temple"], height: 222, dir: "shared/sprites" });
+const dollar2Wrap = el("g", { transform: "translate(835, 1300)" }, cam2);
+const dollar2 = WP.createSupportActor(dollar2Wrap, { pose: "dollar_guy", poses: ["dollar_guy"], height: 235, dir: "shared/sprites" });
+// Cartoon steel weight pressing down on Dollar Guy as rate climbs to 4.25%!
+const weight2 = el("g", { transform: "translate(835, 880)" }, cam2);
+el("rect", { x: -78, y: -44, width: 156, height: 88, rx: 12, fill: "#111215", stroke: "#f5b700", "stroke-width": 5 }, weight2);
+txt("4.25%", { x: 0, y: 14, "text-anchor": "middle", "font-size": 38, "font-weight": 900, fill: "#f5b700", class: "mono" }, weight2);
+
+/* ============================================================================
+   BEAT 3 (11.20 - 22.90): TRADER WEIRDO RIDES THE NVIDIA ROLLERCOASTER -> -42% CRASH + SEC LATE!
+   ============================================================================ */
+const svg3 = document.getElementById("svg3");
+const cam3 = el("g", {}, svg3);
+txt("BOMB #2 · SANTA CLARA · AI TITAN", { x: 515, y: 262, "text-anchor": "middle", "font-size": 25, "font-weight": 900, fill: "#f5b700", "letter-spacing": 2, class: "mono" }, cam3);
+txt("NVIDIA ROLLERCOASTER", { "data-qc": "1", x: 515, y: 342, "text-anchor": "middle", "font-size": 70, "font-weight": 900, fill: "#ffffff", class: "ui" }, cam3);
+
+// Rollercoaster chart track lowered +100px so trader_hype never touches top headline!
+el("line", { x1: 76, y1: 866, x2: 925, y2: 866, stroke: "rgba(255,255,255,0.22)", "stroke-width": 3 }, cam3);
+const nvBull3 = el("path", {
+  d: "M 86 795 L 235 695 L 385 605 L 515 555",
+  fill: "none", stroke: "#22c55e", "stroke-width": 12, "stroke-linecap": "round", "stroke-linejoin": "round",
+  "stroke-dasharray": 520, "stroke-dashoffset": 520
+}, cam3);
+const nvCrash3 = el("path", {
+  d: "M 515 555 L 645 670 L 775 785 L 905 855",
+  fill: "none", stroke: "#ef4444", "stroke-width": 14, "stroke-linecap": "round", "stroke-linejoin": "round",
+  "stroke-dasharray": 580, "stroke-dashoffset": 580
+}, cam3);
+txt("OCT PEAK: $243", { x: 515, y: 526, "text-anchor": "middle", "font-size": 24, "font-weight": 900, fill: "#4ade80", class: "mono" }, cam3);
+const decLbl3 = txt("DEC: $138 (-42.9%)", { x: 905, y: 900, "text-anchor": "end", "font-size": 25, "font-weight": 900, fill: "#f87171", class: "mono", opacity: 0 }, cam3);
+
+// Trader Weirdo LITERALLY RIDING the chart line (euphoric hype up -> wrecked tumbling down!)
+const rider3 = WP.createWeirdoActor(cam3, { pose: "trader_hype", poses: ["trader_hype", "trader_wrecked"], height: 195, dir: "shared/sprites" });
+const bot3   = WP.createSupportActor(cam3, { pose: "robot_ai", poses: ["robot_ai"], height: 180, dir: "shared/sprites" });
+
+// Giant Liquid-Fill -42% on bottom-left + Real SEC Form NT 10-Q slamming onto bottom-right!
+const liq42 = WP.createLiquidFillStat(cam3, { cx: 280, cy: 1148, label: "-42%", sub: "", fontSize: 152, fillCol: "#ef4444", idPrefix: "s3l" });
+txt("ERASED IN 60 DAYS", { "data-qc": "1", x: 280, y: 1226, "text-anchor": "middle", "font-size": 24, "font-weight": 900, fill: "#cbd5e1", "letter-spacing": 2, class: "mono" }, cam3);
+
+const ntDrop3 = el("g", { opacity: 0 }, cam3);
+el("rect", { x: 536, y: 932, width: 376, height: 356, rx: 14, fill: "#ffffff", filter: "drop-shadow(0 18px 30px rgba(0,0,0,0.6))" }, ntDrop3);
+el("image", { href: "assets/docs/nvda_nt10q_cover_plate.png", x: 546, y: 942, width: 356, height: 336, preserveAspectRatio: "xMidYMid meet" }, ntDrop3);
+const lateStamp3 = el("g", { transform: "translate(724, 1110) rotate(-11) scale(0)", opacity: 0 }, ntDrop3);
+el("rect", { x: -152, y: -44, width: 304, height: 88, rx: 12, fill: "#b91c1c", stroke: "#ffffff", "stroke-width": 5 }, lateStamp3);
+txt("SEC LATE!", { "data-qc": "1", x: 0, y: 17, "text-anchor": "middle", "font-size": 46, "font-weight": 900, fill: "#ffffff", class: "mono" }, lateStamp3);
+
+/* ============================================================================
+   BEAT 4 (22.90 - 32.25): CLIFF PARACHUTE + GIANT SCISSORS SNIP! + UPSIDE-DOWN WEIRDO!
+   ============================================================================ */
+const svg4 = document.getElementById("svg4");
+const cam4 = el("g", {}, svg4);
+txt("NORMALLY, MARKETS GET", { x: 405, y: 274, "text-anchor": "middle", "font-size": 30, "font-weight": 900, fill: "#64748b", "letter-spacing": 1.8, class: "mono" }, cam4);
+txt("A SAFETY NET.", { "data-qc": "1", x: 405, y: 350, "text-anchor": "middle", "font-size": 76, "font-weight": 900, fill: "#111215", class: "ui" }, cam4);
+
+// Cliff edge + red stock tag plunging
+el("path", { d: "M 55 620 L 340 620 L 385 1230", fill: "none", stroke: "#111215", "stroke-width": 10, "stroke-linecap": "round", "stroke-linejoin": "round" }, cam4);
+const dropTag4 = el("g", { transform: "translate(440, 580)" }, cam4);
+el("rect", { x: -92, y: -44, width: 184, height: 88, rx: 14, fill: "#dc2626", stroke: "#111215", "stroke-width": 6 }, dropTag4);
+txt("-42%", { x: 0, y: 17, "text-anchor": "middle", "font-size": 48, "font-weight": 900, fill: "#ffffff", class: "mono" }, dropTag4);
+
+// Emerald Fed Safety Parachute floating down -> gets SNIPPED by giant cartoon scissors at 31.1s!
+const chuteCanopy4 = el("g", { opacity: 0 }, cam4);
+el("path", { d: "M -145 0 Q 0 -155 145 0 Z", fill: "#22c55e", stroke: "#111215", "stroke-width": 7 }, chuteCanopy4);
+el("line", { x1: -120, y1: 0, x2: -24, y2: 112, stroke: "#111215", "stroke-width": 4.5 }, chuteCanopy4);
+el("line", { x1: 0, y1: 0, x2: 0, y2: 112, stroke: "#111215", "stroke-width": 4.5 }, chuteCanopy4);
+el("line", { x1: 120, y1: 0, x2: 24, y2: 112, stroke: "#111215", "stroke-width": 4.5 }, chuteCanopy4);
+
+const chuteBox4 = el("g", { opacity: 0 }, cam4);
+el("rect", { x: -135, y: 0, width: 270, height: 82, rx: 14, fill: "#f0fdf4", stroke: "#15803d", "stroke-width": 5.5 }, chuteBox4);
+txt("FED RATE CUTS", { x: 0, y: 51, "text-anchor": "middle", "font-size": 28, "font-weight": 900, fill: "#14532d", class: "mono" }, chuteBox4);
+
+// Giant Animated Cartoon Scissors snipping the parachute strings!
+const scisG = el("g", { opacity: 0, transform: "translate(680, 620)" }, cam4);
+const bladeTop = el("path", { d: "M 0 0 L -145 -22 L -132 0 Z", fill: "#cbd5e1", stroke: "#111215", "stroke-width": 5 }, scisG);
+const bladeBot = el("path", { d: "M 0 0 L -145 22 L -132 0 Z", fill: "#94a3b8", stroke: "#111215", "stroke-width": 5 }, scisG);
+el("circle", { cx: 34, cy: -24, r: 22, fill: "none", stroke: "#dc2626", "stroke-width": 10 }, scisG);
+el("circle", { cx: 34, cy: 24, r: 22, fill: "none", stroke: "#dc2626", "stroke-width": 10 }, scisG);
+el("circle", { cx: 0, cy: 0, r: 8, fill: "#111215" }, scisG);
+
+// Bold NOT THIS WEEK slam stamp + Upside-down Peek Little Weirdo dropping from top right!
+const notStamp4 = el("g", { transform: "translate(515, 760) rotate(-7) scale(0)", opacity: 0 }, cam4);
+el("rect", { x: -375, y: -74, width: 750, height: 148, rx: 18, fill: "#b91c1c", stroke: "#111215", "stroke-width": 7, filter: "drop-shadow(0 18px 0 #111215)" }, notStamp4);
+txt("NOT THIS WEEK.", { "data-qc": "1", x: 0, y: 26, "text-anchor": "middle", "font-size": 74, "font-weight": 900, fill: "#ffffff", "letter-spacing": 3, class: "mono" }, notStamp4);
+
+const weirdo4 = WP.createWeirdoActor(cam4, { pose: "shock_head_grab", poses: ["shock_head_grab", "deadpan_idle"], height: 340, dir: "shared/sprites" });
+const upside4 = WP.createWeirdoActor(cam4, { pose: "upside_down_peek", poses: ["upside_down_peek"], height: 270, dir: "shared/sprites" });
+
+/* ============================================================================
+   BEAT 5 (32.25 - 42.85): $65B CASH FOUNTAIN + FROG GREEDY + CAT SCREAM + BURSTING CONCRETE DAM!
+   ============================================================================ */
+const svg5 = document.getElementById("svg5");
+const cam5 = el("g", {}, svg5);
+
+// Animated Flying Green Cartoon Dollar Bills Fountain!
+const bills5 = [];
+for (let i = 0; i < 12; i++) {
+  const bg = el("g", { opacity: 0 }, cam5);
+  el("rect", { x: -34, y: -18, width: 68, height: 36, rx: 5, fill: "#22c55e", stroke: "#111215", "stroke-width": 3.5 }, bg);
+  el("circle", { cx: 0, cy: 0, r: 10, fill: "#bbf7d0", stroke: "#14532d", "stroke-width": 2 }, bg);
+  txt("$", { x: 0, y: 6, "text-anchor": "middle", "font-size": 18, "font-weight": 900, fill: "#14532d", class: "mono" }, bg);
+  bills5.push({ g: bg, ang: -1.35 + (i / 11) * 1.15, spd: 320 + (i % 4) * 75, ph: i * 0.27 });
+}
+
+const profGroup5 = el("g", {}, cam5);
+txt("NVIDIA · SINGLE-QUARTER PROFIT", { x: 515, y: 266, "text-anchor": "middle", "font-size": 26, "font-weight": 900, fill: "#15803d", "letter-spacing": 1.6, class: "mono" }, profGroup5);
+txt("$65.3 BILLION", { "data-qc": "1", x: 515, y: 364, "text-anchor": "middle", "font-size": 96, "font-weight": 900, fill: "#14532d", class: "mono" }, profGroup5);
+el("line", { x1: 86, y1: 1075, x2: 915, y2: 1075, stroke: "#111215", "stroke-width": 6 }, profGroup5);
+const pBar5a = el("rect", { x: 118, y: 1075, width: 176, height: 0, rx: 12, fill: "#15803d", stroke: "#111215", "stroke-width": 4.5 }, profGroup5);
+const pBar5b = el("rect", { x: 332, y: 1075, width: 176, height: 0, rx: 12, fill: "#22c55e", stroke: "#111215", "stroke-width": 4.5 }, profGroup5);
+txt("$115.8B REV", { x: 206, y: 1118, "text-anchor": "middle", "font-size": 23, "font-weight": 900, fill: "#111215", class: "mono" }, profGroup5);
+txt("74.8% MARGIN", { x: 420, y: 1118, "text-anchor": "middle", "font-size": 23, "font-weight": 900, fill: "#15803d", class: "mono" }, profGroup5);
+
+// Concrete Dam Crack + Splash Droplets bursting open at 41.1s!
+const damCrack5 = el("path", {
+  d: "M 515 415 L 470 550 L 552 668 L 482 815 L 558 965 L 492 1175",
+  fill: "none", stroke: "#dc2626", "stroke-width": 14, "stroke-linecap": "round", "stroke-linejoin": "round",
+  "stroke-dasharray": 940, "stroke-dashoffset": 940
+}, cam5);
+const crackBranch5 = el("path", {
+  d: "M 482 815 L 350 860 M 552 668 L 690 618",
+  fill: "none", stroke: "#dc2626", "stroke-width": 8, "stroke-linecap": "round",
+  "stroke-dasharray": 320, "stroke-dashoffset": 320
+}, cam5);
+const drops5 = [0,1,2,3,4,5].map((i) => el("path", { d: "M 0 -14 C 10 0, 12 14, 0 16 C -12 14, -10 0, 0 -14 Z", fill: "#38bdf8", stroke: "#111215", "stroke-width": 3, opacity: 0 }, cam5));
+
+// Ghosted math headline rendered cleanly OVER crack with crisp white halo
+const ghost5 = el("g", { opacity: 0 }, cam5);
+txt("$65B PROFIT ≠ -42%", { "data-qc": "1", x: 515, y: 695, "text-anchor": "middle", "font-size": 62, "font-weight": 900, fill: "#b91c1c", stroke: "#ffffff", "stroke-width": 14, style: "paint-order:stroke", class: "mono" }, ghost5);
+txt("Customers still wanted GPUs!", { x: 515, y: 762, "text-anchor": "middle", "font-size": 36, "font-weight": 800, fill: "#111215", stroke: "#ffffff", "stroke-width": 10, style: "paint-order:stroke", class: "ui" }, ghost5);
+
+const frog5 = WP.createSupportActor(cam5, { pose: "frog_greedy", poses: ["frog_greedy"], height: 245, dir: "shared/sprites" });
+const cat5  = WP.createSupportActor(cam5, { pose: "cat_unimpressed", poses: ["cat_unimpressed", "cat_scream"], height: 300, dir: "shared/sprites" });
+
+/* ============================================================================
+   BEAT 6 (42.85 - 47.45): 3D SCROLLING SEC NT 10-Q + MAGNIFYING GLASS + ROBOT AI VS THIS-IS-FINE!
+   ============================================================================ */
+const svg6 = document.getElementById("svg6");
+// Animated detective magnifying glass gliding over the real SEC Form NT 10-Q!
+const mag6 = el("g", { transform: "translate(320, 560)" }, svg6);
+el("line", { x1: 66, y1: 66, x2: 146, y2: 146, stroke: "#111215", "stroke-width": 20, "stroke-linecap": "round" }, mag6);
+el("line", { x1: 66, y1: 66, x2: 146, y2: 146, stroke: "#d97706", "stroke-width": 10, "stroke-linecap": "round" }, mag6);
+el("circle", { cx: 0, cy: 0, r: 92, fill: "rgba(245, 224, 66, 0.18)", stroke: "#111215", "stroke-width": 12 }, mag6);
+el("path", { d: "M -52 -38 A 66 66 0 0 1 18 -62", fill: "none", stroke: "#ffffff", "stroke-width": 7, "stroke-linecap": "round", opacity: 0.7 }, mag6);
+
+// Bottom Split Physical Comedy: Left Emerald (CHIPS SELLING + AI Robot) vs Right Crimson (CONTROLS CRACKING + THIS IS FINE!)
+const v6a = el("g", { opacity: 0 }, svg6);
+el("rect", { x: 54, y: 882, width: 438, height: 84, rx: 14, fill: "#14532d", stroke: "#111215", "stroke-width": 4.5 }, v6a);
+txt("CHIPS SELLING ✓", { "data-qc": "1", x: 273, y: 938, "text-anchor": "middle", "font-size": 34, "font-weight": 900, fill: "#4ade80", class: "mono" }, v6a);
+
+const v6b = el("g", { opacity: 0 }, svg6);
+el("rect", { x: 516, y: 882, width: 450, height: 84, rx: 14, fill: "#991b1b", stroke: "#111215", "stroke-width": 4.5 }, v6b);
+txt("CONTROLS CRACK ✕", { "data-qc": "1", x: 741, y: 938, "text-anchor": "middle", "font-size": 34, "font-weight": 900, fill: "#fde047", class: "mono" }, v6b);
+
+const bot6  = WP.createSupportActor(svg6, { pose: "robot_ai", poses: ["robot_ai"], height: 245, dir: "shared/sprites" });
+const fine6 = WP.createWeirdoActor(svg6, { pose: "this_is_fine", poses: ["this_is_fine"], height: 255, dir: "shared/sprites" });
+
+/* ============================================================================
+   BEAT 7 (47.45 - 55.20): CUTTING MAT + SPARKING STEEL SHUTTER CRASH + LAWYER SWEAT & FROG PANIC!
+   ============================================================================ */
+const svg7 = document.getElementById("svg7");
+const cam7 = el("g", {}, svg7);
+
+// Top: Real SEC Rule 12b-25 tilted paper plate (y=220..560)
+const r12Card7 = el("g", { transform: "translate(508, 396) rotate(-1.6)" }, cam7);
+el("rect", { x: -355, y: -168, width: 710, height: 336, rx: 10, fill: "#ffffff", filter: "drop-shadow(0 18px 28px rgba(0,0,0,0.45))" }, r12Card7);
+el("image", { href: "assets/docs/sec_rule_12b25_plate.png", x: -343, y: -156, width: 686, height: 312, preserveAspectRatio: "xMidYMid meet" }, r12Card7);
+const hl7 = el("rect", { x: -310, y: -52, width: 0, height: 38, rx: 4, fill: "#f5e042", style: "mix-blend-mode:multiply", opacity: 0.85 }, r12Card7);
+
+// Center Express Shelf -> Heavy Ribbed Steel Security Shutter SLAM (x=66..934, y=600..1075)
+el("rect", { x: 66, y: 600, width: 868, height: 475, rx: 18, fill: "#ffffff", stroke: "#111215", "stroke-width": 6 }, cam7);
+el("rect", { x: 66, y: 600, width: 868, height: 60, rx: 14, fill: "#111215" }, cam7);
+txt("SEC RULE 12b-25 · WKSI SHELF", { x: 102, y: 639, "font-size": 23, "font-weight": 900, fill: "#ffffff", class: "mono" }, cam7);
+const st7 = txt("5-DAY GRACE", { x: 900, y: 639, "text-anchor": "end", "font-size": 22, "font-weight": 900, fill: "#4ade80", class: "mono" }, cam7);
+
+const dayNodes7 = ["D1", "D2", "D3", "D4", "D5"].map((dl, i) => {
+  const bx = 94 + i * 165;
+  const isLate = i === 4;
+  const g = el("g", { opacity: 0 }, cam7);
+  el("rect", { x: bx, y: 715, width: 148, height: 175, rx: 12, fill: isLate ? "#fef2f2" : "#f0fdf4", stroke: isLate ? "#dc2626" : "#15803d", "stroke-width": 4 }, g);
+  txt(dl, { x: bx + 74, y: 768, "text-anchor": "middle", "font-size": 26, "font-weight": 900, fill: "#475569", class: "mono" }, g);
+  txt(isLate ? "LATE!" : "OK ✓", { x: bx + 74, y: 845, "text-anchor": "middle", "font-size": 34, "font-weight": 900, fill: isLate ? "#dc2626" : "#15803d", class: "mono" }, g);
+  return g;
+});
+
+el("clipPath", { id: "clipSh7" }, svg7);
+el("rect", { x: 70, y: 660, width: 860, height: 410, rx: 12 }, document.getElementById("clipSh7"));
+const shWrap7 = el("g", { "clip-path": "url(#clipSh7)" }, cam7);
+const shPanel7 = el("g", { transform: "translate(0, -430)" }, shWrap7);
+el("rect", { x: 70, y: 660, width: 860, height: 410, fill: "#1f2937" }, shPanel7);
+for (let sy = 694; sy < 1045; sy += 46) {
+  el("line", { x1: 70, y1: sy, x2: 930, y2: sy, stroke: "#111827", "stroke-width": 5 }, shPanel7);
+  el("line", { x1: 70, y1: sy + 5, x2: 930, y2: sy + 5, stroke: "#374151", "stroke-width": 2.5 }, shPanel7);
+}
+el("rect", { x: 70, y: 1044, width: 860, height: 26, fill: "#f5b700" }, shPanel7);
+el("rect", { x: 126, y: 724, width: 748, height: 268, rx: 16, fill: "#991b1b", stroke: "#ffffff", "stroke-width": 5 }, shPanel7);
+const shTxt7 = el("g", { opacity: 0 }, shPanel7);
+txt("UNTIMELY FILER", { "data-qc": "1", x: 500, y: 806, "text-anchor": "middle", "font-size": 38, "font-weight": 900, fill: "#fde047", "letter-spacing": 2.5, class: "mono" }, shTxt7);
+txt("SHELF LOCKED", { "data-qc": "1", x: 500, y: 896, "text-anchor": "middle", "font-size": 74, "font-weight": 900, fill: "#ffffff", class: "ui" }, shTxt7);
+txt("NO EXPRESS FUNDING", { x: 500, y: 958, "text-anchor": "middle", "font-size": 25, "font-weight": 800, fill: "#fecaca", class: "mono" }, shTxt7);
+
+// Flying golden collision sparks when steel shutter hits bottom at t=51.8s!
+const sparks7 = [0,1,2,3,4,5,6,7].map((i) => el("polygon", {
+  points: "0,-12 4,-4 12,0 4,4 0,12 -4,4 -12,0 -4,-4",
+  fill: i % 2 === 0 ? "#f5b700" : "#ffffff", opacity: 0
+}, cam7));
+
+// Panicking Lawyer Weirdo + Suit Frog bouncing cleanly below the shutter (y=1325 -> feet cleanly above captions!)
+const lawyer7 = WP.createWeirdoActor(cam7, { pose: "lawyer_sweat", poses: ["lawyer_sweat"], height: 245, dir: "shared/sprites" });
+const frog7   = WP.createSupportActor(cam7, { pose: "frog_panic", poses: ["frog_panic"], height: 235, dir: "shared/sprites" });
+
+/* ============================================================================
+   BEAT 8 (55.20 - 59.00): 12 MONTHS BANNED + CAPYBARA CASH + SMUG WEIRDO RELATED-VIDEO CTA!
+   ============================================================================ */
+const svg8 = document.getElementById("svg8");
+const cam8 = el("g", {}, svg8);
+
+const banPlaque8 = el("g", {}, cam8);
+el("rect", { x: 58, y: 238, width: 912, height: 266, rx: 20, fill: "#991b1b", stroke: "#ffffff", "stroke-width": 6, filter: "drop-shadow(0 18px 28px rgba(0,0,0,0.45))" }, banPlaque8);
+txt("WKSI EXPRESS SHELF VANISHES", { x: 514, y: 312, "text-anchor": "middle", "font-size": 28, "font-weight": 900, fill: "#fde047", "letter-spacing": 2, class: "mono" }, banPlaque8);
+txt("12 MONTHS BANNED", { "data-qc": "1", x: 514, y: 426, "text-anchor": "middle", "font-size": 84, "font-weight": 900, fill: "#ffffff", class: "ui" }, banPlaque8);
+
+// Gold spotlight behind Smug Little Weirdo + Chill Capybara on cash!
+el("circle", { cx: 280, cy: 765, r: 170, fill: "#f5b700", stroke: "#111215", "stroke-width": 8, filter: "drop-shadow(0 16px 24px rgba(0,0,0,0.38))" }, cam8);
+const weirdo8 = WP.createWeirdoActor(cam8, { pose: "smug_shades", poses: ["smug_shades"], height: 345, dir: "shared/sprites" });
+const capy8   = WP.createSupportActor(cam8, { pose: "capy_money", poses: ["capy_money"], height: 255, dir: "shared/sprites" });
+
+// Bouncy high-contrast CTA card pointing straight down to Related Video link!
+const ctaBox8 = el("g", {}, cam8);
+el("rect", { x: 86, y: 980, width: 856, height: 310, rx: 20, fill: "#0f1013", stroke: "#f5b700", "stroke-width": 5, filter: "drop-shadow(0 18px 28px rgba(0,0,0,0.48))" }, ctaBox8);
+txt("WHO ACTUALLY GOT RICH?", { x: 514, y: 1052, "text-anchor": "middle", "font-size": 28, "font-weight": 900, fill: "#f5b700", "letter-spacing": 2, class: "mono" }, ctaBox8);
+txt("WATCH THE FULL 12-MIN VIDEO", { "data-qc": "1", x: 514, y: 1138, "text-anchor": "middle", "font-size": 46, "font-weight": 900, fill: "#ffffff", class: "ui" }, ctaBox8);
+const ctaArrow8 = txt("↓   TAP RELATED VIDEO BELOW   ↓", { x: 514, y: 1230, "text-anchor": "middle", "font-size": 32, "font-weight": 900, fill: "#4ade80", class: "mono" }, ctaBox8);
+
+/* ============================================================================
+   WORD-BY-WORD WHISPER KARAOKE POP CAPTIONS (EXACT MILLISECOND TIMING!)
+   Each phrase: [tStart, tEnd, [ [wStart, text, colorClass], ... ]]
+   ============================================================================ */
+const KARAOKE = [
+  [0.18,  2.10, [[0.18,"TWO",""], [0.28,"SEPARATE",""], [0.95,"FINANCIAL",""], [1.62,"BOMBS","red"]]],
+  [2.10,  4.75, [[2.10,"WENT OFF",""], [2.75,"IN THE",""], [3.12,"EXACT","gold"], [3.54,"SAME WEEK","gold"]]],
+  [5.05,  7.25, [[5.05,"FIRST,",""], [5.42,"THE",""], [5.66,"FEDERAL RESERVE","gold"], [6.82,"HIKED","red"]]],
+  [7.25, 10.65, [[7.25,"INTEREST",""], [7.90,"RATES",""], [8.38,"BACK UP TO",""], [8.96,"4.25%","red"]]],
+  [10.75,12.60, [[10.75,"IN THE",""], [11.35,"VERY SAME","gold"], [11.68,"WEEK,",""], [12.08,"NVIDIA","grn"]]],
+  [12.60,16.55, [[12.60,"HEAVYWEIGHT",""], [13.68,"CHAMPION","gold"], [14.64,"OF THE",""], [15.00,"AI BOOM","grn"]]],
+  [16.55,19.45, [[16.65,"COLLAPSED","red"], [17.56,"-42%","red"], [18.58,"FROM ITS",""], [19.10,"PEAK",""]]],
+  [19.45,22.85, [[19.70,"MISSED","red"], [20.32,"CRITICAL",""], [21.02,"SEC FILING","red"], [22.00,"DEADLINE","red"]]],
+  [23.08,26.05, [[23.08,"BIGGEST",""], [24.34,"STOCK",""], [25.06,"SLIDES OFF","red"], [25.66,"A CLIFF","red"]]],
+  [26.05,31.15, [[26.28,"CENTRAL BANK",""], [27.00,"RUSHES IN",""], [28.00,"WITH",""], [28.80,"RATE CUTS","grn"]]],
+  [31.30,32.30, [[31.30,"NOT","red"], [31.48,"THIS","red"], [31.74,"WEEK.","red"]]],
+  [32.35,35.55, [[32.45,"EARNING",""], [33.42,"$65 BILLION","grn"], [34.42,"QUARTERLY",""], [35.06,"PROFIT","grn"]]],
+  [35.55,37.35, [[35.55,"DOES NOT",""], [36.00,"CRASH","red"], [36.34,"-42%","red"]]],
+  [37.35,40.85, [[37.45,"BECAUSE",""], [38.05,"CUSTOMERS",""], [38.70,"GOT BORED OF",""], [39.80,"GPUS","gold"]]],
+  [41.00,42.85, [[41.05,"SO WHAT",""], [41.40,"CRACKED","red"], [42.20,"THE DAM?","red"]]],
+  [42.90,44.45, [[42.95,"CHIPS","grn"], [43.40,"WERE",""], [43.70,"SELLING,","grn"]]],
+  [44.45,47.35, [[44.65,"CORPORATE",""], [45.50,"CONTROLS","red"], [46.34,"WERE CRACKING.","red"]]],
+  [47.45,50.00, [[47.48,"MISS THE",""], [47.75,"5-DAY","gold"], [48.28,"RULE 12b-25","gold"], [49.42,"DEADLINE","red"]]],
+  [50.00,52.35, [[50.38,"SECURITY",""], [50.92,"SHUTTER","red"], [51.42,"SLAMS SHUT!","red"]]],
+  [52.45,55.20, [[52.55,"YOU BECOME",""], [53.26,"AN",""], [53.55,"UNTIMELY FILER.","red"]]],
+  [55.20,58.65, [[55.30,"WKSI SHELF","gold"], [56.45,"VANISHES FOR",""], [56.96,"12 MONTHS!","red"]]]
+];
+
+// 17 Surgical Curated Whitelisted SFX (17.3/min — punchy Shorts timing, 100% whitelisted!)
+const EV = [
+  { t: 0.15,  sample: "clock_ticking",  gain: 0.50, dur: 1.4 },
+  { t: 1.65,  sample: "cinema_boom",    gain: 0.80 },
+  { t: 5.05,  sample: "whoosh_deep",    gain: 0.65 },
+  { t: 7.20,  sample: "heavy_lever",    gain: 0.72, dur: 1.0 },
+  { t: 11.20, sample: "whoosh_deep",    gain: 0.65 },
+  { t: 16.65, sample: "glass_crack",    gain: 0.72, dur: 0.9 },
+  { t: 19.75, sample: "anvil_drop",     gain: 0.72 },
+  { t: 22.90, sample: "whoosh_light",   gain: 0.60 },
+  { t: 31.15, sample: "swish",          gain: 0.70 },
+  { t: 31.40, sample: "cinema_boom",    gain: 0.78 },
+  { t: 33.40, sample: "cash_chime",     gain: 0.65 },
+  { t: 41.15, sample: "glass_crack",    gain: 0.72, dur: 0.9 },
+  { t: 42.85, sample: "paper_rustle",   gain: 0.64, dur: 0.9 },
+  { t: 47.45, sample: "whoosh_deep",    gain: 0.65 },
+  { t: 50.90, sample: "heavy_lever",    gain: 0.75, dur: 1.0 },
+  { t: 51.85, sample: "cinema_boom",    gain: 0.80 },
+  { t: 55.30, sample: "bell_ding",      gain: 0.62 }
+];
+
+const scenes = ["s1","s2","s3","s4","s5","s6","s7","s8"].map((id) => document.getElementById(id));
+const capPill = document.getElementById("capPill");
+const topTagTxt = document.getElementById("topTagTxt");
+const s6DocInner = document.getElementById("s6-doc-inner");
+const s6Hl1 = document.getElementById("s6-hl1");
+const s6Hl2 = document.getElementById("s6-hl2");
+let lastKIdx = -1;
+let capSpans = [];
+
+function setActive(idx, label) {
+  scenes.forEach((s, i) => s.classList.toggle("active", i === idx));
+  topTagTxt.textContent = label;
+}
+
+WP.registerPage(DUR, EV, (t) => {
+  // Word-by-word Whisper Karaoke Pop Captions!
+  let kIdx = -1;
+  for (let i = 0; i < KARAOKE.length; i++) {
+    if (t >= KARAOKE[i][0] && t < KARAOKE[i][1]) { kIdx = i; break; }
+  }
+  if (kIdx >= 0) {
+    const phrase = KARAOKE[kIdx];
+    if (kIdx !== lastKIdx) {
+      lastKIdx = kIdx;
+      capPill.innerHTML = phrase[2].map((w, j) => `<span class="cap-w ${w[2]}" data-i="${j}">${w[1]}</span>`).join("");
+      capSpans = Array.from(capPill.querySelectorAll(".cap-w"));
+    }
+    const ws = phrase[2];
+    let activeW = 0;
+    for (let j = 0; j < ws.length; j++) { if (t >= ws[j][0]) activeW = j; }
+    capSpans.forEach((sp, j) => {
+      sp.classList.toggle("active", j === activeW);
+      sp.classList.toggle("done", j < activeW);
+    });
+    const pop = WP.springPop(t, phrase[0], 0.14);
+    capPill.style.opacity = "1";
+    capPill.style.transform = `scale(${lerp(0.86, 1.0, pop).toFixed(3)})`;
+  } else {
+    capPill.style.opacity = "0";
+  }
+
+  if (t < 5.00) {
+    setActive(0, "WEIRD PROTOCOL · WALL STREET");
+    const [sx, sy] = shakeOffset(t, 1.65, 22, 0.45);
+    const sc = lerp(1.0, 1.04, seg(t, 0, 5.0));
+    cam1.setAttribute("transform", `translate(${(540 + sx).toFixed(1)},${(960 + sy).toFixed(1)}) scale(${sc.toFixed(4)}) translate(-540,-960)`);
+
+    h1Top.setAttribute("opacity", eo(seg(t, 0.05, 0.35)).toFixed(3));
+    const bPop = WP.springPop(t, 1.55, 0.28);
+    h1Bomb.setAttribute("opacity", t >= 1.50 ? "1" : "0");
+    h1Bomb.setAttribute("transform", `translate(520,410) scale(${lerp(1.22, 1.0, bPop).toFixed(3)}) translate(-520,-410)`);
+
+    // Two sizzling cartoon bombs dropping in from sky & bouncing on impact at t=1.65s!
+    const d1 = eo(seg(t, 0.25, 1.65));
+    const bounce1 = t >= 1.65 ? Math.abs(Math.sin((t - 1.65) * 10)) * Math.exp(-(t - 1.65) * 3.5) * 55 : 0;
+    bombFed.g.setAttribute("transform", `translate(275, ${(lerp(-180, 740, d1) - bounce1).toFixed(1)}) rotate(${(Math.sin(t * 9) * 5 - 6).toFixed(1)})`);
+    bombFed.spark.setAttribute("transform", `translate(68, -156) scale(${(0.8 + Math.sin(t * 42) * 0.38).toFixed(2)}) rotate(${(t * 260).toFixed(0)})`);
+
+    const d2 = eo(seg(t, 0.55, 1.72));
+    const bounce2 = t >= 1.72 ? Math.abs(Math.sin((t - 1.72) * 10)) * Math.exp(-(t - 1.72) * 3.5) * 55 : 0;
+    bombNvda.g.setAttribute("transform", `translate(765, ${(lerp(-180, 740, d2) - bounce2).toFixed(1)}) rotate(${(Math.cos(t * 9) * 5 + 6).toFixed(1)})`);
+    bombNvda.spark.setAttribute("transform", `translate(68, -156) scale(${(0.8 + Math.cos(t * 44) * 0.38).toFixed(2)}) rotate(${(-t * 280).toFixed(0)})`);
+
+    // Shockwave burst rings + speed lines right on "BOMBS!"
+    const sw = seg(t, 1.65, 2.55);
+    speedLines1.setAttribute("opacity", (t >= 1.65 ? 0.95 : 0).toFixed(2));
+    shock1.setAttribute("r", lerp(30, 360, eo(sw)).toFixed(1));
+    shock1.setAttribute("opacity", (sw > 0 && sw < 1 ? 1 - sw : 0).toFixed(2));
+    shock2.setAttribute("r", lerp(30, 360, eo(sw)).toFixed(1));
+    shock2.setAttribute("opacity", (sw > 0 && sw < 1 ? 1 - sw : 0).toFixed(2));
+
+    // Little Weirdo sprinting frantically with flickering flaming head + dust puffs!
+    const runX = 520 + Math.sin(t * 4.2) * 195;
+    const facingLeft = Math.cos(t * 4.2) < 0;
+    const fireFrame = Math.floor(t * 10) % 2 === 0 ? "panic_fire" : "panic_fire_b";
+    weirdo1.update(t, {
+      pose: fireFrame,
+      action: "hop",
+      fx: t >= 1.65 ? "exclaim" : "none",
+      flipX: facingLeft,
+      x: runX, y: 1272,
+      pop: WP.springPop(t, 0.02, 0.25)
+    });
+    dust1.forEach((d, i) => {
+      const ph = ((t * 3.2 + i * 0.33) % 1);
+      const dir = facingLeft ? 1 : -1;
+      d.setAttribute("cx", (runX + dir * (48 + ph * 115)).toFixed(1));
+      d.setAttribute("cy", (1256 - ph * 32).toFixed(1));
+      d.setAttribute("r", (16 * (1 - ph * 0.65)).toFixed(1));
+      d.setAttribute("opacity", (0.75 * (1 - ph)).toFixed(2));
+    });
+  } else if (t < 11.20) {
+    setActive(1, "BOMB #1 · FEDERAL RESERVE");
+    fomcP.draw(t - 5.0, { zoom: 1.03 + (t - 5.0) * 0.012, overlay: "rgba(12,14,18,0.16)", desat: 0, contrast: 1, bright: 1, vignette: false });
+    const [sx, sy] = shakeOffset(t, 9.0, 14, 0.35);
+    const sc = lerp(1.0, 1.03, seg(t, 5.0, 11.2));
+    cam2.setAttribute("transform", `translate(${(540 + sx).toFixed(1)},${(960 + sy).toFixed(1)}) scale(${sc.toFixed(4)}) translate(-540,-960)`);
+
+    const rU = eio(seg(t, 6.8, 9.6));
+    rateBig2.textContent = `${lerp(3.75, 4.25, rU).toFixed(2)}%`;
+    rateFill2.setAttribute("width", lerp(90, 502, rU).toFixed(1));
+
+    // Banker Lever + Fed Temple cranking + Dollar Guy getting comically squashed flat!
+    banker2.update(t, { pose: "banker_lever", action: rU > 0.2 && rU < 0.95 ? "nod" : "idle", x: 190, y: 1332, pop: WP.springPop(t, 5.15, 0.26) });
+    fed2.update(t, { pose: "fed_temple", action: t >= 8.9 ? "hop" : "idle", x: 465, y: 1326, pop: WP.springPop(t, 5.35, 0.28) });
+    const sqY = lerp(1.0, 0.56, rU);
+    const sqX = lerp(1.0, 1.28, rU);
+    dollar2Wrap.setAttribute("transform", `translate(825, 1322) scale(${sqX.toFixed(3)}, ${sqY.toFixed(3)})`);
+    dollar2.update(t, { pose: "dollar_guy", fx: rU > 0.35 ? "sweat" : "none", jitter: rU > 0.4 ? 2.5 : 0, x: 0, y: 0 });
+    weight2.setAttribute("transform", `translate(825, ${lerp(885, 1140, rU).toFixed(1)})`);
+  } else if (t < 22.90) {
+    setActive(2, "BOMB #2 · NVIDIA ROLLERCOASTER");
+    tickP.draw(t - 11.2, { zoom: 1.04 + (t - 11.2) * 0.008, overlay: "rgba(12,14,18,0.78)", desat: 0, contrast: 1, bright: 1 });
+    const [sx, sy] = shakeOffset(t, 16.68, 20, 0.40);
+    const sc = lerp(1.0, 1.038, seg(t, 11.2, 22.9));
+    cam3.setAttribute("transform", `translate(${(540 + sx).toFixed(1)},${(960 + sy).toFixed(1)}) scale(${sc.toFixed(4)}) translate(-540,-960)`);
+
+    const bu = eo(seg(t, 11.5, 16.0));
+    nvBull3.setAttribute("stroke-dashoffset", (520 * (1 - bu)).toFixed(1));
+    const cu = eo(seg(t, 16.65, 19.4));
+    nvCrash3.setAttribute("stroke-dashoffset", (580 * (1 - cu)).toFixed(1));
+    decLbl3.setAttribute("opacity", eo(seg(t, 18.7, 19.5)).toFixed(3));
+
+    // Trader Weirdo literally RIDING the rollercoaster peak and crashing down!
+    if (t < 16.65) {
+      const rx = lerp(120, 515, bu);
+      const ry = lerp(795, 575, bu);
+      rider3.update(t, { pose: "trader_hype", action: "hop", fx: "sparkles", x: rx, y: ry });
+    } else {
+      const rx = lerp(515, 855, cu);
+      const ry = lerp(565, 855, cu);
+      rider3.update(t, { pose: "trader_wrecked", fx: "sweat", jitter: 3.0, x: rx, y: ry, speech: cu > 0.3 ? "WAIT NO!!" : "" });
+    }
+    bot3.update(t, { pose: "robot_ai", fx: t >= 16.65 ? "steam" : "none", x: 165, y: 765, pop: WP.springPop(t, 12.2, 0.30) });
+
+    liq42.update(eo(seg(t, 16.6, 19.6)), t);
+    ntDrop3.setAttribute("opacity", eo(seg(t, 19.55, 20.0)).toFixed(3));
+    const stP = WP.springPop(t, 20.1, 0.26);
+    lateStamp3.setAttribute("opacity", stP > 0.02 ? "1" : "0");
+    lateStamp3.setAttribute("transform", `translate(724, 1110) rotate(-11) scale(${lerp(1.5, 1.0, stP).toFixed(3)})`);
+  } else if (t < 32.25) {
+    setActive(3, "THE WALL STREET ANOMALY");
+    const [sx, sy] = shakeOffset(t, 31.38, 22, 0.38);
+    const sc = lerp(1.0, 1.035, seg(t, 22.9, 32.25));
+    cam4.setAttribute("transform", `translate(${(540 + sx).toFixed(1)},${(960 + sy).toFixed(1)}) scale(${sc.toFixed(4)}) translate(-540,-960)`);
+
+    const fallU = eo(seg(t, 24.4, 27.2));
+    dropTag4.setAttribute("transform", `translate(${lerp(350, 520, fallU).toFixed(1)}, ${lerp(580, 1075, fallU).toFixed(1)}) rotate(${lerp(0, 28, fallU).toFixed(1)})`);
+
+    // Parachute floats down -> at 31.1s GIANT SCISSORS SNIP THE STRINGS!
+    const chU = eo(seg(t, 27.1, 30.0));
+    const snipU = eo(seg(t, 31.12, 32.15));
+    const sway = Math.sin(t * 3.8) * 14;
+    chuteCanopy4.setAttribute("opacity", (chU * (1 - snipU * 0.7)).toFixed(3));
+    chuteCanopy4.setAttribute("transform", `translate(${(700 + sway + snipU * 260).toFixed(1)}, ${(lerp(420, 615, chU) - snipU * 290).toFixed(1)}) rotate(${(snipU * 38).toFixed(1)})`);
+    chuteBox4.setAttribute("opacity", chU.toFixed(3));
+    chuteBox4.setAttribute("transform", `translate(${(700 + sway).toFixed(1)}, ${(lerp(530, 725, chU) + snipU * 360).toFixed(1)}) rotate(${(snipU * -24).toFixed(1)})`);
+
+    // Animated Scissors flying in and snapping shut at 31.15s!
+    const scIn = eo(seg(t, 30.2, 31.05));
+    const bite = seg(t, 31.05, 31.25);
+    scisG.setAttribute("opacity", t >= 30.15 && t < 31.6 ? "1" : "0");
+    scisG.setAttribute("transform", `translate(${lerp(980, 740, scIn).toFixed(1)}, 672)`);
+    bladeTop.setAttribute("transform", `rotate(${lerp(24, 2, bite).toFixed(1)})`);
+    bladeBot.setAttribute("transform", `rotate(${lerp(-24, -2, bite).toFixed(1)})`);
+
+    const ns = WP.springPop(t, 31.35, 0.22);
+    notStamp4.setAttribute("opacity", t >= 31.32 ? "1" : "0");
+    notStamp4.setAttribute("transform", `translate(515, 760) rotate(-7) scale(${lerp(1.5, 1.0, ns).toFixed(3)})`);
+
+    weirdo4.update(t, {
+      pose: t >= 31.32 ? "shock_head_grab" : "deadpan_idle",
+      fx: t >= 31.32 ? "exclaim" : "none",
+      x: 218, y: 1270,
+      pop: WP.springPop(t, 23.05, 0.28)
+    });
+    if (t >= 31.42) {
+      const dropU = eo(seg(t, 31.42, 31.82));
+      upside4.update(t, { pose: "upside_down_peek", x: 855, y: lerp(140, 470, dropU) });
+    } else {
+      upside4.update(t, { opacity: 0 });
+    }
+  } else if (t < 42.85) {
+    setActive(4, "THE $65B PROFIT PARADOX");
+    const [sx, sy] = shakeOffset(t, 41.18, 18, 0.42);
+    const sc = lerp(1.0, 1.038, seg(t, 32.25, 42.85));
+    cam5.setAttribute("transform", `translate(${(540 + sx).toFixed(1)},${(960 + sy).toFixed(1)}) scale(${sc.toFixed(4)}) translate(-540,-960)`);
+
+    // Animated green cash fountain spraying from $65.3B bars!
+    const gU = eo(seg(t, 35.8, 36.7));
+    bills5.forEach((b) => {
+      const ph = ((t * 0.85 + b.ph) % 1);
+      const bx = 310 + Math.cos(b.ang) * b.spd * ph;
+      const by = 680 + Math.sin(b.ang) * b.spd * ph + 320 * ph * ph;
+      b.g.setAttribute("transform", `translate(${bx.toFixed(1)}, ${by.toFixed(1)}) rotate(${(ph * 360 + b.ph * 90).toFixed(0)})`);
+      b.g.setAttribute("opacity", ((1 - gU * 0.82) * Math.sin(ph * Math.PI)).toFixed(2));
+    });
+
+    const b1h = 520 * eo(seg(t, 32.5, 34.1));
+    const b2h = 435 * eo(seg(t, 33.2, 34.8));
+    pBar5a.setAttribute("y", (1075 - b1h).toFixed(1));
+    pBar5a.setAttribute("height", b1h.toFixed(1));
+    pBar5b.setAttribute("y", (1075 - b2h).toFixed(1));
+    pBar5b.setAttribute("height", b2h.toFixed(1));
+
+    profGroup5.setAttribute("opacity", lerp(1.0, 0.16, gU).toFixed(3));
+    ghost5.setAttribute("opacity", gU.toFixed(3));
+
+    // Dam crack bursting + water drops shooting out!
+    const crU = eo(seg(t, 41.12, 42.2));
+    damCrack5.setAttribute("stroke-dashoffset", (940 * (1 - crU)).toFixed(1));
+    crackBranch5.setAttribute("stroke-dashoffset", (320 * (1 - eo(seg(t, 41.45, 42.3)))).toFixed(1));
+    drops5.forEach((dr, i) => {
+      const dp = seg(t, 41.25 + i * 0.08, 42.65);
+      const dir = i % 2 === 0 ? -1 : 1;
+      const dx = 515 + dir * (35 + dp * (140 + i * 28));
+      const dy = 560 + i * 75 - Math.sin(dp * Math.PI) * 90 + dp * 140;
+      dr.setAttribute("transform", `translate(${dx.toFixed(1)}, ${dy.toFixed(1)}) rotate(${(dir * 35).toFixed(0)})`);
+      dr.setAttribute("opacity", (dp > 0 && dp < 1 ? 1 - dp * 0.4 : 0).toFixed(2));
+    });
+
+    frog5.update(t, { pose: "frog_greedy", action: "hop", opacity: 1 - gU, x: 755, y: 830, pop: WP.springPop(t, 33.1, 0.28) });
+    cat5.update(t, {
+      pose: t >= 36.1 ? "cat_scream" : "cat_unimpressed",
+      fx: t >= 41.1 ? "exclaim" : "none",
+      x: 758, y: 1215,
+      pop: WP.springPop(t, 32.5, 0.28)
+    });
+  } else if (t < 47.45) {
+    setActive(5, "REAL SEC EDGAR · FORM NT 10-Q");
+    const scU = eio(seg(t, 42.9, 46.9));
+    s6DocInner.style.transform = `translateY(${lerp(-90, -1120, scU).toFixed(1)}px) scale(1.03)`;
+    s6Hl1.style.width = `${(86 * eo(seg(t, 43.9, 45.2))).toFixed(1)}%`;
+    s6Hl2.style.width = `${(82 * eo(seg(t, 45.1, 46.4))).toFixed(1)}%`;
+
+    // Detective magnifying glass sweeping across highlighted Part III confession!
+    mag6.setAttribute("transform", `translate(${lerp(240, 720, scU).toFixed(1)}, ${(520 + Math.sin(t * 4) * 32).toFixed(1)})`);
+
+    v6a.setAttribute("opacity", eo(seg(t, 43.0, 43.45)).toFixed(3));
+    v6b.setAttribute("opacity", eo(seg(t, 44.5, 44.95)).toFixed(3));
+    bot6.update(t, { pose: "robot_ai", action: "hop", fx: "sparkles", x: 268, y: 1295, pop: WP.springPop(t, 43.05, 0.25) });
+    fine6.update(t, { pose: "this_is_fine", x: 740, y: 1300, pop: WP.springPop(t, 44.55, 0.25) });
+  } else if (t < 55.20) {
+    setActive(6, "SEC RULE 12b-25 · SHELF TRAP");
+    const [sx, sy] = shakeOffset(t, 51.85, 22, 0.42);
+    const sc = lerp(1.0, 1.032, seg(t, 47.45, 55.2));
+    cam7.setAttribute("transform", `translate(${(540 + sx).toFixed(1)},${(960 + sy).toFixed(1)}) scale(${sc.toFixed(4)}) translate(-540,-960)`);
+
+    hl7.setAttribute("width", (620 * eo(seg(t, 47.7, 49.2))).toFixed(1));
+    dayNodes7.forEach((dn, i) => {
+      dn.setAttribute("opacity", eo(seg(t, 47.6 + i * 0.42, 47.9 + i * 0.42)).toFixed(3));
+    });
+
+    const shU = eio(seg(t, 50.85, 51.90));
+    shPanel7.setAttribute("transform", `translate(0, ${lerp(-430, 0, shU).toFixed(1)})`);
+    shTxt7.setAttribute("opacity", shU > 0.88 ? "1" : "0");
+    st7.textContent = shU > 0.5 ? "SHELF LOCKED" : "5-DAY GRACE";
+    st7.setAttribute("fill", shU > 0.5 ? "#f87171" : "#4ade80");
+
+    // Golden impact sparks flying out when shutter slams!
+    const spP = seg(t, 51.82, 52.55);
+    sparks7.forEach((sp, i) => {
+      const a = -Math.PI * (0.1 + (i / 7) * 0.8);
+      const sx2 = 160 + (i / 7) * 680 + Math.cos(a) * spP * 120;
+      const sy2 = 1068 + Math.sin(a) * spP * 140 + spP * spP * 90;
+      sp.setAttribute("transform", `translate(${sx2.toFixed(1)}, ${sy2.toFixed(1)}) scale(${(1.2 - spP * 0.7).toFixed(2)})`);
+      sp.setAttribute("opacity", (spP > 0 && spP < 1 ? 1 - spP : 0).toFixed(2));
+    });
+
+    lawyer7.update(t, { pose: "lawyer_sweat", fx: "sweat", action: t >= 51.85 ? "hop" : "idle", x: 315, y: 1320, pop: WP.springPop(t, 48.0, 0.28) });
+    frog7.update(t, { pose: "frog_panic", fx: t >= 51.85 ? "exclaim" : "none", action: t >= 51.85 ? "hop" : "idle", x: 685, y: 1320, pop: WP.springPop(t, 51.85, 0.25) });
+  } else {
+    setActive(7, "WEIRD PROTOCOL · FULL EPISODE");
+    const sc = lerp(1.0, 1.045, seg(t, 55.2, 59.0));
+    cam8.setAttribute("transform", `translate(540,960) scale(${sc.toFixed(4)}) translate(-540,-960)`);
+    const bp = WP.springPop(t, 55.22, 0.26);
+    banPlaque8.setAttribute("transform", `translate(514,370) scale(${lerp(1.22, 1.0, bp).toFixed(3)}) translate(-514,-370)`);
+    weirdo8.update(t, { pose: "smug_shades", action: "nod", x: 280, y: 925, pop: WP.springPop(t, 55.28, 0.26) });
+    capy8.update(t, { pose: "capy_money", action: "nod", fx: "sparkles", x: 740, y: 915, pop: WP.springPop(t, 55.45, 0.28), speech: "4.25% chill." });
+    ctaArrow8.setAttribute("y", (1230 + Math.sin(t * 11) * 12).toFixed(1));
+  }
+});
+</script>
+</body>
+</html>

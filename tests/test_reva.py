@@ -1119,19 +1119,20 @@ class TestRevaSplitTools(unittest.TestCase):
         import wave
         from PIL import Image
 
-        # 1. Verify studio/styles list & show on repo studio blueprints.
+        # 1. Verify studio/styles list (2D/3D + approved/rejected + showcase) & show on repo studio blueprints.
         ls_out = run_cli(REVA_LAB_PY, self.ws, "styles", "list", lab_dir=self.lab_dir)
+        self.assertIn("blender-webgpu-25d", ls_out.stdout)
+        self.assertIn("[APPROVED ]", ls_out.stdout)
         self.assertIn("simple-realistic", ls_out.stdout)
-        self.assertIn("(1)", ls_out.stdout)
 
-        show_out = run_cli(REVA_LAB_PY, self.ws, "styles", "show", "simple-realistic", lab_dir=self.lab_dir)
+        show_out = run_cli(REVA_LAB_PY, self.ws, "styles", "show", "blender-webgpu-25d", lab_dir=self.lab_dir)
         self.assertIn("## 1. Essence, and what it is not", show_out.stdout)
         self.assertIn("## 11. Variation space", show_out.stdout)
 
-        # 2. Verify `styles init --from-study` populates real measured data into an isolated studio dir.
+        # 2. Verify `styles init --from-study` + showcase (3 pics + 1 video) + approve/reject into an isolated studio dir.
         run_cli(REVA_PY, self.ws, "code", "scrape", "style-src", self.wide_mp4, lab_dir=self.lab_dir)
         tmp_studio = os.path.join(self.tmp.name, "studio_isolated")
-        shutil.copytree(os.path.join(REPO, "studio"), tmp_studio)
+        shutil.copytree(os.path.join(REPO, "studio"), tmp_studio, ignore=shutil.ignore_patterns("showcase"))
         init_out = run_cli(
             REVA_LAB_PY,
             self.ws,
@@ -1278,6 +1279,8 @@ class TestRevaSplitTools(unittest.TestCase):
         import reva_flow
 
         # 1. Offline model ID & Omni 1.2 / Veo 3.1 clip-duration resolution parity.
+        self.assertEqual(reva_flow.DEFAULT_IMAGE_MODEL, "gemini-nano-banana-3-image")
+        self.assertEqual(reva_flow.image_request_model("gemini-nano-banana-3-image", "9:16"), "gemini-nano-banana-3-image-portrait")
         self.assertEqual(reva_flow.image_request_model("gemini-3.1-flash-image", "9:16"), "gemini-3.1-flash-image-portrait")
         self.assertEqual(reva_flow.image_request_model("gemini-3.1-flash-image-landscape-2k", "9:16"), "gemini-3.1-flash-image-portrait-2k")
         self.assertEqual(reva_flow.image_request_model("gemini-3.0-pro-image", "1:1", size="4k"), "gemini-3.0-pro-image-square-4k")
@@ -1288,14 +1291,14 @@ class TestRevaSplitTools(unittest.TestCase):
 
         opts_img = reva_flow.model_options(
             [
-                {"id": "gemini-3.1-flash-image-landscape", "display_name": "Nano Banana 2.1"},
-                {"id": "gemini-3.1-flash-image-portrait", "display_name": "Nano Banana 2.1"},
+                {"id": "gemini-nano-banana-3-image-landscape", "display_name": "Nano Banana 3"},
+                {"id": "gemini-nano-banana-3-image-portrait", "display_name": "Nano Banana 3"},
                 {"id": "omni-1.2-flash-6s-portrait", "display_name": "Omni 1.2 Flash · 6s · portrait"},
             ],
             kind="image",
         )
         self.assertEqual(len(opts_img), 1)
-        self.assertEqual(opts_img[0]["id"], "gemini-3.1-flash-image")
+        self.assertEqual(opts_img[0]["id"], "gemini-nano-banana-3-image")
         opts_vid = reva_flow.model_options(
             [
                 {"id": "omni-1.2-flash-6s-portrait", "display_name": "Omni 1.2 Flash · 6s · portrait"},
@@ -1322,7 +1325,7 @@ class TestRevaSplitTools(unittest.TestCase):
                 if self.path == "/v1/models":
                     payload = json.dumps({
                         "data": [
-                            {"id": "gemini-3.1-flash-image-portrait", "display_name": "Nano Banana 2.1"},
+                            {"id": "gemini-nano-banana-3-image-portrait", "display_name": "Nano Banana 3"},
                             {"id": "omni-1.2-flash-6s-portrait", "display_name": "Omni 1.2 Flash · 6s · portrait"},
                         ]
                     }).encode("utf-8")
@@ -1387,7 +1390,7 @@ class TestRevaSplitTools(unittest.TestCase):
                 api_key="test-flow-secret",
                 backend="http",
             )
-            self.assertEqual(r_img["model"], "gemini-3.1-flash-image-portrait")
+            self.assertEqual(r_img["model"], "gemini-nano-banana-3-image-portrait")
             self.assertTrue(os.path.isfile(out_img))
             with open(out_img, "rb") as fp:
                 self.assertEqual(fp.read(), fake_png)
@@ -1482,7 +1485,7 @@ class TestRevaSplitTools(unittest.TestCase):
 
             with open(os.path.join(main_dir, "settings.js"), "w", encoding="utf-8") as fp:
                 fp.write(
-                    "exports.getSettings = () => ({ flowLocalEnabled: true, flowHeadless: true, imageModel: 'gemini-3.1-flash-image', videoModel: 'omni-1.2-flash' });\n"
+                    "exports.getSettings = () => ({ flowLocalEnabled: true, flowHeadless: true, imageModel: 'gemini-nano-banana-3-image', videoModel: 'omni-1.2-flash' });\n"
                     "exports.getSecret = k => ({ flowLocalKey: 'sec-local-key', flowAdmin: 'sec-admin-pass', flowKey: '' }[k] || '');\n"
                 )
             with open(os.path.join(main_dir, "providers.js"), "w", encoding="utf-8") as fp:
@@ -1535,11 +1538,11 @@ class TestRevaSplitTools(unittest.TestCase):
                 fp.write(
                     "const fs = require('fs');\n"
                     "let tries = 0;\n"
-                    "exports.imageModel = aspect => aspect === '9:16' ? 'gemini-3.1-flash-image-portrait' : 'gemini-3.1-flash-image-landscape';\n"
+                    "exports.imageModel = aspect => aspect === '9:16' ? 'gemini-nano-banana-3-image-portrait' : 'gemini-nano-banana-3-image-landscape';\n"
                     "exports.videoModel = () => 'omni-1.2-flash-6s-landscape';\n"
                     "exports.clipSeconds = s => Math.round(s);\n"
                     "exports.orientation = a => a === '9:16' ? 'portrait' : 'landscape';\n"
-                    "exports.listModels = async () => [{ id: 'omni-1.2-flash', name: 'Omni' }, { id: 'gemini-3.1-flash-image', name: 'Img' }];\n"
+                    "exports.listModels = async () => [{ id: 'omni-1.2-flash', name: 'Omni' }, { id: 'gemini-nano-banana-3-image', name: 'Img' }];\n"
                     "exports.generate = async ({ outFile }) => {\n"
                     "  tries += 1;\n"
                     "  if (tries === 1) throw new Error('page_not_ready: Flow studio is not ready');\n"
@@ -1832,6 +1835,282 @@ class TestRevaSplitTools(unittest.TestCase):
             self.assertEqual(len(comp["stills"]), 2)
             meta = C.probe_media(out_comp)
             self.assertEqual((meta["width"], meta["height"]), (640, 360))
+
+    def test_21_pre_handoff_qc_gate(self):
+        """Verify `reva_render.py qc` passes clean animated scenes and rejects broken/blank/cropped ones."""
+        render_py = os.path.join(REPO, "lab", "kit", "reva_render.py")
+        with tempfile.TemporaryDirectory() as td:
+            good_dir = os.path.join(td, "good_scene")
+            os.makedirs(good_dir, exist_ok=True)
+            with open(os.path.join(good_dir, "index.html"), "w", encoding="utf-8") as fp:
+                fp.write(
+                    """<!doctype html><html><body style="margin:0;background:#0f172a;">
+                    <canvas id="c" width="320" height="240"></canvas>
+                    <script>
+                      const cv = document.getElementById('c');
+                      const ctx = cv.getContext('2d');
+                      window.DUR = 3.0;
+                      window.render = function(t) {
+                        ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 320, 240);
+                        ctx.fillStyle = '#facc15'; ctx.fillRect(20 + t * 60, 80, 70, 70);
+                      };
+                      window.TEXTS = function(t) {
+                        return [{ id: 'title', text: 'Clean Title', x0: 20, y0: 20, x1: 180, y1: 50 }];
+                      };
+                      window.render(0);
+                      window.READY = true;
+                    </script></body></html>"""
+                )
+
+            p_ok = subprocess.run(
+                [sys.executable, render_py, "qc", good_dir, "--size", "320x240", "--samples", "4", "--cols", "2", "--tile-w", "160", "--gl", "none"],
+                capture_output=True, text=True, timeout=60,
+            )
+            self.assertEqual(p_ok.returncode, 0, msg=p_ok.stdout + "\n" + p_ok.stderr)
+            with open(os.path.join(good_dir, "qc", "qc_report.json"), encoding="utf-8") as fp:
+                rep_ok = json.load(fp)
+            self.assertEqual(rep_ok["status"], "PASS")
+            self.assertTrue(os.path.isfile(os.path.join(good_dir, "qc", "qc_sheet.jpg")))
+
+            # Broken scene: cropped text + blank canvas -> must FAIL (exit code 1)
+            bad_dir = os.path.join(td, "bad_scene")
+            os.makedirs(bad_dir, exist_ok=True)
+            with open(os.path.join(bad_dir, "index.html"), "w", encoding="utf-8") as fp:
+                fp.write(
+                    """<!doctype html><html><body style="margin:0;background:#000;">
+                    <script>
+                      window.DUR = 2.0;
+                      window.render = function(t) {};
+                      window.TEXTS = function(t) {
+                        return [{ id: 'bad', text: 'Clipped', x0: 290, y0: 10, x1: 360, y1: 40 }];
+                      };
+                      window.READY = true;
+                    </script></body></html>"""
+                )
+            p_bad = subprocess.run(
+                [sys.executable, render_py, "qc", bad_dir, "--size", "320x240", "--samples", "3", "--cols", "3", "--tile-w", "160", "--gl", "none"],
+                capture_output=True, text=True, timeout=60,
+            )
+            self.assertNotEqual(p_bad.returncode, 0, msg="expected QC gate to reject blank+cropped scene")
+            with open(os.path.join(bad_dir, "qc", "qc_report.json"), encoding="utf-8") as fp:
+                rep_bad = json.load(fp)
+            self.assertEqual(rep_bad["status"], "FAIL")
+            self.assertTrue(len(rep_bad["blank_frames"]) > 0)
+            self.assertTrue(len(rep_bad["text_issues"]["cropped"]) > 0)
+
+    def test_22_browse_directory_news_radar_and_footage_hunt(self):
+        from pathlib import Path
+
+        kit_dir = os.path.join(REPO, "lab", "kit")
+        if kit_dir not in sys.path:
+            sys.path.insert(0, kit_dir)
+        import web_capture
+        import research as mod_research
+
+        # 1. Upgraded web_capture link/embed/project-page discovery + WordPress ?_=N dedup.
+        sample_html = (
+            '<html><head><meta property="og:video" content="https://lab.ethz.ch/demo.mp4?_=2"></head>'
+            '<body>'
+            '<video src="https://lab.ethz.ch/demo.mp4?_=3"></video>'
+            '<video data-src="https://lab.ethz.ch/demo.mp4"></video>'
+            '<iframe src="https://www.youtube.com/embed/9URnHWqpSHI?rel=0"></iframe>'
+            '<a href="https://avero.ethz.ch/">Official AVERO Lab</a>'
+            '<a href="https://facebook.com/sharer/sharer.php">Share</a>'
+            '</body></html>'
+        )
+        ml = web_capture.extract_media_links(sample_html, base_url="https://news.example.com/story")
+        self.assertEqual(ml["videos"], ["https://lab.ethz.ch/demo.mp4"])
+        self.assertIn("https://www.youtube.com/watch?v=9URnHWqpSHI", ml["embeds"])
+        self.assertIn("https://avero.ethz.ch/", ml["project_pages"])
+        self.assertFalse(any("facebook.com" in u for u in ml["project_pages"]))
+
+        txt_urls = web_capture.extract_urls_from_text(
+            "Follow the team: https://avero.ethz.ch and watch https://youtu.be/9URnHWqpSHI or https://x.com/eth"
+        )
+        self.assertIn("https://avero.ethz.ch", txt_urls["project_pages"])
+        self.assertIn("https://www.youtube.com/watch?v=9URnHWqpSHI", txt_urls["embeds"])
+
+        # 2. Curated directory (`reva research sources`) works without an existing study.
+        src_out = run_cli(
+            REVA_PY, self.ws, "research", "sources",
+            "--query", "inspection drone robotics", "--video-only", "--json",
+            lab_dir=self.lab_dir,
+        )
+        recs = json.loads(src_out.stdout)
+        self.assertTrue(len(recs) >= 3)
+        ids = [r["id"] for r in recs]
+        self.assertTrue(any(x in ids[:5] for x in ("eth-zurich-focus", "mit-robotics", "ieee-spectrum")))
+
+        # 3. Offline RSS 2.0 + Atom feed parser & discover_news.
+        rss_path = os.path.join(self.tmp.name, "mock_feed.xml")
+        with open(rss_path, "w", encoding="utf-8") as fp:
+            fp.write(
+                '<?xml version="1.0" encoding="UTF-8"?>'
+                '<feed xmlns="http://www.w3.org/2005/Atom">'
+                '<entry><title>AVERO Enclosed-Propeller Inspection Drone</title>'
+                '<link rel="alternate" href="https://news.example.org/avero"/>'
+                '<updated>2026-01-05T10:00:00Z</updated>'
+                '<summary>Built at ETH Zurich. Project page: https://avero.ethz.ch/</summary>'
+                '</entry></feed>'
+            )
+        rss_uri = Path(rss_path).resolve().as_uri()
+        feed_items = mod_research.fetch_rss_feed(rss_uri, max_items=5)
+        self.assertEqual(len(feed_items), 1)
+        self.assertEqual(feed_items[0]["title"], "AVERO Enclosed-Propeller Inspection Drone")
+        self.assertIn("https://avero.ethz.ch/", feed_items[0]["project_links"])
+
+        # 4. Offline 2-hop footage hunt: local HTML page -> raw MP4 download + ffmpeg contact sheet.
+        run_cli(REVA_PY, self.ws, "code", "scrape", "hunt-study", self.short_mp4, lab_dir=self.lab_dir)
+        sdir = os.path.join(self.ws, "hunt-study")
+        mp4_uri = Path(self.short_mp4).resolve().as_uri()
+        proj_html = os.path.join(self.tmp.name, "mock_project_site.html")
+        with open(proj_html, "w", encoding="utf-8") as fp:
+            fp.write(
+                f"<!doctype html><html><head><title>Mock Lab Demo</title></head>"
+                f"<body><video src='{mp4_uri}'></video>"
+                f"<iframe src='https://www.youtube.com/embed/9URnHWqpSHI'></iframe></body></html>"
+            )
+        proj_uri = Path(proj_html).resolve().as_uri()
+        h_res = mod_research.hunt_primary_footage(
+            sdir,
+            query="",
+            seed_urls=[proj_uri],
+            max_yt=0,
+            max_pages=1,
+            download_mp4=1,
+            download_yt=0,
+            contact_sheets=True,
+            lab_dir=self.lab_dir,
+        )
+        self.assertEqual(len(h_res["direct_videos"]), 1)
+        self.assertIn("https://www.youtube.com/watch?v=9URnHWqpSHI", h_res["embedded_videos"])
+        self.assertEqual(len(h_res["downloaded"]), 1)
+        dl_asset = os.path.join(sdir, h_res["downloaded"][0]["local_asset"])
+        self.assertTrue(os.path.isfile(dl_asset))
+        sheet_rel = h_res["downloaded"][0]["contact_sheet"]
+        self.assertTrue(bool(sheet_rel))
+        self.assertTrue(os.path.isfile(os.path.join(sdir, sheet_rel)))
+        self.assertTrue(os.path.isfile(os.path.join(sdir, h_res["manifest_asset"])))
+
+
+class TestThreeJsAssetsVault(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.ws = os.path.join(self.tmp.name, "studies")
+        self.lab_dir = os.path.join(self.tmp.name, "lab")
+        os.makedirs(self.ws, exist_ok=True)
+        os.makedirs(os.path.join(self.lab_dir, "assets", "models3d", "demo_box"), exist_ok=True)
+        os.makedirs(os.path.join(self.lab_dir, "assets", "textures", "stone_floor"), exist_ok=True)
+        os.makedirs(os.path.join(self.lab_dir, "assets", "hdri"), exist_ok=True)
+
+        # Synthetic minimal valid glTF with node transform, bounds, and 1 animation clip
+        gltf_doc = {
+            "asset": {"version": "2.0", "generator": "REVA-Test"},
+            "scene": 0,
+            "scenes": [{"nodes": [0]}],
+            "nodes": [{"name": "CrateLid", "mesh": 0, "scale": [2.0, 2.0, 2.0]}],
+            "meshes": [{"name": "BoxMesh", "primitives": [{"attributes": {"POSITION": 0}, "indices": 1, "mode": 4}]}],
+            "accessors": [
+                {"count": 8, "type": "VEC3", "min": [-0.5, 0.0, -0.25], "max": [0.5, 1.0, 0.25]},
+                {"count": 36, "type": "SCALAR"},
+            ],
+            "materials": [{"name": "Wood", "alphaMode": "MASK"}],
+            "animations": [{"name": "OpenLid"}],
+        }
+        with open(os.path.join(self.lab_dir, "assets", "models3d", "demo_box", "demo_box.gltf"), "w", encoding="utf-8") as fp:
+            json.dump(gltf_doc, fp)
+
+        # Synthetic minimal valid GLB binary
+        import struct
+        raw_json = json.dumps(gltf_doc).encode("utf-8")
+        pad = (4 - (len(raw_json) % 4)) % 4
+        raw_json += b" " * pad
+        glb_bytes = struct.pack("<4sII", b"glTF", 2, 12 + 8 + len(raw_json)) + struct.pack("<II", len(raw_json), 0x4E4F534A) + raw_json
+        with open(os.path.join(self.lab_dir, "assets", "models3d", "mini_robot.glb"), "wb") as fp:
+            fp.write(glb_bytes)
+
+        # Synthetic PBR texture maps + HDRI
+        for fn in ("diffuse.jpg", "nor_gl.jpg", "rough.jpg"):
+            with open(os.path.join(self.lab_dir, "assets", "textures", "stone_floor", fn), "wb") as fp:
+                fp.write(b"\xff\xd8\xff\xd9")
+        with open(os.path.join(self.lab_dir, "assets", "hdri", "studio_sky_1k.hdr"), "wb") as fp:
+            fp.write(b"#?RADIANCE\n\n")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_scan_list_search_inspect_stage_offline(self):
+        # 1. Scan & build catalog.json
+        r_scan = run_cli(REVA_PY, self.ws, "assets", "scan", "--json", lab_dir=self.lab_dir)
+        cat = json.loads(r_scan.stdout)
+        self.assertEqual(cat["schema"], "reva-threejs-assets")
+        ids = {a["id"]: a for a in cat["assets"]}
+        self.assertIn("demo_box", ids)
+        self.assertIn("mini_robot", ids)
+        self.assertIn("stone_floor", ids)
+        self.assertIn("studio_sky_1k", ids)
+
+        # Verify pure-Python glTF + GLB bounds & animation extraction (scale=2 applied)
+        box_meta = ids["demo_box"]["gltf"]
+        self.assertEqual(box_meta["size_m"], [2.0, 2.0, 1.0])
+        self.assertEqual(box_meta["triangles"], 12)
+        self.assertEqual(box_meta["animations"], ["OpenLid"])
+        self.assertEqual(box_meta["alpha_modes"], ["MASK"])
+        self.assertEqual(ids["mini_robot"]["gltf"]["format"], "glb")
+        self.assertEqual(ids["mini_robot"]["gltf"]["size_m"], [2.0, 2.0, 1.0])
+
+        # Verify PBR map slot resolution
+        self.assertIn("map", ids["stone_floor"]["maps"])
+        self.assertIn("normalMap", ids["stone_floor"]["maps"])
+        self.assertIn("roughnessMap", ids["stone_floor"]["maps"])
+
+        # 2. Local search via unified `reva assets search` (matches both by ID and by glTF node name)
+        r_sr = run_cli(REVA_PY, self.ws, "assets", "search", "demo_box", "--provider", "local", "--json", lab_dir=self.lab_dir)
+        sr = json.loads(r_sr.stdout)
+        self.assertEqual(sr["count"], 1)
+        self.assertEqual(sr["results"][0]["provider_id"], "demo_box")
+
+        r_node = run_cli(REVA_PY, self.ws, "assets", "search", "CrateLid", "--provider", "local", "--json", lab_dir=self.lab_dir)
+        sr_node = json.loads(r_node.stdout)
+        self.assertEqual(sr_node["count"], 2)
+
+        # 3. Inspect outputs Three.js snippet with playClip
+        r_in = run_cli(REVA_PY, self.ws, "assets", "inspect", "demo_box", lab_dir=self.lab_dir)
+        self.assertIn("assets.loadModel", r_in.stdout)
+        self.assertIn('playClip(obj, "OpenLid")', r_in.stdout)
+
+        # 4. Stage copies asset cleanly to standalone target folder
+        stage_dir = os.path.join(self.tmp.name, "scene_bundle", "assets")
+        run_cli(REVA_PY, self.ws, "assets", "stage", "demo_box", "--to", stage_dir, lab_dir=self.lab_dir)
+        self.assertTrue(os.path.isfile(os.path.join(stage_dir, "models3d", "demo_box", "demo_box.gltf")))
+
+
+class TestGitHubVideoSkillsRadar(unittest.TestCase):
+    def test_catalog_schema_and_radar_cli(self):
+        real_lab = os.path.join(REPO, "lab")
+        r_all = run_cli(REVA_PY, REPO, "lab", "radar", "--json", lab_dir=real_lab)
+        items = json.loads(r_all.stdout)
+        self.assertGreaterEqual(len(items), 60)
+        dims = {x["dimension"] for x in items}
+        self.assertEqual(dims, {"2d", "3d", "hybrid"})
+
+        # Verify 2D vs 3D filtering and keyword ranking
+        r_2d = run_cli(REVA_PY, REPO, "lab", "radar", "--dim", "2d", "--json", lab_dir=real_lab)
+        items_2d = json.loads(r_2d.stdout)
+        self.assertTrue(all(x["dimension"] == "2d" for x in items_2d))
+        self.assertGreaterEqual(len(items_2d), 20)
+
+        r_cut = run_cli(REVA_PY, REPO, "lab", "radar", "cutaway", "--json", lab_dir=real_lab)
+        cut_ids = [x["id"] for x in json.loads(r_cut.stdout)]
+        self.assertEqual(cut_ids[0], "three-bvh-csg")
+
+        r_show = run_cli(REVA_PY, REPO, "lab", "radar", "--show", "lemo-opuscar", lab_dir=real_lab)
+        self.assertIn("lemomo-ai/lemo-opuscar", r_show.stdout)
+
+        r_laws = run_cli(REVA_PY, REPO, "lab", "radar", "--laws", "--json", lab_dir=real_lab)
+        laws = json.loads(r_laws.stdout)
+        self.assertIn("anti_slop_2d", laws)
+        self.assertIn("anti_slop_3d", laws)
 
 
 if __name__ == "__main__":

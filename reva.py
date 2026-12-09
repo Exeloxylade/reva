@@ -21,7 +21,7 @@ import reva_lab
 import reva_style
 
 _BRAIN_CMDS = {"transcribe", "research"}
-_LAB_CMDS = {"engines", "register", "harnesses", "recommend", "library", "kit", "promote", "promote-style", "sync-app", "styles"}
+_LAB_CMDS = {"engines", "register", "harnesses", "recommend", "library", "kit", "promote", "promote-style", "sync-app", "styles", "assets"}
 _STYLE_CMDS = {"doctor", "beats", "scaffold", "check", "deliver"}
 _CODE_CMDS = {"start", "measure", "add", "bench", "run-bench", "reuse", "stills", "colors", "sound", "compare", "audit", "verdict", "verify", "skill", "status"}
 _STYLE_SCRAPE_FLAGS = ("--style", "--beats", "--framing", "--app")

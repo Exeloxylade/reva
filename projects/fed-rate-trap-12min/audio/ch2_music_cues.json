@@ -1,0 +1,85 @@
+{
+  "dur": 119.5,
+  "cues": [
+    {
+      "bed": "dark_tension",
+      "start": 0.0,
+      "end": 5.15,
+      "offset": 6.0,
+      "fade_in": 0.35,
+      "fade_out": 0.25,
+      "gain": 1.05,
+      "note": "S1: Obsidian Chapter Divider 02 / Inside the Fed's Rulebook over Eccles Building"
+    },
+    {
+      "bed": "investigative",
+      "start": 5.15,
+      "end": 34.70,
+      "offset": 12.0,
+      "fade_in": 0.40,
+      "fade_out": 0.45,
+      "gain": 0.94,
+      "note": "S2-S3B: Real Section 2A on cutting mat, FRED CPI browser proof, CPI 8.98% -> 2.65% descent"
+    },
+    {
+      "bed": "dry_comedy",
+      "start": 34.75,
+      "end": 40.92,
+      "offset": 2.0,
+      "fade_in": 0.30,
+      "fade_out": 0.08,
+      "gain": 0.90,
+      "note": "S3B Champagne victory lap -> HARD SILENCE DROP right before 41.04s 'Except inflation didn't stay dead.'"
+    },
+    {
+      "bed": "investigative",
+      "start": 43.35,
+      "end": 59.25,
+      "offset": 46.0,
+      "fade_in": 0.40,
+      "fade_out": 0.45,
+      "gain": 0.98,
+      "note": "S4: Dual inflation U-turn (CPI 3.72% + Core PCE 4 straight months up to 3.26%)"
+    },
+    {
+      "bed": "dark_tension",
+      "start": 59.25,
+      "end": 67.15,
+      "offset": 30.0,
+      "fade_in": 0.45,
+      "fade_out": 0.08,
+      "gain": 1.02,
+      "note": "S5: Sweating Fed vs 1970s Ghost -> HARD SILENCE DROP right before 67.41s 'the nineteen-seventies.'"
+    },
+    {
+      "bed": "dark_tension",
+      "start": 68.70,
+      "end": 94.00,
+      "offset": 44.0,
+      "fade_in": 0.35,
+      "fade_out": 0.55,
+      "gain": 1.12,
+      "note": "S6A-C: Arthur Burns early cut -> Obsidian Paul Volcker 19.1% molten liquid break -> double-peak trauma"
+    },
+    {
+      "bed": "investigative",
+      "start": 94.00,
+      "end": 102.40,
+      "offset": 72.0,
+      "fade_in": 0.40,
+      "fade_out": 0.08,
+      "gain": 0.90,
+      "note": "S7A: Institutional Fed jargon card -> HARD SILENCE DROP right on 102.50s plain-English rip!"
+    },
+    {
+      "bed": "dry_comedy",
+      "start": 104.05,
+      "end": 119.5,
+      "offset": 14.0,
+      "fade_in": 0.35,
+      "fade_out": 0.85,
+      "gain": 0.94,
+      "note": "S7B-S8: Deadpan plain-English translation + Bond Vigilantes skit + $1.33T pressure -> Ch3 whiteboard bridge"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "speakers": [
+    { "speaker": "Narator", "voice": "Sadaltager" },
+    { "speaker": "Raka", "voice": "Puck" },
+    { "speaker": "Sinta", "voice": "Kore" },
+    { "speaker": "PakBudi", "voice": "Algenib" },
+    { "speaker": "Nadia", "voice": "Aoede" }
+  ],
+  "turns": [
+    {
+      "speaker": "Narator",
+      "style": "curious, energetic storytelling hook, speaking briskly",
+      "text": "Bayangkan satu ruangan terkunci rapat, lima orang di dalamnya, dan sebuah file rahasia bernilai MILYARAN rupiah yang mendadak lenyap tanpa jejak."
+    },
+    {
+      "speaker": "Narator",
+      "style": "warm, calm documentary narrator, speaking slowly and deliberately",
+      "text": "<short pause> Jumat malam, pukul sebelas tepat. Listrik sempat padam selama tujuh detik. <short pause> Dan saat lampu kembali menyala... brankas digital sudah terbuka."
+    },
+    {
+      "speaker": "Nadia",
+      "style": "bright, breezy, slightly amused casual tone",
+      "text": "<chuckle> Oke, santai dulu semuanya. Mungkin server-nya cuma glitch lagi?"
+    },
+    {
+      "speaker": "Sinta",
+      "style": "firm, sharp, serious and analytical",
+      "text": "Ini BUKAN glitch, Nadia. Ada yang memasukkan kode otorisasi manual tiga detik sebelum listrik mati."
+    },
+    {
+      "speaker": "PakBudi",
+      "style": "deep, stern, authoritative and slightly impatient",
+      "text": "<throat-clearing> Cukup! Tidak ada satu pun yang keluar sebelum kita tahu siapa yang menyentuh terminal utama."
+    },
+    {
+      "speaker": "Raka",
+      "style": "low-pitched hushed male undertone, speaking softly and nervously",
+      "text": "<breath> Sin... dengerin aku. <short pause> Tadi waktu lampu mati, aku lihat siluet seseorang di sebelah meja Pak Budi."
+    },
+    {
+      "speaker": "Raka",
+      "style": "loud full voice, shocked and animated, projecting clearly, no whispering",
+      "text": "Hah?! Ngapain maling repot-repot mindahin file ke folder lokal? |iya aneh banget!| Kecuali dia cuma mau menyembunyikannya!"
+    },
+    {
+      "speaker": "Narator",
+      "style": "warm, wry deadpan humor, unhurried reflective cadence",
+      "text": "<short pause> Kadang, orang yang terlihat paling mencurigakan... justru adalah orang yang sedang menyelamatkan segalanya. <long pause> Jangan buru-buru menuduh sebelum melihat seluruh ceritanya."
+    }
+  ]
+}

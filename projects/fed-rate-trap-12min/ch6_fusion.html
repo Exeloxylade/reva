@@ -1,0 +1,1361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Ch6 Fusion v4 — The Only Lever Left, Evergreen Playbook &amp; Outro</title>
+<link rel="stylesheet" href="shared/fusion_style.css" />
+<style>
+  /* Local Ch6 primary-source miniature proof cards (zero modification to shared CSS) */
+  .receipt-card {
+    position: absolute;
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    box-shadow: 0 18px 38px rgba(15,23,42,0.10), 0 3px 10px rgba(15,23,42,0.05);
+    overflow: hidden;
+    display: flex;
+    will-change: transform, opacity;
+  }
+  .receipt-doc-pane {
+    position: relative;
+    width: 396px;
+    height: 100%;
+    border-right: 1.5px solid #e2e8f0;
+    background: #ffffff;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .receipt-mini-chrome {
+    height: 26px;
+    background: #1c1e24;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .receipt-mini-dot { width: 7px; height: 7px; border-radius: 50%; }
+  .receipt-mini-url {
+    margin-left: 6px;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 10.5px;
+    color: #cbd5e1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .receipt-mini-scroll {
+    position: relative;
+    width: 100%;
+    height: calc(100% - 26px);
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .receipt-mini-scroll img {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+  }
+  .receipt-stat-pane {
+    flex: 1;
+    padding: 26px 28px 24px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #ffffff;
+    position: relative;
+  }
+  .receipt-accent-top {
+    position: absolute;
+    left: 0; top: 0; right: 0;
+    height: 6px;
+  }
+  .receipt-kicker {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: #64748b;
+  }
+  .receipt-num {
+    margin-top: 8px;
+    font-size: 62px;
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: -1.5px;
+  }
+  .receipt-sub {
+    margin-top: 12px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1.3;
+  }
+  .receipt-src {
+    margin-top: 14px;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: #64748b;
+    letter-spacing: 0.4px;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- S1 (0.00 -> 18.20): Wait a Minute + Connect Those Dots (3 Shielded Groups + Live FOMC B-Roll) -->
+  <div id="s1" class="scene">
+    <svg id="s1-bg-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+    <!-- Phase A Live FOMC Briefing B-Roll Monitor -->
+    <div id="s1-broll-card" class="broll-card" style="left:1100px; top:128px; width:712px; height:400px;">
+      <canvas id="s1-broll-cv" width="712" height="400"></canvas>
+      <div style="position:absolute; left:14px; top:14px; display:flex; align-items:center; gap:8px; background:rgba(15,16,19,0.84); padding:5px 12px; border-radius:4px;">
+        <span style="width:9px; height:9px; border-radius:50%; background:#dc2626; display:inline-block;"></span>
+        <span style="font-size:13px; font-weight:800; letter-spacing:1.3px; color:#f8fafc;">FOMC BRIEFING · DEC 2026</span>
+      </div>
+      <div style="position:absolute; right:12px; bottom:10px; background:rgba(15,16,19,0.78); padding:4px 10px; border-radius:4px; font-size:11.5px; font-weight:700; color:#cbd5e1; letter-spacing:0.8px;">
+        FOOTAGE: FEDERAL RESERVE (PUBLIC DOMAIN)
+      </div>
+    </div>
+    <svg id="s1-svg" class="layer" viewBox="0 0 1920 1080" style="pointer-events:none;"></svg>
+  </div>
+
+  <!-- S2 (18.20 -> 22.65): Obsidian Chapter Divider 06 / The Only Lever Left over Real Eccles Fed Building Photo -->
+  <div id="s2" class="scene" style="background:#0f1013;">
+    <img id="s2-photo" src="assets/photos/eccles_fed_building.jpg" alt="Marriner S. Eccles Federal Reserve Building"
+         style="position:absolute; inset:0; width:1920px; height:1080px; object-fit:cover; filter:grayscale(88%) contrast(1.18) brightness(0.32); transform-origin:50% 45%;" />
+    <div style="position:absolute; inset:0; background:linear-gradient(95deg, rgba(15,16,19,0.92) 0%, rgba(15,16,19,0.72) 55%, rgba(15,16,19,0.86) 100%);"></div>
+    <svg id="s2-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+    <div class="credit-pill">PHOTO: ECCLES FEDERAL RESERVE BUILDING · PUBLIC DOMAIN</div>
+  </div>
+
+  <!-- S3 (22.65 -> 36.80): What 4.25% Cannot Fix vs The ONE Lever Left (Cooling the Job Market) -->
+  <div id="s3" class="scene">
+    <svg id="s3-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S4 (36.80 -> 47.45): Real FRED JOLTS Plate Scroll -> Dual Labor Chart (job_openings_m + unrate gauge) -->
+  <div id="s4" class="scene">
+    <svg id="s4-bg-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+    <!-- Phase A (36.80 -> 39.65): Real fred.stlouisfed.org/series/JTSJOL browser viewport (1170x1250 -> 1320x1410 rendered -> ZERO footer void!) -->
+    <div id="s4-doc-wrap" style="position:absolute; inset:0; perspective:1500px; pointer-events:none;">
+      <div id="s4-doc" class="doc-viewport" style="left:300px; top:116px; width:1320px; height:876px;">
+        <div class="doc-chrome">
+          <span class="doc-dot" style="background:#ef4444;"></span>
+          <span class="doc-dot" style="background:#f59e0b;"></span>
+          <span class="doc-dot" style="background:#22c55e;"></span>
+          <span class="doc-url">https://fred.stlouisfed.org/series/JTSJOL — Job Openings: Total Nonfarm</span>
+        </div>
+        <div class="doc-scroll-box">
+          <div id="s4-doc-inner" class="doc-inner">
+            <img src="assets/docs/fred_jolts_plate.png" alt="FRED JTSJOL Job Openings" />
+            <!-- Pixel-verified Observations box (blue_rule_pct 20.5% -> box top 21.2%, left 1.8%, width 26%, height 9.0%) -->
+            <div id="s4-doc-hl1" class="doc-callout-box" style="left:1.8%; top:21.2%; width:26.0%; height:9.0%; opacity:0;"></div>
+            <!-- Secondary callout locking over the 2022 peak -> 2026 plunge inside the FRED JOLTS graph -->
+            <div id="s4-doc-hl2" class="doc-callout-box" style="left:76.8%; top:38.4%; width:20.4%; height:24.2%; opacity:0;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <svg id="s4-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S5 (47.45 -> 70.85): The Giant 4.25% Sledgehammer Comedy Skit (Mosquito + Richard Shield Bounce + Dave Smash) -->
+  <div id="s5" class="scene">
+    <svg id="s5-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S6 (70.85 -> 109.75): Phase A Obsidian NYSE B-Roll Bridge -> Phase B Crisp #FFFFFF Evergreen 3-Rule Playbook -->
+  <div id="s6" class="scene">
+    <canvas id="s6-broll-cv" class="broll-canvas" width="1280" height="720" style="opacity:1;"></canvas>
+    <div id="s6-credit" class="credit-pill" style="opacity:1;">FOOTAGE: NEW YORK STOCK EXCHANGE · BROAD ST</div>
+    <svg id="s6-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S7 (109.75 -> 141.55): Phase A Grand 4-Receipt Synthesis Wall -> Phase B Obsidian Archival NYSE Mic-Drop Pull-Quote -->
+  <div id="s7" class="scene">
+    <svg id="s7-bg-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+    <!-- Phase A: 4 Real Primary-Source Proof Cards (2x2 Grid, Zero Footer Void!) -->
+    <div id="s7-receipts" style="position:absolute; inset:0; pointer-events:none;">
+      <!-- Receipt 1: FOMC 4.25% (1030x950 -> 396x365 inside 350px scrollbox) -->
+      <div id="s7-r1" class="receipt-card" style="left:96px; top:190px; width:844px; height:376px; opacity:0;">
+        <div class="receipt-doc-pane">
+          <div class="receipt-mini-chrome">
+            <span class="receipt-mini-dot" style="background:#ef4444;"></span>
+            <span class="receipt-mini-dot" style="background:#f59e0b;"></span>
+            <span class="receipt-mini-dot" style="background:#22c55e;"></span>
+            <span class="receipt-mini-url">federalreserve.gov · FOMC Statement</span>
+          </div>
+          <div class="receipt-mini-scroll">
+            <img src="assets/docs/fomc_statement_plate.png" style="transform:translateY(-22px) scale(1.06); transform-origin:top left;" alt="FOMC Statement" />
+            <div class="doc-callout-box" style="left:3.5%; top:56.5%; width:88%; height:11.5%; border-width:2.5px;"></div>
+          </div>
+        </div>
+        <div class="receipt-stat-pane">
+          <div class="receipt-accent-top" style="background:#b91c1c;"></div>
+          <div class="receipt-kicker">RECEIPT 01 · TODAY'S HIKE</div>
+          <div data-qc-html="1" class="receipt-num" style="color:#b91c1c;">4.25%</div>
+          <div class="receipt-sub">Dec 9, 2026 FOMC Target Rate</div>
+          <div class="receipt-src">FEDERALRESERVE.GOV · FEDFUNDS</div>
+        </div>
+      </div>
+
+      <!-- Receipt 2: FRED DGS10 5.1% Trap (1170x1250 -> 396x423 inside 350px scrollbox) -->
+      <div id="s7-r2" class="receipt-card" style="left:980px; top:190px; width:844px; height:376px; opacity:0;">
+        <div class="receipt-doc-pane">
+          <div class="receipt-mini-chrome">
+            <span class="receipt-mini-dot" style="background:#ef4444;"></span>
+            <span class="receipt-mini-dot" style="background:#f59e0b;"></span>
+            <span class="receipt-mini-dot" style="background:#22c55e;"></span>
+            <span class="receipt-mini-url">fred.stlouisfed.org/series/DGS10</span>
+          </div>
+          <div class="receipt-mini-scroll">
+            <img src="assets/docs/fred_dgs10_plate.png" style="transform:translateY(-44px);" alt="FRED DGS10" />
+            <div class="doc-callout-box" style="left:1.8%; top:14.2%; width:26%; height:10.5%; border-width:2.5px;"></div>
+          </div>
+        </div>
+        <div class="receipt-stat-pane">
+          <div class="receipt-accent-top" style="background:#b91c1c;"></div>
+          <div class="receipt-kicker">RECEIPT 02 · BOND CEILING</div>
+          <div data-qc-html="1" class="receipt-num" style="color:#b91c1c;">5.1%</div>
+          <div class="receipt-sub">10-Year Treasury Forcing the Fed's Hand</div>
+          <div class="receipt-src">FRED: DGS10 · 5.27% OCT / 5.08% DEC</div>
+        </div>
+      </div>
+
+      <!-- Receipt 3: FRED MMF $8.44T (1170x1250 -> 396x423 inside 350px scrollbox) -->
+      <div id="s7-r3" class="receipt-card" style="left:96px; top:598px; width:844px; height:376px; opacity:0;">
+        <div class="receipt-doc-pane">
+          <div class="receipt-mini-chrome">
+            <span class="receipt-mini-dot" style="background:#ef4444;"></span>
+            <span class="receipt-mini-dot" style="background:#f59e0b;"></span>
+            <span class="receipt-mini-dot" style="background:#22c55e;"></span>
+            <span class="receipt-mini-url">fred.stlouisfed.org · MMMFFAQ027S</span>
+          </div>
+          <div class="receipt-mini-scroll">
+            <img src="assets/docs/fred_mmf_plate.png" style="transform:translateY(-42px);" alt="FRED Money Market Funds" />
+            <div class="doc-callout-box" style="border-color:#15803d; background:rgba(21,128,61,0.10); left:1.8%; top:13.5%; width:27%; height:10.5%; border-width:2.5px;"></div>
+          </div>
+        </div>
+        <div class="receipt-stat-pane">
+          <div class="receipt-accent-top" style="background:#15803d;"></div>
+          <div class="receipt-kicker">RECEIPT 03 · RISK-FREE MACHINE</div>
+          <div data-qc-html="1" class="receipt-num" style="color:#15803d;">$8.44T</div>
+          <div class="receipt-sub">Pumping +$1B / Day ($368B/yr) in Interest</div>
+          <div class="receipt-src">FRED: MMMFFAQ027S · DGS3MO 4.37%</div>
+        </div>
+      </div>
+
+      <!-- Receipt 4: Fed DFA 32.5% vs 2.3% (1230x1203 -> 396x387 inside 350px scrollbox) -->
+      <div id="s7-r4" class="receipt-card" style="left:980px; top:598px; width:844px; height:376px; opacity:0;">
+        <div class="receipt-doc-pane">
+          <div class="receipt-mini-chrome">
+            <span class="receipt-mini-dot" style="background:#ef4444;"></span>
+            <span class="receipt-mini-dot" style="background:#f59e0b;"></span>
+            <span class="receipt-mini-dot" style="background:#22c55e;"></span>
+            <span class="receipt-mini-url">federalreserve.gov/releases/z1/dfa</span>
+          </div>
+          <div class="receipt-mini-scroll">
+            <img src="assets/docs/fed_dfa_plate.png" style="transform:translateY(-112px) scale(1.22); transform-origin:top left;" alt="Fed DFA Wealth Split" />
+            <div class="doc-callout-box" style="border-color:#15803d; background:rgba(21,128,61,0.10); left:42%; top:47%; width:54%; height:24%; border-width:2.5px;"></div>
+          </div>
+        </div>
+        <div class="receipt-stat-pane">
+          <div class="receipt-accent-top" style="background:#111215;"></div>
+          <div class="receipt-kicker">RECEIPT 04 · U.S. WEALTH SPLIT</div>
+          <div data-qc-html="1" class="receipt-num" style="color:#111215; font-size:50px;">32.5% <span style="color:#64748b; font-size:32px;">vs</span> <span style="color:#b91c1c;">2.3%</span></div>
+          <div class="receipt-sub">Top 1% ($60.3T) vs Bottom 50% ($4.3T)</div>
+          <div class="receipt-src">FEDERAL RESERVE Z.1 DFA · Q2 2026</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase B (131.05 -> 141.55): Obsidian Archival NYSE Floor Mic-Drop Pull-Quote -->
+    <div id="s7-photo-wrap" style="position:absolute; inset:0; background:#0f1013; opacity:0; pointer-events:none;">
+      <img id="s7-photo" src="assets/photos/nyse_trading_floor.jpg" alt="Archival NYSE Trading Floor"
+           style="position:absolute; inset:0; width:1920px; height:1080px; object-fit:cover; filter:grayscale(100%) contrast(1.24) brightness(0.26); transform-origin:50% 44%;" />
+      <div style="position:absolute; inset:0; background:radial-gradient(ellipse at 50% 48%, rgba(15,16,19,0.50) 0%, rgba(15,16,19,0.93) 100%);"></div>
+      <div class="credit-pill">ARCHIVE: NEW YORK STOCK EXCHANGE FLOOR · LIBRARY OF CONGRESS (PUBLIC DOMAIN)</div>
+    </div>
+    <svg id="s7-svg" class="layer" viewBox="0 0 1920 1080" style="pointer-events:none;"></svg>
+  </div>
+
+  <!-- S8 (141.55 -> 147.250): Minimalist Signature Outro (Crisp #FFFFFF, Living Waving Host, Zero CF Branding) -->
+  <div id="s8" class="scene">
+    <svg id="s8-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- Global Diagonal Crimson Slash Transition Layer -->
+  <svg id="slash-svg" class="layer" viewBox="0 0 1920 1080" style="z-index:50; pointer-events:none;"></svg>
+
+</div>
+
+<script src="shared/fred_compact.js"></script>
+<script src="shared/fusion_kit.js"></script>
+<script>
+(function () {
+  "use strict";
+  const {
+    clamp, lerp, seg, eo, eio, springPop, shakeXY, el, txt,
+    createEditorialBackdrop, createBrollPlayer, createCrimsonFredChart,
+    createCrimsonSlashWipe, createCastCharacter, buildFedBuilding,
+    buildDollarBill, registerFusionPage
+  } = window.FUSION;
+  const FD = window.FRED_DATA;
+  const DUR = 147.250;
+
+  /* =========================================================================
+     GLOBAL CURATED STUDIO SFX CUE SHEET (66 Frame-Locked Zero-Latency Cues)
+     100% verified sample names from lab/kit/sfx_vault/manifest.json
+     ========================================================================= */
+  const EV = [
+    // S1 (0.00-18.20): Wait a minute sting + FOMC B-roll -> 3 shielded cards -> connect dots -> paradox boom!
+    { t: 0.08, sample: "suspense_sting", pitch: 1.00, gain: 0.68, pan: -0.25 },
+    { t: 0.22, sample: "whoosh_light", pitch: 1.04, gain: 0.50, pan: 0.35 },
+    { t: 2.55, sample: "swish", pitch: 1.02, gain: 0.56, pan: 0.00 },
+    { t: 2.85, sample: "pop_clean", pitch: 0.94, gain: 0.66, pan: -0.50 },
+    { t: 3.35, sample: "coin_clink", pitch: 1.08, gain: 0.45, pan: -0.50, dur: 0.55 },
+    { t: 6.20, sample: "pop_clean", pitch: 1.02, gain: 0.66, pan: 0.00 },
+    { t: 6.65, sample: "ui_click", pitch: 1.00, gain: 0.72, pan: 0.00 },
+    { t: 9.60, sample: "pop_clean", pitch: 1.12, gain: 0.68, pan: 0.50 },
+    { t: 10.05, sample: "cash_chime", pitch: 1.06, gain: 0.48, pan: 0.50 },
+    { t: 12.60, sample: "swish", pitch: 0.94, gain: 0.58, pan: 0.00 },
+    { t: 13.40, sample: "cinema_boom", pitch: 0.96, gain: 0.74, pan: 0.00 },
+
+    // S2 (18.20-22.65): Obsidian 06 / The Only Lever Left over Eccles photo + clock ticks + slash wipe!
+    { t: 18.20, sample: "cinema_boom", pitch: 0.88, gain: 0.72, pan: 0.00 },
+    { t: 18.70, sample: "clock_ticking", pitch: 1.00, gain: 0.46, pan: 0.25, dur: 2.60 },
+    { t: 22.45, sample: "whoosh_deep", pitch: 1.00, gain: 0.66, pan: 0.00 },
+
+    // S3 (22.65-36.80): 3 strikeout cards (oil, apartment, tariff) -> sledgehammer heft -> job market lever!
+    { t: 23.50, sample: "wood_knock", pitch: 0.92, gain: 0.58, pan: 0.20, dur: 0.24 },
+    { t: 25.10, sample: "wood_knock", pitch: 1.00, gain: 0.58, pan: 0.25, dur: 0.24 },
+    { t: 26.75, sample: "wood_knock", pitch: 1.10, gain: 0.60, pan: 0.30, dur: 0.24 },
+    { t: 28.80, sample: "whoosh_sweep", pitch: 0.92, gain: 0.58, pan: -0.35, dur: 0.65 },
+    { t: 29.30, sample: "anvil_drop", pitch: 1.06, gain: 0.54, pan: -0.35 },
+    { t: 32.15, sample: "heavy_lever", pitch: 1.04, gain: 0.64, pan: 0.15, dur: 0.85 },
+    { t: 32.60, sample: "cinema_boom", pitch: 1.04, gain: 0.62, pan: 0.20 },
+
+    // S4 (36.80-47.45): Real FRED JOLTS browser -> keyboard + 2 callout clicks -> swish to chart -> 12.3M / 7.74M / 4.0%!
+    { t: 36.80, sample: "whoosh_light", pitch: 1.00, gain: 0.56, pan: 0.00 },
+    { t: 37.05, sample: "keyboard", pitch: 1.02, gain: 0.62, pan: -0.15, dur: 1.05 },
+    { t: 37.45, sample: "ui_click", pitch: 1.04, gain: 0.84, pan: -0.25 },
+    { t: 38.30, sample: "ui_click", pitch: 1.14, gain: 0.84, pan: 0.30 },
+    { t: 39.60, sample: "swish", pitch: 0.98, gain: 0.64, pan: 0.00 },
+    { t: 40.65, sample: "pop_clean", pitch: 1.06, gain: 0.66, pan: -0.25 },
+    { t: 42.85, sample: "glass_crack", pitch: 0.96, gain: 0.56, pan: 0.10, dur: 0.58 },
+    { t: 44.20, sample: "pop_clean", pitch: 0.94, gain: 0.68, pan: 0.45 },
+    { t: 44.85, sample: "bell_ding", pitch: 0.96, gain: 0.50, pan: 0.45 },
+
+    // S5 (47.45-70.85): Giant 4.25% Sledgehammer Comedy Skit — 2 shield bounces + Higher-For-Longer + ANVIL SMASH onto Dave!
+    { t: 47.55, sample: "whoosh_light", pitch: 0.96, gain: 0.52, pan: -0.35 },
+    { t: 49.85, sample: "swish", pitch: 0.90, gain: 0.64, pan: -0.10 },
+    { t: 50.45, sample: "wood_knock", pitch: 1.18, gain: 0.82, pan: 0.30 },
+    { t: 50.52, sample: "bubble_pop", pitch: 1.24, gain: 0.62, pan: 0.20 },
+    { t: 53.15, sample: "heavy_lever", pitch: 1.08, gain: 0.58, pan: -0.45, dur: 0.72 },
+    { t: 54.30, sample: "swish", pitch: 0.84, gain: 0.68, pan: -0.10 },
+    { t: 54.78, sample: "wood_knock", pitch: 1.06, gain: 0.84, pan: 0.30 },
+    { t: 54.88, sample: "glass_crack", pitch: 1.20, gain: 0.44, pan: 0.30, dur: 0.40 },
+    { t: 56.10, sample: "swish", pitch: 0.88, gain: 0.62, pan: 0.15 },
+    { t: 59.35, sample: "anvil_drop", pitch: 0.96, gain: 0.88, pan: 0.35 },
+    { t: 59.45, sample: "cinema_boom", pitch: 0.92, gain: 0.58, pan: 0.35 },
+    { t: 63.00, sample: "pop_clean", pitch: 0.92, gain: 0.66, pan: 0.05 },
+    { t: 65.20, sample: "pop_clean", pitch: 1.02, gain: 0.66, pan: 0.30 },
+    { t: 67.40, sample: "pop_clean", pitch: 1.12, gain: 0.68, pan: 0.55 },
+
+    // S6 (70.85-109.75): Slash -> NYSE Evergreen Bridge -> Slash -> 3-Rule Playbook (Scissors, Coin Pour, Fixed Fortress)
+    { t: 70.70, sample: "whoosh_deep", pitch: 1.00, gain: 0.66, pan: 0.00 },
+    { t: 71.80, sample: "cinema_boom", pitch: 1.00, gain: 0.54, pan: 0.00 },
+    { t: 78.50, sample: "whoosh_deep", pitch: 1.04, gain: 0.64, pan: 0.00 },
+    { t: 82.10, sample: "pop_clean", pitch: 0.96, gain: 0.70, pan: -0.20 },
+    { t: 85.40, sample: "swish", pitch: 1.18, gain: 0.72, pan: -0.40 },
+    { t: 85.58, sample: "paper_swipe", pitch: 1.14, gain: 0.76, pan: -0.40, dur: 0.42 },
+    { t: 88.20, sample: "bell_ding", pitch: 1.04, gain: 0.56, pan: 0.40 },
+    { t: 92.85, sample: "pop_clean", pitch: 1.04, gain: 0.70, pan: -0.20 },
+    { t: 95.30, sample: "coin_clink", pitch: 1.02, gain: 0.78, pan: -0.35, dur: 1.15 },
+    { t: 96.40, sample: "cash_chime", pitch: 1.04, gain: 0.74, pan: -0.15 },
+    { t: 98.40, sample: "apple_pay", pitch: 1.02, gain: 0.56, pan: 0.40 },
+    { t: 101.65, sample: "pop_clean", pitch: 1.12, gain: 0.70, pan: -0.20 },
+    { t: 104.20, sample: "heavy_lever", pitch: 1.12, gain: 0.58, pan: -0.35, dur: 0.68 },
+    { t: 106.20, sample: "bell_ding", pitch: 1.10, gain: 0.56, pan: 0.40 },
+
+    // S7 (109.75-141.55): 4 Primary-Source Receipts lock in -> Slash -> Archival NYSE Mic-Drop Pull-Quote!
+    { t: 109.75, sample: "whoosh_light", pitch: 1.00, gain: 0.58, pan: 0.00 },
+    { t: 112.50, sample: "camera_shutter", pitch: 0.96, gain: 0.76, pan: -0.40 },
+    { t: 115.00, sample: "camera_shutter", pitch: 1.02, gain: 0.76, pan: 0.40 },
+    { t: 118.45, sample: "money_counter", pitch: 1.02, gain: 0.52, pan: -0.40, dur: 1.45 },
+    { t: 123.85, sample: "camera_shutter", pitch: 1.08, gain: 0.78, pan: 0.40 },
+    { t: 130.90, sample: "whoosh_deep", pitch: 0.94, gain: 0.68, pan: 0.00 },
+    { t: 131.15, sample: "camera_snap", pitch: 0.96, gain: 0.68, pan: 0.00 },
+    { t: 136.95, sample: "cinema_boom", pitch: 0.90, gain: 0.84, pan: 0.00 },
+    { t: 139.65, sample: "cinema_boom", pitch: 1.02, gain: 0.78, pan: 0.00 },
+
+    // S8 (141.55-147.25): Minimalist Signature Outro — gentle pop & warm ding
+    { t: 141.60, sample: "whoosh_light", pitch: 1.04, gain: 0.48, pan: 0.00 },
+    { t: 141.95, sample: "pop_clean", pitch: 1.04, gain: 0.62, pan: 0.00 },
+    { t: 142.45, sample: "pop_clean", pitch: 1.14, gain: 0.60, pan: 0.42 },
+    { t: 143.10, sample: "bell_ding", pitch: 1.08, gain: 0.50, pan: 0.00 }
+  ];
+
+  const SLASH_MARKS = [22.45, 70.70, 78.50, 130.90];
+  const slashWipe = createCrimsonSlashWipe(document.getElementById("slash-svg"));
+
+  /* =========================================================================
+     PRELOAD REAL VIDEO B-ROLL PLAYERS (12fps Deterministic Frame Sequences)
+     ========================================================================= */
+  const brollFed = createBrollPlayer(document.getElementById("s1-broll-cv"), { dir: "assets/frames/fed_fomc_podium", count: 96, fps: 12 });
+  const brollNyse = createBrollPlayer(document.getElementById("s6-broll-cv"), { dir: "assets/frames/nyse_broll", count: 96, fps: 12 });
+
+  /* =========================================================================
+     S1 (0.00 -> 18.20): Wait a Minute + Connect Those Dots (3 Shielded Groups)
+     ========================================================================= */
+  createEditorialBackdrop(document.getElementById("s1-bg-svg"), "06 · connect those dots", "THE RATE-HIKE PARADOX");
+  const s1BrollCard = document.getElementById("s1-broll-card");
+  const s1Svg = document.getElementById("s1-svg");
+
+  // Phase A (0.00 -> 2.55): Crisp Editorial Freeze Hook + Live FOMC B-Roll + Living Host
+  const s1PhaseA = el("g", {}, s1Svg);
+  txt("WAIT A", { x: 140, y: 410, "font-size": 128, "font-weight": 900, fill: "#111215", "letter-spacing": -2, class: "ui", "data-qc": "1" }, s1PhaseA);
+  txt("MINUTE.", { x: 140, y: 545, "font-size": 128, "font-weight": 900, fill: "#b91c1c", "letter-spacing": -2, class: "ui", "data-qc": "1" }, s1PhaseA);
+  el("rect", { x: 144, y: 586, width: 124, height: 8, rx: 2, fill: "#111215" }, s1PhaseA);
+  txt("Stop and connect those dots.", { x: 144, y: 656, "font-size": 46, "font-style": "italic", fill: "#475569", class: "editorial", "data-qc": "1" }, s1PhaseA);
+  // Subtle dotted connector motif on left
+  for (let i = 0; i < 3; i++) {
+    el("circle", { cx: 170 + i * 165, cy: 760, r: 16, fill: i === 2 ? "#b91c1c" : "#111215" }, s1PhaseA);
+    if (i < 2) el("line", { x1: 192 + i * 165, y1: 760, x2: 313 + i * 165, y2: 760, stroke: "#94a3b8", "stroke-width": 4, "stroke-dasharray": "9 8" }, s1PhaseA);
+  }
+  const s1HostAWrap = el("g", { transform: "translate(1456, 668)" }, s1PhaseA);
+  const s1HostA = createCastCharacter(s1HostAWrap, { role: "host", scale: 0.65 });
+
+  // Phase B (2.55 -> 18.20): 3 Shielded Editorial Ledger Cards -> Dotted Beams -> Big Paradox Question
+  const s1PhaseB = el("g", { opacity: 0 }, s1Svg);
+  txt("Three Groups Completely Cushioned From a 4.25% Rate Hike", { x: 960, y: 152, "text-anchor": "middle", "font-size": 40, "font-weight": 800, fill: "#111215", class: "ui", "data-qc": "1" }, s1PhaseB);
+
+  const s1CardSpecs = [
+    { x: 356, num: "01", title: "WEALTHY SAVERS", stat: "+$1B / DAY", sub: "Collecting risk-free T-Bill interest", accent: "#15803d", icon: "coins" },
+    { x: 960, num: "02", title: "2020 HOMEOWNERS", stat: "2.73% FIXED", sub: "Locked 30-year mortgage padlock", accent: "#b45309", icon: "lock" },
+    { x: 1564, num: "03", title: "MEGA-CORPS", stat: "4.37% > 2.8%", sub: "Cash yields beat locked bond debt", accent: "#1d4ed8", icon: "corp" }
+  ];
+  const s1Cards = s1CardSpecs.map((c) => {
+    const g = el("g", { transform: `translate(${c.x}, 365) scale(0)` }, s1PhaseB);
+    el("rect", { x: -268, y: -158, width: 536, height: 316, rx: 10, fill: "#ffffff", stroke: "#cbd5e1", "stroke-width": 2.2, filter: "drop-shadow(0 14px 26px rgba(15,23,42,0.08))" }, g);
+    el("rect", { x: -268, y: -158, width: 536, height: 10, rx: 4, fill: c.accent }, g);
+    // Crisp shielded pill top-right
+    el("rect", { x: 100, y: -128, width: 142, height: 34, rx: 17, fill: "#f0fdf4", stroke: "#15803d", "stroke-width": 2 }, g);
+    txt("✓ SHIELDED", { x: 171, y: -105, "text-anchor": "middle", "font-size": 14.5, "font-weight": 800, fill: "#15803d", "letter-spacing": 1.0, class: "ui" }, g);
+    // Clean miniature editorial icon top-left
+    const ic = el("g", { transform: "translate(-218, -108)" }, g);
+    el("rect", { x: -24, y: -24, width: 48, height: 48, rx: 8, fill: "#f8fafc", stroke: "#cbd5e1", "stroke-width": 2 }, ic);
+    if (c.icon === "coins") {
+      el("ellipse", { cx: 0, cy: 8, rx: 14, ry: 5, fill: "#15803d", stroke: "#0d0d0d", "stroke-width": 2 }, ic);
+      el("ellipse", { cx: 0, cy: 0, rx: 14, ry: 5, fill: "#22c55e", stroke: "#0d0d0d", "stroke-width": 2 }, ic);
+      el("ellipse", { cx: 0, cy: -8, rx: 14, ry: 5, fill: "#4ade80", stroke: "#0d0d0d", "stroke-width": 2 }, ic);
+    } else if (c.icon === "lock") {
+      el("path", { d: "M -9 -2 V -10 A 9 9 0 0 1 9 -10 V -2", fill: "none", stroke: "#0d0d0d", "stroke-width": 3.5 }, ic);
+      el("rect", { x: -13, y: -2, width: 26, height: 19, rx: 4, fill: "#f59e0b", stroke: "#0d0d0d", "stroke-width": 2.5 }, ic);
+      el("circle", { cx: 0, cy: 7, r: 3, fill: "#0d0d0d" }, ic);
+    } else {
+      el("rect", { x: -14, y: -12, width: 28, height: 26, rx: 2, fill: "#1d4ed8", stroke: "#0d0d0d", "stroke-width": 2.5 }, ic);
+      for (let wy = -7; wy <= 5; wy += 6) {
+        el("rect", { x: -9, y: wy, width: 6, height: 4, fill: "#ffffff" }, ic);
+        el("rect", { x: 3, y: wy, width: 6, height: 4, fill: "#ffffff" }, ic);
+      }
+    }
+    txt(`${c.num} · ${c.title}`, { x: -180, y: -102, "font-size": 16.5, "font-weight": 800, fill: "#475569", "letter-spacing": 0.9, class: "ui", "data-qc": "1" }, g);
+    txt(c.stat, { x: 0, y: 12, "text-anchor": "middle", "font-size": 58, "font-weight": 900, fill: c.accent, class: "ui", "data-qc": "1" }, g);
+    el("line", { x1: -220, y1: 54, x2: 220, y2: 54, stroke: "#e2e8f0", "stroke-width": 2 }, g);
+    txt(c.sub, { x: 0, y: 104, "text-anchor": "middle", "font-size": 23, "font-weight": 600, fill: "#334155", class: "ui", "data-qc": "1" }, g);
+    return { g, x: c.x };
+  });
+
+  // Animated dotted connector beams converging downward to the paradox question!
+  const s1Beam1 = el("path", { d: "M 356 526 C 356 615, 680 615, 760 662", fill: "none", stroke: "#b91c1c", "stroke-width": 4.5, "stroke-dasharray": "10 8", "stroke-dashoffset": "560", opacity: 0 }, s1PhaseB);
+  const s1Beam2 = el("path", { d: "M 960 526 L 960 662", fill: "none", stroke: "#b91c1c", "stroke-width": 4.5, "stroke-dasharray": "10 8", "stroke-dashoffset": "160", opacity: 0 }, s1PhaseB);
+  const s1Beam3 = el("path", { d: "M 1564 526 C 1564 615, 1180 615, 1120 662", fill: "none", stroke: "#b91c1c", "stroke-width": 4.5, "stroke-dasharray": "10 8", "stroke-dashoffset": "560", opacity: 0 }, s1PhaseB);
+
+  const s1Question = el("g", { transform: "translate(830, 785) scale(0)" }, s1PhaseB);
+  el("rect", { x: -670, y: -112, width: 1340, height: 224, rx: 12, fill: "#111215", stroke: "#b91c1c", "stroke-width": 5, filter: "drop-shadow(0 18px 34px rgba(15,23,42,0.22))" }, s1Question);
+  el("rect", { x: -670, y: -112, width: 16, height: 224, rx: 4, fill: "#b91c1c" }, s1Question);
+  txt("THE OBVIOUS QUESTION", { x: 0, y: -56, "text-anchor": "middle", "font-size": 19, "font-weight": 800, fill: "#f5e042", "letter-spacing": 3.0, class: "ui" }, s1Question);
+  txt("HOW DO FED RATE HIKES ACTUALLY", { x: 0, y: 4, "text-anchor": "middle", "font-size": 44, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s1Question);
+  txt("BRING INFLATION DOWN AT ALL?", { x: 0, y: 66, "text-anchor": "middle", "font-size": 46, "font-weight": 900, fill: "#ef4444", class: "ui", "data-qc": "1" }, s1Question);
+
+  const s1HostBWrap = el("g", { transform: "translate(1705, 692)" }, s1PhaseB);
+  const s1HostB = createCastCharacter(s1HostBWrap, { role: "host", scale: 0.54, pointer: "left" });
+
+  /* =========================================================================
+     S2 (18.20 -> 22.65): Obsidian Chapter Divider 06 / The Only Lever Left
+     ========================================================================= */
+  const s2Photo = document.getElementById("s2-photo");
+  const s2Svg = document.getElementById("s2-svg");
+  const s2Content = el("g", {}, s2Svg);
+  txt("06", { x: 220, y: 395, "font-size": 96, "font-weight": 900, fill: "#dc2626", class: "ui", "data-qc": "1" }, s2Content);
+  txt("The Only Lever Left", { x: 220, y: 505, "font-size": 82, "font-weight": 800, fill: "#ffffff", class: "ui", "data-qc": "1" }, s2Content);
+  txt("01   Bureau of Labor Statistics  →  Cooling the job market", { x: 224, y: 608, "font-size": 30, "font-weight": 600, fill: "#e2e8f0", class: "ui", "data-qc": "1" }, s2Content);
+  txt("02   The Evergreen Playbook  →  3 rules for any hiking cycle", { x: 224, y: 666, "font-size": 30, "font-weight": 600, fill: "#e2e8f0", class: "ui", "data-qc": "1" }, s2Content);
+
+  const s2RingG = el("g", { transform: "translate(1480, 520)" }, s2Content);
+  el("circle", { cx: 0, cy: 0, r: 175, fill: "rgba(15,16,19,0.58)", stroke: "rgba(255,255,255,0.14)", "stroke-width": 12 }, s2RingG);
+  const s2Arc = el("circle", { cx: 0, cy: 0, r: 175, fill: "none", stroke: "#dc2626", "stroke-width": 12, "stroke-dasharray": "1100", "stroke-dashoffset": "1100", transform: "rotate(-90)" }, s2RingG);
+  txt("BLS", { x: 0, y: 10, "text-anchor": "middle", "font-size": 76, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s2RingG);
+  txt("LABOR DATA", { x: 0, y: 56, "text-anchor": "middle", "font-size": 20, "font-weight": 800, fill: "#cbd5e1", "letter-spacing": 2.4, class: "ui" }, s2RingG);
+
+  /* =========================================================================
+     S3 (22.65 -> 36.80): Blunt 4.25% Sledgehammer — What Rates Can't Fix vs Job Market
+     ========================================================================= */
+  const s3Svg = document.getElementById("s3-svg");
+  createEditorialBackdrop(s3Svg, "06 · the blunt tool", "MONETARY POLICY LIMITS");
+  const s3Shake = el("g", {}, s3Svg);
+  txt("A 4.25% Interest Rate Is a Blunt Sledgehammer", { x: 960, y: 152, "text-anchor": "middle", "font-size": 44, "font-weight": 800, fill: "#111215", class: "ui", "data-qc": "1" }, s3Shake);
+
+  // Left: Cartoon Fed Building holding giant 4.25% Sledgehammer
+  const s3FedWrap = el("g", { transform: "translate(350, 610)" }, s3Shake);
+  const s3Fed = buildFedBuilding(0, 0, 1.04);
+  s3FedWrap.appendChild(s3Fed.g);
+  const s3Hammer = el("g", { transform: "translate(495, 585) rotate(-32)" }, s3Shake);
+  el("line", { x1: 0, y1: 0, x2: 205, y2: -175, stroke: "#7c5338", "stroke-width": 18, "stroke-linecap": "round" }, s3Hammer);
+  el("line", { x1: 0, y1: 0, x2: 205, y2: -175, stroke: "#0d0d0d", "stroke-width": 4, "stroke-linecap": "round", opacity: 0.25 }, s3Hammer);
+  const s3HamHead = el("g", { transform: "translate(215, -185) rotate(40)" }, s3Hammer);
+  el("rect", { x: -78, y: -44, width: 156, height: 88, rx: 10, fill: "#b91c1c", stroke: "#0d0d0d", "stroke-width": 6, filter: "drop-shadow(0 10px 18px rgba(0,0,0,0.20))" }, s3HamHead);
+  el("rect", { x: -78, y: -44, width: 22, height: 88, rx: 4, fill: "#7f1d1d" }, s3HamHead);
+  el("rect", { x: 56, y: -44, width: 22, height: 88, rx: 4, fill: "#7f1d1d" }, s3HamHead);
+  txt("4.25%", { x: 0, y: 12, "text-anchor": "middle", "font-size": 34, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s3HamHead);
+
+  // Subtle floor line under Fed
+  el("line", { x1: 120, y1: 775, x2: 660, y2: 775, stroke: "#cbd5e1", "stroke-width": 3 }, s3Shake);
+  const s3BluntBadge = el("g", { transform: "translate(350, 845) scale(0)" }, s3Shake);
+  el("rect", { x: -195, y: -34, width: 390, height: 68, rx: 8, fill: "#111215" }, s3BluntBadge);
+  txt("ONE RATE · ZERO PRECISION", { x: 0, y: 9, "text-anchor": "middle", "font-size": 21, "font-weight": 800, fill: "#f5e042", "letter-spacing": 1.6, class: "ui", "data-qc": "1" }, s3BluntBadge);
+
+  // Right Top: 3 Crisp Architectural Strikeout Cards (What Rates CANNOT Fix)
+  const s3CantItems = [
+    { y: 265, title: "Cannot drill an oil well", tag: "ENERGY SUPPLY", icon: "oil" },
+    { y: 388, title: "Cannot build an apartment tower", tag: "HOUSING SUPPLY", icon: "tower" },
+    { y: 511, title: "Cannot rewrite a tariff", tag: "TRADE POLICY", icon: "tariff" }
+  ];
+  const s3CantNodes = s3CantItems.map((it) => {
+    const g = el("g", { transform: `translate(1310, ${it.y}) scale(0)` }, s3Shake);
+    el("rect", { x: -470, y: -48, width: 940, height: 96, rx: 10, fill: "#ffffff", stroke: "#cbd5e1", "stroke-width": 2.2, filter: "drop-shadow(0 8px 18px rgba(15,23,42,0.06))" }, g);
+    // Red X badge
+    el("circle", { cx: -414, cy: 0, r: 24, fill: "#b91c1c" }, g);
+    el("path", { d: "M -424 -10 L -404 10 M -404 -10 L -424 10", stroke: "#ffffff", "stroke-width": 5, "stroke-linecap": "round" }, g);
+    txt(it.title, { x: -366, y: 10, "font-size": 31, "font-weight": 800, fill: "#1e293b", class: "ui", "data-qc": "1" }, g);
+    // Right tracked tag
+    el("rect", { x: 252, y: -18, width: 188, height: 36, rx: 6, fill: "#f1f5f9" }, g);
+    txt(it.tag, { x: 346, y: 6, "text-anchor": "middle", "font-size": 14, "font-weight": 800, fill: "#64748b", "letter-spacing": 1.1, class: "mono" }, g);
+    return { g, y: it.y };
+  });
+
+  // Right Bottom: Mechanical Lever + The ONE Lever It Still Moves Reliably
+  const s3LeverBox = el("g", { transform: "translate(1310, 775) scale(0)" }, s3Shake);
+  el("rect", { x: -470, y: -135, width: 940, height: 270, rx: 12, fill: "#111215", stroke: "#b91c1c", "stroke-width": 5, filter: "drop-shadow(0 18px 34px rgba(15,23,42,0.20))" }, s3LeverBox);
+  el("rect", { x: -470, y: -135, width: 940, height: 10, rx: 4, fill: "#b91c1c" }, s3LeverBox);
+  // Mechanical lever icon on left of obsidian box
+  el("rect", { x: -405, y: 20, width: 64, height: 48, rx: 8, fill: "#334155", stroke: "#94a3b8", "stroke-width": 3 }, s3LeverBox);
+  const s3LeverArm = el("g", { transform: "translate(-373, 24) rotate(-32)" }, s3LeverBox);
+  el("line", { x1: 0, y1: 0, x2: 0, y2: -94, stroke: "#e2e8f0", "stroke-width": 10, "stroke-linecap": "round" }, s3LeverArm);
+  el("circle", { cx: 0, cy: -102, r: 20, fill: "#dc2626", stroke: "#ffffff", "stroke-width": 3.5 }, s3LeverArm);
+  txt("THE ONE LEVER IT STILL MOVES RELIABLY", { x: 45, y: -44, "text-anchor": "middle", "font-size": 21, "font-weight": 800, fill: "#f5e042", "letter-spacing": 2.2, class: "ui", "data-qc": "1" }, s3LeverBox);
+  txt("COOLING THE JOB MARKET", { x: 45, y: 38, "text-anchor": "middle", "font-size": 52, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s3LeverBox);
+  txt("Slowing hiring demand to force wage & price inflation lower", { x: 45, y: 92, "text-anchor": "middle", "font-size": 22, "font-style": "italic", fill: "#cbd5e1", class: "editorial" }, s3LeverBox);
+
+  /* =========================================================================
+     S4 (36.80 -> 47.45): Real FRED JOLTS Proof -> Dual Labor Chart + UNRATE Gauge
+     ========================================================================= */
+  createEditorialBackdrop(document.getElementById("s4-bg-svg"), "06 · cooling the job market", "FRED: JTSJOL & UNRATE");
+  const s4DocWrap = document.getElementById("s4-doc-wrap");
+  const s4Doc = document.getElementById("s4-doc");
+  const s4DocInner = document.getElementById("s4-doc-inner");
+  const s4DocHl1 = document.getElementById("s4-doc-hl1");
+  const s4DocHl2 = document.getElementById("s4-doc-hl2");
+
+  const s4Svg = document.getElementById("s4-svg");
+  const s4PhaseB = el("g", { opacity: 0 }, s4Svg);
+  const s4Shake = el("g", {}, s4PhaseB);
+
+  const s4Chart = createCrimsonFredChart(s4Shake, {
+    x: 140, y: 230, w: 1110, h: 615,
+    title: "U.S. Job Openings: Total Nonfarm (2020–Oct 2026)",
+    subtitle: "Monthly BLS JOLTS Openings in Millions — Down 37% From the 2022 Peak",
+    source: "Source: U.S. Bureau of Labor Statistics (JOLTS) / FRED (JTSJOL) · Peak 12.30M (Mar '22) → 7.74M (Oct '26)",
+    data: FD.job_openings_m, color: "#b91c1c", fillTop: "rgba(185,28,28,0.20)",
+    yMin: 4, yMax: 13.8, yTicks: [4, 6, 8, 10, 12],
+    yFmt: (v) => `${v}M`,
+    xLabels: [
+      { idxFrac: 0.00, text: "2020" }, { idxFrac: 0.15, text: "2021" },
+      { idxFrac: 0.31, text: "2022" }, { idxFrac: 0.46, text: "2023" },
+      { idxFrac: 0.61, text: "2024" }, { idxFrac: 0.77, text: "2025" },
+      { idxFrac: 1.00, text: "Oct '26" }
+    ],
+    idPrefix: "s4jolts"
+  });
+
+  // Locate exact March 2022 peak point programmatically so callout pins pixel-accurately!
+  let peakIdx = 0;
+  FD.job_openings_m.forEach((d, i) => { if (d[1] > FD.job_openings_m[peakIdx][1]) peakIdx = i; });
+  const peakPt = s4Chart.pts[peakIdx];
+  const endPt = s4Chart.endPt;
+
+  const s4PeakBadge = el("g", { transform: `translate(${peakPt[0].toFixed(1)}, ${(peakPt[1] - 58).toFixed(1)}) scale(0)` }, s4Chart.cam);
+  el("rect", { x: -138, y: -30, width: 276, height: 60, rx: 8, fill: "#111215", stroke: "#0d0d0d", "stroke-width": 2 }, s4PeakBadge);
+  txt("12.30M PEAK · MAR '22", { x: 0, y: 8, "text-anchor": "middle", "font-size": 20, "font-weight": 800, fill: "#f5e042", class: "ui", "data-qc": "1" }, s4PeakBadge);
+  el("line", { x1: 0, y1: 30, x2: 0, y2: 52, stroke: "#111215", "stroke-width": 3, "stroke-dasharray": "5 4" }, s4PeakBadge);
+
+  // Dashed downward plunge connector + Oct 2026 7.74M crimson badge
+  const s4DropLine = el("line", {
+    x1: (peakPt[0] + 18).toFixed(1), y1: (peakPt[1] + 14).toFixed(1),
+    x2: (endPt[0] - 18).toFixed(1), y2: (endPt[1] - 18).toFixed(1),
+    stroke: "#b91c1c", "stroke-width": 3.5, "stroke-dasharray": "10 8", opacity: 0
+  }, s4Chart.cam);
+  const s4NowBadge = el("g", { transform: `translate(${(endPt[0] - 120).toFixed(1)}, ${(endPt[1] - 82).toFixed(1)}) scale(0)` }, s4Chart.cam);
+  el("rect", { x: -148, y: -36, width: 296, height: 72, rx: 8, fill: "#b91c1c", stroke: "#0d0d0d", "stroke-width": 3.5 }, s4NowBadge);
+  txt("7.74M NOW (−37%)", { x: 0, y: 10, "text-anchor": "middle", "font-size": 25, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s4NowBadge);
+  el("line", { x1: 120, y1: 36, x2: 120, y2: 74, stroke: "#b91c1c", "stroke-width": 3.5, "stroke-dasharray": "5 4" }, s4NowBadge);
+
+  // Right Column (x=1315..1825): Crisp Slate Unemployment Cooling Gauge + Live UNRATE Post-2022 Sparkline!
+  const s4UnrateCard = el("g", { transform: "translate(1570, 540) scale(0)" }, s4Shake);
+  el("rect", { x: -245, y: -315, width: 490, height: 630, rx: 12, fill: "#ffffff", stroke: "#cbd5e1", "stroke-width": 2.4, filter: "drop-shadow(0 18px 36px rgba(15,23,42,0.10))" }, s4UnrateCard);
+  el("rect", { x: -245, y: -315, width: 490, height: 54, rx: 10, fill: "#1e293b" }, s4UnrateCard);
+  el("rect", { x: -245, y: -274, width: 490, height: 14, fill: "#1e293b" }, s4UnrateCard);
+  txt("U.S. UNEMPLOYMENT · FRED: UNRATE", { x: 0, y: -281, "text-anchor": "middle", "font-size": 17, "font-weight": 800, fill: "#f8fafc", "letter-spacing": 1.4, class: "mono", "data-qc": "1" }, s4UnrateCard);
+
+  // Semicircular Cooling Gauge (3.0% -> 5.0% range, active arc lands at 4.0%)
+  const gaugeR = 148;
+  const gaugeArcLen = Math.PI * gaugeR; // ~465
+  el("path", { d: `M ${-gaugeR} -60 A ${gaugeR} ${gaugeR} 0 0 1 ${gaugeR} -60`, fill: "none", stroke: "#e2e8f0", "stroke-width": 24, "stroke-linecap": "round" }, s4UnrateCard);
+  const s4GaugeArc = el("path", {
+    d: `M ${-gaugeR} -60 A ${gaugeR} ${gaugeR} 0 0 1 ${gaugeR} -60`,
+    fill: "none", stroke: "#334155", "stroke-width": 24, "stroke-linecap": "round",
+    "stroke-dasharray": gaugeArcLen.toFixed(1), "stroke-dashoffset": gaugeArcLen.toFixed(1)
+  }, s4UnrateCard);
+  // Gauge scale endpoints
+  txt("3.0%", { x: -176, y: -26, "text-anchor": "middle", "font-size": 15, "font-weight": 700, fill: "#64748b", class: "mono" }, s4UnrateCard);
+  txt("5.0%", { x: 176, y: -26, "text-anchor": "middle", "font-size": 15, "font-weight": 700, fill: "#64748b", class: "mono" }, s4UnrateCard);
+  const s4UnrateNum = txt("4.0%", { x: 0, y: -74, "text-anchor": "middle", "font-size": 78, "font-weight": 900, fill: "#1e293b", class: "ui", "data-qc": "1" }, s4UnrateCard);
+  txt("COOLING BAND (4.0%–4.1%)", { x: 0, y: -14, "text-anchor": "middle", "font-size": 16, "font-weight": 800, fill: "#b91c1c", "letter-spacing": 1.0, class: "ui", "data-qc": "1" }, s4UnrateCard);
+
+  // Clean horizontal divider inside card
+  el("line", { x1: -205, y1: 22, x2: 205, y2: 22, stroke: "#e2e8f0", "stroke-width": 2 }, s4UnrateCard);
+  txt("UNRATE TREND (2022 – NOV 2026)", { x: -205, y: 56, "font-size": 15, "font-weight": 800, fill: "#475569", "letter-spacing": 1.1, class: "mono" }, s4UnrateCard);
+
+  // Live UNRATE post-2022 sparkline (3.4% low -> 4.5% -> 4.0%)
+  const unrate22 = FD.unrate.filter(d => d[0] >= "2022-01-01");
+  const spX = -205, spY = 82, spW = 352, spH = 152;
+  for (const tv of [3.5, 4.0, 4.5]) {
+    const gy = spY + spH - ((tv - 3.2) / 1.6) * spH;
+    el("line", { x1: spX, y1: gy, x2: spX + spW, y2: gy, stroke: "#e2e8f0", "stroke-width": 1.4 }, s4UnrateCard);
+    txt(`${tv.toFixed(1)}%`, { x: spX + spW + 8, y: gy + 5, "font-size": 13, "font-weight": 700, fill: "#94a3b8", class: "mono" }, s4UnrateCard);
+  }
+  const spPts = unrate22.map((d, i) => [
+    spX + (i / Math.max(1, unrate22.length - 1)) * spW,
+    spY + spH - ((d[1] - 3.2) / 1.6) * spH
+  ]);
+  const spLineD = spPts.map((p, i) => `${i === 0 ? "M" : "L"} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" ");
+  const spAreaD = `${spLineD} L ${(spX + spW).toFixed(1)} ${(spY + spH).toFixed(1)} L ${spX.toFixed(1)} ${(spY + spH).toFixed(1)} Z`;
+  el("path", { d: spAreaD, fill: "rgba(51,65,85,0.12)" }, s4UnrateCard);
+  const s4SpPath = el("path", { d: spLineD, fill: "none", stroke: "#334155", "stroke-width": 4.5, "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-dasharray": "900", "stroke-dashoffset": "900" }, s4UnrateCard);
+  const s4SpDot = el("circle", { cx: spPts[spPts.length - 1][0], cy: spPts[spPts.length - 1][1], r: 7, fill: "#b91c1c", stroke: "#ffffff", "stroke-width": 2.5, opacity: 0 }, s4UnrateCard);
+  txt("Jan '22 (4.0%)", { x: spX, y: spY + spH + 28, "font-size": 14, "font-weight": 700, fill: "#64748b", class: "mono" }, s4UnrateCard);
+  txt("Nov '26 (4.0%)", { x: spX + spW, y: spY + spH + 28, "text-anchor": "end", "font-size": 14, "font-weight": 800, fill: "#1e293b", class: "mono" }, s4UnrateCard);
+
+  /* =========================================================================
+     S5 (47.45 -> 70.85): The Giant 4.25% Sledgehammer Comedy Skit
+     Fed swings 4.25% hammer at tiny 3.7% INFLATION mosquito -> bounces off
+     Richard & Mega-Corp's emerald $8.44T cash shield -> SMASHES Dave!
+     ========================================================================= */
+  const s5Svg = document.getElementById("s5-svg");
+  createEditorialBackdrop(s5Svg, "06 · why the cure misses the top", "THE ASYMMETRIC SLEDGEHAMMER");
+  const s5Shake = el("g", {}, s5Svg);
+
+  txt("Why the Fed Has to Swing Harder — And Who Gets Hit First", { x: 960, y: 146, "text-anchor": "middle", "font-size": 42, "font-weight": 800, fill: "#111215", class: "ui", "data-qc": "1" }, s5Shake);
+
+  // LEFT: Cartoon Fed Building swinging giant 4.25% Sledgehammer
+  const s5FedWrap = el("g", { transform: "translate(310, 560)" }, s5Shake);
+  const s5Fed = buildFedBuilding(0, 0, 0.96);
+  s5FedWrap.appendChild(s5Fed.g);
+  el("line", { x1: 140, y1: 710, x2: 500, y2: 710, stroke: "#cbd5e1", "stroke-width": 3 }, s5Shake);
+
+  // Higher-For-Longer Power Meter below Fed
+  el("rect", { x: 145, y: 742, width: 330, height: 84, rx: 10, fill: "#ffffff", stroke: "#cbd5e1", "stroke-width": 2.4 }, s5Shake);
+  txt("POLICY FORCE", { x: 165, y: 768, "font-size": 14, "font-weight": 800, fill: "#64748b", "letter-spacing": 1.3, class: "mono" }, s5Shake);
+  const s5ForceLbl = txt("4.25% STANDARD", { x: 455, y: 768, "text-anchor": "end", "font-size": 15, "font-weight": 900, fill: "#b91c1c", class: "mono", "data-qc": "1" }, s5Shake);
+  el("rect", { x: 165, y: 786, width: 290, height: 22, rx: 6, fill: "#f1f5f9" }, s5Shake);
+  const s5ForceBar = el("rect", { x: 165, y: 786, width: 145, height: 22, rx: 6, fill: "#b91c1c" }, s5Shake);
+
+  // Giant Pivoting 4.25% Sledgehammer (long arm physically reaches BOTH emerald shield at x=1035 & Dave's zone at x=1100!)
+  const s5HammerPivot = el("g", { transform: "translate(450, 520) rotate(-30)" }, s5Shake);
+  el("line", { x1: 0, y1: 0, x2: 560, y2: 0, stroke: "#7c5338", "stroke-width": 18, "stroke-linecap": "round" }, s5HammerPivot);
+  el("rect", { x: 525, y: -58, width: 122, height: 116, rx: 12, fill: "#b91c1c", stroke: "#0d0d0d", "stroke-width": 6, filter: "drop-shadow(0 12px 20px rgba(0,0,0,0.22))" }, s5HammerPivot);
+  el("rect", { x: 525, y: -58, width: 20, height: 116, rx: 4, fill: "#7f1d1d" }, s5HammerPivot);
+  el("rect", { x: 627, y: -58, width: 20, height: 116, rx: 4, fill: "#7f1d1d" }, s5HammerPivot);
+  txt("4.25%", { x: 586, y: 12, "text-anchor": "middle", "font-size": 31, "font-weight": 900, fill: "#ffffff", class: "ui" }, s5HammerPivot);
+
+  // TOP-RIGHT ZONE (x=1080..1810, y=182..502): SHIELDED MEGA-CORP + RICHARD
+  const s5TopZone = el("g", {}, s5Shake);
+  el("rect", { x: 1080, y: 182, width: 730, height: 320, rx: 12, fill: "#ffffff", stroke: "#15803d", "stroke-width": 2.6, filter: "drop-shadow(0 14px 26px rgba(15,23,42,0.08))" }, s5TopZone);
+  el("rect", { x: 1080, y: 182, width: 730, height: 46, rx: 10, fill: "#f0fdf4" }, s5TopZone);
+  txt("SHIELDED TOP: RICHARD & CORPS", { x: 1106, y: 212, "font-size": 16.5, "font-weight": 900, fill: "#14532d", "letter-spacing": 0.6, class: "ui", "data-qc": "1" }, s5TopZone);
+  txt("$8.44T CASH · 2.8% FIXED", { x: 1785, y: 212, "text-anchor": "end", "font-size": 13.5, "font-weight": 800, fill: "#15803d", class: "mono", "data-qc": "1" }, s5TopZone);
+
+  // Stylized Mega-Corp Skyscraper inside Top-Right Zone
+  const s5Corp = el("g", { transform: "translate(1620, 360)" }, s5TopZone);
+  el("rect", { x: -64, y: -96, width: 128, height: 196, rx: 6, fill: "#1e293b", stroke: "#0d0d0d", "stroke-width": 5 }, s5Corp);
+  el("rect", { x: -42, y: -114, width: 84, height: 22, rx: 3, fill: "#334155", stroke: "#0d0d0d", "stroke-width": 4 }, s5Corp);
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c < 3; c++) {
+      el("rect", { x: -46 + c * 34, y: -74 + r * 36, width: 22, height: 20, rx: 2, fill: "#93c5fd" }, s5Corp);
+    }
+  }
+  txt("MEGA-CORP", { x: 0, y: 122, "text-anchor": "middle", "font-size": 16, "font-weight": 800, fill: "#334155", class: "mono" }, s5Corp);
+
+  // Richard (scale 0.40 -> hair top y≈238, 10px clear below header bar 228!)
+  const s5RichWrap = el("g", { transform: "translate(1355, 304)" }, s5TopZone);
+  const s5Rich = createCastCharacter(s5RichWrap, { role: "richard", scale: 0.40 });
+  // Floating dollar bill beside Richard
+  const s5RichBill = buildDollarBill(1475, 295, -14, 0.72);
+  s5TopZone.appendChild(s5RichBill);
+
+  // Glowing Emerald Energy Shield Arc right in front of Top-Right Zone!
+  const s5ShieldG = el("g", { transform: "translate(1078, 342)" }, s5Shake);
+  const s5ShieldGlow = el("path", { d: "M 0 -150 C -58 -72, -58 72, 0 150", fill: "none", stroke: "#22c55e", "stroke-width": 22, "stroke-linecap": "round", opacity: 0.28 }, s5ShieldG);
+  const s5ShieldArc = el("path", { d: "M 0 -150 C -58 -72, -58 72, 0 150", fill: "none", stroke: "#15803d", "stroke-width": 9, "stroke-linecap": "round" }, s5ShieldG);
+  el("rect", { x: -116, y: 118, width: 108, height: 32, rx: 16, fill: "#15803d" }, s5ShieldG);
+  txt("SHIELD", { x: -62, y: 139, "text-anchor": "middle", "font-size": 15, "font-weight": 900, fill: "#ffffff", "letter-spacing": 1.2, class: "ui" }, s5ShieldG);
+
+  // Comic "BOING!" starburst cleanly above emerald shield impact point (4.25% hammer stays clear!)
+  const s5Boing = el("g", { transform: "translate(1028, 284) scale(0)" }, s5Shake);
+  el("polygon", { points: "0,-54 16,-18 56,-26 26,4 48,40 8,24 -14,54 -20,16 -58,20 -26,-8 -48,-40 -10,-22", fill: "#fef08a", stroke: "#b91c1c", "stroke-width": 4.5, "stroke-linejoin": "round" }, s5Boing);
+  txt("BOING!", { x: 0, y: 10, "text-anchor": "middle", "font-size": 25, "font-weight": 900, fill: "#b91c1c", class: "ui", "data-qc": "1" }, s5Boing);
+
+  // Ricochet curved crimson trajectory arrow bouncing from Top Shield DOWN to Bottom Dave!
+  const s5Ricochet = el("path", { d: "M 1018 402 C 885 462, 880 620, 1068 690", fill: "none", stroke: "#b91c1c", "stroke-width": 8, "stroke-dasharray": "14 10", "stroke-dashoffset": "520", opacity: 0 }, s5Shake);
+
+  // TINY 3.7% INFLATION MOSQUITO buzzing cleanly above-left of shield!
+  const s5Mosq = el("g", { transform: "translate(835, 240)" }, s5Shake);
+  const s5Wing1 = el("ellipse", { cx: -12, cy: -14, rx: 18, ry: 8, fill: "rgba(226,232,240,0.85)", stroke: "#0d0d0d", "stroke-width": 2.2 }, s5Mosq);
+  const s5Wing2 = el("ellipse", { cx: 12, cy: -14, rx: 18, ry: 8, fill: "rgba(226,232,240,0.85)", stroke: "#0d0d0d", "stroke-width": 2.2 }, s5Mosq);
+  el("ellipse", { cx: 0, cy: 0, rx: 16, ry: 8, fill: "#1e293b", stroke: "#0d0d0d", "stroke-width": 2.5 }, s5Mosq);
+  el("circle", { cx: -18, cy: -2, r: 6.5, fill: "#dc2626", stroke: "#0d0d0d", "stroke-width": 2.2 }, s5Mosq);
+  el("line", { x1: -24, y1: -1, x2: -36, y2: 3, stroke: "#0d0d0d", "stroke-width": 2.5, "stroke-linecap": "round" }, s5Mosq);
+  el("rect", { x: -72, y: -56, width: 144, height: 30, rx: 6, fill: "#b91c1c" }, s5Mosq);
+  const s5MosqTxt = txt("3.7% INFLATION", { x: 0, y: -36, "text-anchor": "middle", "font-size": 14, "font-weight": 900, fill: "#ffffff", class: "mono", "data-qc": "1" }, s5Mosq);
+
+  // BOTTOM-RIGHT ZONE (x=1080..1810, y=542..986): UNSHIELDED DAVE & JOB-SWITCHERS!
+  const s5BotZone = el("g", {}, s5Shake);
+  el("rect", { x: 1080, y: 542, width: 730, height: 444, rx: 12, fill: "#ffffff", stroke: "#b91c1c", "stroke-width": 2.6, "stroke-dasharray": "10 7", filter: "drop-shadow(0 14px 26px rgba(15,23,42,0.08))" }, s5BotZone);
+  el("rect", { x: 1080, y: 542, width: 730, height: 46, rx: 10, fill: "#fef2f2" }, s5BotZone);
+  txt("MAIN STREET: DAVE & JOB-SWITCHERS", { x: 1106, y: 572, "font-size": 16.5, "font-weight": 900, fill: "#991b1b", "letter-spacing": 0.6, class: "ui", "data-qc": "1" }, s5BotZone);
+  txt("NO SHIELD · HIT FIRST", { x: 1785, y: 572, "text-anchor": "end", "font-size": 13.5, "font-weight": 800, fill: "#b91c1c", class: "mono", "data-qc": "1" }, s5BotZone);
+
+  // Dave (anchor at y=846, scale 0.36 -> hair top y≈612, 24px below header bar 588, feet 28px above impact cards!)
+  const s5DaveWrap = el("g", { transform: "translate(1315, 846) scale(1, 1) translate(0, -172)" }, s5BotZone);
+  const s5Dave = createCastCharacter(s5DaveWrap, { role: "dave", scale: 0.36 });
+
+  // Job-switcher companion with Resume briefcase
+  const s5Worker = el("g", { transform: "translate(1570, 818) scale(1, 1)" }, s5BotZone);
+  el("circle", { cx: 0, cy: -165, r: 28, fill: "#fad6b6", stroke: "#0d0d0d", "stroke-width": 5 }, s5Worker);
+  el("circle", { cx: -9, cy: -168, r: 3.5, fill: "#0d0d0d" }, s5Worker);
+  el("circle", { cx: 9, cy: -168, r: 3.5, fill: "#0d0d0d" }, s5Worker);
+  el("path", { d: "M -10 -152 Q 0 -160 10 -152", fill: "none", stroke: "#0d0d0d", "stroke-width": 4, "stroke-linecap": "round" }, s5Worker);
+  el("path", { d: "M -24 -134 L 24 -134 L 30 -54 L -30 -54 Z", fill: "#334155", stroke: "#0d0d0d", "stroke-width": 5, "stroke-linejoin": "round" }, s5Worker);
+  el("path", { d: "M -12 -54 L -24 0 M 12 -54 L 24 0 M -26 -116 L -54 -76 M 26 -116 L 62 -82", fill: "none", stroke: "#0d0d0d", "stroke-width": 6, "stroke-linecap": "round" }, s5Worker);
+  // Briefcase labeled CV
+  el("rect", { x: 46, y: -88, width: 58, height: 42, rx: 6, fill: "#92400e", stroke: "#0d0d0d", "stroke-width": 4 }, s5Worker);
+  txt("CV", { x: 75, y: -61, "text-anchor": "middle", "font-size": 16, "font-weight": 900, fill: "#fef3c7", class: "mono" }, s5Worker);
+
+  // Comic SMASH impact flash popping cleanly in yellow/crimson beside Dave!
+  const s5Smash = el("g", { transform: "translate(1150, 718) scale(0)" }, s5Shake);
+  el("polygon", { points: "0,-58 20,-20 62,-26 30,6 54,46 10,26 -14,58 -22,18 -64,22 -30,-8 -52,-44 -12,-24", fill: "#fef08a", stroke: "#b91c1c", "stroke-width": 4.5, "stroke-linejoin": "round" }, s5Smash);
+  txt("SMASH!", { x: 0, y: 9, "text-anchor": "middle", "font-size": 24, "font-weight": 900, fill: "#b91c1c", class: "ui", "data-qc": "1" }, s5Smash);
+
+  // Three Crisp Impact Shockwave Strips cleanly aligned at bottom of Main Street Zone (y=868..964)
+  const s5HitSpecs = [
+    { x: 1212, head: "SMALL BUSINESSES", sub: "Squeezed credit lines" },
+    { x: 1445, head: "HIRING FREEZES", sub: "Job openings −37%" },
+    { x: 1678, head: "ORDINARY WORKERS", sub: "Slower wage growth" }
+  ];
+  const s5HitCards = s5HitSpecs.map((h) => {
+    const g = el("g", { transform: `translate(${h.x}, 914) scale(0)` }, s5BotZone);
+    el("rect", { x: -108, y: -46, width: 216, height: 92, rx: 8, fill: "#fef2f2", stroke: "#b91c1c", "stroke-width": 2.4 }, g);
+    txt(h.head, { x: 0, y: -8, "text-anchor": "middle", "font-size": 16, "font-weight": 900, fill: "#991b1b", class: "ui", "data-qc": "1" }, g);
+    txt(h.sub, { x: 0, y: 24, "text-anchor": "middle", "font-size": 17, "font-weight": 600, fill: "#334155", class: "ui" }, g);
+    return { g, x: h.x };
+  });
+
+  /* =========================================================================
+     S6 (70.85 -> 109.75): Phase A Obsidian NYSE Bridge -> Phase B 3-Rule Playbook
+     ========================================================================= */
+  const s6BrollCv = document.getElementById("s6-broll-cv");
+  const s6Credit = document.getElementById("s6-credit");
+  const s6Svg = document.getElementById("s6-svg");
+
+  // Phase A (70.85 -> 78.60): Obsidian Documentary Bridge over Live NYSE B-Roll
+  const s6PhaseA = el("g", {}, s6Svg);
+  el("line", { x1: 240, y1: 350, x2: 1680, y2: 350, stroke: "rgba(255,255,255,0.18)", "stroke-width": 1.5 }, s6PhaseA);
+  const s6BridgeKicker = txt("WHY THIS STORY WON'T EXPIRE TOMORROW MORNING", { x: 960, y: 318, "text-anchor": "middle", "font-size": 21, "font-weight": 800, fill: "#f5e042", "letter-spacing": 3.4, class: "ui", opacity: 0, "data-qc": "1" }, s6PhaseA);
+  const s6BridgeTitle = txt("THE EVERGREEN PLAYBOOK", { x: 960, y: 495, "text-anchor": "middle", "font-size": 106, "font-weight": 900, fill: "#ffffff", "letter-spacing": -1.5, class: "ui", opacity: 0, "data-qc": "1" }, s6PhaseA);
+  const s6BridgeSub = txt("For every rate-hiking cycle of the next decade.", { x: 960, y: 584, "text-anchor": "middle", "font-size": 44, "font-style": "italic", fill: "#e2e8f0", class: "editorial", opacity: 0, "data-qc": "1" }, s6PhaseA);
+  const s6BridgeRule = el("rect", { x: 860, y: 644, width: 200, height: 6, rx: 3, fill: "#dc2626", opacity: 0 }, s6PhaseA);
+  const s6BridgeDots = [0, 1, 2].map((i) => {
+    const cx = 760 + i * 200;
+    const g = el("g", { transform: `translate(${cx}, 742)`, opacity: 0 }, s6PhaseA);
+    el("rect", { x: -72, y: -24, width: 144, height: 48, rx: 24, fill: "rgba(255,255,255,0.08)", stroke: "rgba(255,255,255,0.28)", "stroke-width": 2 }, g);
+    txt(`RULE 0${i + 1}`, { x: 0, y: 8, "text-anchor": "middle", "font-size": 19, "font-weight": 800, fill: "#ffffff", "letter-spacing": 1.6, class: "mono" }, g);
+    return g;
+  });
+
+  // Phase B (78.60 -> 109.75): Crisp #FFFFFF Editorial 3-Rule Playbook (ZERO Clutter!)
+  const s6PhaseB = el("g", { opacity: 0 }, s6Svg);
+  createEditorialBackdrop(s6PhaseB, "06 · the evergreen playbook", "THREE RULES FROM THE FED DATA");
+  txt("Three Practical Rules Straight From the Data", { x: 960, y: 150, "text-anchor": "middle", "font-size": 42, "font-weight": 800, fill: "#111215", class: "ui", "data-qc": "1" }, s6PhaseB);
+
+  const s6CardY = [312, 582, 852];
+  function buildRuleFrame(y, accent, numStr, headStr, subStr, heroBig, heroSub) {
+    const g = el("g", { transform: `translate(960, ${y}) scale(0)` }, s6PhaseB);
+    el("rect", { x: -855, y: -116, width: 1710, height: 232, rx: 12, fill: "#ffffff", stroke: "#cbd5e1", "stroke-width": 2.2, filter: "drop-shadow(0 14px 28px rgba(15,23,42,0.08))" }, g);
+    el("rect", { x: -855, y: -116, width: 12, height: 232, rx: 4, fill: accent }, g);
+    // Left bespoke illustration stage divider
+    el("rect", { x: -843, y: -114, width: 396, height: 228, fill: "#f8fafc" }, g);
+    el("line", { x1: -447, y1: -116, x2: -447, y2: 116, stroke: "#e2e8f0", "stroke-width": 2 }, g);
+    // Middle crisp editorial text
+    el("rect", { x: -410, y: -82, width: 112, height: 32, rx: 6, fill: accent }, g);
+    txt(numStr, { x: -354, y: -60, "text-anchor": "middle", "font-size": 16, "font-weight": 900, fill: "#ffffff", "letter-spacing": 1.3, class: "mono", "data-qc": "1" }, g);
+    txt(headStr, { x: -410, y: 2, "font-size": 34, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1" }, g);
+    txt(subStr, { x: -410, y: 52, "font-size": 22, "font-weight": 600, fill: "#475569", class: "ui", "data-qc": "1" }, g);
+    // Right hero stat column
+    el("line", { x1: 585, y1: -80, x2: 585, y2: 80, stroke: "#e2e8f0", "stroke-width": 2 }, g);
+    txt(heroBig, { x: 718, y: 8, "text-anchor": "middle", "font-size": heroBig.length > 6 ? 40 : 52, "font-weight": 900, fill: accent, class: "ui", "data-qc": "1" }, g);
+    txt(heroSub, { x: 718, y: 46, "text-anchor": "middle", "font-size": 15, "font-weight": 800, fill: "#64748b", "letter-spacing": 1.2, class: "mono" }, g);
+    const art = el("g", { transform: "translate(-645, 0)" }, g);
+    return { g, art, y };
+  }
+
+  // RULE 01: Scissors cutting flaming 21.19% credit card!
+  const s6R1 = buildRuleFrame(
+    s6CardY[0], "#b91c1c", "RULE 01",
+    "Kill 21% Variable Credit Card Debt First",
+    "Paying off a 21% APR balance is a guaranteed 21% tax-free return while rates stay > 4%.",
+    "21.19%", "TAX-FREE RETURN"
+  );
+  const s6CardL = el("g", {}, s6R1.art);
+  el("path", { d: "M -112 -52 L 4 -52 L -6 52 L -112 52 Q -124 52 -124 40 L -124 -40 Q -124 -52 -112 -52 Z", fill: "#b91c1c", stroke: "#0d0d0d", "stroke-width": 4.5 }, s6CardL);
+  el("rect", { x: -104, y: -26, width: 34, height: 24, rx: 4, fill: "#f5e042", stroke: "#0d0d0d", "stroke-width": 2.5 }, s6CardL);
+  txt("21.", { x: -56, y: 34, "font-size": 30, "font-weight": 900, fill: "#ffffff", class: "mono" }, s6CardL);
+
+  const s6CardR = el("g", {}, s6R1.art);
+  el("path", { d: "M 4 -52 L 112 -52 Q 124 -52 124 -40 L 124 40 Q 124 52 112 52 L -6 52 Z", fill: "#991b1b", stroke: "#0d0d0d", "stroke-width": 4.5 }, s6CardR);
+  el("rect", { x: 10, y: -32, width: 96, height: 14, fill: "#111215" }, s6CardR);
+  txt("19%", { x: 12, y: 34, "font-size": 30, "font-weight": 900, fill: "#fecaca", class: "mono" }, s6CardR);
+
+  // Animated Flames over the credit card (extinguish after snip!)
+  const s6Flames = el("g", {}, s6R1.art);
+  for (const fx of [-62, 0, 62]) {
+    el("path", { d: `M ${fx - 16} -52 Q ${fx - 14} -88 ${fx} -96 Q ${fx + 16} -82 ${fx + 16} -52 Z`, fill: "#f97316", stroke: "#b91c1c", "stroke-width": 2.5 }, s6Flames);
+    el("path", { d: `M ${fx - 7} -52 Q ${fx} -76 ${fx + 7} -52 Z`, fill: "#fef08a" }, s6Flames);
+  }
+  // Animated Scissors snipping vertically through the middle!
+  const s6Scissors = el("g", { transform: "translate(0, 74)" }, s6R1.art);
+  const s6BladeL = el("path", { d: "M 0 0 L -22 -78 L -8 -82 L 8 0 Z", fill: "#cbd5e1", stroke: "#0d0d0d", "stroke-width": 3 }, s6Scissors);
+  const s6BladeR = el("path", { d: "M 0 0 L 22 -78 L 8 -82 L -8 0 Z", fill: "#e2e8f0", stroke: "#0d0d0d", "stroke-width": 3 }, s6Scissors);
+  el("circle", { cx: -16, cy: 18, r: 14, fill: "none", stroke: "#111215", "stroke-width": 5 }, s6Scissors);
+  el("circle", { cx: 16, cy: 18, r: 14, fill: "none", stroke: "#111215", "stroke-width": 5 }, s6Scissors);
+  el("circle", { cx: 0, cy: 0, r: 4.5, fill: "#0d0d0d" }, s6Scissors);
+
+  // RULE 02: Pouring coins from leaky 0.05% piggybank into glowing 4.37% Treasury safe!
+  const s6R2 = buildRuleFrame(
+    s6CardY[1], "#15803d", "RULE 02",
+    "Move Idle 0.05% Cash Into 4%+ T-Bills & Money Markets",
+    "Stop leaving emergency savings at 0.05% checking when Treasury bills pay 4.37% risk-free.",
+    "4.37%", "VS 0.05% BANK"
+  );
+  // Tilting leaky piggybank on left
+  const s6Piggy = el("g", { transform: "translate(-105, -6) rotate(0)" }, s6R2.art);
+  el("ellipse", { cx: 0, cy: 4, rx: 52, ry: 38, fill: "#fbcfe8", stroke: "#0d0d0d", "stroke-width": 4.5 }, s6Piggy);
+  el("ellipse", { cx: 52, cy: 4, rx: 11, ry: 14, fill: "#f9a8d4", stroke: "#0d0d0d", "stroke-width": 4 }, s6Piggy);
+  el("polygon", { points: "-20,-30 -6,-48 6,-32", fill: "#f9a8d4", stroke: "#0d0d0d", "stroke-width": 4, "stroke-linejoin": "round" }, s6Piggy);
+  el("rect", { x: -16, y: -32, width: 28, height: 6, rx: 2, fill: "#0d0d0d" }, s6Piggy);
+  el("circle", { cx: 26, cy: -8, r: 4, fill: "#0d0d0d" }, s6Piggy);
+  txt("0.05%", { x: -4, y: 12, "text-anchor": "middle", "font-size": 20, "font-weight": 900, fill: "#9d174d", class: "mono" }, s6Piggy);
+
+  // Glowing 4.37% Treasury Safe on right
+  const s6Safe = el("g", { transform: "translate(105, 8)" }, s6R2.art);
+  const s6SafeGlow = el("rect", { x: -70, y: -66, width: 140, height: 132, rx: 14, fill: "#22c55e", opacity: 0.12 }, s6Safe);
+  el("rect", { x: -58, y: -54, width: 116, height: 108, rx: 10, fill: "#15803d", stroke: "#0d0d0d", "stroke-width": 4.5 }, s6Safe);
+  el("rect", { x: -44, y: -40, width: 88, height: 80, rx: 6, fill: "#166534", stroke: "#86efac", "stroke-width": 2 }, s6Safe);
+  el("circle", { cx: 0, cy: -8, r: 20, fill: "#f8fafc", stroke: "#0d0d0d", "stroke-width": 3.5 }, s6Safe);
+  el("line", { x1: -12, y1: -8, x2: 12, y2: -8, stroke: "#15803d", "stroke-width": 4 }, s6Safe);
+  el("line", { x1: 0, y1: -20, x2: 0, y2: 4, stroke: "#15803d", "stroke-width": 4 }, s6Safe);
+  txt("4.37% T-BILL", { x: 0, y: 31, "text-anchor": "middle", "font-size": 14, "font-weight": 900, fill: "#f5e042", class: "mono" }, s6Safe);
+
+  // Arc of pouring golden coins from Piggybank -> Safe!
+  const s6Coins = [0, 1, 2, 3, 4].map((ci) => {
+    const cg = el("g", { opacity: 0 }, s6R2.art);
+    el("circle", { cx: 0, cy: 0, r: 12, fill: "#facc15", stroke: "#854d0e", "stroke-width": 2.8 }, cg);
+    txt("$", { x: 0, y: 5, "text-anchor": "middle", "font-size": 15, "font-weight": 900, fill: "#713f12", class: "ui" }, cg);
+    return { g: cg, phase: ci * 0.2 };
+  });
+
+  // RULE 03: Fixed-Rate Padlock + Liquid Reserves Shield Beating Floating Risk!
+  const s6R3 = buildRuleFrame(
+    s6CardY[2], "#1e3a8a", "RULE 03",
+    "Fixed-Rate Leverage + Cash Buffers Beat Floating Risk",
+    "Locked fixed debt and liquid reserves outperform variable exposure in every hiking cycle.",
+    "SHIELDED", "FIXED + LIQUID"
+  );
+  // Left: Fixed padlock + liquid cash shield
+  const s6Fortress = el("g", { transform: "translate(-52, 6)" }, s6R3.art);
+  el("path", { d: "M 0 -76 L 68 -48 L 62 28 C 58 64, 24 80, 0 92 C -24 80, -58 64, -62 28 L -68 -48 Z", fill: "#1e3a8a", stroke: "#0d0d0d", "stroke-width": 4.5 }, s6Fortress);
+  el("path", { d: "M -14 -4 V -20 A 14 14 0 0 1 14 -20 V -4", fill: "none", stroke: "#f5e042", "stroke-width": 5.5 }, s6Fortress);
+  el("rect", { x: -22, y: -4, width: 44, height: 34, rx: 5, fill: "#f5e042", stroke: "#0d0d0d", "stroke-width": 3 }, s6Fortress);
+  txt("FIXED", { x: 0, y: 54, "text-anchor": "middle", "font-size": 15, "font-weight": 900, fill: "#ffffff", class: "mono" }, s6Fortress);
+  // Floating rate storm zigzag bouncing off right side of shield!
+  const s6Bolt = el("g", { transform: "translate(95, -4)" }, s6R3.art);
+  el("path", { d: "M 42 -54 L 4 -10 L 28 -4 L -16 48", fill: "none", stroke: "#b91c1c", "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round" }, s6Bolt);
+  txt("FLOATING", { x: 26, y: 74, "text-anchor": "middle", "font-size": 14, "font-weight": 800, fill: "#b91c1c", class: "mono" }, s6Bolt);
+
+  /* =========================================================================
+     S7 (109.75 -> 141.55): Grand 4-Receipt Synthesis -> Obsidian Mic-Drop Pull-Quote
+     ========================================================================= */
+  const s7BgSvg = document.getElementById("s7-bg-svg");
+  createEditorialBackdrop(s7BgSvg, "06 · the four federal reserve receipts", "VERIFIED PRIMARY SOURCES");
+  const s7ReceiptsWrap = document.getElementById("s7-receipts");
+  const s7R = [1, 2, 3, 4].map((i) => document.getElementById(`s7-r${i}`));
+  const s7PhotoWrap = document.getElementById("s7-photo-wrap");
+  const s7Photo = document.getElementById("s7-photo");
+  const s7Svg = document.getElementById("s7-svg");
+
+  // Phase A Title on Crisp White Backdrop
+  const s7PhaseA = el("g", {}, s7Svg);
+  txt("All Four Federal Reserve Receipts — On One Canvas", { x: 960, y: 148, "text-anchor": "middle", "font-size": 42, "font-weight": 800, fill: "#111215", class: "ui", "data-qc": "1" }, s7PhaseA);
+
+  // Phase B (131.05 -> 141.55): ColdFusion Obsidian Italic Mic-Drop Pull-Quote over Archival NYSE Floor
+  const s7PhaseB = el("g", { opacity: 0 }, s7Svg);
+  const s7Overline = txt("THE FED RAISES RATES TO FIGHT INFLATION — BUT UNTIL DEBT & CASH CHANGE:", {
+    x: 960, y: 292, "text-anchor": "middle", "font-size": 21, "font-weight": 800,
+    fill: "#cbd5e1", "letter-spacing": 2.6, class: "ui", opacity: 0, "data-qc": "1"
+  }, s7PhaseB);
+  const s7Rule = el("rect", { x: 960, y: 332, width: 0, height: 5, rx: 2, fill: "#dc2626" }, s7PhaseB);
+
+  const s7Quote1 = txt("“The cure always bills the bottom half first —", {
+    x: 960, y: 492, "text-anchor": "middle", "font-size": 72, "font-style": "italic",
+    fill: "#f8fafc", class: "editorial", opacity: 0, "data-qc": "1"
+  }, s7PhaseB);
+  const s7Quote2 = txt("and pays the top half interest.”", {
+    x: 960, y: 604, "text-anchor": "middle", "font-size": 78, "font-style": "italic", "font-weight": 700,
+    fill: "#f5e042", class: "editorial", opacity: 0, "data-qc": "1"
+  }, s7PhaseB);
+  const s7Underline = el("rect", { x: 465, y: 632, width: 0, height: 6, rx: 3, fill: "#dc2626" }, s7PhaseB);
+
+  // Subtle 4-stat documentary footer ribbon anchoring the mic-drop quote
+  const s7SummaryStrip = el("g", { opacity: 0 }, s7PhaseB);
+  el("line", { x1: 220, y1: 816, x2: 1700, y2: 816, stroke: "rgba(255,255,255,0.20)", "stroke-width": 1.5 }, s7SummaryStrip);
+  const sumItems = [
+    { x: 390, v: "4.25%", l: "FOMC TARGET" },
+    { x: 770, v: "5.1%", l: "10Y BOND CEILING" },
+    { x: 1150, v: "$8.44T", l: "MMF CASH (+$1B/DAY)" },
+    { x: 1530, v: "32.5% vs 2.3%", l: "TOP 1% VS BOTTOM 50%" }
+  ];
+  sumItems.forEach((it) => {
+    txt(it.v, { x: it.x, y: 868, "text-anchor": "middle", "font-size": 30, "font-weight": 900, fill: "#ffffff", class: "ui" }, s7SummaryStrip);
+    txt(it.l, { x: it.x, y: 900, "text-anchor": "middle", "font-size": 14, "font-weight": 700, fill: "#94a3b8", "letter-spacing": 1.4, class: "mono" }, s7SummaryStrip);
+  });
+
+  /* =========================================================================
+     S8 (141.55 -> 147.250): Minimalist Signature Outro (Crisp #FFFFFF, Zero CF)
+     ========================================================================= */
+  const s8Svg = document.getElementById("s8-svg");
+  createEditorialBackdrop(s8Svg, "06 · follow the data, not the noise", "16 LIVE FRED & BLS SERIES · DEC 2026");
+
+  txt("Thanks for Watching.", { x: 960, y: 168, "text-anchor": "middle", "font-size": 58, "font-weight": 900, fill: "#111215", "letter-spacing": -1, class: "ui", "data-qc": "1" }, s8Svg);
+  txt("Every chart & receipt verified directly from Federal Reserve FRED and BLS data.", { x: 960, y: 216, "text-anchor": "middle", "font-size": 24, "font-style": "italic", fill: "#64748b", class: "editorial", "data-qc": "1" }, s8Svg);
+
+  // Left: Living Waving Host (articulated waving right arm extended cleanly clear of face!)
+  const s8HostWrap = el("g", { transform: "translate(335, 412)" }, s8Svg);
+  const s8Host = createCastCharacter(s8HostWrap, { role: "host", scale: 0.72, pointer: "none" });
+  // Replace static arms path with left-only arm + animated waving right arm pivoted at shoulder!
+  const hostPaths = s8Host.body.querySelectorAll("path");
+  if (hostPaths.length >= 3) {
+    hostPaths[2].setAttribute("d", "M 1 215 L -74 295");
+  }
+  const s8WaveArm = el("g", { transform: "translate(1, 215) rotate(0)" }, s8Host.body);
+  el("path", { d: "M 0 0 L 106 -14 L 166 -104", fill: "none", stroke: "#0d0d0d", "stroke-width": 10, "stroke-linecap": "round", "stroke-linejoin": "round" }, s8WaveArm);
+  el("circle", { cx: 170, cy: -112, r: 15, fill: "#fad6b6", stroke: "#0d0d0d", "stroke-width": 5 }, s8WaveArm);
+  // Subtle motion wave lines cleanly outside waving hand
+  const s8WaveLines = el("path", { d: "M 196 -132 Q 210 -112 196 -92 M 212 -140 Q 228 -112 212 -84", fill: "none", stroke: "#b91c1c", "stroke-width": 4.2, "stroke-linecap": "round" }, s8WaveArm);
+
+  // Center: Clean Subscribe Circle with subtle rotating outer ring
+  const s8Sub = el("g", { transform: "translate(915, 505) scale(0)" }, s8Svg);
+  const s8SubRing = el("circle", { cx: 0, cy: 0, r: 152, fill: "none", stroke: "#111215", "stroke-width": 4, "stroke-dasharray": "18 12" }, s8Sub);
+  el("circle", { cx: 0, cy: 0, r: 132, fill: "#b91c1c", stroke: "#0d0d0d", "stroke-width": 4, filter: "drop-shadow(0 16px 32px rgba(185,28,28,0.28))" }, s8Sub);
+  txt("SUBSCRIBE", { x: 0, y: 12, "text-anchor": "middle", "font-size": 34, "font-weight": 900, fill: "#ffffff", "letter-spacing": 1.6, class: "ui", "data-qc": "1" }, s8Sub);
+  txt("DATA-FIRST MACRO", { x: 0, y: 46, "text-anchor": "middle", "font-size": 14, "font-weight": 800, fill: "#fecaca", "letter-spacing": 1.6, class: "mono" }, s8Sub);
+
+  // Right: Clean Architectural Next-Video End-Screen Card Placeholder
+  const s8Next = el("g", { transform: "translate(1485, 505) scale(0)" }, s8Svg);
+  el("rect", { x: -275, y: -158, width: 550, height: 316, rx: 14, fill: "#ffffff", stroke: "#18191d", "stroke-width": 3.5, filter: "drop-shadow(0 18px 36px rgba(15,23,42,0.10))" }, s8Next);
+  el("rect", { x: -275, y: -158, width: 550, height: 48, rx: 12, fill: "#111215" }, s8Next);
+  el("rect", { x: -275, y: -122, width: 550, height: 14, fill: "#111215" }, s8Next);
+  txt("WATCH NEXT", { x: 0, y: -126, "text-anchor": "middle", "font-size": 18, "font-weight": 800, fill: "#f5e042", "letter-spacing": 2.4, class: "mono", "data-qc": "1" }, s8Next);
+  // Animated pulsing play emblem inside 16:9 card body
+  const s8Play = el("g", { transform: "translate(0, 6)" }, s8Next);
+  el("circle", { cx: 0, cy: 0, r: 48, fill: "#f8fafc", stroke: "#18191d", "stroke-width": 3.5 }, s8Play);
+  el("polygon", { points: "-12,-20 24,0 -12,20", fill: "#b91c1c" }, s8Play);
+  txt("Follow the Data, Not the Noise", { x: 0, y: 112, "text-anchor": "middle", "font-size": 24, "font-weight": 700, fill: "#334155", class: "ui", "data-qc": "1" }, s8Next);
+
+  // Bottom Compact 4-Stat Summary Bar (y=835..955 — clean zero-overlap architectural ribbon!)
+  const s8Bar = el("g", { opacity: 0 }, s8Svg);
+  el("rect", { x: 116, y: 836, width: 1688, height: 112, rx: 10, fill: "#f8fafc", stroke: "#cbd5e1", "stroke-width": 2 }, s8Bar);
+  const s8Stats = [
+    { x: 327, val: "4.25%", lbl: "DEC 9 FOMC RATE", col: "#b91c1c" },
+    { x: 749, val: "5.1% TRAP", lbl: "10-YR BOND CEILING", col: "#b91c1c" },
+    { x: 1171, val: "$8.44T / $1B DAY", lbl: "MONEY MARKET CASH", col: "#15803d" },
+    { x: 1593, val: "32.5% vs 2.3%", lbl: "TOP 1% VS BOTTOM 50%", col: "#111215" }
+  ];
+  s8Stats.forEach((st, i) => {
+    if (i > 0) el("line", { x1: 116 + i * 422, y1: 856, x2: 116 + i * 422, y2: 928, stroke: "#cbd5e1", "stroke-width": 2 }, s8Bar);
+    txt(st.val, { x: st.x, y: 886, "text-anchor": "middle", "font-size": 30, "font-weight": 900, fill: st.col, class: "ui", "data-qc": "1" }, s8Bar);
+    txt(st.lbl, { x: st.x, y: 920, "text-anchor": "middle", "font-size": 15, "font-weight": 800, fill: "#64748b", "letter-spacing": 1.3, class: "mono" }, s8Bar);
+  });
+  txt("Primary Sources: Federal Reserve Board · FRED (St. Louis Fed) · U.S. Bureau of Labor Statistics · Dec 9, 2026", {
+    x: 960, y: 992, "text-anchor": "middle", "font-size": 17, "font-weight": 600, fill: "#64748b", class: "ui", "data-qc": "1"
+  }, s8Svg);
+
+  /* =========================================================================
+     MASTER DETERMINISTIC RENDERER (Zero Reflow, < 4ms p95)
+     ========================================================================= */
+  const SCENES = [
+    ["s1", 0.00, 18.20],
+    ["s2", 18.20, 22.65],
+    ["s3", 22.65, 36.80],
+    ["s4", 36.80, 47.45],
+    ["s5", 47.45, 70.85],
+    ["s6", 70.85, 109.75],
+    ["s7", 109.75, 141.55],
+    ["s8", 141.55, DUR + 1]
+  ];
+
+  function render(t) {
+    t = clamp(t, 0, DUR);
+    for (const [id, a, b] of SCENES) {
+      document.getElementById(id).classList.toggle("active", t >= a && t < b);
+    }
+
+    if (t < 18.20) {
+      // S1: Phase A (0.00..2.55) Wait a Minute + Live FOMC B-Roll -> Phase B (2.55..18.20) 3 Shielded Cards + Paradox
+      const inB = t >= 2.55;
+      s1PhaseA.setAttribute("opacity", inB ? "0" : (1 - eo(seg(t, 2.35, 2.55))).toFixed(2));
+      s1BrollCard.style.opacity = inB ? "0" : (1 - eo(seg(t, 2.35, 2.55))).toFixed(2);
+      s1PhaseB.setAttribute("opacity", inB ? eo(seg(t, 2.55, 2.80)).toFixed(2) : "0");
+
+      if (!inB) {
+        brollFed.draw(t + 0.6, { zoom: lerp(1.02, 1.07, t / 2.55), overlay: "rgba(15,16,19,0.12)", desat: 0.16, contrast: 1.06, bright: 0.96, vignette: true });
+        s1HostA.update(t, { expr: t > 1.2 ? "smirk" : "deadpan", headTilt: -5, gazeX: -10, bobAmp: 4 });
+      } else {
+        s1Cards[0].g.setAttribute("transform", `translate(${s1Cards[0].x}, 365) scale(${springPop(t, 2.85, 0.42).toFixed(3)})`);
+        s1Cards[1].g.setAttribute("transform", `translate(${s1Cards[1].x}, 365) scale(${springPop(t, 6.20, 0.42).toFixed(3)})`);
+        s1Cards[2].g.setAttribute("transform", `translate(${s1Cards[2].x}, 365) scale(${springPop(t, 9.60, 0.42).toFixed(3)})`);
+
+        const b1 = eo(seg(t, 12.60, 13.35));
+        s1Beam1.setAttribute("opacity", b1 > 0.02 ? "0.9" : "0");
+        s1Beam1.setAttribute("stroke-dashoffset", ((1 - b1) * 560).toFixed(1));
+        s1Beam2.setAttribute("opacity", b1 > 0.02 ? "0.9" : "0");
+        s1Beam2.setAttribute("stroke-dashoffset", ((1 - b1) * 160).toFixed(1));
+        s1Beam3.setAttribute("opacity", b1 > 0.02 ? "0.9" : "0");
+        s1Beam3.setAttribute("stroke-dashoffset", ((1 - b1) * 560).toFixed(1));
+
+        const qp = springPop(t, 13.40, 0.44);
+        const [sx, sy] = shakeXY(t, 13.40, 10, 7);
+        s1Question.setAttribute("transform", `translate(${(830 + sx).toFixed(1)}, ${(785 + sy).toFixed(1)}) scale(${qp.toFixed(3)})`);
+        s1HostB.update(t, { expr: t >= 13.40 ? "shock" : "deadpan", headTilt: t >= 13.40 ? -6 : 3, gazeX: -12, showSweat: t >= 13.40 });
+      }
+
+    } else if (t < 22.65) {
+      // S2: Obsidian Chapter Divider 06 / The Only Lever Left over Eccles Federal Reserve Building
+      const dt = t - 18.20;
+      const zm = lerp(0.985, 1.02, dt / 4.45);
+      s2Photo.style.transform = `scale(${lerp(1.01, 1.08, dt / 4.45).toFixed(4)})`;
+      s2Content.setAttribute("transform", `translate(960,540) scale(${zm.toFixed(4)}) translate(-960,-540)`);
+      s2Arc.setAttribute("stroke-dashoffset", ((1 - eio(seg(dt, 0.25, 2.80)) * 0.88) * 1100).toFixed(1));
+
+    } else if (t < 36.80) {
+      // S3: Blunt 4.25% Sledgehammer — What Rates Can't Fix vs Cooling the Job Market
+      const [sx, sy] = shakeXY(t, 32.55, 10, 7);
+      s3Shake.setAttribute("transform", `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
+
+      const wind = seg(t, 28.80, 29.45);
+      const slam = seg(t, 32.15, 32.65);
+      let hRot = -32 + Math.sin(t * 3.8) * 5;
+      if (t >= 28.80 && t < 32.15) hRot = lerp(-32, -52, eo(wind)) + Math.sin(t * 6.5) * 7;
+      else if (t >= 32.15) hRot = lerp(-52, 8, eo(slam)) + Math.sin(t * 4.2) * 3;
+      s3Hammer.setAttribute("transform", `translate(495, 585) rotate(${hRot.toFixed(1)})`);
+      s3FedWrap.setAttribute("transform", `translate(350, ${(610 + Math.sin(t * 4.2) * 3.5).toFixed(1)})`);
+      s3Fed.sweat.setAttribute("opacity", t > 29.0 ? "0.95" : "0");
+      s3BluntBadge.setAttribute("transform", `translate(350, 845) scale(${springPop(t, 29.10, 0.40).toFixed(3)})`);
+
+      s3CantNodes[0].g.setAttribute("transform", `translate(1310, ${s3CantNodes[0].y}) scale(${springPop(t, 23.50, 0.38).toFixed(3)})`);
+      s3CantNodes[1].g.setAttribute("transform", `translate(1310, ${s3CantNodes[1].y}) scale(${springPop(t, 25.10, 0.38).toFixed(3)})`);
+      s3CantNodes[2].g.setAttribute("transform", `translate(1310, ${s3CantNodes[2].y}) scale(${springPop(t, 26.75, 0.38).toFixed(3)})`);
+
+      s3LeverBox.setAttribute("transform", `translate(1310, 775) scale(${springPop(t, 32.10, 0.44).toFixed(3)})`);
+      const levAngle = lerp(-32, 30, eo(seg(t, 32.25, 32.90)));
+      s3LeverArm.setAttribute("transform", `translate(-373, 24) rotate(${levAngle.toFixed(1)})`);
+
+    } else if (t < 47.45) {
+      // S4: Phase A (36.80..39.65) Real FRED JOLTS Browser -> Phase B (39.65..47.45) Interactive Dual Labor Chart
+      const inB = t >= 39.65;
+      s4DocWrap.style.opacity = inB ? "0" : (1 - eo(seg(t, 39.35, 39.65))).toFixed(2);
+      s4PhaseB.setAttribute("opacity", inB ? eo(seg(t, 39.65, 39.95)).toFixed(2) : "0");
+
+      if (!inB) {
+        const u = eio(seg(t, 36.80, 39.40));
+        s4Doc.style.transform = `rotateX(${lerp(5.5, 1.5, u).toFixed(2)}deg) rotateY(${lerp(-3.5, -1.0, u).toFixed(2)}deg) scale(${lerp(0.95, 1.03, u).toFixed(3)})`;
+        // Image height at 1320px width = 1410px, scrollbox = 840px -> scroll -25px to -195px leaves > 370px real doc below -> ZERO white footer void!
+        s4DocInner.style.transform = `translateY(${lerp(-25, -195, u).toFixed(1)}px)`;
+        s4DocHl1.style.opacity = eo(seg(t, 37.45, 37.90)).toFixed(2);
+        s4DocHl2.style.opacity = eo(seg(t, 38.30, 38.80)).toFixed(2);
+      } else {
+        const [sx, sy] = shakeXY(t, 42.85, 9, 6);
+        s4Shake.setAttribute("transform", `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
+
+        const pChart = eio(seg(t, 39.75, 43.05));
+        s4Chart.update(pChart, t, { zoom: lerp(1.0, 1.028, seg(t, 39.65, 47.45)) });
+        s4PeakBadge.setAttribute("transform", `translate(${peakPt[0].toFixed(1)}, ${(peakPt[1] - 58).toFixed(1)}) scale(${springPop(t, 40.65, 0.38).toFixed(3)})`);
+        s4DropLine.setAttribute("opacity", eo(seg(t, 42.10, 42.85)).toFixed(2));
+        s4NowBadge.setAttribute("transform", `translate(${(endPt[0] - 120).toFixed(1)}, ${(endPt[1] - 82).toFixed(1)}) scale(${springPop(t, 42.85, 0.42).toFixed(3)})`);
+
+        s4UnrateCard.setAttribute("transform", `translate(1570, 540) scale(${springPop(t, 44.20, 0.42).toFixed(3)})`);
+        const gFrac = eio(seg(t, 44.45, 46.10));
+        // 3.0% -> 5.0% range: 4.0% = 50% of arc (sweep briefly to 4.1% then settle 4.0%)
+        const valU = lerp(3.4, 4.0, gFrac);
+        const arcFill = (valU - 3.0) / 2.0;
+        s4GaugeArc.setAttribute("stroke-dashoffset", ((1 - arcFill) * gaugeArcLen).toFixed(1));
+        s4UnrateNum.textContent = `${valU.toFixed(1)}%`;
+        s4SpPath.setAttribute("stroke-dashoffset", ((1 - eo(seg(t, 44.60, 46.40))) * 900).toFixed(1));
+        s4SpDot.setAttribute("opacity", eo(seg(t, 46.10, 46.50)).toFixed(2));
+      }
+
+    } else if (t < 70.85) {
+      // S5: Giant 4.25% Sledgehammer Comedy Skit!
+      const [sx1, sy1] = shakeXY(t, 50.45, 7, 5);
+      const [sx2, sy2] = shakeXY(t, 54.78, 8, 6);
+      const [sx3, sy3] = shakeXY(t, 59.35, 14, 10);
+      s5Shake.setAttribute("transform", `translate(${(sx1 + sx2 + sx3).toFixed(1)}, ${(sy1 + sy2 + sy3).toFixed(1)})`);
+
+      // Hammer choreography (strictly bounded below y=195 so head NEVER crosses the S5 headline!):
+      // 47.45..49.80: Ready pose (-16 deg, pulled back -55px)
+      // 49.80..50.45: Swing #1 into Emerald Shield (-18 deg, thrust forward 0px -> BONK!)
+      // 50.45..52.20: Recoil back (-24 deg, pulled back -95px)
+      // 52.20..54.25: Crank HIGHER FOR LONGER wind-up (-26 deg, pulled back -125px + tremble!)
+      // 54.25..54.78: Swing #2 into Emerald Shield (-17 deg, thrust forward +8px -> BONK!)
+      // 54.78..58.50: Deflect & aim downward (-17 -> -22 -> +6 deg)
+      // 58.50..59.35: SMASH straight down onto Main Street (+6 -> +19.5 deg impact!)
+      // 59.35..70.85: Heavy settle (+18.5 deg gentle pulse)
+      let hDeg = -16 + Math.sin(t * 4) * 2.5;
+      let hPull = -55;
+      if (t >= 49.80 && t < 50.45) {
+        const u = eo(seg(t, 49.80, 50.45));
+        hDeg = lerp(-16, -18, u); hPull = lerp(-55, 0, u);
+      } else if (t >= 50.45 && t < 52.20) {
+        const u = eo(seg(t, 50.45, 51.35));
+        hDeg = lerp(-18, -24, u); hPull = lerp(0, -95, u);
+      } else if (t >= 52.20 && t < 54.25) {
+        const u = eio(seg(t, 52.20, 54.05));
+        hDeg = lerp(-24, -26, u) + Math.sin(t * 18) * 1.4;
+        hPull = lerp(-95, -125, u);
+      } else if (t >= 54.25 && t < 54.78) {
+        const u = eo(seg(t, 54.25, 54.78));
+        hDeg = lerp(-26, -17, u); hPull = lerp(-125, 6, u);
+      } else if (t >= 54.78 && t < 58.50) {
+        const rec = eo(seg(t, 54.78, 55.60));
+        const aim = eo(seg(t, 56.10, 58.50));
+        hDeg = lerp(-17, -21, rec) + aim * 27;
+        hPull = lerp(6, -75, rec) + aim * 55;
+      } else if (t >= 58.50 && t < 59.35) {
+        const u = eo(seg(t, 58.50, 59.35));
+        hDeg = lerp(6, 19.5, u); hPull = lerp(-20, 4, u);
+      } else if (t >= 59.35) {
+        hDeg = 18.5 + Math.sin((t - 59.35) * 4.5) * 1.8;
+        hPull = 0;
+      }
+      s5HammerPivot.setAttribute("transform", `translate(450, 520) rotate(${hDeg.toFixed(2)}) translate(${hPull.toFixed(1)}, 0)`);
+
+      // Fed expression & Higher-For-Longer meter
+      s5Fed.sweat.setAttribute("opacity", t > 50.5 ? "0.95" : "0");
+      s5Fed.pupL.setAttribute("cy", t >= 57.5 ? "33" : "22");
+      s5Fed.pupR.setAttribute("cy", t >= 57.5 ? "33" : "22");
+      const meterP = eo(seg(t, 52.80, 54.10));
+      s5ForceBar.setAttribute("width", lerp(145, 290, meterP).toFixed(1));
+      s5ForceLbl.textContent = meterP > 0.45 ? "HIGHER FOR LONGER!" : "4.25% STANDARD";
+
+      // Buzzing 3.7% INFLATION mosquito dodges swings cleanly above-left of shield, then dips after Main Street hit!
+      let mx = 835 + Math.sin(t * 5.2) * 32;
+      let my = 236 + Math.cos(t * 7.8) * 16;
+      if (t >= 50.20 && t < 55.20) { my -= 26 * Math.sin(seg(t, 50.20, 55.20) * Math.PI); }
+      if (t >= 60.20) {
+        const calm = eo(seg(t, 60.20, 63.00));
+        mx = lerp(835, 860, calm) + Math.sin(t * 2.8) * 10;
+        my = lerp(236, 336, calm) + Math.cos(t * 3.2) * 8;
+        s5MosqTxt.textContent = calm > 0.6 ? "3.7% → 2.0%" : "3.7% INFLATION";
+      } else {
+        s5MosqTxt.textContent = "3.7% INFLATION";
+      }
+      const flap = 0.25 + Math.abs(Math.sin(t * 42)) * 0.75;
+      s5Mosq.setAttribute("transform", `translate(${mx.toFixed(1)}, ${my.toFixed(1)})`);
+      s5Wing1.setAttribute("transform", `scale(1, ${flap.toFixed(2)})`);
+      s5Wing2.setAttribute("transform", `scale(1, ${flap.toFixed(2)})`);
+
+      // Emerald Shield ripple & comic BOING!
+      const hit1 = t >= 50.45 && t < 52.0 ? Math.exp(-(t - 50.45) * 4.5) : 0;
+      const hit2 = t >= 54.78 && t < 56.4 ? Math.exp(-(t - 54.78) * 4.5) : 0;
+      const shieldHit = Math.max(hit1, hit2);
+      s5ShieldGlow.setAttribute("opacity", (0.28 + shieldHit * 0.65).toFixed(2));
+      s5ShieldGlow.setAttribute("stroke-width", (22 + shieldHit * 20).toFixed(1));
+      const boingScale = t < 54.5
+        ? (t >= 50.45 && t < 52.8 ? springPop(t, 50.45, 0.30) * (1 - eo(seg(t, 52.2, 52.8))) : 0)
+        : (t >= 54.78 && t < 57.4 ? springPop(t, 54.78, 0.30) * (1 - eo(seg(t, 56.8, 57.4))) : 0);
+      s5Boing.setAttribute("transform", `translate(1028, 284) rotate(${(Math.sin(t * 18) * 5).toFixed(1)}) scale(${boingScale.toFixed(3)})`);
+
+      // Ricochet arrow downward
+      const ricP = eo(seg(t, 55.60, 58.60));
+      s5Ricochet.setAttribute("opacity", ricP > 0.02 ? "0.95" : "0");
+      s5Ricochet.setAttribute("stroke-dashoffset", ((1 - ricP) * 520).toFixed(1));
+
+      // Richard casually smirking behind shield
+      s5Rich.update(t, { expr: "smirk", headTilt: 4, gazeX: -8, bobAmp: 2.5 });
+      s5RichBill.setAttribute("transform", `translate(1475, ${(295 + Math.sin(t * 3.4) * 8).toFixed(1)}) rotate(${(-14 + Math.sin(t * 2.4) * 6).toFixed(1)}) scale(0.72)`);
+
+      // Dave & Worker get SMASHED at 59.35s!
+      const squish = eo(seg(t, 59.35, 59.75)) * (1 - 0.35 * eo(seg(t, 60.2, 61.5)));
+      s5DaveWrap.setAttribute("transform", `translate(1315, 846) scale(${(1 + squish * 0.16).toFixed(3)}, ${(1 - squish * 0.22).toFixed(3)}) translate(0, -172)`);
+      s5Dave.update(t, { expr: t >= 59.35 ? "shock" : "frown", headTilt: t >= 59.35 ? -8 : 0, gazeX: -10, showSweat: t >= 58.0 });
+      s5Worker.setAttribute("transform", `translate(1570, 818) scale(${(1 + squish * 0.12).toFixed(3)}, ${(1 - squish * 0.18).toFixed(3)})`);
+
+      const smScale = t >= 59.35 && t < 62.6 ? springPop(t, 59.35, 0.28) * (1 - eo(seg(t, 61.9, 62.6))) : 0;
+      s5Smash.setAttribute("transform", `translate(1150, 718) scale(${smScale.toFixed(3)})`);
+
+      // 3 Impact Shockwave Strips stamp cleanly below Dave!
+      s5HitCards[0].g.setAttribute("transform", `translate(${s5HitCards[0].x}, 914) scale(${springPop(t, 63.00, 0.38).toFixed(3)})`);
+      s5HitCards[1].g.setAttribute("transform", `translate(${s5HitCards[1].x}, 914) scale(${springPop(t, 65.20, 0.38).toFixed(3)})`);
+      s5HitCards[2].g.setAttribute("transform", `translate(${s5HitCards[2].x}, 914) scale(${springPop(t, 67.40, 0.38).toFixed(3)})`);
+
+    } else if (t < 109.75) {
+      // S6: Phase A (70.85..78.60) Obsidian NYSE Bridge -> Phase B (78.60..109.75) Evergreen 3-Rule Playbook!
+      const inB = t >= 78.60;
+      s6BrollCv.style.opacity = inB ? "0" : "1";
+      s6Credit.style.opacity = inB ? "0" : "1";
+      s6PhaseA.setAttribute("opacity", inB ? "0" : "1");
+      s6PhaseB.setAttribute("opacity", inB ? "1" : "0");
+
+      if (!inB) {
+        const dt = t - 70.85;
+        brollNyse.draw(dt * 0.9, { zoom: lerp(1.03, 1.12, dt / 7.75), overlay: "rgba(13,14,18,0.80)", desat: 0.84, contrast: 1.18, bright: 0.80 });
+        s6BridgeKicker.setAttribute("opacity", eo(seg(dt, 0.25, 0.90)).toFixed(2));
+        s6BridgeTitle.setAttribute("opacity", eo(seg(dt, 0.85, 1.55)).toFixed(2));
+        s6BridgeSub.setAttribute("opacity", eo(seg(dt, 2.20, 3.00)).toFixed(2));
+        s6BridgeRule.setAttribute("opacity", eo(seg(dt, 1.40, 2.00)).toFixed(2));
+        s6BridgeDots.forEach((dg, i) => {
+          dg.setAttribute("opacity", eo(seg(dt, 3.40 + i * 0.65, 4.00 + i * 0.65)).toFixed(2));
+        });
+      } else {
+        // Rule 01 pops at 82.10s -> Scissors snip flaming 21.19% card at 85.40s!
+        s6R1.g.setAttribute("transform", `translate(960, ${s6R1.y}) scale(${springPop(t, 82.10, 0.44).toFixed(3)})`);
+        const snip = eo(seg(t, 85.30, 86.25));
+        const scY = lerp(84, -4, eo(seg(t, 84.40, 85.55)));
+        const bladeOpen = t < 85.40 ? 18 : lerp(18, 2, snip);
+        s6Scissors.setAttribute("transform", `translate(0, ${scY.toFixed(1)})`);
+        s6BladeL.setAttribute("transform", `rotate(${(-bladeOpen).toFixed(1)})`);
+        s6BladeR.setAttribute("transform", `rotate(${bladeOpen.toFixed(1)})`);
+        s6CardL.setAttribute("transform", `translate(${(-snip * 24).toFixed(1)}, ${(snip * 6).toFixed(1)}) rotate(${(-snip * 9).toFixed(1)})`);
+        s6CardR.setAttribute("transform", `translate(${(snip * 24).toFixed(1)}, ${(snip * 6).toFixed(1)}) rotate(${(snip * 9).toFixed(1)})`);
+        const flameFlick = 0.85 + Math.sin(t * 22) * 0.15;
+        s6Flames.setAttribute("opacity", ((1 - snip) * flameFlick).toFixed(2));
+
+        // Rule 02 pops at 92.85s -> Leaky 0.05% piggybank pours coins into glowing 4.37% safe at 95.2s!
+        s6R2.g.setAttribute("transform", `translate(960, ${s6R2.y}) scale(${springPop(t, 92.85, 0.44).toFixed(3)})`);
+        const pour = eo(seg(t, 94.80, 95.60));
+        s6Piggy.setAttribute("transform", `translate(-105, -6) rotate(${(pour * 26).toFixed(1)})`);
+        s6SafeGlow.setAttribute("opacity", (0.12 + pour * (0.28 + Math.sin(t * 7) * 0.08)).toFixed(2));
+        s6Coins.forEach((c) => {
+          if (t < 95.10) { c.g.setAttribute("opacity", "0"); return; }
+          const u = ((t - 95.10) * 0.95 + c.phase) % 1;
+          const cx = lerp(-50, 88, u);
+          const cy = lerp(-12, -16, u) - Math.sin(u * Math.PI) * 56;
+          c.g.setAttribute("opacity", (Math.sin(u * Math.PI) * 0.98).toFixed(2));
+          c.g.setAttribute("transform", `translate(${cx.toFixed(1)}, ${cy.toFixed(1)}) rotate(${(u * 260).toFixed(0)})`);
+        });
+
+        // Rule 03 pops at 101.65s -> Fixed fortress deflects floating rate bolts!
+        s6R3.g.setAttribute("transform", `translate(960, ${s6R3.y}) scale(${springPop(t, 101.65, 0.44).toFixed(3)})`);
+        const shieldPulse = 1.0 + Math.sin(t * 4.5) * 0.03;
+        s6Fortress.setAttribute("transform", `translate(-52, 6) scale(${shieldPulse.toFixed(3)})`);
+        const boltBounce = t >= 104.0 ? Math.sin((t - 104.0) * 6.0) * 10 : 0;
+        s6Bolt.setAttribute("transform", `translate(${(95 + Math.abs(boltBounce)).toFixed(1)}, -4)`);
+      }
+
+    } else if (t < 141.55) {
+      // S7: Phase A (109.75..131.05) 4-Receipt Synthesis Wall -> Phase B (131.05..141.55) Archival NYSE Mic-Drop Pull-Quote!
+      const inB = t >= 131.05;
+      s7BgSvg.style.opacity = inB ? "0" : "1";
+      s7ReceiptsWrap.style.opacity = inB ? "0" : "1";
+      s7PhaseA.setAttribute("opacity", inB ? "0" : "1");
+      s7PhotoWrap.style.opacity = inB ? "1" : "0";
+      s7PhaseB.setAttribute("opacity", inB ? "1" : "0");
+
+      if (!inB) {
+        const times = [112.50, 115.00, 118.45, 123.85];
+        s7R.forEach((card, i) => {
+          const p = springPop(t, times[i], 0.44);
+          card.style.opacity = clamp(p * 1.4, 0, 1).toFixed(2);
+          card.style.transform = `scale(${lerp(0.88, 1.0, p).toFixed(3)}) translateY(${lerp(22, 0, eo(seg(t, times[i], times[i] + 0.40))).toFixed(1)}px)`;
+        });
+      } else {
+        const dt = t - 131.05;
+        s7Photo.style.transform = `scale(${lerp(1.00, 1.075, dt / 10.50).toFixed(4)})`;
+        s7Overline.setAttribute("opacity", eo(seg(dt, 0.30, 1.15)).toFixed(2));
+        const rW = eo(seg(dt, 0.45, 1.35)) * 260;
+        s7Rule.setAttribute("x", (960 - rW * 0.5).toFixed(1));
+        s7Rule.setAttribute("width", rW.toFixed(1));
+
+        // Mic-drop Line 1 hits right at 136.95s (on the surgical silence drop!)
+        const q1 = eo(seg(t, 136.95, 137.70));
+        s7Quote1.setAttribute("opacity", q1.toFixed(2));
+        // Mic-drop Line 2 hits right at 139.65s (with deep cinema boom!)
+        const q2 = eo(seg(t, 139.65, 140.25));
+        s7Quote2.setAttribute("opacity", q2.toFixed(2));
+        const uW = eo(seg(t, 139.75, 140.65)) * 990;
+        s7Underline.setAttribute("width", uW.toFixed(1));
+
+        s7SummaryStrip.setAttribute("opacity", eo(seg(t, 137.80, 138.80)).toFixed(2));
+        const z = lerp(0.99, 1.028, dt / 10.50);
+        s7PhaseB.setAttribute("transform", `translate(960,540) scale(${z.toFixed(4)}) translate(-960,-540)`);
+      }
+
+    } else {
+      // S8 (141.55 -> 147.250): Minimalist Signature Outro — Living Waving Host, Zero Dead Freeze!
+      const dt = t - 141.55;
+      const waveAngle = 4 + Math.sin(dt * 9.5) * 12;
+      s8WaveArm.setAttribute("transform", `translate(1, 215) rotate(${waveAngle.toFixed(1)})`);
+      s8WaveLines.setAttribute("opacity", (0.55 + Math.sin(dt * 12) * 0.35).toFixed(2));
+      s8Host.update(t, { expr: "smile", headTilt: 4 + Math.sin(dt * 3.0) * 2.5, gazeX: 8, bobAmp: 4.5 });
+
+      const subPop = springPop(t, 141.95, 0.44);
+      s8Sub.setAttribute("transform", `translate(915, 505) scale(${subPop.toFixed(3)})`);
+      s8SubRing.setAttribute("transform", `rotate(${(dt * 14).toFixed(1)})`);
+
+      const nextPop = springPop(t, 142.45, 0.44);
+      s8Next.setAttribute("transform", `translate(1485, 505) scale(${nextPop.toFixed(3)})`);
+      const playPulse = 1.0 + Math.sin(dt * 5.2) * 0.06;
+      s8Play.setAttribute("transform", `translate(0, 6) scale(${playPulse.toFixed(3)})`);
+
+      s8Bar.setAttribute("opacity", eo(seg(t, 142.80, 143.55)).toFixed(2));
+    }
+
+    slashWipe.update(t, SLASH_MARKS);
+  }
+
+  registerFusionPage(DUR, EV, render);
+})();
+</script>
+</body>
+</html>

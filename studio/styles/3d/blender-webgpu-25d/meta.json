@@ -1,0 +1,16 @@
+{
+  "slug": "blender-webgpu-25d",
+  "dimension": "3d",
+  "status": "approved",
+  "engine": "Runtime: Three.js `r187` WebGPU (`three/webgpu`, `three/tsl`, `skills/blender-threejs-25d/presets.json`) + Blender 5.3 GLB export + `lab/kit",
+  "showcase": {
+    "pictures": [
+      "showcase/pic_1.jpg",
+      "showcase/pic_2.jpg",
+      "showcase/pic_3.jpg"
+    ],
+    "video": "showcase/demo.mp4"
+  },
+  "updated_at": "2026-12-07",
+  "status_note": "Flagship approved 3D style: Blender PBR GLB + Three.js r187 WebGPU (GTAO+DoF+Bloom+AgX) + 2.5D animated characters."
+}

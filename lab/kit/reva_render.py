@@ -55,6 +55,7 @@ _MIME_TYPES = {
     ".webp": "image/webp",
     ".svg": "image/svg+xml",
     ".hdr": "application/octet-stream",
+    ".exr": "application/octet-stream",
     ".bin": "application/octet-stream",
     ".gltf": "model/gltf+json",
     ".glb": "model/gltf-binary",
@@ -138,17 +139,123 @@ def find_ffmpeg():
     raise SystemExit("ffmpeg not found on PATH (set REVA_FFMPEG or install ffmpeg)")
 
 
-def parse_size(raw, default_w=1080, default_h=1920):
-    """Parse WxH string; width and height must be even integers in [16, 8192]."""
+_SIZE_PRESETS = {
+    "720p": (720, 1280),
+    "720p-portrait": (720, 1280),
+    "720p-wide": (1280, 720),
+    "720p-landscape": (1280, 720),
+    "1080p": (1080, 1920),
+    "1080p-portrait": (1080, 1920),
+    "1080p-wide": (1920, 1080),
+    "1080p-landscape": (1920, 1080),
+}
+
+
+def parse_size(raw, default_w=720, default_h=1280):
+    """Parse WxH string or preset (720p, 720p-wide, 1080p, 1080p-wide); even ints in [16, 8192]."""
     if not raw:
         return int(default_w), int(default_h)
-    m = re.fullmatch(r"(\d+)x(\d+)", str(raw).strip(), re.I)
+    key = str(raw).strip().lower()
+    if key in _SIZE_PRESETS:
+        return _SIZE_PRESETS[key]
+    m = re.fullmatch(r"(\d+)x(\d+)", key, re.I)
     if not m:
-        raise SystemExit(f"bad --size {raw!r}: expected WxH (e.g. 1080x1920)")
+        raise SystemExit(f"bad --size {raw!r}: expected WxH (e.g. 720x1280) or preset (720p, 720p-wide, 1080p, 1080p-wide)")
     w, h = int(m.group(1)), int(m.group(2))
     if min(w, h) < 16 or max(w, h) > 8192 or (w % 2) or (h % 2):
         raise SystemExit(f"bad --size {raw!r}: width and height must be even integers in [16, 8192]")
     return w, h
+
+
+_GPU_ENCODER_CACHE = {}
+
+
+def detect_gpu_encoder(ffmpeg_bin, preference="auto"):
+    """Probe and verify a working hardware GPU H.264 encoder (h264_amf, h264_nvenc, h264_qsv) with libx264 fallback."""
+    pref = (preference or "auto").strip().lower()
+    if pref == "cpu":
+        return "libx264"
+    cache_key = (ffmpeg_bin, pref)
+    if cache_key in _GPU_ENCODER_CACHE:
+        return _GPU_ENCODER_CACHE[cache_key]
+
+    order_map = {
+        "amf": ("h264_amf",),
+        "nvenc": ("h264_nvenc",),
+        "qsv": ("h264_qsv",),
+        "gpu": ("h264_amf", "h264_nvenc", "h264_qsv"),
+        "auto": ("h264_amf", "h264_nvenc", "h264_qsv"),
+    }
+    candidates = order_map.get(pref, ("h264_amf", "h264_nvenc", "h264_qsv"))
+    try:
+        enc_txt = subprocess.run(
+            [ffmpeg_bin, "-hide_banner", "-encoders"],
+            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=8,
+        ).stdout
+    except Exception:
+        enc_txt = ""
+
+    chosen = "libx264"
+    for cand in candidates:
+        if cand not in enc_txt:
+            continue
+        # Live 2-frame hardware test to guarantee the GPU driver actually initializes the encoder
+        try:
+            r = subprocess.run(
+                [
+                    ffmpeg_bin, "-hide_banner", "-loglevel", "error", "-y",
+                    "-f", "lavfi", "-i", "color=c=black:s=256x256:d=0.1:r=24",
+                    "-frames:v", "2", "-c:v", cand, "-pix_fmt", "yuv420p", "-f", "null", "-",
+                ],
+                capture_output=True, text=True, timeout=10,
+            )
+            if r.returncode == 0:
+                chosen = cand
+                break
+        except Exception:
+            continue
+
+    if pref in ("gpu", "amf", "nvenc", "qsv") and chosen == "libx264":
+        print(f"[warn] requested GPU encoder '{pref}' unavailable; falling back to libx264 fast", file=sys.stderr)
+    _GPU_ENCODER_CACHE[cache_key] = chosen
+    return chosen
+
+
+def build_video_encode_args(encoder, crf=18):
+    """Build tuned FFmpeg H.264 output flags for hardware GPU encoders or fast CPU libx264."""
+    q = max(10, min(35, int(crf)))
+    if encoder == "h264_amf":
+        amf_qp = max(12, q - 2)
+        return [
+            "-c:v", "h264_amf",
+            "-usage", "transcoding",
+            "-quality", "quality",
+            "-rc", "cqp",
+            "-qp_i", str(amf_qp),
+            "-qp_p", str(amf_qp),
+            "-pix_fmt", "yuv420p",
+        ]
+    if encoder == "h264_nvenc":
+        return [
+            "-c:v", "h264_nvenc",
+            "-preset", "p4",
+            "-rc", "vbr",
+            "-cq", str(q),
+            "-b:v", "0",
+            "-pix_fmt", "yuv420p",
+        ]
+    if encoder == "h264_qsv":
+        return [
+            "-c:v", "h264_qsv",
+            "-global_quality", str(q),
+            "-pix_fmt", "yuv420p",
+        ]
+    return [
+        "-c:v", "libx264",
+        "-preset", "fast",
+        "-crf", str(q),
+        "-pix_fmt", "yuv420p",
+    ]
 
 
 def resolve_target(target_path):
@@ -176,21 +283,28 @@ def _infer_bench_size(serve_dir):
                 return w, h
         except Exception:
             pass
-    return 1080, 1920
+    return 720, 1280
 
 
 class _QuietHTTPServer(socketserver.ThreadingMixIn, http.server.HTTPServer):
     daemon_threads = True
     allow_reuse_address = True
 
+    def handle_error(self, request, client_address):
+        exc = sys.exc_info()[1]
+        if isinstance(exc, (ConnectionResetError, ConnectionAbortedError, BrokenPipeError)):
+            return
+        super().handle_error(request, client_address)
+
 
 class _LocalServer:
-    """Thread-safe local 127.0.0.1 static file server with /@kit/ and /@reva/ mounts."""
+    """Thread-safe local 127.0.0.1 static file server with /@kit/, /@assets/, and /@reva/ mounts."""
 
     def __init__(self, serve_dir):
         self.serve_dir = os.path.abspath(serve_dir)
         self.kit_dir = os.path.dirname(os.path.abspath(__file__))
         self.repo_root = os.path.abspath(os.path.join(self.kit_dir, "..", ".."))
+        self.assets_dir = os.path.abspath(os.path.join(self.kit_dir, "..", "assets"))
         self._server = None
         self._thread = None
         self.port = 0
@@ -228,6 +342,9 @@ class _LocalServer:
                 if rel.startswith("/@kit/"):
                     base = srv_obj.kit_dir
                     rest = rel[6:]
+                elif rel.startswith("/@assets/"):
+                    base = srv_obj.assets_dir
+                    rest = rel[9:]
                 elif rel.startswith("/@reva/"):
                     base = srv_obj.repo_root
                     rest = rel[7:]
@@ -240,6 +357,10 @@ class _LocalServer:
                     self._send(403, b"forbidden")
                     return
                 if not os.path.isfile(target):
+                    if rel == "/favicon.ico":
+                        self.send_response(204)
+                        self.end_headers()
+                        return
                     self._send(404, b"not found")
                     return
                 ext = os.path.splitext(target)[1].lower()
@@ -304,6 +425,7 @@ class BrowserSession:
         self.browser_exe = find_browser()
         self.gl_backend = self.gl
         self.renderer_name = ""
+        self.has_canvas = None
 
         self._loop = None
         self._proc = None
@@ -311,6 +433,8 @@ class BrowserSession:
         self._ws = None
         self._next_id = 0
         self._page_errors = []
+        self._network_errors = []
+        self._req_meta = {}
 
     def _stderr_reader(self, pipe, q):
         try:
@@ -331,12 +455,21 @@ class BrowserSession:
             "--no-default-browser-check",
             "--disable-extensions",
             "--disable-background-networking",
+            "--disable-background-timer-throttling",
+            "--disable-backgrounding-occluded-windows",
+            "--disable-renderer-backgrounding",
+            "--disable-ipc-flooding-protection",
             "--hide-scrollbars",
             "--font-render-hinting=none",
             "--force-color-profile=srgb",
             f"--user-data-dir={self._profile_dir}",
         ]
-        if backend == "swiftshader":
+        if backend == "none":
+            flags += [
+                "--disable-gpu",
+                "--disable-dev-shm-usage",
+            ]
+        elif backend == "swiftshader":
             flags += [
                 "--enable-webgl",
                 "--ignore-gpu-blocklist",
@@ -345,7 +478,15 @@ class BrowserSession:
                 "--enable-unsafe-swiftshader",
             ]
         elif backend in ("gpu", "auto"):
-            flags += ["--enable-gpu", "--ignore-gpu-blocklist"]
+            flags += [
+                "--enable-gpu",
+                "--enable-webgl",
+                "--ignore-gpu-blocklist",
+                "--disable-gpu-vsync",
+                "--disable-frame-rate-limit",
+            ]
+            if os.name == "nt":
+                flags += ["--use-gl=angle", "--use-angle=d3d11"]
         flags.append("about:blank")
         return flags
 
@@ -369,6 +510,26 @@ class BrowserSession:
                     txt = " ".join(str(x) for x in args if x)
                     if txt:
                         self._page_errors.append(f"[console.error] {txt[:240]}")
+                elif mname == "Network.requestWillBeSent":
+                    rid = p.get("requestId")
+                    if rid:
+                        self._req_meta[rid] = {
+                            "url": (p.get("request") or {}).get("url") or "",
+                            "type": p.get("type") or "",
+                        }
+                elif mname == "Network.responseReceived":
+                    resp = p.get("response") or {}
+                    status = int(resp.get("status") or 0)
+                    if status >= 400:
+                        url = resp.get("url") or (self._req_meta.get(p.get("requestId")) or {}).get("url") or ""
+                        self._network_errors.append(f"HTTP {status} {url[:180]}")
+                elif mname == "Network.loadingFailed":
+                    meta = self._req_meta.get(p.get("requestId")) or {}
+                    err_txt = p.get("errorText") or "load failed"
+                    rtype = p.get("type") or meta.get("type") or ""
+                    # Ignore benign Chromium Media range-cancel aborts on audio/video preload
+                    if not (err_txt == "net::ERR_ABORTED" and rtype == "Media"):
+                        self._network_errors.append(f"{err_txt} ({rtype or 'res'}) {meta.get('url', '')[:180]}")
                 continue
             if msg.get("id") == req_id:
                 if "error" in msg:
@@ -433,6 +594,7 @@ class BrowserSession:
         self._ws = await websockets.connect(page_ws, max_size=64 * 1024 * 1024)
         await self._cdp("Page.enable")
         await self._cdp("Runtime.enable")
+        await self._cdp("Network.enable")
         await self._cdp(
             "Emulation.setDeviceMetricsOverride",
             {"width": self.width, "height": self.height, "deviceScaleFactor": 1, "mobile": False},
@@ -445,9 +607,10 @@ class BrowserSession:
         while time.monotonic() < deadline:
             if self._page_errors:
                 raise RuntimeError(self._page_errors[0])
-            lost = await self._eval("window.__glLost || null")
-            if lost:
-                raise GlLostError(f"WebGL context lost during initialization ({lost})")
+            if backend != "none":
+                lost = await self._eval("window.__glLost || null")
+                if lost:
+                    raise GlLostError(f"WebGL context lost during initialization ({lost})")
             ready = bool(
                 await self._eval(
                     "Boolean(window.READY === true || (document.body && document.body.dataset && document.body.dataset.ready === '1'))"
@@ -481,7 +644,10 @@ class BrowserSession:
             )
             if info and info.get("noGl"):
                 raise GlLostError("WebGL context unavailable in browser")
+            self.has_canvas = bool((info or {}).get("hasCanvas"))
             self.renderer_name = (info or {}).get("renderer") or ""
+        else:
+            self.has_canvas = bool(await self._eval("Boolean(document.querySelector('canvas'))"))
         self.gl_backend = backend
 
     async def _close_async(self):
@@ -547,28 +713,69 @@ class BrowserSession:
     def eval_js(self, expr, await_promise=False):
         return self._loop.run_until_complete(self._eval(expr, await_promise=await_promise))
 
-    def render_at(self, t_sec):
-        async def _step():
-            lost = await self._eval(
-                f"""(async () => {{
-                  const fn = typeof window.render === 'function' ? window.render : window.renderAt;
-                  if (typeof fn === 'function') await fn({float(t_sec)});
-                  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-                  return window.__glLost || null;
-                }})()""",
-                await_promise=True,
-            )
-            if lost:
-                raise GlLostError(f"WebGL context lost at t={t_sec}s ({lost})")
+    def render_at(self, t_sec, double_raf=True):
+        self._loop.run_until_complete(self._render_at_async(t_sec, double_raf=double_raf))
 
-        self._loop.run_until_complete(_step())
+    async def _render_at_async(self, t_sec, double_raf=True):
+        raf_wait = (
+            "await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));"
+            if double_raf
+            else "await new Promise((r) => requestAnimationFrame(r));"
+        )
+        lost = await self._eval(
+            f"""(async () => {{
+              const fn = typeof window.render === 'function' ? window.render : window.renderAt;
+              if (typeof fn === 'function') await fn({float(t_sec)});
+              {raf_wait}
+              return window.__glLost || null;
+            }})()""",
+            await_promise=True,
+        )
+        if lost:
+            raise GlLostError(f"WebGL context lost at t={t_sec}s ({lost})")
 
-    def screenshot(self, fmt="jpeg", quality=92):
+    async def _screenshot_async(self, fmt="jpeg", quality=92, optimize_for_speed=True):
         params = {"format": fmt}
         if fmt == "jpeg":
             params["quality"] = int(quality)
-        res = self._loop.run_until_complete(self._cdp("Page.captureScreenshot", params))
+        if optimize_for_speed:
+            params["optimizeForSpeed"] = True
+        res = await self._cdp("Page.captureScreenshot", params)
         return base64.b64decode(res["data"])
+
+    def screenshot(self, fmt="jpeg", quality=92, optimize_for_speed=True):
+        return self._loop.run_until_complete(
+            self._screenshot_async(fmt=fmt, quality=quality, optimize_for_speed=optimize_for_speed)
+        )
+
+    def capture_range(
+        self,
+        frame_indices,
+        fps,
+        *,
+        fmt="jpeg",
+        quality=92,
+        double_raf=False,
+        optimize_for_speed=True,
+        on_frame=None,
+    ):
+        """Capture a sequence of frames in one persistent async event loop with pipelined output callback."""
+        check_gl = self.gl_backend != "none"
+
+        async def _run():
+            for idx, f_idx in enumerate(frame_indices):
+                await self._render_at_async(f_idx / fps, double_raf=double_raf)
+                raw = await self._screenshot_async(
+                    fmt=fmt, quality=quality, optimize_for_speed=optimize_for_speed
+                )
+                if on_frame is not None:
+                    on_frame(raw)
+                if check_gl and (idx % 30 == 29 or idx == len(frame_indices) - 1):
+                    lost = await self._eval("window.__glLost || null")
+                    if lost:
+                        raise GlLostError(f"WebGL context lost at frame {f_idx} ({lost})")
+
+        self._loop.run_until_complete(_run())
 
     def check_gl_lost(self):
         lost = self.eval_js("window.__glLost || null")
@@ -797,28 +1004,69 @@ def cmd_video(args):
     dw, dh = _infer_bench_size(serve_dir)
     w, h = parse_size(args.size, default_w=dw, default_h=dh)
     fps = float(args.fps)
-    wk = max(1, int(args.workers))
     if fps <= 0:
         raise SystemExit("--fps must be > 0")
     ffmpeg = find_ffmpeg()
     out_path = os.path.abspath(args.out or os.path.join(serve_dir, "out", "video.mp4"))
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    audio_path = os.path.abspath(args.audio) if getattr(args, "audio", None) else None
+    if audio_path and not os.path.isfile(audio_path):
+        raise SystemExit(f"--audio file does not exist: {args.audio!r}")
     q = _merge_query(args.q, w, h)
 
+    t0 = time.monotonic()
     with _LocalServer(serve_dir) as srv:
         url = f"http://127.0.0.1:{srv.port}/{entry}?{q}"
-        if args.dur is not None:
-            dur = float(args.dur)
+        effective_gl = (args.gl or "auto").lower()
+        need_probe = (args.dur is None) or (effective_gl == "auto")
+        probed_has_canvas = None
+        if need_probe:
+            # Fast heuristic: if --gl auto and target HTML has no <canvas>/WebGL/Three refs, probe directly with --gl none
+            probe_gl = effective_gl
+            if effective_gl == "auto":
+                try:
+                    with open(os.path.join(serve_dir, entry), encoding="utf-8", errors="ignore") as fp:
+                        src_txt = fp.read()
+                    if not re.search(r"<canvas\b|webgl|webgpu|THREE\.|RevaCanvas", src_txt, re.I):
+                        probe_gl = "none"
+                except Exception:
+                    pass
+            with BrowserSession(url, width=w, height=h, gl=probe_gl, timeout=args.timeout) as probe:
+                dur = float(args.dur) if args.dur is not None else float(probe.eval_js("window.DUR || 0"))
+                probed_has_canvas = probe.has_canvas
+            if effective_gl == "auto":
+                effective_gl = "gpu" if probed_has_canvas else "none"
         else:
-            with BrowserSession(url, width=w, height=h, gl=args.gl, timeout=args.timeout) as probe:
-                dur = float(probe.eval_js("window.DUR || 0"))
+            dur = float(args.dur)
         if dur <= 0:
             raise SystemExit(f"window.DUR must be positive (got {dur}; pass --dur to override)")
 
+        raw_wk = str(getattr(args, "workers", "auto")).strip().lower()
+        if raw_wk == "auto":
+            cpus = os.cpu_count() or 8
+            wk = min(8, max(4, cpus // 2)) if effective_gl == "none" else 4
+        else:
+            wk = max(1, int(raw_wk))
+
+        img_fmt_opt = str(getattr(args, "img_fmt", "auto")).strip().lower()
+        if img_fmt_opt == "auto":
+            capture_fmt = "png" if effective_gl == "none" else "jpeg"
+        elif img_fmt_opt in ("jpg", "jpeg"):
+            capture_fmt = "jpeg"
+        else:
+            capture_fmt = "png"
+        pipe_codec = "png" if capture_fmt == "png" else "mjpeg"
+
         total_frames = max(1, round(dur * fps))
         per = math.ceil(total_frames / wk)
+        encoder = detect_gpu_encoder(ffmpeg, preference=getattr(args, "encoder", "auto"))
+        enc_args = build_video_encode_args(encoder, crf=int(args.crf))
+        double_raf = bool(getattr(args, "double_raf", False))
         seg_dir = tempfile.mkdtemp(prefix=".reva_segs_", dir=os.path.dirname(out_path))
-        t0 = time.monotonic()
+        print(
+            f"[reva_render] {w}x{h} @ {fps:g}fps ({total_frames} frames) | gl={effective_gl} | capture={capture_fmt} | encoder={encoder} | workers={wk}",
+            file=sys.stderr,
+        )
 
         def _worker(worker_idx):
             a = worker_idx * per
@@ -828,29 +1076,52 @@ def cmd_video(args):
             seg_name = f"seg_{worker_idx}.mp4"
             cmd = [
                 ffmpeg, "-y", "-loglevel", "error",
-                "-f", "image2pipe", "-framerate", str(fps), "-c:v", "mjpeg", "-i", "-",
+                "-f", "image2pipe", "-framerate", str(fps), "-c:v", pipe_codec, "-i", "-",
             ]
             if float(args.grain) > 0:
                 cmd += ["-vf", f"noise=alls={float(args.grain):.1f}:allf=t+u"]
-            cmd += [
-                "-c:v", "libx264", "-preset", "medium", "-crf", str(int(args.crf)),
-                "-pix_fmt", "yuv420p", seg_name,
-            ]
+            cmd += enc_args + [seg_name]
             ff = subprocess.Popen(cmd, cwd=seg_dir, stdin=subprocess.PIPE)
+            write_q = queue.Queue(maxsize=16)
+            writer_err = []
+
+            def _pipe_writer():
+                try:
+                    while True:
+                        chunk = write_q.get()
+                        if chunk is None:
+                            break
+                        ff.stdin.write(chunk)
+                except Exception as exc:
+                    writer_err.append(exc)
+
+            wt = threading.Thread(target=_pipe_writer, daemon=True)
+            wt.start()
             try:
-                with BrowserSession(url, width=w, height=h, gl=args.gl, timeout=args.timeout) as sess:
-                    for f_idx in range(a, b):
-                        sess.render_at(f_idx / fps)
-                        raw = sess.screenshot(fmt="jpeg", quality=int(args.quality))
-                        ff.stdin.write(raw)
-                        if (f_idx - a) % 30 == 29 or f_idx == b - 1:
-                            sess.check_gl_lost()
+                with BrowserSession(url, width=w, height=h, gl=effective_gl, timeout=args.timeout) as sess:
+                    sess.capture_range(
+                        range(a, b),
+                        fps,
+                        fmt=capture_fmt,
+                        quality=int(args.quality),
+                        double_raf=double_raf,
+                        optimize_for_speed=True,
+                        on_frame=write_q.put,
+                    )
+                write_q.put(None)
+                wt.join(timeout=30)
+                if writer_err:
+                    raise writer_err[0]
                 ff.stdin.close()
                 rc = ff.wait()
                 if rc != 0:
-                    raise RuntimeError(f"ffmpeg worker {worker_idx} exited {rc}")
+                    raise RuntimeError(f"ffmpeg worker {worker_idx} ({encoder}) exited {rc}")
                 return seg_name
             except Exception:
+                try:
+                    write_q.put(None)
+                except Exception:
+                    pass
                 try:
                     if ff.stdin:
                         ff.stdin.close()
@@ -868,8 +1139,13 @@ def cmd_video(args):
             with open(list_path, "w", encoding="utf-8") as fp:
                 fp.write("\n".join(f"file '{s}'" for s in segs))
             merged = os.path.join(seg_dir, "merged.mp4")
+            concat_cmd = [ffmpeg, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", "segs.txt"]
+            if audio_path:
+                concat_cmd += ["-i", audio_path, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "merged.mp4"]
+            else:
+                concat_cmd += ["-c", "copy", "-movflags", "+faststart", "merged.mp4"]
             r = subprocess.run(
-                [ffmpeg, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", "segs.txt", "-c", "copy", "merged.mp4"],
+                concat_cmd,
                 cwd=seg_dir,
                 capture_output=True,
                 text=True,
@@ -937,13 +1213,215 @@ def cmd_qa_video(args):
     return {"black_spans": blacks, "lufs": lufs, "true_peak": tp}
 
 
+def cmd_qc(args):
+    """Run automated pre-handoff QC gate (errors, 60fps perf, blanks, text bounds, contact sheet)."""
+    import io
+    import numpy as np
+    from PIL import Image, ImageDraw
+
+    serve_dir, entry = resolve_target(args.target)
+    dw, dh = _infer_bench_size(serve_dir)
+    w, h = parse_size(args.size, default_w=dw, default_h=dh)
+    q = _merge_query(args.q, w, h)
+    out_dir = os.path.abspath(args.out or os.path.join(serve_dir, "qc"))
+    os.makedirs(out_dir, exist_ok=True)
+
+    page_errors = []
+    network_errors = []
+    perf = {}
+    text_issues = {"cropped": [], "overlaps": [], "checked": False}
+    stills_meta = []
+    blank_frames = []
+    static_timeline = False
+    dur = 0.0
+    sheet_path = os.path.join(out_dir, "qc_sheet.jpg")
+
+    with _LocalServer(serve_dir) as srv:
+        url = f"http://127.0.0.1:{srv.port}/{entry}?{q}"
+        try:
+            with BrowserSession(url, width=w, height=h, gl=args.gl, timeout=args.timeout) as sess:
+                dur = float(args.dur if args.dur is not None else (sess.eval_js("Number(window.DUR || 0)") or 0.0))
+                has_render = bool(sess.eval_js("typeof window.render === 'function' || typeof window.renderAt === 'function'"))
+                if not has_render:
+                    page_errors.append("Missing window.render(t) / window.renderAt(t) timeline contract")
+
+                # 1. Determine sample timestamps
+                if args.at:
+                    sample_times = _parse_times(args.at, None)
+                else:
+                    n_s = max(2, int(args.samples))
+                    if dur > 0:
+                        sample_times = [round(dur * (i / max(1, n_s - 1)) * 0.96 + min(0.2, dur * 0.02), 2) for i in range(n_s)]
+                    else:
+                        sample_times = [0.0]
+
+                # 2. Frame-time benchmark across 20 sweeps (measures real render(t) cost)
+                if has_render:
+                    n_bench = max(6, int(args.bench_frames))
+                    bench_ts = [round((dur * i) / max(1, n_bench - 1), 3) for i in range(n_bench)] if dur > 0 else [0.0] * n_bench
+                    bench_js = f"""(async () => {{
+                      const fn = typeof window.render === 'function' ? window.render : window.renderAt;
+                      const ts = {json.dumps(bench_ts)};
+                      if (ts.length) await fn(ts[0]); // warm-up decode / texture upload
+                      const dts = [];
+                      for (const t of ts) {{
+                        const t0 = performance.now();
+                        await fn(t);
+                        dts.push(performance.now() - t0);
+                      }}
+                      return dts;
+                    }})()"""
+                    dts = sess.eval_js(bench_js, await_promise=True) or []
+                    if dts:
+                        arr = sorted(float(x) for x in dts)
+                        p95_idx = min(len(arr) - 1, int(math.floor(len(arr) * 0.95)))
+                        perf = {
+                            "frames": len(arr),
+                            "avg_ms": round(sum(arr) / len(arr), 2),
+                            "p95_ms": round(arr[p95_idx], 2),
+                            "max_ms": round(arr[-1], 2),
+                            "budget_ms": float(args.max_ms),
+                            "pass": arr[p95_idx] <= float(args.max_ms),
+                        }
+
+                # 3. Text bounds & overlap scan across timeline (when window.TEXTS exists)
+                has_texts = bool(sess.eval_js("typeof window.TEXTS === 'function'"))
+                if has_texts and dur > 0:
+                    text_issues["checked"] = True
+                    step = max(0.25, dur / 80.0)
+                    scan_js = f"""(async () => {{
+                      const fn = typeof window.render === 'function' ? window.render : window.renderAt;
+                      const W = {w}, H = {h}, D = {dur}, step = {step};
+                      const cropped = [], overlaps = [];
+                      for (let t = 0; t <= D + 1e-6; t += step) {{
+                        if (typeof fn === 'function') await fn(Math.min(t, D));
+                        const items = (window.TEXTS(t) || []).filter(it => it && !it.pass);
+                        for (const it of items) {{
+                          if (it.x0 < -2 || it.y0 < -2 || it.x1 > W + 2 || it.y1 > H + 2) {{
+                            cropped.push({{ t: Number(t.toFixed(2)), id: String(it.id || ''), text: String(it.text || '').slice(0, 40) }});
+                          }}
+                        }}
+                        for (let i = 0; i < items.length; i++) {{
+                          for (let j = i + 1; j < items.length; j++) {{
+                            const a = items[i], b = items[j];
+                            if (a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0) {{
+                              overlaps.push({{ t: Number(t.toFixed(2)), a: String(a.id || ''), b: String(b.id || '') }});
+                            }}
+                          }}
+                        }}
+                      }}
+                      return {{ cropped: cropped.slice(0, 12), overlaps: overlaps.slice(0, 12) }};
+                    }})()"""
+                    tres = sess.eval_js(scan_js, await_promise=True) or {}
+                    text_issues["cropped"] = tres.get("cropped") or []
+                    text_issues["overlaps"] = tres.get("overlaps") or []
+
+                # 4. Capture sampled key-beat stills + blank/static check + contact sheet
+                pil_frames = []
+                gray_arrays = []
+                for idx, ts in enumerate(sample_times):
+                    if has_render:
+                        sess.render_at(ts)
+                    raw_jpg = sess.screenshot(fmt="jpeg", quality=90)
+                    im = Image.open(io.BytesIO(raw_jpg)).convert("RGB")
+                    gray = np.asarray(im.convert("L"), dtype=np.float32)
+                    luma_std = float(gray.std())
+                    luma_mean = float(gray.mean())
+                    is_blank = luma_std < 3.0
+                    if is_blank:
+                        blank_frames.append({"t": ts, "std": round(luma_std, 2), "mean": round(luma_mean, 2)})
+                    stills_meta.append({"t": ts, "luma_mean": round(luma_mean, 1), "luma_std": round(luma_std, 1), "blank": is_blank})
+                    pil_frames.append((ts, im))
+                    gray_arrays.append(gray)
+
+                if len(gray_arrays) >= 2 and dur > 1.0:
+                    diffs = [float(np.abs(gray_arrays[i] - gray_arrays[0]).mean()) for i in range(1, len(gray_arrays))]
+                    if max(diffs) < 0.5:
+                        static_timeline = True
+
+                # Build labeled contact sheet (3 cols by default)
+                if pil_frames:
+                    cols = max(1, int(args.cols))
+                    tw = max(160, int(args.tile_w))
+                    th = max(90, round(tw * h / max(1, w)))
+                    rows = math.ceil(len(pil_frames) / cols)
+                    hdr_h = 28
+                    sheet = Image.new("RGB", (cols * tw, rows * (th + hdr_h)), (16, 18, 24))
+                    draw = ImageDraw.Draw(sheet)
+                    for idx, (ts, im) in enumerate(pil_frames):
+                        tile = im.resize((tw, th), Image.Resampling.LANCZOS)
+                        x = (idx % cols) * tw
+                        y = (idx // cols) * (th + hdr_h)
+                        sheet.paste(tile, (x, y + hdr_h))
+                        draw.rectangle([x, y, x + tw, y + hdr_h], fill=(24, 28, 38))
+                        draw.text((x + 8, y + 7), f"t={ts:.2f}s (std={stills_meta[idx]['luma_std']})", fill=(248, 250, 252))
+                    sheet.save(sheet_path, quality=92)
+
+                page_errors.extend(sess._page_errors)
+                network_errors.extend(sess._network_errors)
+        except Exception as exc:
+            page_errors.append(str(exc))
+
+    reasons = []
+    if page_errors:
+        reasons.append(f"{len(page_errors)} JS/page error(s)")
+    if network_errors:
+        reasons.append(f"{len(network_errors)} failed network request(s)")
+    if perf and not perf.get("pass", True):
+        reasons.append(f"frame time p95={perf['p95_ms']}ms > {perf['budget_ms']}ms")
+    if blank_frames:
+        reasons.append(f"{len(blank_frames)} blank/solid frame(s)")
+    if static_timeline and not args.allow_static:
+        reasons.append("static timeline (frames identical across duration)")
+    if text_issues["cropped"]:
+        reasons.append(f"{len(text_issues['cropped'])} cropped TEXTS box(es)")
+    if text_issues["overlaps"]:
+        reasons.append(f"{len(text_issues['overlaps'])} overlapping TEXTS box(es)")
+
+    passed = len(reasons) == 0
+    report = {
+        "status": "PASS" if passed else "FAIL",
+        "target": os.path.abspath(args.target),
+        "size": f"{w}x{h}",
+        "duration": round(dur, 3),
+        "reasons": reasons,
+        "page_errors": page_errors[:20],
+        "network_errors": network_errors[:20],
+        "perf": perf,
+        "blank_frames": blank_frames,
+        "static_timeline": static_timeline,
+        "text_issues": text_issues,
+        "stills": stills_meta,
+        "sheet": sheet_path if os.path.isfile(sheet_path) else None,
+    }
+    report_path = os.path.join(out_dir, "qc_report.json")
+    with open(report_path, "w", encoding="utf-8") as fp:
+        json.dump(report, fp, indent=2)
+
+    print(f"=== REVA PRE-HANDOFF QC ({report['status']}) ===")
+    print(f"  target      {report['target']} ({report['size']}, {report['duration']}s)")
+    print(f"  errors      page={len(page_errors)}  network={len(network_errors)}")
+    if perf:
+        print(f"  perf        avg={perf['avg_ms']}ms  p95={perf['p95_ms']}ms  max={perf['max_ms']}ms  budget={perf['budget_ms']}ms")
+    print(f"  frames      {len(stills_meta)} sampled  blanks={len(blank_frames)}  static={static_timeline}")
+    if text_issues["checked"]:
+        print(f"  texts       cropped={len(text_issues['cropped'])}  overlaps={len(text_issues['overlaps'])}")
+    print(f"  report      {report_path}")
+    if report["sheet"]:
+        print(f"  sheet       {report['sheet']}")
+    if reasons:
+        print("  FAILURES    " + "; ".join(reasons))
+        sys.exit(1)
+    return report
+
+
 def build_parser():
     ap = argparse.ArgumentParser(prog="reva_render", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     def _add_common_page(sp):
         sp.add_argument("target", help="HTML file or directory containing index.html / bench_scene.html")
-        sp.add_argument("--size", help="WxH viewport size (default: bench.json size or 1080x1920)")
+        sp.add_argument("--size", help="WxH viewport size or preset (default: bench.json or 720x1280 / 720p)")
         sp.add_argument("--q", default="", help="URL query parameters (e.g. 'style=simple-realistic&t=2')")
         sp.add_argument("--gl", default="auto", choices=("auto", "gpu", "swiftshader", "none"))
         sp.add_argument("--timeout", type=float, default=60.0)
@@ -957,15 +1435,19 @@ def build_parser():
     s.add_argument("--fmt", default="jpg", choices=("jpg", "jpeg", "png"))
     s.add_argument("--quality", type=int, default=92)
 
-    s = sub.add_parser("video", help="render full timeline MP4 with parallel CDP workers + FFmpeg")
+    s = sub.add_parser("video", help="render full timeline MP4 with parallel CDP workers + hardware H.264 encoder")
     _add_common_page(s)
     s.add_argument("--out", help="output MP4 path (default: <target>/out/video.mp4)")
-    s.add_argument("--fps", type=float, default=24.0)
-    s.add_argument("--workers", type=int, default=2)
+    s.add_argument("--audio", help="optional narration/mix audio file to mux directly into the output MP4")
+    s.add_argument("--fps", type=float, default=30.0)
+    s.add_argument("--workers", default="auto", help="parallel browser workers (int or 'auto'; default: auto -> 8 for 2D, 4 for 3D)")
+    s.add_argument("--img-fmt", default="auto", choices=("auto", "png", "jpeg"), help="capture frame format (default: auto -> lossless png for 2D, jpeg for 3D)")
     s.add_argument("--dur", type=float, help="override window.DUR")
-    s.add_argument("--crf", type=int, default=14)
+    s.add_argument("--crf", type=int, default=18, help="quality QP/CRF (lower=sharper, default 18)")
+    s.add_argument("--encoder", default="auto", choices=("auto", "gpu", "amf", "nvenc", "qsv", "cpu"), help="H.264 encoder (default: auto -> GPU AMF/NVENC/QSV)")
+    s.add_argument("--double-raf", action="store_true", help="wait 2 animation frames per capture (slower; default uses 1 rAF)")
     s.add_argument("--grain", type=float, default=0.0, help="FFmpeg temporal film grain strength (0=off)")
-    s.add_argument("--quality", type=int, default=95)
+    s.add_argument("--quality", type=int, default=92)
 
     s = sub.add_parser("events", help="export window.DUR + window.EV to JSON")
     _add_common_page(s)
@@ -992,6 +1474,18 @@ def build_parser():
     s.add_argument("--target-lufs", type=float, default=-14.0)
     s.add_argument("--max-tp", type=float, default=-0.6)
 
+    s = sub.add_parser("qc", help="run pre-handoff automated QC (errors, perf, blanks, text bounds, sheet)")
+    _add_common_page(s)
+    s.add_argument("--out", help="output directory for qc_report.json & qc_sheet.jpg (default: <target>/qc)")
+    s.add_argument("--samples", type=int, default=9, help="number of evenly spaced timeline stills for sheet")
+    s.add_argument("--at", default="", help="explicit comma-separated timestamps instead of --samples")
+    s.add_argument("--cols", type=int, default=3, help="contact sheet columns")
+    s.add_argument("--tile-w", type=int, default=360, help="tile width in px for qc_sheet.jpg")
+    s.add_argument("--bench-frames", type=int, default=20, help="number of frames for render(t) perf benchmark")
+    s.add_argument("--max-ms", type=float, default=33.0, help="max allowed p95 render(t) frame time in ms")
+    s.add_argument("--dur", type=float, help="override window.DUR")
+    s.add_argument("--allow-static", action="store_true", help="allow static scenes without failing static check")
+
     return ap
 
 
@@ -1005,6 +1499,7 @@ def main(argv=None):
         "readcheck": cmd_readcheck,
         "sheet": cmd_sheet,
         "qa-video": cmd_qa_video,
+        "qc": cmd_qc,
     }
     handlers[a.cmd](a)
 

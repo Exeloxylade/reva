@@ -4,14 +4,25 @@
   "engines": [
     {
       "id": "hyperframes-2d",
-      "name": "HyperFrames 2D Motion Stack",
+      "name": "HyperFrames 2D/3D HTML Motion & Render Stack (Priority Renderer)",
       "kind": "code-2d",
-      "callable_via": "npx hyperframes render <index.html> --out <mp4>",
+      "priority": 1,
+      "default_renderer": true,
+      "callable_via": "hyperframes.cmd render <dir> --fps <fps> -o <mp4>",
       "probes": {
-        "bin": ["npx.cmd", "npx", "node"],
+        "bin": ["hyperframes.cmd", "hyperframes", "npx.cmd", "npx", "node"],
         "skill_names": ["video-automation", "tscs-finance-explainer", "hyperframes-motion-designer"]
       },
       "strengths": [
+        "default-renderer",
+        "2d-cartoon",
+        "meme-animation",
+        "svg-puppet",
+        "captions",
+        "dialogue",
+        "high-cut-pace",
+        "shorts",
+        "threejs-wrapper",
         "document-card",
         "typography",
         "data-chart",
@@ -310,6 +321,62 @@
       ],
       "harness": "lab/harnesses/flow2api",
       "install_hint": "Ensure Automated-Lunch-Free has flow2api installed or set FLOW2API_URL + FLOW2API_KEY"
+    },
+    {
+      "id": "gemini-tts",
+      "name": "Gemini 3.8 Flash TTS (1-Shot Expressive Multi-Voice)",
+      "kind": "audio",
+      "callable_via": "electron lab/kit/reva_tts.js <script.json> <out.wav> | node lab/kit/reva_tts.js <script.json> <out.wav>",
+      "probes": {
+        "bin": ["node", "ffmpeg"],
+        "skill_names": ["reva-tts"]
+      },
+      "strengths": [
+        "tts",
+        "voiceover",
+        "narration",
+        "multi-speaker",
+        "indonesian-tts",
+        "expressive-acting",
+        "pacing",
+        "intonation",
+        "dialogue",
+        "backchannels"
+      ],
+      "limitations": [
+        "RPM-metered via Google AI API — always pack 1-3 min narration or up to 5+ voices into 1 single v1beta/interactions request, then slice/mix locally with ffmpeg"
+      ],
+      "install_hint": "Configure Gemini key(s) in Automated-Lunch-Free Settings or set GEMINI_API_KEY"
+    },
+    {
+      "id": "colab-gpu",
+      "name": "Google Colab Cloud GPU Render Worker (STRICT OPT-IN)",
+      "kind": "cloud-gpu",
+      "opt_in_only": true,
+      "callable_via": "python lab/kit/reva_colab.py blender|run --use-colab --gpu T4 ... | python lab/kit/reva_colab.py notebook ...",
+      "probes": {
+        "python_module": "zipfile",
+        "wsl_or_bin": ["colab"]
+      },
+      "strengths": [
+        "cloud-gpu",
+        "colab-gpu",
+        "cycles-optix",
+        "heavy-3d-render",
+        "cuda-ai",
+        "upscaling",
+        "frame-interpolation",
+        "physics-bake",
+        "high-vram"
+      ],
+      "limitations": [
+        "STRICT OPT-IN ONLY: Never invoke unless the user explicitly asks to offload a GPU render to Google Colab.",
+        "Always design, code, and preview locally first (Workbench/EEVEE/Three.js); use --preview-frames before full animation renders.",
+        "Consumes Google AI Pro / Colab Compute Units while running — wrapper auto-stops VM after download.",
+        "Headless CLI (`google-colab-cli`) on Windows requires WSL2 (`wsl --install`); `.ipynb` notebook export works immediately with zero OS setup."
+      ],
+      "harness": "lab/harnesses/colab-gpu",
+      "install_hint": "For 1-command CLI offload on Windows: run `wsl --install` (reboot), then in WSL run `uv tool install google-colab-cli --with \"jupyter-kernel-client<1.0\"`. Notebook export (`reva_colab.py notebook`) works immediately without WSL."
     }
   ]
 }

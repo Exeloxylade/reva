@@ -1,0 +1,55 @@
+{
+  "dur": 107.125,
+  "cues": [
+    {
+      "bed": "investigative",
+      "start": 0.0,
+      "end": 32.80,
+      "offset": 8.0,
+      "fade_in": 0.50,
+      "fade_out": 0.08,
+      "gain": 0.94,
+      "note": "Scene 1A: NVDA 2026 unstoppable ascent ($194 -> $243.37 Oct 6 peak, ~$6T) -> HARD SILENCE DROP #1 right before 'Then the floor vanished.'"
+    },
+    {
+      "bed": "dark_tension",
+      "start": 35.00,
+      "end": 62.40,
+      "offset": 16.0,
+      "fade_in": 0.18,
+      "fade_out": 0.40,
+      "gain": 1.12,
+      "note": "Scene 1B + Scene 2: Nov $210 crack -> Dec 1 $160 -> Dec 9 $138.81 plunge -> Obsidian NYSE B-roll + molten -42.9% / -$2.5T vapourised"
+    },
+    {
+      "bed": "investigative",
+      "start": 62.40,
+      "end": 91.10,
+      "offset": 48.0,
+      "fade_in": 0.45,
+      "fade_out": 0.25,
+      "gain": 0.94,
+      "note": "Scene 3A-B: 3 Falling Dominoes physics stage — Domino 1 Fed 4.25% multiple compression + Domino 2 SEC NT 10-Q ICFR material weakness & pension limits"
+    },
+    {
+      "bed": "dark_tension",
+      "start": 91.10,
+      "end": 101.85,
+      "offset": 54.0,
+      "fade_in": 0.20,
+      "fade_out": 0.08,
+      "gain": 1.10,
+      "note": "Scene 3C + Scene 4A: Domino 3 2x NVDA ETF leverage + Order-Book Margin Cascade ($243 -> $138) -> HARD SILENCE DROP #2 right before 'Forced selling doesn't care about Vera Rubin gross margins'"
+    },
+    {
+      "bed": "dark_tension",
+      "start": 104.35,
+      "end": 107.125,
+      "offset": 88.0,
+      "fade_in": 0.15,
+      "fade_out": 0.75,
+      "gain": 1.14,
+      "note": "Scene 4B: Sharp documentary sting sustain on '— it just hits the bid.' over real NYSE floor photo & crimson closing stamp"
+    }
+  ]
+}

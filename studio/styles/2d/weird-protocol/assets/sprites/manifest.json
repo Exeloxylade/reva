@@ -1,0 +1,206 @@
+{
+  "character": "Little Weirdo & Supportive Cast (40 Transparent Sprites w/ Talk/Blink/Walk/Fire Cycles)",
+  "version": "v3",
+  "sprites": {
+    "deadpan_pointer": {
+      "file": "weirdo_deadpan_pointer.png",
+      "w": 283,
+      "h": 316
+    },
+    "deadpan_idle": {
+      "file": "weirdo_deadpan_idle.png",
+      "w": 203,
+      "h": 316
+    },
+    "thinking_glasses": {
+      "file": "weirdo_thinking_glasses.png",
+      "w": 224,
+      "h": 316
+    },
+    "reading_doc": {
+      "file": "weirdo_reading_doc.png",
+      "w": 215,
+      "h": 315
+    },
+    "upside_down_peek": {
+      "file": "weirdo_upside_down_peek.png",
+      "w": 272,
+      "h": 314
+    },
+    "shock_head_grab": {
+      "file": "weirdo_shock_head_grab.png",
+      "w": 243,
+      "h": 315
+    },
+    "panic_fire": {
+      "file": "weirdo_panic_fire.png",
+      "w": 291,
+      "h": 358
+    },
+    "smug_shades": {
+      "file": "weirdo_smug_shades.png",
+      "w": 278,
+      "h": 315
+    },
+    "this_is_fine": {
+      "file": "weirdo_this_is_fine.png",
+      "w": 264,
+      "h": 349
+    },
+    "running_panic": {
+      "file": "weirdo_running_panic.png",
+      "w": 282,
+      "h": 285
+    },
+    "trader_hype": {
+      "file": "weirdo_trader_hype.png",
+      "w": 278,
+      "h": 315
+    },
+    "trader_wrecked": {
+      "file": "weirdo_trader_wrecked.png",
+      "w": 236,
+      "h": 316
+    },
+    "banker_lever": {
+      "file": "weirdo_banker_lever.png",
+      "w": 282,
+      "h": 315
+    },
+    "lawyer_sweat": {
+      "file": "weirdo_lawyer_sweat.png",
+      "w": 219,
+      "h": 315
+    },
+    "rich_lounger": {
+      "file": "weirdo_rich_lounger.png",
+      "w": 235,
+      "h": 313
+    },
+    "crowd_panic": {
+      "file": "weirdo_crowd_panic.png",
+      "w": 327,
+      "h": 270
+    },
+    "capy_chill": {
+      "file": "capy_chill.png",
+      "w": 257,
+      "h": 313
+    },
+    "capy_coffee": {
+      "file": "capy_coffee.png",
+      "w": 277,
+      "h": 317
+    },
+    "capy_shock": {
+      "file": "capy_shock.png",
+      "w": 243,
+      "h": 316
+    },
+    "capy_money": {
+      "file": "capy_money.png",
+      "w": 269,
+      "h": 323
+    },
+    "frog_suit": {
+      "file": "frog_suit.png",
+      "w": 269,
+      "h": 282
+    },
+    "frog_pointer": {
+      "file": "frog_pointer.png",
+      "w": 290,
+      "h": 277
+    },
+    "frog_panic": {
+      "file": "frog_panic.png",
+      "w": 252,
+      "h": 296
+    },
+    "frog_greedy": {
+      "file": "frog_greedy.png",
+      "w": 239,
+      "h": 280
+    },
+    "cat_unimpressed": {
+      "file": "cat_unimpressed.png",
+      "w": 257,
+      "h": 289
+    },
+    "cat_thinking": {
+      "file": "cat_thinking.png",
+      "w": 256,
+      "h": 295
+    },
+    "cat_scream": {
+      "file": "cat_scream.png",
+      "w": 276,
+      "h": 315
+    },
+    "cat_sleeping": {
+      "file": "cat_sleeping.png",
+      "w": 305,
+      "h": 230
+    },
+    "fed_temple": {
+      "file": "fed_temple.png",
+      "w": 321,
+      "h": 289
+    },
+    "dollar_guy": {
+      "file": "dollar_guy.png",
+      "w": 265,
+      "h": 293
+    },
+    "robot_ai": {
+      "file": "robot_ai.png",
+      "w": 306,
+      "h": 311
+    },
+    "debt_bag": {
+      "file": "debt_bag.png",
+      "w": 234,
+      "h": 305
+    },
+    "pointer_talk": {
+      "file": "weirdo_pointer_talk.png",
+      "w": 283,
+      "h": 316
+    },
+    "pointer_blink": {
+      "file": "weirdo_pointer_blink.png",
+      "w": 270,
+      "h": 316
+    },
+    "idle_talk": {
+      "file": "weirdo_idle_talk.png",
+      "w": 256,
+      "h": 316
+    },
+    "idle_blink": {
+      "file": "weirdo_idle_blink.png",
+      "w": 201,
+      "h": 315
+    },
+    "walk_a": {
+      "file": "weirdo_walk_a.png",
+      "w": 274,
+      "h": 313
+    },
+    "walk_b": {
+      "file": "weirdo_walk_b.png",
+      "w": 284,
+      "h": 312
+    },
+    "panic_fire_b": {
+      "file": "weirdo_panic_fire_b.png",
+      "w": 279,
+      "h": 361
+    },
+    "wave_hi": {
+      "file": "weirdo_wave_hi.png",
+      "w": 287,
+      "h": 315
+    }
+  }
+}

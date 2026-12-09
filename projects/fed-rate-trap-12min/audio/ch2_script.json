@@ -1,0 +1,26 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "voice": "voice_ku4zdthyaei6",
+  "turns": [
+    {
+      "style": "clear, engaging analytical storytelling, crisp articulation, steady natural pace",
+      "text": "To understand why the Federal Reserve feels trapped today, you have to open their actual rulebook. Section Two-A of the Federal Reserve Act gives the central bank a two-part legal job \u2014 the famous Dual Mandate: promote maximum employment, and maintain stable prices. <short pause> In plain English, keep unemployment low, and keep inflation anchored right around two percent."
+    },
+    {
+      "style": "lively, slightly amused conversational breakdown, ultra clear numbers and enunciation, steady pace",
+      "text": "For a brief moment last year, it looked like they'd actually pulled it off. Look at the official St. Louis Fed inflation data. Consumer price inflation fell all the way from nearly nine percent in twenty twenty-two down to two point six five percent at the end of twenty twenty-five. <short pause> Everyone popped the champagne. The Fed cut rates down to three point six three percent. <short pause> Except inflation didn't stay dead."
+    },
+    {
+      "style": "clear, engaging analytical storytelling, crisp articulation, steady natural pace",
+      "text": "Over the past few months, headline inflation turned straight back around \u2014 climbing to three point seven two percent. Worse still, Core PCE \u2014 the Fed's favourite inflation gauge that strips out food and energy \u2014 has now risen four straight months in a row to three point two six percent. <short pause> And inside the Federal Reserve building, there is one ghost from history that terrifies every policymaker more than anything else: the nineteen-seventies."
+    },
+    {
+      "style": "smiling conversational pivot, crisp clear diction, playful understated emphasis",
+      "text": "Back in the nineteen-seventies, Fed Chair Arthur Burns saw inflation dip, declared victory early, and cut interest rates too soon. Inflation came roaring back twice as hard \u2014 forcing his successor, Paul Volcker, to slam interest rates all the way up to nineteen point one percent and trigger a brutal recession just to kill it. <short pause> Nobody at the Fed wants to be remembered as the sequel to Arthur Burns."
+    },
+    {
+      "style": "warm, wry conversational punchline, crisp clear closing cadence",
+      "text": "So when the Fed talks about maintaining a sufficiently restrictive stance to anchor long-run expectations, here is the plain-English translation: <short pause> if we blink now, bond traders push the ten-year Treasury past five point one percent and set mortgage rates to eight percent for us. That's why they feel forced to hike today. <short pause> Now, here is the part nobody in the press conference is going to show you on a whiteboard."
+    }
+  ]
+}

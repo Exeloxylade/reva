@@ -1,0 +1,2989 @@
+{
+  "dur": 577.625,
+  "ev": [
+    {
+      "t": 0.18,
+      "sample": "clock_ticking",
+      "amp": 0.85,
+      "gain": 0.85
+    },
+    {
+      "t": 0.2,
+      "sample": "tension_riser",
+      "amp": 0.85,
+      "gain": 0.85
+    },
+    {
+      "t": 0.69,
+      "sample": "wood_knock",
+      "amp": 0.85,
+      "gain": 0.85
+    },
+    {
+      "t": 1.17,
+      "sample": "wood_knock",
+      "amp": 0.92,
+      "gain": 0.92
+    },
+    {
+      "t": 1.48,
+      "sample": "cinema_boom",
+      "amp": 1,
+      "gain": 1.0
+    },
+    {
+      "t": 1.56,
+      "sample": "glass_crack",
+      "amp": 0.95,
+      "gain": 0.95
+    },
+    {
+      "t": 5.2,
+      "sample": "whoosh_deep",
+      "amp": 0.92,
+      "gain": 0.92
+    },
+    {
+      "t": 6.1,
+      "sample": "heavy_lever",
+      "amp": 0.95,
+      "gain": 0.95
+    },
+    {
+      "t": 6.4,
+      "sample": "anvil_drop",
+      "amp": 0.95,
+      "gain": 0.95
+    },
+    {
+      "t": 12.1,
+      "sample": "whoosh_sweep",
+      "amp": 0.95,
+      "gain": 0.95
+    },
+    {
+      "t": 13.05,
+      "sample": "cinema_boom",
+      "amp": 1,
+      "gain": 1.0
+    },
+    {
+      "t": 13.15,
+      "sample": "glass_crack",
+      "amp": 0.95,
+      "gain": 0.95
+    },
+    {
+      "t": 17.5,
+      "sample": "whoosh_light",
+      "amp": 0.9,
+      "gain": 0.9
+    },
+    {
+      "t": 18.6,
+      "sample": "pop_clean",
+      "amp": 0.9,
+      "gain": 0.9
+    },
+    {
+      "t": 22.8,
+      "sample": "bell_ding",
+      "amp": 0.85,
+      "gain": 0.85
+    },
+    {
+      "t": 26.2,
+      "sample": "whoosh_deep",
+      "amp": 0.95,
+      "gain": 0.95
+    },
+    {
+      "t": 26.5,
+      "sample": "suspense_sting",
+      "amp": 0.92,
+      "gain": 0.92
+    },
+    {
+      "t": 29.8,
+      "sample": "whoosh_light",
+      "amp": 0.85,
+      "gain": 0.85
+    },
+    {
+      "t": 33.4,
+      "sample": "anvil_drop",
+      "amp": 0.95,
+      "gain": 0.95
+    },
+    {
+      "t": 35.8,
+      "sample": "heavy_lever",
+      "amp": 0.95,
+      "gain": 0.95
+    },
+    {
+      "t": 37.9,
+      "sample": "glass_crack",
+      "amp": 0.9,
+      "gain": 0.9
+    },
+    {
+      "t": 41.4,
+      "sample": "pop_clean",
+      "amp": 0.9,
+      "gain": 0.9
+    },
+    {
+      "t": 45.15,
+      "sample": "whoosh_deep",
+      "amp": 0.95,
+      "gain": 0.95
+    },
+    {
+      "t": 45.55,
+      "sample": "paper_rustle",
+      "amp": 0.95,
+      "gain": 0.95
+    },
+    {
+      "t": 49.5,
+      "sample": "pop_clean",
+      "amp": 0.88,
+      "gain": 0.88
+    },
+    {
+      "t": 51.8,
+      "sample": "swish",
+      "amp": 0.92,
+      "gain": 0.92
+    },
+    {
+      "t": 54.4,
+      "sample": "mouse_click",
+      "amp": 0.9,
+      "gain": 0.9
+    },
+    {
+      "t": 57.5,
+      "sample": "suspense_sting",
+      "amp": 0.92,
+      "gain": 0.92
+    },
+    {
+      "t": 59.1,
+      "sample": "wood_knock",
+      "amp": 0.88,
+      "gain": 0.88
+    },
+    {
+      "t": 61.9,
+      "sample": "whoosh_deep",
+      "amp": 0.95,
+      "gain": 0.95
+    },
+    {
+      "t": 62.35,
+      "sample": "paper_rustle",
+      "amp": 0.92,
+      "gain": 0.92
+    },
+    {
+      "t": 66.2,
+      "sample": "swish",
+      "amp": 0.9,
+      "gain": 0.9
+    },
+    {
+      "t": 69.0,
+      "sample": "glass_crack",
+      "amp": 0.85,
+      "gain": 0.85
+    },
+    {
+      "t": 72.1,
+      "sample": "pop_clean",
+      "amp": 0.88,
+      "gain": 0.88
+    },
+    {
+      "t": 74.0,
+      "sample": "ui_click",
+      "amp": 0.85,
+      "gain": 0.85
+    },
+    {
+      "t": 75.3,
+      "sample": "ui_click",
+      "amp": 0.85,
+      "gain": 0.85
+    },
+    {
+      "t": 76.95,
+      "sample": "whoosh_deep",
+      "amp": 0.95,
+      "gain": 0.95
+    },
+    {
+      "t": 77.5,
+      "sample": "paper_rustle",
+      "amp": 0.92,
+      "gain": 0.92
+    },
+    {
+      "t": 81.5,
+      "sample": "tension_riser",
+      "amp": 0.85,
+      "gain": 0.85
+    },
+    {
+      "t": 84.5,
+      "sample": "cinema_boom",
+      "amp": 0.92,
+      "gain": 0.92
+    },
+    {
+      "t": 89.2,
+      "sample": "wood_knock",
+      "amp": 0.88,
+      "gain": 0.88
+    },
+    {
+      "t": 93.8,
+      "sample": "paper_swipe",
+      "amp": 0.95,
+      "gain": 0.95
+    },
+    {
+      "t": 97.4,
+      "sample": "swish",
+      "amp": 0.9,
+      "gain": 0.9
+    },
+    {
+      "t": 100.8,
+      "sample": "heavy_lever",
+      "amp": 0.95,
+      "gain": 0.95
+    },
+    {
+      "t": 102.2,
+      "sample": "cinema_boom",
+      "amp": 0.98,
+      "gain": 0.98
+    },
+    {
+      "t": 106.28,
+      "sample": "whoosh_deep",
+      "amp": 0.95,
+      "gain": 0.95
+    },
+    {
+      "t": 106.54,
+      "sample": "whoosh_deep",
+      "amp": 0.9,
+      "gain": 0.9
+    },
+    {
+      "t": 106.63,
+      "sample": "whoosh_light",
+      "pitch": 1,
+      "gain": 0.56,
+      "pan": 0
+    },
+    {
+      "t": 106.987,
+      "sample": "pop_clean",
+      "pitch": 0.96,
+      "gain": 0.52,
+      "pan": -0.25
+    },
+    {
+      "t": 108.771,
+      "sample": "ui_click",
+      "pitch": 1.04,
+      "gain": 0.44,
+      "pan": 0
+    },
+    {
+      "t": 113.854,
+      "sample": "heavy_lever",
+      "pitch": 1.05,
+      "gain": 0.55,
+      "pan": 0
+    },
+    {
+      "t": 114.556,
+      "sample": "camera_shutter",
+      "pitch": 1,
+      "gain": 0.65,
+      "pan": 0.42
+    },
+    {
+      "t": 117.9,
+      "sample": "cash_chime",
+      "amp": 0.9,
+      "gain": 0.9
+    },
+    {
+      "t": 118.125,
+      "sample": "pop_clean",
+      "pitch": 1.08,
+      "gain": 0.54,
+      "pan": -0.45
+    },
+    {
+      "t": 118.882,
+      "sample": "bell_ding",
+      "pitch": 1.12,
+      "gain": 0.42,
+      "pan": -0.4
+    },
+    {
+      "t": 121.802,
+      "sample": "money_counter",
+      "pitch": 1,
+      "gain": 0.72,
+      "pan": 0
+    },
+    {
+      "t": 122.234,
+      "sample": "ui_click",
+      "pitch": 1.02,
+      "gain": 0.42,
+      "pan": -0.1
+    },
+    {
+      "t": 122.829,
+      "sample": "ui_click",
+      "pitch": 1.08,
+      "gain": 0.44,
+      "pan": 0
+    },
+    {
+      "t": 123.424,
+      "sample": "ui_click",
+      "pitch": 1.14,
+      "gain": 0.46,
+      "pan": 0.1
+    },
+    {
+      "t": 124.073,
+      "sample": "ui_click",
+      "pitch": 1.2,
+      "gain": 0.48,
+      "pan": 0.14
+    },
+    {
+      "t": 124.992,
+      "sample": "cash_chime",
+      "pitch": 1.02,
+      "gain": 0.82,
+      "pan": 0
+    },
+    {
+      "t": 125.424,
+      "sample": "pop_clean",
+      "pitch": 1.1,
+      "gain": 0.58,
+      "pan": 0.38
+    },
+    {
+      "t": 129.047,
+      "sample": "pop_clean",
+      "pitch": 1,
+      "gain": 0.66,
+      "pan": -0.45
+    },
+    {
+      "t": 129.642,
+      "sample": "swish",
+      "pitch": 1.06,
+      "gain": 0.48,
+      "pan": -0.4
+    },
+    {
+      "t": 131.48,
+      "sample": "ui_click",
+      "pitch": 1.05,
+      "gain": 0.4,
+      "pan": -0.35
+    },
+    {
+      "t": 136.617,
+      "sample": "pop_clean",
+      "pitch": 1.04,
+      "gain": 0.68,
+      "pan": 0
+    },
+    {
+      "t": 137.05,
+      "sample": "coin_clink",
+      "pitch": 1.04,
+      "gain": 0.56,
+      "pan": 0
+    },
+    {
+      "t": 139.861,
+      "sample": "pop_clean",
+      "pitch": 1.1,
+      "gain": 0.68,
+      "pan": 0.45
+    },
+    {
+      "t": 140.348,
+      "sample": "apple_pay",
+      "pitch": 1.02,
+      "gain": 0.54,
+      "pan": 0.42
+    },
+    {
+      "t": 143.105,
+      "sample": "whoosh_deep",
+      "pitch": 0.96,
+      "gain": 0.82,
+      "pan": 0
+    },
+    {
+      "t": 143.7,
+      "sample": "cinema_boom",
+      "amp": 0.96,
+      "gain": 0.96
+    },
+    {
+      "t": 143.767,
+      "sample": "pop_clean",
+      "pitch": 0.95,
+      "gain": 0.56,
+      "pan": -0.42
+    },
+    {
+      "t": 143.8,
+      "sample": "glass_crack",
+      "amp": 0.92,
+      "gain": 0.92
+    },
+    {
+      "t": 145.912,
+      "sample": "tension_riser",
+      "pitch": 0.98,
+      "gain": 0.62,
+      "pan": 0.15
+    },
+    {
+      "t": 148.625,
+      "sample": "swish",
+      "pitch": 0.86,
+      "gain": 0.66,
+      "pan": 0.32
+    },
+    {
+      "t": 149.004,
+      "sample": "anvil_drop",
+      "pitch": 0.94,
+      "gain": 0.88,
+      "pan": 0.35
+    },
+    {
+      "t": 149.218,
+      "sample": "glass_crack",
+      "pitch": 1,
+      "gain": 0.78,
+      "pan": 0.25
+    },
+    {
+      "t": 149.887,
+      "sample": "bubble_pop",
+      "pitch": 1.25,
+      "gain": 0.44,
+      "pan": -0.42
+    },
+    {
+      "t": 151.149,
+      "sample": "paper_swipe",
+      "pitch": 1.02,
+      "gain": 0.66,
+      "pan": 0.42
+    },
+    {
+      "t": 153.546,
+      "sample": "wood_knock",
+      "pitch": 0.88,
+      "gain": 0.72,
+      "pan": 0.4
+    },
+    {
+      "t": 154.215,
+      "sample": "suspense_sting",
+      "pitch": 1,
+      "gain": 0.88,
+      "pan": 0
+    },
+    {
+      "t": 156.36,
+      "sample": "whoosh_deep",
+      "pitch": 1.02,
+      "gain": 0.78,
+      "pan": 0
+    },
+    {
+      "t": 156.79,
+      "sample": "paper_rustle",
+      "pitch": 1,
+      "gain": 0.76,
+      "pan": -0.25
+    },
+    {
+      "t": 156.9,
+      "sample": "suspense_sting",
+      "amp": 0.88,
+      "gain": 0.88
+    },
+    {
+      "t": 157.421,
+      "sample": "keyboard",
+      "pitch": 1.04,
+      "gain": 0.48,
+      "pan": 0.3
+    },
+    {
+      "t": 159.7,
+      "sample": "swish",
+      "pitch": 1.04,
+      "gain": 0.62,
+      "pan": -0.2
+    },
+    {
+      "t": 160.27,
+      "sample": "swish",
+      "pitch": 1.1,
+      "gain": 0.6,
+      "pan": -0.18
+    },
+    {
+      "t": 161.599,
+      "sample": "camera_shutter",
+      "pitch": 1,
+      "gain": 0.68,
+      "pan": -0.1
+    },
+    {
+      "t": 161.751,
+      "sample": "swish",
+      "pitch": 1.14,
+      "gain": 0.58,
+      "pan": -0.08
+    },
+    {
+      "t": 163.802,
+      "sample": "swish",
+      "pitch": 1.06,
+      "gain": 0.56,
+      "pan": -0.2
+    },
+    {
+      "t": 165.436,
+      "sample": "mouse_click",
+      "pitch": 1,
+      "gain": 0.5,
+      "pan": -0.18
+    },
+    {
+      "t": 167.145,
+      "sample": "swish",
+      "pitch": 0.98,
+      "gain": 0.64,
+      "pan": -0.32
+    },
+    {
+      "t": 167.525,
+      "sample": "bell_ding",
+      "pitch": 0.96,
+      "gain": 0.5,
+      "pan": 0.35
+    },
+    {
+      "t": 172.008,
+      "sample": "pop_clean",
+      "pitch": 1,
+      "gain": 0.64,
+      "pan": 0.38
+    },
+    {
+      "t": 172.425,
+      "sample": "clock_ticking",
+      "pitch": 1,
+      "gain": 0.62,
+      "pan": 0.4
+    },
+    {
+      "t": 173.033,
+      "sample": "ui_click",
+      "pitch": 0.98,
+      "gain": 0.48,
+      "pan": 0.28
+    },
+    {
+      "t": 173.907,
+      "sample": "ui_click",
+      "pitch": 1.04,
+      "gain": 0.5,
+      "pan": 0.32
+    },
+    {
+      "t": 174.781,
+      "sample": "ui_click",
+      "pitch": 1.1,
+      "gain": 0.52,
+      "pan": 0.36
+    },
+    {
+      "t": 175.654,
+      "sample": "ui_click",
+      "pitch": 1.16,
+      "gain": 0.54,
+      "pan": 0.4
+    },
+    {
+      "t": 176.642,
+      "sample": "anvil_drop",
+      "pitch": 1.02,
+      "gain": 0.72,
+      "pan": 0.42
+    },
+    {
+      "t": 179.856,
+      "sample": "whoosh_deep",
+      "pitch": 0.95,
+      "gain": 0.8,
+      "pan": 0
+    },
+    {
+      "t": 180.187,
+      "sample": "paper_rustle",
+      "pitch": 0.96,
+      "gain": 0.74,
+      "pan": -0.35
+    },
+    {
+      "t": 180.5,
+      "sample": "pop_clean",
+      "amp": 0.88,
+      "gain": 0.88
+    },
+    {
+      "t": 180.916,
+      "sample": "camera_snap",
+      "pitch": 1,
+      "gain": 0.64,
+      "pan": 0.35
+    },
+    {
+      "t": 184.349,
+      "sample": "swish",
+      "pitch": 1.02,
+      "gain": 0.64,
+      "pan": -0.28
+    },
+    {
+      "t": 184.661,
+      "sample": "pop_clean",
+      "pitch": 0.98,
+      "gain": 0.62,
+      "pan": 0.36
+    },
+    {
+      "t": 190.903,
+      "sample": "swish",
+      "pitch": 0.94,
+      "gain": 0.68,
+      "pan": -0.25
+    },
+    {
+      "t": 191.528,
+      "sample": "camera_shutter",
+      "pitch": 0.96,
+      "gain": 0.74,
+      "pan": -0.22
+    },
+    {
+      "t": 191.736,
+      "sample": "glass_crack",
+      "pitch": 0.96,
+      "gain": 0.76,
+      "pan": -0.15
+    },
+    {
+      "t": 195.117,
+      "sample": "pop_clean",
+      "pitch": 1.02,
+      "gain": 0.62,
+      "pan": 0.36
+    },
+    {
+      "t": 197.718,
+      "sample": "pop_clean",
+      "pitch": 1.06,
+      "gain": 0.64,
+      "pan": 0.36
+    },
+    {
+      "t": 202.379,
+      "sample": "wood_knock",
+      "pitch": 0.92,
+      "gain": 0.76,
+      "pan": -0.28
+    },
+    {
+      "t": 203.773,
+      "sample": "cinema_boom",
+      "pitch": 0.9,
+      "gain": 0.92,
+      "pan": 0
+    },
+    {
+      "t": 203.908,
+      "sample": "glass_crack",
+      "pitch": 0.94,
+      "gain": 0.74,
+      "pan": 0.24
+    },
+    {
+      "t": 205.4,
+      "sample": "whoosh_deep",
+      "amp": 0.92,
+      "gain": 0.92
+    },
+    {
+      "t": 205.665,
+      "sample": "whoosh_deep",
+      "amp": 0.9,
+      "gain": 0.9
+    },
+    {
+      "t": 205.782,
+      "sample": "whoosh_light",
+      "pitch": 1.02,
+      "gain": 0.5,
+      "pan": -0.25
+    },
+    {
+      "t": 206.475,
+      "sample": "pop_clean",
+      "pitch": 1.04,
+      "gain": 0.68,
+      "pan": -0.45
+    },
+    {
+      "t": 207.521,
+      "sample": "bubble_pop",
+      "pitch": 1.08,
+      "gain": 0.66,
+      "pan": -0.25
+    },
+    {
+      "t": 210.137,
+      "sample": "ui_click",
+      "pitch": 1,
+      "gain": 0.64,
+      "pan": 0.35
+    },
+    {
+      "t": 211.117,
+      "sample": "ui_click",
+      "pitch": 1.06,
+      "gain": 0.64,
+      "pan": 0.42
+    },
+    {
+      "t": 212.163,
+      "sample": "pop_clean",
+      "pitch": 0.96,
+      "gain": 0.62,
+      "pan": 0.45
+    },
+    {
+      "t": 214.075,
+      "sample": "suspense_sting",
+      "amp": 0.95,
+      "gain": 0.95
+    },
+    {
+      "t": 214.154,
+      "sample": "suspense_sting",
+      "pitch": 1,
+      "gain": 0.84,
+      "pan": 0
+    },
+    {
+      "t": 214.967,
+      "sample": "anvil_drop",
+      "pitch": 0.96,
+      "gain": 0.88,
+      "pan": -0.3
+    },
+    {
+      "t": 215.292,
+      "sample": "heavy_lever",
+      "pitch": 1.04,
+      "gain": 0.68,
+      "pan": 0.35,
+      "dur": 0.85
+    },
+    {
+      "t": 216.851,
+      "sample": "pop_clean",
+      "pitch": 1,
+      "gain": 0.62,
+      "pan": 0.25
+    },
+    {
+      "t": 217.568,
+      "sample": "pop_clean",
+      "pitch": 1.06,
+      "gain": 0.62,
+      "pan": 0.4
+    },
+    {
+      "t": 218.286,
+      "sample": "pop_clean",
+      "pitch": 1.12,
+      "gain": 0.62,
+      "pan": 0.55
+    },
+    {
+      "t": 219.721,
+      "sample": "glass_crack",
+      "pitch": 1.05,
+      "gain": 0.68,
+      "pan": 0.35,
+      "dur": 0.8
+    },
+    {
+      "t": 221.825,
+      "sample": "wood_knock",
+      "pitch": 0.95,
+      "gain": 0.66,
+      "pan": 0.35
+    },
+    {
+      "t": 224.953,
+      "sample": "whoosh_deep",
+      "pitch": 1.02,
+      "gain": 0.72,
+      "pan": 0
+    },
+    {
+      "t": 225.455,
+      "sample": "paper_rustle",
+      "pitch": 1,
+      "gain": 0.62,
+      "pan": -0.45,
+      "dur": 0.7
+    },
+    {
+      "t": 228.126,
+      "sample": "mouse_click",
+      "pitch": 1,
+      "gain": 0.6,
+      "pan": -0.45
+    },
+    {
+      "t": 229.892,
+      "sample": "swish",
+      "pitch": 1.04,
+      "gain": 0.58,
+      "pan": -0.45
+    },
+    {
+      "t": 231.833,
+      "sample": "swish",
+      "pitch": 1.1,
+      "gain": 0.58,
+      "pan": -0.45
+    },
+    {
+      "t": 234.776,
+      "sample": "swish",
+      "pitch": 1.02,
+      "gain": 0.58,
+      "pan": -0.45
+    },
+    {
+      "t": 236.365,
+      "sample": "bell_ding",
+      "pitch": 1.02,
+      "gain": 0.66,
+      "pan": -0.35
+    },
+    {
+      "t": 237.953,
+      "sample": "whoosh_light",
+      "pitch": 0.98,
+      "gain": 0.58,
+      "pan": 0.35
+    },
+    {
+      "t": 240.602,
+      "sample": "apple_pay",
+      "pitch": 1,
+      "gain": 0.68,
+      "pan": 0.35,
+      "dur": 0.75
+    },
+    {
+      "t": 243.014,
+      "sample": "pop_clean",
+      "pitch": 1.05,
+      "gain": 0.62,
+      "pan": 0.3
+    },
+    {
+      "t": 246.074,
+      "sample": "cash_chime",
+      "pitch": 1,
+      "gain": 0.76,
+      "pan": 0.25
+    },
+    {
+      "t": 247.428,
+      "sample": "whoosh_light",
+      "pitch": 1.08,
+      "gain": 0.55,
+      "pan": 0.45
+    },
+    {
+      "t": 249.605,
+      "sample": "pop_clean",
+      "pitch": 1.04,
+      "gain": 0.68,
+      "pan": 0.25
+    },
+    {
+      "t": 250.664,
+      "sample": "whoosh_light",
+      "pitch": 1.12,
+      "gain": 0.54,
+      "pan": 0.45
+    },
+    {
+      "t": 252.077,
+      "sample": "cash_chime",
+      "pitch": 1.08,
+      "gain": 0.74,
+      "pan": 0.3
+    },
+    {
+      "t": 253.665,
+      "sample": "bell_ding",
+      "pitch": 1.06,
+      "gain": 0.62,
+      "pan": 0.45
+    },
+    {
+      "t": 255.513,
+      "sample": "whoosh_deep",
+      "pitch": 0.98,
+      "gain": 0.72,
+      "pan": 0
+    },
+    {
+      "t": 255.949,
+      "sample": "paper_rustle",
+      "pitch": 0.98,
+      "gain": 0.68,
+      "pan": -0.42,
+      "dur": 0.85
+    },
+    {
+      "t": 256.843,
+      "sample": "ui_click",
+      "pitch": 0.96,
+      "gain": 0.6,
+      "pan": 0.22
+    },
+    {
+      "t": 257.821,
+      "sample": "ui_click",
+      "pitch": 1,
+      "gain": 0.6,
+      "pan": 0.28
+    },
+    {
+      "t": 258.869,
+      "sample": "swish",
+      "pitch": 1.02,
+      "gain": 0.56,
+      "pan": -0.42
+    },
+    {
+      "t": 259.497,
+      "sample": "ui_click",
+      "pitch": 1.04,
+      "gain": 0.6,
+      "pan": 0.34
+    },
+    {
+      "t": 260.475,
+      "sample": "ui_click",
+      "pitch": 1.08,
+      "gain": 0.6,
+      "pan": 0.4
+    },
+    {
+      "t": 261.209,
+      "sample": "swish",
+      "pitch": 1.06,
+      "gain": 0.58,
+      "pan": -0.42
+    },
+    {
+      "t": 262.152,
+      "sample": "pop_clean",
+      "pitch": 1,
+      "gain": 0.6,
+      "pan": 0.38
+    },
+    {
+      "t": 263.444,
+      "sample": "swish",
+      "pitch": 0.98,
+      "gain": 0.6,
+      "pan": -0.42
+    },
+    {
+      "t": 264.492,
+      "sample": "pop_clean",
+      "pitch": 1.06,
+      "gain": 0.6,
+      "pan": 0.44
+    },
+    {
+      "t": 265.68,
+      "sample": "camera_shutter",
+      "pitch": 1,
+      "gain": 0.72,
+      "pan": -0.4
+    },
+    {
+      "t": 266.448,
+      "sample": "pop_clean",
+      "pitch": 1.12,
+      "gain": 0.62,
+      "pan": 0.48
+    },
+    {
+      "t": 267.286,
+      "sample": "clock_ticking",
+      "pitch": 1.04,
+      "gain": 0.56,
+      "pan": 0.35,
+      "dur": 1.5
+    },
+    {
+      "t": 268.48,
+      "sample": "glass_crack",
+      "pitch": 0.98,
+      "gain": 0.8,
+      "pan": 0.3,
+      "dur": 0.95
+    },
+    {
+      "t": 268.625,
+      "sample": "cinema_boom",
+      "amp": 0.96,
+      "gain": 0.96
+    },
+    {
+      "t": 268.725,
+      "sample": "glass_crack",
+      "amp": 0.92,
+      "gain": 0.92
+    },
+    {
+      "t": 272.53,
+      "sample": "heavy_lever",
+      "pitch": 0.94,
+      "gain": 0.84,
+      "pan": 0.3,
+      "dur": 1.15
+    },
+    {
+      "t": 274.815,
+      "sample": "anvil_drop",
+      "pitch": 0.92,
+      "gain": 0.82,
+      "pan": 0.3
+    },
+    {
+      "t": 278.879,
+      "sample": "whoosh_deep",
+      "pitch": 0.94,
+      "gain": 0.76,
+      "pan": 0
+    },
+    {
+      "t": 279.228,
+      "sample": "cinema_boom",
+      "pitch": 0.98,
+      "gain": 0.84,
+      "pan": 0,
+      "dur": 1.35
+    },
+    {
+      "t": 279.985,
+      "sample": "glass_crack",
+      "pitch": 1.06,
+      "gain": 0.74,
+      "pan": -0.42,
+      "dur": 0.72
+    },
+    {
+      "t": 281.568,
+      "sample": "whoosh_sweep",
+      "pitch": 1,
+      "gain": 0.72,
+      "pan": 0.4,
+      "dur": 0.9
+    },
+    {
+      "t": 283.529,
+      "sample": "keyboard",
+      "pitch": 1.02,
+      "gain": 0.54,
+      "pan": 0.35,
+      "dur": 1.15
+    },
+    {
+      "t": 284.768,
+      "sample": "wood_knock",
+      "pitch": 0.92,
+      "gain": 0.78,
+      "pan": 0.4
+    },
+    {
+      "t": 286.833,
+      "sample": "heavy_lever",
+      "pitch": 1.02,
+      "gain": 0.74,
+      "pan": 0.4,
+      "dur": 0.9
+    },
+    {
+      "t": 288.825,
+      "sample": "keyboard",
+      "amp": 0.9,
+      "gain": 0.9
+    },
+    {
+      "t": 288.863,
+      "sample": "whoosh_light",
+      "pitch": 0.96,
+      "gain": 0.62,
+      "pan": 0
+    },
+    {
+      "t": 289.551,
+      "sample": "keyboard",
+      "pitch": 1.04,
+      "gain": 0.52,
+      "pan": -0.32,
+      "dur": 0.95
+    },
+    {
+      "t": 290.652,
+      "sample": "clock_ticking",
+      "pitch": 1,
+      "gain": 0.68,
+      "pan": 0.42,
+      "dur": 2.65
+    },
+    {
+      "t": 292.579,
+      "sample": "clock_ticking",
+      "pitch": 1.08,
+      "gain": 0.72,
+      "pan": 0.42,
+      "dur": 2.4
+    },
+    {
+      "t": 293.026,
+      "sample": "mouse_click",
+      "pitch": 1,
+      "gain": 0.8,
+      "pan": -0.25
+    },
+    {
+      "t": 294.196,
+      "sample": "cinema_boom",
+      "pitch": 0.94,
+      "gain": 0.88,
+      "pan": 0,
+      "dur": 1.3
+    },
+    {
+      "t": 294.905,
+      "sample": "whoosh_deep",
+      "amp": 0.92,
+      "gain": 0.92
+    },
+    {
+      "t": 295.165,
+      "sample": "whoosh_deep",
+      "amp": 0.9,
+      "gain": 0.9
+    },
+    {
+      "t": 295.197,
+      "sample": "whoosh_light",
+      "pitch": 1.02,
+      "gain": 0.56,
+      "pan": 0
+    },
+    {
+      "t": 295.351,
+      "sample": "pop_clean",
+      "pitch": 0.96,
+      "gain": 0.72,
+      "pan": -0.4
+    },
+    {
+      "t": 295.623,
+      "sample": "pop_clean",
+      "pitch": 1.06,
+      "gain": 0.72,
+      "pan": 0.4
+    },
+    {
+      "t": 296.256,
+      "sample": "wood_knock",
+      "pitch": 0.94,
+      "gain": 0.6,
+      "pan": -0.4,
+      "dur": 0.28
+    },
+    {
+      "t": 297.342,
+      "sample": "ui_click",
+      "pitch": 1.08,
+      "gain": 0.74,
+      "pan": 0.4
+    },
+    {
+      "t": 300.146,
+      "sample": "swish",
+      "pitch": 1.02,
+      "gain": 0.66,
+      "pan": 0
+    },
+    {
+      "t": 301.956,
+      "sample": "suspense_sting",
+      "pitch": 1,
+      "gain": 0.72,
+      "pan": 0
+    },
+    {
+      "t": 302.951,
+      "sample": "pop_clean",
+      "pitch": 0.94,
+      "gain": 0.66,
+      "pan": -0.35
+    },
+    {
+      "t": 303.313,
+      "sample": "pop_clean",
+      "pitch": 1.08,
+      "gain": 0.68,
+      "pan": 0.35
+    },
+    {
+      "t": 305.819,
+      "sample": "ui_click",
+      "pitch": 1,
+      "gain": 0.8,
+      "pan": 0
+    },
+    {
+      "t": 306.525,
+      "sample": "cinema_boom",
+      "pitch": 0.92,
+      "gain": 0.88,
+      "pan": 0
+    },
+    {
+      "t": 306.564,
+      "sample": "whoosh_light",
+      "pitch": 1.1,
+      "gain": 0.68,
+      "pan": 0
+    },
+    {
+      "t": 306.575,
+      "sample": "cinema_boom",
+      "amp": 0.96,
+      "gain": 0.96
+    },
+    {
+      "t": 307.749,
+      "sample": "whoosh_sweep",
+      "pitch": 1.02,
+      "gain": 0.62,
+      "pan": 0,
+      "dur": 0.95
+    },
+    {
+      "t": 308.729,
+      "sample": "pop_clean",
+      "pitch": 1.02,
+      "gain": 0.7,
+      "pan": -0.38
+    },
+    {
+      "t": 310.296,
+      "sample": "cash_chime",
+      "pitch": 1.04,
+      "gain": 0.72,
+      "pan": 0.18
+    },
+    {
+      "t": 312.892,
+      "sample": "heavy_lever",
+      "pitch": 0.96,
+      "gain": 0.68,
+      "pan": 0.25,
+      "dur": 1.15
+    },
+    {
+      "t": 314.068,
+      "sample": "bell_ding",
+      "pitch": 0.98,
+      "gain": 0.6,
+      "pan": 0.2
+    },
+    {
+      "t": 315.968,
+      "sample": "whoosh_deep",
+      "pitch": 1,
+      "gain": 0.72,
+      "pan": 0
+    },
+    {
+      "t": 316.286,
+      "sample": "ui_click",
+      "pitch": 1.04,
+      "gain": 0.76,
+      "pan": 0
+    },
+    {
+      "t": 317.063,
+      "sample": "pop_clean",
+      "pitch": 0.96,
+      "gain": 0.7,
+      "pan": -0.45
+    },
+    {
+      "t": 317.813,
+      "sample": "bubble_pop",
+      "pitch": 0.92,
+      "gain": 0.66,
+      "pan": -0.55
+    },
+    {
+      "t": 318.108,
+      "sample": "bubble_pop",
+      "pitch": 0.98,
+      "gain": 0.66,
+      "pan": -0.45
+    },
+    {
+      "t": 318.403,
+      "sample": "bubble_pop",
+      "pitch": 1.04,
+      "gain": 0.66,
+      "pan": -0.35
+    },
+    {
+      "t": 318.698,
+      "sample": "bubble_pop",
+      "pitch": 1.1,
+      "gain": 0.62,
+      "pan": -0.25
+    },
+    {
+      "t": 318.992,
+      "sample": "bubble_pop",
+      "pitch": 1.16,
+      "gain": 0.62,
+      "pan": -0.15
+    },
+    {
+      "t": 319.662,
+      "sample": "cash_chime",
+      "pitch": 1,
+      "gain": 0.72,
+      "pan": -0.4
+    },
+    {
+      "t": 321.029,
+      "sample": "heavy_lever",
+      "pitch": 1.08,
+      "gain": 0.56,
+      "pan": -0.15,
+      "dur": 0.85
+    },
+    {
+      "t": 321.887,
+      "sample": "bell_ding",
+      "pitch": 1.06,
+      "gain": 0.62,
+      "pan": -0.4
+    },
+    {
+      "t": 323.173,
+      "sample": "whoosh_light",
+      "pitch": 1.04,
+      "gain": 0.62,
+      "pan": 0.4
+    },
+    {
+      "t": 323.521,
+      "sample": "pop_clean",
+      "pitch": 1.08,
+      "gain": 0.72,
+      "pan": 0.45
+    },
+    {
+      "t": 324.925,
+      "sample": "heavy_lever",
+      "amp": 0.95,
+      "gain": 0.95
+    },
+    {
+      "t": 326.255,
+      "sample": "bubble_pop",
+      "pitch": 0.88,
+      "gain": 0.62,
+      "pan": 0.15
+    },
+    {
+      "t": 326.603,
+      "sample": "bubble_pop",
+      "pitch": 0.96,
+      "gain": 0.64,
+      "pan": 0.25
+    },
+    {
+      "t": 327.032,
+      "sample": "pop_clean",
+      "pitch": 1.02,
+      "gain": 0.7,
+      "pan": 0.35
+    },
+    {
+      "t": 327.568,
+      "sample": "pop_clean",
+      "pitch": 1.1,
+      "gain": 0.74,
+      "pan": 0.45
+    },
+    {
+      "t": 328.104,
+      "sample": "cash_chime",
+      "pitch": 1.06,
+      "gain": 0.78,
+      "pan": 0.52
+    },
+    {
+      "t": 330.677,
+      "sample": "heavy_lever",
+      "pitch": 0.9,
+      "gain": 0.86,
+      "pan": 0
+    },
+    {
+      "t": 331.824,
+      "sample": "tension_riser",
+      "pitch": 1,
+      "gain": 0.64,
+      "pan": 0.15
+    },
+    {
+      "t": 334.441,
+      "sample": "ui_click",
+      "pitch": 1.14,
+      "gain": 0.78,
+      "pan": 0.4
+    },
+    {
+      "t": 336.526,
+      "sample": "wood_knock",
+      "pitch": 0.96,
+      "gain": 0.64,
+      "pan": 0.3,
+      "dur": 0.26
+    },
+    {
+      "t": 338.079,
+      "sample": "wood_knock",
+      "pitch": 0.88,
+      "gain": 0.7,
+      "pan": 0.42,
+      "dur": 0.28
+    },
+    {
+      "t": 338.325,
+      "sample": "anvil_drop",
+      "amp": 0.98,
+      "gain": 0.98
+    },
+    {
+      "t": 338.425,
+      "sample": "glass_crack",
+      "amp": 0.94,
+      "gain": 0.94
+    },
+    {
+      "t": 339.543,
+      "sample": "wood_knock",
+      "pitch": 0.82,
+      "gain": 0.76,
+      "pan": 0.52,
+      "dur": 0.32
+    },
+    {
+      "t": 342.871,
+      "sample": "glass_crack",
+      "pitch": 1,
+      "gain": 0.84,
+      "pan": 0.35
+    },
+    {
+      "t": 343.314,
+      "sample": "anvil_drop",
+      "pitch": 0.96,
+      "gain": 0.88,
+      "pan": 0.35
+    },
+    {
+      "t": 347.458,
+      "sample": "wood_knock",
+      "pitch": 0.9,
+      "gain": 0.76,
+      "pan": 0,
+      "dur": 0.28
+    },
+    {
+      "t": 347.6,
+      "sample": "bell_ding",
+      "pitch": 0.94,
+      "gain": 0.64,
+      "pan": 0
+    },
+    {
+      "t": 349.801,
+      "sample": "whoosh_deep",
+      "pitch": 1.02,
+      "gain": 0.7,
+      "pan": 0
+    },
+    {
+      "t": 350.06,
+      "sample": "paper_rustle",
+      "pitch": 1,
+      "gain": 0.66,
+      "pan": -0.4,
+      "dur": 0.95
+    },
+    {
+      "t": 350.383,
+      "sample": "paper_swipe",
+      "pitch": 1.04,
+      "gain": 0.64,
+      "pan": 0.4,
+      "dur": 0.85
+    },
+    {
+      "t": 350.894,
+      "sample": "keyboard",
+      "pitch": 1,
+      "gain": 0.56,
+      "pan": 0,
+      "dur": 1.15
+    },
+    {
+      "t": 351.567,
+      "sample": "ui_click",
+      "pitch": 1.06,
+      "gain": 0.82,
+      "pan": -0.35
+    },
+    {
+      "t": 352.052,
+      "sample": "camera_shutter",
+      "pitch": 1,
+      "gain": 0.84,
+      "pan": 0.42
+    },
+    {
+      "t": 352.644,
+      "sample": "swish",
+      "pitch": 1.02,
+      "gain": 0.62,
+      "pan": 0
+    },
+    {
+      "t": 353.748,
+      "sample": "pop_clean",
+      "pitch": 0.98,
+      "gain": 0.74,
+      "pan": 0
+    },
+    {
+      "t": 354.529,
+      "sample": "wood_knock",
+      "pitch": 0.92,
+      "gain": 0.68,
+      "pan": 0,
+      "dur": 0.28
+    },
+    {
+      "t": 356.15,
+      "sample": "whoosh_deep",
+      "pitch": 0.96,
+      "gain": 0.74,
+      "pan": 0
+    },
+    {
+      "t": 356.351,
+      "sample": "cinema_boom",
+      "pitch": 0.9,
+      "gain": 0.84,
+      "pan": 0
+    },
+    {
+      "t": 356.981,
+      "sample": "pop_clean",
+      "pitch": 0.96,
+      "gain": 0.68,
+      "pan": -0.35
+    },
+    {
+      "t": 357.654,
+      "sample": "tension_riser",
+      "pitch": 1.02,
+      "gain": 0.66,
+      "pan": 0.15
+    },
+    {
+      "t": 358.284,
+      "sample": "heavy_lever",
+      "pitch": 0.94,
+      "gain": 0.72,
+      "pan": 0.1,
+      "dur": 1.05
+    },
+    {
+      "t": 359.209,
+      "sample": "anvil_drop",
+      "pitch": 0.92,
+      "gain": 0.86,
+      "pan": 0.35
+    },
+    {
+      "t": 359.713,
+      "sample": "cinema_boom",
+      "pitch": 0.88,
+      "gain": 0.82,
+      "pan": 0
+    },
+    {
+      "t": 361.405,
+      "sample": "whoosh_deep",
+      "amp": 0.92,
+      "gain": 0.92
+    },
+    {
+      "t": 361.665,
+      "sample": "whoosh_deep",
+      "amp": 0.9,
+      "gain": 0.9
+    },
+    {
+      "t": 361.736,
+      "sample": "whoosh_light",
+      "pitch": 1,
+      "gain": 0.56,
+      "pan": -0.15
+    },
+    {
+      "t": 362.66,
+      "sample": "pop_clean",
+      "pitch": 1.04,
+      "gain": 0.64,
+      "pan": 0.42
+    },
+    {
+      "t": 363.362,
+      "sample": "camera_shutter",
+      "pitch": 1,
+      "gain": 0.74,
+      "pan": 0.45
+    },
+    {
+      "t": 369.645,
+      "sample": "swish",
+      "pitch": 1.02,
+      "gain": 0.54,
+      "pan": -0.2
+    },
+    {
+      "t": 373.046,
+      "sample": "ui_click",
+      "pitch": 0.96,
+      "gain": 0.72,
+      "pan": -0.45
+    },
+    {
+      "t": 374.524,
+      "sample": "bubble_pop",
+      "pitch": 1.02,
+      "gain": 0.64,
+      "pan": -0.28
+    },
+    {
+      "t": 376.076,
+      "sample": "bubble_pop",
+      "pitch": 1.12,
+      "gain": 0.66,
+      "pan": -0.15
+    },
+    {
+      "t": 378.479,
+      "sample": "swish",
+      "pitch": 1.14,
+      "gain": 0.58,
+      "pan": 0.05
+    },
+    {
+      "t": 379.477,
+      "sample": "cash_chime",
+      "pitch": 1.02,
+      "gain": 0.8,
+      "pan": 0.12
+    },
+    {
+      "t": 379.698,
+      "sample": "bell_ding",
+      "pitch": 1.06,
+      "gain": 0.58,
+      "pan": 0.18
+    },
+    {
+      "t": 382.064,
+      "sample": "pop_clean",
+      "pitch": 1.08,
+      "gain": 0.62,
+      "pan": 0.42
+    },
+    {
+      "t": 386.373,
+      "sample": "suspense_sting",
+      "pitch": 0.98,
+      "gain": 0.78,
+      "pan": 0
+    },
+    {
+      "t": 386.475,
+      "sample": "cinema_boom",
+      "amp": 0.98,
+      "gain": 0.98
+    },
+    {
+      "t": 386.477,
+      "sample": "glass_crack",
+      "pitch": 1.04,
+      "gain": 0.64,
+      "pan": 0.18,
+      "dur": 0.95
+    },
+    {
+      "t": 386.575,
+      "sample": "glass_crack",
+      "amp": 0.95,
+      "gain": 0.95
+    },
+    {
+      "t": 387.954,
+      "sample": "heavy_lever",
+      "pitch": 0.94,
+      "gain": 0.54,
+      "pan": 0.15,
+      "dur": 0.8
+    },
+    {
+      "t": 388.588,
+      "sample": "glass_crack",
+      "pitch": 0.96,
+      "gain": 0.68,
+      "pan": 0.22,
+      "dur": 0.75
+    },
+    {
+      "t": 391.011,
+      "sample": "glass_crack",
+      "pitch": 0.88,
+      "gain": 0.74,
+      "pan": 0.28,
+      "dur": 0.85
+    },
+    {
+      "t": 393.771,
+      "sample": "keyboard",
+      "pitch": 1.04,
+      "gain": 0.6,
+      "pan": 0.15,
+      "dur": 1.15
+    },
+    {
+      "t": 394.815,
+      "sample": "tension_riser",
+      "pitch": 1.02,
+      "gain": 0.56,
+      "pan": 0.2,
+      "dur": 2.3
+    },
+    {
+      "t": 396.791,
+      "sample": "anvil_drop",
+      "pitch": 0.96,
+      "gain": 0.86,
+      "pan": 0.22
+    },
+    {
+      "t": 396.918,
+      "sample": "cinema_boom",
+      "pitch": 0.94,
+      "gain": 0.74,
+      "pan": 0.1
+    },
+    {
+      "t": 399.476,
+      "sample": "whoosh_deep",
+      "pitch": 0.98,
+      "gain": 0.76,
+      "pan": 0
+    },
+    {
+      "t": 399.66,
+      "sample": "cinema_boom",
+      "pitch": 0.9,
+      "gain": 0.84,
+      "pan": 0
+    },
+    {
+      "t": 399.973,
+      "sample": "ui_click",
+      "pitch": 1.02,
+      "gain": 0.7,
+      "pan": -0.3
+    },
+    {
+      "t": 400.391,
+      "sample": "ui_click",
+      "pitch": 0.94,
+      "gain": 0.7,
+      "pan": 0
+    },
+    {
+      "t": 400.809,
+      "sample": "ui_click",
+      "pitch": 0.88,
+      "gain": 0.7,
+      "pan": 0.3
+    },
+    {
+      "t": 401.087,
+      "sample": "tension_riser",
+      "pitch": 1,
+      "gain": 0.62,
+      "pan": 0,
+      "dur": 2.35
+    },
+    {
+      "t": 402.724,
+      "sample": "cinema_boom",
+      "pitch": 0.88,
+      "gain": 0.88,
+      "pan": 0
+    },
+    {
+      "t": 404.012,
+      "sample": "money_counter",
+      "pitch": 0.94,
+      "gain": 0.56,
+      "pan": 0,
+      "dur": 1.85
+    },
+    {
+      "t": 407.286,
+      "sample": "whoosh_deep",
+      "pitch": 1.02,
+      "gain": 0.72,
+      "pan": 0
+    },
+    {
+      "t": 407.848,
+      "sample": "paper_rustle",
+      "pitch": 1,
+      "gain": 0.72,
+      "pan": 0.45,
+      "dur": 1.05
+    },
+    {
+      "t": 408.693,
+      "sample": "pop_clean",
+      "pitch": 0.96,
+      "gain": 0.64,
+      "pan": -0.35
+    },
+    {
+      "t": 409.149,
+      "sample": "pop_clean",
+      "pitch": 1.04,
+      "gain": 0.64,
+      "pan": -0.08
+    },
+    {
+      "t": 409.604,
+      "sample": "pop_clean",
+      "pitch": 1.12,
+      "gain": 0.64,
+      "pan": 0.18
+    },
+    {
+      "t": 410.677,
+      "sample": "swish",
+      "pitch": 1.02,
+      "gain": 0.62,
+      "pan": -0.4
+    },
+    {
+      "t": 411.327,
+      "sample": "wood_knock",
+      "pitch": 0.92,
+      "gain": 0.84,
+      "pan": -0.4,
+      "dur": 0.36
+    },
+    {
+      "t": 411.425,
+      "sample": "heavy_lever",
+      "pitch": 0.96,
+      "gain": 0.62,
+      "pan": -0.35,
+      "dur": 1.1
+    },
+    {
+      "t": 415.945,
+      "sample": "swish",
+      "pitch": 0.98,
+      "gain": 0.62,
+      "pan": -0.1
+    },
+    {
+      "t": 416.563,
+      "sample": "wood_knock",
+      "pitch": 0.86,
+      "gain": 0.86,
+      "pan": -0.1,
+      "dur": 0.36
+    },
+    {
+      "t": 416.641,
+      "sample": "glass_crack",
+      "pitch": 1,
+      "gain": 0.66,
+      "pan": 0.08,
+      "dur": 0.95
+    },
+    {
+      "t": 417.116,
+      "sample": "paper_swipe",
+      "pitch": 1.06,
+      "gain": 0.62,
+      "pan": 0.45,
+      "dur": 0.65
+    },
+    {
+      "t": 418.807,
+      "sample": "swish",
+      "pitch": 1.08,
+      "gain": 0.58,
+      "pan": 0.45
+    },
+    {
+      "t": 422.384,
+      "sample": "ui_click",
+      "pitch": 1.08,
+      "gain": 0.82,
+      "pan": 0.45
+    },
+    {
+      "t": 422.495,
+      "sample": "bell_ding",
+      "pitch": 0.96,
+      "gain": 0.56,
+      "pan": 0.45
+    },
+    {
+      "t": 426.124,
+      "sample": "swish",
+      "pitch": 0.92,
+      "gain": 0.66,
+      "pan": 0.15
+    },
+    {
+      "t": 426.612,
+      "sample": "wood_knock",
+      "pitch": 0.8,
+      "gain": 0.88,
+      "pan": 0.18,
+      "dur": 0.38
+    },
+    {
+      "t": 426.677,
+      "sample": "anvil_drop",
+      "pitch": 0.92,
+      "gain": 0.8,
+      "pan": 0.18
+    },
+    {
+      "t": 427.327,
+      "sample": "whoosh_deep",
+      "pitch": 0.98,
+      "gain": 0.74,
+      "pan": 0
+    },
+    {
+      "t": 427.725,
+      "sample": "anvil_drop",
+      "amp": 0.96,
+      "gain": 0.96
+    },
+    {
+      "t": 427.776,
+      "sample": "camera_snap",
+      "pitch": 1,
+      "gain": 0.72,
+      "pan": 0.42,
+      "dur": 0.85
+    },
+    {
+      "t": 428.427,
+      "sample": "wood_knock",
+      "pitch": 0.96,
+      "gain": 0.8,
+      "pan": -0.35,
+      "dur": 0.3
+    },
+    {
+      "t": 428.777,
+      "sample": "money_counter",
+      "pitch": 0.96,
+      "gain": 0.54,
+      "pan": -0.2,
+      "dur": 1.75
+    },
+    {
+      "t": 429.529,
+      "sample": "ui_click",
+      "pitch": 0.94,
+      "gain": 0.76,
+      "pan": -0.05
+    },
+    {
+      "t": 430.631,
+      "sample": "heavy_lever",
+      "pitch": 0.92,
+      "gain": 0.62,
+      "pan": -0.35,
+      "dur": 0.85
+    },
+    {
+      "t": 430.781,
+      "sample": "glass_crack",
+      "pitch": 0.94,
+      "gain": 0.6,
+      "pan": -0.1,
+      "dur": 0.7
+    },
+    {
+      "t": 431.883,
+      "sample": "ui_click",
+      "pitch": 0.86,
+      "gain": 0.76,
+      "pan": -0.05
+    },
+    {
+      "t": 432.835,
+      "sample": "anvil_drop",
+      "pitch": 0.98,
+      "gain": 0.84,
+      "pan": -0.35
+    },
+    {
+      "t": 433.887,
+      "sample": "ui_click",
+      "pitch": 0.8,
+      "gain": 0.8,
+      "pan": -0.05
+    },
+    {
+      "t": 436.091,
+      "sample": "suspense_sting",
+      "pitch": 0.96,
+      "gain": 0.74,
+      "pan": 0.25
+    },
+    {
+      "t": 436.491,
+      "sample": "cinema_boom",
+      "pitch": 0.88,
+      "gain": 0.9,
+      "pan": 0.2
+    },
+    {
+      "t": 441.155,
+      "sample": "whoosh_deep",
+      "amp": 0.92,
+      "gain": 0.92
+    },
+    {
+      "t": 441.415,
+      "sample": "whoosh_deep",
+      "amp": 0.9,
+      "gain": 0.9
+    },
+    {
+      "t": 441.462,
+      "sample": "whoosh_light",
+      "pitch": 1.02,
+      "gain": 0.54,
+      "pan": 0
+    },
+    {
+      "t": 442.632,
+      "sample": "heavy_lever",
+      "pitch": 0.96,
+      "gain": 0.56,
+      "pan": -0.35,
+      "dur": 0.7
+    },
+    {
+      "t": 445.102,
+      "sample": "glass_crack",
+      "pitch": 1.02,
+      "gain": 0.54,
+      "pan": -0.4,
+      "dur": 0.55
+    },
+    {
+      "t": 445.796,
+      "sample": "ui_click",
+      "pitch": 0.94,
+      "gain": 0.76,
+      "pan": -0.4
+    },
+    {
+      "t": 449.393,
+      "sample": "suspense_sting",
+      "pitch": 1,
+      "gain": 0.68,
+      "pan": 0
+    },
+    {
+      "t": 452.86,
+      "sample": "cinema_boom",
+      "pitch": 0.94,
+      "gain": 0.8,
+      "pan": 0
+    },
+    {
+      "t": 453.12,
+      "sample": "whoosh_light",
+      "pitch": 1.06,
+      "gain": 0.58,
+      "pan": -0.1
+    },
+    {
+      "t": 454.03,
+      "sample": "swish",
+      "pitch": 1.04,
+      "gain": 0.64,
+      "pan": -0.2
+    },
+    {
+      "t": 455.417,
+      "sample": "cash_chime",
+      "pitch": 1.02,
+      "gain": 0.76,
+      "pan": 0.25
+    },
+    {
+      "t": 457.454,
+      "sample": "whoosh_light",
+      "pitch": 1.08,
+      "gain": 0.56,
+      "pan": 0.2
+    },
+    {
+      "t": 457.974,
+      "sample": "pop_clean",
+      "pitch": 0.98,
+      "gain": 0.74,
+      "pan": 0.4
+    },
+    {
+      "t": 459.014,
+      "sample": "pop_clean",
+      "pitch": 1.06,
+      "gain": 0.74,
+      "pan": 0.4
+    },
+    {
+      "t": 460.055,
+      "sample": "pop_clean",
+      "pitch": 1.14,
+      "gain": 0.74,
+      "pan": 0.4
+    },
+    {
+      "t": 461.225,
+      "sample": "cash_chime",
+      "pitch": 1.06,
+      "gain": 0.78,
+      "pan": 0.35
+    },
+    {
+      "t": 463.045,
+      "sample": "whoosh_deep",
+      "pitch": 1,
+      "gain": 0.68,
+      "pan": 0
+    },
+    {
+      "t": 463.349,
+      "sample": "bell_ding",
+      "pitch": 1.02,
+      "gain": 0.62,
+      "pan": 0.2
+    },
+    {
+      "t": 463.475,
+      "sample": "cash_chime",
+      "amp": 0.95,
+      "gain": 0.95
+    },
+    {
+      "t": 464.087,
+      "sample": "paper_rustle",
+      "pitch": 1,
+      "gain": 0.72,
+      "pan": -0.35,
+      "dur": 0.95
+    },
+    {
+      "t": 465.478,
+      "sample": "camera_shutter",
+      "pitch": 1,
+      "gain": 0.78,
+      "pan": 0.35
+    },
+    {
+      "t": 466.911,
+      "sample": "keyboard",
+      "pitch": 1.02,
+      "gain": 0.62,
+      "pan": -0.3,
+      "dur": 1.05
+    },
+    {
+      "t": 468.345,
+      "sample": "swish",
+      "pitch": 1.1,
+      "gain": 0.66,
+      "pan": -0.35
+    },
+    {
+      "t": 469.257,
+      "sample": "ui_click",
+      "pitch": 1.08,
+      "gain": 0.84,
+      "pan": -0.3
+    },
+    {
+      "t": 469.518,
+      "sample": "money_counter",
+      "pitch": 1.02,
+      "gain": 0.62,
+      "pan": 0.28,
+      "dur": 2.1
+    },
+    {
+      "t": 471.429,
+      "sample": "cash_chime",
+      "pitch": 1,
+      "gain": 0.82,
+      "pan": 0.28
+    },
+    {
+      "t": 473.819,
+      "sample": "heavy_lever",
+      "pitch": 1.04,
+      "gain": 0.56,
+      "pan": 0.1,
+      "dur": 0.65
+    },
+    {
+      "t": 475.904,
+      "sample": "apple_pay",
+      "pitch": 1,
+      "gain": 0.74,
+      "pan": 0.3
+    },
+    {
+      "t": 477.989,
+      "sample": "coin_clink",
+      "pitch": 1.04,
+      "gain": 0.68,
+      "pan": 0.25,
+      "dur": 0.9
+    },
+    {
+      "t": 480.726,
+      "sample": "pop_clean",
+      "pitch": 0.98,
+      "gain": 0.74,
+      "pan": 0.15
+    },
+    {
+      "t": 482.073,
+      "sample": "pop_clean",
+      "pitch": 1.06,
+      "gain": 0.74,
+      "pan": 0.15
+    },
+    {
+      "t": 483.42,
+      "sample": "pop_clean",
+      "pitch": 1.14,
+      "gain": 0.76,
+      "pan": 0.15
+    },
+    {
+      "t": 485.245,
+      "sample": "whoosh_deep",
+      "pitch": 1.02,
+      "gain": 0.68,
+      "pan": 0
+    },
+    {
+      "t": 485.512,
+      "sample": "bell_ding",
+      "pitch": 1.04,
+      "gain": 0.62,
+      "pan": 0.2
+    },
+    {
+      "t": 485.675,
+      "sample": "coin_clink",
+      "amp": 0.9,
+      "gain": 0.9
+    },
+    {
+      "t": 485.991,
+      "sample": "paper_rustle",
+      "pitch": 1.02,
+      "gain": 0.7,
+      "pan": -0.35,
+      "dur": 0.95
+    },
+    {
+      "t": 487.087,
+      "sample": "swish",
+      "pitch": 1.08,
+      "gain": 0.64,
+      "pan": -0.35
+    },
+    {
+      "t": 488.422,
+      "sample": "ui_click",
+      "pitch": 1.06,
+      "gain": 0.84,
+      "pan": -0.32
+    },
+    {
+      "t": 488.764,
+      "sample": "pop_clean",
+      "pitch": 0.96,
+      "gain": 0.68,
+      "pan": 0.22
+    },
+    {
+      "t": 489.38,
+      "sample": "bubble_pop",
+      "pitch": 1.04,
+      "gain": 0.64,
+      "pan": 0.3
+    },
+    {
+      "t": 489.997,
+      "sample": "bubble_pop",
+      "pitch": 1.14,
+      "gain": 0.64,
+      "pan": 0.38
+    },
+    {
+      "t": 490.75,
+      "sample": "coin_clink",
+      "pitch": 1.04,
+      "gain": 0.72,
+      "pan": 0.35,
+      "dur": 1
+    },
+    {
+      "t": 491.88,
+      "sample": "apple_pay",
+      "pitch": 1.02,
+      "gain": 0.74,
+      "pan": 0.25
+    },
+    {
+      "t": 493.18,
+      "sample": "ui_click",
+      "pitch": 0.9,
+      "gain": 0.82,
+      "pan": 0.35
+    },
+    {
+      "t": 494.105,
+      "sample": "cinema_boom",
+      "pitch": 0.94,
+      "gain": 0.78,
+      "pan": 0.2
+    },
+    {
+      "t": 496.672,
+      "sample": "whoosh_deep",
+      "pitch": 0.98,
+      "gain": 0.68,
+      "pan": 0
+    },
+    {
+      "t": 496.925,
+      "sample": "bell_ding",
+      "pitch": 1.06,
+      "gain": 0.64,
+      "pan": 0
+    },
+    {
+      "t": 497.562,
+      "sample": "whoosh_sweep",
+      "pitch": 1.02,
+      "gain": 0.64,
+      "pan": 0,
+      "dur": 0.95
+    },
+    {
+      "t": 498.611,
+      "sample": "camera_shutter",
+      "pitch": 1,
+      "gain": 0.76,
+      "pan": -0.35
+    },
+    {
+      "t": 499.586,
+      "sample": "camera_shutter",
+      "pitch": 1.04,
+      "gain": 0.76,
+      "pan": 0.35
+    },
+    {
+      "t": 502.059,
+      "sample": "pop_clean",
+      "pitch": 1,
+      "gain": 0.74,
+      "pan": -0.32
+    },
+    {
+      "t": 504.457,
+      "sample": "wood_knock",
+      "pitch": 0.96,
+      "gain": 0.72,
+      "pan": -0.32,
+      "dur": 0.26
+    },
+    {
+      "t": 506.556,
+      "sample": "pop_clean",
+      "pitch": 1.1,
+      "gain": 0.74,
+      "pan": -0.32
+    },
+    {
+      "t": 508.655,
+      "sample": "cash_chime",
+      "pitch": 1.02,
+      "gain": 0.78,
+      "pan": -0.25
+    },
+    {
+      "t": 510.828,
+      "sample": "tension_riser",
+      "pitch": 1.02,
+      "gain": 0.6,
+      "pan": 0.32,
+      "dur": 1.85
+    },
+    {
+      "t": 512.327,
+      "sample": "bell_ding",
+      "pitch": 1.08,
+      "gain": 0.68,
+      "pan": 0.35
+    },
+    {
+      "t": 513.489,
+      "sample": "cash_chime",
+      "pitch": 1.04,
+      "gain": 0.82,
+      "pan": 0.38
+    },
+    {
+      "t": 514.651,
+      "sample": "whoosh_sweep",
+      "pitch": 0.96,
+      "gain": 0.62,
+      "pan": 0,
+      "dur": 1.05
+    },
+    {
+      "t": 515.405,
+      "sample": "whoosh_deep",
+      "amp": 0.92,
+      "gain": 0.92
+    },
+    {
+      "t": 515.665,
+      "sample": "whoosh_deep",
+      "amp": 0.9,
+      "gain": 0.9
+    },
+    {
+      "t": 515.705,
+      "sample": "cinema_boom",
+      "pitch": 0.94,
+      "gain": 0.78,
+      "pan": 0
+    },
+    {
+      "t": 515.882,
+      "sample": "whoosh_sweep",
+      "pitch": 1.02,
+      "gain": 0.54,
+      "pan": 0,
+      "dur": 0.75
+    },
+    {
+      "t": 517.554,
+      "sample": "ui_click",
+      "pitch": 1,
+      "gain": 0.62,
+      "pan": 0
+    },
+    {
+      "t": 518.904,
+      "sample": "whoosh_light",
+      "pitch": 0.98,
+      "gain": 0.52,
+      "pan": -0.55
+    },
+    {
+      "t": 518.957,
+      "sample": "pop_clean",
+      "pitch": 0.94,
+      "gain": 0.7,
+      "pan": -0.55
+    },
+    {
+      "t": 520.795,
+      "sample": "swish",
+      "pitch": 1.02,
+      "gain": 0.62,
+      "pan": -0.25
+    },
+    {
+      "t": 520.982,
+      "sample": "pop_clean",
+      "pitch": 1.02,
+      "gain": 0.7,
+      "pan": 0
+    },
+    {
+      "t": 522.332,
+      "sample": "swish",
+      "pitch": 1.08,
+      "gain": 0.64,
+      "pan": 0.28
+    },
+    {
+      "t": 522.509,
+      "sample": "pop_clean",
+      "pitch": 1.12,
+      "gain": 0.72,
+      "pan": 0.55
+    },
+    {
+      "t": 522.546,
+      "sample": "cinema_boom",
+      "pitch": 1,
+      "gain": 0.68,
+      "pan": 0.35
+    },
+    {
+      "t": 523.929,
+      "sample": "heavy_lever",
+      "pitch": 1.04,
+      "gain": 0.6,
+      "pan": 0,
+      "dur": 0.72
+    },
+    {
+      "t": 526.313,
+      "sample": "pop_clean",
+      "pitch": 0.96,
+      "gain": 0.68,
+      "pan": -0.4
+    },
+    {
+      "t": 528.161,
+      "sample": "ui_click",
+      "pitch": 1.08,
+      "gain": 0.78,
+      "pan": 0
+    },
+    {
+      "t": 528.321,
+      "sample": "pop_clean",
+      "pitch": 1.06,
+      "gain": 0.68,
+      "pan": 0.4
+    },
+    {
+      "t": 529.661,
+      "sample": "glass_crack",
+      "pitch": 0.96,
+      "gain": 0.56,
+      "pan": 0.35,
+      "dur": 0.55
+    },
+    {
+      "t": 530.518,
+      "sample": "whoosh_deep",
+      "pitch": 1,
+      "gain": 0.68,
+      "pan": 0
+    },
+    {
+      "t": 530.723,
+      "sample": "whoosh_light",
+      "pitch": 1.04,
+      "gain": 0.52,
+      "pan": 0
+    },
+    {
+      "t": 532.433,
+      "sample": "paper_rustle",
+      "pitch": 1,
+      "gain": 0.58,
+      "pan": -0.45,
+      "dur": 0.62
+    },
+    {
+      "t": 532.502,
+      "sample": "camera_shutter",
+      "pitch": 0.96,
+      "gain": 0.78,
+      "pan": -0.45
+    },
+    {
+      "t": 533.278,
+      "sample": "mouse_click",
+      "pitch": 1.02,
+      "gain": 0.76,
+      "pan": -0.4
+    },
+    {
+      "t": 533.927,
+      "sample": "paper_rustle",
+      "pitch": 1.04,
+      "gain": 0.58,
+      "pan": 0.45,
+      "dur": 0.62
+    },
+    {
+      "t": 533.996,
+      "sample": "camera_shutter",
+      "pitch": 1.02,
+      "gain": 0.78,
+      "pan": 0.45
+    },
+    {
+      "t": 534.507,
+      "sample": "mouse_click",
+      "pitch": 1.08,
+      "gain": 0.76,
+      "pan": 0.4
+    },
+    {
+      "t": 535.135,
+      "sample": "paper_rustle",
+      "pitch": 0.96,
+      "gain": 0.58,
+      "pan": -0.45,
+      "dur": 0.62
+    },
+    {
+      "t": 535.214,
+      "sample": "camera_shutter",
+      "pitch": 0.98,
+      "gain": 0.78,
+      "pan": -0.45
+    },
+    {
+      "t": 535.833,
+      "sample": "swish",
+      "pitch": 1.12,
+      "gain": 0.64,
+      "pan": -0.35
+    },
+    {
+      "t": 536.609,
+      "sample": "paper_rustle",
+      "pitch": 1.02,
+      "gain": 0.58,
+      "pan": 0.45,
+      "dur": 0.62
+    },
+    {
+      "t": 536.688,
+      "sample": "camera_shutter",
+      "pitch": 1.08,
+      "gain": 0.78,
+      "pan": 0.45
+    },
+    {
+      "t": 537.209,
+      "sample": "cash_chime",
+      "pitch": 1.04,
+      "gain": 0.6,
+      "pan": 0.4
+    },
+    {
+      "t": 538.191,
+      "sample": "mouse_click",
+      "pitch": 1.12,
+      "gain": 0.74,
+      "pan": 0
+    },
+    {
+      "t": 539.027,
+      "sample": "whoosh_deep",
+      "pitch": 0.98,
+      "gain": 0.68,
+      "pan": 0
+    },
+    {
+      "t": 539.225,
+      "sample": "pop_clean",
+      "amp": 0.9,
+      "gain": 0.9
+    },
+    {
+      "t": 539.323,
+      "sample": "whoosh_light",
+      "pitch": 1.02,
+      "gain": 0.52,
+      "pan": 0
+    },
+    {
+      "t": 540.628,
+      "sample": "ui_click",
+      "pitch": 1,
+      "gain": 0.64,
+      "pan": 0
+    },
+    {
+      "t": 543.887,
+      "sample": "whoosh_light",
+      "pitch": 0.96,
+      "gain": 0.54,
+      "pan": -0.2
+    },
+    {
+      "t": 543.95,
+      "sample": "pop_clean",
+      "pitch": 0.95,
+      "gain": 0.72,
+      "pan": -0.2
+    },
+    {
+      "t": 547.312,
+      "sample": "ui_click",
+      "pitch": 1.04,
+      "gain": 0.72,
+      "pan": 0.25
+    },
+    {
+      "t": 549.566,
+      "sample": "wood_knock",
+      "pitch": 0.94,
+      "gain": 0.78,
+      "pan": -0.45
+    },
+    {
+      "t": 549.661,
+      "sample": "glass_crack",
+      "pitch": 1.04,
+      "gain": 0.52,
+      "pan": 0.4,
+      "dur": 0.48
+    },
+    {
+      "t": 554.059,
+      "sample": "whoosh_light",
+      "pitch": 1.02,
+      "gain": 0.54,
+      "pan": -0.2
+    },
+    {
+      "t": 554.122,
+      "sample": "pop_clean",
+      "pitch": 1.04,
+      "gain": 0.72,
+      "pan": -0.2
+    },
+    {
+      "t": 558.584,
+      "sample": "cash_chime",
+      "pitch": 1.06,
+      "gain": 0.68,
+      "pan": -0.35
+    },
+    {
+      "t": 561.234,
+      "sample": "coin_clink",
+      "pitch": 1.04,
+      "gain": 0.68,
+      "pan": 0.2,
+      "dur": 0.85
+    },
+    {
+      "t": 564.5,
+      "sample": "whoosh_light",
+      "pitch": 1.08,
+      "gain": 0.54,
+      "pan": -0.2
+    },
+    {
+      "t": 564.564,
+      "sample": "pop_clean",
+      "pitch": 1.12,
+      "gain": 0.72,
+      "pan": -0.2
+    },
+    {
+      "t": 565.584,
+      "sample": "bell_ding",
+      "pitch": 1.06,
+      "gain": 0.58,
+      "pan": 0.35
+    },
+    {
+      "t": 568.867,
+      "sample": "whoosh_deep",
+      "pitch": 0.94,
+      "gain": 0.7,
+      "pan": 0
+    },
+    {
+      "t": 569.064,
+      "sample": "paper_swipe",
+      "pitch": 0.98,
+      "gain": 0.74,
+      "pan": 0,
+      "dur": 0.72
+    },
+    {
+      "t": 569.125,
+      "sample": "paper_swipe",
+      "amp": 0.95,
+      "gain": 0.95
+    },
+    {
+      "t": 569.711,
+      "sample": "camera_shutter",
+      "pitch": 0.96,
+      "gain": 0.74,
+      "pan": -0.45
+    },
+    {
+      "t": 570.544,
+      "sample": "swish",
+      "pitch": 0.98,
+      "gain": 0.68,
+      "pan": 0
+    },
+    {
+      "t": 572.534,
+      "sample": "swish",
+      "pitch": 1.1,
+      "gain": 0.76,
+      "pan": 0.15
+    },
+    {
+      "t": 573.386,
+      "sample": "mouse_click",
+      "pitch": 1.04,
+      "gain": 0.82,
+      "pan": 0.4
+    },
+    {
+      "t": 574.072,
+      "sample": "pop_clean",
+      "pitch": 1.02,
+      "gain": 0.68,
+      "pan": 0
+    },
+    {
+      "t": 575.125,
+      "sample": "cinema_boom",
+      "amp": 0.95,
+      "gain": 0.95
+    },
+    {
+      "t": 575.346,
+      "sample": "cinema_boom",
+      "pitch": 0.88,
+      "gain": 0.86,
+      "pan": 0
+    },
+    {
+      "t": 575.474,
+      "sample": "swish",
+      "pitch": 0.94,
+      "gain": 0.62,
+      "pan": 0
+    }
+  ]
+}

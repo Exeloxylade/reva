@@ -18,13 +18,23 @@ The Engineering Lab connects reference video measurements **and subject research
 
 1. **Discover & Register Any Code-Callable Engine (`engines`, `register`)**
    - `python reva_lab.py engines` probes CLI binaries, Python modules, Branch 1 skills (`video-automation`, `gem-3d-world`, `map-video`, `finance-charts`, `tscs-finance-explainer`), `Automated-Lunch-Free` CLI availability (`npm run make`, `npm run map`, `npm run style-test`), and embedded code-only **`flow2api`** (`lab/kit/reva_flow.py` + `lab/harnesses/flow2api/`).
-   - **Code-Only Flow2API (`reva_flow.py`, zero UI, auto-headless):** Invoke Nano Banana 2.1 images & Omni 1.2 Flash (3–15s) / Veo 3.1 video clips using `Automated Lunch Free`'s pre-configured local service — automatically starts `flow2api`, connects Playwright Chromium headlessly (`--headless`, no manual browser opening needed), wakes sleeping Flow tabs on retry, and tears down cleanly on exit (or uses direct `FLOW2API_URL` / `FLOW2API_KEY`):
+   - **Code-Only Flow2API (`reva_flow.py`, zero UI, auto-headless):** Invoke Nano Banana 3 images & Omni 1.2 Flash (3–15s) / Veo 3.1 video clips using `Automated Lunch Free`'s pre-configured local service — automatically starts `flow2api`, connects Playwright Chromium headlessly (`--headless`, no manual browser opening needed), wakes sleeping Flow tabs on retry, and tears down cleanly on exit (or uses direct `FLOW2API_URL` / `FLOW2API_KEY`):
      ```cmd
      python lab/kit/reva_flow.py status
      python lab/kit/reva_flow.py accounts
      python lab/kit/reva_flow.py models --kind video
      python lab/kit/reva_flow.py generate --kind image --aspect 9:16 --prompt "..." --out frame.png
      python lab/kit/reva_flow.py generate --kind video --aspect 9:16 --seconds 6 --ref frame.png --prompt "..." --out clip.mp4
+     ```
+   - **Opt-In Google Colab Cloud GPU Worker (`colab-gpu` — [`reva-colab`](../reva-colab/SKILL.md) + `lab/kit/reva_colab.py` + `lab/harnesses/colab-gpu/`):**
+     - **STRICT OPT-IN RULE:** Never allocate a Colab GPU VM (`--use-colab`) unless the user explicitly asks to offload a GPU-heavy render (e.g., Blender Cycles animation, CUDA AI upscaling/interpolation, high-VRAM pass). `colab-gpu` is marked `opt_in_only: true` in `lab/engines.json` and excluded from automatic `recommend` results.
+     - Always code, design, and preview locally first (Workbench / EEVEE / Three.js). When offloading Cycles to Colab, run `--preview-frames` (3–5 hero stills) for user approval before `--full`. The wrapper auto-stops the Colab VM (`colab stop`) in `finally:` to protect monthly Compute Units.
+     ```cmd
+     python lab/kit/reva_colab.py status
+     python lab/kit/reva_colab.py setup-guide
+     python lab/kit/reva_colab.py notebook --mode blender --input scene.blend --preview-frames 1,30,60 --gpu L4 --out render_colab.ipynb
+     python lab/kit/reva_colab.py blender --use-colab --gpu L4 --input scene.blend --preview-frames 1,30,60 --out-dir preview_colab
+     python lab/kit/reva_colab.py blender --use-colab --gpu L4 --input scene.blend --full --frames 1..120 --out-dir final_colab
      ```
    - When a new rendering tool comes out, register it once without modifying Python code:
      ```cmd
@@ -51,12 +61,35 @@ The Engineering Lab connects reference video measurements **and subject research
      python reva_code.py verdict my-study hero-rig --winner threejs-webgl --rejected "manim:static 3D camera" --note "Matched reference cutaway"
      ```
 
-4. **Studio Style Blueprints (`styles list|show|init`) & Persistent Render/QA (`reva_render.py`, `reva_sfx.py`)**
-   - Currently ONE measured style: `simple-realistic`. Do NOT invent new styles; only when the user asks, learn one from a real reference study:
+4. **Three.js 3D Asset Search, Direct Download & Drop-In Vault (`assets scan|list|search|pull|inspect|preview|stage`)**
+   - **Never model common props, environments, PBR materials, or HDRIs from scratch when ready CC0/open glTF assets exist.** Search local cache first (`lab/assets/catalog.json`), then pull directly from zero-key open APIs (**Poly Haven**, **ambientCG**, **Khronos glTF-Sample-Assets**, **Three.js Examples**, **NASA 3D Resources**, **Sketchfab** search + direct GLB with `SKETCHFAB_API_TOKEN`, optional **Poly Pizza** with `POLYPIZZA_API_KEY`):
+     ```cmd
+     python reva.py assets scan
+     python reva.py assets list --kind model
+     python reva.py assets search "chair" --kind model
+     python reva.py assets search "brick" --kind texture
+     python reva.py assets pull polyhaven:model:modern_arm_chair_01 --preview
+     python reva.py assets pull --query "wooden table" --kind model --preview
+     python reva.py assets inspect fox
+     python reva.py assets preview wooden_crate_01
+     ```
+   - Drop any local asset into a Three.js scene (WebGPU or WebGL ESM) in 1 line via **`lab/kit/threejs_assets.js`** (`/@kit/threejs_assets.js` + `/@assets/` mount in `reva_render.py`):
+     ```js
+     import { createAssetLoader } from '/@kit/threejs_assets.js';
+     const assets = await createAssetLoader({ THREE, scene, renderer });
+     await assets.loadHDRI('daylight_clear_1k', { intensity: 0.55 });
+     const fox = await assets.loadModel('fox', { height: 1.0, groundY: 0, centerXZ: true });
+     scene.add(fox);
+     assets.playClip(fox, 'Run'); // scrub deterministically with assets.setTime(t)
+     ```
+
+5. **Studio Style Blueprints (`styles list|show|init|showcase|approve|reject`) & Persistent Render/QA (`reva_render.py`, `reva_sfx.py`)**
+   - Always check `styles list` first: styles are grouped under `2d/` and `3d/` with explicit approval status (`3d/blender-webgpu-25d` is currently `[APPROVED]`; `simple-realistic` is `[REJECTED]`). Every learned style needs `3 Pictures + 1 Video` in `showcase/`:
      ```cmd
      python reva_lab.py styles list
-     python reva_lab.py styles show simple-realistic
-     python reva_lab.py styles init my-new-style --from-study my-study --engine threejs-webgl
+     python reva_lab.py styles show blender-webgpu-25d
+     python reva_lab.py styles init my-new-style --dim 2d --from-study my-study --engine hyperframes-2d
+     python reva_lab.py styles showcase my-new-style --video out.mp4 --at 2.5,18.5,45.0
      python lab/kit/reva_render.py still path/to/scene --at 0,1,2
      python lab/kit/reva_render.py readcheck path/to/scene
      python lab/kit/reva_render.py events path/to/scene --out events.json && python lab/kit/reva_sfx.py render events.json --out sfx.wav
@@ -64,7 +97,17 @@ The Engineering Lab connects reference video measurements **and subject research
      python lab/kit/reva_track.py track clip.mp4 --at 0.65,0.75 --out track.json && python lab/kit/reva_track.py place clip.mp4 char.png --track track.json --out tracked.mp4
      ```
 
-5. **Promote Proven Patterns Back Into the Lab (`verify --promote`, `promote`, `promote-style`)**
+6. **GitHub 2D & 3D Video Skills Radar (`radar`)**
+   - Never guess tools, shaders, VFX, or 2D motion rigs. Search REVA's verified GitHub skills catalog (`lab/github_video_skills.json`) and anti-slop laws (see also `reva-github-skills` skill):
+     ```cmd
+     python reva_lab.py radar --dim 2d
+     python reva_lab.py radar --dim 3d --priority adopt-now
+     python reva_lab.py radar cutaway
+     python reva_lab.py radar --show three-bvh-csg
+     python reva_lab.py radar --laws
+     ```
+
+7. **Promote Proven Patterns Back Into the Lab (`verify --promote`, `promote`, `promote-style`)**
    - Every verified technique or delivered style feeds back into `lab/library.json`:
      ```cmd
      python reva_code.py verify my-study hero-rig --tool blender-bpy --promote --id pbr-studio-rig --category 3d-explainer --tags "3d,pbr,lighting"
@@ -80,10 +123,12 @@ The Engineering Lab connects reference video measurements **and subject research
 | `engines [--kind ...] [--ready-only] [--json]` | Probe all registered engines, harnesses, and Branch 1 skills |
 | `register <id> --strengths "..." [...]` | Register or update a new code-callable engine in `lab/engines.json` |
 | `harnesses` | List starter test-bench harnesses in `lab/harnesses/` |
-| `recommend <study> [--tags "..."] [--json]` | Match past reusable patterns and rank ready/upgrade engines for a study |
+| `recommend <study> [--tags "..."] [--include-opt-in] [--json]` | Match past reusable patterns and rank ready/upgrade engines for a study (excludes `opt_in_only` engines by default) |
 | `library list \| search <q> \| show <id> \| code <id>` | Browse, search, inspect JSON or saved source structure + symbols |
 | `kit` | List shared modular code primitives, renderer & SFX tools in `lab/kit/` |
-| `styles list \| show <slug> \| init <slug> [--from-study ...]` | Browse, inspect, or (on user request) distill 11-section studio style blueprints (`studio/styles/`) |
+| `assets scan \| list \| search \| pull \| inspect \| preview \| stage` | Search local vault + open 3D APIs (Poly Haven, ambientCG, Khronos, Three.js, NASA 3D, Sketchfab), auto-pull GLB/glTF/PBR/HDRI, inspect bounds/anims, and render 3-angle previews |
+| `styles list \| show <slug> \| init \| showcase \| approve \| reject` | Browse 2D/3D studio style blueprints (`studio/styles/`), save `3 pics + 1 video` showcases, and approve/reject channel styles |
+| `radar [query] [--dim 2d\|3d\|hybrid] [--priority ...] [--show <id>] [--laws]` | Search REVA's verified GitHub 2D & 3D video skills catalog (`lab/github_video_skills.json`) and anti-slop craft laws |
 | `promote <study> <technique> [...]` | Promote a verified coding technique into `lab/library.json` |
 | `promote-style <study> [...]` | Promote a completed `reva-style` style into `lab/library.json` |
 | `sync-app [--app <dir>] [--json]` | Scan `Automated-Lunch-Free/styles/*` and sync all validated styles into `lab/library.json` |

@@ -1,10 +1,14 @@
 # Make a Style Your Own (and Turn Any Studied Video Into a Reusable Style)
 
-In REVA Studio, you create or customize a style in two ways:
-1. **Tailor an existing studio style** in `studio/styles/<slug>/STYLE.md` (currently one measured style: `simple-realistic`).
+In REVA Studio, styles are separated into **`2d/`** and **`3d/`**, explicitly tracked as **`APPROVED` / `CANDIDATE` / `REJECTED`**, and backed by a permanent visual showcase (**`3 Pictures + 1 Video`** in `showcase/{pic_1.jpg, pic_2.jpg, pic_3.jpg, demo.mp4}`):
+1. **Use the Approved Key Styles by default:**
+   - **2D Flagship (`[APPROVED]`):** **`Simple Chart Economic Explainer`** (`2d/simple-chart-econ-explainer`) — Umbrella 2D style covering **Long 16:9** (6-channel fusion: `2d/master-econ-fusion/STYLE.md` + `2d/weird-protocol/STYLE.md`, Long music vault currently cleared awaiting fresh tracks) and **Short 9:16** (approved v5 Casual Finance × Monkey Explains: `2d/weird-protocol-shorts/STYLE.md`, pure `#FFFFFF` white canvas, NO music), paired with its reusable `kit/` (`scee_draw.js`, `scee_new.py`, `scee_publish_kit.py` — floor, never ceiling), **40 animated Little Weirdo & Friends PNG sprites**, **33-WAV `scee-pro-v1` EQ'd SFX library** (`lab/kit/sfx_vault/`), and **British Clear 2** narration (`STYLE.md`).
+   - **3D Flagship (`[APPROVED]`):** **`3d/blender-webgpu-25d`** — Blender PBR GLB worlds + Three.js r187 WebGPU `AgX + GTAO + DoF + Bloom + TSL` + animated 2.5D characters, showcase saved.
+   - `simple-realistic` is marked **`[REJECTED]`** — do NOT default back to flat WebGL2 schematics.
 
-> **Rule:** Never invent a new style on your own. A new style is only created when the user asks for it, and it must be learned from a real reference video (scrape → measure → `styles init --from-study` → side-by-side proof → user approval). Default work = improving the existing style and the lab.
-2. **Distill a studied reference video into a new studio style** using `reva_lab.py styles init <new-slug> --from-study <study>` plus a matching `RevaCanvas.registerStyle(...)` preset.
+> **Rule:** Never invent a new style on your own, and never assume a style is approved without the user's explicit verdict. Every learned style MUST save `3 Pictures + 1 Video` via `reva styles showcase <slug> --video <mp4> --at t1,t2,t3` so the user can visually judge it and run `reva styles approve <slug>` or `reva styles reject <slug>`.
+> **Triple-Confirm Modification Lock:** Before editing ANY `[APPROVED]` style (`2d/simple-chart-econ-explainer`, `2d/weird-protocol`, `2d/weird-protocol-shorts`, `2d/master-econ-fusion`, `3d/blender-webgpu-25d`) or core `lab/kit/` scripts, ALWAYS save a checkpoint via `python lab/kit/wp_backup.py save` and ask the user **3 explicit confirmations (Confirm 1, Confirm 2, Confirm 3)** before modifying locked baseline files.
+2. **Distill a studied reference video into a new 2D or 3D studio style** using `reva_lab.py styles init <new-slug> --dim <2d|3d> --from-study <study>` -> prove side-by-side -> save `3 Pictures + 1 Video` showcase -> get user approval.
 
 Do not overwrite an existing verified base style when changing its core essence — fork a new slug instead.
 

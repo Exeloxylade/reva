@@ -1,0 +1,65 @@
+{
+  "dur": 89.625,
+  "cues": [
+    {
+      "bed": "investigative",
+      "start": 0.0,
+      "end": 11.40,
+      "offset": 10.0,
+      "fade_in": 0.45,
+      "fade_out": 0.10,
+      "gain": 0.94,
+      "note": "S1A: Two bombs on one canvas + why a +0.25% Fed hike hits AI 10x harder -> HARD SILENCE DROP #1 right before 'One word: duration.'"
+    },
+    {
+      "bed": "investigative",
+      "start": 13.65,
+      "end": 22.35,
+      "offset": 24.0,
+      "fade_in": 0.30,
+      "fade_out": 0.35,
+      "gain": 0.95,
+      "note": "S1B: Discounted Cash Flow (DCF) present-value formula breakdown"
+    },
+    {
+      "bed": "dry_comedy",
+      "start": 22.35,
+      "end": 47.15,
+      "offset": 8.0,
+      "fade_in": 0.40,
+      "fade_out": 0.40,
+      "gain": 0.92,
+      "note": "S2A-S2B: Split-screen Company A Boring Supermarket vs Company B 40x AI Superstar cash flows"
+    },
+    {
+      "bed": "dark_tension",
+      "start": 47.10,
+      "end": 68.45,
+      "offset": 18.0,
+      "fade_in": 0.45,
+      "fade_out": 0.10,
+      "gain": 1.08,
+      "note": "S2C-S2D: Fed rate slider cranks 1.00% -> 4.25% and crushes Year 5-10 AI bars (-28%) -> HARD SILENCE DROP #2 right before 'even if next quarter's earnings never miss by a penny.'"
+    },
+    {
+      "bed": "investigative",
+      "start": 71.45,
+      "end": 83.20,
+      "offset": 52.0,
+      "fade_in": 0.35,
+      "fade_out": 0.30,
+      "gain": 0.96,
+      "note": "S3: Side-by-side primary-source FRED 10Y Treasury Yield vs FRED Nasdaq Composite December cliff"
+    },
+    {
+      "bed": "dark_tension",
+      "start": 83.15,
+      "end": 89.625,
+      "offset": 64.0,
+      "fade_in": 0.25,
+      "fade_out": 0.85,
+      "gain": 1.14,
+      "note": "S4 Finale: Obsidian NYSE 12fps B-Roll + shrinking Gravitational Ceiling pressing AI multiples 42x -> 35x -> 26x"
+    }
+  ]
+}

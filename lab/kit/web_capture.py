@@ -33,6 +33,120 @@ _MEDIA_EXTS = {
     "audio": (".mp3", ".wav", ".ogg", ".flac", ".m4a"),
 }
 
+_ALL_LINK_BUCKETS = tuple(_MEDIA_EXTS.keys()) + ("embeds", "project_pages")
+
+_SOCIAL_NOISE_HOSTS = (
+    "facebook.com", "fb.com", "twitter.com", "x.com", "instagram.com",
+    "linkedin.com", "tiktok.com", "pinterest.com", "reddit.com", "whatsapp.com",
+    "t.me", "telegram.me", "mailto:", "doubleclick.net", "googletagmanager.com",
+    "google-analytics.com", "fonts.googleapis.com", "fonts.gstatic.com",
+    "cookiebot.com", "onetrust.com", "gravatar.com",
+)
+
+_PRIMARY_DOMAIN_SUFFIXES = (
+    ".edu", ".ac.uk", ".ac.jp", ".ac.ch", ".ethz.ch", ".epfl.ch", ".tudelft.nl",
+    ".mpg.de", ".fraunhofer.de", ".cnrs.fr", ".github.io", ".gov", ".esa.int",
+    ".cern", "arxiv.org", "doi.org", "nature.com", "science.org", "ieee.org",
+)
+
+_PROJECT_PATH_HINTS = (
+    "press", "media-kit", "mediakit", "newsroom", "project", "paper",
+    "research", "demo", "video", "rollout", "publication", "lab", "robotics",
+)
+
+_YT_ID_RE = re.compile(
+    r"(?:youtube\.com/(?:watch\?[^\"'\s<>]*v=|embed/|shorts/|live/)|youtu\.be/)([A-Za-z0-9_-]{11})",
+    re.I,
+)
+_VIMEO_ID_RE = re.compile(r"(?:player\.)?vimeo\.com/(?:video/)?(\d{6,12})", re.I)
+_INLINE_VIDEO_URL_RE = re.compile(r"https?://[^\s\"'<>\\)]+\.(?:mp4|webm|mov|m4v)(?:\?[^\s\"'<>\\)]*)?", re.I)
+_PLAIN_URL_RE = re.compile(r"https?://[^\s\"'<>()\[\]]+", re.I)
+
+
+def _normalize_media_url(abs_u):
+    """Strip cache-buster query params (e.g. WordPress ?_=2) and fragments for clean dedup."""
+    parsed = urllib.parse.urlsplit(abs_u)
+    if parsed.query:
+        pairs = urllib.parse.parse_qsl(parsed.query, keep_blank_values=False)
+        kept = [(k, v) for k, v in pairs if k not in ("_", "v", "ver", "t", "cb", "cachebust")]
+        query = urllib.parse.urlencode(kept)
+    else:
+        query = ""
+    return urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, parsed.path, query, ""))
+
+
+def _normalize_embed_url(abs_u):
+    """Normalize YouTube/Vimeo embed or watch URLs to canonical watch URLs, else ''."""
+    m_yt = _YT_ID_RE.search(abs_u or "")
+    if m_yt:
+        return f"https://www.youtube.com/watch?v={m_yt.group(1)}"
+    m_vm = _VIMEO_ID_RE.search(abs_u or "")
+    if m_vm:
+        return f"https://vimeo.com/{m_vm.group(1)}"
+    return ""
+
+
+def _is_primary_project_url(abs_u, base_host=""):
+    """Heuristic: identify outbound university/lab/project/press-kit URLs worth following in hop 2."""
+    parsed = urllib.parse.urlsplit(abs_u or "")
+    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+        return False
+    host = parsed.netloc.lower().split(":")[0]
+    if host.startswith("www."):
+        host_bare = host[4:]
+    else:
+        host_bare = host
+    if any(host_bare == s or host_bare.endswith("." + s) for s in _SOCIAL_NOISE_HOSTS if "." in s):
+        return False
+    path_low = (parsed.path or "").lower()
+    if any(path_low.endswith(ext) for exts in _MEDIA_EXTS.values() for ext in exts):
+        return False
+    if any(path_low.endswith(ext) for ext in (".css", ".js", ".ico", ".xml", ".rss", ".woff", ".woff2", ".ttf")):
+        return False
+    is_primary_host = any(host_bare == suf.lstrip(".") or host_bare.endswith(suf) for suf in _PRIMARY_DOMAIN_SUFFIXES)
+    is_project_path = any(tok in path_low for tok in _PROJECT_PATH_HINTS)
+    same_host = bool(base_host and (host_bare == base_host or host_bare.endswith("." + base_host)))
+    if is_primary_host and not same_host:
+        return True
+    if is_primary_host and same_host and is_project_path:
+        return True
+    if not same_host and is_project_path and host_bare not in ("youtube.com", "youtu.be", "vimeo.com"):
+        return True
+    return False
+
+
+def extract_urls_from_text(text, base_url=""):
+    """Extract video embeds, direct media files, and primary project/lab URLs from plain text (e.g. YT description)."""
+    out = {"videos": [], "embeds": [], "project_pages": [], "other_urls": []}
+    seen = set()
+    base_host = urllib.parse.urlsplit(base_url or "").netloc.lower().lstrip("www.") if base_url else ""
+    for raw in _PLAIN_URL_RE.findall(text or ""):
+        u = raw.rstrip(".,;:!?\"'")
+        if not u or u in seen:
+            continue
+        seen.add(u)
+        emb = _normalize_embed_url(u)
+        if emb:
+            if emb not in out["embeds"]:
+                out["embeds"].append(emb)
+            continue
+        norm = _normalize_media_url(u)
+        path_low = urllib.parse.urlsplit(norm).path.lower()
+        if any(path_low.endswith(ext) for ext in _MEDIA_EXTS["videos"]):
+            if norm not in out["videos"]:
+                out["videos"].append(norm)
+            continue
+        if _is_primary_project_url(u, base_host=base_host):
+            if u not in out["project_pages"]:
+                out["project_pages"].append(u)
+            continue
+        host = urllib.parse.urlsplit(u).netloc.lower().split(":")[0]
+        host_bare = host[4:] if host.startswith("www.") else host
+        if not any(host_bare == s or host_bare.endswith("." + s) for s in _SOCIAL_NOISE_HOSTS if "." in s):
+            if u not in out["other_urls"]:
+                out["other_urls"].append(u)
+    return out
+
 
 def find_browser():
     """Locate Edge/Chrome binary on this machine (or REVA_BROWSER override)."""
@@ -71,45 +185,76 @@ class _LinkHarvester(html.parser.HTMLParser):
     def __init__(self, base_url):
         super().__init__(convert_charrefs=True)
         self.base_url = base_url
-        self.links = {k: [] for k in _MEDIA_EXTS}
-        self._seen = set()
+        self.base_host = urllib.parse.urlsplit(base_url or "").netloc.lower()
+        if self.base_host.startswith("www."):
+            self.base_host = self.base_host[4:]
+        self.links = {k: [] for k in _ALL_LINK_BUCKETS}
+        self._seen = {k: set() for k in _ALL_LINK_BUCKETS}
 
-    def _classify(self, raw_url):
+    def _add(self, bucket, url):
+        if url and url not in self._seen[bucket]:
+            self._seen[bucket].add(url)
+            self.links[bucket].append(url)
+
+    def _classify(self, raw_url, allow_project=False):
         if not raw_url:
             return
         u = raw_url.strip()
         if not u or u.startswith(("data:", "javascript:", "mailto:", "#")):
             return
         abs_u = urllib.parse.urljoin(self.base_url, u)
-        path = urllib.parse.urlparse(abs_u).path.lower()
+        emb = _normalize_embed_url(abs_u)
+        if emb:
+            self._add("embeds", emb)
+            return
+        norm_u = _normalize_media_url(abs_u)
+        path = urllib.parse.urlparse(norm_u).path.lower()
         for bucket, exts in _MEDIA_EXTS.items():
             if any(path.endswith(ext) for ext in exts):
-                if abs_u not in self._seen:
-                    self._seen.add(abs_u)
-                    self.links[bucket].append(abs_u)
+                self._add(bucket, norm_u)
                 return
+        if allow_project and _is_primary_project_url(abs_u, base_host=self.base_host):
+            clean_p = urllib.parse.urlunsplit(urllib.parse.urlsplit(abs_u)[:4] + ("",))
+            self._add("project_pages", clean_p)
 
     def handle_starttag(self, tag, attrs):
         t = tag.lower()
         ad = dict(attrs)
         if t in ("img", "source", "video", "audio", "embed"):
-            self._classify(ad.get("src"))
-            srcset = ad.get("srcset") or ""
+            for key in ("src", "data-src", "data-video", "data-video-url", "data-mp4"):
+                self._classify(ad.get(key))
+            srcset = ad.get("srcset") or ad.get("data-srcset") or ""
             if srcset:
                 first = srcset.split(",")[0].strip().split(" ")[0]
                 self._classify(first)
+        elif t == "iframe":
+            self._classify(ad.get("src"))
+            self._classify(ad.get("data-src"))
+        elif t == "meta":
+            prop = (ad.get("property") or ad.get("name") or "").lower()
+            if "video" in prop or "player" in prop:
+                self._classify(ad.get("content"))
         elif t in ("a", "link"):
-            self._classify(ad.get("href"))
+            self._classify(ad.get("href"), allow_project=(t == "a"))
 
 
 def extract_media_links(html_text, base_url=""):
-    """Extract categorized media, document, 3D model, dataset, and audio links from rendered HTML."""
+    """Extract categorized media, document, 3D model, dataset, audio, video embeds & outbound project links."""
+    raw = html_text or ""
     p = _LinkHarvester(base_url or "")
     try:
-        p.feed(html_text or "")
+        p.feed(raw)
         p.close()
     except Exception:
         pass
+    # Also sweep raw DOM/JSON for inline .mp4/.webm/.mov URLs and YouTube/Vimeo embed strings
+    for m in _INLINE_VIDEO_URL_RE.findall(raw):
+        cleaned = m.replace("\\/", "/").rstrip("\\")
+        p._classify(cleaned)
+    for m in _YT_ID_RE.finditer(raw):
+        p._add("embeds", f"https://www.youtube.com/watch?v={m.group(1)}")
+    for m in _VIMEO_ID_RE.finditer(raw):
+        p._add("embeds", f"https://vimeo.com/{m.group(1)}")
     return {k: v[:25] for k, v in p.links.items()}
 
 
@@ -158,7 +303,7 @@ def browse_url(
                 "url": target,
                 "dom_html": "",
                 "screenshot_path": "",
-                "media_links": {k: [] for k in _MEDIA_EXTS},
+                "media_links": {k: [] for k in _ALL_LINK_BUCKETS},
                 "browser": browser,
             }
 
@@ -172,7 +317,7 @@ def browse_url(
                 "url": target,
                 "dom_html": "",
                 "screenshot_path": "",
-                "media_links": {k: [] for k in _MEDIA_EXTS},
+                "media_links": {k: [] for k in _ALL_LINK_BUCKETS},
                 "browser": browser,
             }
 

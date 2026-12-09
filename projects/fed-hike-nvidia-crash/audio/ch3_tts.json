@@ -1,0 +1,10 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "voice": "voice_ku4zdthyaei6",
+  "turns": [
+    {
+      "style": "Speak with a crisp, articulate, dryly witty British documentary narrator voice at a natural, clear, unhurried pace (around 145-155 WPM). Sound sharp, investigative, engaging, and intelligent \u2014 subtle ironic emphasis on absurd numbers, crisp pauses on punchlines, clear enunciation on financial terms like 10-Q, Form S-3, WKSI, and 4.25 percent.",
+      "text": "Now you might be thinking: fine, the paperwork is five days late, big deal \u2014 send it next Monday. Not so fast. In corporate finance, missing that five-day 10-Q deadline triggers one of the nastiest hidden penalties in SEC law: losing your shelf. Let's translate that out of lawyer-speak. A mega-cap like Nvidia normally qualifies as a Well-Known Seasoned Issuer \u2014 a WKSI \u2014 under SEC Rule 405. That status unlocks an automatic shelf registration called Form S-3ASR. Think of an S-3 shelf like an open VIP fast-lane at the capital markets. Need to issue five billion dollars in corporate bonds overnight, refinance debt, or run an equity offering before breakfast? You take securities straight off the shelf \u2014 effective immediately, zero SEC waiting room. Now read General Instruction One-A-Three of Form S-3. There is one ironclad rule to keep your shelf: you must file every single 10-K and 10-Q on time for twelve consecutive months. Miss today's December ninth grace deadline, and the trapdoor snaps shut. Nvidia becomes an untimely filer. Automatic WKSI shelf privileges vanish for twelve full months. Any new public offering gets shoved back onto slow, manual Form S-1 filings subject to full SEC staff review \u2014 right as credit agencies put the company on negative watch and the Fed hikes borrowing costs. That is why every lawyer in Santa Clara is staring at the EDGAR upload button today."
+    }
+  ]
+}

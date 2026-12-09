@@ -1,0 +1,16 @@
+{
+  "slug": "casual-finance",
+  "dimension": "2d",
+  "status": "candidate",
+  "status_note": "",
+  "engine": "hyperframes-2d",
+  "showcase": {
+    "pictures": [
+      "showcase/pic_1.jpg",
+      "showcase/pic_2.jpg",
+      "showcase/pic_3.jpg"
+    ],
+    "video": "showcase/demo.mp4"
+  },
+  "updated_at": "2026-12-08"
+}

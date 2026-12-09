@@ -1,0 +1,46 @@
+{
+  "dur": 577.625,
+  "design_note": "100% CONTINUOUS master score across all 9m 37.6s — zero chapter stops, only 3 planned 3.0s smooth emotional Act crossfades!",
+  "cues": [
+    {
+      "bed": "investigative",
+      "start": 0.0,
+      "end": 208.0,
+      "offset": 0.0,
+      "fade_in": 0.45,
+      "fade_out": 3.0,
+      "gain": 0.92,
+      "note": "Act 1 & 2 Continuous (0:00-3:28): Explosive 2PM Double Bomb Hook -> Fed 4.25% Hike -> Nvidia $115.8B Paradox & SEC NT 10-Q"
+    },
+    {
+      "bed": "dry_comedy",
+      "start": 205.0,
+      "end": 301.0,
+      "offset": 0.0,
+      "fade_in": 3.0,
+      "fade_out": 3.0,
+      "gain": 0.88,
+      "note": "Act 3 Continuous (3:25-5:01): Playful 'Lose Your Shelf' WKSI Form S-3ASR vs 12-Month Trapdoor & Sweating SEC Lawyer Gary"
+    },
+    {
+      "bed": "dark_tension",
+      "start": 298.0,
+      "end": 444.5,
+      "offset": 6.0,
+      "fade_in": 3.0,
+      "fade_out": 3.0,
+      "gain": 1.05,
+      "note": "Act 4 & 5 Continuous (4:58-7:24): Hydraulic Press Duration Math -> FRED 10Y vs Nasdaq -> Nvidia -42.9% Crash & Chad 2x Margin Avalanche"
+    },
+    {
+      "bed": "investigative",
+      "start": 441.5,
+      "end": 577.625,
+      "offset": 24.0,
+      "fade_in": 3.0,
+      "fade_out": 1.8,
+      "gain": 0.94,
+      "note": "Act 6 & 7 Continuous (7:21-9:37): Cool Sunglasses Cash King ($8.44T T-Bills) -> 3D Wealth Cubes -> Evergreen Weird Protocol Survival Rules"
+    }
+  ]
+}

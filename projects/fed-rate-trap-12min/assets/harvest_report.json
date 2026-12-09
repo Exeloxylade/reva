@@ -1,0 +1,305 @@
+{
+  "docs": [
+    {
+      "slug": "fomc_2026_index",
+      "ok": true,
+      "blocked": false,
+      "path": "c:\\Users\\Ahmad\\OneDrive\\Documents\\A AGENTIC AI WORKS\\Agentic AI\\REVA\\projects\\fed-rate-trap-12min\\assets\\docs\\fomc_2026_index.png",
+      "reason": ""
+    },
+    {
+      "slug": "fomc_statement_real",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+      "ok": true,
+      "blocked": false,
+      "path": "c:\\Users\\Ahmad\\OneDrive\\Documents\\A AGENTIC AI WORKS\\Agentic AI\\REVA\\projects\\fed-rate-trap-12min\\assets\\docs\\fomc_statement_real.png",
+      "reason": ""
+    },
+    {
+      "slug": "fred_fedfunds_real",
+      "url": "https://fred.stlouisfed.org/series/FEDFUNDS",
+      "ok": true,
+      "blocked": false,
+      "path": "c:\\Users\\Ahmad\\OneDrive\\Documents\\A AGENTIC AI WORKS\\Agentic AI\\REVA\\projects\\fed-rate-trap-12min\\assets\\docs\\fred_fedfunds_real.png",
+      "reason": ""
+    },
+    {
+      "slug": "fred_dgs10_real",
+      "url": "https://fred.stlouisfed.org/series/DGS10",
+      "ok": true,
+      "blocked": false,
+      "path": "c:\\Users\\Ahmad\\OneDrive\\Documents\\A AGENTIC AI WORKS\\Agentic AI\\REVA\\projects\\fed-rate-trap-12min\\assets\\docs\\fred_dgs10_real.png",
+      "reason": ""
+    },
+    {
+      "slug": "fred_interest_real",
+      "url": "https://fred.stlouisfed.org/series/A091RC1Q027SBEA",
+      "ok": true,
+      "blocked": false,
+      "path": "c:\\Users\\Ahmad\\OneDrive\\Documents\\A AGENTIC AI WORKS\\Agentic AI\\REVA\\projects\\fed-rate-trap-12min\\assets\\docs\\fred_interest_real.png",
+      "reason": ""
+    },
+    {
+      "slug": "fed_dfa_real",
+      "url": "https://www.federalreserve.gov/releases/z1/dataviz/dfa/distribute/chart/",
+      "ok": true,
+      "blocked": false,
+      "path": "c:\\Users\\Ahmad\\OneDrive\\Documents\\A AGENTIC AI WORKS\\Agentic AI\\REVA\\projects\\fed-rate-trap-12min\\assets\\docs\\fed_dfa_real.png",
+      "reason": ""
+    }
+  ],
+  "photos": [
+    {
+      "slug": "eccles_fed_building",
+      "title": "File:Ec 05 (26114196145) (cropped).jpg",
+      "license": "Public domain",
+      "path": "c:\\Users\\Ahmad\\OneDrive\\Documents\\A AGENTIC AI WORKS\\Agentic AI\\REVA\\projects\\fed-rate-trap-12min\\assets\\photos\\eccles_fed_building.jpg",
+      "w": 2400,
+      "h": 1800
+    },
+    {
+      "slug": "nyse_wall_street",
+      "title": "File:New York City (New York, USA), Wall Street -- 2012 -- 6614.jpg",
+      "license": "CC BY-SA 4.0",
+      "path": "c:\\Users\\Ahmad\\OneDrive\\Documents\\A AGENTIC AI WORKS\\Agentic AI\\REVA\\projects\\fed-rate-trap-12min\\assets\\photos\\nyse_wall_street.jpg",
+      "w": 4447,
+      "h": 3456
+    },
+    {
+      "slug": "nyse_trading_floor",
+      "title": "File:NY stock exchange traders floor LC-U9-10548-6.jpg",
+      "license": "Public domain",
+      "path": "c:\\Users\\Ahmad\\OneDrive\\Documents\\A AGENTIC AI WORKS\\Agentic AI\\REVA\\projects\\fed-rate-trap-12min\\assets\\photos\\nyse_trading_floor.jpg",
+      "w": 4537,
+      "h": 3004
+    },
+    {
+      "slug": "us_treasury_building",
+      "title": "File:Construction of the United States Treasury Building, Washington, D.C. LCCN00651777.jpg",
+      "license": "Public domain",
+      "path": "c:\\Users\\Ahmad\\OneDrive\\Documents\\A AGENTIC AI WORKS\\Agentic AI\\REVA\\projects\\fed-rate-trap-12min\\assets\\photos\\us_treasury_building.jpg",
+      "w": 5074,
+      "h": 4072
+    }
+  ],
+  "videos_found": [
+    {
+      "tag": "fed_official",
+      "entries": [
+        {
+          "id": "hs8YWtNQQ40",
+          "title": "FOMC Press Conference, October 28, 2026",
+          "channel": "Federal Reserve",
+          "duration": 2057,
+          "url": "https://www.youtube.com/watch?v=hs8YWtNQQ40"
+        },
+        {
+          "id": "ELU3u2Ny7r0",
+          "title": "FOMC Press Conference, September 16, 2026",
+          "channel": "Federal Reserve",
+          "duration": 1723,
+          "url": "https://www.youtube.com/watch?v=ELU3u2Ny7r0"
+        },
+        {
+          "id": "t8CoL19K83M",
+          "title": "Kevin Warsh FOMC Press Conference LIVE | Fed Rate Decision [October 2026]",
+          "channel": "Benzinga",
+          "duration": 2111,
+          "url": "https://www.youtube.com/watch?v=t8CoL19K83M"
+        },
+        {
+          "id": "85EMVAnJ6D4",
+          "title": "Full Kevin Warsh press conference after Federal Reserve holds interest rates steady",
+          "channel": "USA TODAY",
+          "duration": 2748,
+          "url": "https://www.youtube.com/watch?v=85EMVAnJ6D4"
+        },
+        {
+          "id": "LPyAXOjgwPc",
+          "title": "\ud83d\udd34 Federal Reserve LIVE | Kevin Warsh Speaks Following FOMC Rate Decision | Federal Reserve LIVE",
+          "channel": "moneycontrol",
+          "duration": 1872,
+          "url": "https://www.youtube.com/watch?v=LPyAXOjgwPc"
+        }
+      ]
+    },
+    {
+      "tag": "wall_street_broll",
+      "entries": [
+        {
+          "id": "bVTu8aIsfH8",
+          "title": "NYC New York Stock Exchange 4",
+          "channel": "The B-Roll Channel",
+          "duration": 16,
+          "url": "https://www.youtube.com/watch?v=bVTu8aIsfH8"
+        },
+        {
+          "id": "HTNdWAheXs0",
+          "title": "NYC New York Stock Exchange 2",
+          "channel": "The B-Roll Channel",
+          "duration": 15,
+          "url": "https://www.youtube.com/watch?v=HTNdWAheXs0"
+        },
+        {
+          "id": "fEY9EDYISuc",
+          "title": "Wall Street Today \ud83c\uddfa\ud83c\uddf8 | NYSE Trading Floor Live | USA Market Rally",
+          "channel": "Abdul Halim",
+          "duration": 11,
+          "url": "https://www.youtube.com/watch?v=fEY9EDYISuc"
+        },
+        {
+          "id": "MpI0TObN9IE",
+          "title": "Wall St Stock Exchange 1980s b-roll footage",
+          "channel": "Streamline Films",
+          "duration": 856,
+          "url": "https://www.youtube.com/watch?v=MpI0TObN9IE"
+        },
+        {
+          "id": "6OKOwLc6bwA",
+          "title": "Wall street nasdaq stock exchange board with data of stocks in real-time",
+          "channel": "Free Stock Footage",
+          "duration": 8,
+          "url": "https://www.youtube.com/watch?v=6OKOwLc6bwA"
+        }
+      ]
+    },
+    {
+      "tag": "treasury_dc_broll",
+      "entries": [
+        {
+          "id": "-Uh6LGrWdgs",
+          "title": "US FEDERAL RESERVE",
+          "channel": "CNN",
+          "duration": 48,
+          "url": "https://www.youtube.com/watch?v=-Uh6LGrWdgs"
+        },
+        {
+          "id": "BFe-1TEEmZk",
+          "title": "Broll - Capitol Dome and Mall in Winter, Washington, DC (pingnews)",
+          "channel": "PINGNews",
+          "duration": 90,
+          "url": "https://www.youtube.com/watch?v=BFe-1TEEmZk"
+        },
+        {
+          "id": "I_iZUBciKbM",
+          "title": "Federal Reserve Building  Federal Reserve Building on Feb...",
+          "channel": "SuperPopVIP",
+          "duration": 17,
+          "url": "https://www.youtube.com/watch?v=I_iZUBciKbM"
+        },
+        {
+          "id": "iqD8a7ngz54",
+          "title": "Department of the Interior Building and Federal Reserve Building in Washington DC...HD Stock Footage",
+          "channel": "CriticalPast",
+          "duration": 61,
+          "url": "https://www.youtube.com/watch?v=iqD8a7ngz54"
+        },
+        {
+          "id": "dVNF9H3KeWQ",
+          "title": "Federal Reserve Building  Federal Reserve Building on Feb...",
+          "channel": "SuperPopVIP",
+          "duration": 18,
+          "url": "https://www.youtube.com/watch?v=dVNF9H3KeWQ"
+        }
+      ]
+    },
+    {
+      "tag": "wikimedia:Federal Reserve",
+      "entries": [
+        {
+          "title": "File:2015-11-30 - Federal Reserve Open Board Meeting.webm",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/2015-11-30_-_Federal_Reserve_Open_Board_Meeting.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "w": 1280,
+          "h": 720,
+          "license": "Public domain"
+        },
+        {
+          "title": "File:Chairman Bernanke's College Lecture Series, The Federal Reserve and the Financial Crisis, Part 3.webm",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Chairman_Bernanke%27s_College_Lecture_Series%2C_The_Federal_Reserve_and_the_Financial_Crisis%2C_Part_3.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "w": 1280,
+          "h": 720,
+          "license": "Public domain"
+        },
+        {
+          "title": "File:Chairman Bernanke's College Lecture Series- The Federal Reserve and the Financial Crisis, Part 1.webm",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Chairman_Bernanke%27s_College_Lecture_Series-_The_Federal_Reserve_and_the_Financial_Crisis%2C_Part_1.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "w": 1280,
+          "h": 720,
+          "license": "Public domain"
+        },
+        {
+          "title": "File:Chairman Bernanke's College Lecture Series- The Federal Reserve and the Financial Crisis, Part 2.webm",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Chairman_Bernanke%27s_College_Lecture_Series-_The_Federal_Reserve_and_the_Financial_Crisis%2C_Part_2.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "w": 1280,
+          "h": 720,
+          "license": "Public domain"
+        },
+        {
+          "title": "File:President Trump Tours the Federal Reserve (20250724).webm",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/President_Trump_Tours_the_Federal_Reserve_%2820250724%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "w": 1920,
+          "h": 1080,
+          "license": "Public domain"
+        },
+        {
+          "title": "File:Statement by Federal Reserve Chair Jerome H. Powell.webm",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Statement_by_Federal_Reserve_Chair_Jerome_H._Powell.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "w": 1920,
+          "h": 1080,
+          "license": "Public domain"
+        }
+      ]
+    },
+    {
+      "tag": "wikimedia:Wall Street New York",
+      "entries": [
+        {
+          "title": "File:How to explain Occupy Wall Street to a six-year-old.webm",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/How_to_explain_Occupy_Wall_Street_to_a_six-year-old.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "w": 1280,
+          "h": 720,
+          "license": "CC BY 3.0"
+        },
+        {
+          "title": "File:Jeff Mangum at Occupy Wall Street.webm",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Jeff_Mangum_at_Occupy_Wall_Street.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "w": 426,
+          "h": 240,
+          "license": "CC BY 3.0"
+        },
+        {
+          "title": "File:Matt Taibbi on Bank of America - Occupy Wall Street Video.webm",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Matt_Taibbi_on_Bank_of_America_-_Occupy_Wall_Street_Video.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "w": 854,
+          "h": 480,
+          "license": "CC BY 3.0"
+        },
+        {
+          "title": "File:Occupy Wall Street - Mic Check.webm",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Occupy_Wall_Street_-_Mic_Check.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "w": 1280,
+          "h": 720,
+          "license": "CC BY 3.0"
+        },
+        {
+          "title": "File:Occupy Wall Street @ The NYC Gay Pride Parade 2012.webm",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Occupy_Wall_Street_%40_The_NYC_Gay_Pride_Parade_2012.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "w": 854,
+          "h": 480,
+          "license": "CC BY 3.0"
+        },
+        {
+          "title": "File:Slavoj Zizek en Occupy Wall Street- Primera Parte.webm",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Slavoj_Zizek_en_Occupy_Wall_Street-_Primera_Parte.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "w": 568,
+          "h": 320,
+          "license": "CC BY 3.0"
+        }
+      ]
+    },
+    {
+      "tag": "wikimedia:United States Capitol Washington",
+      "entries": []
+    }
+  ]
+}

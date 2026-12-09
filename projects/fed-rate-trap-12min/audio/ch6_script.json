@@ -1,0 +1,26 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "voice": "voice_ku4zdthyaei6",
+  "turns": [
+    {
+      "style": "smiling conversational pivot, crisp clear diction, playful understated emphasis",
+      "text": "Wait a minute. Stop and connect those dots. If wealthy households are collecting billions in extra interest income, homeowners with twenty-twenty mortgages are locked in, and mega-corporations are earning more on their cash than they pay on their bonds... <short pause> how do Federal Reserve rate hikes actually bring inflation down at all?"
+    },
+    {
+      "style": "clear, engaging analytical storytelling, crisp articulation, steady natural pace",
+      "text": "The uncomfortable answer sits in the Bureau of Labor Statistics labour data. Raising interest rates cannot drill an oil well, build an apartment tower, or rewrite a tariff. The Fed's four point two five percent rate is a blunt sledgehammer \u2014 and the ONE lever it still moves reliably is cooling the job market. <short pause> Look at U.S. job openings on FRED: they've already slid from twelve point three million at the peak down to seven point seven four million, while unemployment hovers right around four percent."
+    },
+    {
+      "style": "clear, engaging analytical storytelling, crisp articulation, steady natural pace",
+      "text": "Because the top of the economy is cushioned by fixed debt and cash yields, the Fed has to push rates higher \u2014 and keep them higher longer \u2014 just to get the same cooling effect it used to get decades ago. <short pause> In plain English: to knock inflation from three point seven percent back down to two percent, monetary policy ends up squeezing small businesses, freezing new hiring, and cooling wage growth for ordinary workers first."
+    },
+    {
+      "style": "lively, slightly amused conversational breakdown, ultra clear numbers and enunciation, steady pace",
+      "text": "That's why this story won't expire tomorrow morning \u2014 it's the evergreen playbook for every rate-hiking cycle of the next decade. Three practical rules fall straight out of the data. <short pause> First: never let twenty-one percent variable credit card debt compound while the Fed stays above four percent \u2014 paying that off is a guaranteed twenty-one percent tax-free return. Second: stop leaving emergency cash in a zero point zero five percent checking account when Treasury bills and money markets pay over four percent. Third: understand why locked-in fixed debt and liquid reserves always outperform floating exposure when rates stay sticky."
+    },
+    {
+      "style": "warm, wry conversational punchline, crisp clear closing cadence",
+      "text": "Put all four Federal Reserve receipts on one whiteboard. Four point two five percent today. A five point one percent bond ceiling forcing the Fed's hand. Eight point four four trillion dollars pumping a billion dollars a day in risk-free interest. And thirty-two point five percent of national wealth sitting in the top one percent versus two point three percent for the bottom half. <short pause> The Fed raises rates to fight inflation \u2014 but until the structure of debt and cash changes, the cure always bills the bottom half first... and pays the top half interest."
+    }
+  ]
+}

@@ -1,0 +1,1723 @@
+[
+  {
+    "slug": "short-cf_cas-1",
+    "channel": "Casual Finance",
+    "prefix": "cf_cas",
+    "role": "latest",
+    "views": 10000,
+    "title": "Anthropic's Real Debt Is Hiding Off Its Books",
+    "url": "https://www.youtube.com/shorts/dRkZPdpmY_M",
+    "dur": 59.3,
+    "aspect": "9:16",
+    "top_bg": "#ffffff(48%)",
+    "cuts_per_min": 13.2,
+    "median_shot_s": 4.75,
+    "p10_s": 1.25,
+    "p90_s": 7.54,
+    "first_cut_s": 4.8,
+    "thirds": [
+      3,
+      3,
+      7
+    ],
+    "still_pct": 0.0,
+    "wpm": 187.0,
+    "lufs": -18.55,
+    "true_peak": -6.35,
+    "mid_side_db": 73.2,
+    "sfx_per_min": 91.1,
+    "sfx_types": {
+      "sparkle / hiss": {
+        "n": 47,
+        "rise_ms": 0,
+        "tail_ms": 20,
+        "bright_hz": 8175,
+        "harsh_pct": 11,
+        "vs_voice_db": -80.5
+      },
+      "pop / tick": {
+        "n": 43,
+        "rise_ms": 0,
+        "tail_ms": 20,
+        "bright_hz": 1268,
+        "harsh_pct": 0,
+        "vs_voice_db": -64.8
+      }
+    },
+    "hook_0_4s": "The Federal Reserve counts more than a"
+  },
+  {
+    "slug": "short-cf_cas-2",
+    "channel": "Casual Finance",
+    "prefix": "cf_cas",
+    "role": "latest",
+    "views": 33000,
+    "title": "Anthropic Is Paying $2,200 Per Second Just For Computing Power",
+    "url": "https://www.youtube.com/shorts/ypSjFuI7MKs",
+    "dur": 64.9,
+    "aspect": "9:16",
+    "top_bg": "#ffffff(49%)",
+    "cuts_per_min": 20.3,
+    "median_shot_s": 2.29,
+    "p10_s": 1.08,
+    "p90_s": 5.29,
+    "first_cut_s": 5.0,
+    "thirds": [
+      7,
+      10,
+      5
+    ],
+    "still_pct": 17.0,
+    "wpm": 187.0,
+    "lufs": -18.64,
+    "true_peak": -6.58,
+    "mid_side_db": 73.3,
+    "sfx_per_min": 90.6,
+    "sfx_types": {
+      "sparkle / hiss": {
+        "n": 53,
+        "rise_ms": 0,
+        "tail_ms": 20,
+        "bright_hz": 6933,
+        "harsh_pct": 11,
+        "vs_voice_db": -80.0
+      },
+      "pop / tick": {
+        "n": 45,
+        "rise_ms": 0,
+        "tail_ms": 20,
+        "bright_hz": 1407,
+        "harsh_pct": 1,
+        "vs_voice_db": -64.7
+      }
+    },
+    "hook_0_4s": "about $194 million a day or a little"
+  },
+  {
+    "slug": "short-cf_cas-3",
+    "channel": "Casual Finance",
+    "prefix": "cf_cas",
+    "role": "popular",
+    "views": 178000,
+    "title": "America Has Stopped Asking What Its Bills Cost",
+    "url": "https://www.youtube.com/shorts/Q3Nb4ymp81w",
+    "dur": 55.1,
+    "aspect": "9:16",
+    "top_bg": "#ffffff(53%)",
+    "cuts_per_min": 23.9,
+    "median_shot_s": 2.04,
+    "p10_s": 0.92,
+    "p90_s": 4.58,
+    "first_cut_s": 1.9,
+    "thirds": [
+      8,
+      8,
+      6
+    ],
+    "still_pct": 0.0,
+    "wpm": 209.0,
+    "lufs": -19.13,
+    "true_peak": -6.33,
+    "mid_side_db": 69.1,
+    "sfx_per_min": 94.7,
+    "sfx_types": {
+      "sparkle / hiss": {
+        "n": 40,
+        "rise_ms": 0,
+        "tail_ms": 60,
+        "bright_hz": 7831,
+        "harsh_pct": 9,
+        "vs_voice_db": -77.1
+      },
+      "pop / tick": {
+        "n": 39,
+        "rise_ms": 20,
+        "tail_ms": 40,
+        "bright_hz": 1450,
+        "harsh_pct": 0,
+        "vs_voice_db": -63.8
+      },
+      "swell (slow whoosh)": {
+        "n": 5,
+        "rise_ms": 140,
+        "tail_ms": 80,
+        "bright_hz": 1553,
+        "harsh_pct": 2,
+        "vs_voice_db": -69.3
+      },
+      "hit / short whoosh": {
+        "n": 3,
+        "rise_ms": 40,
+        "tail_ms": 260,
+        "bright_hz": 2582,
+        "harsh_pct": 5,
+        "vs_voice_db": -66.7
+      }
+    },
+    "hook_0_4s": "The best money habits are usually the"
+  },
+  {
+    "slug": "short-cf_cas-4",
+    "channel": "Casual Finance",
+    "prefix": "cf_cas",
+    "role": "popular",
+    "views": 175000,
+    "title": "58% More Home Sellers Than Buyers... So Why Are We Still Paying More?",
+    "url": "https://www.youtube.com/shorts/Es5c2MKzbDg",
+    "dur": 62.4,
+    "aspect": "9:16",
+    "top_bg": "#ffffff(50%)",
+    "cuts_per_min": 20.2,
+    "median_shot_s": 1.79,
+    "p10_s": 0.75,
+    "p90_s": 7.04,
+    "first_cut_s": 13.7,
+    "thirds": [
+      6,
+      6,
+      9
+    ],
+    "still_pct": 0.0,
+    "wpm": 198.0,
+    "lufs": -19.07,
+    "true_peak": -7.08,
+    "mid_side_db": 75.5,
+    "sfx_per_min": 95.1,
+    "sfx_types": {
+      "sparkle / hiss": {
+        "n": 52,
+        "rise_ms": 0,
+        "tail_ms": 20,
+        "bright_hz": 7875,
+        "harsh_pct": 10,
+        "vs_voice_db": -77.7
+      },
+      "pop / tick": {
+        "n": 43,
+        "rise_ms": 0,
+        "tail_ms": 20,
+        "bright_hz": 1653,
+        "harsh_pct": 1,
+        "vs_voice_db": -68.2
+      },
+      "swell (slow whoosh)": {
+        "n": 3,
+        "rise_ms": 120,
+        "tail_ms": 100,
+        "bright_hz": 852,
+        "harsh_pct": 0,
+        "vs_voice_db": -65.0
+      },
+      "hit / short whoosh": {
+        "n": 1,
+        "rise_ms": 20,
+        "tail_ms": 320,
+        "bright_hz": 1030,
+        "harsh_pct": 0,
+        "vs_voice_db": -56.7
+      }
+    },
+    "hook_0_4s": "Last month, there were 58% more people"
+  },
+  {
+    "slug": "short-cf_cas-5",
+    "channel": "Casual Finance",
+    "prefix": "cf_cas",
+    "role": "popular",
+    "views": 73000,
+    "title": "It Was Supposed To Get Easier to Buy a House...",
+    "url": "https://www.youtube.com/shorts/ffIiiPLDFdM",
+    "dur": 60.4,
+    "aspect": "9:16",
+    "top_bg": "#ffffff(48%)",
+    "cuts_per_min": 17.9,
+    "median_shot_s": 2.88,
+    "p10_s": 0.62,
+    "p90_s": 6.25,
+    "first_cut_s": 0.2,
+    "thirds": [
+      7,
+      6,
+      5
+    ],
+    "still_pct": 0.0,
+    "wpm": 187.0,
+    "lufs": -19.16,
+    "true_peak": -7.43,
+    "mid_side_db": 74.7,
+    "sfx_per_min": 96.3,
+    "sfx_types": {
+      "sparkle / hiss": {
+        "n": 56,
+        "rise_ms": 0,
+        "tail_ms": 20,
+        "bright_hz": 7144,
+        "harsh_pct": 9,
+        "vs_voice_db": -77.7
+      },
+      "pop / tick": {
+        "n": 41,
+        "rise_ms": 0,
+        "tail_ms": 20,
+        "bright_hz": 1208,
+        "harsh_pct": 0,
+        "vs_voice_db": -63.4
+      }
+    },
+    "hook_0_4s": "Mortgage rates just hit 7%. Higher rates"
+  },
+  {
+    "slug": "short-monkey-1",
+    "channel": "Monkey Explains",
+    "prefix": "monkey",
+    "role": "latest",
+    "views": 20000,
+    "title": "They're ALL Unprofitable... #finance #inflation #debt",
+    "url": "https://www.youtube.com/shorts/Cj6gCDqy8n0",
+    "dur": 92.5,
+    "aspect": "9:16",
+    "top_bg": "#fefefe(48%)",
+    "cuts_per_min": 28.6,
+    "median_shot_s": 1.92,
+    "p10_s": 0.5,
+    "p90_s": 3.58,
+    "first_cut_s": 0.2,
+    "thirds": [
+      17,
+      11,
+      16
+    ],
+    "still_pct": 22.0,
+    "wpm": 188.0,
+    "lufs": -26.12,
+    "true_peak": -8.59,
+    "mid_side_db": 20.9,
+    "sfx_per_min": 66.2,
+    "sfx_types": {
+      "pop / tick": {
+        "n": 59,
+        "rise_ms": 40,
+        "tail_ms": 80,
+        "bright_hz": 703,
+        "harsh_pct": 0,
+        "vs_voice_db": -13.1
+      },
+      "hit / short whoosh": {
+        "n": 32,
+        "rise_ms": 40,
+        "tail_ms": 340,
+        "bright_hz": 526,
+        "harsh_pct": 0,
+        "vs_voice_db": -8.2
+      },
+      "swell (slow whoosh)": {
+        "n": 11,
+        "rise_ms": 160,
+        "tail_ms": 160,
+        "bright_hz": 392,
+        "harsh_pct": 0,
+        "vs_voice_db": -13.1
+      }
+    },
+    "hook_0_4s": "Every single AI first company, like"
+  },
+  {
+    "slug": "short-monkey-2",
+    "channel": "Monkey Explains",
+    "prefix": "monkey",
+    "role": "latest",
+    "views": 15000,
+    "title": "Even The Banks Are Scared of The AI Bubble #finance #investing",
+    "url": "https://www.youtube.com/shorts/IS48bLBz6s8",
+    "dur": 72.1,
+    "aspect": "9:16",
+    "top_bg": "#fefefe(55%)",
+    "cuts_per_min": 35.8,
+    "median_shot_s": 1.62,
+    "p10_s": 0.96,
+    "p90_s": 2.58,
+    "first_cut_s": 3.2,
+    "thirds": [
+      14,
+      15,
+      14
+    ],
+    "still_pct": 43.0,
+    "wpm": 192.0,
+    "lufs": -26.12,
+    "true_peak": -8.97,
+    "mid_side_db": 23.1,
+    "sfx_per_min": 16.7,
+    "sfx_types": {
+      "pop / tick": {
+        "n": 7,
+        "rise_ms": 20,
+        "tail_ms": 40,
+        "bright_hz": 554,
+        "harsh_pct": 1,
+        "vs_voice_db": -19.9
+      },
+      "hit / short whoosh": {
+        "n": 6,
+        "rise_ms": 70,
+        "tail_ms": 1060,
+        "bright_hz": 570,
+        "harsh_pct": 2,
+        "vs_voice_db": -15.5
+      },
+      "swell (slow whoosh)": {
+        "n": 6,
+        "rise_ms": 160,
+        "tail_ms": 520,
+        "bright_hz": 382,
+        "harsh_pct": 1,
+        "vs_voice_db": -12.9
+      },
+      "sparkle / hiss": {
+        "n": 1,
+        "rise_ms": 20,
+        "tail_ms": 60,
+        "bright_hz": 3596,
+        "harsh_pct": 16,
+        "vs_voice_db": -18.5
+      }
+    },
+    "hook_0_4s": "The Bank of America has described this"
+  },
+  {
+    "slug": "short-monkey-3",
+    "channel": "Monkey Explains",
+    "prefix": "monkey",
+    "role": "popular",
+    "views": 58000,
+    "title": "BuT We'RE GOinG To Be PRofitabLE In 4 YeaRS! #ai #openai",
+    "url": "https://www.youtube.com/shorts/VhY4CwtKOXI",
+    "dur": 78.1,
+    "aspect": "9:16",
+    "top_bg": "#fefefe(54%)",
+    "cuts_per_min": 20.7,
+    "median_shot_s": 2.29,
+    "p10_s": 1.21,
+    "p90_s": 5.51,
+    "first_cut_s": 0.2,
+    "thirds": [
+      9,
+      9,
+      9
+    ],
+    "still_pct": 57.0,
+    "wpm": 163.0,
+    "lufs": -26.46,
+    "true_peak": -8.29,
+    "mid_side_db": 31.5,
+    "sfx_per_min": 49.1,
+    "sfx_types": {
+      "pop / tick": {
+        "n": 43,
+        "rise_ms": 20,
+        "tail_ms": 40,
+        "bright_hz": 771,
+        "harsh_pct": 1,
+        "vs_voice_db": -24.0
+      },
+      "sparkle / hiss": {
+        "n": 8,
+        "rise_ms": 0,
+        "tail_ms": 20,
+        "bright_hz": 5587,
+        "harsh_pct": 3,
+        "vs_voice_db": -27.6
+      },
+      "swell (slow whoosh)": {
+        "n": 7,
+        "rise_ms": 140,
+        "tail_ms": 80,
+        "bright_hz": 1474,
+        "harsh_pct": 8,
+        "vs_voice_db": -20.6
+      },
+      "hit / short whoosh": {
+        "n": 6,
+        "rise_ms": 50,
+        "tail_ms": 410,
+        "bright_hz": 949,
+        "harsh_pct": 4,
+        "vs_voice_db": -27.8
+      }
+    },
+    "hook_0_4s": "And every single number Sam shows"
+  },
+  {
+    "slug": "short-monkey-4",
+    "channel": "Monkey Explains",
+    "prefix": "monkey",
+    "role": "popular",
+    "views": 49000,
+    "title": "Yes, your company probably did this too #ai #layoffs",
+    "url": "https://www.youtube.com/shorts/jkg3EdgDomA",
+    "dur": 71.4,
+    "aspect": "9:16",
+    "top_bg": "#fcfcfc(36%)",
+    "cuts_per_min": 20.2,
+    "median_shot_s": 2.63,
+    "p10_s": 1.33,
+    "p90_s": 5.23,
+    "first_cut_s": 2.6,
+    "thirds": [
+      8,
+      8,
+      8
+    ],
+    "still_pct": 0.0,
+    "wpm": 147.0,
+    "lufs": -26.07,
+    "true_peak": -7.7,
+    "mid_side_db": 17.4,
+    "sfx_per_min": 56.3,
+    "sfx_types": {
+      "hit / short whoosh": {
+        "n": 40,
+        "rise_ms": 50,
+        "tail_ms": 300,
+        "bright_hz": 140,
+        "harsh_pct": 0,
+        "vs_voice_db": -5.5
+      },
+      "pop / tick": {
+        "n": 17,
+        "rise_ms": 40,
+        "tail_ms": 80,
+        "bright_hz": 130,
+        "harsh_pct": 0,
+        "vs_voice_db": -7.6
+      },
+      "swell (slow whoosh)": {
+        "n": 9,
+        "rise_ms": 160,
+        "tail_ms": 200,
+        "bright_hz": 135,
+        "harsh_pct": 0,
+        "vs_voice_db": -6.6
+      },
+      "sparkle / hiss": {
+        "n": 1,
+        "rise_ms": 0,
+        "tail_ms": 0,
+        "bright_hz": 6859,
+        "harsh_pct": 0,
+        "vs_voice_db": -5.9
+      }
+    },
+    "hook_0_4s": "And remember, you've seen this episode"
+  },
+  {
+    "slug": "short-monkey-5",
+    "channel": "Monkey Explains",
+    "prefix": "monkey",
+    "role": "popular",
+    "views": 34000,
+    "title": "We've all played these games before #ai #bigtech",
+    "url": "https://www.youtube.com/shorts/p6qVNXt7kuo",
+    "dur": 96.1,
+    "aspect": "9:16",
+    "top_bg": "#fcfcfc(36%)",
+    "cuts_per_min": 21.9,
+    "median_shot_s": 2.1,
+    "p10_s": 0.93,
+    "p90_s": 5.27,
+    "first_cut_s": 0.1,
+    "thirds": [
+      14,
+      11,
+      10
+    ],
+    "still_pct": 0.0,
+    "wpm": 167.0,
+    "lufs": -25.46,
+    "true_peak": -7.11,
+    "mid_side_db": 28.2,
+    "sfx_per_min": 81.2,
+    "sfx_types": {
+      "pop / tick": {
+        "n": 68,
+        "rise_ms": 20,
+        "tail_ms": 40,
+        "bright_hz": 1613,
+        "harsh_pct": 7,
+        "vs_voice_db": -18.1
+      },
+      "sparkle / hiss": {
+        "n": 39,
+        "rise_ms": 20,
+        "tail_ms": 40,
+        "bright_hz": 4687,
+        "harsh_pct": 23,
+        "vs_voice_db": -15.5
+      },
+      "hit / short whoosh": {
+        "n": 12,
+        "rise_ms": 40,
+        "tail_ms": 340,
+        "bright_hz": 1403,
+        "harsh_pct": 6,
+        "vs_voice_db": -19.2
+      },
+      "swell (slow whoosh)": {
+        "n": 11,
+        "rise_ms": 160,
+        "tail_ms": 100,
+        "bright_hz": 1658,
+        "harsh_pct": 12,
+        "vs_voice_db": -18.2
+      }
+    },
+    "hook_0_4s": "Just look at Klarna, McDonald's,"
+  },
+  {
+    "slug": "short-primate-1",
+    "channel": "Primate Economics",
+    "prefix": "primate",
+    "role": "latest",
+    "views": 119000,
+    "title": "Monkey Explains Tax",
+    "url": "https://www.youtube.com/shorts/R0pvdGsQ_98",
+    "dur": 48.6,
+    "aspect": "9:16",
+    "top_bg": "#fefefe(55%)",
+    "cuts_per_min": 25.9,
+    "median_shot_s": 1.97,
+    "p10_s": 0.67,
+    "p90_s": 3.63,
+    "first_cut_s": 2.3,
+    "thirds": [
+      8,
+      9,
+      4
+    ],
+    "still_pct": 22.0,
+    "wpm": 142.0,
+    "lufs": -19.09,
+    "true_peak": -1.55,
+    "mid_side_db": 17.0,
+    "sfx_per_min": 86.4,
+    "sfx_types": {
+      "sparkle / hiss": {
+        "n": 52,
+        "rise_ms": 40,
+        "tail_ms": 40,
+        "bright_hz": 7514,
+        "harsh_pct": 4,
+        "vs_voice_db": -36.0
+      },
+      "pop / tick": {
+        "n": 12,
+        "rise_ms": 30,
+        "tail_ms": 50,
+        "bright_hz": 1844,
+        "harsh_pct": 13,
+        "vs_voice_db": -34.4
+      },
+      "swell (slow whoosh)": {
+        "n": 5,
+        "rise_ms": 200,
+        "tail_ms": 100,
+        "bright_hz": 375,
+        "harsh_pct": 2,
+        "vs_voice_db": -23.9
+      },
+      "hit / short whoosh": {
+        "n": 1,
+        "rise_ms": 40,
+        "tail_ms": 400,
+        "bright_hz": 984,
+        "harsh_pct": 4,
+        "vs_voice_db": -31.9
+      }
+    },
+    "hook_0_4s": "Types of taxes. Income tax. Monkey"
+  },
+  {
+    "slug": "short-primate-2",
+    "channel": "Primate Economics",
+    "prefix": "primate",
+    "role": "latest",
+    "views": 110000,
+    "title": "Monkey Explain Taxes",
+    "url": "https://www.youtube.com/shorts/gWwYtfnXUng",
+    "dur": 65.2,
+    "aspect": "9:16",
+    "top_bg": "#fefefe(55%)",
+    "cuts_per_min": 27.6,
+    "median_shot_s": 1.8,
+    "p10_s": 0.8,
+    "p90_s": 3.8,
+    "first_cut_s": 2.0,
+    "thirds": [
+      11,
+      8,
+      11
+    ],
+    "still_pct": 70.0,
+    "wpm": 136.0,
+    "lufs": -18.95,
+    "true_peak": -4.56,
+    "mid_side_db": 33.5,
+    "sfx_per_min": 86.5,
+    "sfx_types": {
+      "sparkle / hiss": {
+        "n": 75,
+        "rise_ms": 40,
+        "tail_ms": 60,
+        "bright_hz": 7411,
+        "harsh_pct": 3,
+        "vs_voice_db": -35.8
+      },
+      "pop / tick": {
+        "n": 14,
+        "rise_ms": 30,
+        "tail_ms": 20,
+        "bright_hz": 799,
+        "harsh_pct": 3,
+        "vs_voice_db": -37.9
+      },
+      "hit / short whoosh": {
+        "n": 3,
+        "rise_ms": 60,
+        "tail_ms": 360,
+        "bright_hz": 2062,
+        "harsh_pct": 8,
+        "vs_voice_db": -41.4
+      },
+      "swell (slow whoosh)": {
+        "n": 2,
+        "rise_ms": 240,
+        "tail_ms": 630,
+        "bright_hz": 1036,
+        "harsh_pct": 6,
+        "vs_voice_db": -1.7
+      }
+    },
+    "hook_0_4s": "What is tax? Monkey work at banana farm."
+  },
+  {
+    "slug": "short-primate-3",
+    "channel": "Primate Economics",
+    "prefix": "primate",
+    "role": "popular",
+    "views": 15000000,
+    "title": "Inflation #animation #finance",
+    "url": "https://www.youtube.com/shorts/ne0MlVZQasE",
+    "dur": 55.5,
+    "aspect": "9:16",
+    "top_bg": "#ffffff(59%)",
+    "cuts_per_min": 19.5,
+    "median_shot_s": 2.53,
+    "p10_s": 0.6,
+    "p90_s": 8.1,
+    "first_cut_s": 2.4,
+    "thirds": [
+      4,
+      8,
+      6
+    ],
+    "still_pct": 45.0,
+    "wpm": 128.0,
+    "lufs": -20.07,
+    "true_peak": -2.41,
+    "mid_side_db": 18.3,
+    "sfx_per_min": 86.5,
+    "sfx_types": {
+      "sparkle / hiss": {
+        "n": 42,
+        "rise_ms": 20,
+        "tail_ms": 60,
+        "bright_hz": 7837,
+        "harsh_pct": 6,
+        "vs_voice_db": -40.7
+      },
+      "pop / tick": {
+        "n": 28,
+        "rise_ms": 20,
+        "tail_ms": 80,
+        "bright_hz": 1350,
+        "harsh_pct": 4,
+        "vs_voice_db": -37.0
+      },
+      "swell (slow whoosh)": {
+        "n": 7,
+        "rise_ms": 200,
+        "tail_ms": 460,
+        "bright_hz": 665,
+        "harsh_pct": 2,
+        "vs_voice_db": -6.4
+      },
+      "hit / short whoosh": {
+        "n": 3,
+        "rise_ms": 20,
+        "tail_ms": 300,
+        "bright_hz": 1350,
+        "harsh_pct": 6,
+        "vs_voice_db": -32.4
+      }
+    },
+    "hook_0_4s": "If monkeys have one banana, banana rare,"
+  },
+  {
+    "slug": "short-primate-4",
+    "channel": "Primate Economics",
+    "prefix": "primate",
+    "role": "popular",
+    "views": 1300000,
+    "title": "Monkey explain Inflation #finance #animation",
+    "url": "https://www.youtube.com/shorts/sQCillGdKk8",
+    "dur": 46.2,
+    "aspect": "9:16",
+    "top_bg": "#ffffff(60%)",
+    "cuts_per_min": 20.8,
+    "median_shot_s": 2.4,
+    "p10_s": 1.5,
+    "p90_s": 5.17,
+    "first_cut_s": 3.8,
+    "thirds": [
+      3,
+      6,
+      7
+    ],
+    "still_pct": 44.0,
+    "wpm": 164.0,
+    "lufs": -24.41,
+    "true_peak": -5.29,
+    "mid_side_db": 64.2,
+    "sfx_per_min": 92.2,
+    "sfx_types": {
+      "pop / tick": {
+        "n": 41,
+        "rise_ms": 20,
+        "tail_ms": 20,
+        "bright_hz": 1404,
+        "harsh_pct": 0,
+        "vs_voice_db": -55.3
+      },
+      "sparkle / hiss": {
+        "n": 29,
+        "rise_ms": 0,
+        "tail_ms": 20,
+        "bright_hz": 7979,
+        "harsh_pct": 9,
+        "vs_voice_db": -76.1
+      },
+      "swell (slow whoosh)": {
+        "n": 1,
+        "rise_ms": 160,
+        "tail_ms": 40,
+        "bright_hz": 2805,
+        "harsh_pct": 98,
+        "vs_voice_db": -57.4
+      }
+    },
+    "hook_0_4s": "Monetary inflation. If banana demand is"
+  },
+  {
+    "slug": "short-primate-5",
+    "channel": "Primate Economics",
+    "prefix": "primate",
+    "role": "popular",
+    "views": 904000,
+    "title": "Stocks explained with bananas #finance #investing",
+    "url": "https://www.youtube.com/shorts/tHgo3J-4iJA",
+    "dur": 50.2,
+    "aspect": "9:16",
+    "top_bg": "#ffffff(59%)",
+    "cuts_per_min": 23.9,
+    "median_shot_s": 2.05,
+    "p10_s": 1.0,
+    "p90_s": 4.03,
+    "first_cut_s": 1.7,
+    "thirds": [
+      8,
+      5,
+      7
+    ],
+    "still_pct": 38.0,
+    "wpm": 132.0,
+    "lufs": -19.01,
+    "true_peak": -2.55,
+    "mid_side_db": 9.0,
+    "sfx_per_min": 82.5,
+    "sfx_types": {
+      "sparkle / hiss": {
+        "n": 54,
+        "rise_ms": 60,
+        "tail_ms": 60,
+        "bright_hz": 8186,
+        "harsh_pct": 1,
+        "vs_voice_db": -37.4
+      },
+      "pop / tick": {
+        "n": 10,
+        "rise_ms": 20,
+        "tail_ms": 60,
+        "bright_hz": 996,
+        "harsh_pct": 0,
+        "vs_voice_db": -42.4
+      },
+      "swell (slow whoosh)": {
+        "n": 3,
+        "rise_ms": 220,
+        "tail_ms": 40,
+        "bright_hz": 1295,
+        "harsh_pct": 1,
+        "vs_voice_db": -31.5
+      },
+      "hit / short whoosh": {
+        "n": 2,
+        "rise_ms": 50,
+        "tail_ms": 340,
+        "bright_hz": 2092,
+        "harsh_pct": 54,
+        "vs_voice_db": -21.8
+      }
+    },
+    "hook_0_4s": "Monkey want to start banana business but"
+  },
+  {
+    "slug": "short-hmw-1",
+    "channel": "How Money Works",
+    "prefix": "hmw",
+    "role": "latest",
+    "views": 97000,
+    "title": "Amazon Is Being Sued Over Donkey Meat",
+    "url": "https://www.youtube.com/shorts/oQBssOH06Hg",
+    "dur": 28.5,
+    "aspect": "9:16",
+    "top_bg": "#1e1e22(7%)",
+    "cuts_per_min": 23.2,
+    "median_shot_s": 2.72,
+    "p10_s": 2.08,
+    "p90_s": 4.28,
+    "first_cut_s": 2.6,
+    "thirds": [
+      3,
+      3,
+      5
+    ],
+    "still_pct": 0.0,
+    "wpm": 217.0,
+    "lufs": -18.21,
+    "true_peak": -3.41,
+    "mid_side_db": 27.7,
+    "sfx_per_min": 71.7,
+    "sfx_types": {
+      "pop / tick": {
+        "n": 17,
+        "rise_ms": 20,
+        "tail_ms": 40,
+        "bright_hz": 2017,
+        "harsh_pct": 1,
+        "vs_voice_db": -25.1
+      },
+      "sparkle / hiss": {
+        "n": 14,
+        "rise_ms": 30,
+        "tail_ms": 40,
+        "bright_hz": 4141,
+        "harsh_pct": 19,
+        "vs_voice_db": -24.9
+      },
+      "swell (slow whoosh)": {
+        "n": 3,
+        "rise_ms": 120,
+        "tail_ms": 60,
+        "bright_hz": 1111,
+        "harsh_pct": 1,
+        "vs_voice_db": -21.5
+      }
+    },
+    "hook_0_4s": "Amazon is being sued over donkey meat"
+  },
+  {
+    "slug": "short-hmw-2",
+    "channel": "How Money Works",
+    "prefix": "hmw",
+    "role": "latest",
+    "views": 113000,
+    "title": "How The Richest Chef in The World Made $45 Million By leaving Google - How Money Works #shorts",
+    "url": "https://www.youtube.com/shorts/HG2KQJExaYI",
+    "dur": 58.6,
+    "aspect": "9:16",
+    "top_bg": "#fbfbfb(7%)",
+    "cuts_per_min": 20.5,
+    "median_shot_s": 2.92,
+    "p10_s": 1.44,
+    "p90_s": 4.36,
+    "first_cut_s": 3.7,
+    "thirds": [
+      5,
+      7,
+      8
+    ],
+    "still_pct": 0.0,
+    "wpm": 197.0,
+    "lufs": -19.11,
+    "true_peak": -2.68,
+    "mid_side_db": 32.1,
+    "sfx_per_min": 74.7,
+    "sfx_types": {
+      "sparkle / hiss": {
+        "n": 40,
+        "rise_ms": 40,
+        "tail_ms": 0,
+        "bright_hz": 7496,
+        "harsh_pct": 2,
+        "vs_voice_db": -29.5
+      },
+      "pop / tick": {
+        "n": 24,
+        "rise_ms": 20,
+        "tail_ms": 40,
+        "bright_hz": 1818,
+        "harsh_pct": 4,
+        "vs_voice_db": -28.4
+      },
+      "hit / short whoosh": {
+        "n": 5,
+        "rise_ms": 20,
+        "tail_ms": 320,
+        "bright_hz": 3105,
+        "harsh_pct": 36,
+        "vs_voice_db": -18.7
+      },
+      "swell (slow whoosh)": {
+        "n": 4,
+        "rise_ms": 230,
+        "tail_ms": 350,
+        "bright_hz": 1008,
+        "harsh_pct": 24,
+        "vs_voice_db": -25.8
+      }
+    },
+    "hook_0_4s": "How did this man become a"
+  },
+  {
+    "slug": "short-hmw-3",
+    "channel": "How Money Works",
+    "prefix": "hmw",
+    "role": "popular",
+    "views": 2900000,
+    "title": "How This Man Used A Dumb Government Program to Make $3,000 In One Weekend - How Money Works #shorts",
+    "url": "https://www.youtube.com/shorts/yyJ4BbKSyUc",
+    "dur": 57.5,
+    "aspect": "9:16",
+    "top_bg": "#dee0d1(7%)",
+    "cuts_per_min": 18.8,
+    "median_shot_s": 2.9,
+    "p10_s": 0.2,
+    "p90_s": 9.15,
+    "first_cut_s": 2.9,
+    "thirds": [
+      9,
+      6,
+      3
+    ],
+    "still_pct": 0.0,
+    "wpm": 192.0,
+    "lufs": -18.62,
+    "true_peak": -3.0,
+    "mid_side_db": 25.2,
+    "sfx_per_min": 33.4,
+    "sfx_types": {
+      "pop / tick": {
+        "n": 25,
+        "rise_ms": 40,
+        "tail_ms": 40,
+        "bright_hz": 675,
+        "harsh_pct": 0,
+        "vs_voice_db": -17.7
+      },
+      "swell (slow whoosh)": {
+        "n": 5,
+        "rise_ms": 220,
+        "tail_ms": 160,
+        "bright_hz": 527,
+        "harsh_pct": 0,
+        "vs_voice_db": -17.8
+      },
+      "hit / short whoosh": {
+        "n": 2,
+        "rise_ms": 70,
+        "tail_ms": 190,
+        "bright_hz": 468,
+        "harsh_pct": 1,
+        "vs_voice_db": -18.4
+      }
+    },
+    "hook_0_4s": "A Houston resident just made $3,000 by"
+  },
+  {
+    "slug": "short-hmw-4",
+    "channel": "How Money Works",
+    "prefix": "hmw",
+    "role": "popular",
+    "views": 2300000,
+    "title": "The Richest 9-5 Employee Ever is Kind of A Weirdo - How Money Works #shorts",
+    "url": "https://www.youtube.com/shorts/1mDNMCkOxnA",
+    "dur": 59.8,
+    "aspect": "9:16",
+    "top_bg": "#30303b(8%)",
+    "cuts_per_min": 21.1,
+    "median_shot_s": 2.47,
+    "p10_s": 0.53,
+    "p90_s": 9.9,
+    "first_cut_s": 2.9,
+    "thirds": [
+      10,
+      7,
+      4
+    ],
+    "still_pct": 0.0,
+    "wpm": 182.0,
+    "lufs": -18.09,
+    "true_peak": -3.03,
+    "mid_side_db": 33.2,
+    "sfx_per_min": 68.2,
+    "sfx_types": {
+      "pop / tick": {
+        "n": 53,
+        "rise_ms": 20,
+        "tail_ms": 20,
+        "bright_hz": 939,
+        "harsh_pct": 1,
+        "vs_voice_db": -28.0
+      },
+      "swell (slow whoosh)": {
+        "n": 12,
+        "rise_ms": 170,
+        "tail_ms": 30,
+        "bright_hz": 1617,
+        "harsh_pct": 8,
+        "vs_voice_db": -22.8
+      },
+      "hit / short whoosh": {
+        "n": 3,
+        "rise_ms": 80,
+        "tail_ms": 420,
+        "bright_hz": 2354,
+        "harsh_pct": 10,
+        "vs_voice_db": -29.3
+      }
+    },
+    "hook_0_4s": "steve bomber currently worth over 90"
+  },
+  {
+    "slug": "short-hmw-5",
+    "channel": "How Money Works",
+    "prefix": "hmw",
+    "role": "popular",
+    "views": 1900000,
+    "title": "Why Walmart Truckers Are Earning More Than Goldman Sachs Analysts - How Money Works #Shorts",
+    "url": "https://www.youtube.com/shorts/ay1qLKAp2EI",
+    "dur": 51.6,
+    "aspect": "9:16",
+    "top_bg": "#5f6264(6%)",
+    "cuts_per_min": 19.8,
+    "median_shot_s": 2.67,
+    "p10_s": 0.87,
+    "p90_s": 8.04,
+    "first_cut_s": 2.0,
+    "thirds": [
+      5,
+      5,
+      7
+    ],
+    "still_pct": 0.0,
+    "wpm": 197.0,
+    "lufs": -17.71,
+    "true_peak": -3.08,
+    "mid_side_db": 32.2,
+    "sfx_per_min": 43.0,
+    "sfx_types": {
+      "pop / tick": {
+        "n": 33,
+        "rise_ms": 20,
+        "tail_ms": 20,
+        "bright_hz": 383,
+        "harsh_pct": 0,
+        "vs_voice_db": -24.3
+      },
+      "swell (slow whoosh)": {
+        "n": 2,
+        "rise_ms": 410,
+        "tail_ms": 1830,
+        "bright_hz": 762,
+        "harsh_pct": 0,
+        "vs_voice_db": -22.7
+      },
+      "hit / short whoosh": {
+        "n": 2,
+        "rise_ms": 40,
+        "tail_ms": 350,
+        "bright_hz": 666,
+        "harsh_pct": 0,
+        "vs_voice_db": -24.0
+      }
+    },
+    "hook_0_4s": "Walmart truck drivers are now making the"
+  },
+  {
+    "slug": "short-tscs-1",
+    "channel": "TSCS",
+    "prefix": "tscs",
+    "role": "latest",
+    "views": 1200,
+    "title": "Jensen Huang 140 times: \"I do not recall.\" 🤐",
+    "url": "https://www.youtube.com/shorts/avlZg-5LUMk",
+    "dur": 80.6,
+    "aspect": "9:16",
+    "top_bg": "#6a3841(8%)",
+    "cuts_per_min": 0.7,
+    "median_shot_s": 75.51,
+    "p10_s": 5.13,
+    "p90_s": 75.51,
+    "first_cut_s": 5.1,
+    "thirds": [
+      1,
+      0,
+      0
+    ],
+    "still_pct": 0.0,
+    "wpm": 163.0,
+    "lufs": -13.34,
+    "true_peak": 1.37,
+    "mid_side_db": 18.7,
+    "sfx_per_min": 6.0,
+    "sfx_types": {
+      "pop / tick": {
+        "n": 3,
+        "rise_ms": 60,
+        "tail_ms": 120,
+        "bright_hz": 297,
+        "harsh_pct": 2,
+        "vs_voice_db": -11.4
+      },
+      "hit / short whoosh": {
+        "n": 2,
+        "rise_ms": 80,
+        "tail_ms": 570,
+        "bright_hz": 269,
+        "harsh_pct": 0,
+        "vs_voice_db": -7.9
+      },
+      "swell (slow whoosh)": {
+        "n": 2,
+        "rise_ms": 360,
+        "tail_ms": 310,
+        "bright_hz": 146,
+        "harsh_pct": 0,
+        "vs_voice_db": -10.6
+      },
+      "sparkle / hiss": {
+        "n": 1,
+        "rise_ms": 20,
+        "tail_ms": 0,
+        "bright_hz": 6530,
+        "harsh_pct": 2,
+        "vs_voice_db": -8.5
+      }
+    },
+    "hook_0_4s": "Jensen Hang told Congress I do not"
+  },
+  {
+    "slug": "short-tscs-2",
+    "channel": "TSCS",
+    "prefix": "tscs",
+    "role": "latest",
+    "views": 1400,
+    "title": "Someone FAKED a Supertanker...",
+    "url": "https://www.youtube.com/shorts/V2Ek2gTGqh0",
+    "dur": 48.3,
+    "aspect": "9:16",
+    "top_bg": "#fefffe(10%)",
+    "cuts_per_min": 0.0,
+    "median_shot_s": 48.28,
+    "p10_s": 48.28,
+    "p90_s": 48.28,
+    "first_cut_s": null,
+    "thirds": [
+      0,
+      0,
+      0
+    ],
+    "still_pct": 0.0,
+    "wpm": 191.0,
+    "lufs": -11.22,
+    "true_peak": 0.73,
+    "mid_side_db": 22.0,
+    "sfx_per_min": 21.1,
+    "sfx_types": {
+      "pop / tick": {
+        "n": 9,
+        "rise_ms": 20,
+        "tail_ms": 60,
+        "bright_hz": 341,
+        "harsh_pct": 0,
+        "vs_voice_db": -15.5
+      },
+      "swell (slow whoosh)": {
+        "n": 6,
+        "rise_ms": 170,
+        "tail_ms": 140,
+        "bright_hz": 92,
+        "harsh_pct": 0,
+        "vs_voice_db": -12.8
+      },
+      "hit / short whoosh": {
+        "n": 1,
+        "rise_ms": 100,
+        "tail_ms": 460,
+        "bright_hz": 87,
+        "harsh_pct": 0,
+        "vs_voice_db": -10.0
+      },
+      "sparkle / hiss": {
+        "n": 1,
+        "rise_ms": 0,
+        "tail_ms": 20,
+        "bright_hz": 5786,
+        "harsh_pct": 2,
+        "vs_voice_db": -21.5
+      }
+    },
+    "hook_0_4s": "fully loaded super tanker called"
+  },
+  {
+    "slug": "short-tscs-3",
+    "channel": "TSCS",
+    "prefix": "tscs",
+    "role": "popular",
+    "views": 34000,
+    "title": "Indonesia Is Cooked😳...",
+    "url": "https://www.youtube.com/shorts/XcK6frDXk50",
+    "dur": 52.5,
+    "aspect": "9:16",
+    "top_bg": "#ffffff(26%)",
+    "cuts_per_min": 3.4,
+    "median_shot_s": 52.37,
+    "p10_s": 0.07,
+    "p90_s": 52.37,
+    "first_cut_s": 0.0,
+    "thirds": [
+      3,
+      0,
+      0
+    ],
+    "still_pct": 0.0,
+    "wpm": 166.0,
+    "lufs": -13.59,
+    "true_peak": 0.41,
+    "mid_side_db": 21.2,
+    "sfx_per_min": 37.7,
+    "sfx_types": {
+      "pop / tick": {
+        "n": 17,
+        "rise_ms": 20,
+        "tail_ms": 40,
+        "bright_hz": 449,
+        "harsh_pct": 1,
+        "vs_voice_db": -18.6
+      },
+      "sparkle / hiss": {
+        "n": 7,
+        "rise_ms": 20,
+        "tail_ms": 20,
+        "bright_hz": 5922,
+        "harsh_pct": 3,
+        "vs_voice_db": -19.2
+      },
+      "hit / short whoosh": {
+        "n": 6,
+        "rise_ms": 40,
+        "tail_ms": 880,
+        "bright_hz": 262,
+        "harsh_pct": 1,
+        "vs_voice_db": -17.4
+      },
+      "swell (slow whoosh)": {
+        "n": 3,
+        "rise_ms": 140,
+        "tail_ms": 80,
+        "bright_hz": 174,
+        "harsh_pct": 1,
+        "vs_voice_db": -19.0
+      }
+    },
+    "hook_0_4s": "Indonesia is cooked. [music] Foreigners"
+  },
+  {
+    "slug": "short-tscs-4",
+    "channel": "TSCS",
+    "prefix": "tscs",
+    "role": "popular",
+    "views": 5300,
+    "title": "Someone DUMPED $10 Trillion of Gold...",
+    "url": "https://www.youtube.com/shorts/KA0g4Z2mXbI",
+    "dur": 60.7,
+    "aspect": "9:16",
+    "top_bg": "#ffffff(26%)",
+    "cuts_per_min": 0.0,
+    "median_shot_s": 60.7,
+    "p10_s": 60.7,
+    "p90_s": 60.7,
+    "first_cut_s": null,
+    "thirds": [
+      0,
+      0,
+      0
+    ],
+    "still_pct": 0.0,
+    "wpm": 177.0,
+    "lufs": -16.5,
+    "true_peak": -0.01,
+    "mid_side_db": 18.3,
+    "sfx_per_min": 34.6,
+    "sfx_types": {
+      "pop / tick": {
+        "n": 14,
+        "rise_ms": 10,
+        "tail_ms": 20,
+        "bright_hz": 380,
+        "harsh_pct": 1,
+        "vs_voice_db": -11.8
+      },
+      "hit / short whoosh": {
+        "n": 11,
+        "rise_ms": 20,
+        "tail_ms": 1800,
+        "bright_hz": 170,
+        "harsh_pct": 0,
+        "vs_voice_db": -10.3
+      },
+      "swell (slow whoosh)": {
+        "n": 9,
+        "rise_ms": 280,
+        "tail_ms": 360,
+        "bright_hz": 227,
+        "harsh_pct": 0,
+        "vs_voice_db": -9.9
+      },
+      "sparkle / hiss": {
+        "n": 1,
+        "rise_ms": 20,
+        "tail_ms": 80,
+        "bright_hz": 4092,
+        "harsh_pct": 0,
+        "vs_voice_db": -20.5
+      }
+    },
+    "hook_0_4s": "In just nine months, about $10 trillion"
+  },
+  {
+    "slug": "short-tscs-5",
+    "channel": "TSCS",
+    "prefix": "tscs",
+    "role": "popular",
+    "views": 4500,
+    "title": "India Owns the Most Gold on Earth😳",
+    "url": "https://www.youtube.com/shorts/hRycWnZoeTM",
+    "dur": 57.8,
+    "aspect": "9:16",
+    "top_bg": "#fcfcfc(17%)",
+    "cuts_per_min": 0.0,
+    "median_shot_s": 57.84,
+    "p10_s": 57.84,
+    "p90_s": 57.84,
+    "first_cut_s": null,
+    "thirds": [
+      0,
+      0,
+      0
+    ],
+    "still_pct": 0.0,
+    "wpm": 158.0,
+    "lufs": -20.62,
+    "true_peak": 0.16,
+    "mid_side_db": 28.9,
+    "sfx_per_min": 48.8,
+    "sfx_types": {
+      "pop / tick": {
+        "n": 33,
+        "rise_ms": 20,
+        "tail_ms": 20,
+        "bright_hz": 803,
+        "harsh_pct": 2,
+        "vs_voice_db": -22.4
+      },
+      "sparkle / hiss": {
+        "n": 7,
+        "rise_ms": 0,
+        "tail_ms": 20,
+        "bright_hz": 7500,
+        "harsh_pct": 1,
+        "vs_voice_db": -15.9
+      },
+      "swell (slow whoosh)": {
+        "n": 5,
+        "rise_ms": 160,
+        "tail_ms": 100,
+        "bright_hz": 451,
+        "harsh_pct": 3,
+        "vs_voice_db": -21.1
+      },
+      "hit / short whoosh": {
+        "n": 2,
+        "rise_ms": 80,
+        "tail_ms": 240,
+        "bright_hz": 1436,
+        "harsh_pct": 20,
+        "vs_voice_db": -18.0
+      }
+    },
+    "hook_0_4s": "Indian families own more gold than"
+  },
+  {
+    "slug": "short-coldf-1",
+    "channel": "ColdFusion",
+    "prefix": "coldf",
+    "role": "latest",
+    "views": 39000,
+    "title": "Microsoft’s $1 Billion Phone Disaster",
+    "url": "https://www.youtube.com/shorts/rgsa_-u8miE",
+    "dur": 147.1,
+    "aspect": "9:16",
+    "top_bg": "#000000(8%)",
+    "cuts_per_min": 35.1,
+    "median_shot_s": 0.77,
+    "p10_s": 0.1,
+    "p90_s": 5.5,
+    "first_cut_s": 3.4,
+    "thirds": [
+      49,
+      11,
+      26
+    ],
+    "still_pct": 0.0,
+    "wpm": 166.0,
+    "lufs": -17.76,
+    "true_peak": -1.64,
+    "mid_side_db": 19.1,
+    "sfx_per_min": 18.4,
+    "sfx_types": {
+      "pop / tick": {
+        "n": 26,
+        "rise_ms": 20,
+        "tail_ms": 40,
+        "bright_hz": 1218,
+        "harsh_pct": 1,
+        "vs_voice_db": -36.1
+      },
+      "swell (slow whoosh)": {
+        "n": 8,
+        "rise_ms": 160,
+        "tail_ms": 160,
+        "bright_hz": 630,
+        "harsh_pct": 1,
+        "vs_voice_db": -20.0
+      },
+      "hit / short whoosh": {
+        "n": 8,
+        "rise_ms": 70,
+        "tail_ms": 260,
+        "bright_hz": 1014,
+        "harsh_pct": 4,
+        "vs_voice_db": -26.1
+      },
+      "sparkle / hiss": {
+        "n": 3,
+        "rise_ms": 60,
+        "tail_ms": 60,
+        "bright_hz": 4447,
+        "harsh_pct": 90,
+        "vs_voice_db": -49.0
+      }
+    },
+    "hook_0_4s": "Now we come to the biggest mobile phone"
+  },
+  {
+    "slug": "short-coldf-2",
+    "channel": "ColdFusion",
+    "prefix": "coldf",
+    "role": "latest",
+    "views": 52000,
+    "title": "How Selling A Smartphone For $4 Unsurprisingly Was a Scam",
+    "url": "https://www.youtube.com/shorts/7NrUaYGSZgU",
+    "dur": 145.8,
+    "aspect": "9:16",
+    "top_bg": "#fefefe(17%)",
+    "cuts_per_min": 17.7,
+    "median_shot_s": 2.43,
+    "p10_s": 0.17,
+    "p90_s": 7.37,
+    "first_cut_s": 6.3,
+    "thirds": [
+      17,
+      17,
+      9
+    ],
+    "still_pct": 0.0,
+    "wpm": 179.0,
+    "lufs": -17.01,
+    "true_peak": -1.45,
+    "mid_side_db": 29.5,
+    "sfx_per_min": 65.4,
+    "sfx_types": {
+      "pop / tick": {
+        "n": 124,
+        "rise_ms": 20,
+        "tail_ms": 40,
+        "bright_hz": 445,
+        "harsh_pct": 1,
+        "vs_voice_db": -21.8
+      },
+      "swell (slow whoosh)": {
+        "n": 23,
+        "rise_ms": 140,
+        "tail_ms": 40,
+        "bright_hz": 450,
+        "harsh_pct": 1,
+        "vs_voice_db": -21.8
+      },
+      "hit / short whoosh": {
+        "n": 11,
+        "rise_ms": 40,
+        "tail_ms": 260,
+        "bright_hz": 523,
+        "harsh_pct": 1,
+        "vs_voice_db": -21.2
+      },
+      "sparkle / hiss": {
+        "n": 1,
+        "rise_ms": 0,
+        "tail_ms": 0,
+        "bright_hz": 11209,
+        "harsh_pct": 2,
+        "vs_voice_db": -27.7
+      }
+    },
+    "hook_0_4s": "Imagine being able to sell a full"
+  },
+  {
+    "slug": "short-coldf-3",
+    "channel": "ColdFusion",
+    "prefix": "coldf",
+    "role": "popular",
+    "views": 95000,
+    "title": "Australia’s Banking System is Risky",
+    "url": "https://www.youtube.com/shorts/HwFT0SF_dZc",
+    "dur": 71.5,
+    "aspect": "9:16",
+    "top_bg": "#000000(17%)",
+    "cuts_per_min": 8.4,
+    "median_shot_s": 3.67,
+    "p10_s": 1.57,
+    "p90_s": 22.42,
+    "first_cut_s": 2.8,
+    "thirds": [
+      2,
+      5,
+      3
+    ],
+    "still_pct": 0.0,
+    "wpm": 159.0,
+    "lufs": null,
+    "true_peak": null,
+    "mid_side_db": null,
+    "sfx_per_min": null,
+    "sfx_types": {},
+    "hook_0_4s": "Australia turns into an absolute clown"
+  },
+  {
+    "slug": "short-coldf-4",
+    "channel": "ColdFusion",
+    "prefix": "coldf",
+    "role": "popular",
+    "views": 89000,
+    "title": "Music is being stolen by AI",
+    "url": "https://www.youtube.com/shorts/aGLsZCeblcs",
+    "dur": 74.7,
+    "aspect": "9:16",
+    "top_bg": "#000000(23%)",
+    "cuts_per_min": 3.2,
+    "median_shot_s": 14.72,
+    "p10_s": 2.83,
+    "p90_s": 31.13,
+    "first_cut_s": 17.8,
+    "thirds": [
+      2,
+      0,
+      2
+    ],
+    "still_pct": 20.0,
+    "wpm": 184.0,
+    "lufs": -16.71,
+    "true_peak": -3.57,
+    "mid_side_db": 8.0,
+    "sfx_per_min": 55.4,
+    "sfx_types": {
+      "sparkle / hiss": {
+        "n": 10,
+        "rise_ms": 0,
+        "tail_ms": 20,
+        "bright_hz": 6591,
+        "harsh_pct": 24,
+        "vs_voice_db": -74.5
+      }
+    },
+    "hook_0_4s": "One of the unintended consequences of AI"
+  },
+  {
+    "slug": "short-coldf-5",
+    "channel": "ColdFusion",
+    "prefix": "coldf",
+    "role": "popular",
+    "views": 50000,
+    "title": "statement",
+    "url": "https://www.youtube.com/shorts/DNpH1e_uqn8",
+    "dur": 62.0,
+    "aspect": "9:16",
+    "top_bg": "#000000(11%)",
+    "cuts_per_min": 0.0,
+    "median_shot_s": 61.98,
+    "p10_s": 61.98,
+    "p90_s": 61.98,
+    "first_cut_s": null,
+    "thirds": [
+      0,
+      0,
+      0
+    ],
+    "still_pct": 0.0,
+    "wpm": 173.0,
+    "lufs": -17.88,
+    "true_peak": -3.04,
+    "mid_side_db": 73.0,
+    "sfx_per_min": 44.5,
+    "sfx_types": {
+      "pop / tick": {
+        "n": 29,
+        "rise_ms": 0,
+        "tail_ms": 0,
+        "bright_hz": 1194,
+        "harsh_pct": 0,
+        "vs_voice_db": -63.3
+      },
+      "sparkle / hiss": {
+        "n": 17,
+        "rise_ms": 0,
+        "tail_ms": 0,
+        "bright_hz": 8819,
+        "harsh_pct": 8,
+        "vs_voice_db": -82.4
+      }
+    },
+    "hook_0_4s": "In July 2025, I published a video about"
+  }
+]

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ch2 — Why They Have To Hike (Inside the Fed's Rulebook)</title>
+<link rel="stylesheet" href="shared/cf_style.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- S1 (0.00 -> 20.50s): Live Scrolled Federal Reserve Act Section 2A + Highlighter -->
+  <div class="scene" id="s1">
+    <div class="doc-viewport" id="s1-doc-vp" style="height: 440px;">
+      <div class="doc-bar">
+        <span>FEDERAL RESERVE ACT · 12 U.S.C. § 225a</span>
+        <span class="doc-bar-pill">OFFICIAL STATUTE · DUAL MANDATE</span>
+      </div>
+      <div class="doc-scroll-body" id="s1-scroll">
+        <div class="doc-section">
+          <div class="doc-h2">Title 12 — Banks and Banking · Chapter 3 — Federal Reserve System</div>
+          <p class="doc-p doc-p-muted">An Act to provide for the establishment of Federal reserve banks, to furnish an elastic currency, to afford means of rediscounting commercial paper, and to establish a more effective supervision of banking in the United States.</p>
+        </div>
+        <div class="doc-section">
+          <div class="doc-h2">Section 2A. Monetary Policy Objectives</div>
+          <p class="doc-p">The Board of Governors of the Federal Reserve System and the Federal Open Market Committee shall maintain long run growth of the monetary and credit aggregates commensurate with the economy's long run potential to increase production, so as to promote effectively the goals of
+            <span class="hl-wrap"><span class="hl-bar hl-cyan" id="s1-hl1"></span><span class="hl-txt"><strong>maximum employment</strong></span></span>,
+            <span class="hl-wrap"><span class="hl-bar hl-lime" id="s1-hl2"></span><span class="hl-txt"><strong>stable prices</strong></span></span>,
+            and moderate long-term interest rates.
+          </p>
+          <p class="doc-p doc-p-muted">FOMC Statement on Longer-Run Goals: The Committee judges that inflation at the rate of 2 percent, as measured by the annual change in the price index for personal consumption expenditures, is most consistent over the longer run with the Federal Reserve's statutory mandate.</p>
+        </div>
+      </div>
+    </div>
+    <svg class="layer" id="s1-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S2 (20.50 -> 43.35s): Real CPI Drop 8.98% -> 2.65% -> Champagne -> U-Turn! -->
+  <div class="scene" id="s2">
+    <svg class="layer" id="s2-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S3 (43.35 -> 59.25s): Dual Inflation U-Turn — CPI 3.72% + Core PCE 4 Straight Climbs to 3.26% -->
+  <div class="scene" id="s3">
+    <svg class="layer" id="s3-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S4 (59.25 -> 68.60s): The Ghost Inside the Fed — 1970s Inflation -->
+  <div class="scene" id="s4">
+    <svg class="layer" id="s4-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S5 (68.60 -> 94.00s): Real FRED 1970s Volcker Shock Chart (Arthur Burns -> 19.1% Volcker!) -->
+  <div class="scene" id="s5">
+    <svg class="layer" id="s5-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S6 (94.00 -> 112.25s): FOMC Jargon Receipt + Plain-English Translation + Bond Vigilante -->
+  <div class="scene" id="s6">
+    <div class="doc-viewport" id="s6-doc-vp" style="top: 46px; height: 320px;">
+      <div class="doc-bar">
+        <span>FOMC MONETARY POLICY STATEMENT · DEC 9, 2026</span>
+        <span class="doc-bar-pill">FEDERALRESERVE.GOV</span>
+      </div>
+      <div class="doc-scroll-body" id="s6-scroll" style="padding-top: 18px;">
+        <div class="doc-section">
+          <div class="doc-h2">Federal Reserve Issues FOMC Statement</div>
+          <p class="doc-p">"In support of its goals, the Committee decided to raise the target range for the federal funds rate to 4 to 4-1/4 percent and maintain a
+            <span class="hl-wrap"><span class="hl-bar hl-cyan" id="s6-hl1"></span><span class="hl-txt"><strong>sufficiently restrictive stance</strong></span></span>
+            of monetary policy to
+            <span class="hl-wrap"><span class="hl-bar hl-pink" id="s6-hl2"></span><span class="hl-txt"><strong>anchor long-run inflation expectations</strong></span></span>
+            firmly at 2 percent."</p>
+        </div>
+      </div>
+    </div>
+    <svg class="layer" id="s6-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S7 (112.25 -> 119.50s): Deadpan Host Bridge — Press Conference vs Whiteboard Reality -->
+  <div class="scene" id="s7">
+    <svg class="layer" id="s7-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+</div>
+
+<script src="shared/fred_compact.js"></script>
+<script src="shared/cf_kit.js"></script>
+<script>
+(function () {
+  "use strict";
+  const {
+    clamp, lerp, seg, eo, springPop, dropBounce, shakeXY,
+    el, txt, createLivingHost, buildFedBuilding, buildTreasuryBond,
+    buildHighlighterPen, createFredChart, registerPageContract
+  } = window.CF;
+  const FD = window.FRED_DATA;
+
+  const SCENES = [
+    ["s1", 0.00, 20.50],
+    ["s2", 20.50, 43.35],
+    ["s3", 43.35, 59.25],
+    ["s4", 59.25, 68.60],
+    ["s5", 68.60, 94.00],
+    ["s6", 94.00, 112.25],
+    ["s7", 112.25, 119.50]
+  ];
+  const sceneEls = Object.fromEntries(SCENES.map(([id]) => [id, document.getElementById(id)]));
+
+  /* =========================================================================
+     SCENE 1 (0.00 -> 20.50s): SECTION 2A RULEBOOK + HIGHLIGHTER + PLAIN ENGLISH
+     ========================================================================= */
+  const s1Scroll = document.getElementById("s1-scroll");
+  const s1Hl1 = document.getElementById("s1-hl1");
+  const s1Hl2 = document.getElementById("s1-hl2");
+  const s1Svg = document.getElementById("s1-svg");
+
+  const s1Pen = buildHighlighterPen("s1-pen");
+  s1Svg.appendChild(s1Pen.g);
+
+  // Plain English cards beneath the document viewport (y = 560..920)
+  const s1PlainTitle = txt("In Plain English — The Dual Mandate:", {
+    x: 680, y: 585, "text-anchor": "middle", "font-size": 36, "font-weight": 800, fill: "#0d0d0d", class: "ui", opacity: 0, "data-qc": "1"
+  }, s1Svg);
+
+  const s1Pill1 = el("g", { transform: "translate(450, 745) scale(0)" }, s1Svg);
+  el("rect", { x: -245, y: -96, width: 490, height: 192, rx: 18, fill: "#ecfeff", stroke: "#0d0d0d", "stroke-width": 6 }, s1Pill1);
+  txt("JOB #1", { x: 0, y: -38, "text-anchor": "middle", "font-size": 22, "font-weight": 800, fill: "#0e7490", class: "ui", "data-qc": "1" }, s1Pill1);
+  txt("Keep Unemployment Low", { x: 0, y: 24, "text-anchor": "middle", "font-size": 32, fill: "#0d0d0d", class: "hand", "data-qc": "1" }, s1Pill1);
+
+  const s1Pill2 = el("g", { transform: "translate(1010, 745) scale(0)" }, s1Svg);
+  el("rect", { x: -245, y: -96, width: 490, height: 192, rx: 18, fill: "#f7fee7", stroke: "#0d0d0d", "stroke-width": 6 }, s1Pill2);
+  txt("JOB #2", { x: 0, y: -38, "text-anchor": "middle", "font-size": 22, "font-weight": 800, fill: "#4d7c0f", class: "ui", "data-qc": "1" }, s1Pill2);
+  txt("Keep Inflation ≈ 2.0%", { x: 0, y: 24, "text-anchor": "middle", "font-size": 34, fill: "#0d0d0d", class: "hand", "data-qc": "1" }, s1Pill2);
+
+  const s1HostG = el("g", { transform: "translate(1585, 720)" }, s1Svg);
+  const s1Host = createLivingHost(s1HostG, { pointer: "left", scale: 0.78 });
+
+  function renderS1(t) {
+    // Scroll down to Section 2A smoothly between 2.2s and 6.2s
+    const scrollY = lerp(0, -148, eo(seg(t, 2.2, 6.2)));
+    s1Scroll.style.transform = `translate3d(0, ${scrollY.toFixed(1)}px, 0)`;
+
+    const h1 = eo(seg(t, 10.6, 12.2));
+    const h2 = eo(seg(t, 13.0, 14.4));
+    s1Hl1.style.width = `${(h1 * 100).toFixed(1)}%`;
+    s1Hl2.style.width = `${(h2 * 100).toFixed(1)}%`;
+
+    // Animated highlighter pen gliding right along the live highlighter bar edge
+    if (t >= 10.5 && t <= 12.35) {
+      const r = s1Hl1.getBoundingClientRect();
+      s1Pen.g.setAttribute("opacity", "1");
+      s1Pen.nib.setAttribute("fill", "#34e8f5");
+      s1Pen.g.setAttribute("transform", `translate(${r.right.toFixed(1)}, ${(r.top + r.height * 0.65).toFixed(1)})`);
+    } else if (t >= 12.9 && t <= 14.6) {
+      const r = s1Hl2.getBoundingClientRect();
+      s1Pen.g.setAttribute("opacity", "1");
+      s1Pen.nib.setAttribute("fill", "#e2ff32");
+      s1Pen.g.setAttribute("transform", `translate(${r.right.toFixed(1)}, ${(r.top + r.height * 0.65).toFixed(1)})`);
+    } else {
+      s1Pen.g.setAttribute("opacity", "0");
+    }
+
+    s1PlainTitle.setAttribute("opacity", eo(seg(t, 15.8, 16.4)).toFixed(2));
+    s1Pill1.setAttribute("transform", `translate(450, 745) scale(${springPop(t, 16.3, 0.40).toFixed(3)})`);
+    s1Pill2.setAttribute("transform", `translate(1010, 745) scale(${springPop(t, 18.0, 0.40).toFixed(3)})`);
+    s1Host.update(t, { expr: t > 16 ? "smile" : "neutral", headTilt: t > 10.5 ? -5 : 2, armAngle: Math.sin(t * 3.8) * 6, gazeX: -8, gazeY: -6 });
+  }
+
+  /* =========================================================================
+     SCENE 2 (20.50 -> 43.35s): REAL CPI 8.98% -> 2.65% -> CHAMPAGNE -> U-TURN!
+     ========================================================================= */
+  const s2Svg = document.getElementById("s2-svg");
+  const s2ShakeG = el("g", {}, s2Svg);
+
+  const s2Chart = createFredChart(s2ShakeG, {
+    x: 165, y: 215, w: 1210, h: 650,
+    title: "U.S. Headline Inflation (CPI Year-over-Year)",
+    subtitle: "Consumer Price Index for All Urban Consumers (CPIAUCSL, YoY %)",
+    source: "Source: U.S. Bureau of Labor Statistics / FRED (CPIAUCSL)",
+    series: [{ data: FD.cpi_yoy, color: "#1d6fb8", strokeWidth: 8, dotColor: "#dc1e22" }],
+    yMin: 0, yMax: 10.0,
+    yTicks: [0, 2, 4, 6, 8, 10],
+    xLabels: [
+      { idxFrac: 0.00, text: "2021" }, { idxFrac: 0.20, text: "2022" }, { idxFrac: 0.40, text: "2023" },
+      { idxFrac: 0.60, text: "2024" }, { idxFrac: 0.80, text: "2025" }, { idxFrac: 0.99, text: "Sep '26" }
+    ],
+    refLines: [{ val: 2.0, color: "#48a54e", label: "2.0% FED TARGET", dash: "12 10", labelBelow: true }]
+  });
+
+  const s2PeakTag = el("g", { opacity: 0 }, s2ShakeG);
+  txt("8.98% Peak (Jun 2022)", { x: 540, y: s2Chart.mapY(8.98) - 24, "text-anchor": "middle", "font-size": 28, fill: "#dc1e22", class: "hand", "data-qc": "1" }, s2PeakTag);
+
+  const s2LowTag = el("g", { transform: `translate(1180, ${s2Chart.mapY(2.65) - 65}) scale(0)` }, s2ShakeG);
+  el("rect", { x: -135, y: -32, width: 270, height: 64, rx: 12, fill: "#dcfce7", stroke: "#15803d", "stroke-width": 4.5 }, s2LowTag);
+  txt("2.65% (Dec 2025)", { x: 0, y: 9, "text-anchor": "middle", "font-size": 25, "font-weight": 800, fill: "#15803d", class: "ui", "data-qc": "1" }, s2LowTag);
+
+  // Champagne celebration badge + bubbles at 35.5s
+  const s2ChampG = el("g", { transform: "translate(1640, 310) scale(0)" }, s2ShakeG);
+  el("rect", { x: -185, y: -86, width: 370, height: 172, rx: 18, fill: "#fefce8", stroke: "#0d0d0d", "stroke-width": 6 }, s2ChampG);
+  txt("POP CHAMPAGNE!", { x: 0, y: -22, "text-anchor": "middle", "font-size": 28, "font-weight": 800, fill: "#a16207", class: "ui", "data-qc": "1" }, s2ChampG);
+  txt("Fed cut to 3.63%", { x: 0, y: 34, "text-anchor": "middle", "font-size": 32, fill: "#15803d", class: "hand", "data-qc": "1" }, s2ChampG);
+
+  // Shock U-turn red badge at 41.0s
+  const s2UTurnG = el("g", { transform: "translate(1640, 310) scale(0)" }, s2ShakeG);
+  el("rect", { x: -185, y: -86, width: 370, height: 172, rx: 18, fill: "#fef2f2", stroke: "#dc1e22", "stroke-width": 7 }, s2UTurnG);
+  txt("DIDN'T STAY DEAD!", { x: 0, y: -18, "text-anchor": "middle", "font-size": 28, "font-weight": 800, fill: "#dc1e22", class: "ui", "data-qc": "1" }, s2UTurnG);
+  txt("U-TURN -> 3.72%!", { x: 0, y: 38, "text-anchor": "middle", "font-size": 34, fill: "#dc1e22", class: "hand", "data-qc": "1" }, s2UTurnG);
+
+  const s2HostG = el("g", { transform: "translate(1640, 725)" }, s2ShakeG);
+  const s2Host = createLivingHost(s2HostG, { pointer: "left", scale: 0.78 });
+
+  function renderS2(t) {
+    const [sx, sy] = shakeXY(t, 41.1, 13, 9);
+    s2ShakeG.setAttribute("transform", `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
+
+    // 25.0 -> 34.0 draws from 2021 through Dec 2025 (index ~59/67 = 0.87); 41.0 -> 42.9 draws the 2026 U-turn!
+    const p1 = eo(seg(t, 24.8, 34.0)) * 0.86;
+    const p2 = eo(seg(t, 41.0, 42.8)) * 0.14;
+    s2Chart.update([p1 + p2], t, { refProgs: [eo(seg(t, 23.0, 24.8))] });
+
+    s2PeakTag.setAttribute("opacity", eo(seg(t, 27.6, 28.4)).toFixed(2));
+    s2LowTag.setAttribute("transform", `translate(1150, ${(s2Chart.mapY(2.65) - 70).toFixed(1)}) scale(${springPop(t, 32.8, 0.40).toFixed(3)})`);
+
+    const shock = t >= 41.0;
+    s2ChampG.setAttribute("transform", `translate(1640, 310) scale(${shock ? 0 : springPop(t, 35.0, 0.42).toFixed(3)})`);
+    s2UTurnG.setAttribute("transform", `translate(1640, 310) scale(${shock ? springPop(t, 41.05, 0.36).toFixed(3) : 0})`);
+    s2Host.update(t, { expr: shock ? "shock" : (t > 35.0 ? "smile" : "neutral"), headTilt: shock ? -8 : 3, armAngle: shock ? -14 : Math.sin(t * 3.5) * 5, gazeX: -8, gazeY: -3 });
+  }
+
+  /* =========================================================================
+     SCENE 3 (43.35 -> 59.25s): DUAL INFLATION U-TURN (CPI 3.72% + CORE PCE 3.26%)
+     ========================================================================= */
+  const s3Svg = document.getElementById("s3-svg");
+  const s3Root = el("g", {}, s3Svg);
+
+  // Recent slice (2024-01 onwards) for crystal-clear zoom on the 2026 U-turn!
+  const cpiZoom = FD.cpi_yoy.filter(d => d[0] >= "2024-01-01");
+  const pceZoom = FD.core_pce_yoy.filter(d => d[0] >= "2024-01-01");
+
+  const s3Chart = createFredChart(s3Root, {
+    x: 165, y: 215, w: 1120, h: 650,
+    title: "Inflation Turned Straight Back Around (2024–2026)",
+    subtitle: "Headline CPI (Red: 3.72%) & Core PCE — Fed's Favourite Gauge (Blue: 3.26%)",
+    source: "Source: BLS & BEA / FRED (CPIAUCSL, PCEPILFE)",
+    series: [
+      { data: cpiZoom, color: "#dc1e22", strokeWidth: 8, dotColor: "#dc1e22" },
+      { data: pceZoom, color: "#1d6fb8", strokeWidth: 8, dotColor: "#1d6fb8" }
+    ],
+    yMin: 1.5, yMax: 4.2,
+    yTicks: [1.5, 2.0, 2.5, 3.0, 3.5, 4.0],
+    xLabels: [
+      { idxFrac: 0.00, text: "Jan '24" }, { idxFrac: 0.33, text: "Jan '25" },
+      { idxFrac: 0.67, text: "Jan '26" }, { idxFrac: 0.99, text: "Oct '26" }
+    ],
+    refLines: [{ val: 2.0, color: "#48a54e", label: "2.0% FED TARGET", dash: "14 10" }]
+  });
+
+  // Right-hand "4 STRAIGHT MONTHS UP!" staircase receipt card
+  const s3StairG = el("g", { transform: "translate(1590, 390) scale(0)" }, s3Root);
+  el("rect", { x: -240, y: -200, width: 480, height: 390, rx: 18, fill: "#eff6ff", stroke: "#0d0d0d", "stroke-width": 6 }, s3StairG);
+  txt("CORE PCE: 4 MONTHS UP", { x: 0, y: -142, "text-anchor": "middle", "font-size": 25, "font-weight": 800, fill: "#1d6fb8", class: "ui", "data-qc": "1" }, s3StairG);
+  const steps = [["Jul '26", "3.00%", 0], ["Aug '26", "3.05%", 1], ["Sep '26", "3.14%", 2], ["Oct '26", "3.26%", 3]];
+  const stepNodes = steps.map(([mo, val, idx]) => {
+    const g = el("g", { opacity: 0 }, s3StairG);
+    const y = -68 + idx * 62;
+    el("rect", { x: -195, y: y - 24, width: 390, height: 48, rx: 8, fill: idx === 3 ? "#dbeafe" : "#ffffff", stroke: idx === 3 ? "#1d6fb8" : "#cbd5e1", "stroke-width": idx === 3 ? 4 : 2 }, g);
+    txt(mo, { x: -168, y: y + 8, "font-size": 23, "font-weight": 700, fill: "#334155", class: "ui" }, g);
+    txt(val + " ↑", { x: 168, y: y + 9, "text-anchor": "end", "font-size": 26, "font-weight": 800, fill: idx === 3 ? "#dc1e22" : "#1d6fb8", class: "ui" }, g);
+    return g;
+  });
+
+  const s3HostG = el("g", { transform: "translate(1610, 810)" }, s3Root);
+  const s3Host = createLivingHost(s3HostG, { pointer: "left", scale: 0.72 });
+
+  function renderS3(t) {
+    const pCpi = eo(seg(t, 43.8, 48.8));
+    const pPce = eo(seg(t, 50.0, 56.5));
+    s3Chart.update([pCpi, pPce], t, { refProgs: [eo(seg(t, 43.5, 44.5))] });
+
+    const cPop = springPop(t, 50.5, 0.42);
+    s3StairG.setAttribute("transform", `translate(1590, 390) scale(${cPop.toFixed(3)})`);
+    stepNodes.forEach((n, idx) => {
+      n.setAttribute("opacity", eo(seg(t, 52.8 + idx * 0.85, 53.3 + idx * 0.85)).toFixed(2));
+    });
+    s3Host.update(t, { expr: t > 54.5 ? "frown" : "neutral", headTilt: -4, armAngle: Math.sin(t * 4) * 5, gazeX: -8, gazeY: -4 });
+  }
+
+  /* =========================================================================
+     SCENE 4 (59.25 -> 68.60s): THE GHOST INSIDE THE FED — THE 1970s
+     ========================================================================= */
+  const s4Svg = document.getElementById("s4-svg");
+  const s4Root = el("g", {}, s4Svg);
+
+  txt("The One Ghost That Terrifies Every Fed Chair...", {
+    x: 960, y: 120, "text-anchor": "middle", "font-size": 46, "font-weight": 800, fill: "#0d0d0d", class: "ui", "data-qc": "1"
+  }, s4Root);
+
+  // Trembling Fed Building left-center
+  const s4FedWrap = el("g", { transform: "translate(570, 585)" }, s4Root);
+  const s4Fed = buildFedBuilding(0, 0, 1.18);
+  s4FedWrap.appendChild(s4Fed.g);
+
+  // Floating Hand-Drawn Ghost labeled "THE 1970s" right-center
+  const s4Ghost = el("g", { transform: "translate(1320, 520)", opacity: 0 }, s4Root);
+  el("path", {
+    d: "M -135 160 L -135 -45 C -135 -175, 135 -175, 135 -45 L 135 160 Q 95 120 68 160 Q 34 120 0 160 Q -34 120 -68 160 Q -95 120 -135 160 Z",
+    fill: "#f8fafc", stroke: "#0d0d0d", "stroke-width": 8, "stroke-linejoin": "round"
+  }, s4Ghost);
+  el("ellipse", { cx: -44, cy: -52, rx: 18, ry: 26, fill: "#0d0d0d" }, s4Ghost);
+  el("ellipse", { cx: 44, cy: -52, rx: 18, ry: 26, fill: "#0d0d0d" }, s4Ghost);
+  el("ellipse", { cx: 0, cy: 14, rx: 24, ry: 32, fill: "#0d0d0d" }, s4Ghost);
+  txt("THE 1970s", { x: 0, y: 105, "text-anchor": "middle", "font-size": 38, fill: "#dc1e22", class: "hand", "data-qc": "1" }, s4Ghost);
+  txt("DOUBLE-PEAK INFLATION", { x: 0, y: 215, "text-anchor": "middle", "font-size": 24, "font-weight": 800, fill: "#64748b", class: "ui", "data-qc": "1" }, s4Ghost);
+
+  function renderS4(t) {
+    const tremble = t > 62.5 ? Math.sin(t * 42) * 5.5 : 0;
+    s4FedWrap.setAttribute("transform", `translate(${(570 + tremble).toFixed(1)}, 585)`);
+    s4Fed.pupL.setAttribute("cx", "-12");
+    s4Fed.pupR.setAttribute("cx", "32");
+    s4Fed.sweat.setAttribute("opacity", eo(seg(t, 62.5, 63.2)).toFixed(2));
+
+    const gOp = eo(seg(t, 63.0, 64.5));
+    const gX = lerp(1520, 1280, eo(seg(t, 63.0, 66.2)));
+    const gY = 520 + Math.sin(t * 3.5) * 20;
+    s4Ghost.setAttribute("opacity", gOp.toFixed(2));
+    s4Ghost.setAttribute("transform", `translate(${gX.toFixed(1)}, ${gY.toFixed(1)})`);
+  }
+
+  /* =========================================================================
+     SCENE 5 (68.60 -> 94.00s): REAL VOLCKER SHOCK FRED CHART (1970-1985)
+     ========================================================================= */
+  const s5Svg = document.getElementById("s5-svg");
+  const s5ShakeG = el("g", {}, s5Svg);
+
+  const s5Chart = createFredChart(s5ShakeG, {
+    x: 165, y: 215, w: 1200, h: 650,
+    title: "The 1970s Mistake That Haunts the Fed",
+    subtitle: "Effective Federal Funds Rate, 1970–1985 (FRED: FEDFUNDS)",
+    source: "Source: Board of Governors of the Federal Reserve System / FRED (FEDFUNDS)",
+    series: [{ data: FD.fedfunds_volcker, color: "#1d6fb8", strokeWidth: 8, dotColor: "#dc1e22" }],
+    yMin: 0, yMax: 26,
+    yTicks: [0, 5, 10, 15, 20, 25],
+    xLabels: [
+      { idxFrac: 0.00, text: "1970" }, { idxFrac: 0.25, text: "1974" }, { idxFrac: 0.44, text: "1977" },
+      { idxFrac: 0.72, text: "1981" }, { idxFrac: 0.99, text: "1985" }
+    ]
+  });
+
+  // Callout 1: Arthur Burns cuts early (~1976 dip)
+  const s5BurnsG = el("g", { transform: "translate(640, 740) scale(0)" }, s5ShakeG);
+  el("rect", { x: -205, y: -52, width: 410, height: 104, rx: 14, fill: "#fef3c7", stroke: "#0d0d0d", "stroke-width": 5 }, s5BurnsG);
+  txt("ARTHUR BURNS CUTS EARLY", { x: 0, y: -10, "text-anchor": "middle", "font-size": 24, "font-weight": 800, fill: "#92400e", class: "ui", "data-qc": "1" }, s5BurnsG);
+  txt("Declared victory too soon!", { x: 0, y: 30, "text-anchor": "middle", "font-size": 24, fill: "#0d0d0d", class: "hand" }, s5BurnsG);
+
+  // Callout 2: Paul Volcker 19.1% Spike — cleanly ABOVE peak so 19.1% summit is 100% unobstructed!
+  const s5VolckerY = s5Chart.mapY(23.5);
+  const s5VolckerG = el("g", { transform: `translate(1035, ${s5VolckerY.toFixed(1)}) scale(0)` }, s5ShakeG);
+  el("line", { x1: 0, y1: 54, x2: 0, y2: 102, stroke: "#dc1e22", "stroke-width": 6, "stroke-linecap": "round" }, s5VolckerG);
+  el("rect", { x: -215, y: -54, width: 430, height: 108, rx: 16, fill: "#dc1e22", stroke: "#0d0d0d", "stroke-width": 6 }, s5VolckerG);
+  txt("PAUL VOLCKER: 19.1%!", { x: 0, y: -8, "text-anchor": "middle", "font-size": 30, "font-weight": 800, fill: "#ffffff", class: "ui", "data-qc": "1" }, s5VolckerG);
+  txt("Brutal recession to kill inflation", { x: 0, y: 34, "text-anchor": "middle", "font-size": 22, fill: "#fef2f2", class: "ui" }, s5VolckerG);
+
+  // Bottom-right stamp at 89.4s
+  const s5NoSeq = el("g", { transform: "translate(1625, 360) scale(0)" }, s5ShakeG);
+  el("rect", { x: -205, y: -76, width: 410, height: 152, rx: 16, fill: "#ffffff", stroke: "#dc1e22", "stroke-width": 6 }, s5NoSeq);
+  txt("NO ONE WANTS TO BE", { x: 0, y: -18, "text-anchor": "middle", "font-size": 24, "font-weight": 800, fill: "#dc1e22", class: "ui", "data-qc": "1" }, s5NoSeq);
+  txt("ARTHUR BURNS 2.0", { x: 0, y: 36, "text-anchor": "middle", "font-size": 32, fill: "#0d0d0d", class: "hand", "data-qc": "1" }, s5NoSeq);
+
+  const s5FedWrap = el("g", { transform: "translate(1635, 760)" }, s5ShakeG);
+  const s5Fed = buildFedBuilding(0, 0, 0.85);
+  s5FedWrap.appendChild(s5Fed.g);
+
+  function renderS5(t) {
+    const [sx, sy] = shakeXY(t, 81.8, 15, 11);
+    s5ShakeG.setAttribute("transform", `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
+
+    // 69.0 -> 76.2 draws up to Arthur Burns' 1976 trough (~0.45); 77.2 -> 84.5 rockets to Volcker 19.1%!
+    const pA = eo(seg(t, 69.0, 75.5)) * 0.44;
+    const pB = eo(seg(t, 77.0, 84.5)) * 0.56;
+    s5Chart.update([pA + pB], t);
+
+    s5BurnsG.setAttribute("transform", `translate(640, 755) scale(${springPop(t, 71.2, 0.42).toFixed(3)})`);
+    s5VolckerG.setAttribute("transform", `translate(1035, ${s5VolckerY.toFixed(1)}) scale(${springPop(t, 81.6, 0.40).toFixed(3)})`);
+    s5NoSeq.setAttribute("transform", `translate(1625, 360) scale(${springPop(t, 89.4, 0.42).toFixed(3)})`);
+    s5Fed.sweat.setAttribute("opacity", "0.95");
+    s5FedWrap.setAttribute("transform", `translate(1635, ${(760 + Math.sin(t * 6) * 4).toFixed(1)})`);
+  }
+
+  /* =========================================================================
+     SCENE 6 (94.00 -> 112.25s): FOMC QUOTE + PLAIN ENGLISH + BOND VIGILANTE
+     ========================================================================= */
+  const s6Hl1 = document.getElementById("s6-hl1");
+  const s6Hl2 = document.getElementById("s6-hl2");
+  const s6Svg = document.getElementById("s6-svg");
+
+  const s6Pen = buildHighlighterPen("s6-pen");
+  s6Svg.appendChild(s6Pen.g);
+
+  const s6Arrow = el("path", { d: "M 960 390 L 960 475 M 932 448 L 960 482 L 988 448", fill: "none", stroke: "#0d0d0d", "stroke-width": 8, "stroke-linecap": "round", opacity: 0 }, s6Svg);
+  const s6PlainLbl = txt("IN PLAIN ENGLISH:", {
+    x: 960, y: 542, "text-anchor": "middle", "font-size": 40, "font-weight": 800, fill: "#dc1e22", class: "ui", opacity: 0, "data-qc": "1"
+  }, s6Svg);
+
+  // Skit Row: [Blink Now] -> [Winged Bond pushes 10Y > 5.1%] -> [8% Mortgages!]
+  const s6SkitG = el("g", { opacity: 0 }, s6Svg);
+
+  const s6Step1 = el("g", { transform: "translate(370, 760)" }, s6SkitG);
+  el("rect", { x: -200, y: -110, width: 400, height: 220, rx: 18, fill: "#f8fafc", stroke: "#0d0d0d", "stroke-width": 6 }, s6Step1);
+  txt("IF THE FED BLINKS", { x: 0, y: -26, "text-anchor": "middle", "font-size": 28, "font-weight": 800, fill: "#1e3a5f", class: "ui", "data-qc": "1" }, s6Step1);
+  txt("(Stops hiking early)", { x: 0, y: 30, "text-anchor": "middle", "font-size": 28, fill: "#475569", class: "hand" }, s6Step1);
+
+  el("path", { d: "M 590 760 L 685 760 M 662 738 L 690 760 L 662 782", fill: "none", stroke: "#0d0d0d", "stroke-width": 8, "stroke-linecap": "round" }, s6SkitG);
+
+  const s6BondWrap = el("g", { transform: "translate(960, 725)" }, s6SkitG);
+  const s6Bond = buildTreasuryBond(0, 0, 1.15, true, "10-YR BOND", "FLIRTING W/ 5.1%");
+  s6BondWrap.appendChild(s6Bond.g);
+  txt("10Y TREASURY > 5.1%", { x: 960, y: 890, "text-anchor": "middle", "font-size": 28, "font-weight": 800, fill: "#dc1e22", class: "ui", "data-qc": "1" }, s6SkitG);
+
+  el("path", { d: "M 1230 760 L 1325 760 M 1302 738 L 1330 760 L 1302 782", fill: "none", stroke: "#dc1e22", "stroke-width": 8, "stroke-linecap": "round" }, s6SkitG);
+
+  const s6Step3 = el("g", { transform: "translate(1550, 760) scale(0)" }, s6SkitG);
+  el("rect", { x: -205, y: -115, width: 410, height: 230, rx: 18, fill: "#fef2f2", stroke: "#dc1e22", "stroke-width": 7 }, s6Step3);
+  txt("BOND MARKET SETS", { x: 0, y: -42, "text-anchor": "middle", "font-size": 25, "font-weight": 800, fill: "#dc1e22", class: "ui", "data-qc": "1" }, s6Step3);
+  txt("8% MORTGAGES!", { x: 0, y: 24, "text-anchor": "middle", "font-size": 40, "font-weight": 800, fill: "#dc1e22", class: "ui", "data-qc": "1" }, s6Step3);
+  txt("FOR US!", { x: 0, y: 76, "text-anchor": "middle", "font-size": 28, fill: "#0d0d0d", class: "hand" }, s6Step3);
+
+  function renderS6(t) {
+    const h1 = eo(seg(t, 95.8, 97.6));
+    const h2 = eo(seg(t, 98.4, 100.3));
+    s6Hl1.style.width = `${(h1 * 100).toFixed(1)}%`;
+    s6Hl2.style.width = `${(h2 * 100).toFixed(1)}%`;
+
+    if (t >= 95.7 && t <= 97.8) {
+      const r = s6Hl1.getBoundingClientRect();
+      s6Pen.g.setAttribute("opacity", "1");
+      s6Pen.nib.setAttribute("fill", "#34e8f5");
+      s6Pen.g.setAttribute("transform", `translate(${r.right.toFixed(1)}, ${(r.top + r.height * 0.65).toFixed(1)})`);
+    } else if (t >= 98.3 && t <= 100.5) {
+      const r = s6Hl2.getBoundingClientRect();
+      s6Pen.g.setAttribute("opacity", "1");
+      s6Pen.nib.setAttribute("fill", "#ff9ec4");
+      s6Pen.g.setAttribute("transform", `translate(${r.right.toFixed(1)}, ${(r.top + r.height * 0.65).toFixed(1)})`);
+    } else {
+      s6Pen.g.setAttribute("opacity", "0");
+    }
+
+    const rev = eo(seg(t, 101.6, 102.5));
+    s6Arrow.setAttribute("opacity", rev.toFixed(2));
+    s6PlainLbl.setAttribute("opacity", rev.toFixed(2));
+    s6SkitG.setAttribute("opacity", eo(seg(t, 104.0, 104.8)).toFixed(2));
+    const flap = Math.sin(t * 14) * 10;
+    s6BondWrap.setAttribute("transform", `translate(960, ${(725 + Math.sin(t * 5) * 14).toFixed(1)})`);
+    s6Bond.wingL.setAttribute("transform", `rotate(${flap.toFixed(1)}, -74, 0)`);
+    s6Bond.wingR.setAttribute("transform", `rotate(${(-flap).toFixed(1)}, 74, 0)`);
+    s6Step3.setAttribute("transform", `translate(1550, 760) scale(${springPop(t, 108.4, 0.42).toFixed(3)})`);
+  }
+
+  /* =========================================================================
+     SCENE 7 (112.25 -> 119.50s): BRIDGE INTO CHAPTER 3 — WHITEBOARD REALITY
+     ========================================================================= */
+  const s7Svg = document.getElementById("s7-svg");
+  const s7HostG = el("g", { transform: "translate(460, 515)" }, s7Svg);
+  const s7Host = createLivingHost(s7HostG, { pointer: "right", scale: 0.96 });
+
+  const s7Card1 = el("g", { transform: "translate(1250, 315)" }, s7Svg);
+  el("rect", { x: -410, y: -96, width: 820, height: 192, rx: 18, fill: "#f8fafc", stroke: "#94a3b8", "stroke-width": 5 }, s7Card1);
+  txt("IN THE PRESS CONFERENCE:", { x: 0, y: -22, "text-anchor": "middle", "font-size": 26, "font-weight": 800, fill: "#64748b", class: "ui", "data-qc": "1" }, s7Card1);
+  txt("\"Inflation, 2% Target & Stability\"", { x: 0, y: 38, "text-anchor": "middle", "font-size": 36, fill: "#94a3b8", class: "hand", "data-qc": "1" }, s7Card1);
+
+  const s7Card2 = el("g", { transform: "translate(1250, 675) scale(0)" }, s7Svg);
+  el("rect", { x: -410, y: -120, width: 820, height: 240, rx: 20, fill: "#fef2f2", stroke: "#dc1e22", "stroke-width": 7 }, s7Card2);
+  txt("ON THIS WHITEBOARD:", { x: 0, y: -42, "text-anchor": "middle", "font-size": 28, "font-weight": 800, fill: "#dc1e22", class: "ui", "data-qc": "1" }, s7Card2);
+  txt("Who Pays the Bill...", { x: 0, y: 20, "text-anchor": "middle", "font-size": 42, fill: "#0d0d0d", class: "hand", "data-qc": "1" }, s7Card2);
+  txt("and Who Collects the Cash ->", { x: 0, y: 78, "text-anchor": "middle", "font-size": 42, fill: "#15803d", class: "hand", "data-qc": "1" }, s7Card2);
+
+  function renderS7(t) {
+    const p2 = springPop(t, 114.8, 0.45);
+    s7Card2.setAttribute("transform", `translate(1250, 675) scale(${p2.toFixed(3)})`);
+    s7Host.update(t, { expr: t > 114.8 ? "smirk" : "smile", headTilt: t > 114.8 ? 6 : -3, armAngle: t > 114.8 ? -12 : 4, gazeX: 7, gazeY: -2 });
+  }
+
+  /* =========================================================================
+     MASTER ROUTER
+     ========================================================================= */
+  function render(t) {
+    t = clamp(Number(t) || 0, 0, 119.500);
+    let activeId = "s7";
+    for (const [id, a, b] of SCENES) {
+      if (t >= a && t < b) { activeId = id; break; }
+    }
+    for (const [id] of SCENES) sceneEls[id].classList.toggle("active", id === activeId);
+
+    if (activeId === "s1") renderS1(t);
+    else if (activeId === "s2") renderS2(t);
+    else if (activeId === "s3") renderS3(t);
+    else if (activeId === "s4") renderS4(t);
+    else if (activeId === "s5") renderS5(t);
+    else if (activeId === "s6") renderS6(t);
+    else renderS7(t);
+  }
+
+  registerPageContract(119.500, render);
+})();
+</script>
+</body>
+</html>

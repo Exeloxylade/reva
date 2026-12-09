@@ -1,0 +1,1061 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Ch4 Fusion v4 — Channel 2: The Risk-Free Cash Machine</title>
+<link rel="stylesheet" href="shared/fusion_style.css" />
+</head>
+<body>
+<div id="stage">
+
+  <!-- S1 (0.00 -> 6.50): Two-Sided Interest Coin — Someone Pays It vs Someone Collects It -->
+  <div id="s1" class="scene">
+    <svg id="s1-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S2 (6.50 -> 16.35): Obsidian Chapter Divider (04 / The Cash Machine) over Real NYSE Wall St Photo -->
+  <div id="s2" class="scene" style="background:#0f1013;">
+    <img id="s2-photo" src="assets/photos/nyse_wall_street.jpg" alt="New York Stock Exchange Facade on Wall Street"
+         style="position:absolute; inset:0; width:1920px; height:1080px; object-fit:cover; filter:grayscale(84%) contrast(1.18) brightness(0.32); transform-origin:52% 45%;" />
+    <div style="position:absolute; inset:0; background:linear-gradient(96deg, rgba(15,16,19,0.94) 0%, rgba(15,16,19,0.74) 55%, rgba(15,16,19,0.88) 100%);"></div>
+    <svg id="s2-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+    <div class="credit-pill">PHOTO: NEW YORK STOCK EXCHANGE · BROAD ST (CC BY-SA)</div>
+  </div>
+
+  <!-- S3 (16.35 -> 42.15): Real FRED MMMFFAQ027S Browser -> Interactive $4.00T->$8.44T Rocket Chart + Odometer + 4.37% T-Bill -->
+  <div id="s3" class="scene">
+    <svg id="s3-bg-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+    <!-- Phase A (16.35 -> 20.55): Real fred.stlouisfed.org/series/MMMFFAQ027S browser capture (1170x1250 -> tight height, zero blank footer!) -->
+    <div id="s3-doc-wrap" style="position:absolute; inset:0; perspective:1500px; pointer-events:none;">
+      <div id="s3-doc" class="doc-viewport" style="left:335px; top:112px; width:1250px; height:878px;">
+        <div class="doc-chrome">
+          <span class="doc-dot" style="background:#ef4444;"></span>
+          <span class="doc-dot" style="background:#f59e0b;"></span>
+          <span class="doc-dot" style="background:#22c55e;"></span>
+          <span class="doc-url">https://fred.stlouisfed.org/series/MMMFFAQ027S — Money Market Funds Total Assets</span>
+        </div>
+        <div class="doc-scroll-box">
+          <div id="s3-doc-inner" class="doc-inner">
+            <img src="assets/docs/fred_mmf_plate.png" alt="FRED MMMFFAQ027S Money Market Funds" />
+            <!-- Pixel-verified Observations box (Q2 2026: 8,441,374) -->
+            <div id="s3-doc-hl1" class="doc-callout-box" style="border-color:#15803d; background:rgba(21,128,61,0.10); left:1.8%; top:21.2%; width:26.0%; height:9.0%; opacity:0;"></div>
+            <!-- Vertical rocket surge highlight on chart right edge -->
+            <div id="s3-doc-hl2" class="doc-callout-box" style="border-color:#dc2626; background:rgba(220,38,38,0.08); left:88.0%; top:35.5%; width:9.8%; height:15.5%; opacity:0;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <svg id="s3-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S4 (42.15 -> 63.15): Cash-Machine Math ($8.44T x 4.37% = $368B/yr) -> Obsidian Molten Liquid-Fill $1.01B / DAY over Live NYSE B-Roll -->
+  <div id="s4" class="scene">
+    <svg id="s4-bg-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+    <!-- Phase A Right-Top Editorial Press Photo Card (Lower Manhattan skyline) -->
+    <div id="s4-photo-card" class="broll-card" style="left:1310px; top:142px; width:496px; height:278px; border-color:#cbd5e1;">
+      <img src="assets/photos/manhattan_towers.jpg" alt="Lower Manhattan Financial District Skyline" style="filter:contrast(1.06) saturate(0.88);" />
+      <div style="position:absolute; left:14px; top:12px; display:flex; align-items:center; gap:8px; background:rgba(15,16,19,0.82); padding:4px 10px; border-radius:4px;">
+        <span style="width:8px; height:8px; border-radius:50%; background:#10b981; display:inline-block;"></span>
+        <span style="font-size:12px; font-weight:800; letter-spacing:1.2px; color:#f8fafc;">WALL STREET · YIELD ENGINE</span>
+      </div>
+      <div style="position:absolute; right:12px; bottom:10px; background:rgba(15,16,19,0.76); padding:3px 9px; border-radius:4px; font-size:11px; font-weight:700; color:#cbd5e1; letter-spacing:0.8px;">
+        PHOTO: LOWER MANHATTAN · PUBLIC DOMAIN
+      </div>
+    </div>
+    <!-- Phase B (52.75 -> 63.15): Live Moving NYSE B-Roll Canvas behind Molten Liquid-Fill $1.01B / DAY -->
+    <canvas id="s4-broll-cv" class="broll-canvas" width="1280" height="720" style="opacity:0;"></canvas>
+    <div id="s4-credit" class="credit-pill" style="opacity:0;">FOOTAGE: NEW YORK STOCK EXCHANGE · BROAD ST</div>
+    <svg id="s4-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S5 (63.15 -> 93.60): Archival NYSE Floor Pull-Quote -> REAL Fed DFA Document + 3D Isometric 10x10 Wealth Cubes -->
+  <div id="s5" class="scene">
+    <!-- Phase A (63.15 -> 66.05): Archival B&W NYSE Trading Floor Pull-Quote -->
+    <div id="s5-photo-wrap" style="position:absolute; inset:0; background:#0f1013;">
+      <img id="s5-photo" src="assets/photos/nyse_trading_floor.jpg" alt="Archival NYSE Trading Floor"
+           style="position:absolute; inset:0; width:1920px; height:1080px; object-fit:cover; filter:grayscale(100%) contrast(1.22) brightness(0.28); transform-origin:50% 42%;" />
+      <div style="position:absolute; inset:0; background:radial-gradient(ellipse at 50% 50%, rgba(15,16,19,0.52) 0%, rgba(15,16,19,0.92) 100%);"></div>
+      <div class="credit-pill">ARCHIVE: NEW YORK STOCK EXCHANGE FLOOR · LIBRARY OF CONGRESS (PUBLIC DOMAIN)</div>
+    </div>
+    <!-- Phase B (66.05 -> 93.60): Crisp #FFFFFF Editorial Backdrop + Real Fed DFA Browser Left + 3D Isometric Cubes Right -->
+    <svg id="s5-bg-svg" class="layer" viewBox="0 0 1920 1080" style="opacity:0;"></svg>
+    <div id="s5-doc-wrap" style="position:absolute; inset:0; perspective:1400px; opacity:0; pointer-events:none;">
+      <div id="s5-doc" class="doc-viewport" style="left:96px; top:166px; width:775px; height:736px;">
+        <div class="doc-chrome">
+          <span class="doc-dot" style="background:#ef4444;"></span>
+          <span class="doc-dot" style="background:#f59e0b;"></span>
+          <span class="doc-dot" style="background:#22c55e;"></span>
+          <span class="doc-url">federalreserve.gov/releases/z1/dataviz/dfa</span>
+        </div>
+        <div class="doc-scroll-box">
+          <div id="s5-doc-inner" class="doc-inner">
+            <img src="assets/docs/fed_dfa_plate.png" alt="Federal Reserve Distributional Financial Accounts" />
+            <!-- Pixel-verified Top 1% green band & Bottom 50% thin sliver -->
+            <div id="s5-doc-hl1" class="doc-callout-box" style="border-color:#15803d; background:rgba(21,128,61,0.11); left:51.0%; top:60.5%; width:45.0%; height:11.5%; opacity:0;"></div>
+            <div id="s5-doc-hl2" class="doc-callout-box" style="border-color:#dc2626; background:rgba(220,38,38,0.10); left:29.5%; top:73.8%; width:14.5%; height:4.0%; opacity:0;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <svg id="s5-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S6 (93.60 -> 106.50): Liquid Checkable Cash 35x Gap ($1.96T Top 1% vs $55.95B Bottom 50%) -->
+  <div id="s6" class="scene">
+    <svg id="s6-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S7 (106.50 -> 124.40): Richard ($437,000/yr Doing Nothing) vs Dave ($37/yr = 4 Coffees + Crickets Gag!) -->
+  <div id="s7" class="scene">
+    <svg id="s7-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S8 (124.40 -> 128.625): Finale — Asymmetric Balance Scale (21.19% Anvil!) + Real 1990-2026 Wealth Divergence Chart -->
+  <div id="s8" class="scene">
+    <svg id="s8-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- Global Diagonal Crimson / Emerald Slash Transition Layer -->
+  <svg id="slash-svg" class="layer" viewBox="0 0 1920 1080" style="z-index:50; pointer-events:none;"></svg>
+
+</div>
+
+<script src="shared/fred_compact.js"></script>
+<script src="shared/fusion_kit.js"></script>
+<script>
+(function () {
+  "use strict";
+  const {
+    clamp, lerp, seg, eo, eio, springPop, shakeXY, el, txt,
+    createEditorialBackdrop, createBrollPlayer,
+    createCrimsonFredChart, createSplitFlapOdometer,
+    createIsoCubeGrid100, createLiquidFillStat,
+    createCastCharacter, buildDollarBill, registerFusionPage
+  } = window.FUSION;
+  const FD = window.FRED_DATA;
+  const DUR = 128.625;
+
+  /* =========================================================================
+     GLOBAL CURATED STUDIO SFX CUE SHEET (64 Frame-Locked Zero-Latency Cues)
+     Uses ONLY verified samples from lab/kit/sfx_vault/manifest.json
+     ========================================================================= */
+  const EV = [
+    // S1 (0.00 -> 6.50): Two-sided spinning coin -> Side 1 Dave pays -> Side 2 Richard collects -> Slash
+    { t: 0.15, sample: "coin_clink", pitch: 1.00, gain: 0.72, pan: 0.00, dur: 0.90 },
+    { t: 1.80, sample: "whoosh_light", pitch: 1.04, gain: 0.48, pan: 0.00 },
+    { t: 3.68, sample: "pop_clean", pitch: 0.90, gain: 0.72, pan: -0.45 },
+    { t: 3.74, sample: "wood_knock", pitch: 0.95, gain: 0.56, pan: -0.45, dur: 0.25 },
+    { t: 5.05, sample: "cash_chime", pitch: 1.02, gain: 0.76, pan: 0.45 },
+    { t: 5.12, sample: "pop_clean", pitch: 1.12, gain: 0.68, pan: 0.45 },
+
+    // S2 (6.50 -> 16.35): Emerald slash -> 04 / The Cash Machine over NYSE Wall St + telemetry ring + bullets
+    { t: 6.40, sample: "whoosh_deep", pitch: 1.00, gain: 0.70, pan: 0.00 },
+    { t: 6.55, sample: "cinema_boom", pitch: 0.94, gain: 0.76, pan: 0.00 },
+    { t: 8.60, sample: "ui_click", pitch: 1.06, gain: 0.68, pan: 0.35 },
+    { t: 9.75, sample: "swish", pitch: 1.04, gain: 0.60, pan: -0.25 },
+    { t: 11.45, sample: "money_counter", pitch: 1.00, gain: 0.48, pan: 0.35, dur: 1.50 },
+    { t: 13.15, sample: "swish", pitch: 1.10, gain: 0.60, pan: -0.25 },
+    { t: 14.55, sample: "bell_ding", pitch: 1.00, gain: 0.52, pan: 0.35 },
+
+    // S3 (16.35 -> 42.15): Real FRED MMMFFAQ027S browser -> $4.00T->$8.44T rocket chart + odometer + 4.37% winged T-Bill
+    { t: 16.25, sample: "whoosh_deep", pitch: 1.04, gain: 0.66, pan: 0.00 },
+    { t: 16.60, sample: "keyboard", pitch: 1.00, gain: 0.65, pan: -0.10, dur: 1.35 },
+    { t: 18.25, sample: "ui_click", pitch: 1.08, gain: 0.84, pan: -0.30 },
+    { t: 19.15, sample: "ui_click", pitch: 1.16, gain: 0.80, pan: 0.35 },
+    { t: 20.52, sample: "swish", pitch: 0.98, gain: 0.64, pan: 0.00 },
+    { t: 22.40, sample: "pop_clean", pitch: 0.96, gain: 0.70, pan: -0.35 },
+    { t: 25.68, sample: "money_counter", pitch: 1.02, gain: 0.64, pan: 0.30 },
+    { t: 27.60, sample: "ui_click", pitch: 1.06, gain: 0.60, pan: 0.30 },
+    { t: 28.90, sample: "ui_click", pitch: 1.14, gain: 0.62, pan: 0.30 },
+    { t: 29.75, sample: "cash_chime", pitch: 1.00, gain: 0.80, pan: 0.15 },
+    { t: 30.10, sample: "bell_ding", pitch: 1.04, gain: 0.54, pan: 0.32 },
+    { t: 31.42, sample: "whoosh_light", pitch: 1.08, gain: 0.64, pan: 0.40 },
+    { t: 32.85, sample: "coin_clink", pitch: 1.06, gain: 0.62, pan: 0.40, dur: 0.95 },
+    { t: 36.18, sample: "pop_clean", pitch: 1.04, gain: 0.72, pan: 0.40 },
+    { t: 40.35, sample: "wood_knock", pitch: 0.92, gain: 0.76, pan: 0.40, dur: 0.28 },
+    { t: 40.40, sample: "apple_pay", pitch: 1.00, gain: 0.66, pan: 0.40 },
+
+    // S4 (42.15 -> 63.15): $8.44T x 4.37% = $368B/yr -> Slash -> Obsidian NYSE B-Roll + Molten Liquid-Fill $1.01B / DAY
+    { t: 42.15, sample: "whoosh_light", pitch: 1.00, gain: 0.58, pan: 0.00 },
+    { t: 42.55, sample: "pop_clean", pitch: 0.98, gain: 0.70, pan: -0.35 },
+    { t: 45.95, sample: "pop_clean", pitch: 1.08, gain: 0.72, pan: 0.00 },
+    { t: 48.95, sample: "cinema_boom", pitch: 1.06, gain: 0.74, pan: -0.15 },
+    { t: 49.05, sample: "cash_chime", pitch: 0.98, gain: 0.78, pan: -0.15 },
+    { t: 50.85, sample: "ui_click", pitch: 1.02, gain: 0.70, pan: -0.15 },
+    { t: 52.60, sample: "whoosh_deep", pitch: 0.96, gain: 0.74, pan: 0.00 },
+    { t: 55.45, sample: "tension_riser", pitch: 1.02, gain: 0.62, pan: 0.00 },
+    { t: 57.95, sample: "cinema_boom", pitch: 0.92, gain: 0.86, pan: 0.00 },
+    { t: 58.10, sample: "money_counter", pitch: 0.98, gain: 0.56, pan: 0.00 },
+    { t: 60.95, sample: "apple_pay", pitch: 0.98, gain: 0.70, pan: 0.00 },
+
+    // S5 (63.15 -> 93.60): Archival NYSE pull-quote -> Slash -> Real Fed DFA + 3D Isometric 10x10 Cubes
+    { t: 63.18, sample: "camera_snap", pitch: 1.00, gain: 0.78, pan: 0.00 },
+    { t: 65.95, sample: "whoosh_deep", pitch: 1.00, gain: 0.68, pan: 0.00 },
+    { t: 66.40, sample: "paper_rustle", pitch: 1.02, gain: 0.68, pan: -0.35, dur: 1.05 },
+    { t: 73.15, sample: "ui_click", pitch: 1.06, gain: 0.82, pan: -0.40 },
+    { t: 73.85, sample: "bubble_pop", pitch: 0.94, gain: 0.62, pan: 0.25 },
+    { t: 74.95, sample: "bubble_pop", pitch: 1.04, gain: 0.62, pan: 0.35 },
+    { t: 76.10, sample: "bubble_pop", pitch: 1.14, gain: 0.62, pan: 0.45 },
+    { t: 77.30, sample: "cash_chime", pitch: 1.04, gain: 0.64, pan: 0.35 },
+    { t: 80.10, sample: "pop_clean", pitch: 1.08, gain: 0.72, pan: 0.25 },
+    { t: 82.85, sample: "ui_click", pitch: 0.88, gain: 0.84, pan: -0.40 },
+    { t: 83.25, sample: "pop_clean", pitch: 0.84, gain: 0.72, pan: 0.45 },
+    { t: 90.10, sample: "wood_knock", pitch: 0.92, gain: 0.60, pan: 0.40, dur: 0.24 },
+
+    // S6 (93.60 -> 106.50): Liquid Checkable Cash 35x Chasm ($1.96T vs $55.95B)
+    { t: 93.60, sample: "whoosh_light", pitch: 1.02, gain: 0.60, pan: 0.00 },
+    { t: 97.50, sample: "whoosh_sweep", pitch: 1.05, gain: 0.64, pan: 0.10, dur: 1.00 },
+    { t: 99.60, sample: "cash_chime", pitch: 1.00, gain: 0.76, pan: 0.35 },
+    { t: 101.60, sample: "bubble_pop", pitch: 0.82, gain: 0.72, pan: -0.30 },
+    { t: 102.38, sample: "cinema_boom", pitch: 0.98, gain: 0.76, pan: 0.00 },
+    { t: 102.45, sample: "bell_ding", pitch: 0.96, gain: 0.64, pan: 0.00 },
+
+    // S7 (106.50 -> 124.40): Richard ($437K/yr doing nothing) vs Dave ($37/yr = 4 coffees + CRICKETS!)
+    { t: 106.45, sample: "whoosh_deep", pitch: 1.02, gain: 0.68, pan: 0.00 },
+    { t: 107.20, sample: "pop_clean", pitch: 1.04, gain: 0.68, pan: -0.40 },
+    { t: 112.25, sample: "cash_chime", pitch: 1.00, gain: 0.84, pan: -0.40 },
+    { t: 112.70, sample: "money_counter", pitch: 1.02, gain: 0.60, pan: -0.40 },
+    { t: 115.65, sample: "apple_pay", pitch: 1.02, gain: 0.76, pan: -0.40 },
+    { t: 117.85, sample: "swish", pitch: 0.90, gain: 0.62, pan: 0.40 },
+    { t: 120.15, sample: "wood_knock", pitch: 0.88, gain: 0.68, pan: 0.40, dur: 0.26 },
+    { t: 122.25, sample: "pop_clean", pitch: 0.94, gain: 0.66, pan: 0.25 },
+    { t: 122.52, sample: "pop_clean", pitch: 1.02, gain: 0.66, pan: 0.35 },
+    { t: 122.79, sample: "pop_clean", pitch: 1.10, gain: 0.66, pan: 0.45 },
+    { t: 123.06, sample: "pop_clean", pitch: 1.18, gain: 0.66, pan: 0.55 },
+    { t: 122.45, sample: "crickets", pitch: 1.00, gain: 0.58, pan: 0.45, dur: 1.95 },
+
+    // S8 (124.40 -> 128.625): 21.19% Credit Card Anvil slams Dave + Scale tilts + Real 1990-2026 Divergence Chart
+    { t: 124.48, sample: "anvil_drop", pitch: 1.00, gain: 0.88, pan: -0.35 },
+    { t: 124.55, sample: "heavy_lever", pitch: 0.94, gain: 0.56, pan: -0.25, dur: 0.95 },
+    { t: 125.90, sample: "swish", pitch: 1.06, gain: 0.58, pan: 0.35 },
+    { t: 126.95, sample: "cinema_boom", pitch: 0.94, gain: 0.68, pan: 0.15 }
+  ];
+
+  /* =========================================================================
+     DUAL-ACCENT DIAGONAL SLASH WIPE (Obsidian + Emerald or Crimson Stripe)
+     ========================================================================= */
+  const SLASH_MARKS = [
+    { t: 6.40, col: "#15803d" },
+    { t: 16.25, col: "#15803d" },
+    { t: 52.60, col: "#10b981" },
+    { t: 65.95, col: "#b91c1c" },
+    { t: 106.45, col: "#b91c1c" }
+  ];
+  const slashSvg = document.getElementById("slash-svg");
+  const slashG = el("g", { opacity: 0, style: "pointer-events:none" }, slashSvg);
+  el("polygon", { points: "-520,0 100,0 -200,1080 -820,1080", fill: "#0f1013" }, slashG);
+  const slashStripe = el("polygon", { points: "100,0 285,0 -15,1080 -200,1080", fill: "#15803d" }, slashG);
+  function updateSlash(t) {
+    let active = false;
+    for (const m of SLASH_MARKS) {
+      const dur = 0.42;
+      if (t >= m.t - 0.02 && t <= m.t + dur) {
+        const u = eio(seg(t, m.t, m.t + dur));
+        slashG.setAttribute("opacity", "1");
+        slashStripe.setAttribute("fill", m.col);
+        slashG.setAttribute("transform", `translate(${lerp(-660, 2660, u).toFixed(1)}, 0)`);
+        active = true;
+        break;
+      }
+    }
+    if (!active) slashG.setAttribute("opacity", "0");
+  }
+
+  /* =========================================================================
+     LOCAL VECTOR PROP BUILDERS (Winged T-Bill, Coffee Cup, Credit Card Anvil)
+     ========================================================================= */
+  function buildWingedTBill(parent) {
+    const g = el("g", {}, parent);
+    const wingL = el("g", {}, g);
+    el("path", { d: "M -94 -8 C -156 -48, -184 -18, -166 12 C -144 38, -112 24, -94 12 Z", fill: "#f8fafc", stroke: "#0d0d0d", "stroke-width": 4.5, "stroke-linejoin": "round" }, wingL);
+    el("path", { d: "M -104 4 L -152 -2 M -102 12 L -142 18", stroke: "#94a3b8", "stroke-width": 3, "stroke-linecap": "round" }, wingL);
+
+    const wingR = el("g", {}, g);
+    el("path", { d: "M 94 -8 C 156 -48, 184 -18, 166 12 C 144 38, 112 24, 94 12 Z", fill: "#f8fafc", stroke: "#0d0d0d", "stroke-width": 4.5, "stroke-linejoin": "round" }, wingR);
+    el("path", { d: "M 104 4 L 152 -2 M 102 12 L 142 18", stroke: "#94a3b8", "stroke-width": 3, "stroke-linecap": "round" }, wingR);
+
+    el("rect", { x: -102, y: -62, width: 204, height: 124, rx: 12, fill: "#ecfdf5", stroke: "#15803d", "stroke-width": 6, filter: "drop-shadow(0 12px 22px rgba(15,23,42,0.14))" }, g);
+    el("rect", { x: -90, y: -50, width: 180, height: 100, rx: 7, fill: "none", stroke: "#15803d", "stroke-width": 2, "stroke-dasharray": "6 5" }, g);
+    txt("3-MONTH U.S. T-BILL", { x: 0, y: -20, "text-anchor": "middle", "font-size": 15, "font-weight": 800, fill: "#166534", "letter-spacing": 1.1, class: "ui" }, g);
+    txt("4.37%", { x: 0, y: 26, "text-anchor": "middle", "font-size": 46, "font-weight": 900, fill: "#14532d", class: "ui", "data-qc": "1" }, g);
+    txt("RISK-FREE YIELD", { x: 0, y: 45, "text-anchor": "middle", "font-size": 12, "font-weight": 800, fill: "#15803d", "letter-spacing": 1.2, class: "ui" }, g);
+    return { g, wingL, wingR };
+  }
+
+  function buildCoffeeCup(parent, cx, cy) {
+    const g = el("g", { transform: `translate(${cx}, ${cy}) scale(0)` }, parent);
+    // Subtle steam wisps
+    el("path", { d: "M -12 -64 Q -18 -76 -10 -86 M 4 -66 Q 12 -78 4 -90", fill: "none", stroke: "#94a3b8", "stroke-width": 2.8, "stroke-linecap": "round" }, g);
+    // Paper cup body
+    el("path", { d: "M -28 -44 L 28 -44 L 21 44 L -21 44 Z", fill: "#ffffff", stroke: "#0d0d0d", "stroke-width": 4, "stroke-linejoin": "round" }, g);
+    // Kraft cardboard sleeve
+    el("path", { d: "M -25 -14 L 25 -14 L 23 18 L -23 18 Z", fill: "#d4a373", stroke: "#0d0d0d", "stroke-width": 3 }, g);
+    el("circle", { cx: 0, cy: 2, r: 8, fill: "#15803d", stroke: "#0d0d0d", "stroke-width": 2 }, g);
+    // Dark takeaway lid
+    el("rect", { x: -33, y: -54, width: 66, height: 12, rx: 4, fill: "#1e293b", stroke: "#0d0d0d", "stroke-width": 3.5 }, g);
+    el("path", { d: "M -26 -54 L -20 -62 L 20 -62 L 26 -54 Z", fill: "#334155", stroke: "#0d0d0d", "stroke-width": 3 }, g);
+    txt("$9", { x: 0, y: 66, "text-anchor": "middle", "font-size": 17, "font-weight": 800, fill: "#64748b", class: "mono" }, g);
+    return g;
+  }
+
+  function buildCreditCardAnvil(parent) {
+    const g = el("g", {}, parent);
+    el("rect", { x: -92, y: -56, width: 184, height: 112, rx: 12, fill: "#b91c1c", stroke: "#0d0d0d", "stroke-width": 5, filter: "drop-shadow(0 12px 20px rgba(0,0,0,0.22))" }, g);
+    el("rect", { x: -92, y: -32, width: 184, height: 22, fill: "#18191d" }, g);
+    el("rect", { x: -74, y: 2, width: 32, height: 22, rx: 4, fill: "#f5e042", stroke: "#0d0d0d", "stroke-width": 2.5 }, g);
+    txt("21.19%", { x: 18, y: 20, "text-anchor": "middle", "font-size": 28, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, g);
+    txt("CREDIT CARD APR", { x: 0, y: 44, "text-anchor": "middle", "font-size": 13, "font-weight": 800, fill: "#fecaca", "letter-spacing": 1.2, class: "ui" }, g);
+    return g;
+  }
+
+  function buildCoinStack(parent, x, y, count) {
+    const g = el("g", { transform: `translate(${x}, ${y})` }, parent);
+    for (let i = 0; i < count; i++) {
+      const cy = -i * 11;
+      el("ellipse", { cx: 0, cy: cy + 5, rx: 32, ry: 11, fill: "#b45309", stroke: "#0d0d0d", "stroke-width": 2.8 }, g);
+      el("ellipse", { cx: 0, cy: cy, rx: 32, ry: 11, fill: "#facc15", stroke: "#0d0d0d", "stroke-width": 2.8 }, g);
+    }
+    return g;
+  }
+
+  /* =========================================================================
+     PRELOAD LIVE REAL VIDEO B-ROLL (NYSE 96 frames @ 12fps)
+     ========================================================================= */
+  const brollNyse = createBrollPlayer(document.getElementById("s4-broll-cv"), {
+    dir: "assets/frames/nyse_broll", count: 96, fps: 12
+  });
+
+  /* =========================================================================
+     S1 (0.00 -> 6.50): Two-Sided Interest Coin — Someone Pays vs Collects
+     ========================================================================= */
+  const s1Svg = document.getElementById("s1-svg");
+  createEditorialBackdrop(s1Svg, "04 · two sides of every rate hike", "CHANNEL 2 · DEC 2026");
+
+  txt("Every Interest Payment Has Two Sides", {
+    x: 960, y: 158, "text-anchor": "middle", "font-size": 52, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1"
+  }, s1Svg);
+  txt("When rates rise, interest doesn't vanish — it changes hands.", {
+    x: 960, y: 204, "text-anchor": "middle", "font-size": 25, "font-weight": 500, fill: "#64748b", class: "editorial", "font-style": "italic"
+  }, s1Svg);
+
+  // Horizontal directional flow track behind coin
+  el("line", { x1: 685, y1: 525, x2: 1235, y2: 525, stroke: "#cbd5e1", "stroke-width": 4, "stroke-dasharray": "10 8" }, s1Svg);
+  const s1ArrowL = el("path", { d: "M 835 525 L 705 525 M 725 510 L 705 525 L 725 540", fill: "none", stroke: "#b91c1c", "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round", opacity: 0 }, s1Svg);
+  const s1ArrowR = el("path", { d: "M 1085 525 L 1215 525 M 1195 510 L 1215 525 L 1195 540", fill: "none", stroke: "#15803d", "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round", opacity: 0 }, s1Svg);
+
+  // Center metallic spinning dollar coin
+  const s1CoinWrap = el("g", { transform: "translate(960, 525)" }, s1Svg);
+  el("ellipse", { cx: 0, cy: 138, rx: 78, ry: 14, fill: "rgba(15,23,42,0.12)" }, s1CoinWrap);
+  const s1Coin = el("g", {}, s1CoinWrap);
+  el("circle", { cx: 0, cy: 0, r: 108, fill: "#f5c542", stroke: "#0d0d0d", "stroke-width": 7 }, s1Coin);
+  el("circle", { cx: 0, cy: 0, r: 86, fill: "none", stroke: "#b45309", "stroke-width": 3.5, "stroke-dasharray": "9 6" }, s1Coin);
+  txt("$", { x: 0, y: 34, "text-anchor": "middle", "font-size": 96, "font-weight": 900, fill: "#18191d", class: "ui" }, s1Coin);
+
+  // Left Editorial Card: SIDE 1 — SOMEONE PAYS IT + Dave
+  const s1Pay = el("g", { transform: "translate(410, 525) scale(0)" }, s1Svg);
+  el("rect", { x: -275, y: -245, width: 550, height: 500, rx: 14, fill: "#ffffff", stroke: "#b91c1c", "stroke-width": 5, filter: "drop-shadow(0 16px 32px rgba(15,23,42,0.10))" }, s1Pay);
+  el("rect", { x: -275, y: -245, width: 550, height: 56, rx: 10, fill: "#b91c1c" }, s1Pay);
+  txt("SIDE 1 · BORROWERS", { x: 0, y: -209, "text-anchor": "middle", "font-size": 21, "font-weight": 800, fill: "#ffffff", "letter-spacing": 1.8, class: "ui", "data-qc": "1" }, s1Pay);
+  txt("SOMEONE PAYS IT", { x: 0, y: -130, "text-anchor": "middle", "font-size": 42, "font-weight": 900, fill: "#b91c1c", class: "ui", "data-qc": "1" }, s1Pay);
+  txt("7.21% Mortgage · 21.19% Cards", { x: 0, y: -88, "text-anchor": "middle", "font-size": 23, "font-weight": 700, fill: "#475569", class: "ui" }, s1Pay);
+  const s1DaveWrap = el("g", { transform: "translate(0, 46)" }, s1Pay);
+  const s1Dave = createCastCharacter(s1DaveWrap, { role: "dave", scale: 0.39 });
+
+  // Right Editorial Card: SIDE 2 — SOMEONE COLLECTS IT + Richard
+  const s1Col = el("g", { transform: "translate(1510, 525) scale(0)" }, s1Svg);
+  el("rect", { x: -275, y: -245, width: 550, height: 500, rx: 14, fill: "#ffffff", stroke: "#15803d", "stroke-width": 5, filter: "drop-shadow(0 16px 32px rgba(15,23,42,0.10))" }, s1Col);
+  el("rect", { x: -275, y: -245, width: 550, height: 56, rx: 10, fill: "#15803d" }, s1Col);
+  txt("SIDE 2 · CASH HOLDERS", { x: 0, y: -209, "text-anchor": "middle", "font-size": 21, "font-weight": 800, fill: "#ffffff", "letter-spacing": 1.8, class: "ui", "data-qc": "1" }, s1Col);
+  txt("SOMEONE COLLECTS IT", { x: 0, y: -130, "text-anchor": "middle", "font-size": 38, "font-weight": 900, fill: "#15803d", class: "ui", "data-qc": "1" }, s1Col);
+  txt("4.37% Risk-Free T-Bills & MMFs", { x: 0, y: -88, "text-anchor": "middle", "font-size": 23, "font-weight": 700, fill: "#475569", class: "ui" }, s1Col);
+  const s1RichWrap = el("g", { transform: "translate(0, 46)" }, s1Col);
+  const s1Rich = createCastCharacter(s1RichWrap, { role: "richard", scale: 0.39 });
+
+  txt("Every 0.25% hike squeezes debtors — and immediately pays cash holders.", {
+    x: 960, y: 958, "text-anchor": "middle", "font-size": 24, "font-weight": 700, fill: "#475569", class: "ui", "data-qc": "1"
+  }, s1Svg);
+
+  /* =========================================================================
+     S2 (6.50 -> 16.35): Obsidian Chapter Divider (04 / The Cash Machine)
+     ========================================================================= */
+  const s2Photo = document.getElementById("s2-photo");
+  const s2Svg = document.getElementById("s2-svg");
+  const s2Content = el("g", {}, s2Svg);
+
+  el("rect", { x: 220, y: 274, width: 190, height: 38, rx: 4, fill: "#15803d" }, s2Content);
+  txt("CHANNEL 02", { x: 315, y: 300, "text-anchor": "middle", "font-size": 19, "font-weight": 800, fill: "#ffffff", "letter-spacing": 2.4, class: "ui", "data-qc": "1" }, s2Content);
+  txt("04", { x: 218, y: 418, "font-size": 98, "font-weight": 900, fill: "#10b981", class: "ui", "data-qc": "1" }, s2Content);
+  txt("The Cash Machine", { x: 218, y: 528, "font-size": 86, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s2Content);
+  el("line", { x1: 222, y1: 564, x2: 1085, y2: 564, stroke: "rgba(255,255,255,0.22)", "stroke-width": 2 }, s2Content);
+
+  const s2B1 = txt("01   $8.44 Trillion parked in U.S. Money Market Funds", {
+    x: 222, y: 636, "font-size": 30, "font-weight": 600, fill: "#e2e8f0", class: "ui", opacity: 0, "data-qc": "1"
+  }, s2Content);
+  const s2B2 = txt("02   Higher Fed rates = automatic raise for the top 1%", {
+    x: 222, y: 696, "font-size": 30, "font-weight": 600, fill: "#e2e8f0", class: "ui", opacity: 0, "data-qc": "1"
+  }, s2Content);
+
+  const s2RingG = el("g", { transform: "translate(1485, 520)" }, s2Content);
+  el("circle", { cx: 0, cy: 0, r: 182, fill: "rgba(15,16,19,0.58)", stroke: "rgba(255,255,255,0.14)", "stroke-width": 12 }, s2RingG);
+  const s2Arc = el("circle", { cx: 0, cy: 0, r: 182, fill: "none", stroke: "#10b981", "stroke-width": 12, "stroke-dasharray": "1144", "stroke-dashoffset": "1144", "stroke-linecap": "round", transform: "rotate(-90)" }, s2RingG);
+  txt("4.37%", { x: 0, y: 18, "text-anchor": "middle", "font-size": 78, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s2RingG);
+  txt("RISK-FREE YIELD", { x: 0, y: 58, "text-anchor": "middle", "font-size": 19, "font-weight": 800, fill: "#34d399", "letter-spacing": 2.2, class: "ui" }, s2RingG);
+
+  /* =========================================================================
+     S3 (16.35 -> 42.15): Real FRED MMF Proof -> Emerald Rocket Chart + Odometer + Winged 4.37% T-Bill
+     ========================================================================= */
+  createEditorialBackdrop(document.getElementById("s3-bg-svg"), "04 · the $8.44 trillion cash mountain", "FRED: MMMFFAQ027S · DGS3MO");
+  const s3DocWrap = document.getElementById("s3-doc-wrap");
+  const s3Doc = document.getElementById("s3-doc");
+  const s3DocInner = document.getElementById("s3-doc-inner");
+  const s3DocHl1 = document.getElementById("s3-doc-hl1");
+  const s3DocHl2 = document.getElementById("s3-doc-hl2");
+
+  const s3Svg = document.getElementById("s3-svg");
+  const s3PhaseB = el("g", { opacity: 0 }, s3Svg);
+
+  const mmf19 = FD.mmf_tril.filter((d) => d[0] >= "2019-01-01");
+  const s3Chart = createCrimsonFredChart(s3PhaseB, {
+    x: 150, y: 232, w: 1015, h: 615,
+    title: "U.S. Money Market Fund Assets ($ Trillions)",
+    subtitle: "Total Financial Assets Parked in Cash Equivalents (2019–Q2 2026)",
+    source: "Source: Federal Reserve Financial Accounts (Z.1) / FRED (MMMFFAQ027S)",
+    data: mmf19, color: "#15803d", fillTop: "rgba(21,128,61,0.22)",
+    yMin: 2.5, yMax: 9.2, yTicks: [3, 4, 5, 6, 7, 8, 9],
+    yFmt: (v) => `$${v}T`,
+    xLabels: [
+      { idxFrac: 0.00, text: "2019" },
+      { idxFrac: 0.276, text: "2021" },
+      { idxFrac: 0.552, text: "2023" },
+      { idxFrac: 0.828, text: "2025" },
+      { idxFrac: 1.00, text: "Q2 '26" }
+    ],
+    idPrefix: "s3mmf"
+  });
+
+  // Pre-pandemic $4.00T badge & Q2 '26 $8.44T peak badge (inside chart camera)
+  const prePt = s3Chart.pts[3]; // 2019-10-01: $4.00T
+  const s3PreBadge = el("g", { transform: `translate(${(prePt[0] + 135).toFixed(1)}, ${(prePt[1] + 58).toFixed(1)}) scale(0)` }, s3Chart.cam);
+  el("line", { x1: -135, y1: -58, x2: -88, y2: -24, stroke: "#475569", "stroke-width": 3, "stroke-dasharray": "5 4" }, s3PreBadge);
+  el("rect", { x: -128, y: -28, width: 256, height: 56, rx: 8, fill: "#f8fafc", stroke: "#475569", "stroke-width": 3.5 }, s3PreBadge);
+  txt("~$4.00T Pre-Pandemic", { x: 0, y: 8, "text-anchor": "middle", "font-size": 21, "font-weight": 800, fill: "#1e293b", class: "ui", "data-qc": "1" }, s3PreBadge);
+
+  const endPt = s3Chart.endPt; // 2026-04-01: $8.44T
+  const s3NowBadge = el("g", { transform: `translate(${(endPt[0] - 185).toFixed(1)}, ${(endPt[1] - 42).toFixed(1)}) scale(0)` }, s3Chart.cam);
+  el("line", { x1: 112, y1: 10, x2: 180, y2: 40, stroke: "#15803d", "stroke-width": 3.5, "stroke-dasharray": "5 4" }, s3NowBadge);
+  el("rect", { x: -145, y: -32, width: 290, height: 64, rx: 9, fill: "#15803d", stroke: "#0d0d0d", "stroke-width": 4 }, s3NowBadge);
+  txt("$8.44T RECORD", { x: 0, y: 10, "text-anchor": "middle", "font-size": 27, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s3NowBadge);
+
+  // Top-Right Telemetry: Split-Flap Mechanical Odometer ($4.00T -> $8.44T)
+  const s3OdoWrap = el("g", { transform: "translate(1525, 255) scale(0.74)" }, s3PhaseB);
+  const s3Odo = createSplitFlapOdometer(s3OdoWrap, { cx: 0, cy: 0, chars: 6, suffix: "U.S. MMF ASSETS" });
+
+  // Bottom-Right Telemetry (enters at 31.40s): Winged 4.37% 3-Month T-Bill + Mini DGS3MO Sparkline + Zero Risk Stamp
+  const s3TBillPanel = el("g", { opacity: 0 }, s3PhaseB);
+  el("rect", { x: 1245, y: 428, width: 560, height: 488, rx: 14, fill: "#f8fafc", stroke: "#cbd5e1", "stroke-width": 2.5 }, s3TBillPanel);
+  txt("3-MONTH TREASURY BILL YIELD (FRED: DGS3MO)", { x: 1525, y: 462, "text-anchor": "middle", "font-size": 17, "font-weight": 800, fill: "#475569", "letter-spacing": 1.1, class: "ui" }, s3TBillPanel);
+
+  // Flanking rain bills strictly behind winged T-bill
+  const s3Rain = [0, 1, 2, 3].map((i) => {
+    const bx = i < 2 ? (1315 + i * 52) : (1685 + (i - 2) * 52);
+    const b = buildDollarBill(bx, 560, -12 + i * 8, 0.56);
+    b.setAttribute("opacity", "0");
+    s3TBillPanel.appendChild(b);
+    return { b, bx, ph: i * 1.35 };
+  });
+
+  const s3BondWrap = el("g", { transform: "translate(2150, 565)" }, s3TBillPanel);
+  const s3Bond = buildWingedTBill(s3BondWrap);
+
+  // Live FRED DGS3MO mini sparkline (2020 -> Dec 2026: 4.37%)
+  const spX = 1295, spY = 668, spW = 460, spH = 88;
+  el("rect", { x: spX, y: spY, width: spW, height: spH, rx: 8, fill: "#ffffff", stroke: "#e2e8f0", "stroke-width": 2 }, s3TBillPanel);
+  const d3Pts = FD.dgs3mo.map((d, i) => [spX + 12 + (i / (FD.dgs3mo.length - 1)) * (spW - 24), spY + spH - 12 - (d[1] / 6.0) * (spH - 24)]);
+  const d3D = d3Pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" ");
+  const s3Defs = s3Svg.querySelector("defs") || el("defs", {}, s3Svg);
+  const d3Clip = el("clipPath", { id: "s3d3-clip" }, s3Defs);
+  const s3D3ClipRect = el("rect", { x: spX, y: spY, width: 0, height: spH }, d3Clip);
+  el("path", { d: d3D, fill: "none", stroke: "#15803d", "stroke-width": 4, "stroke-linecap": "round", "clip-path": "url(#s3d3-clip)" }, s3TBillPanel);
+  txt("2020: 0.09%", { x: spX + 14, y: spY + 24, "font-size": 14, "font-weight": 700, fill: "#64748b", class: "mono" }, s3TBillPanel);
+  txt("DEC '26: 4.37%", { x: spX + spW - 14, y: spY + spH - 12, "text-anchor": "end", "font-size": 15, "font-weight": 800, fill: "#15803d", class: "mono", "data-qc": "1" }, s3TBillPanel);
+
+  // U.S. Government Backed + Zero Stock-Market Risk badges
+  const s3GovBadge = el("g", { transform: "translate(1525, 804) scale(0)" }, s3TBillPanel);
+  el("rect", { x: -230, y: -26, width: 460, height: 52, rx: 8, fill: "#dcfce7", stroke: "#15803d", "stroke-width": 3.5 }, s3GovBadge);
+  txt("BACKED BY THE U.S. GOVERNMENT", { x: 0, y: 8, "text-anchor": "middle", "font-size": 21, "font-weight": 900, fill: "#14532d", "letter-spacing": 1.0, class: "ui", "data-qc": "1" }, s3GovBadge);
+
+  const s3ZeroStamp = el("g", { transform: "translate(1525, 872) scale(0)" }, s3TBillPanel);
+  el("rect", { x: -230, y: -26, width: 460, height: 52, rx: 8, fill: "#111215", stroke: "#10b981", "stroke-width": 3.5 }, s3ZeroStamp);
+  txt("ZERO STOCK-MARKET RISK", { x: 0, y: 8, "text-anchor": "middle", "font-size": 23, "font-weight": 900, fill: "#34d399", "letter-spacing": 1.6, class: "ui", "data-qc": "1" }, s3ZeroStamp);
+
+  /* =========================================================================
+     S4 (42.15 -> 63.15): Cash-Machine Math -> Obsidian Molten Liquid-Fill $1.01B / DAY over NYSE B-Roll
+     ========================================================================= */
+  createEditorialBackdrop(document.getElementById("s4-bg-svg"), "04 · the risk-free cash machine", "RAW ARITHMETIC");
+  const s4PhotoCard = document.getElementById("s4-photo-card");
+  const s4BrollCv = document.getElementById("s4-broll-cv");
+  const s4Credit = document.getElementById("s4-credit");
+  const s4Svg = document.getElementById("s4-svg");
+
+  // Phase A (42.15 -> 52.75): Clean Editorial Multiplication Ledger on #FFFFFF
+  const s4PhaseA = el("g", {}, s4Svg);
+  const s4ShakeA = el("g", {}, s4PhaseA);
+
+  txt("Multiply Those Two Numbers Together", {
+    x: 118, y: 172, "font-size": 48, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1"
+  }, s4ShakeA);
+  txt("Money Market Assets × 3-Month U.S. Treasury Bill Yield", {
+    x: 118, y: 214, "font-size": 23, "font-weight": 600, fill: "#64748b", class: "ui"
+  }, s4ShakeA);
+
+  // Row 1: $8.44 TRILLION  ×  4.37%
+  const s4Eq1 = el("g", { transform: "translate(370, 340) scale(0)" }, s4ShakeA);
+  el("rect", { x: -252, y: -58, width: 504, height: 116, rx: 12, fill: "#f0fdf4", stroke: "#15803d", "stroke-width": 4.5 }, s4Eq1);
+  txt("$8.44 TRILLION", { x: 0, y: 6, "text-anchor": "middle", "font-size": 46, "font-weight": 900, fill: "#14532d", class: "ui", "data-qc": "1" }, s4Eq1);
+  txt("MONEY MARKET FUNDS (FRED)", { x: 0, y: 38, "text-anchor": "middle", "font-size": 15, "font-weight": 800, fill: "#15803d", "letter-spacing": 1.3, class: "ui" }, s4Eq1);
+
+  const s4Times = txt("×", { x: 682, y: 362, "text-anchor": "middle", "font-size": 68, "font-weight": 900, fill: "#111215", class: "ui", opacity: 0 }, s4ShakeA);
+
+  const s4Eq2 = el("g", { transform: "translate(970, 340) scale(0)" }, s4ShakeA);
+  el("rect", { x: -225, y: -58, width: 450, height: 116, rx: 12, fill: "#f8fafc", stroke: "#111215", "stroke-width": 4.5 }, s4Eq2);
+  txt("4.37%", { x: 0, y: 6, "text-anchor": "middle", "font-size": 52, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1" }, s4Eq2);
+  txt("3-MONTH T-BILL YIELD", { x: 0, y: 38, "text-anchor": "middle", "font-size": 15, "font-weight": 800, fill: "#475569", "letter-spacing": 1.3, class: "ui" }, s4Eq2);
+
+  // Horizontal equation rule
+  const s4Rule = el("line", { x1: 118, y1: 446, x2: 118, y2: 446, stroke: "#111215", "stroke-width": 5, "stroke-linecap": "round" }, s4ShakeA);
+
+  // Row 2: = $368 BILLION / YEAR impact block
+  const s4Annual = el("g", { transform: "translate(656, 588) scale(0)" }, s4ShakeA);
+  el("rect", { x: -538, y: -96, width: 1076, height: 192, rx: 16, fill: "#15803d", stroke: "#0d0d0d", "stroke-width": 5.5, filter: "drop-shadow(0 18px 34px rgba(21,128,61,0.24))" }, s4Annual);
+  txt("=  $368 BILLION / YEAR", { x: 0, y: 12, "text-anchor": "middle", "font-size": 76, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s4Annual);
+  txt("IN RISK-FREE INTEREST — PAID EVERY SINGLE YEAR", { x: 0, y: 62, "text-anchor": "middle", "font-size": 22, "font-weight": 800, fill: "#bbf7d0", "letter-spacing": 1.8, class: "ui", "data-qc": "1" }, s4Annual);
+
+  // Row 3: ÷ 365 DAYS teaser pill before obsidian slash
+  const s4DivTease = el("g", { transform: "translate(656, 780) scale(0)" }, s4ShakeA);
+  el("rect", { x: -340, y: -42, width: 680, height: 84, rx: 10, fill: "#111215" }, s4DivTease);
+  txt("÷  365 DAYS  =  EVERY SINGLE DAY...", { x: 0, y: 10, "text-anchor": "middle", "font-size": 28, "font-weight": 800, fill: "#f5e042", "letter-spacing": 1.6, class: "ui", "data-qc": "1" }, s4DivTease);
+
+  // Living Host neatly below Lower Manhattan press photo (zero overlap, clean bottom margin!)
+  const s4HostWrap = el("g", { transform: "translate(1575, 650)" }, s4PhaseA);
+  const s4Host = createCastCharacter(s4HostWrap, { role: "host", scale: 0.52, pointer: "left" });
+
+  // Phase B (52.75 -> 63.15): ColdFusion Obsidian Molten Liquid-Fill "$1.01B" over LIVE NYSE B-Roll!
+  const s4PhaseB = el("g", { opacity: 0 }, s4Svg);
+  el("line", { x1: 96, y1: 112, x2: 1824, y2: 112, stroke: "rgba(255,255,255,0.18)", "stroke-width": 1.5 }, s4PhaseB);
+  txt("$368 BILLION / YEAR   ÷   365 DAYS", {
+    x: 960, y: 88, "text-anchor": "middle", "font-size": 24, "font-weight": 800, fill: "#cbd5e1", "letter-spacing": 3.0, class: "ui", "data-qc": "1"
+  }, s4PhaseB);
+  el("line", { x1: 180, y1: 525, x2: 1740, y2: 525, stroke: "rgba(16,185,129,0.22)", "stroke-width": 2, "stroke-dasharray": "10 10" }, s4PhaseB);
+
+  // FontSize 265 ensures "$1.01B" stays comfortably inside createLiquidFillStat's [-560, +560] clip width!
+  const s4Liq = createLiquidFillStat(s4PhaseB, {
+    cx: 960, cy: 590, label: "$1.01B",
+    sub: "OVER $1 BILLION EVERY SINGLE DAY · RISK-FREE",
+    fontSize: 265, fillCol: "#10b981", idPrefix: "s4day"
+  });
+
+  const s4FlowPill = el("g", { transform: "translate(960, 825) scale(0)" }, s4PhaseB);
+  el("rect", { x: -420, y: -38, width: 840, height: 76, rx: 10, fill: "rgba(16,185,129,0.16)", stroke: "#10b981", "stroke-width": 3 }, s4FlowPill);
+  txt("FLOWING DIRECTLY TO CASH HOLDERS", {
+    x: 0, y: 11, "text-anchor": "middle", "font-size": 31, "font-weight": 900, fill: "#ffffff", "letter-spacing": 2.4, class: "ui", "data-qc": "1"
+  }, s4FlowPill);
+
+  /* =========================================================================
+     S5 (63.15 -> 93.60): Archival NYSE Floor Pull-Quote -> REAL Fed DFA + 3D Isometric 10x10 Wealth Cubes
+     ========================================================================= */
+  const s5PhotoWrap = document.getElementById("s5-photo-wrap");
+  const s5Photo = document.getElementById("s5-photo");
+  const s5BgSvg = document.getElementById("s5-bg-svg");
+  createEditorialBackdrop(s5BgSvg, "04 · who actually owns that cash?", "FEDERAL RESERVE · DISTRIBUTIONAL FINANCIAL ACCOUNTS");
+  const s5DocWrap = document.getElementById("s5-doc-wrap");
+  const s5Doc = document.getElementById("s5-doc");
+  const s5DocInner = document.getElementById("s5-doc-inner");
+  const s5DocHl1 = document.getElementById("s5-doc-hl1");
+  const s5DocHl2 = document.getElementById("s5-doc-hl2");
+
+  const s5Svg = document.getElementById("s5-svg");
+  const s5PhaseA = el("g", {}, s5Svg);
+  const s5Q1 = txt("“Now ask the obvious question:”", {
+    x: 960, y: 468, "text-anchor": "middle", "font-size": 58, "font-style": "italic", fill: "#e2e8f0", class: "editorial", opacity: 0, "data-qc": "1"
+  }, s5PhaseA);
+  const s5Q2 = txt("Who actually owns that cash?", {
+    x: 960, y: 580, "text-anchor": "middle", "font-size": 84, "font-weight": 900, fill: "#10b981", class: "ui", opacity: 0, "data-qc": "1"
+  }, s5PhaseA);
+
+  // Phase B RIGHT HALF: 3D Isometric 10x10 Wealth Cube Grid beside REAL Fed DFA Report on Left!
+  const s5PhaseB = el("g", { opacity: 0 }, s5Svg);
+  txt("100 Cubes = All U.S. Household Wealth", {
+    x: 1380, y: 152, "text-anchor": "middle", "font-size": 37, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1"
+  }, s5PhaseB);
+  const s5CubeWrap = el("g", { transform: "translate(1380, 585) scale(1.04) translate(-1380, -585)" }, s5PhaseB);
+  const s5Cubes = createIsoCubeGrid100(s5CubeWrap, { cx: 1380, cy: 585, greenCount: 33, redCount: 2 });
+
+  const s5TopCall = el("g", { opacity: 0 }, s5PhaseB);
+  txt("TOP 1% OF HOUSEHOLDS", { x: 932, y: 235, "font-size": 21, "font-weight": 800, fill: "#15803d", "letter-spacing": 1.3, class: "ui", "data-qc": "1" }, s5TopCall);
+  txt("32.5%", { x: 932, y: 320, "font-size": 88, "font-weight": 900, fill: "#15803d", class: "ui", "data-qc": "1" }, s5TopCall);
+  const s5TopSub = txt("$60.31 Trillion net worth", { x: 932, y: 362, "font-size": 24, "font-weight": 700, fill: "#475569", class: "ui", opacity: 0, "data-qc": "1" }, s5TopCall);
+
+  const s5BotCall = el("g", { opacity: 0 }, s5PhaseB);
+  txt("BOTTOM 50% (66M HOUSEHOLDS)", { x: 1815, y: 825, "text-anchor": "end", "font-size": 21, "font-weight": 800, fill: "#b91c1c", "letter-spacing": 1.1, class: "ui", "data-qc": "1" }, s5BotCall);
+  txt("2.3%", { x: 1815, y: 912, "text-anchor": "end", "font-size": 88, "font-weight": 900, fill: "#b91c1c", class: "ui", "data-qc": "1" }, s5BotCall);
+  const s5BotSub = txt("$4.28 Trillion combined (2.3 cubes)", { x: 1815, y: 954, "text-anchor": "end", "font-size": 23, "font-weight": 700, fill: "#475569", class: "ui", opacity: 0, "data-qc": "1" }, s5BotCall);
+
+  // Caption under real Fed DFA browser frame
+  txt("OFFICIAL FEDERAL RESERVE LEDGER · Q2 2026 RELEASE", {
+    x: 484, y: 944, "text-anchor": "middle", "font-size": 17, "font-weight": 800, fill: "#64748b", "letter-spacing": 1.3, class: "mono"
+  }, s5PhaseB);
+
+  /* =========================================================================
+     S6 (93.60 -> 106.50): Liquid Checkable Cash 35x Gap ($1.96T vs $55.95B)
+     ========================================================================= */
+  const s6Svg = document.getElementById("s6-svg");
+  createEditorialBackdrop(s6Svg, "04 · liquid checkable deposits", "FEDERAL RESERVE DFA · CHECKABLE CASH");
+  const s6Shake = el("g", {}, s6Svg);
+
+  txt("Look at Liquid Cash Alone: A 35× Chasm", {
+    x: 118, y: 162, "font-size": 48, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1"
+  }, s6Shake);
+  txt("Checkable Deposits & Currency Held by U.S. Wealth Group (Federal Reserve DFA)", {
+    x: 118, y: 204, "font-size": 23, "font-weight": 600, fill: "#64748b", class: "ui"
+  }, s6Shake);
+
+  // Track baseline
+  el("line", { x1: 118, y1: 256, x2: 1802, y2: 256, stroke: "#e2e8f0", "stroke-width": 2 }, s6Shake);
+
+  // Row 1: Top 1% ($1.96 TRILLION — full 1,280px proportional bar!)
+  txt("TOP 1%  (~1.3M HOUSEHOLDS)", { x: 118, y: 312, "font-size": 22, "font-weight": 800, fill: "#15803d", "letter-spacing": 1.2, class: "ui", "data-qc": "1" }, s6Shake);
+  el("rect", { x: 118, y: 332, width: 1280, height: 86, rx: 10, fill: "#f1f5f9", stroke: "#cbd5e1", "stroke-width": 2 }, s6Shake);
+  const s6BarTop = el("rect", { x: 118, y: 332, width: 0, height: 86, rx: 10, fill: "#15803d", stroke: "#0d0d0d", "stroke-width": 4 }, s6Shake);
+  const s6TopVal = txt("$1.96 TRILLION", { x: 1430, y: 390, "font-size": 44, "font-weight": 900, fill: "#14532d", class: "ui", opacity: 0, "data-qc": "1" }, s6Shake);
+
+  // Row 2: Bottom 50% ($55.95 BILLION — true 1/35th scale = 36.6px!)
+  txt("BOTTOM 50%  (~66 MILLION HOUSEHOLDS COMBINED)", { x: 118, y: 486, "font-size": 22, "font-weight": 800, fill: "#b91c1c", "letter-spacing": 1.2, class: "ui", "data-qc": "1" }, s6Shake);
+  el("rect", { x: 118, y: 506, width: 1280, height: 86, rx: 10, fill: "#f8fafc", stroke: "#e2e8f0", "stroke-width": 2, "stroke-dasharray": "8 6" }, s6Shake);
+  const s6BarBot = el("rect", { x: 118, y: 506, width: 0, height: 86, rx: 6, fill: "#b91c1c", stroke: "#0d0d0d", "stroke-width": 4 }, s6Shake);
+  const s6BotCall = el("g", { opacity: 0 }, s6Shake);
+  el("line", { x1: 162, y1: 549, x2: 245, y2: 549, stroke: "#b91c1c", "stroke-width": 4 }, s6BotCall);
+  txt("$55.95 BILLION", { x: 262, y: 564, "font-size": 42, "font-weight": 900, fill: "#b91c1c", class: "ui", "data-qc": "1" }, s6BotCall);
+  txt("← TRUE PROPORTIONAL SCALE (2.9% OF TOP 1%)", { x: 608, y: 558, "font-size": 21, "font-weight": 800, fill: "#64748b", class: "mono" }, s6BotCall);
+
+  // Lower Hero Banner: GIANT 35x RATIO IMPACT + Cast Reactions (cleanly separated!)
+  const s6GapCard = el("g", { transform: "translate(685, 792) scale(0)" }, s6Shake);
+  el("rect", { x: -565, y: -135, width: 1130, height: 270, rx: 16, fill: "#0f1013", stroke: "#10b981", "stroke-width": 5, filter: "drop-shadow(0 20px 38px rgba(15,23,42,0.22))" }, s6GapCard);
+  txt("35×", { x: -395, y: 52, "text-anchor": "middle", "font-size": 156, "font-weight": 900, fill: "#10b981", class: "ui", "data-qc": "1" }, s6GapCard);
+  el("line", { x1: -215, y1: -90, x2: -215, y2: 90, stroke: "rgba(255,255,255,0.18)", "stroke-width": 2.5 }, s6GapCard);
+  txt("MORE LIQUID CASH IN THE TOP 1%", { x: -175, y: -32, "font-size": 34, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s6GapCard);
+  txt("than the entire bottom 50% (66 million households) combined.", { x: -175, y: 18, "font-size": 24, "font-weight": 600, fill: "#cbd5e1", class: "ui" }, s6GapCard);
+  txt("AVG CHECKABLE CASH:  $1.5M (TOP 1%)   vs.   ~$850 (BOTTOM 50%)", { x: -175, y: 74, "font-size": 20, "font-weight": 800, fill: "#f5e042", "letter-spacing": 0.8, class: "mono", "data-qc": "1" }, s6GapCard);
+
+  // Right reaction panel: Richard & Dave (strictly right of gapCard x=1250, crisp margin above labels!)
+  const s6CastG = el("g", { opacity: 0 }, s6Shake);
+  const s6RichWrap = el("g", { transform: "translate(1445, 732)" }, s6CastG);
+  const s6Rich = createCastCharacter(s6RichWrap, { role: "richard", scale: 0.40 });
+  const s6DaveWrap = el("g", { transform: "translate(1695, 732)" }, s6CastG);
+  const s6Dave = createCastCharacter(s6DaveWrap, { role: "dave", scale: 0.40 });
+  txt("TOP 1%", { x: 1445, y: 978, "text-anchor": "middle", "font-size": 20, "font-weight": 800, fill: "#15803d", class: "ui", "data-qc": "1" }, s6CastG);
+  txt("BOTTOM 50%", { x: 1695, y: 978, "text-anchor": "middle", "font-size": 20, "font-weight": 800, fill: "#b91c1c", class: "ui", "data-qc": "1" }, s6CastG);
+
+  /* =========================================================================
+     S7 (106.50 -> 124.40): Richard ($437,000/yr Doing Nothing) vs Dave ($37/yr = 4 Coffees + Crickets!)
+     ========================================================================= */
+  const s7Svg = document.getElementById("s7-svg");
+  createEditorialBackdrop(s7Svg, "04 · same rate hike · two paychecks", "4.37% TREASURY YIELD MATH");
+
+  // Clean center spine dividing Richard (left) vs Dave (right)
+  el("line", { x1: 960, y1: 112, x2: 960, y2: 988, stroke: "#cbd5e1", "stroke-width": 2.5 }, s7Svg);
+
+  // --- LEFT HALF: SMUG MONOCLED RICHARD ($10M -> $437,000/YR DOING NOTHING) ---
+  const s7Left = el("g", { opacity: 0 }, s7Svg);
+  el("rect", { x: 145, y: 120, width: 700, height: 42, rx: 6, fill: "#dcfce7" }, s7Left);
+  txt("WEALTHY HOUSEHOLD · TOP 1%", { x: 495, y: 148, "text-anchor": "middle", "font-size": 21, "font-weight": 900, fill: "#15803d", "letter-spacing": 1.8, class: "ui", "data-qc": "1" }, s7Left);
+  txt("$10,000,000  ×  4.37% T-BILLS", { x: 495, y: 210, "text-anchor": "middle", "font-size": 34, "font-weight": 800, fill: "#111215", class: "ui", "data-qc": "1" }, s7Left);
+
+  const s7RichPay = el("g", { transform: "translate(495, 294) scale(0)" }, s7Left);
+  el("rect", { x: -340, y: -56, width: 680, height: 112, rx: 14, fill: "#15803d", stroke: "#0d0d0d", "stroke-width": 5, filter: "drop-shadow(0 14px 26px rgba(21,128,61,0.24))" }, s7RichPay);
+  txt("$437,000 / YEAR", { x: 0, y: 20, "text-anchor": "middle", "font-size": 62, "font-weight": 900, fill: "#e2ff32", class: "ui", "data-qc": "1" }, s7RichPay);
+
+  // Layer 1 (STRICTLY BEHIND RICHARD & FLANKING LEFT/RIGHT — NEVER COVERING FACE!):
+  // Richard head is centered at x=495, span ~408..582; bills strictly at <=320 and >=670!
+  const s7CashBack = el("g", {}, s7Left);
+  const s7BillXs = [165, 222, 278, 312, 678, 725, 778, 830];
+  const s7CashRain = s7BillXs.map((bx, i) => {
+    const b = buildDollarBill(bx, 420, -14 + i * 5, 0.66);
+    b.setAttribute("opacity", "0");
+    s7CashBack.appendChild(b);
+    return { b, bx, ph: i * 1.15 };
+  });
+
+  // Layer 2: Smug monocled Richard centered cleanly at (495, 578)
+  const s7RichWrap = el("g", { transform: "translate(495, 578)" }, s7Left);
+  const s7Rich = createCastCharacter(s7RichWrap, { role: "richard", scale: 0.60 });
+
+  // Layer 3: Cheeky "DOING ABSOLUTELY NOTHING." stamp below Richard's feet
+  const s7Nothing = el("g", { transform: "translate(495, 945) scale(0)" }, s7Left);
+  el("rect", { x: -295, y: -34, width: 590, height: 68, rx: 10, fill: "#0f1013", stroke: "#10b981", "stroke-width": 3.5 }, s7Nothing);
+  txt("DOING ABSOLUTELY NOTHING.", { x: 0, y: 10, "text-anchor": "middle", "font-size": 28, "font-weight": 900, fill: "#ffffff", "letter-spacing": 1.6, class: "ui", "data-qc": "1" }, s7Nothing);
+
+  // --- RIGHT HALF: DEADPAN DAVE ($850 -> $37/YR = BARELY 4 COFFEES + CRICKETS!) ---
+  const s7Right = el("g", { opacity: 0 }, s7Svg);
+  el("rect", { x: 1075, y: 120, width: 700, height: 42, rx: 6, fill: "#fee2e2" }, s7Right);
+  txt("TYPICAL BOTTOM-50% HOUSEHOLD", { x: 1425, y: 148, "text-anchor": "middle", "font-size": 21, "font-weight": 900, fill: "#b91c1c", "letter-spacing": 1.8, class: "ui", "data-qc": "1" }, s7Right);
+  txt("$850 SAVINGS  ×  4.37%", { x: 1425, y: 210, "text-anchor": "middle", "font-size": 34, "font-weight": 800, fill: "#111215", class: "ui", "data-qc": "1" }, s7Right);
+
+  const s7DavePay = el("g", { transform: "translate(1425, 294) scale(0)" }, s7Right);
+  el("rect", { x: -285, y: -56, width: 570, height: 112, rx: 14, fill: "#b91c1c", stroke: "#0d0d0d", "stroke-width": 5, filter: "drop-shadow(0 14px 26px rgba(185,28,28,0.20))" }, s7DavePay);
+  txt("$37 / YEAR", { x: 0, y: 20, "text-anchor": "middle", "font-size": 62, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s7DavePay);
+
+  // Deadpan Dave positioned left-of-center in right panel (x=1195, y=578)
+  const s7DaveWrap = el("g", { transform: "translate(1195, 578)" }, s7Right);
+  const s7Dave = createCastCharacter(s7DaveWrap, { role: "dave", scale: 0.60 });
+
+  // Coffee counter & 4 takeaway coffee cups cleanly to Dave's right (x=1390..1805)
+  const s7CoffeeGroup = el("g", { opacity: 0 }, s7Right);
+  txt("barely enough for 4 coffees...", { x: 1595, y: 548, "text-anchor": "middle", "font-size": 29, "font-weight": 700, fill: "#57534e", class: "editorial", "font-style": "italic", "data-qc": "1" }, s7CoffeeGroup);
+  el("line", { x1: 1385, y1: 714, x2: 1805, y2: 714, stroke: "#18191d", "stroke-width": 5, "stroke-linecap": "round" }, s7CoffeeGroup);
+  const s7Cups = [1445, 1545, 1645, 1745].map((cx) => buildCoffeeCup(s7CoffeeGroup, cx, 670));
+  const s7CricketsTag = txt("*chirp... chirp...*", { x: 1595, y: 825, "text-anchor": "middle", "font-size": 24, fill: "#78716c", class: "hand", opacity: 0, "data-qc": "1" }, s7CoffeeGroup);
+
+  const s7CardWarn = el("g", { opacity: 0 }, s7Right);
+  el("rect", { x: 1095, y: 911, width: 660, height: 68, rx: 10, fill: "#fff1f2", stroke: "#b91c1c", "stroke-width": 3.5 }, s7CardWarn);
+  txt("...WHILE PAYING 21.19% ON CREDIT CARDS", { x: 1425, y: 954, "text-anchor": "middle", "font-size": 25, "font-weight": 900, fill: "#b91c1c", "letter-spacing": 1.0, class: "ui", "data-qc": "1" }, s7CardWarn);
+
+  /* =========================================================================
+     S8 (124.40 -> 128.625): Finale — Asymmetric Balance Scale + Real 1990-2026 Wealth Divergence Chart
+     ========================================================================= */
+  const s8Svg = document.getElementById("s8-svg");
+  createEditorialBackdrop(s8Svg, "04 · the structural tilt", "FRED: WFRBST01134 · WFRBSB50215");
+  const s8Shake = el("g", {}, s8Svg);
+
+  txt("Higher Rates Tilt the Scale — Widening a 36-Year Gap", {
+    x: 960, y: 152, "text-anchor": "middle", "font-size": 46, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1"
+  }, s8Shake);
+
+  // Vertical column separator
+  el("line", { x1: 965, y1: 204, x2: 965, y2: 970, stroke: "#e2e8f0", "stroke-width": 2.5 }, s8Shake);
+
+  // --- LEFT COLUMN (x=96..936): ASYMMETRIC TILTING WEALTH BALANCE SCALE ---
+  txt("AUTOMATIC WEALTH TRANSFER MECHANISM", { x: 515, y: 232, "text-anchor": "middle", "font-size": 20, "font-weight": 800, fill: "#64748b", "letter-spacing": 1.6, class: "ui" }, s8Shake);
+
+  // Fulcrum & plinth centered at (515, 695)
+  el("path", { d: "M 435 885 L 515 695 L 595 885 Z", fill: "#cbd5e1", stroke: "#0d0d0d", "stroke-width": 6, "stroke-linejoin": "round" }, s8Shake);
+  el("rect", { x: 370, y: 885, width: 290, height: 28, rx: 6, fill: "#334155", stroke: "#0d0d0d", "stroke-width": 5 }, s8Shake);
+
+  const s8Beam = el("g", { transform: "translate(515, 695) rotate(0)" }, s8Shake);
+  el("rect", { x: -325, y: -12, width: 650, height: 24, rx: 8, fill: "#1e293b", stroke: "#0d0d0d", "stroke-width": 5 }, s8Beam);
+  el("circle", { cx: 0, cy: 0, r: 19, fill: "#f5c542", stroke: "#0d0d0d", "stroke-width": 5 }, s8Beam);
+
+  // Left Pan (Top 1% Heavy Emerald Cash Stacks)
+  const s8PanL = el("g", { transform: "translate(-250, -12)" }, s8Beam);
+  el("rect", { x: -135, y: -12, width: 270, height: 18, rx: 6, fill: "#15803d", stroke: "#0d0d0d", "stroke-width": 4.5 }, s8PanL);
+  buildCoinStack(s8PanL, -72, -18, 8);
+  buildCoinStack(s8PanL, 0, -18, 10);
+  buildCoinStack(s8PanL, 72, -18, 6);
+  el("rect", { x: -115, y: -214, width: 230, height: 48, rx: 8, fill: "#15803d", stroke: "#0d0d0d", "stroke-width": 4 }, s8PanL);
+  txt("+$437K / YR", { x: 0, y: -182, "text-anchor": "middle", "font-size": 25, "font-weight": 900, fill: "#e2ff32", class: "ui", "data-qc": "1" }, s8PanL);
+  txt("TOP 1% COLLECTS", { x: 0, y: 50, "text-anchor": "middle", "font-size": 21, "font-weight": 900, fill: "#15803d", class: "ui", "data-qc": "1" }, s8PanL);
+
+  // Right Pan (Bottom 50% Crushed by 21.19% APR Credit Card Anvil — cleanly separated side-by-side!)
+  const s8PanR = el("g", { transform: "translate(250, -12)" }, s8Beam);
+  el("rect", { x: -135, y: -12, width: 270, height: 18, rx: 6, fill: "#b91c1c", stroke: "#0d0d0d", "stroke-width": 4.5 }, s8PanR);
+  const s8MiniDaveWrap = el("g", { transform: "translate(-92, -88)" }, s8PanR);
+  const s8MiniDave = createCastCharacter(s8MiniDaveWrap, { role: "dave", scale: 0.18 });
+  const s8Anvil = el("g", { transform: "translate(46, -260) scale(0.84)" }, s8PanR);
+  buildCreditCardAnvil(s8Anvil);
+  txt("BOTTOM 50% PAYS", { x: 0, y: 50, "text-anchor": "middle", "font-size": 21, "font-weight": 900, fill: "#b91c1c", class: "ui", "data-qc": "1" }, s8PanR);
+
+  txt("Every Fed rate hike transfers billions uphill automatically.", {
+    x: 515, y: 956, "text-anchor": "middle", "font-size": 21, "font-weight": 700, fill: "#475569", class: "editorial", "font-style": "italic"
+  }, s8Shake);
+
+  // --- RIGHT COLUMN (x=1030..1815): REAL FEDERAL RESERVE WEALTH DIVERGENCE CHART (1990-2026) ---
+  const chX = 1085, chY = 315, chW = 715, chH = 485;
+  const s8Defs = s8Svg.querySelector("defs") || el("defs", {}, s8Svg);
+  const gTop = el("linearGradient", { id: "s8-top-grad", x1: "0", y1: "0", x2: "0", y2: "1" }, s8Defs);
+  el("stop", { offset: "0%", "stop-color": "rgba(21,128,61,0.22)" }, gTop);
+  el("stop", { offset: "100%", "stop-color": "rgba(21,128,61,0.01)" }, gTop);
+  const gBot = el("linearGradient", { id: "s8-bot-grad", x1: "0", y1: "0", x2: "0", y2: "1" }, s8Defs);
+  el("stop", { offset: "0%", "stop-color": "rgba(185,28,28,0.22)" }, gBot);
+  el("stop", { offset: "100%", "stop-color": "rgba(185,28,28,0.01)" }, gBot);
+  const s8Clip = el("clipPath", { id: "s8-div-clip" }, s8Defs);
+  const s8ClipRect = el("rect", { x: chX - 10, y: chY - 30, width: 0, height: chH + 50 }, s8Clip);
+
+  txt("U.S. Net Worth Share (1990–2026)", { x: chX, y: 244, "font-size": 34, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1" }, s8Shake);
+  txt("Top 1% (22.8% → 32.5%) vs. Bottom 50% (3.5% → 2.3%)", { x: chX, y: 280, "font-size": 20, "font-weight": 600, fill: "#64748b", class: "ui" }, s8Shake);
+
+  const mapY8 = (v) => chY + chH - (v / 36.0) * chH;
+  for (const tv of [0, 10, 20, 30]) {
+    const gy = mapY8(tv);
+    el("line", { x1: chX, y1: gy, x2: chX + chW, y2: gy, stroke: "#dcd6cb", "stroke-width": 1.6 }, s8Shake);
+    txt(`${tv}%`, { x: chX - 16, y: gy + 7, "text-anchor": "end", "font-size": 19, "font-weight": 700, fill: "#78716c", class: "ui" }, s8Shake);
+  }
+  el("line", { x1: chX, y1: chY + chH, x2: chX + chW, y2: chY + chH, stroke: "#8c857b", "stroke-width": 2.4 }, s8Shake);
+
+  for (const [frac, yr] of [[0.00, "1990"], [0.284, "2000"], [0.554, "2010"], [0.824, "2020"], [1.00, "2026"]]) {
+    txt(yr, { x: chX + frac * chW, y: chY + chH + 34, "text-anchor": "middle", "font-size": 19, "font-weight": 700, fill: "#78716c", class: "ui" }, s8Shake);
+  }
+
+  const topPts = FD.top1_share.map((pt, i) => [chX + (i / (FD.top1_share.length - 1)) * chW, mapY8(pt[1])]);
+  const botPts = FD.bot50_share.map((pt, i) => [chX + (i / (FD.bot50_share.length - 1)) * chW, mapY8(pt[1])]);
+  const topLineD = topPts.map((p, i) => `${i === 0 ? "M" : "L"} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" ");
+  const topAreaD = `${topLineD} L ${topPts[topPts.length - 1][0].toFixed(1)} ${(chY + chH).toFixed(1)} L ${topPts[0][0].toFixed(1)} ${(chY + chH).toFixed(1)} Z`;
+  const botLineD = botPts.map((p, i) => `${i === 0 ? "M" : "L"} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" ");
+  const botAreaD = `${botLineD} L ${botPts[botPts.length - 1][0].toFixed(1)} ${(chY + chH).toFixed(1)} L ${botPts[0][0].toFixed(1)} ${(chY + chH).toFixed(1)} Z`;
+
+  el("path", { d: topAreaD, fill: "url(#s8-top-grad)", "clip-path": "url(#s8-div-clip)" }, s8Shake);
+  el("path", { d: topLineD, fill: "none", stroke: "#15803d", "stroke-width": 6, "stroke-linecap": "round", "stroke-linejoin": "round", "clip-path": "url(#s8-div-clip)" }, s8Shake);
+  el("path", { d: botAreaD, fill: "url(#s8-bot-grad)", "clip-path": "url(#s8-div-clip)" }, s8Shake);
+  el("path", { d: botLineD, fill: "none", stroke: "#b91c1c", "stroke-width": 6, "stroke-linecap": "round", "stroke-linejoin": "round", "clip-path": "url(#s8-div-clip)" }, s8Shake);
+
+  const s8DotTop = el("circle", { cx: topPts[0][0], cy: topPts[0][1], r: 8.5, fill: "#15803d", stroke: "#ffffff", "stroke-width": 3, opacity: 0 }, s8Shake);
+  const s8DotBot = el("circle", { cx: botPts[0][0], cy: botPts[0][1], r: 8.5, fill: "#b91c1c", stroke: "#ffffff", "stroke-width": 3, opacity: 0 }, s8Shake);
+
+  // Endpoint pills cleanly inside chart right zone (s8TopPill at y=468 gives 30px+ daylight below top1_share curve!)
+  const s8TopPill = el("g", { transform: "translate(1665, 468) scale(0)" }, s8Shake);
+  el("line", { x1: 112, y1: -27, x2: 134, y2: -96, stroke: "#15803d", "stroke-width": 3, "stroke-dasharray": "5 4" }, s8TopPill);
+  el("rect", { x: -125, y: -27, width: 250, height: 54, rx: 8, fill: "#15803d", stroke: "#0d0d0d", "stroke-width": 3.5 }, s8TopPill);
+  txt("TOP 1%: 32.5%", { x: 0, y: 9, "text-anchor": "middle", "font-size": 24, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s8TopPill);
+
+  const s8BotPill = el("g", { transform: "translate(1655, 706) scale(0)" }, s8Shake);
+  el("rect", { x: -136, y: -27, width: 272, height: 54, rx: 8, fill: "#b91c1c", stroke: "#0d0d0d", "stroke-width": 3.5 }, s8BotPill);
+  txt("BOTTOM 50%: 2.3%", { x: 0, y: 9, "text-anchor": "middle", "font-size": 23, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s8BotPill);
+
+  // Source & delta summary row below chart
+  txt("Source: Federal Reserve Distributional Financial Accounts / FRED (WFRBST01134, WFRBSB50215)", {
+    x: chX, y: 874, "font-size": 15, fill: "#64748b", class: "ui"
+  }, s8Shake);
+
+  const s8DeltaRow = el("g", { opacity: 0 }, s8Shake);
+  el("rect", { x: 1085, y: 904, width: 345, height: 56, rx: 8, fill: "#dcfce7", stroke: "#15803d", "stroke-width": 3 }, s8DeltaRow);
+  txt("TOP 1%:  +9.7 PTS SINCE 1990", { x: 1257, y: 940, "text-anchor": "middle", "font-size": 20, "font-weight": 900, fill: "#14532d", class: "ui", "data-qc": "1" }, s8DeltaRow);
+  el("rect", { x: 1455, y: 904, width: 345, height: 56, rx: 8, fill: "#fee2e2", stroke: "#b91c1c", "stroke-width": 3 }, s8DeltaRow);
+  txt("BOT 50%:  −1.2 PTS SINCE 1990", { x: 1627, y: 940, "text-anchor": "middle", "font-size": 20, "font-weight": 900, fill: "#991b1b", class: "ui", "data-qc": "1" }, s8DeltaRow);
+
+  /* =========================================================================
+     MASTER ZERO-REFLOW DETERMINISTIC RENDERER
+     ========================================================================= */
+  const SCENES = [
+    ["s1", 0.00, 6.50],
+    ["s2", 6.50, 16.35],
+    ["s3", 16.35, 42.15],
+    ["s4", 42.15, 63.15],
+    ["s5", 63.15, 93.60],
+    ["s6", 93.60, 106.50],
+    ["s7", 106.50, 124.40],
+    ["s8", 124.40, DUR + 1]
+  ];
+
+  function render(t) {
+    t = clamp(t, 0, DUR);
+    for (const [id, a, b] of SCENES) {
+      document.getElementById(id).classList.toggle("active", t >= a && t < b);
+    }
+
+    if (t < 6.50) {
+      // S1: Two-Sided Interest Coin
+      const spin = Math.cos(t * 3.1);
+      s1Coin.setAttribute("transform", `scale(${(Math.abs(spin) * 0.72 + 0.28).toFixed(3)}, 1)`);
+      const pPay = springPop(t, 3.65, 0.42);
+      const pCol = springPop(t, 5.02, 0.42);
+      s1Pay.setAttribute("transform", `translate(410, 525) scale(${pPay.toFixed(3)})`);
+      s1Col.setAttribute("transform", `translate(1510, 525) scale(${pCol.toFixed(3)})`);
+      s1ArrowL.setAttribute("opacity", eo(seg(t, 3.65, 4.10)).toFixed(2));
+      s1ArrowR.setAttribute("opacity", eo(seg(t, 5.02, 5.45)).toFixed(2));
+      s1Dave.update(t, { expr: "frown", headTilt: -5, gazeX: 8, showSweat: t > 4.0 });
+      s1Rich.update(t, { expr: "smirk", headTilt: 5, gazeX: -8 });
+
+    } else if (t < 16.35) {
+      // S2: Obsidian Chapter Divider (04 / The Cash Machine) over NYSE Wall Street Photo
+      const dt = t - 6.50;
+      s2Photo.style.transform = `scale(${lerp(1.01, 1.09, dt / 9.85).toFixed(4)})`;
+      const zm = lerp(0.985, 1.022, dt / 9.85);
+      s2Content.setAttribute("transform", `translate(960,540) scale(${zm.toFixed(4)}) translate(-960,-540)`);
+      s2B1.setAttribute("opacity", eo(seg(t, 9.70, 10.45)).toFixed(2));
+      s2B2.setAttribute("opacity", eo(seg(t, 13.10, 13.85)).toFixed(2));
+      s2Arc.setAttribute("stroke-dashoffset", ((1 - eio(seg(dt, 0.45, 3.60)) * 0.88) * 1144).toFixed(1));
+
+    } else if (t < 42.15) {
+      // S3: Phase A (16.35..20.55) Real FRED MMMFFAQ027S Browser -> Phase B (20.55..42.15) Rocket Chart + Odometer + 4.37% Winged T-Bill
+      const inB = t >= 20.55;
+      s3DocWrap.style.opacity = inB ? "0" : (1 - eo(seg(t, 20.20, 20.55))).toFixed(2);
+      s3PhaseB.setAttribute("opacity", inB ? eo(seg(t, 20.55, 20.85)).toFixed(2) : "0");
+      if (!inB) {
+        const u = eio(seg(t, 16.35, 20.25));
+        s3Doc.style.transform = `rotateX(${lerp(5.5, 1.5, u).toFixed(2)}deg) rotateY(${lerp(-3.5, -0.8, u).toFixed(2)}deg) scale(${lerp(0.96, 1.02, u).toFixed(3)})`;
+        s3DocInner.style.transform = `translateY(${lerp(0, -138, u).toFixed(1)}px)`;
+        s3DocHl1.style.opacity = eo(seg(t, 18.20, 18.70)).toFixed(2);
+        s3DocHl2.style.opacity = eo(seg(t, 19.10, 19.60)).toFixed(2);
+      } else {
+        // Two-stage draw: 20.65..24.80 draws to pre-pandemic $4.00T (~0.18 frac); 25.65..30.35 rockets to $8.44T!
+        const p1 = eio(seg(t, 20.65, 24.40)) * 0.22;
+        const p2 = eio(seg(t, 25.65, 30.20)) * 0.78;
+        s3Chart.update(p1 + p2, t, { zoom: lerp(1.0, 1.024, seg(t, 20.55, 42.15)) });
+
+        s3PreBadge.setAttribute("transform", `translate(${(prePt[0] + 135).toFixed(1)}, ${(prePt[1] + 58).toFixed(1)}) scale(${springPop(t, 22.35, 0.40).toFixed(3)})`);
+        s3NowBadge.setAttribute("transform", `translate(${(endPt[0] - 185).toFixed(1)}, ${(endPt[1] - 42).toFixed(1)}) scale(${springPop(t, 29.70, 0.42).toFixed(3)})`);
+
+        // Split-flap mechanical odometer ticks from $3.48T -> $4.00T -> $8.44T!
+        const odoVal = t < 25.65
+          ? lerp(3.48, 4.00, eio(seg(t, 20.75, 23.60)))
+          : lerp(4.00, 8.44, eio(seg(t, 25.65, 30.15)));
+        s3Odo.setText(`$${odoVal.toFixed(2)}T`);
+        const nextSub = t >= 29.70 ? "MMF ASSETS (+111%)" : "U.S. MMF ASSETS";
+        if (s3Odo.subTxt.textContent !== nextSub) s3Odo.subTxt.textContent = nextSub;
+
+        // Bottom-right 4.37% Winged T-Bill panel enters cleanly at 31.35s
+        s3TBillPanel.setAttribute("opacity", eo(seg(t, 31.35, 31.95)).toFixed(2));
+        const bx = lerp(2120, 1525, eo(seg(t, 31.40, 32.85)));
+        const by = 562 + Math.sin(t * 4.6) * 8;
+        s3BondWrap.setAttribute("transform", `translate(${bx.toFixed(1)}, ${by.toFixed(1)})`);
+        const flap = Math.sin(t * 14) * 16;
+        s3Bond.wingL.setAttribute("transform", `rotate(${flap.toFixed(1)}, -94, 0)`);
+        s3Bond.wingR.setAttribute("transform", `rotate(${(-flap).toFixed(1)}, 94, 0)`);
+        s3D3ClipRect.setAttribute("width", (eio(seg(t, 32.30, 35.40)) * spW).toFixed(1));
+        s3GovBadge.setAttribute("transform", `translate(1525, 804) scale(${springPop(t, 36.15, 0.40).toFixed(3)})`);
+        s3ZeroStamp.setAttribute("transform", `translate(1525, 872) scale(${springPop(t, 40.32, 0.42).toFixed(3)})`);
+
+        for (const r of s3Rain) {
+          if (t < 32.60) { r.b.setAttribute("opacity", "0"); continue; }
+          const yo = ((t - 32.60) * 65 + r.ph * 52) % 140;
+          r.b.setAttribute("opacity", (Math.sin((yo / 140) * Math.PI) * 0.85).toFixed(2));
+          r.b.setAttribute("transform", `translate(${(r.bx + Math.sin(t * 3 + r.ph) * 10).toFixed(1)}, ${(490 + yo).toFixed(1)}) rotate(${(Math.sin(t * 2 + r.ph) * 12).toFixed(1)}) scale(0.56)`);
+        }
+      }
+
+    } else if (t < 63.15) {
+      // S4: Phase A (42.15..52.75) $8.44T x 4.37% = $368B/yr -> Phase B (52.75..63.15) Live NYSE B-Roll + Molten Liquid-Fill $1.01B
+      const inB = t >= 52.75;
+      s4PhaseA.setAttribute("opacity", inB ? "0" : "1");
+      s4PhotoCard.style.opacity = inB ? "0" : eo(seg(t, 42.20, 42.75)).toFixed(2);
+      s4PhaseB.setAttribute("opacity", inB ? "1" : "0");
+      s4BrollCv.style.opacity = inB ? "1" : "0";
+      s4Credit.style.opacity = inB ? "1" : "0";
+
+      if (!inB) {
+        const [sx, sy] = shakeXY(t, 48.95, 11, 7);
+        s4ShakeA.setAttribute("transform", `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
+        s4Eq1.setAttribute("transform", `translate(370, 340) scale(${springPop(t, 42.50, 0.40).toFixed(3)})`);
+        s4Times.setAttribute("opacity", eo(seg(t, 45.20, 45.65)).toFixed(2));
+        s4Eq2.setAttribute("transform", `translate(970, 340) scale(${springPop(t, 45.90, 0.40).toFixed(3)})`);
+        s4Rule.setAttribute("x2", lerp(118, 1195, eo(seg(t, 48.10, 48.80))).toFixed(1));
+        s4Annual.setAttribute("transform", `translate(656, 588) scale(${springPop(t, 48.95, 0.44).toFixed(3)})`);
+        s4DivTease.setAttribute("transform", `translate(656, 780) scale(${springPop(t, 50.80, 0.38).toFixed(3)})`);
+        s4Host.update(t, { expr: t >= 48.95 ? "shock" : (t >= 45.90 ? "smirk" : "smile"), headTilt: t >= 48.95 ? -5 : 3, gazeX: -10 });
+      } else {
+        const dt = t - 52.75;
+        brollNyse.draw(dt * 0.92, { zoom: lerp(1.03, 1.13, dt / 10.40), overlay: "rgba(10,12,16,0.78)", desat: 0.78, contrast: 1.20, bright: 0.80 });
+        s4Liq.update(eio(seg(t, 53.35, 59.35)), t);
+        s4FlowPill.setAttribute("transform", `translate(960, 825) scale(${springPop(t, 60.90, 0.40).toFixed(3)})`);
+      }
+
+    } else if (t < 93.60) {
+      // S5: Phase A (63.15..66.05) Archival NYSE Floor Pull-Quote -> Phase B (66.05..93.60) Real Fed DFA + 3D Isometric 10x10 Cubes
+      const inB = t >= 66.05;
+      s5PhotoWrap.style.opacity = inB ? "0" : "1";
+      s5PhaseA.setAttribute("opacity", inB ? "0" : "1");
+      s5BgSvg.style.opacity = inB ? "1" : "0";
+      s5DocWrap.style.opacity = inB ? "1" : "0";
+      s5PhaseB.setAttribute("opacity", inB ? "1" : "0");
+
+      if (!inB) {
+        const dt = t - 63.15;
+        s5Photo.style.transform = `scale(${lerp(1.00, 1.07, dt / 2.90).toFixed(4)})`;
+        s5Q1.setAttribute("opacity", eo(seg(dt, 0.15, 0.75)).toFixed(2));
+        s5Q2.setAttribute("opacity", eo(seg(dt, 0.95, 1.55)).toFixed(2));
+        const zm = lerp(1.00, 1.03, dt / 2.90);
+        s5PhaseA.setAttribute("transform", `translate(960,540) scale(${zm.toFixed(4)}) translate(-960,-540)`);
+      } else {
+        const du = eio(seg(t, 66.20, 74.50));
+        s5Doc.style.transform = `rotateY(${lerp(4.0, 1.2, du).toFixed(2)}deg)`;
+        s5DocInner.style.transform = `translateY(${lerp(-4, -48, du).toFixed(1)}px)`;
+        s5DocHl1.style.opacity = eo(seg(t, 73.10, 73.80)).toFixed(2);
+        s5DocHl2.style.opacity = eo(seg(t, 82.80, 83.45)).toFixed(2);
+        s5Cubes.update(seg(t, 73.20, 79.40), seg(t, 82.90, 85.40), t);
+        s5TopCall.setAttribute("opacity", eo(seg(t, 73.20, 74.00)).toFixed(2));
+        s5TopSub.setAttribute("opacity", eo(seg(t, 80.05, 80.70)).toFixed(2));
+        s5BotCall.setAttribute("opacity", eo(seg(t, 82.90, 83.70)).toFixed(2));
+        s5BotSub.setAttribute("opacity", eo(seg(t, 90.05, 90.75)).toFixed(2));
+      }
+
+    } else if (t < 106.50) {
+      // S6: Liquid Checkable Cash 35x Gap ($1.96T vs $55.95B)
+      const [sx, sy] = shakeXY(t, 102.38, 10, 6);
+      s6Shake.setAttribute("transform", `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
+      const b1 = eio(seg(t, 97.45, 100.40));
+      const b2 = eio(seg(t, 101.20, 102.10));
+      s6BarTop.setAttribute("width", (b1 * 1280).toFixed(1));
+      s6TopVal.setAttribute("opacity", eo(seg(t, 99.55, 100.25)).toFixed(2));
+      s6BarBot.setAttribute("width", (b2 * 36.6).toFixed(1));
+      s6BotCall.setAttribute("opacity", eo(seg(t, 101.60, 102.25)).toFixed(2));
+      s6GapCard.setAttribute("transform", `translate(685, 792) scale(${springPop(t, 102.35, 0.44).toFixed(3)})`);
+      s6CastG.setAttribute("opacity", eo(seg(t, 98.80, 99.50)).toFixed(2));
+      s6Rich.update(t, { expr: "smirk", headTilt: 5, gazeX: -8 });
+      s6Dave.update(t, { expr: "deadpan", headTilt: -6, gazeX: -8, showSweat: t > 102.3 });
+
+    } else if (t < 124.40) {
+      // S7: Richard ($437K/yr Doing Nothing) vs Dave ($37/yr = 4 Coffees + Dry Crickets!)
+      s7Left.setAttribute("opacity", eo(seg(t, 106.60, 107.25)).toFixed(2));
+      s7RichPay.setAttribute("transform", `translate(495, 294) scale(${springPop(t, 112.22, 0.42).toFixed(3)})`);
+      s7Nothing.setAttribute("transform", `translate(495, 945) scale(${springPop(t, 115.62, 0.40).toFixed(3)})`);
+      s7Rich.update(t, { expr: t >= 112.2 ? "smirk" : "smile", headTilt: 5, gazeX: 6 });
+
+      // Flanking dollar bills BEHIND Richard (strictly x<=312 or x>=678 — NEVER touching his face!)
+      for (const item of s7CashRain) {
+        if (t < 112.25) { item.b.setAttribute("opacity", "0"); continue; }
+        const yo = ((t - 112.25) * 110 + item.ph * 82) % 415;
+        item.b.setAttribute("opacity", (Math.sin((yo / 415) * Math.PI) * 0.92).toFixed(2));
+        item.b.setAttribute("transform", `translate(${(item.bx + Math.sin(t * 3.6 + item.ph) * 12).toFixed(1)}, ${(395 + yo).toFixed(1)}) rotate(${(Math.sin(t * 2.8 + item.ph) * 16).toFixed(1)}) scale(0.66)`);
+      }
+
+      // Right Half: Deadpan Dave + $37/yr + 4 coffee cups + crickets gag
+      s7Right.setAttribute("opacity", eo(seg(t, 117.75, 118.35)).toFixed(2));
+      s7DavePay.setAttribute("transform", `translate(1425, 294) scale(${springPop(t, 120.12, 0.40).toFixed(3)})`);
+      s7Dave.update(t, { expr: t >= 122.2 ? "deadpan" : "frown", headTilt: -6, gazeX: 10, showSweat: t >= 120.2 });
+      s7CoffeeGroup.setAttribute("opacity", eo(seg(t, 122.15, 122.45)).toFixed(2));
+      s7Cups.forEach((cup, i) => {
+        const cx = 1445 + i * 100;
+        const sc = springPop(t, 122.25 + i * 0.27, 0.32);
+        cup.setAttribute("transform", `translate(${cx}, 670) scale(${sc.toFixed(3)})`);
+      });
+      s7CricketsTag.setAttribute("opacity", (eo(seg(t, 122.75, 123.15)) * (0.72 + Math.sin(t * 16) * 0.28)).toFixed(2));
+      s7CardWarn.setAttribute("opacity", eo(seg(t, 123.55, 124.05)).toFixed(2));
+
+    } else {
+      // S8: Finale — 21.19% Credit Card Anvil + Tilting Asymmetric Balance Scale + Real 1990-2026 Wealth Divergence Chart
+      const [sx, sy] = shakeXY(t, 124.48, 12, 8);
+      s8Shake.setAttribute("transform", `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
+
+      // Anvil drops swiftly onto Dave's right pan at 124.42 -> 124.66 (cleanly right of mini-Dave!)
+      const dropU = eo(seg(t, 124.42, 124.66));
+      s8Anvil.setAttribute("transform", `translate(46, ${lerp(-275, -62, dropU).toFixed(1)}) scale(0.84)`);
+
+      // Scale tilts decisively left (Top 1% Cash Machine outweighs Bottom 50%) with subtle mechanical settle
+      const tiltDeg = lerp(0, -10.5, eio(seg(t, 124.55, 126.75))) + Math.sin((t - 124.4) * 3.0) * 0.55;
+      s8Beam.setAttribute("transform", `translate(515, 695) rotate(${tiltDeg.toFixed(2)})`);
+      s8MiniDave.update(t, { expr: "frown", headTilt: -8, showSweat: true });
+
+      // Real Federal Reserve Wealth Divergence Chart sweeps briskly 1990 -> 2026 (124.55 -> 126.85)
+      const cu = eio(seg(t, 124.55, 126.85));
+      s8ClipRect.setAttribute("width", (cu * (chW + 20)).toFixed(1));
+      const fIdx = cu * (topPts.length - 1);
+      const i0 = Math.min(topPts.length - 2, Math.floor(fIdx));
+      const fr = fIdx - i0;
+      s8DotTop.setAttribute("opacity", cu > 0.01 ? "1" : "0");
+      s8DotTop.setAttribute("cx", lerp(topPts[i0][0], topPts[i0 + 1][0], fr).toFixed(1));
+      s8DotTop.setAttribute("cy", lerp(topPts[i0][1], topPts[i0 + 1][1], fr).toFixed(1));
+      s8DotBot.setAttribute("opacity", cu > 0.01 ? "1" : "0");
+      s8DotBot.setAttribute("cx", lerp(botPts[i0][0], botPts[i0 + 1][0], fr).toFixed(1));
+      s8DotBot.setAttribute("cy", lerp(botPts[i0][1], botPts[i0 + 1][1], fr).toFixed(1));
+
+      s8TopPill.setAttribute("transform", `translate(1665, 468) scale(${springPop(t, 126.55, 0.38).toFixed(3)})`);
+      s8BotPill.setAttribute("transform", `translate(1655, 706) scale(${springPop(t, 126.75, 0.38).toFixed(3)})`);
+      s8DeltaRow.setAttribute("opacity", eo(seg(t, 126.90, 127.45)).toFixed(2));
+    }
+
+    updateSlash(t);
+  }
+
+  registerFusionPage(DUR, EV, render);
+})();
+</script>
+</body>
+</html>

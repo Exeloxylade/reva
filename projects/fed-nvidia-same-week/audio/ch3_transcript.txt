@@ -1,0 +1,24 @@
+CHAPTER 3: Lose Your Shelf: WKSI Form S-3ASR vs 12-Month Trapdoor
+WINDOW: global 253.000s -> 353.375s | LOCAL DUR = 100.375s (2409 frames @ 24fps)
+==============================================================================
+[  0.00s ->   4.92s] Now, you might be thinking, fair enough, the paperwork is five days late.
+[  5.02s ->   8.90s] Email it to Washington on Monday, grab a cup of tea, and move on.
+[  8.90s ->  13.39s] Unfortunately, corporate finance doesn 't work like a late university essay.
+[ 13.39s ->  21.24s] Miss ing that five - day form 10 Q grace period trips one of the nast iest trap doors in SEC law, losing your shelf.
+[ 21.24s ->  23.55s] Let 's translate that out of lawyer speak.
+[ 24.92s ->  29.60s] Open Title 17 of the Code of Federal Reg ulations, Section 230.
+[ 29.67s ->  30.73s] 40 5.
+[ 30.73s ->  37.34s] A giant like N VID IA normally holds elite well - known seasoned iss uer status, or W U X I.
+[ 37.34s ->  42.82s] That VIP badge un locks an automatic shelf registration, called Form S 3 AS R.
+[ 42.92s ->  47.30s] Picture a pre - stock ed express lane straight into the capital markets.
+[ 47.30s ->  52.36s] Need to issue $ 5 billion in bonds overnight, or roll over debt before breakfast?
+[ 52.37s ->  58.04s] You grab securities straight off the shelf, effective immediately zero SEC waiting room.
+[ 59.16s ->  62.52s] Now read General Inst ruction 1 A 3 of Form S 3.
+[ 62.52s ->  66.04s] There is one iron - cl ad rule to keep that shelf open.
+[ 66.05s ->  71.64s] You must file every single 10 K and 10 Q strictly on time for 12 consecutive months.
+[ 71.64s ->  77.43s] Miss the five - day Rule 12 B 25 deadline, and the security shutter sl ams shut.
+[ 77.53s ->  79.24s] You become an unt im ely fil er.
+[ 80.04s ->  83.40s] Aut omatic W U X I shelf privileges vanish for 12 full months.
+[ 83.40s ->  88.35s] Every new offering gets sho ved back into slow, manual Form S 1 staff reviews.
+[ 88.35s ->  93.81s] W riters ' rating agencies watch closely, and the Fed just h iked borrowing costs to 4.
+[ 93.81s -> 100.02s] 25 %. That is how a five - day filing deadline became a multi - tr illion dollar problem.

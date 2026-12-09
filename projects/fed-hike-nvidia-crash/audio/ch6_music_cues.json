@@ -1,0 +1,65 @@
+{
+  "dur": 92.5,
+  "cues": [
+    {
+      "bed": "investigative",
+      "start": 0.0,
+      "end": 12.75,
+      "offset": 8.0,
+      "fade_in": 0.45,
+      "fade_out": 0.08,
+      "gain": 0.94,
+      "note": "S1A: Setup question ('where does all that money actually go? Here is the secret most panic headlines miss:') -> SURGICAL SILENCE DROP #1 right before 'wealth doesn't evaporate in a double shock — it quietly changes hands.'"
+    },
+    {
+      "bed": "dry_comedy",
+      "start": 18.3,
+      "end": 25.15,
+      "offset": 6.0,
+      "fade_in": 0.35,
+      "fade_out": 0.3,
+      "gain": 0.94,
+      "note": "S1B: Playful dry reveal of the three clear winners cashing in while momentum traders stare at red screens"
+    },
+    {
+      "bed": "investigative",
+      "start": 25.15,
+      "end": 50.7,
+      "offset": 26.0,
+      "fade_in": 0.4,
+      "fade_out": 0.4,
+      "gain": 0.94,
+      "note": "S2: Winner #1 — Cash & T-Bill Kings, official FRED Money Market Fund $8.44T ledger, 4.25% risk-free paycheck, 3 zero-risk check pills"
+    },
+    {
+      "bed": "dry_comedy",
+      "start": 50.7,
+      "end": 62.55,
+      "offset": 22.0,
+      "fade_in": 0.35,
+      "fade_out": 0.08,
+      "gain": 0.96,
+      "note": "S3A: Winner #2 — Fortress-balance-sheet compounders sitting on hundreds of billions in short-term Treasuries -> SURGICAL SILENCE DROP #2 right before '-40% liquidation sale' punchline!"
+    },
+    {
+      "bed": "investigative",
+      "start": 67.35,
+      "end": 85.85,
+      "offset": 56.0,
+      "fade_in": 0.4,
+      "fade_out": 0.35,
+      "gain": 0.94,
+      "note": "S4A: Winner #3 — Short-duration cash-flow machines with locked low-rate debt quietly absorbing rotating institutional capital"
+    },
+    {
+      "bed": "dark_tension",
+      "start": 85.85,
+      "end": 92.5,
+      "offset": 32.0,
+      "fade_in": 0.3,
+      "fade_out": 0.75,
+      "gain": 1.08,
+      "note": "S4B: Wall Street volatility desks harvesting panic premiums as VIX / implied volatility spikes through the roof"
+    }
+  ]
+}

@@ -28,7 +28,7 @@ import urllib.request
 
 DEFAULT_FLOW_PORT = 8775
 DEFAULT_FLOW_URL = f"http://127.0.0.1:{DEFAULT_FLOW_PORT}"
-DEFAULT_IMAGE_MODEL = "gemini-3.1-flash-image"
+DEFAULT_IMAGE_MODEL = "gemini-nano-banana-3-image"
 DEFAULT_VIDEO_MODEL = "omni-1.2-flash"
 
 CLIP_SECONDS = tuple(range(3, 16))  # Omni 1.2 Flash supports 3..15s
@@ -36,6 +36,8 @@ LEGACY_CLIP_SECONDS = (4, 6, 8, 10)
 VEO31_CLIP_SECONDS = (4, 6, 8)
 
 IMAGE_NAMES = {
+    "gemini-nano-banana-3-image": "Nano Banana 3",
+    "gemini-nano-banana-3": "Nano Banana 3",
     "gemini-3.1-flash-image": "Nano Banana 2.1",
     "gemini-3.1-flash-lite-image": "Nano Banana 2 Lite",
     "gemini-3.0-pro-image": "Gemini 3.0 Pro",

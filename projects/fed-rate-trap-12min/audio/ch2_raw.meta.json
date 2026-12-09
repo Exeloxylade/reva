@@ -1,0 +1,16 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "endpoint": "v1beta/interactions",
+  "requests_used": 1,
+  "used_key_index": 1,
+  "turns_count": 5,
+  "speakers": [
+    {
+      "speaker": "Narrator",
+      "voice": "voice_ku4zdthyaei6"
+    }
+  ],
+  "wav_bytes": 5743760,
+  "sample_rate": 24000,
+  "out_wav": "C:\\Users\\Ahmad\\OneDrive\\Documents\\A AGENTIC AI WORKS\\Agentic AI\\REVA\\projects\\fed-rate-trap-12min\\audio\\ch2_raw.wav"
+}

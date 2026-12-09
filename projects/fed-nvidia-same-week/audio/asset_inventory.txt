@@ -1,0 +1,42 @@
+=== VERIFIED ASSETS IN projects/fed-nvidia-same-week/assets/ ===
+
+[docs]
+  assets/docs/fed_act_2a_plate.png  (1030x918, ratio=1.12)
+  assets/docs/fed_dfa_plate.png  (1230x1203, ratio=1.02)
+  assets/docs/fomc_statement_plate.png  (1030x950, ratio=1.08)
+  assets/docs/fred_cpi_plate.png  (1170x1250, ratio=0.94)
+  assets/docs/fred_dgs10_plate.png  (1170x1250, ratio=0.94)
+  assets/docs/fred_fedfunds_plate.png  (1170x1410, ratio=0.83)
+  assets/docs/fred_mmf_plate.png  (1170x1250, ratio=0.94)
+  assets/docs/fred_nasdaq_plate.png  (1185x945, ratio=1.25)
+  assets/docs/fred_nasdaq_raw.png  (1280x1280, ratio=1.00)
+  assets/docs/fred_sp500_plate.png  (1185x945, ratio=1.25)
+  assets/docs/fred_sp500_raw.png  (1280x1280, ratio=1.00)
+  assets/docs/nvda_nt10q_cover_plate.png  (1080x1020, ratio=1.06)
+  assets/docs/nvda_nt10q_part3_plate.png  (1080x1060, ratio=1.02)
+  assets/docs/nvda_nt10q_raw.png  (1080x2600, ratio=0.42)
+  assets/docs/sec_rule_12b25_plate.png  (730x667, ratio=1.09)
+  assets/docs/sec_rule_12b25_raw.png  (1280x1300, ratio=0.98)
+  assets/docs/sec_rule_405_wksi_plate.png  (730x667, ratio=1.09)
+  assets/docs/sec_rule_405_wksi_raw.png  (1280x1300, ratio=0.98)
+
+[photos]
+  assets/photos/eccles_fed_building.jpg  (1920x1440, ratio=1.33)
+  assets/photos/manhattan_towers.jpg  (1920x814, ratio=2.36)
+  assets/photos/nyse_trading_floor.jpg  (1920x1271, ratio=1.51)
+  assets/photos/nyse_wall_street.jpg  (1920x1492, ratio=1.29)
+  assets/photos/sec_headquarters.jpg  (1280x1056, ratio=1.21)
+  assets/photos/semiconductor_wafer.jpg  (1280x853, ratio=1.50)
+  assets/photos/us_treasury_building.jpg  (1920x1541, ratio=1.25)
+
+[frames — pre-graded 12fps B-roll (pass desat:0, contrast:1, bright:1 to createBrollPlayer!)]
+  assets/frames/fed_fomc_podium_graded  (count=96, fps=12)
+  assets/frames/nyse_broll_graded  (count=96, fps=12)
+  assets/frames/ticker_broll_graded  (count=78, fps=12)
+
+[sprites — shared/sprites/*.png (40 razor-cut transparent PNGs)]
+  weirdo: banker_lever, crowd_panic, deadpan_idle, deadpan_pointer, idle_blink, idle_talk, lawyer_sweat, panic_fire, panic_fire_b, pointer_blink, pointer_talk, reading_doc, rich_lounger, running_panic, shock_head_grab, smug_shades, thinking_glasses, this_is_fine, trader_hype, trader_wrecked, upside_down_peek, walk_a, walk_b, wave_hi
+  support: capy_chill, capy_coffee, capy_money, capy_shock, cat_scream, cat_sleeping, cat_thinking, cat_unimpressed, debt_bag, dollar_guy, fed_temple, frog_greedy, frog_panic, frog_pointer, frog_suit, robot_ai
+
+[sfx_vault — 27 whitelisted sample names for window.EV]
+  anvil_drop, apple_pay, bell_ding, bubble_pop, camera_shutter, camera_snap, cash_chime, cinema_boom, clock_ticking, coin_clink, crickets, glass_crack, heavy_lever, keyboard, money_counter, mouse_click, paper_rustle, paper_swipe, pop_clean, suspense_sting, swish, tension_riser, ui_click, whoosh_deep, whoosh_light, whoosh_sweep, wood_knock

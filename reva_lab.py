@@ -11,8 +11,10 @@ if S not in sys.path:
     sys.path.insert(0, S)
 
 import _common as C
+import lab_assets
 import lab_engine
 import lab_library
+import lab_radar
 import study_ops as O
 import studio_styles
 import style_kit
@@ -45,8 +47,9 @@ def cmd_engines(a, root):
     print("")
     for e in engines:
         tag = f"[{e['status'].upper():7}]"
+        opt_note = " [OPT-IN ONLY]" if e.get("opt_in_only") else ""
         harness_note = " | harness:yes" if e["harness_exists"] else ""
-        print(f"  {tag} {e['id']:22} ({e['kind']}) — {e['name']}{harness_note}")
+        print(f"  {tag} {e['id']:22} ({e['kind']}) — {e['name']}{opt_note}{harness_note}")
         print(f"            strengths: {', '.join(e['strengths'])}")
         if e["resolved_skills"]:
             print(f"            skills:    {', '.join(sorted(e['resolved_skills'].keys()))}")
@@ -78,6 +81,7 @@ def cmd_register(a, root):
         "probes": probes,
         "strengths": strengths,
         "limitations": _split_csv(a.limitations) if a.limitations else [],
+        "opt_in_only": bool(a.opt_in_only),
         "harness": a.harness or "",
         "install_hint": a.install_hint or "",
     }
@@ -106,7 +110,12 @@ def cmd_harnesses(a, root):
 
 def cmd_recommend(a, root):
     O.load_study(root, a.study)
-    rec = lab_engine.recommend_for_study(O.sdir(root, a.study), tags=a.tags, lab_root=a.lab_dir)
+    rec = lab_engine.recommend_for_study(
+        O.sdir(root, a.study),
+        tags=a.tags,
+        lab_root=a.lab_dir,
+        include_opt_in=bool(getattr(a, "include_opt_in", False)),
+    )
     if a.json:
         print(json.dumps(rec, indent=2))
         return
@@ -257,15 +266,32 @@ def cmd_sync_app(a, root):
 
 def cmd_styles(a, root):
     if a.styles_cmd == "list":
-        rows = studio_styles.list_styles(studio_root=a.studio_dir)
+        rows = studio_styles.list_styles(
+            studio_root=a.studio_dir,
+            dimension=getattr(a, "dim", None),
+            status=getattr(a, "status", None),
+        )
         if a.json:
             print(json.dumps({"studio_dir": C.studio_dir(a.studio_dir), "styles": rows}, indent=2))
             return
-        print(f"=== REVA STUDIO STYLES ({len(rows)}) ===")
-        for r in rows:
-            print(f"  * {r['slug']:22} — {r['title']}")
-            if r["essence"]:
-                print(f"    {r['essence'][:110]}")
+        approved_n = sum(1 for r in rows if r["status"] == "approved")
+        print(f"=== REVA STUDIO STYLES ({len(rows)} total | {approved_n} approved) ===")
+        for dim in ("2d", "3d"):
+            grp = [r for r in rows if r["dimension"] == dim]
+            if getattr(a, "dim", None) and a.dim != dim:
+                continue
+            print(f"\n  [{dim.upper()} STYLES — {len(grp)}]")
+            if not grp:
+                print("    (none)")
+            for r in grp:
+                st_tag = r["status"].upper()
+                sh = r["showcase"]
+                sh_txt = f"{len(sh['pictures'])} pics + {'1 video' if sh['video'] else '0 videos'}"
+                print(f"  * [{st_tag:9}] {r['slug']:24} — {r['title']} ({sh_txt})")
+                if r["essence"]:
+                    print(f"                {r['essence'][:110]}")
+                if r["status_note"]:
+                    print(f"                note: {r['status_note'][:110]}")
         return
 
     if a.styles_cmd == "show":
@@ -283,6 +309,7 @@ def cmd_styles(a, root):
         try:
             meta = studio_styles.init_style(
                 a.slug,
+                dimension=getattr(a, "dim", "") or "",
                 engine=a.engine,
                 from_study=a.from_study,
                 study_dir=study_dir,
@@ -291,8 +318,272 @@ def cmd_styles(a, root):
             )
         except (ValueError, FileExistsError) as exc:
             raise SystemExit(str(exc))
-        print(f"initialized studio style '{meta['slug']}' -> {meta['path']}")
+        print(f"initialized {meta['dimension'].upper()} studio style '{meta['slug']}' [{meta['status'].upper()}] -> {meta['path']}")
         return
+
+    if a.styles_cmd == "showcase":
+        at_times = [float(x.strip()) for x in a.at.split(",") if x.strip()] if a.at else None
+        pics = [x.strip() for x in a.pics.split(",") if x.strip()] if a.pics else None
+        try:
+            res = studio_styles.save_showcase(
+                a.slug,
+                a.video,
+                at_times=at_times,
+                pictures=pics,
+                studio_root=a.studio_dir,
+            )
+        except Exception as exc:
+            raise SystemExit(f"showcase failed: {exc}")
+        print(f"saved showcase for '{res['slug']}' -> {res['showcase_dir']}")
+        print(f"  video:    {res['video']}")
+        for p in res["pictures"]:
+            print(f"  picture:  {p}")
+        return
+
+    if a.styles_cmd in ("approve", "reject"):
+        new_status = "approved" if a.styles_cmd == "approve" else "rejected"
+        try:
+            meta = studio_styles.set_style_status(
+                a.slug,
+                new_status,
+                note=a.note or "",
+                studio_root=a.studio_dir,
+            )
+        except Exception as exc:
+            raise SystemExit(str(exc))
+        print(f"marked style '{meta['slug']}' ({meta['dimension'].upper()}) -> [{meta['status'].upper()}]")
+        if meta["status_note"]:
+            print(f"  note: {meta['status_note']}")
+        return
+
+
+def cmd_assets(a, root):
+    acmd = a.assets_cmd
+    if acmd == "scan":
+        cat = lab_assets.scan_local_assets(lab_root=a.lab_dir, save=True)
+        if a.json:
+            print(json.dumps(cat, indent=2))
+            return
+        counts = {}
+        for item in cat["assets"]:
+            counts[item["kind"]] = counts.get(item["kind"], 0) + 1
+        summary = ", ".join(f"{k}={v}" for k, v in sorted(counts.items())) or "empty"
+        print(f"=== SCANNED LOCAL 3D ASSET VAULT ({len(cat['assets'])} assets: {summary}) ===")
+        print(f"  catalog: {lab_assets.catalog_path(a.lab_dir)}")
+        return
+
+    if acmd == "list":
+        cat = lab_assets.load_catalog(lab_root=a.lab_dir)
+        if not cat.get("assets") and os.path.isdir(lab_assets.assets_root(a.lab_dir)):
+            cat = lab_assets.scan_local_assets(lab_root=a.lab_dir, save=True)
+        items = cat.get("assets") or []
+        if a.kind and a.kind != "all":
+            items = [x for x in items if x.get("kind") == a.kind]
+        if a.json:
+            print(json.dumps({"catalog": lab_assets.catalog_path(a.lab_dir), "count": len(items), "assets": items}, indent=2))
+            return
+        print(f"=== LOCAL THREE.JS ASSET VAULT ({len(items)}) ===")
+        for item in items:
+            gltf = item.get("gltf") or {}
+            dims = gltf.get("size_m")
+            dim_s = f" | {dims[0]:.2f}x{dims[1]:.2f}x{dims[2]:.2f}m" if dims else ""
+            tri_s = f" | {gltf['triangles']} tris" if gltf.get("triangles") else ""
+            anim_s = f" | anims:{len(gltf['animations'])}" if gltf.get("animations") else ""
+            print(f"  [{item.get('kind', '?'):9}] {item['id']:28} ({item.get('provider', 'local')}, {item.get('file_size_kb', '?')} KB){dim_s}{tri_s}{anim_s}")
+            print(f"              path: /@assets/{item.get('path', '')}")
+        return
+
+    if acmd == "search":
+        try:
+            res = lab_assets.search_assets(
+                a.query or "",
+                kind=a.kind,
+                provider=a.provider,
+                limit=a.limit,
+                lab_root=a.lab_dir,
+            )
+        except ValueError as exc:
+            raise SystemExit(str(exc))
+        if a.json:
+            print(json.dumps(res, indent=2))
+            return
+        print(f"=== THREE.JS ASSET SEARCH: {res['query']!r} (kind={res['kind']}, provider={res['provider']}, hits={res['count']}) ===")
+        for r in res["results"]:
+            dl = "READY" if r["provider"] == "local" else ("PULL" if r.get("downloadable") else "VIEW")
+            print(f"  [{dl:5}] [{r['kind']:7}] {r['ref']}")
+            print(f"          {r['name']} | {r.get('license', '')} | {r.get('summary', '')}")
+            if r.get("local_path"):
+                print(f"          local: /@assets/{r['local_path']}")
+            elif r.get("url"):
+                print(f"          url:   {r['url']}")
+        if res["errors"]:
+            print("  warnings: " + "; ".join(res["errors"]))
+        return
+
+    if acmd == "pull":
+        try:
+            if a.query:
+                out = lab_assets.pull_best_match(
+                    a.query,
+                    kind=a.kind or "model",
+                    provider=a.provider or "all",
+                    resolution=a.res,
+                    lab_root=a.lab_dir,
+                )
+                asset = out["asset"]
+                reused = out["reused_local"]
+            elif a.ref:
+                asset = lab_assets.pull_asset(
+                    a.ref,
+                    kind=a.kind or "",
+                    resolution=a.res,
+                    lab_root=a.lab_dir,
+                )
+                reused = False
+            else:
+                raise ValueError("pass either an asset ref (e.g. polyhaven:model:wooden_crate_01) or --query \"...\"")
+        except Exception as exc:
+            raise SystemExit(f"asset pull failed: {exc}")
+
+        preview_png = ""
+        if a.preview and asset.get("kind") in ("model", "texture", "hdri"):
+            try:
+                preview_png = lab_assets.render_asset_preview(asset["id"], lab_root=a.lab_dir)
+            except Exception as exc:
+                print(f"warning: preview render failed: {exc}", file=sys.stderr)
+
+        if a.json:
+            print(json.dumps({"reused_local": reused, "asset": asset, "preview_png": preview_png}, indent=2))
+            return
+        tag = "REUSED LOCAL" if reused else "PULLED"
+        print(f"[{tag}] {asset['id']} ({asset['kind']}) -> /@assets/{asset['path']}")
+        print(f"  provider: {asset.get('provider')} | license: {asset.get('license')} | size: {asset.get('file_size_kb')} KB")
+        gltf = asset.get("gltf") or {}
+        if gltf.get("size_m"):
+            s = gltf["size_m"]
+            print(f"  bounds:   {s[0]:.2f} x {s[1]:.2f} x {s[2]:.2f} m | {gltf.get('triangles', 0)} tris | nodes: {len(gltf.get('node_names') or [])} | anims: {', '.join(gltf.get('animations') or []) or 'none'}")
+        if preview_png:
+            print(f"  preview:  {preview_png}")
+        print("\n-- Three.js Drop-In Snippet --")
+        print(lab_assets.threejs_snippet(asset))
+        return
+
+    if acmd == "inspect":
+        asset = lab_assets.get_local_asset(a.asset_id, lab_root=a.lab_dir)
+        if not asset:
+            raise SystemExit(f"local asset '{a.asset_id}' not found; run `reva assets list` or `reva assets scan`")
+        if a.json:
+            print(json.dumps(asset, indent=2))
+            return
+        print(f"=== ASSET INSPECT: {asset['id']} ({asset.get('kind')}) ===")
+        print(f"  name:     {asset.get('name')}")
+        print(f"  path:     /@assets/{asset.get('path')}")
+        print(f"  provider: {asset.get('provider')} ({asset.get('provider_id', '-')}) | license: {asset.get('license')}")
+        print(f"  size:     {asset.get('file_size_kb')} KB | tags: {', '.join(asset.get('tags') or [])}")
+        if asset.get("maps"):
+            print("  PBR maps:")
+            for slot, rel in asset["maps"].items():
+                print(f"    {slot:16} /@assets/{rel}")
+        gltf = asset.get("gltf") or {}
+        if gltf:
+            if gltf.get("size_m"):
+                s = gltf["size_m"]
+                print(f"  size (m): W={s[0]:.3f}, H={s[1]:.3f}, D={s[2]:.3f}")
+                print(f"  bounds:   min={gltf.get('bounds_min')} max={gltf.get('bounds_max')}")
+            print(f"  geometry: {gltf.get('vertices', 0)} verts, {gltf.get('triangles', 0)} tris, {gltf.get('mesh_count', 0)} meshes, {gltf.get('material_count', 0)} materials")
+            if gltf.get("node_names"):
+                print(f"  nodes:    {', '.join(gltf['node_names'][:20])}")
+            if gltf.get("animations"):
+                print(f"  anims:    {', '.join(gltf['animations'])}")
+            if gltf.get("alpha_modes"):
+                print(f"  alpha:    {', '.join(gltf['alpha_modes'])}")
+        print("\n-- Three.js Drop-In Snippet --")
+        print(lab_assets.threejs_snippet(asset))
+        return
+
+    if acmd == "preview":
+        try:
+            out_png = lab_assets.render_asset_preview(
+                a.asset_id,
+                out_path=a.out,
+                size=a.size,
+                gl=a.gl,
+                lab_root=a.lab_dir,
+            )
+        except Exception as exc:
+            raise SystemExit(f"preview failed: {exc}")
+        print(f"rendered preview -> {out_png}")
+        return
+
+    if acmd == "stage":
+        try:
+            res = lab_assets.stage_asset(a.asset_id, a.to, lab_root=a.lab_dir)
+        except Exception as exc:
+            raise SystemExit(f"stage failed: {exc}")
+        print(f"staged '{res['id']}' ({res['kind']}) -> {res['staged_to']}")
+        return
+
+
+def cmd_radar(a, root):
+    if a.laws:
+        laws = lab_radar.get_laws(lab_root=a.lab_dir)
+        if a.json:
+            print(json.dumps(laws, indent=2))
+            return
+        print("=== REVA GITHUB SKILLS RADAR: DISTILLED ANTI-SLOP CRAFT LAWS ===")
+        for sec, rules in laws.items():
+            print(f"\n[{sec.upper()}]")
+            for idx, rule in enumerate(rules, 1):
+                print(f"  {idx}. {rule}")
+        return
+
+    if a.show:
+        rec = lab_radar.get_repo(a.show, lab_root=a.lab_dir)
+        if not rec:
+            raise SystemExit(f"radar entry '{a.show}' not found; run `reva lab radar` to list entries")
+        if a.json:
+            print(json.dumps(rec, indent=2))
+            return
+        stars = f"{rec['stars']:,}★" if rec.get("stars") else "verified"
+        print(f"=== RADAR REPO: {rec['id']} ({rec['repo']} | {stars}) ===")
+        print(f"  url:       {rec['url']}")
+        print(f"  dimension: {rec['dimension'].upper()} | domain: {rec['domain']} | priority: {rec['priority']}")
+        print(f"  summary:   {rec['summary']}")
+        print(f"  solves:    {rec['solves']}")
+        print(f"  when:      {rec['when_to_use']}")
+        print(f"  install:   {rec['install_or_cdn']}")
+        print("  techniques:")
+        for t in rec.get("techniques", []):
+            print(f"    - {t}")
+        return
+
+    items = lab_radar.search_radar(
+        query=a.query,
+        dim=a.dim,
+        domain=a.domain,
+        priority=a.priority,
+        lab_root=a.lab_dir,
+    )
+    if a.json:
+        print(json.dumps(items, indent=2))
+        return
+
+    print(f"=== REVA GITHUB VIDEO SKILLS RADAR ({len(items)} repos) ===")
+    if not items:
+        print("  (no matching GitHub skills/repos found)")
+        return
+    order = ("2d", "3d", "hybrid")
+    grouped = {d: [x for x in items if x.get("dimension") == d] for d in order}
+    for d in order:
+        bucket = grouped[d]
+        if not bucket:
+            continue
+        print(f"\n--- {d.upper()} ({len(bucket)}) ---")
+        for r in bucket:
+            stars = f"{r['stars']:>7,d}★" if r.get("stars") else "verified"
+            prio = r.get("priority", "").upper()
+            print(f"  [{prio:14s}] {r['id']:30s} | {stars:>8s} | {r['repo']}")
+            print(f"                   {r['summary'][:110]}")
 
 
 def build_parser():
@@ -318,6 +609,7 @@ def build_parser():
     s.add_argument("--skill-names", help="comma-separated Branch 1 skill folder names")
     s.add_argument("--env-var")
     s.add_argument("--limitations")
+    s.add_argument("--opt-in-only", action="store_true", help="require explicit user request; exclude from auto-recommendations")
     s.add_argument("--harness")
     s.add_argument("--install-hint")
 
@@ -326,6 +618,7 @@ def build_parser():
     s = sub.add_parser("recommend", help="recommend matching library patterns and candidate engines for a study")
     s.add_argument("study")
     s.add_argument("--tags", help="comma-separated technique/style tags (e.g. animated-map,route)")
+    s.add_argument("--include-opt-in", action="store_true", help="include explicit opt-in engines such as colab-gpu")
     s.add_argument("--json", action="store_true")
 
     lib = sub.add_parser("library", help="browse, search, or inspect reusable cross-study patterns")
@@ -367,17 +660,73 @@ def build_parser():
     s.add_argument("--app")
     s.add_argument("--json", action="store_true")
 
-    st_p = sub.add_parser("styles", help="list, inspect, or scaffold 11-section studio styles in studio/styles/")
+    st_p = sub.add_parser("styles", help="list, inspect, showcase (3 pics + 1 video), approve/reject, or scaffold 2D/3D studio styles")
     st_sub = st_p.add_subparsers(dest="styles_cmd", required=True)
-    sl = st_sub.add_parser("list", help="list all available REVA Studio visual styles")
+    sl = st_sub.add_parser("list", help="list all REVA Studio visual styles grouped by 2D and 3D")
+    sl.add_argument("--dim", choices=("2d", "3d"), help="filter by 2d or 3d")
+    sl.add_argument("--status", choices=("approved", "candidate", "rejected"))
     sl.add_argument("--json", action="store_true")
     ss = st_sub.add_parser("show", help="print full 11-section STYLE.md for a studio style")
     ss.add_argument("slug")
-    si = st_sub.add_parser("init", help="scaffold a new 11-section STYLE.md (optionally pre-filled from a REVA study)")
+    si = st_sub.add_parser("init", help="scaffold a new 11-section STYLE.md under studio/styles/[2d|3d/]<slug>/")
     si.add_argument("slug")
-    si.add_argument("--engine", default="threejs-webgl")
+    si.add_argument("--dim", choices=("2d", "3d"), default="", help="organize under 2d/ or 3d/")
+    si.add_argument("--engine", default="threejs-r187-webgpu")
     si.add_argument("--from-study", help="measured REVA study slug to extract palette, WPM, aspect, and cuts")
     si.add_argument("--force", action="store_true")
+    sh = st_sub.add_parser("showcase", help="save 3 hero pictures + 1 demo video into <style>/showcase/")
+    sh.add_argument("slug")
+    sh.add_argument("--video", required=True, help="best rendered MP4 video for this style")
+    sh.add_argument("--at", help="3 comma-separated timestamps in seconds (e.g. 2.5,18.5,48.0)")
+    sh.add_argument("--pics", help="optional 3 comma-separated existing image paths instead of extracting from video")
+    sa = st_sub.add_parser("approve", help="mark a style as an official APPROVED key channel style")
+    sa.add_argument("slug")
+    sa.add_argument("--note", default="", help="why this style cleared the channel quality bar")
+    sr = st_sub.add_parser("reject", help="mark a style as REJECTED so agents do not use it by default")
+    sr.add_argument("slug")
+    sr.add_argument("--note", default="", help="why this style was rejected")
+
+    as_p = sub.add_parser("assets", help="search, download, inspect, and preview Three.js 3D models, PBR textures, and HDRIs")
+    as_sub = as_p.add_subparsers(dest="assets_cmd", required=True)
+    as_sc = as_sub.add_parser("scan", help="scan lab/assets/ and sync lab/assets/catalog.json with glTF metadata")
+    as_sc.add_argument("--json", action="store_true")
+    as_ls = as_sub.add_parser("list", help="list all local cataloged Three.js assets")
+    as_ls.add_argument("--kind", default="all", choices=lab_assets.VALID_KINDS)
+    as_ls.add_argument("--json", action="store_true")
+    as_sr = as_sub.add_parser("search", help="search local vault + open 3D APIs (Poly Haven, ambientCG, Khronos, Three.js, NASA 3D, Sketchfab)")
+    as_sr.add_argument("query", nargs="?", default="")
+    as_sr.add_argument("--kind", default="all", choices=lab_assets.VALID_KINDS)
+    as_sr.add_argument("--provider", default="all", choices=lab_assets.VALID_PROVIDERS)
+    as_sr.add_argument("--limit", type=int, default=12)
+    as_sr.add_argument("--json", action="store_true")
+    as_pl = as_sub.add_parser("pull", help="download a Three.js asset by ref (provider:[kind:]id or URL) or --query into lab/assets/")
+    as_pl.add_argument("ref", nargs="?", default="")
+    as_pl.add_argument("--query", help="search and auto-pull the top downloadable match")
+    as_pl.add_argument("--kind", default="", help="optional asset kind: model | texture | hdri")
+    as_pl.add_argument("--provider", default="all", choices=lab_assets.VALID_PROVIDERS)
+    as_pl.add_argument("--res", default="1k", help="preferred texture/HDRI resolution (1k or 2k)")
+    as_pl.add_argument("--preview", action="store_true", help="render a 3-angle PNG preview right after pulling")
+    as_pl.add_argument("--json", action="store_true")
+    as_in = as_sub.add_parser("inspect", help="inspect bounds, polycount, nodes, animations, and Three.js snippet for a local asset")
+    as_in.add_argument("asset_id")
+    as_in.add_argument("--json", action="store_true")
+    as_pv = as_sub.add_parser("preview", help="render a studio PNG preview for a local model, PBR texture, or HDRI")
+    as_pv.add_argument("asset_id")
+    as_pv.add_argument("--out", help="output PNG path (default: lab/assets/.previews/<id>.png)")
+    as_pv.add_argument("--size", default="960x540")
+    as_pv.add_argument("--gl", default="auto", choices=("auto", "gpu", "swiftshader"))
+    as_st = as_sub.add_parser("stage", help="copy a local asset into a standalone scene folder")
+    as_st.add_argument("asset_id")
+    as_st.add_argument("--to", required=True, help="target scene assets directory")
+
+    rd = sub.add_parser("radar", help="search verified GitHub 2D & 3D video skills, shaders/VFX, and anti-slop laws")
+    rd.add_argument("query", nargs="?", default="", help="optional technique/problem query (e.g. cutaway, particles, lipsync, clouds)")
+    rd.add_argument("--dim", choices=lab_radar.VALID_DIMS, help="filter by 2d, 3d, or hybrid")
+    rd.add_argument("--domain", help="filter by domain substring (e.g. 2d_engines, vfx, blender, agent_skill)")
+    rd.add_argument("--priority", choices=lab_radar.VALID_PRIORITIES, help="filter by REVA adoption priority")
+    rd.add_argument("--show", help="print full techniques, solves, and install/CDN for one repo id")
+    rd.add_argument("--laws", action="store_true", help="print distilled Universal, Anti-Slop 2D, and Anti-Slop 3D craft laws")
+    rd.add_argument("--json", action="store_true")
 
     return ap
 
@@ -397,6 +746,8 @@ def main(argv=None):
         "promote-style": cmd_promote_style,
         "sync-app": cmd_sync_app,
         "styles": cmd_styles,
+        "assets": cmd_assets,
+        "radar": cmd_radar,
     }
     handlers[a.cmd](a, root)
 

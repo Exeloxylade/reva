@@ -1,0 +1,55 @@
+{
+  "dur": 100.0,
+  "cues": [
+    {
+      "bed": "investigative",
+      "start": 0.0,
+      "end": 13.85,
+      "offset": 4.0,
+      "fade_in": 0.35,
+      "fade_out": 0.45,
+      "gain": 0.94,
+      "note": "S1A: Bomb #2 hook & opening paradox setup ('strangest financial paradox of the decade', Q3 FY27 pull-up)"
+    },
+    {
+      "bed": "dry_comedy",
+      "start": 13.85,
+      "end": 33.90,
+      "offset": 8.0,
+      "fade_in": 0.35,
+      "fade_out": 0.35,
+      "gain": 0.92,
+      "note": "S1B: Superhuman $115.8B split-flap odometer (+103% YoY), $107.6B Vera Rubin Data Center, $65.3B profit & 74.8% margin"
+    },
+    {
+      "bed": "dark_tension",
+      "start": 33.95,
+      "end": 42.45,
+      "offset": 18.0,
+      "fade_in": 0.25,
+      "fade_out": 0.08,
+      "gain": 1.04,
+      "note": "S2: Crimson slash into $65.3B profit vs -42% collapse + sweating GPU & frantic NT 10-Q -> SURGICAL SILENCE DROP before 42.70s 'So why is Wall Street panicking?'"
+    },
+    {
+      "bed": "investigative",
+      "start": 44.65,
+      "end": 75.20,
+      "offset": 32.0,
+      "fade_in": 0.35,
+      "fade_out": 0.40,
+      "gain": 0.96,
+      "note": "S3: Green cutting mat SEC EDGAR Form NT 10-Q cover, accession 0001045810-26-000095, Rule 12b-25 5-day grace clock to Dec 9"
+    },
+    {
+      "bed": "dark_tension",
+      "start": 75.20,
+      "end": 96.25,
+      "offset": 52.0,
+      "fade_in": 0.40,
+      "fade_out": 0.10,
+      "gain": 1.08,
+      "note": "S4: Part III Narrative 'material weaknesses in ICFR' + 'failed to set an appropriate tone at the top' + SEC HQ -> SURGICAL SILENCE DROP before 96.95s 'The chips were selling. The controls were cracking.'"
+    }
+  ]
+}

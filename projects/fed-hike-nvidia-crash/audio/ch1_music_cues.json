@@ -1,0 +1,55 @@
+{
+  "dur": 100.250,
+  "cues": [
+    {
+      "bed": "investigative",
+      "start": 1.50,
+      "end": 32.15,
+      "offset": 4.0,
+      "fade_in": 0.35,
+      "fade_out": 0.30,
+      "gain": 0.95,
+      "note": "Silence 0.0-1.5s for dry 'WAIT A SECOND.' hook; sleek investigative groove across The December 9 Double Bomb split-screen"
+    },
+    {
+      "bed": "dark_tension",
+      "start": 32.10,
+      "end": 46.50,
+      "offset": 12.0,
+      "fade_in": 0.35,
+      "fade_out": 0.45,
+      "gain": 1.08,
+      "note": "S2: Obsidian 12fps FOMC Podium B-roll + molten 4.25% liquid fill + Normally vs Today paradox"
+    },
+    {
+      "bed": "dry_comedy",
+      "start": 46.45,
+      "end": 58.65,
+      "offset": 6.0,
+      "fade_in": 0.40,
+      "fade_out": 0.10,
+      "gain": 0.92,
+      "note": "S3: Green cutting mat Federal Reserve Act Sec 2A -> HARD SILENCE DROP (58.65-61.15s) right before 'Not protecting tech stock portfolios.'"
+    },
+    {
+      "bed": "investigative",
+      "start": 61.15,
+      "end": 74.60,
+      "offset": 36.0,
+      "fade_in": 0.45,
+      "fade_out": 0.40,
+      "gain": 0.95,
+      "note": "S4: Official FRED CPI plate + animated 2.4% -> 3.7% U-turn chart + Core PCE 4-month climb"
+    },
+    {
+      "bed": "dark_tension",
+      "start": 74.55,
+      "end": 100.250,
+      "offset": 48.0,
+      "fade_in": 0.45,
+      "fade_out": 0.65,
+      "gain": 1.12,
+      "note": "S5: FRED 10Y 5.1% danger zone + sweating Fed trap -> FOMC statement + '+25 BPS -> 4.00%-4.25%' lever slam finale"
+    }
+  ]
+}

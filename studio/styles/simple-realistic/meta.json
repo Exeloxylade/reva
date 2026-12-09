@@ -1,0 +1,12 @@
+{
+  "slug": "simple-realistic",
+  "dimension": "3d",
+  "status": "rejected",
+  "status_note": "Rejected by user: flat WebGL2 schematic looks too plain/slop for YouTube; use blender-webgpu-25d instead.",
+  "engine": "Runtime: [`lab/kit/threejs_canvas.js`](../../../lab/kit/threejs_canvas.js) (`RevaCanvas.boot({ style: \"simple-realistic\" })`), [`lab/kit/thr",
+  "showcase": {
+    "pictures": [],
+    "video": ""
+  },
+  "updated_at": "2026-12-07"
+}

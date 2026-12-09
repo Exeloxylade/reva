@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px; height: 1920px; overflow: hidden;
+    background: #ffffff;
+    font-family: "Arial Black", "Segoe UI Black", "Impact", sans-serif;
+  }
+  .canvas {
+    position: relative; width: 1080px; height: 1920px;
+    background: #ffffff;
+    background-image: radial-gradient(#cbd5e1 2.2px, transparent 2.2px);
+    background-size: 36px 36px;
+  }
+  svg.layer { position: absolute; inset: 0; width: 1080px; height: 1920px; z-index: 3; }
+  .ai-chip {
+    position: absolute;
+    left: 44px; top: 585px;
+    width: 418px; height: auto;
+    filter: drop-shadow(0 16px 20px rgba(15,23,42,0.16));
+    z-index: 4;
+  }
+  .fed-temple {
+    position: absolute;
+    right: 24px; top: 575px;
+    width: 510px; height: auto;
+    transform: rotate(3deg);
+    filter: drop-shadow(0 18px 22px rgba(15,23,42,0.16));
+    z-index: 4;
+  }
+  .hero-weirdo {
+    position: absolute;
+    left: 50%; transform: translateX(-50%);
+    top: 1125px;
+    width: 585px; height: auto;
+    filter: drop-shadow(0 20px 24px rgba(15,23,42,0.16));
+    z-index: 6;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <svg class="layer" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <!-- Giant Crisp Headline -->
+    <g text-anchor="middle" font-family="Arial Black, Segoe UI Black, Impact, sans-serif" font-weight="900">
+      <text x="540" y="314" font-size="184" fill="#cbd5e1" letter-spacing="-2">WHY</text>
+      <text x="540" y="300" font-size="184" fill="#0f172a" stroke="#ffffff" stroke-width="10" paint-order="stroke fill" letter-spacing="-2">WHY</text>
+
+      <text x="540" y="514" font-size="206" fill="#cbd5e1" letter-spacing="-3">BOTH?!</text>
+      <text x="540" y="498" font-size="206" fill="#ef4444" stroke="#0f172a" stroke-width="26" stroke-linejoin="round" paint-order="stroke fill" letter-spacing="-3">BOTH?!</text>
+    </g>
+
+    <!-- Giant -42% under AI chip -->
+    <g font-family="Arial Black, Segoe UI Black, Impact, sans-serif" font-weight="900">
+      <text x="275" y="1102" text-anchor="middle" font-size="136" fill="#cbd5e1" letter-spacing="-3">-42%</text>
+      <text x="275" y="1090" text-anchor="middle" font-size="136" fill="#ef4444" stroke="#0f172a" stroke-width="20" stroke-linejoin="round" paint-order="stroke fill" letter-spacing="-3">-42%</text>
+    </g>
+
+    <!-- Clean gold plus badge between both shocks -->
+    <g transform="translate(505, 975)">
+      <circle cx="0" cy="0" r="44" fill="#facc15" stroke="#0f172a" stroke-width="10"/>
+      <text x="0" y="21" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="68" font-weight="900" fill="#0f172a">+</text>
+    </g>
+
+    <!-- Small red curved arrows pointing inward toward Weirdo -->
+    <path d="M 195,1140 Q 175,1235 255,1270" fill="none" stroke="#0f172a" stroke-width="9" stroke-linecap="round" stroke-dasharray="14 14" opacity="0.35"/>
+    <path d="M 885,990 Q 925,1150 845,1245" fill="none" stroke="#0f172a" stroke-width="9" stroke-linecap="round" stroke-dasharray="14 14" opacity="0.35"/>
+
+    <!-- Ground shadow under hero -->
+    <ellipse cx="540" cy="1822" rx="255" ry="24" fill="#0f172a" opacity="0.14"/>
+  </svg>
+
+  <img class="ai-chip" src="ai_chip_crash_hd.png" alt="Crashing AI Chip" />
+  <img class="fed-temple" src="fed_temple_sign_hd.png" alt="Angry Fed 4.25%" />
+  <img class="hero-weirdo" src="weirdo_shock_hd.png" alt="Shocked Little Weirdo" />
+</div>
+<script>
+  window.addEventListener('load', () => { setTimeout(() => { window.READY = true; }, 120); });
+</script>
+</body>
+</html>

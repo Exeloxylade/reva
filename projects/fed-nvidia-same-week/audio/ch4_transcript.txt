@@ -1,0 +1,24 @@
+CHAPTER 4: Duration Math & FRED 10Y vs Nasdaq Collision
+WINDOW: global 353.375s -> 464.625s | LOCAL DUR = 111.250s (2670 frames @ 24fps)
+==============================================================================
+[  0.00s ->   2.35s] So now we know what each bomb was.
+[  2.35s ->   4.45s] Washington h iked to 4.
+[  4.62s ->   6.81s] 25 % to defend the bond market.
+[  6.88s ->  11.55s] Santa Clara tri pped an SEC control alarm and stared down the shelf trap door.
+[ 12.35s ->  17.94s] But why did those two events amplify each other so violently in the exact same week?
+[ 17.94s ->  25.82s] The answer comes down to one single word every bond trader respects, and almost every hype trader ign ores, duration.
+[ 26.79s ->  33.99s] Every stock price on Earth is just the present value of future cash flows, discount ed back to today using the risk - free interest rate.
+[ 34.62s ->  38.21s] Put two completely different companies under a giant steel rate press.
+[ 38.87s ->  43.95s] Company A is a dull, reliable supermarket paying real cash over years 1, 2 and 3.
+[ 44.71s ->  45.50s] Drop a 4.
+[ 45.58s ->  50.38s] 25 % Fed rate weight onto Company A, and its fair value barely twitch es.
+[ 50.39s ->  55.06s] Min us 4 %. Now slide Company B under that exact same press.
+[ 55.68s ->  62.93s] Company B is a 40 times earnings AI superstar, whose biggest profits live 5, 7 and 10 years in the future.
+[ 62.93s ->  65.89s] When the risk - free discount rate jumps to 4.
+[ 65.89s ->  75.71s] 25 %, compound ing discount math crush es every distant future dollar, slicing roughly 28 % of fair value even if next quarter 's earnings never miss by a penny.
+[ 75.99s ->  80.50s] That is why high multiple tech stocks behave like 20 - year bonds in disguise.
+[ 80.50s ->  88.44s] Check the official Fred 10 - year Treasury yield, right next to the NAS DA Q composite, closing above 24, 000 this week.
+[ 88.54s ->  92.83s] Across every tightening cycle, the sequence runs like clock work.
+[ 92.88s ->  98.46s] First, rising risk - free yields drain the valuation cushion underneath expensive growth stocks.
+[ 99.19s -> 105.25s] Second, the moment any governance crack appears, there is no cheap money tramp oline left to break the fall.
+[105.35s -> 111.25s] A Fed hike and a late 10 - Q in the same week didn 't simply add together, they multiplied.

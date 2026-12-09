@@ -1,0 +1,10 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "voice": "voice_ku4zdthyaei6",
+  "turns": [
+    {
+      "style": "Speak with a crisp, articulate, dryly witty British documentary narrator voice at a natural, clear, unhurried pace (around 145-155 WPM). Sound sharp, investigative, engaging, and intelligent \u2014 subtle ironic emphasis on absurd numbers, crisp pauses on punchlines, clear enunciation on financial terms like 10-Q, Form S-3, WKSI, and 4.25 percent.",
+      "text": "Here is why this story matters long after December ninth fades off the financial news ticker. Whether it was fiber-optic telecom giants in the year two thousand, high-flying software stocks in twenty twenty-two, or AI chipmakers in twenty twenty-six, the exact same double shock repeats every single decade: sticky inflation forces a central bank to raise the risk-free floor at the exact moment a market darling reveals its first governance crack. Look at all four primary-source receipts on one screen \u2014 the Federal Reserve's four point two five percent rate ceiling, FRED's sticky inflation rebound, Nvidia's December fourth Form NT 10-Q, and the eight point four four trillion dollar wall of cash earning risk-free yield. So keep three timeless rules taped above your desk for every market cycle ahead. Rule one: never confuse monstrous revenue with bulletproof governance. One hundred and fifteen billion dollars in quarterly sales can still drop forty-two percent the afternoon an NT 10-Q questions tone at the top. Rule two: respect the risk-free discount rate. When the Federal Reserve pushes short-term yields above four percent, cash stops being dead weight and becomes paid patience \u2014 dry powder that pays you every morning to wait for the panic to clear. And rule three: always read the primary filings before you trust the loudest cheerleader on social media. The biggest traps on Wall Street aren't hidden in secret backrooms \u2014 they're sitting right there in black and white on federalreserve dot gov and sec dot gov."
+    }
+  ]
+}

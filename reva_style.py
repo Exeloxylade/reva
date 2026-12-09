@@ -30,7 +30,7 @@ def cmd_transcribe(a, root):
 
 
 def cmd_research(a, root):
-    O.run_research(root, a.study, a, focus="style")
+    O.run_research(root, getattr(a, "study", None), a, focus="style")
 
 
 def _resolve_style_id(root, study, explicit=None):

@@ -1,0 +1,26 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "voice": "voice_ku4zdthyaei6",
+  "turns": [
+    {
+      "style": "smiling conversational pivot, crisp clear diction, playful understated emphasis",
+      "text": "Because every interest payment in an economy has two sides. Someone pays it... and someone collects it. <short pause> Which brings us to the second channel \u2014 the quiet risk-free cash machine that turns higher interest rates into an automatic raise for the wealthiest households."
+    },
+    {
+      "style": "lively, slightly amused conversational breakdown, ultra clear numbers and enunciation, steady pace",
+      "text": "Pull up the Federal Reserve's Financial Accounts for U.S. Money Market Funds. Before the pandemic, Americans held about four trillion dollars in money market funds. Today, that pile has ballooned to an astonishing eight point four four trillion dollars. <short pause> And right now, three-month U.S. Treasury bills pay four point three seven percent \u2014 completely backed by the U.S. government, zero stock-market risk."
+    },
+    {
+      "style": "lively, slightly amused conversational breakdown, ultra clear numbers and enunciation, steady pace",
+      "text": "Multiply those two numbers together. Eight point four four trillion dollars earning four point three seven percent throws off roughly three hundred and sixty-eight BILLION dollars every single year in risk-free interest. <short pause> Divided across three hundred and sixty-five days, that is slightly over ONE BILLION DOLLARS EVERY SINGLE DAY flowing directly to cash holders."
+    },
+    {
+      "style": "clear, engaging analytical storytelling, crisp articulation, steady natural pace",
+      "text": "Now ask the obvious question: who actually owns that cash? Open the Federal Reserve's own Distributional Financial Accounts \u2014 the official ledger of who owns what in America. As of the latest release, the top one percent of households hold thirty-two point five percent of all U.S. net worth \u2014 over sixty trillion dollars. <short pause> The entire bottom fifty percent \u2014 roughly sixty-six million households \u2014 hold just two point three percent, or four point two eight trillion dollars combined."
+    },
+    {
+      "style": "warm, wry conversational punchline, crisp clear closing cadence",
+      "text": "Look at liquid cash alone, and the gap gets even crazier. The top one percent hold nearly two trillion dollars in checkable deposits \u2014 thirty-five times more than the entire bottom half combined. <short pause> So when the Fed hikes rates today, a wealthy household with ten million dollars parked in Treasury bills collects four hundred and thirty-seven thousand dollars a year doing absolutely nothing. Meanwhile, a typical bottom-half household with eight hundred and fifty dollars in savings earns thirty-seven dollars a year \u2014 barely enough for four coffees \u2014 while paying twenty-one percent on their credit card."
+    }
+  ]
+}

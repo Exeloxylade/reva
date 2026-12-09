@@ -1,0 +1,10 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "voice": "voice_ku4zdthyaei6",
+  "turns": [
+    {
+      "style": "Speak with a crisp, articulate, dryly witty British documentary narrator voice at a natural, clear, unhurried pace (around 145-155 WPM). Sound sharp, investigative, engaging, and intelligent \u2014 subtle ironic emphasis on absurd numbers, crisp pauses on punchlines, clear enunciation on financial terms like 10-Q, Form S-3, WKSI, and 4.25 percent.",
+      "text": "So when the Federal Reserve hikes rates and the world's most iconic AI stock drops forty-two percent, where does all that money actually go? Here is the secret most panic headlines miss: wealth doesn't evaporate in a double shock \u2014 it quietly changes hands. Let's look at the three clear winners cashing in right now while momentum traders stare at red screens. Winner number one: the cash and Treasury-bill kings. Look at the official FRED Money Market Fund ledger \u2014 over eight point four four trillion dollars is sitting in short-term cash vehicles. Every time the Fed hikes to four point two five percent, those savers wake up to a guaranteed, risk-free paycheck of roughly four percent plus \u2014 zero volatility, zero SEC filing risk, zero forty-two percent drawdowns. Winner number two: fortress-balance-sheet compounders. Think of cash-heavy holding companies sitting on hundreds of billions in short-term Treasuries \u2014 earning billions in passive interest every quarter while waiting patiently for a forty percent liquidation sale on world-class assets. Winner number three: short-duration cash-flow machines and Wall Street volatility desks. Boring, deeply profitable businesses generating real free cash flow today \u2014 with locked-in low-rate debt and zero dependence on an automatic SEC shelf registration \u2014 quietly absorb rotating institutional capital, while options market makers harvest panic premiums every single time implied volatility spikes through the roof."
+    }
+  ]
+}

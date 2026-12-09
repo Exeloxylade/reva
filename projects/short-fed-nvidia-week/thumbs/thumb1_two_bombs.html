@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px; height: 1920px; overflow: hidden;
+    background: #ffffff;
+    font-family: "Arial Black", "Segoe UI Black", "Impact", sans-serif;
+  }
+  .canvas {
+    position: relative; width: 1080px; height: 1920px;
+    background: #ffffff;
+    background-image: radial-gradient(#cbd5e1 2.2px, transparent 2.2px);
+    background-size: 36px 36px;
+  }
+  svg.bg-fx { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  .pill-top {
+    position: absolute; top: 135px; left: 50%; transform: translateX(-50%) rotate(-1.4deg);
+    background: #0f172a;
+    border: 7px solid #f5b700;
+    border-radius: 34px;
+    padding: 20px 44px;
+    box-shadow: 0 12px 0 rgba(15,23,42,0.16), 0 18px 34px rgba(0,0,0,0.18);
+    white-space: nowrap;
+    font-size: 46px; font-weight: 900; letter-spacing: 1.5px;
+    color: #ffffff;
+  }
+  .pill-top .gold { color: #facc15; }
+  .pill-top .red { color: #f87171; }
+  .hero-weirdo {
+    position: absolute;
+    left: 50%; transform: translateX(-50%);
+    top: 1125px;
+    width: 575px; height: auto;
+    filter: drop-shadow(0 22px 24px rgba(15,23,42,0.18));
+    z-index: 6;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <svg class="bg-fx" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="bombGlowL" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#475569"/>
+        <stop offset="45%" stop-color="#1e293b"/>
+        <stop offset="100%" stop-color="#090d16"/>
+      </radialGradient>
+      <filter id="hardShadow" x="-15%" y="-15%" width="135%" height="135%">
+        <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.22"/>
+      </filter>
+    </defs>
+
+    <!-- Subtle comic action rays radiating from center -->
+    <g opacity="0.16" stroke-linecap="round">
+      <line x1="540" y1="1080" x2="60" y2="540" stroke="#ef4444" stroke-width="10"/>
+      <line x1="540" y1="1080" x2="1020" y2="540" stroke="#ef4444" stroke-width="10"/>
+      <line x1="540" y1="1080" x2="-40" y2="960" stroke="#f59e0b" stroke-width="12"/>
+      <line x1="540" y1="1080" x2="1120" y2="960" stroke="#f59e0b" stroke-width="12"/>
+      <line x1="540" y1="1080" x2="40" y2="1460" stroke="#ef4444" stroke-width="10"/>
+      <line x1="540" y1="1080" x2="1040" y2="1460" stroke="#ef4444" stroke-width="10"/>
+      <line x1="540" y1="1080" x2="220" y2="1780" stroke="#f59e0b" stroke-width="9"/>
+      <line x1="540" y1="1080" x2="860" y2="1780" stroke="#f59e0b" stroke-width="9"/>
+    </g>
+
+    <!-- Massive Crisp Comic-Outlined Headline -->
+    <g text-anchor="middle" font-family="Arial Black, Segoe UI Black, Impact, sans-serif" font-weight="900">
+      <!-- Shadow layer -->
+      <text x="540" y="424" font-size="168" fill="#cbd5e1" letter-spacing="-3">2 BOMBS.</text>
+      <text x="540" y="412" font-size="168" fill="#0f172a" stroke="#ffffff" stroke-width="10" paint-order="stroke fill" letter-spacing="-3">2 BOMBS.</text>
+
+      <text x="540" y="608" font-size="184" fill="#cbd5e1" letter-spacing="-3">1 WEEK.</text>
+      <text x="540" y="594" font-size="184" fill="#ef4444" stroke="#0f172a" stroke-width="24" stroke-linejoin="round" paint-order="stroke fill" letter-spacing="-3">1 WEEK.</text>
+    </g>
+
+    <!-- LEFT CARTOON BOMB: 4.25% FED -->
+    <g transform="translate(285, 922) rotate(-10)" filter="url(#hardShadow)">
+      <!-- Fuse -->
+      <path d="M 8,-148 Q 36,-215 98,-205" fill="none" stroke="#b45309" stroke-width="15" stroke-linecap="round"/>
+      <path d="M 8,-148 Q 36,-215 98,-205" fill="none" stroke="#f59e0b" stroke-width="8" stroke-linecap="round"/>
+      <!-- Spark Star -->
+      <g transform="translate(104, -206)">
+        <polygon points="0,-46 12,-14 46,-14 18,8 28,42 0,20 -28,42 -18,8 -46,-14 -12,-14" fill="#facc15" stroke="#ea580c" stroke-width="6" stroke-linejoin="round"/>
+        <circle cx="0" cy="0" r="13" fill="#ffffff"/>
+      </g>
+      <!-- Cap -->
+      <rect x="-42" y="-168" width="84" height="36" rx="10" fill="#334155" stroke="#0f172a" stroke-width="10"/>
+      <!-- Sphere -->
+      <circle cx="0" cy="0" r="152" fill="url(#bombGlowL)" stroke="#0f172a" stroke-width="14"/>
+      <!-- Gloss -->
+      <ellipse cx="-56" cy="-58" rx="34" ry="20" transform="rotate(-32 -56 -58)" fill="#ffffff" opacity="0.22"/>
+      <!-- Screen Pill -->
+      <rect x="-112" y="-44" width="224" height="84" rx="18" fill="#dc2626" stroke="#0f172a" stroke-width="7"/>
+      <text x="0" y="16" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="56" font-weight="900" fill="#ffffff">4.25%</text>
+      <text x="0" y="88" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="30" font-weight="900" fill="#facc15" letter-spacing="1.5">FED HIKE ↑</text>
+    </g>
+
+    <!-- RIGHT CARTOON BOMB: -42% NVIDIA -->
+    <g transform="translate(795, 922) rotate(10)" filter="url(#hardShadow)">
+      <!-- Fuse -->
+      <path d="M -8,-148 Q -36,-215 -98,-205" fill="none" stroke="#b45309" stroke-width="15" stroke-linecap="round"/>
+      <path d="M -8,-148 Q -36,-215 -98,-205" fill="none" stroke="#f59e0b" stroke-width="8" stroke-linecap="round"/>
+      <!-- Spark Star -->
+      <g transform="translate(-104, -206)">
+        <polygon points="0,-48 13,-14 48,-14 19,8 30,44 0,21 -30,44 -19,8 -48,-14 -13,-14" fill="#facc15" stroke="#dc2626" stroke-width="6" stroke-linejoin="round"/>
+        <circle cx="0" cy="0" r="13" fill="#ffffff"/>
+      </g>
+      <!-- Cap -->
+      <rect x="-42" y="-168" width="84" height="36" rx="10" fill="#334155" stroke="#0f172a" stroke-width="10"/>
+      <!-- Sphere -->
+      <circle cx="0" cy="0" r="152" fill="url(#bombGlowL)" stroke="#0f172a" stroke-width="14"/>
+      <!-- Gloss -->
+      <ellipse cx="-56" cy="-58" rx="34" ry="20" transform="rotate(-32 -56 -58)" fill="#ffffff" opacity="0.22"/>
+      <!-- Screen Pill -->
+      <rect x="-112" y="-44" width="224" height="84" rx="18" fill="#16a34a" stroke="#0f172a" stroke-width="7"/>
+      <text x="0" y="16" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="60" font-weight="900" fill="#ffffff">-42%</text>
+      <text x="0" y="88" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="30" font-weight="900" fill="#4ade80" letter-spacing="1.5">NVIDIA ↓</text>
+    </g>
+
+    <!-- Comic Panic Exclamation Marks flanking Weirdo -->
+    <g font-family="Arial Black, sans-serif" font-weight="900" font-size="112">
+      <text x="145" y="1295" transform="rotate(-14 145 1295)" fill="#ef4444" stroke="#0f172a" stroke-width="18" paint-order="stroke fill">!</text>
+      <text x="895" y="1295" transform="rotate(14 895 1295)" fill="#ef4444" stroke="#0f172a" stroke-width="18" paint-order="stroke fill">!</text>
+    </g>
+
+    <!-- Ground shadow under hero -->
+    <ellipse cx="540" cy="1798" rx="260" ry="26" fill="#0f172a" opacity="0.14"/>
+  </svg>
+
+  <div class="pill-top">FED <span class="gold">4.25%</span> &nbsp;·&nbsp; NVIDIA <span class="red">-42%</span></div>
+  <img class="hero-weirdo" src="weirdo_shock_hd.png" alt="Shocked Little Weirdo" />
+</div>
+<script>
+  window.addEventListener('load', () => { setTimeout(() => { window.READY = true; }, 120); });
+</script>
+</body>
+</html>

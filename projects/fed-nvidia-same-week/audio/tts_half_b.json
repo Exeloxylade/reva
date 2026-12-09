@@ -1,0 +1,54 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "voice": "voice_ku4zdthyaei6",
+  "turns": [
+    {
+      "style": "calm clear British documentary narrator, speaking slowly and deliberately",
+      "text": "So now we know what each bomb was. Washington hiked to four point two five percent to defend the bond market. Santa Clara tripped an S.E.C. control alarm and stared down the shelf trapdoor. <short pause> But why did those two events amplify each other so violently in the exact same week? <short pause> The answer comes down to one single word every bond trader respects and almost every hype trader ignores: duration."
+    },
+    {
+      "style": "patient engaging British teacher, warm unhurried pace",
+      "text": "<short pause> Every stock price on Earth is just the present value of future cash flows, discounted back to today using the risk-free interest rate. <short pause> Put two completely different companies under a giant steel rate press. Company A is a dull, reliable supermarket paying real cash over years one, two, and three. Drop a four point two five percent Fed rate weight onto Company A, and its fair value barely twitches -- minus four percent."
+    },
+    {
+      "style": "clear analytical British documentary voice, measured pacing",
+      "text": "<short pause> Now slide Company B under that exact same press. Company B is a forty-times-earnings A.I. superstar whose biggest profits live five, seven, and ten years in the future. <short pause> When the risk-free discount rate jumps to four point two five percent, compounding discount math crushes every distant future dollar -- slicing roughly twenty-eight percent off fair value even if next quarter's earnings never miss by a penny. <short pause> That is why high-multiple tech stocks behave like twenty-year bonds in disguise."
+    },
+    {
+      "style": "grounded investigative narrator, crisp and steady",
+      "text": "<short pause> Check the official FRED ten-year Treasury yield right next to the Nasdaq Composite, closing above twenty-four thousand this week. <short pause> Across every tightening cycle, the sequence runs like clockwork. First, rising risk-free yields drain the valuation cushion underneath expensive growth stocks. Second, the moment any governance crack appears, there is no cheap-money trampoline left to break the fall. <short pause> A Fed hike and a late 10-Q in the same week didn't simply add together -- they multiplied."
+    },
+    {
+      "style": "dramatic calm British storyteller, deliberate cadence",
+      "text": "<long pause> Watch how brutally fast that tore through Nvidia's 2026 chart. For nine straight months, the stock looked invincible. January opened around one hundred and ninety-four dollars. May surged past two hundred and thirty-six. October sixth hit an all-time record high of two hundred and forty-three dollars and thirty-seven cents -- nearly a six-trillion-dollar titan. <long pause> Then the floor vanished. November cracked down through two hundred and ten. December first opened near one sixty. And after the Form N.T. 10-Q collided with the Fed's hawkish hike, shares dropped into the one-thirties -- closing near one hundred and thirty-eight dollars and eighty-one cents. <short pause> A savage forty-two point nine percent collapse in sixty days, erasing over two and a half trillion dollars."
+    },
+    {
+      "style": "clear structured analytical voice, unhurried and crisp",
+      "text": "<short pause> Beneath the headlines, three mechanical dominoes turned a pullback into an avalanche. <short pause> Domino one was macro compression: with the Fed back at four point two five percent, valuation models across every mega-cap A.I. leader repriced lower. <short pause> Domino two was institutional risk charters. Giant pension funds and sovereign desks literally cannot hold full positions when a Form N.T. 10-Q warns prior internal control sign-offs may no longer be relied upon -- compliance desks trim automatically."
+    },
+    {
+      "style": "wry amused British wit, light conversational rhythm",
+      "text": "<short pause> And domino three was pure retail leverage. During autumn euphoria, billions jammed into two-times leveraged single-stock Nvidia E.T.F.s and margin accounts. <short pause> Leverage feels like magic going up. Coming down, it is a trapdoor of its own. Once key support broke, automated margin calls and daily E.T.F. rebalancing forced mechanical selling wave after wave. <short pause> Forced liquidation does not read Vera Rubin gross margins -- it just hits whatever bid is left."
+    },
+    {
+      "style": "warm amused British storyteller, unhurried wry tone",
+      "text": "<long pause> Now here is what panic headlines always miss. When two and a half trillion dollars drops off an A.I. giant during a Fed hike, did that wealth evaporate into space? <short pause> Nope. Capital rarely vanishes -- it quietly rotates into somebody else's pocket. So while leveraged traders stared at red screens this week, who actually won? <short pause> Meet the three quiet winners of a Fed hike plus an A.I. crash."
+    },
+    {
+      "style": "clear relaxed documentary voice, crisp pacing",
+      "text": "<short pause> Winner one: the Cash and Treasury-Bill Kings. Pull up the official FRED Money Market Fund ledger -- over eight point four four trillion dollars parked in short-term cash. <short pause> Every time the Fed hikes to four point two five percent, patient savers wake up to guaranteed yields above four percent -- zero volatility, zero filing drama, zero forty-two percent drawdowns. <short pause> Winner two: Fortress-Balance-Sheet Compounders. Pull up the Federal Reserve Distributional Financial Accounts. Cash-rich giants sitting on hundreds of billions in T-bills collect passive interest every quarter while waiting for forced margin sellers to put great businesses on a forty percent sale."
+    },
+    {
+      "style": "steady insightful British narrator, measured warmth",
+      "text": "<short pause> And winner three: Short-Duration Cash-Flow Machines and Volatility Desks. Boring, profitable companies generating real cash today -- with locked-in debt and zero reliance on an S.E.C. shelf -- quietly absorb institutional rotation, while options desks harvest record panic premiums whenever volatility spikes."
+    },
+    {
+      "style": "warm authoritative reflective British narrator, slow and memorable",
+      "text": "<long pause> Step back for a moment, because this week is not a freak one-off -- it is a cycle that repeats every decade. <short pause> Telecom fiber in two thousand, cloud software in twenty twenty-two, and A.I. silicon in twenty twenty-six all follow the exact same script: sticky inflation forces the central bank to raise the risk-free floor right as a market darling reveals a governance crack. <short pause> So tape three timeless rules above your screen."
+    },
+    {
+      "style": "calm decisive closing British cadence, unhurried and crisp",
+      "text": "<short pause> Rule one: never confuse monstrous revenue with bulletproof governance. One hundred and fifteen billion in quarterly sales still fell forty-two percent the week a Form N.T. 10-Q questioned tone at the top. <short pause> Rule two: respect the risk-free discount rate. Above four percent Fed Funds, cash isn't dead weight -- it is paid patience. <short pause> And rule three: read the primary filings before trusting the loudest hype account online. The biggest traps on Wall Street are rarely locked in secret backrooms. <short pause> They are sitting right there in plain sight -- on federalreserve dot gov, and s.e.c. dot gov."
+    }
+  ]
+}

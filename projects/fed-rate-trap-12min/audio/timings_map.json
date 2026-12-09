@@ -1,0 +1,676 @@
+{
+  "ch1": {
+    "duration": 111.98,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 5.51,
+        "dur": 5.51,
+        "pause_after": 0.29
+      },
+      {
+        "start": 5.81,
+        "end": 13.87,
+        "dur": 8.06,
+        "pause_after": 0.32
+      },
+      {
+        "start": 14.19,
+        "end": 22.09,
+        "dur": 7.9,
+        "pause_after": 0.75
+      },
+      {
+        "start": 22.84,
+        "end": 23.47,
+        "dur": 0.64,
+        "pause_after": 0.43
+      },
+      {
+        "start": 23.91,
+        "end": 33.51,
+        "dur": 9.6,
+        "pause_after": 0.48
+      },
+      {
+        "start": 33.99,
+        "end": 35.75,
+        "dur": 1.76,
+        "pause_after": 0.35
+      },
+      {
+        "start": 36.1,
+        "end": 39.74,
+        "dur": 3.64,
+        "pause_after": 0.4
+      },
+      {
+        "start": 40.13,
+        "end": 42.17,
+        "dur": 2.04,
+        "pause_after": 0.82
+      },
+      {
+        "start": 42.99,
+        "end": 46.5,
+        "dur": 3.52,
+        "pause_after": 0.51
+      },
+      {
+        "start": 47.01,
+        "end": 54.84,
+        "dur": 7.83,
+        "pause_after": 0.65
+      },
+      {
+        "start": 55.49,
+        "end": 60.96,
+        "dur": 5.47,
+        "pause_after": 0.48
+      },
+      {
+        "start": 61.44,
+        "end": 65.8,
+        "dur": 4.36,
+        "pause_after": 0.53
+      },
+      {
+        "start": 66.34,
+        "end": 69.56,
+        "dur": 3.22,
+        "pause_after": 0.42
+      },
+      {
+        "start": 69.97,
+        "end": 80.45,
+        "dur": 10.47,
+        "pause_after": 0.43
+      },
+      {
+        "start": 80.87,
+        "end": 88.0,
+        "dur": 7.13,
+        "pause_after": 0.58
+      },
+      {
+        "start": 88.58,
+        "end": 88.85,
+        "dur": 0.27,
+        "pause_after": 0.29
+      },
+      {
+        "start": 89.14,
+        "end": 93.83,
+        "dur": 4.68,
+        "pause_after": 0.39
+      },
+      {
+        "start": 94.22,
+        "end": 95.17,
+        "dur": 0.95,
+        "pause_after": 0.48
+      },
+      {
+        "start": 95.66,
+        "end": 101.45,
+        "dur": 5.79,
+        "pause_after": 0.3
+      },
+      {
+        "start": 101.75,
+        "end": 111.98,
+        "dur": 10.23,
+        "pause_after": 0.0
+      }
+    ]
+  },
+  "ch2": {
+    "duration": 119.5,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 4.93,
+        "dur": 4.93,
+        "pause_after": 0.42
+      },
+      {
+        "start": 5.35,
+        "end": 10.08,
+        "dur": 4.73,
+        "pause_after": 0.48
+      },
+      {
+        "start": 10.56,
+        "end": 15.62,
+        "dur": 5.06,
+        "pause_after": 0.3
+      },
+      {
+        "start": 15.92,
+        "end": 20.2,
+        "dur": 4.29,
+        "pause_after": 0.38
+      },
+      {
+        "start": 20.58,
+        "end": 20.81,
+        "dur": 0.23,
+        "pause_after": 0.4
+      },
+      {
+        "start": 21.21,
+        "end": 24.67,
+        "dur": 3.46,
+        "pause_after": 0.39
+      },
+      {
+        "start": 25.06,
+        "end": 40.65,
+        "dur": 15.59,
+        "pause_after": 0.39
+      },
+      {
+        "start": 41.04,
+        "end": 43.01,
+        "dur": 1.97,
+        "pause_after": 0.69
+      },
+      {
+        "start": 43.7,
+        "end": 49.53,
+        "dur": 5.84,
+        "pause_after": 0.44
+      },
+      {
+        "start": 49.97,
+        "end": 58.92,
+        "dur": 8.95,
+        "pause_after": 0.51
+      },
+      {
+        "start": 59.43,
+        "end": 59.77,
+        "dur": 0.34,
+        "pause_after": 0.31
+      },
+      {
+        "start": 60.08,
+        "end": 67.04,
+        "dur": 6.96,
+        "pause_after": 0.36
+      },
+      {
+        "start": 67.41,
+        "end": 68.38,
+        "dur": 0.97,
+        "pause_after": 0.47
+      },
+      {
+        "start": 68.85,
+        "end": 76.26,
+        "dur": 7.41,
+        "pause_after": 0.56
+      },
+      {
+        "start": 76.82,
+        "end": 88.89,
+        "dur": 12.08,
+        "pause_after": 0.57
+      },
+      {
+        "start": 89.46,
+        "end": 93.8,
+        "dur": 4.34,
+        "pause_after": 0.41
+      },
+      {
+        "start": 94.21,
+        "end": 103.63,
+        "dur": 9.42,
+        "pause_after": 0.56
+      },
+      {
+        "start": 104.19,
+        "end": 111.9,
+        "dur": 7.71,
+        "pause_after": 0.66
+      },
+      {
+        "start": 112.56,
+        "end": 114.16,
+        "dur": 1.6,
+        "pause_after": 0.63
+      },
+      {
+        "start": 114.79,
+        "end": 119.5,
+        "dur": 4.71,
+        "pause_after": 0.0
+      }
+    ]
+  },
+  "ch3": {
+    "duration": 129.93,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 9.66,
+        "dur": 9.66,
+        "pause_after": 0.4
+      },
+      {
+        "start": 10.06,
+        "end": 15.71,
+        "dur": 5.65,
+        "pause_after": 0.4
+      },
+      {
+        "start": 16.11,
+        "end": 18.38,
+        "dur": 2.28,
+        "pause_after": 0.63
+      },
+      {
+        "start": 19.01,
+        "end": 20.4,
+        "dur": 1.38,
+        "pause_after": 0.48
+      },
+      {
+        "start": 20.88,
+        "end": 29.75,
+        "dur": 8.87,
+        "pause_after": 0.33
+      },
+      {
+        "start": 30.08,
+        "end": 35.82,
+        "dur": 5.74,
+        "pause_after": 0.31
+      },
+      {
+        "start": 36.13,
+        "end": 36.43,
+        "dur": 0.3,
+        "pause_after": 0.39
+      },
+      {
+        "start": 36.82,
+        "end": 43.38,
+        "dur": 6.56,
+        "pause_after": 0.52
+      },
+      {
+        "start": 43.9,
+        "end": 55.29,
+        "dur": 11.39,
+        "pause_after": 0.34
+      },
+      {
+        "start": 55.63,
+        "end": 63.82,
+        "dur": 8.19,
+        "pause_after": 0.29
+      },
+      {
+        "start": 64.11,
+        "end": 73.69,
+        "dur": 9.58,
+        "pause_after": 0.52
+      },
+      {
+        "start": 74.22,
+        "end": 74.5,
+        "dur": 0.28,
+        "pause_after": 0.6
+      },
+      {
+        "start": 75.1,
+        "end": 79.66,
+        "dur": 4.56,
+        "pause_after": 0.35
+      },
+      {
+        "start": 80.0,
+        "end": 85.36,
+        "dur": 5.36,
+        "pause_after": 0.39
+      },
+      {
+        "start": 85.76,
+        "end": 91.62,
+        "dur": 5.86,
+        "pause_after": 0.33
+      },
+      {
+        "start": 91.95,
+        "end": 100.6,
+        "dur": 8.64,
+        "pause_after": 0.97
+      },
+      {
+        "start": 101.57,
+        "end": 102.79,
+        "dur": 1.22,
+        "pause_after": 0.41
+      },
+      {
+        "start": 103.2,
+        "end": 111.11,
+        "dur": 7.91,
+        "pause_after": 0.35
+      },
+      {
+        "start": 111.46,
+        "end": 114.5,
+        "dur": 3.04,
+        "pause_after": 1.05
+      },
+      {
+        "start": 115.55,
+        "end": 122.19,
+        "dur": 6.65,
+        "pause_after": 0.34
+      },
+      {
+        "start": 122.53,
+        "end": 127.68,
+        "dur": 5.15,
+        "pause_after": 0.59
+      },
+      {
+        "start": 128.27,
+        "end": 129.93,
+        "dur": 1.66,
+        "pause_after": 0.0
+      }
+    ]
+  },
+  "ch4": {
+    "duration": 128.51,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 6.25,
+        "dur": 6.25,
+        "pause_after": 0.41
+      },
+      {
+        "start": 6.67,
+        "end": 9.43,
+        "dur": 2.77,
+        "pause_after": 0.32
+      },
+      {
+        "start": 9.76,
+        "end": 15.9,
+        "dur": 6.14,
+        "pause_after": 0.63
+      },
+      {
+        "start": 16.53,
+        "end": 20.18,
+        "dur": 3.65,
+        "pause_after": 0.31
+      },
+      {
+        "start": 20.49,
+        "end": 25.23,
+        "dur": 4.74,
+        "pause_after": 0.46
+      },
+      {
+        "start": 25.69,
+        "end": 30.95,
+        "dur": 5.26,
+        "pause_after": 0.45
+      },
+      {
+        "start": 31.4,
+        "end": 39.42,
+        "dur": 8.01,
+        "pause_after": 0.66
+      },
+      {
+        "start": 40.08,
+        "end": 41.7,
+        "dur": 1.62,
+        "pause_after": 0.6
+      },
+      {
+        "start": 42.3,
+        "end": 52.24,
+        "dur": 9.93,
+        "pause_after": 0.45
+      },
+      {
+        "start": 53.07,
+        "end": 60.35,
+        "dur": 7.28,
+        "pause_after": 0.57
+      },
+      {
+        "start": 60.92,
+        "end": 62.76,
+        "dur": 1.84,
+        "pause_after": 0.61
+      },
+      {
+        "start": 63.37,
+        "end": 65.46,
+        "dur": 2.1,
+        "pause_after": 0.63
+      },
+      {
+        "start": 66.09,
+        "end": 72.25,
+        "dur": 6.16,
+        "pause_after": 0.57
+      },
+      {
+        "start": 72.82,
+        "end": 82.07,
+        "dur": 9.25,
+        "pause_after": 0.48
+      },
+      {
+        "start": 82.55,
+        "end": 89.71,
+        "dur": 7.16,
+        "pause_after": 0.36
+      },
+      {
+        "start": 90.07,
+        "end": 93.12,
+        "dur": 3.06,
+        "pause_after": 0.75
+      },
+      {
+        "start": 93.87,
+        "end": 106.12,
+        "dur": 12.24,
+        "pause_after": 0.59
+      },
+      {
+        "start": 106.71,
+        "end": 117.39,
+        "dur": 10.69,
+        "pause_after": 0.46
+      },
+      {
+        "start": 117.86,
+        "end": 128.51,
+        "dur": 10.65,
+        "pause_after": 0.0
+      }
+    ]
+  },
+  "ch5": {
+    "duration": 125.03,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 4.26,
+        "dur": 4.26,
+        "pause_after": 0.31
+      },
+      {
+        "start": 4.57,
+        "end": 18.31,
+        "dur": 13.74,
+        "pause_after": 0.42
+      },
+      {
+        "start": 18.73,
+        "end": 28.41,
+        "dur": 9.68,
+        "pause_after": 0.4
+      },
+      {
+        "start": 28.81,
+        "end": 34.83,
+        "dur": 6.02,
+        "pause_after": 0.64
+      },
+      {
+        "start": 35.47,
+        "end": 43.29,
+        "dur": 7.82,
+        "pause_after": 0.67
+      },
+      {
+        "start": 43.96,
+        "end": 48.54,
+        "dur": 4.58,
+        "pause_after": 0.35
+      },
+      {
+        "start": 48.88,
+        "end": 50.17,
+        "dur": 1.29,
+        "pause_after": 0.29
+      },
+      {
+        "start": 50.46,
+        "end": 52.1,
+        "dur": 1.64,
+        "pause_after": 0.44
+      },
+      {
+        "start": 52.53,
+        "end": 62.13,
+        "dur": 9.6,
+        "pause_after": 0.38
+      },
+      {
+        "start": 62.51,
+        "end": 70.83,
+        "dur": 8.32,
+        "pause_after": 0.52
+      },
+      {
+        "start": 71.35,
+        "end": 83.33,
+        "dur": 11.98,
+        "pause_after": 0.66
+      },
+      {
+        "start": 83.99,
+        "end": 99.26,
+        "dur": 15.27,
+        "pause_after": 0.8
+      },
+      {
+        "start": 100.07,
+        "end": 110.41,
+        "dur": 10.35,
+        "pause_after": 0.58
+      },
+      {
+        "start": 110.99,
+        "end": 115.37,
+        "dur": 4.38,
+        "pause_after": 0.39
+      },
+      {
+        "start": 115.76,
+        "end": 125.03,
+        "dur": 9.27,
+        "pause_after": 0.0
+      }
+    ]
+  },
+  "ch6": {
+    "duration": 141.53,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 2.21,
+        "dur": 2.21,
+        "pause_after": 0.4
+      },
+      {
+        "start": 2.62,
+        "end": 17.84,
+        "dur": 15.22,
+        "pause_after": 0.78
+      },
+      {
+        "start": 18.62,
+        "end": 36.6,
+        "dur": 17.99,
+        "pause_after": 0.36
+      },
+      {
+        "start": 36.96,
+        "end": 46.95,
+        "dur": 9.99,
+        "pause_after": 0.69
+      },
+      {
+        "start": 47.64,
+        "end": 70.58,
+        "dur": 22.93,
+        "pause_after": 0.29
+      },
+      {
+        "start": 71.17,
+        "end": 78.35,
+        "dur": 7.19,
+        "pause_after": 0.51
+      },
+      {
+        "start": 78.87,
+        "end": 92.42,
+        "dur": 13.56,
+        "pause_after": 0.44
+      },
+      {
+        "start": 92.86,
+        "end": 101.26,
+        "dur": 8.39,
+        "pause_after": 0.41
+      },
+      {
+        "start": 101.66,
+        "end": 109.23,
+        "dur": 7.57,
+        "pause_after": 0.68
+      },
+      {
+        "start": 109.91,
+        "end": 130.67,
+        "dur": 20.76,
+        "pause_after": 0.65
+      },
+      {
+        "start": 131.32,
+        "end": 141.53,
+        "dur": 10.21,
+        "pause_after": 0.0
+      }
+    ]
+  },
+  "total_audio_sec": 756.48,
+  "total_audio_min": 12.61
+}

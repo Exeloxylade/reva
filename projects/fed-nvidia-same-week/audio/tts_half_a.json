@@ -1,0 +1,50 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "voice": "voice_ku4zdthyaei6",
+  "turns": [
+    {
+      "style": "calm intrigued British documentary narrator, speaking slowly and clearly",
+      "text": "This week on Wall Street, something genuinely bizarre happened. <short pause> Two separate financial bombs went off in the exact same week. <short pause> First, the Federal Reserve hiked interest rates back up to four point two five percent. <short pause> And in the very same week, Nvidia -- the heavyweight champion of the artificial intelligence boom -- collapsed forty-two percent from its peak, and missed a critical S.E.C. filing deadline."
+    },
+    {
+      "style": "warm wry British storyteller, unhurried dry wit",
+      "text": "<long pause> Pause for a second and think about how upside-down that is. Normally, when the biggest stock on Earth slides off a cliff, the central bank rushes in with emergency rate cuts and a warm blanket. <short pause> Not this week. This week, the Federal Reserve slammed the brakes while Silicon Valley was already skidding sideways across the motorway. <short pause> Two bombs. One week. So why on earth did they happen together?"
+    },
+    {
+      "style": "calm authoritative investigative narrator, steady unhurried cadence",
+      "text": "<long pause> To untangle the collision, let's open both files one by one -- starting in Washington. Why did the Fed hike rates right into an A.I. meltdown? <short pause> Pull up the Fed's actual rulebook: Section 2A of the Federal Reserve Act. Congress gave the central bank just two legal jobs -- maximum employment, and stable prices at two percent inflation. <short pause> Read every line on that page carefully. Notice what is completely missing? Rescuing tech stock portfolios."
+    },
+    {
+      "style": "clear analytical British documentary voice, measured pacing",
+      "text": "<short pause> Now check the official FRED inflation receipts. All year, Wall Street assumed inflation was neatly buried. <short pause> Instead, headline Consumer Price Index inflation turned straight back up toward three point seven percent. Even worse, Core P.C.E. -- the Fed's own favourite gauge -- crept higher for four consecutive months, moving away from two percent, not toward it. <short pause> And while stock traders stared at graphics chips, the real boss of Wall Street -- the Treasury bond market -- started losing patience."
+    },
+    {
+      "style": "serious grounded documentary tone, deliberate emphasis",
+      "text": "<short pause> Look at the ten-year Treasury yield pressing dangerously close to the five point one percent cliff. Above five percent, federal interest bills spiral and thirty-year mortgages freeze solid. <short pause> That left policymakers trapped. If the Fed blinked this week just to save A.I. stocks, bond vigilantes would dump Treasuries and shove borrowing costs higher anyway. <short pause> So this week, the F.O.M.C. made the hard call: hike twenty-five basis points to four to four point two five percent -- regardless of what Nvidia was doing."
+    },
+    {
+      "style": "curious storytelling narrator, warm conversational rhythm",
+      "text": "<long pause> Now fly three thousand miles west to Santa Clara for bomb number two -- because on paper, Nvidia's collapse makes almost zero sense. <short pause> Open Nvidia's actual third-quarter fiscal 2027 numbers. Quarterly revenue surged to one hundred and fifteen point eight billion dollars -- more than doubling year over year. <short pause> Data Center sales alone hit one hundred and seven point six billion as Vera Rubin racks shipped non-stop. GAAP net profit topped sixty-five point three billion dollars in a single quarter, at an astonishing seventy-four point eight percent gross margin."
+    },
+    {
+      "style": "dry skeptical British wit, unhurried and crisp",
+      "text": "<long pause> Read that again. A machine earning sixty-five billion dollars in quarterly profit does NOT crash forty-two percent because customers got bored of GPUs. <short pause> So what cracked the dam? <short pause> Pull up Nvidia's real S.E.C. EDGAR filing from December fourth: Form N.T. 10-Q -- Notification of Late Filing. Nvidia officially admitted it could not file its quarterly Form 10-Q on time without unreasonable effort or expense."
+    },
+    {
+      "style": "focused investigative narrator, clear deliberate delivery",
+      "text": "<short pause> Under S.E.C. Rule 12b-25, filing that notice buys exactly five calendar days of grace -- placing the drop-dead deadline squarely in this very week. <short pause> And buried inside Part Three is the real grenade. An independent board investigation uncovered material weaknesses in internal control over financial reporting. <short pause> In plain black and white, the filing admits senior management failed to set an appropriate tone at the top, flagging unescalated Speak Up Hotline reports, conflict-of-interest lapses, and congressional export-control scrutiny. <short pause> The chips were selling. The corporate controls were cracking."
+    },
+    {
+      "style": "warm playful British wit, clear conversational pace",
+      "text": "<long pause> Now you might be thinking: fair enough, the paperwork is five days late -- email it to Washington on Monday, grab a cup of tea, and move on. <short pause> Unfortunately, corporate finance doesn't work like a late university essay. Missing that five-day Form 10-Q grace period trips one of the nastiest trapdoors in S.E.C. law: losing your shelf. <short pause> Let's translate that out of lawyer-speak."
+    },
+    {
+      "style": "clear patient explainer, steady unhurried cadence",
+      "text": "<short pause> Open Title Seventeen of the Code of Federal Regulations, Section 230.405. A giant like Nvidia normally holds elite Well-Known Seasoned Issuer status -- or W.K.S.I. <short pause> That VIP badge unlocks an automatic shelf registration called Form S-3ASR. Picture a pre-stocked express lane straight into the capital markets: need to issue five billion dollars in bonds overnight or roll over debt before breakfast? You grab securities straight off the shelf -- effective immediately, zero S.E.C. waiting room."
+    },
+    {
+      "style": "firm measured analytical voice, building quiet stakes",
+      "text": "<short pause> Now read General Instruction One-A-Three of Form S-3. There is one ironclad rule to keep that shelf open: you must file every single 10-K and 10-Q strictly on time for twelve consecutive months. <short pause> Miss the five-day Rule 12b-25 deadline, and the security shutter slams shut. You become an untimely filer. Automatic W.K.S.I. shelf privileges vanish for twelve full months. <short pause> Every new offering gets shoved back into slow, manual Form S-1 staff reviews -- right as rating agencies watch closely and the Fed just hiked borrowing costs to four point two five percent. <long pause> That is how a five-day filing deadline became a multi-trillion-dollar problem."
+    }
+  ]
+}

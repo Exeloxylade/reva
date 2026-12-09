@@ -1,0 +1,12 @@
+{
+  "opt_in_only": true,
+  "require_local_preview_first": true,
+  "mode": "blender",
+  "gpu": "T4",
+  "blender_version": "4.3.2",
+  "preview_frames": "1,30,60",
+  "full_frames": "1..120",
+  "samples": 64,
+  "fps": 30,
+  "auto_stop_vm": true
+}

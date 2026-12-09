@@ -1,0 +1,13 @@
+{
+  "master_dur": 732.25,
+  "fps": 24,
+  "total_frames": 17574,
+  "chapters": [
+    { "ch": 1, "start": 0.0,     "end": 147.875, "dur": 147.875, "frames": 3549, "title": "Hook & Bomb #1: The Fed 4.25% Hike" },
+    { "ch": 2, "start": 147.875, "end": 253.000, "dur": 105.125, "frames": 2523, "title": "Bomb #2: Nvidia $115.8B Paradox & Dec 4 NT 10-Q" },
+    { "ch": 3, "start": 253.000, "end": 353.375, "dur": 100.375, "frames": 2409, "title": "Lose Your Shelf: WKSI Form S-3ASR vs 12-Month Trapdoor" },
+    { "ch": 4, "start": 353.375, "end": 464.625, "dur": 111.250, "frames": 2670, "title": "Duration Math & FRED 10Y vs Nasdaq Collision" },
+    { "ch": 5, "start": 464.625, "end": 573.500, "dur": 108.875, "frames": 2613, "title": "Nvidia -42.9% Collapse & 3 Cascading Dominoes" },
+    { "ch": 6, "start": 573.500, "end": 732.250, "dur": 158.750, "frames": 3810, "title": "Who Wins ($8.44T Cash) & 3 Evergreen Weird Protocol Rules" }
+  ]
+}

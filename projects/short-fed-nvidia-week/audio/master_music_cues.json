@@ -1,0 +1,16 @@
+{
+  "dur": 59.000,
+  "cues": [
+    {
+      "bed": "investigative",
+      "start": 0.0,
+      "end": 59.000,
+      "offset": 0.0,
+      "fade_in": 0.25,
+      "fade_out": 1.0,
+      "loop_xfade": 4.0,
+      "gain": 0.92,
+      "note": "Continuous Hot Coffee investigative groove across 59s Weird Protocol Short"
+    }
+  ]
+}

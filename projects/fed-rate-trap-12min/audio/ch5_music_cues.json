@@ -1,0 +1,95 @@
+{
+  "dur": 125.125,
+  "cues": [
+    {
+      "bed": "dark_tension",
+      "start": 0.0,
+      "end": 4.55,
+      "offset": 6.0,
+      "fade_in": 0.45,
+      "fade_out": 0.35,
+      "gain": 1.08,
+      "note": "S1: Obsidian chapter divider 05 / The Corporate Shield over Lower Manhattan skyline"
+    },
+    {
+      "bed": "investigative",
+      "start": 4.55,
+      "end": 28.65,
+      "offset": 12.0,
+      "fade_in": 0.45,
+      "fade_out": 0.35,
+      "gain": 0.94,
+      "note": "S2-S3: Corporate debt setup, live NYSE B-roll, real FRED B471RC1Q027SBEA proof, 2020 $339.9B baseline"
+    },
+    {
+      "bed": "dark_tension",
+      "start": 28.65,
+      "end": 35.10,
+      "offset": 26.0,
+      "fade_in": 0.30,
+      "fade_out": 0.08,
+      "gain": 1.12,
+      "note": "S4A: Obsidian ticker B-roll + molten 80x surge -> HARD SILENCE DROP #1 right before 'Almost nothing.'"
+    },
+    {
+      "bed": "investigative",
+      "start": 37.55,
+      "end": 71.10,
+      "offset": 44.0,
+      "fade_in": 0.45,
+      "fade_out": 0.50,
+      "gain": 0.92,
+      "note": "S5-S6: Full $364.7B (+7%) reveal + Shocked Host -> HMW cutting-mat dual receipt comparison"
+    },
+    {
+      "bed": "dry_comedy",
+      "start": 71.10,
+      "end": 88.20,
+      "offset": 4.0,
+      "fade_in": 0.40,
+      "fade_out": 0.08,
+      "gain": 0.95,
+      "note": "S7A: Corporate arbitrage skit (2.80% padlock -> 4.37% T-bills -> +1.57% raise) -> HARD SILENCE DROP #2 on pay-rise punchline!"
+    },
+    {
+      "bed": "dark_tension",
+      "start": 90.00,
+      "end": 99.75,
+      "offset": 54.0,
+      "fade_in": 0.35,
+      "fade_out": 0.45,
+      "gain": 1.04,
+      "note": "S7B: Main St. small business squeezed out by 9.5% floating bank loans"
+    },
+    {
+      "bed": "investigative",
+      "start": 99.75,
+      "end": 114.90,
+      "offset": 72.0,
+      "fade_in": 0.45,
+      "fade_out": 0.08,
+      "gain": 0.92,
+      "note": "S8-S9A: Real FRED MORTGAGE30US 7.21% + brick wall + price cut -> HARD SILENCE DROP #3 before All-Cash Richard!"
+    },
+    {
+      "bed": "dry_comedy",
+      "start": 115.75,
+      "end": 122.35,
+      "offset": 28.0,
+      "fade_in": 0.30,
+      "fade_out": 0.35,
+      "gain": 0.96,
+      "note": "S9B: All-cash Richard calmly walking past the 7.21% mortgage wall to buy the discounted home"
+    },
+    {
+      "bed": "dark_tension",
+      "start": 122.35,
+      "end": 125.125,
+      "offset": 84.0,
+      "fade_in": 0.25,
+      "fade_out": 0.65,
+      "gain": 1.15,
+      "note": "S10: ColdFusion obsidian italic bridge to Chapter 6 ('Then how do rate hikes actually slow inflation at all?')"
+    }
+  ]
+}

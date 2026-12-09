@@ -1,0 +1,80 @@
+{
+  "slug": "weird-protocol-shorts",
+  "parent_style": "simple-chart-econ-explainer",
+  "format": "short",
+  "dimension": "2d",
+  "status": "approved",
+  "triple_confirm_lock": true,
+  "approved_at": "2026-12-10",
+  "approved_proof_video": "projects/short-fed-nvidia-week/out/weird_protocol_short_v5_casual_monkey.mp4",
+  "approved_template_html": "studio/styles/2d/weird-protocol-shorts/showcase/ch1_v5_casual_monkey_template.html",
+  "approved_audio_mixer": "projects/short-fed-nvidia-week/mix_sfx_v5_casual_monkey.py",
+  "status_note": "APPROVED Weird Protocol Shorts visual & audio style focused on Casual Finance (@CasuallyFinance) x Monkey Explains (@MonkeyExplains1999): 100% pure naked #FFFFFF white canvas, live word-by-word handwritten Segoe Print / Comic Sans storytelling with slanted red/green hand-marker stats, raw full-width real SEC/Fed primary filings with sweeping neon highlights & foreground desk/pointer/upside-down-peek acting, 6-fps hand-drawn line-boil cartoon skits with our original Little Weirdo & Friends cast, zero background music, and 9 light warm cartoon micro-pops (512 Hz centroid, 0.05% harshness).",
+  "engine": "hyperframes-2d",
+  "primary_channels": ["casual_finance", "monkey_explains"],
+  "studied_shorts_count": 30,
+  "visual_laws": {
+    "canvas_bg": "#ffffff (100% pure white — zero dark scenes, zero dot-grid, zero SaaS cards, zero subtitle box)",
+    "typography": "Segoe Print / Comic Sans MS handwritten live word-by-word story + inline slanted crimson/emerald marker numbers",
+    "documents": "Raw full-width SEC/Fed filings directly on white + neon-green/yellow highlighter sweeps + Weirdo desk/pointer/peek acting",
+    "skits": "Bold 5-6px ink outlines, 6fps 2-frame deterministic line boil, flat comic fills, physical metaphors",
+    "perf_verified": "avg 1.63ms/frame, p95 7.3ms (1080x1920 @ 24fps, zero shadowBlur)"
+  },
+  "audio_laws": {
+    "music": "NONE (strictly user-locked)",
+    "vo": "Natural 1.00x British Clear 2, -18.5 LUFS, 48kHz stereo",
+    "sfx_style": "8-10 light warm cartoon/paper micro-pops ONLY (no cinema_boom, no glass_crack)",
+    "measured_bus": {"centroid_hz": 512, "harsh_pct": 0.05, "vs_vo_db": -25.3, "duck_db": -5.0}
+  },
+  "channels": {
+    "casual_finance": {
+      "handle": "@CasuallyFinance",
+      "role": "PRIMARY (whiteboard handwriting, raw highlighted filings, desk/pointer/peek acting)",
+      "studies": ["studies/short-cf_cas-1", "studies/short-cf_cas-2", "studies/short-cf_cas-3", "studies/short-cf_cas-4", "studies/short-cf_cas-5"],
+      "top_views": 178000,
+      "sheet": "refs/sheet_cf_cas.jpg"
+    },
+    "monkey_explains": {
+      "handle": "@MonkeyExplains1999",
+      "role": "PRIMARY (bold-ink hand-drawn comedy skits, physical metaphors, warm cartoon micro-pops)",
+      "studies": ["studies/short-monkey-1", "studies/short-monkey-2", "studies/short-monkey-3", "studies/short-monkey-4", "studies/short-monkey-5"],
+      "top_views": 58000,
+      "sheet": "refs/sheet_monkey.jpg"
+    },
+    "primate_economics": {
+      "handle": "@Primateeconomics",
+      "role": "reference archive (deadpan close-up cut timing)",
+      "studies": ["studies/short-primate-1", "studies/short-primate-2", "studies/short-primate-3", "studies/short-primate-4", "studies/short-primate-5"],
+      "top_views": 15000000,
+      "sheet": "refs/sheet_primate.jpg"
+    },
+    "how_money_works": {
+      "handle": "@HowMoneyWorks",
+      "role": "reference archive",
+      "studies": ["studies/short-hmw-1", "studies/short-hmw-2", "studies/short-hmw-3", "studies/short-hmw-4", "studies/short-hmw-5"],
+      "top_views": 2900000,
+      "sheet": "refs/sheet_hmw.jpg"
+    },
+    "coldfusion": {
+      "handle": "@ColdFusion",
+      "role": "reference archive",
+      "studies": ["studies/short-coldf-1", "studies/short-coldf-2", "studies/short-coldf-3", "studies/short-coldf-4", "studies/short-coldf-5"],
+      "top_views": 95000,
+      "sheet": "refs/sheet_coldf.jpg"
+    },
+    "tscs": {
+      "handle": "@TSCS-Research",
+      "role": "reference archive",
+      "studies": ["studies/short-tscs-1", "studies/short-tscs-2", "studies/short-tscs-3", "studies/short-tscs-4", "studies/short-tscs-5"],
+      "top_views": 34000,
+      "sheet": "refs/sheet_tscs.jpg"
+    }
+  },
+  "showcase": [
+    "showcase/v5_casual_monkey_19skits.jpg",
+    "showcase/v5_casual_monkey_polished.jpg",
+    "showcase/v5_casual_monkey_montage.jpg",
+    "showcase/ch1_v5_casual_monkey_template.html"
+  ],
+  "updated_at": "2026-12-10"
+}

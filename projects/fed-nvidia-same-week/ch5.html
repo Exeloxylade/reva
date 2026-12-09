@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Weird Protocol v3 · Ch5 — Nvidia -42.9% Collapse & 3 Dominoes</title>
+<link rel="stylesheet" href="shared/weird_protocol.css">
+<style>
+  html, body { margin:0; padding:0; width:1920px; height:1080px; overflow:hidden; background:#fff; }
+  .scene { position:absolute; inset:0; width:1920px; height:1080px; display:none; }
+  .scene.active { display:block; }
+</style>
+</head>
+<body>
+
+<!-- SCENE 1 (0.00 - 45.60s): Animated 2026 NVDA Peak-to-Trough -42.9% Price Chart -->
+<div class="scene active" id="sc1">
+  <svg id="svg1" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+</div>
+
+<!-- SCENE 2 (45.60 - 79.20s): The 3 Mechanical Dominoes (Macro + Risk Charters + Leverage) -->
+<div class="scene" id="sc2">
+  <svg id="svg2" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+</div>
+
+<!-- SCENE 3 (79.20 - 108.875s): Earned Comedy Peak — 2x ETF Leverage & Forced Liquidation -->
+<div class="scene" id="sc3">
+  <svg id="svg3" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+</div>
+
+<script src="shared/weird_protocol_kit.js"></script>
+<script>
+const DUR = 108.875;
+const el = WP.el, txt = WP.txt, seg = WP.seg, eo = WP.eo, eio = WP.eio, lerp = WP.lerp, clamp = WP.clamp;
+
+WP.preloadImage("assets/docs/nvda_nt10q_part3_plate.png");
+
+/* ================= SCENE 1: 2026 NVDA -42.9% PEAK-TO-TROUGH COLLAPSE (0.00 - 45.60s) ================= */
+const svg1 = document.getElementById("svg1");
+WP.createEditorialBackdrop(svg1, "05 · ANATOMY OF THE -42.9% COLLAPSE", "NVIDIA (NVDA) · 2026 PRICE TRAJECTORY");
+
+txt("Nvidia (NVDA) · From $6 Trillion Titan to -42.9% Cliff", { "data-qc": "1", x: 960, y: 148, "text-anchor": "middle", "font-size": 44, "font-weight": 900, fill: "#111215", class: "ui" }, svg1);
+
+// Main Chart Card (x=112..1360, y=188..940 — 100% pure unobstructed data drama!)
+el("rect", { x: 112, y: 188, width: 1248, height: 752, rx: 16, fill: "#ffffff", stroke: "#cbd5e1", "stroke-width": 2.5 }, svg1);
+
+// Grid lines ($120 to $260)
+const yOf = (p) => 850 - ((p - 120) / 140) * 580; // $120->850, $260->270
+[120, 160, 200, 240].forEach((p) => {
+  const yy = yOf(p);
+  el("line", { x1: 196, y1: yy, x2: 1308, y2: yy, stroke: "#e5e7eb", "stroke-width": 1.8, "stroke-dasharray": "6 6" }, svg1);
+  txt(`$${p}`, { x: 182, y: yy + 6, "text-anchor": "end", "font-size": 16, "font-weight": 800, fill: "#64748b", class: "mono" }, svg1);
+});
+el("line", { x1: 196, y1: 850, x2: 1308, y2: 850, stroke: "#111215", "stroke-width": 3 }, svg1);
+
+// Exact 2026 monthly milestones
+const pts = [
+  { x: 224,  p: 194.04, lbl: "JAN",  tag: "JAN: $194.04",        tShow: 8.1  },
+  { x: 400,  p: 208.00, lbl: "MAR",  tag: "",                    tShow: 9.8  },
+  { x: 580,  p: 236.00, lbl: "MAY",  tag: "MAY: $236.00",        tShow: 11.5 },
+  { x: 756,  p: 228.50, lbl: "AUG",  tag: "",                    tShow: 13.0 },
+  { x: 932,  p: 243.37, lbl: "OCT 6",tag: "ATH: $243.37 (~$6T)", tShow: 14.2 },
+  { x: 1094, p: 209.98, lbl: "NOV",  tag: "NOV: $209.98",        tShow: 24.2 },
+  { x: 1196, p: 159.98, lbl: "DEC 1",tag: "DEC 1: $159.98",      tShow: 27.2 },
+  { x: 1288, p: 138.81, lbl: "DEC 9",tag: "$138.81 (-42.9%)",    tShow: 34.5 }
+];
+pts.forEach((pt) => {
+  txt(pt.lbl, { x: pt.x, y: 888, "text-anchor": "middle", "font-size": 15, "font-weight": 800, fill: "#475569", class: "mono" }, svg1);
+});
+
+// Two smooth progressive SVG polylines: Green bull run (Jan->Oct 6) + Crimson collapse (Oct 6->Dec 9)!
+const bullPathStr = pts.slice(0, 5).map((pt, i) => `${i === 0 ? "M" : "L"} ${pt.x} ${yOf(pt.p).toFixed(1)}`).join(" ");
+const crashPathStr = pts.slice(4).map((pt, i) => `${i === 0 ? "M" : "L"} ${pt.x} ${yOf(pt.p).toFixed(1)}`).join(" ");
+const crashAreaStr = `${crashPathStr} L 1288 850 L 932 850 Z`;
+
+const crashArea = el("path", { d: crashAreaStr, fill: "rgba(220,38,38,0.13)", opacity: 0 }, svg1);
+const bullPath = el("path", { d: bullPathStr, fill: "none", stroke: "#15803d", "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-dasharray": 920, "stroke-dashoffset": 920 }, svg1);
+const crashPath = el("path", { d: crashPathStr, fill: "none", stroke: "#dc2626", "stroke-width": 8, "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-dasharray": 720, "stroke-dashoffset": 720 }, svg1);
+
+// Milestone callout badges
+const tagBadges = pts.filter((p) => p.tag).map((pt, idx) => {
+  const isCrash = pt.tShow >= 24;
+  const g = el("g", { opacity: 0 }, svg1);
+  const yy = yOf(pt.p);
+  el("circle", { cx: pt.x, cy: yy, r: 9, fill: isCrash ? "#dc2626" : "#15803d", stroke: "#ffffff", "stroke-width": 3 }, g);
+  const offY = idx === 2 ? -54 : (idx === 3 ? -48 : (idx === 4 ? 18 : (idx === 5 ? 20 : -52)));
+  const offX = idx === 5 ? -180 : (idx === 4 ? -156 : -96);
+  const bw = idx === 2 ? 248 : (idx === 5 ? 210 : 182);
+  el("rect", { x: pt.x + offX, y: yy + offY, width: bw, height: 36, rx: 7, fill: isCrash ? "#b91c1c" : "#0f1013" }, g);
+  txt(pt.tag, { x: pt.x + offX + bw / 2, y: yy + offY + 24, "text-anchor": "middle", "font-size": 16, "font-weight": 900, fill: "#ffffff", class: "mono" }, g);
+  return { g, tShow: pt.tShow };
+});
+txt("SOURCE: NASDAQ HISTORICAL DATA & SEC FORM NT 10-Q", { x: 146, y: 924, "font-size": 13, "font-weight": 700, fill: "#64748b", class: "mono" }, svg1);
+
+// Right Stat Stack (x=1398..1808, y=188..940)
+const stPeak = el("g", { opacity: 0 }, svg1);
+el("rect", { x: 1398, y: 188, width: 410, height: 168, rx: 14, fill: "#f0fdf4", stroke: "#15803d", "stroke-width": 2.5 }, stPeak);
+txt("OCT 6 ALL-TIME HIGH", { x: 1428, y: 230, "font-size": 15, "font-weight": 900, fill: "#15803d", class: "mono" }, stPeak);
+txt("$243.37", { "data-qc": "1", x: 1428, y: 300, "font-size": 58, "font-weight": 900, fill: "#14532d", class: "mono" }, stPeak);
+txt("~$6.0 Trillion Market Cap", { x: 1428, y: 338, "font-size": 18, "font-weight": 700, fill: "#166534", class: "ui" }, stPeak);
+
+const stLow = el("g", { opacity: 0 }, svg1);
+el("rect", { x: 1398, y: 382, width: 410, height: 168, rx: 14, fill: "#fef2f2", stroke: "#dc2626", "stroke-width": 2.5 }, stLow);
+txt("DEC CLOSE AFTER NT 10-Q", { x: 1428, y: 424, "font-size": 15, "font-weight": 900, fill: "#b91c1c", class: "mono" }, stLow);
+txt("$138.81", { "data-qc": "1", x: 1428, y: 494, "font-size": 58, "font-weight": 900, fill: "#991b1b", class: "mono" }, stLow);
+txt("60 Days From Record Peak", { x: 1428, y: 532, "font-size": 18, "font-weight": 700, fill: "#b91c1c", class: "ui" }, stLow);
+
+const stLoss = el("g", { opacity: 0 }, svg1);
+el("rect", { x: 1398, y: 576, width: 410, height: 364, rx: 16, fill: "#0f1013" }, stLoss);
+el("rect", { x: 1398, y: 576, width: 410, height: 10, rx: 4, fill: "#dc2626" }, stLoss);
+txt("PEAK-TO-TROUGH DROP", { x: 1428, y: 630, "font-size": 15, "font-weight": 900, fill: "#f87171", class: "mono" }, stLoss);
+txt("-42.9%", { "data-qc": "1", x: 1428, y: 722, "font-size": 84, "font-weight": 900, fill: "#ef4444", class: "mono" }, stLoss);
+el("line", { x1: 1428, y1: 758, x2: 1778, y2: 758, stroke: "#334155", "stroke-width": 2 }, stLoss);
+txt("VALUE ERASED", { x: 1428, y: 804, "font-size": 15, "font-weight": 900, fill: "#94a3b8", class: "mono" }, stLoss);
+txt("-$2.5T+", { "data-qc": "1", x: 1428, y: 892, "font-size": 76, "font-weight": 900, fill: "#f5b700", class: "mono" }, stLoss);
+
+const wipeIn = WP.createSeamlessBridgeWipe(svg1, DUR, { enter: true, accent: "#b91c1c" });
+
+/* ================= SCENE 2: THREE MECHANICAL DOMINOES (45.60 - 79.20s) ================= */
+const svg2 = document.getElementById("svg2");
+WP.createEditorialBackdrop(svg2, "05 · THREE DOMINOES OF THE CRASH", "MACRO · GOVERNANCE · LEVERAGE");
+
+txt("How a Normal Pullback Became an Avalanche", { "data-qc": "1", x: 960, y: 152, "text-anchor": "middle", "font-size": 46, "font-weight": 900, fill: "#111215", class: "ui" }, svg2);
+
+// Left: Clean 3-Card Domino Stack
+const dCards = [
+  { y: 204, tag: "DOMINO 01 · MACRO COMPRESSION", title: "Fed Hike to 4.25% Repriced Multiples", sub: "Higher discount rates shrunk fair value across every mega-cap AI leader.", col: "#dc2626" },
+  { y: 422, tag: "DOMINO 02 · INSTITUTIONAL RISK CHARTERS", title: "ICFR Control Crack Triggered Auto-Trims", sub: "Pension funds & sovereign desks cannot hold full weight when internal controls fail.", col: "#f5b700" },
+  { y: 640, tag: "DOMINO 03 · RETAIL LEVERAGE", title: "2x Single-Stock ETFs & Margin Liquidation", sub: "Forced mechanical selling hit the bid regardless of chip margins.", col: "#111215" }
+];
+const dNodes = dCards.map((dc) => {
+  const g = el("g", { opacity: 0 }, svg2);
+  el("rect", { x: 112, y: dc.y, width: 854, height: 186, rx: 14, fill: "#ffffff", stroke: "#111215", "stroke-width": 2.5 }, g);
+  el("rect", { x: 112, y: dc.y, width: 14, height: 186, rx: 4, fill: dc.col }, g);
+  txt(dc.tag, { x: 156, y: dc.y + 44, "font-size": 16, "font-weight": 900, fill: dc.col === "#f5b700" ? "#b45309" : dc.col, class: "mono" }, g);
+  txt(dc.title, { "data-qc": "1", x: 156, y: dc.y + 98, "font-size": 31, "font-weight": 900, fill: "#111215", class: "ui" }, g);
+  txt(dc.sub, { x: 156, y: dc.y + 146, "font-size": 21, "font-weight": 500, fill: "#475569", class: "ui" }, g);
+  return g;
+});
+
+// Right top: Animated 3-Domino Cascade Stage (physical bottom-right corner pivot — zero floor/label collision!)
+el("rect", { x: 1016, y: 204, width: 792, height: 406, rx: 16, fill: "#f8fafc", stroke: "#cbd5e1", "stroke-width": 2.5 }, svg2);
+el("line", { x1: 1068, y1: 542, x2: 1756, y2: 542, stroke: "#111215", "stroke-width": 4 }, svg2);
+const domLabels = [
+  { x: 1185, lbl: "FED 4.25%", col: "#b91c1c" },
+  { x: 1412, lbl: "NT 10-Q",   col: "#1e293b" },
+  { x: 1639, lbl: "2x MARGIN", col: "#111215" }
+];
+const domBricks = domLabels.map((dl) => {
+  const piv = el("g", { transform: `translate(${dl.x + 42}, 542)` }, svg2);
+  el("rect", { x: -84, y: -224, width: 84, height: 224, rx: 10, fill: dl.col, stroke: "#111215", "stroke-width": 4 }, piv);
+  el("line", { x1: -70, y1: -112, x2: -14, y2: -112, stroke: "rgba(255,255,255,0.35)", "stroke-width": 3 }, piv);
+  el("circle", { cx: -42, cy: -168, r: 10, fill: "#ffffff" }, piv);
+  el("circle", { cx: -58, cy: -58, r: 9, fill: "#ffffff" }, piv);
+  el("circle", { cx: -26, cy: -58, r: 9, fill: "#ffffff" }, piv);
+  txt(dl.lbl, { x: dl.x, y: 586, "text-anchor": "middle", "font-size": 17, "font-weight": 900, fill: "#111215", class: "mono" }, svg2);
+  return { piv, x: dl.x + 42 };
+});
+
+// Right bottom: Primary Evidence Proof Strip (real Part III inset!)
+const evStrip = el("g", { opacity: 0 }, svg2);
+el("rect", { x: 1016, y: 640, width: 792, height: 244, rx: 14, fill: "#0f1013" }, evStrip);
+el("rect", { x: 1038, y: 662, width: 204, height: 200, rx: 8, fill: "#ffffff" }, evStrip);
+el("image", { href: "assets/docs/nvda_nt10q_part3_plate.png", x: 1042, y: 666, width: 196, height: 192, preserveAspectRatio: "xMidYMid meet" }, evStrip);
+txt("PRIMARY EVIDENCE · PART III ICFR", { x: 1272, y: 706, "font-size": 15, "font-weight": 900, fill: "#f5b700", class: "mono" }, evStrip);
+txt("Compliance Desks Trim Automatically", { "data-qc": "1", x: 1272, y: 758, "font-size": 27, "font-weight": 900, fill: "#ffffff", class: "ui" }, evStrip);
+txt("Institutional mandates forbid full sizing when", { x: 1272, y: 804, "font-size": 20, "font-weight": 500, fill: "#cbd5e1", class: "ui" }, evStrip);
+txt("prior internal control sign-offs lose reliance.", { x: 1272, y: 836, "font-size": 20, "font-weight": 500, fill: "#cbd5e1", class: "ui" }, evStrip);
+
+/* ================= SCENE 3: EARNED COMEDY PEAK — 2x ETF LEVERAGE LIQUIDATION (79.20 - 108.875s) ================= */
+const svg3 = document.getElementById("svg3");
+WP.createEditorialBackdrop(svg3, "05 · DOMINO 03 — FORCED LEVERAGE LIQUIDATION", "2x SINGLE-STOCK ETFs & MARGIN CALLS");
+
+txt("Leverage Feels Like Magic Up — And a Trapdoor Down", { "data-qc": "1", x: 960, y: 152, "text-anchor": "middle", "font-size": 44, "font-weight": 900, fill: "#111215", class: "ui" }, svg3);
+
+// Left Panel: Live 2x Leverage & Forced Order Book (x=112..1140, y=198..920 — leaves x=1220..1808 clean for Little Weirdo + AI Robot!)
+el("rect", { x: 112, y: 198, width: 1028, height: 726, rx: 16, fill: "#0f1013" }, svg3);
+el("rect", { x: 112, y: 198, width: 1028, height: 60, rx: 14, fill: "#1e293b" }, svg3);
+txt("2x LEVERAGED NVDA ETF · MARGIN & ORDER BOOK ENGINE", { x: 150, y: 236, "font-size": 18, "font-weight": 900, fill: "#ffffff", "letter-spacing": 1.4, class: "mono" }, svg3);
+const levModeBadge = txt("AUTUMN EUPHORIA", { x: 1102, y: 236, "text-anchor": "end", "font-size": 17, "font-weight": 900, fill: "#4ade80", class: "mono" }, svg3);
+
+// Leverage Multiplier Bar
+txt("ACCOUNT EQUITY (2x LEVERAGED)", { x: 150, y: 312, "font-size": 15, "font-weight": 800, fill: "#94a3b8", class: "mono" }, svg3);
+const eqVal = txt("+140% GAIN", { "data-qc": "1", x: 150, y: 392, "font-size": 68, "font-weight": 900, fill: "#4ade80", class: "mono" }, svg3);
+el("rect", { x: 150, y: 422, width: 952, height: 26, rx: 13, fill: "#1f2937" }, svg3);
+const eqBar = el("rect", { x: 150, y: 422, width: 780, height: 26, rx: 13, fill: "#22c55e" }, svg3);
+
+// Forced Liquidation Order Book Rows (appear once support breaks at 92.5s!)
+const obG = el("g", { opacity: 0 }, svg3);
+txt("AUTOMATED LIQUIDATION TAPE · FORCED SELLING", { x: 150, y: 504, "font-size": 16, "font-weight": 900, fill: "#f87171", class: "mono" }, obG);
+const obRows = [
+  { y: 526, txt: "MARGIN CALL  ·  SELL 250,000 NVDA @ MARKET  ·  AUTO-TRIGGER" },
+  { y: 594, txt: "2x ETF REBAL ·  SELL 480,000 NVDA @ MARKET  ·  END-OF-DAY" },
+  { y: 662, txt: "STOP-LOSS    ·  SELL 310,000 NVDA @ BID     ·  LIQUIDATED" },
+  { y: 730, txt: "VERA RUBIN 74.8% MARGIN?  ->  IGNORED BY MARGIN ENGINE" }
+].map((row, i) => {
+  const g = el("g", { opacity: 0 }, obG);
+  el("rect", { x: 150, y: row.y, width: 952, height: 52, rx: 8, fill: i === 3 ? "#7f1d1d" : "#1a1417", stroke: "#dc2626", "stroke-width": 1.8 }, g);
+  txt(row.txt, { x: 176, y: row.y + 33, "font-size": 19, "font-weight": 900, fill: i === 3 ? "#fde047" : "#fca5a5", class: "mono" }, g);
+  return g;
+});
+
+el("rect", { x: 150, y: 816, width: 952, height: 74, rx: 10, fill: "#1e293b" }, svg3);
+txt("FORCED SELLING DOESN'T READ EARNINGS — IT JUST HITS THE BID.", { "data-qc": "1", x: 626, y: 862, "text-anchor": "middle", "font-size": 21, "font-weight": 900, fill: "#ffffff", class: "mono" }, svg3);
+
+// Right Clean Character Zone (x=1220..1808): Earned Comedy Peak — Trader Weirdo + Overworked AI Robot!
+const traderActor = WP.createWeirdoActor(svg3, { pose: "trader_hype", poses: ["trader_hype", "trader_wrecked"], height: 310, dir: "shared/sprites" });
+const aiBotActor  = WP.createSupportActor(svg3, { pose: "robot_ai", poses: ["robot_ai"], height: 240, dir: "shared/sprites" });
+const wipeOut = WP.createSeamlessBridgeWipe(svg3, DUR, { exit: true, accent: "#b91c1c" });
+
+// 21 Surgical Curated SFX (11.6 SFX/min)
+const EV = [
+  { t: 0.05,  sample: "whoosh_deep",    gain: 0.62 },
+  { t: 8.10,  sample: "ui_click",       gain: 0.50 },
+  { t: 11.5,  sample: "pop_clean",      gain: 0.50 },
+  { t: 14.2,  sample: "bell_ding",      gain: 0.55 },
+  { t: 22.3,  sample: "suspense_sting", gain: 0.65 },
+  { t: 24.2,  sample: "wood_knock",     gain: 0.55 },
+  { t: 27.2,  sample: "wood_knock",     gain: 0.60 },
+  { t: 34.5,  sample: "glass_crack",    gain: 0.65, dur: 1.0 },
+  { t: 38.8,  sample: "cinema_boom",    gain: 0.72 },
+  { t: 45.6,  sample: "whoosh_deep",    gain: 0.65 },
+  { t: 51.9,  sample: "wood_knock",     gain: 0.62 },
+  { t: 61.8,  sample: "wood_knock",     gain: 0.65 },
+  { t: 66.0,  sample: "paper_swipe",    gain: 0.55, dur: 0.9 },
+  { t: 74.5,  sample: "wood_knock",     gain: 0.68 },
+  { t: 79.2,  sample: "whoosh_deep",    gain: 0.65 },
+  { t: 82.0,  sample: "cash_chime",     gain: 0.50 },
+  { t: 92.2,  sample: "suspense_sting", gain: 0.65 },
+  { t: 95.8,  sample: "anvil_drop",     gain: 0.68 },
+  { t: 99.0,  sample: "ui_click",       gain: 0.50 },
+  { t: 103.5, sample: "cinema_boom",    gain: 0.68 },
+  { t: 108.65, sample: "whoosh_deep",   gain: 0.65 }
+];
+
+const scenes = ["sc1", "sc2", "sc3"].map((id) => document.getElementById(id));
+function setActive(idx) { scenes.forEach((s, i) => s.classList.toggle("active", i === idx)); }
+
+WP.registerPage(DUR, EV, (t) => {
+  if (t < 45.60) {
+    setActive(0);
+    const bullU = eo(seg(t, 5.0, 15.2));
+    bullPath.setAttribute("stroke-dashoffset", (920 * (1 - bullU)).toFixed(1));
+    const crashU = eo(seg(t, 23.5, 36.5));
+    crashPath.setAttribute("stroke-dashoffset", (720 * (1 - crashU)).toFixed(1));
+    crashArea.setAttribute("opacity", (crashU * 0.9).toFixed(2));
+
+    tagBadges.forEach(({ g, tShow }) => {
+      g.setAttribute("opacity", eo(seg(t, tShow - 0.3, tShow + 0.4)).toFixed(3));
+    });
+    stPeak.setAttribute("opacity", eo(seg(t, 14.0, 14.8)).toFixed(3));
+    stLow.setAttribute("opacity", eo(seg(t, 34.0, 34.8)).toFixed(3));
+    stLoss.setAttribute("opacity", eo(seg(t, 35.4, 36.2)).toFixed(3));
+    wipeIn.update(t);
+  } else if (t < 79.20) {
+    setActive(1);
+    dNodes[0].setAttribute("opacity", eo(seg(t, 51.6, 52.4)).toFixed(3));
+    dNodes[1].setAttribute("opacity", eo(seg(t, 61.5, 62.3)).toFixed(3));
+    dNodes[2].setAttribute("opacity", eo(seg(t, 76.0, 76.8)).toFixed(3));
+    evStrip.setAttribute("opacity", eo(seg(t, 65.5, 66.5)).toFixed(3));
+
+    const a1 = lerp(0, 56, eo(seg(t, 52.0, 53.6)));
+    const a2 = lerp(0, 62, eo(seg(t, 62.0, 63.6)));
+    const a3 = lerp(0, 86, eo(seg(t, 76.2, 77.8)));
+    domBricks[0].piv.setAttribute("transform", `translate(${domBricks[0].x}, 542) rotate(${a1.toFixed(1)})`);
+    domBricks[1].piv.setAttribute("transform", `translate(${domBricks[1].x}, 542) rotate(${a2.toFixed(1)})`);
+    domBricks[2].piv.setAttribute("transform", `translate(${domBricks[2].x}, 542) rotate(${a3.toFixed(1)})`);
+  } else {
+    setActive(2);
+    const crashed = t >= 92.2;
+    const crashU = eo(seg(t, 92.2, 99.5));
+    if (!crashed) {
+      levModeBadge.textContent = "AUTUMN EUPHORIA (2x)";
+      levModeBadge.setAttribute("fill", "#4ade80");
+      eqVal.textContent = "+140% GAIN";
+      eqVal.setAttribute("fill", "#4ade80");
+      eqBar.setAttribute("width", "820");
+      eqBar.setAttribute("fill", "#22c55e");
+    } else {
+      levModeBadge.textContent = "MARGIN CALL · LIQUIDATING";
+      levModeBadge.setAttribute("fill", "#ef4444");
+      const loss = Math.round(lerp(140, -78, crashU));
+      eqVal.textContent = loss >= 0 ? `+${loss}% GAIN` : `${loss}% WIPED`;
+      eqVal.setAttribute("fill", loss >= 0 ? "#f5b700" : "#ef4444");
+      eqBar.setAttribute("width", Math.max(52, lerp(820, 78, crashU)).toFixed(1));
+      eqBar.setAttribute("fill", "#dc2626");
+    }
+
+    obG.setAttribute("opacity", eo(seg(t, 94.5, 95.3)).toFixed(3));
+    obRows.forEach((r, i) => {
+      r.setAttribute("opacity", eo(seg(t, 95.2 + i * 1.8, 95.9 + i * 1.8)).toFixed(3));
+    });
+
+    traderActor.update(t, {
+      pose: crashed ? "trader_wrecked" : "trader_hype",
+      action: crashed ? "nod" : "hop",
+      fx: crashed ? "sweat" : "sparkles",
+      x: 1390, y: 924,
+      pop: WP.springPop(t, 79.6, 0.35),
+      speech: !crashed ? "2x TO THE MOON!" : (t >= 95.5 ? "MARGIN CALLED!!" : "")
+    });
+    aiBotActor.update(t, {
+      pose: "robot_ai",
+      fx: crashed ? "steam" : "none",
+      jitter: crashed ? 2.2 : 0,
+      x: 1690, y: 924,
+      pop: WP.springPop(t, 80.5, 0.35)
+    });
+    wipeOut.update(t);
+  }
+});
+</script>
+</body>
+</html>

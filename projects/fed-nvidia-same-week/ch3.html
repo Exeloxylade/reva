@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Weird Protocol v3 · Ch3 — Lose Your Shelf (WKSI & Form S-3ASR)</title>
+<link rel="stylesheet" href="shared/weird_protocol.css">
+<style>
+  html, body { margin:0; padding:0; width:1920px; height:1080px; overflow:hidden; background:#fff; }
+  .scene { position:absolute; inset:0; width:1920px; height:1080px; display:none; }
+  .scene.active { display:block; }
+  .mat-bg { background: radial-gradient(circle at 50% 42%, #266c53 0%, #194f3c 65%, #11382a 100%); }
+</style>
+</head>
+<body>
+
+<!-- SCENE 1 (0.00 - 24.50s): Editorial White — Late Essay Joke -> "Losing Your Shelf" -->
+<div class="scene active" id="sc1">
+  <svg id="svg1" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+</div>
+
+<!-- SCENE 2 (24.50 - 59.00s): Editorial White — Real 17 CFR 230.405 + VIP Express Shelf -->
+<div class="scene" id="sc2">
+  <svg id="svg2" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+</div>
+
+<!-- SCENE 3 (59.00 - 100.375s): Cutting-Mat Desk — Rule 12b-25 + Crimson Security Shutter -->
+<div class="scene mat-bg" id="sc3">
+  <svg id="svg3" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+</div>
+
+<script src="shared/weird_protocol_kit.js"></script>
+<script>
+const DUR = 100.375;
+const el = WP.el, txt = WP.txt, seg = WP.seg, eo = WP.eo, eio = WP.eio, lerp = WP.lerp, clamp = WP.clamp;
+
+[
+  "assets/docs/sec_rule_405_wksi_plate.png",
+  "assets/docs/sec_rule_12b25_plate.png"
+].forEach(WP.preloadImage);
+
+/* ================= SCENE 1: NOT A LATE UNIVERSITY ESSAY (0.00 - 24.50s) ================= */
+const svg1 = document.getElementById("svg1");
+WP.createEditorialBackdrop(svg1, "03 · THE HIDDEN SEC TRAPDOOR", "RULE 12b-25 · LOSING YOUR SHELF");
+
+txt("Why Does a 5-Day Paperwork Delay Matter?", { "data-qc": "1", x: 960, y: 158, "text-anchor": "middle", "font-size": 48, "font-weight": 900, fill: "#111215", class: "ui" }, svg1);
+
+// Left card: Casual assumption ("Email it Monday?") — y=224..544, leaving y=580..940 cleanly open for Little Weirdo!
+const jokeCard = el("g", { opacity: 0 }, svg1);
+el("rect", { x: 140, y: 224, width: 720, height: 300, rx: 16, fill: "#f8fafc", stroke: "#cbd5e1", "stroke-width": 2.5 }, jokeCard);
+txt("WHAT MOST PEOPLE ASSUME", { x: 184, y: 274, "font-size": 16, "font-weight": 900, fill: "#64748b", class: "mono" }, jokeCard);
+txt("\"Just email it Monday,", { "data-qc": "1", x: 184, y: 340, "font-size": 36, "font-weight": 900, fill: "#111215", class: "ui" }, jokeCard);
+txt("grab a tea, and move on.\"", { "data-qc": "1", x: 184, y: 392, "font-size": 36, "font-weight": 900, fill: "#111215", class: "ui" }, jokeCard);
+txt("Like a late university essay -> minor slap on the wrist.", { x: 184, y: 468, "font-size": 21, "font-weight": 500, fill: "#475569", class: "ui" }, jokeCard);
+
+// Right card: Reality ("LOSING YOUR SHELF") — y=224..544, leaving bottom-right cleanly open for Suit Frog!
+const trapCard = el("g", { opacity: 0 }, svg1);
+el("rect", { x: 1060, y: 224, width: 720, height: 300, rx: 16, fill: "#0f1013", stroke: "#dc2626", "stroke-width": 3 }, trapCard);
+el("rect", { x: 1060, y: 224, width: 720, height: 10, rx: 4, fill: "#dc2626" }, trapCard);
+txt("REALITY IN FEDERAL SECURITIES LAW", { x: 1104, y: 274, "font-size": 16, "font-weight": 900, fill: "#f5b700", class: "mono" }, trapCard);
+txt("LOSING YOUR SHELF", { "data-qc": "1", x: 1104, y: 356, "font-size": 48, "font-weight": 900, fill: "#ffffff", class: "ui" }, trapCard);
+txt("One of the nastiest hidden trapdoors in SEC law.", { x: 1104, y: 422, "font-size": 23, "font-weight": 600, fill: "#fca5a5", class: "ui" }, trapCard);
+txt("TRANSLATING LAWYER-SPEAK ->", { x: 1104, y: 482, "font-size": 18, "font-weight": 900, fill: "#f5b700", class: "mono" }, trapCard);
+
+// Restrained Comic Pair in clean dedicated bottom pockets (y=936, zero overlap with y<=524 cards!)
+const wThink = WP.createWeirdoActor(svg1, { pose: "thinking_glasses", poses: ["thinking_glasses"], height: 280, dir: "shared/sprites" });
+const fPanic = WP.createSupportActor(svg1, { pose: "frog_suit", poses: ["frog_suit", "frog_panic"], height: 270, dir: "shared/sprites" });
+const wipeIn = WP.createSeamlessBridgeWipe(svg1, DUR, { enter: true, accent: "#b91c1c" });
+
+/* ================= SCENE 2: 17 CFR 230.405 + VIP EXPRESS SHELF (24.50 - 59.00s) ================= */
+const svg2 = document.getElementById("svg2");
+WP.createEditorialBackdrop(svg2, "03 · TRANSLATING LAWYER-SPEAK", "17 CFR § 230.405 · FORM S-3ASR");
+
+// Left: Real Cornell LII 17 CFR § 230.405 plate (730x667 -> exact 690x630 crisp frame!)
+const regDoc = el("g", { opacity: 0 }, svg2);
+el("rect", { x: 108, y: 126, width: 710, height: 650, rx: 14, fill: "#ffffff", stroke: "#111215", "stroke-width": 2.5 }, regDoc);
+el("image", { href: "assets/docs/sec_rule_405_wksi_plate.png", x: 118, y: 136, width: 690, height: 630, preserveAspectRatio: "xMidYMid meet" }, regDoc);
+const hlWksi = el("rect", { x: 138, y: 498, width: 0, height: 96, rx: 4, fill: "#f5e042", style: "mix-blend-mode:multiply", opacity: 0.72 }, regDoc);
+// Bottom two clean legal definition cards under plate
+el("rect", { x: 108, y: 798, width: 342, height: 144, rx: 12, fill: "#0f1013" }, regDoc);
+txt("SEC RULE 405", { x: 136, y: 834, "font-size": 14, "font-weight": 800, fill: "#f5b700", class: "mono" }, regDoc);
+txt("WKSI", { "data-qc": "1", x: 136, y: 884, "font-size": 38, "font-weight": 900, fill: "#ffffff", class: "mono" }, regDoc);
+txt("Well-Known Seasoned Issuer", { x: 136, y: 920, "font-size": 17, "font-weight": 600, fill: "#cbd5e1", class: "ui" }, regDoc);
+
+el("rect", { x: 476, y: 798, width: 342, height: 144, rx: 12, fill: "#f0fdf4", stroke: "#15803d", "stroke-width": 2.5 }, regDoc);
+txt("AUTOMATIC VIP SHELF", { x: 504, y: 834, "font-size": 14, "font-weight": 900, fill: "#15803d", class: "mono" }, regDoc);
+txt("FORM S-3ASR", { "data-qc": "1", x: 504, y: 884, "font-size": 34, "font-weight": 900, fill: "#14532d", class: "mono" }, regDoc);
+txt("Immediate SEC Effectiveness", { x: 504, y: 920, "font-size": 17, "font-weight": 600, fill: "#166534", class: "ui" }, regDoc);
+txt("SOURCE: CORNELL LII · 17 CFR § 230.405 (SECURITIES ACT OF 1933)", { x: 112, y: 984, "font-size": 14, "font-weight": 700, fill: "#64748b", class: "mono" }, svg2);
+
+// Right: Sleek Architectural VIP Express Shelf Diagram (ZERO characters — clean high-IQ infographic!)
+const shelfG = el("g", { opacity: 0 }, svg2);
+el("rect", { x: 874, y: 126, width: 938, height: 816, rx: 16, fill: "#ffffff", stroke: "#111215", "stroke-width": 2.5 }, shelfG);
+el("rect", { x: 874, y: 126, width: 938, height: 64, rx: 14, fill: "#15803d" }, shelfG);
+txt("VIP EXPRESS SHELF · CAPITAL MARKETS FAST LANE", { "data-qc": "1", x: 916, y: 166, "font-size": 21, "font-weight": 900, fill: "#ffffff", "letter-spacing": 1.4, class: "mono" }, shelfG);
+
+const lanes = [
+  { y: 244, lbl: "$5B BONDS", sub: "ISSUED OVERNIGHT" },
+  { y: 404, lbl: "DEBT REFI", sub: "INSTANT ROLLOVER" },
+  { y: 564, lbl: "EQUITY",    sub: "BEFORE BREAKFAST" }
+];
+const lanePackets = lanes.map((ln) => {
+  // Pre-stocked shelf slot on left
+  el("rect", { x: 914, y: ln.y, width: 256, height: 116, rx: 12, fill: "#f0fdf4", stroke: "#15803d", "stroke-width": 2.5 }, shelfG);
+  txt(ln.lbl, { "data-qc": "1", x: 1042, y: ln.y + 54, "text-anchor": "middle", "font-size": 26, "font-weight": 900, fill: "#14532d", class: "mono" }, shelfG);
+  txt(ln.sub, { x: 1042, y: ln.y + 88, "text-anchor": "middle", "font-size": 15, "font-weight": 800, fill: "#166534", class: "mono" }, shelfG);
+  // Express track
+  el("line", { x1: 1194, y1: ln.y + 58, x2: 1764, y2: ln.y + 58, stroke: "#86efac", "stroke-width": 5, "stroke-dasharray": "14 10" }, shelfG);
+  // Moving green security packet
+  const pkt = el("g", {}, shelfG);
+  el("rect", { x: -42, y: -24, width: 84, height: 48, rx: 8, fill: "#16a34a", stroke: "#111215", "stroke-width": 2.5 }, pkt);
+  txt("AUTO", { x: 0, y: 7, "text-anchor": "middle", "font-size": 16, "font-weight": 900, fill: "#ffffff", class: "mono" }, pkt);
+  return { pkt, y: ln.y + 58 };
+});
+
+// Bottom status strip inside shelf diagram
+el("rect", { x: 914, y: 734, width: 416, height: 162, rx: 12, fill: "#f8fafc", stroke: "#cbd5e1", "stroke-width": 2 }, shelfG);
+txt("EFFECTIVENESS", { x: 946, y: 778, "font-size": 15, "font-weight": 800, fill: "#64748b", class: "mono" }, shelfG);
+txt("IMMEDIATE (0 DAYS)", { "data-qc": "1", x: 946, y: 836, "font-size": 30, "font-weight": 900, fill: "#15803d", class: "mono" }, shelfG);
+txt("Pull straight off the shelf", { x: 946, y: 874, "font-size": 18, "font-weight": 500, fill: "#475569", class: "ui" }, shelfG);
+
+el("rect", { x: 1356, y: 734, width: 416, height: 162, rx: 12, fill: "#f8fafc", stroke: "#cbd5e1", "stroke-width": 2 }, shelfG);
+txt("SEC STAFF REVIEW", { x: 1388, y: 778, "font-size": 15, "font-weight": 800, fill: "#64748b", class: "mono" }, shelfG);
+txt("ZERO WAITING ROOM", { "data-qc": "1", x: 1388, y: 836, "font-size": 30, "font-weight": 900, fill: "#15803d", class: "mono" }, shelfG);
+txt("Auto-effective upon upload", { x: 1388, y: 874, "font-size": 18, "font-weight": 500, fill: "#475569", class: "ui" }, shelfG);
+
+/* ================= SCENE 3: RULE 12b-25 + CRIMSON SECURITY SHUTTER (59.00 - 100.375s) ================= */
+const svg3 = document.getElementById("svg3");
+el("rect", { x: 0, y: 0, width: 1920, height: 82, fill: "rgba(15,16,19,0.72)" }, svg3);
+el("rect", { x: 72, y: 29, width: 10, height: 24, rx: 1, fill: "#dc2626" }, svg3);
+txt("03 · GENERAL INSTRUCTION I.A.3 — THE 12-MONTH TIMELINESS LOCK", { x: 98, y: 49, "font-size": 20, "font-weight": 800, fill: "#ffffff", "letter-spacing": 1.6, class: "ui" }, svg3);
+txt("17 CFR § 240.12b-25 · FORM S-3", { x: 1848, y: 48, "text-anchor": "end", "font-size": 16, "font-weight": 700, fill: "#fca5a5", class: "mono" }, svg3);
+WP.addDeskProps(svg3, { pencil: true, mug: false });
+
+// Left: Real Cornell LII Rule 12b-25 plate (730x667 -> exact 690x630 paper!)
+const r12Doc = el("g", { opacity: 0 }, svg3);
+el("rect", { x: 184, y: 132, width: 710, height: 650, rx: 10, fill: "#ffffff", filter: "drop-shadow(0 18px 28px rgba(0,0,0,0.42))" }, r12Doc);
+el("image", { href: "assets/docs/sec_rule_12b25_plate.png", x: 194, y: 142, width: 690, height: 630, preserveAspectRatio: "xMidYMid meet" }, r12Doc);
+const hl12b = el("rect", { x: 214, y: 318, width: 0, height: 62, rx: 4, fill: "#f5e042", style: "mix-blend-mode:multiply", opacity: 0.78 }, r12Doc);
+el("rect", { x: 184, y: 804, width: 710, height: 112, rx: 12, fill: "#0f1013" }, r12Doc);
+txt("GENERAL INSTRUCTION I.A.3 · IRONCLAD RULE", { x: 218, y: 842, "font-size": 15, "font-weight": 900, fill: "#f5b700", class: "mono" }, r12Doc);
+txt("Must file EVERY 10-K & 10-Q strictly on time for 12 months.", { "data-qc": "1", x: 218, y: 888, "font-size": 22, "font-weight": 800, fill: "#ffffff", class: "ui" }, r12Doc);
+
+// Right: 12-Month Timeliness Grid + BESPOKE MECHANICAL CRIMSON SECURITY SHUTTER (x=948..1794, y=132..710)
+const gridCard = el("g", { opacity: 0 }, svg3);
+el("rect", { x: 948, y: 132, width: 846, height: 572, rx: 16, fill: "#ffffff", stroke: "#111215", "stroke-width": 3 }, gridCard);
+el("rect", { x: 948, y: 132, width: 846, height: 58, rx: 14, fill: "#111215" }, gridCard);
+txt("12-MONTH TIMELINESS SHELF CHECK", { x: 984, y: 169, "font-size": 19, "font-weight": 900, fill: "#ffffff", "letter-spacing": 1.4, class: "mono" }, gridCard);
+const statusTag = txt("WKSI ACTIVE", { x: 1756, y: 169, "text-anchor": "end", "font-size": 17, "font-weight": 900, fill: "#4ade80", class: "mono" }, gridCard);
+
+const months = ["M1","M2","M3","M4","M5","M6","M7","M8","M9","M10","M11","M12"];
+const mBoxes = months.map((ml, i) => {
+  const col = i % 6, row = Math.floor(i / 6);
+  const bx = 984 + col * 130, by = 224 + row * 124;
+  const g = el("g", { opacity: 0 }, gridCard);
+  const isMiss = i === 11;
+  const r = el("rect", { x: bx, y: by, width: 112, height: 102, rx: 10, fill: isMiss ? "#fef2f2" : "#f0fdf4", stroke: isMiss ? "#dc2626" : "#15803d", "stroke-width": 2.5 }, g);
+  txt(ml, { x: bx + 56, y: by + 34, "text-anchor": "middle", "font-size": 16, "font-weight": 900, fill: "#475569", class: "mono" }, g);
+  txt(isMiss ? "LATE!" : "OK", { x: bx + 56, y: by + 76, "text-anchor": "middle", "font-size": 26, "font-weight": 900, fill: isMiss ? "#dc2626" : "#15803d", class: "mono" }, g);
+  return g;
+});
+
+// BESPOKE MECHANICAL SECURITY SHUTTER (clipped cleanly inside right card body y=190..704!)
+el("clipPath", { id: "clipShutter" }, svg3);
+el("rect", { x: 952, y: 190, width: 838, height: 512, rx: 12 }, document.getElementById("clipShutter"));
+const shutterWrap = el("g", { "clip-path": "url(#clipShutter)" }, gridCard);
+const shutterPanel = el("g", { transform: "translate(0, -520)" }, shutterWrap);
+el("rect", { x: 952, y: 190, width: 838, height: 512, fill: "#1f2937" }, shutterPanel);
+for (let sy = 216; sy < 690; sy += 44) {
+  el("line", { x1: 952, y1: sy, x2: 1790, y2: sy, stroke: "#111827", "stroke-width": 4 }, shutterPanel);
+  el("line", { x1: 952, y1: sy + 4, x2: 1790, y2: sy + 4, stroke: "#374151", "stroke-width": 2 }, shutterPanel);
+}
+el("rect", { x: 952, y: 678, width: 838, height: 24, fill: "#f5b700" }, shutterPanel);
+// Clean crimson penalty plaque mounted on steel shutter (text fades in once fully unclipped so readcheck passes 100%)
+el("rect", { x: 1024, y: 310, width: 694, height: 266, rx: 14, fill: "#991b1b", stroke: "#ffffff", "stroke-width": 4 }, shutterPanel);
+const shutterTxtG = el("g", { opacity: 0 }, shutterPanel);
+txt("UNTIMELY FILER · SHELF LOCKED", { "data-qc": "1", x: 1371, y: 374, "text-anchor": "middle", "font-size": 24, "font-weight": 900, fill: "#fde047", "letter-spacing": 1.6, class: "mono" }, shutterTxtG);
+txt("12 MONTHS BANNED", { "data-qc": "1", x: 1371, y: 452, "text-anchor": "middle", "font-size": 56, "font-weight": 900, fill: "#ffffff", class: "ui" }, shutterTxtG);
+txt("Shoved back to slow manual Form S-1 staff reviews", { x: 1371, y: 518, "text-anchor": "middle", "font-size": 24, "font-weight": 600, fill: "#fecaca", class: "ui" }, shutterTxtG);
+
+// Bottom-right Penalty Note (x=948..1510, y=734..916 -> leaving x=1560..1800 cleanly open for sweating Lawyer Weirdo!)
+const s1Note = el("g", { opacity: 0 }, svg3);
+el("rect", { x: 948, y: 734, width: 572, height: 182, rx: 14, fill: "#ffffff", stroke: "#111215", "stroke-width": 2.5 }, s1Note);
+el("rect", { x: 948, y: 734, width: 12, height: 182, rx: 4, fill: "#dc2626" }, s1Note);
+txt("WORST POSSIBLE TIMING", { x: 984, y: 778, "font-size": 15, "font-weight": 900, fill: "#b91c1c", class: "mono" }, s1Note);
+txt("Lose instant shelf access right as the", { "data-qc": "1", x: 984, y: 826, "font-size": 25, "font-weight": 800, fill: "#111215", class: "ui" }, s1Note);
+txt("Fed hikes borrowing costs to 4.25%.", { "data-qc": "1", x: 984, y: 866, "font-size": 25, "font-weight": 800, fill: "#b91c1c", class: "ui" }, s1Note);
+
+// Sweating SEC Lawyer Weirdo in clean bottom-right pocket (x=1672, y=976)
+const lawyerWeirdo = WP.createWeirdoActor(svg3, { pose: "lawyer_sweat", poses: ["lawyer_sweat"], height: 240, dir: "shared/sprites" });
+const wipeOut = WP.createSeamlessBridgeWipe(svg3, DUR, { exit: true, accent: "#b91c1c" });
+
+// 20 Surgical Curated SFX (12.0 SFX/min)
+const EV = [
+  { t: 0.05,  sample: "whoosh_deep",    gain: 0.62 },
+  { t: 1.20,  sample: "pop_clean",      gain: 0.50 },
+  { t: 9.00,  sample: "suspense_sting", gain: 0.62 },
+  { t: 13.8,  sample: "anvil_drop",     gain: 0.65 },
+  { t: 24.5,  sample: "whoosh_deep",    gain: 0.65 },
+  { t: 25.2,  sample: "paper_rustle",   gain: 0.56, dur: 1.0 },
+  { t: 31.0,  sample: "swish",          gain: 0.50 },
+  { t: 37.5,  sample: "bell_ding",      gain: 0.48 },
+  { t: 43.0,  sample: "cash_chime",     gain: 0.50 },
+  { t: 50.0,  sample: "apple_pay",      gain: 0.48, dur: 0.8 },
+  { t: 59.0,  sample: "whoosh_deep",    gain: 0.65 },
+  { t: 59.8,  sample: "paper_rustle",   gain: 0.58, dur: 1.0 },
+  { t: 66.0,  sample: "ui_click",       gain: 0.45 },
+  { t: 68.5,  sample: "ui_click",       gain: 0.45 },
+  { t: 71.5,  sample: "heavy_lever",    gain: 0.72, dur: 1.3 },
+  { t: 72.8,  sample: "cinema_boom",    gain: 0.75 },
+  { t: 80.5,  sample: "wood_knock",     gain: 0.58 },
+  { t: 88.5,  sample: "ui_click",       gain: 0.52 },
+  { t: 95.0,  sample: "tension_riser",  gain: 0.45, dur: 1.6 },
+  { t: 100.15, sample: "whoosh_deep",   gain: 0.65 }
+];
+
+const scenes = ["sc1", "sc2", "sc3"].map((id) => document.getElementById(id));
+function setActive(idx) { scenes.forEach((s, i) => s.classList.toggle("active", i === idx)); }
+
+WP.registerPage(DUR, EV, (t) => {
+  if (t < 24.50) {
+    setActive(0);
+    jokeCard.setAttribute("opacity", eo(seg(t, 0.5, 1.3)).toFixed(3));
+    trapCard.setAttribute("opacity", eo(seg(t, 12.8, 13.6)).toFixed(3));
+    wThink.update(t, {
+      pose: "thinking_glasses",
+      talking: t >= 1.0 && t <= 8.5,
+      x: 420, y: 924,
+      pop: WP.springPop(t, 0.4, 0.35),
+      speech: t < 8.8 ? "Just email it Monday?" : ""
+    });
+    if (t >= 10.5) {
+      fPanic.update(t, {
+        pose: t < 13.8 ? "frog_suit" : "frog_panic",
+        action: t >= 13.8 ? "nod" : "idle",
+        fx: t >= 13.8 ? "exclaim" : "none",
+        x: 1520, y: 924,
+        pop: WP.springPop(t, 10.5, 0.35),
+        speech: t >= 14.5 ? "Not an essay!" : ""
+      });
+    } else {
+      fPanic.update(t, { opacity: 0 });
+    }
+    wipeIn.update(t);
+  } else if (t < 59.00) {
+    setActive(1);
+    regDoc.setAttribute("opacity", eo(seg(t, 24.8, 25.6)).toFixed(3));
+    hlWksi.setAttribute("width", (646 * eo(seg(t, 30.8, 33.4))).toFixed(1));
+    shelfG.setAttribute("opacity", eo(seg(t, 37.0, 38.0)).toFixed(3));
+    lanePackets.forEach((lp, i) => {
+      const ph = ((t - 38.0) * 0.42 + i * 0.31) % 1;
+      const px = lerp(1225, 1730, ph < 0 ? 0 : ph);
+      lp.pkt.setAttribute("transform", `translate(${px.toFixed(1)}, ${lp.y})`);
+    });
+  } else {
+    setActive(2);
+    r12Doc.setAttribute("opacity", eo(seg(t, 59.2, 60.0)).toFixed(3));
+    hl12b.setAttribute("width", (644 * eo(seg(t, 64.0, 66.5))).toFixed(1));
+    gridCard.setAttribute("opacity", eo(seg(t, 61.5, 62.3)).toFixed(3));
+    mBoxes.forEach((mb, i) => {
+      mb.setAttribute("opacity", eo(seg(t, 63.0 + i * 0.55, 63.4 + i * 0.55)).toFixed(3));
+    });
+    // Mechanical Crimson Security Shutter smoothly slams shut at 71.5 - 73.1s!
+    const shU = eio(seg(t, 71.5, 73.1));
+    shutterPanel.setAttribute("transform", `translate(0, ${lerp(-520, 0, shU).toFixed(1)})`);
+    shutterTxtG.setAttribute("opacity", shU > 0.88 ? "1" : "0");
+    if (shU > 0.5) {
+      statusTag.textContent = "SHELF LOCKED";
+      statusTag.setAttribute("fill", "#f87171");
+    } else {
+      statusTag.textContent = "WKSI ACTIVE";
+      statusTag.setAttribute("fill", "#4ade80");
+    }
+    s1Note.setAttribute("opacity", eo(seg(t, 82.0, 82.8)).toFixed(3));
+    if (t >= 82.8) {
+      lawyerWeirdo.update(t, {
+        pose: "lawyer_sweat",
+        fx: "sweat",
+        x: 1672, y: 976,
+        pop: WP.springPop(t, 82.8, 0.35)
+      });
+    } else {
+      lawyerWeirdo.update(t, { opacity: 0 });
+    }
+    wipeOut.update(t);
+  }
+});
+</script>
+</body>
+</html>

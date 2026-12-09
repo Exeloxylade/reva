@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Weird Protocol v3 · Ch2 — Nvidia $115.8B Paradox & Dec 4 NT 10-Q</title>
+<link rel="stylesheet" href="shared/weird_protocol.css">
+<style>
+  html, body { margin:0; padding:0; width:1920px; height:1080px; overflow:hidden; background:#fff; }
+  .scene { position:absolute; inset:0; width:1920px; height:1080px; display:none; }
+  .scene.active { display:block; }
+  .mat-bg { background: radial-gradient(circle at 50% 42%, #266c53 0%, #194f3c 65%, #11382a 100%); }
+</style>
+</head>
+<body>
+
+<!-- SCENE 1 (0.00 - 49.40s): Crisp White — Nvidia $115.8B Profit Paradox + Fat Meme Cat -->
+<div class="scene active" id="sc1">
+  <svg id="svg1" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+</div>
+
+<!-- SCENE 2 (49.40 - 76.60s): Cutting-Mat Desk — Real Dec 4 SEC Form NT 10-Q Cover -->
+<div class="scene mat-bg" id="sc2">
+  <svg id="svg2" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+</div>
+
+<!-- SCENE 3 (76.60 - 105.125s): Forensic Editorial Board — Part III "Tone at the Top" -->
+<div class="scene" id="sc3">
+  <svg id="svg3" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+</div>
+
+<script src="shared/weird_protocol_kit.js"></script>
+<script>
+const DUR = 105.125;
+const el = WP.el, txt = WP.txt, seg = WP.seg, eo = WP.eo, lerp = WP.lerp, clamp = WP.clamp;
+
+[
+  "assets/photos/semiconductor_wafer.jpg",
+  "assets/photos/sec_headquarters.jpg",
+  "assets/docs/nvda_nt10q_cover_plate.png",
+  "assets/docs/nvda_nt10q_part3_plate.png"
+].forEach(WP.preloadImage);
+
+/* ================= SCENE 1: THE $115.8B PARADOX (0.00 - 49.40s) ================= */
+const svg1 = document.getElementById("svg1");
+WP.createEditorialBackdrop(svg1, "02 · BOMB #2 — THE NVIDIA PARADOX", "Q3 FISCAL 2027 · ENDED OCT 25, 2026");
+
+txt("On Paper, Nvidia Is Printing Money Like Never Before", { "data-qc": "1", x: 960, y: 152, "text-anchor": "middle", "font-size": 46, "font-weight": 900, fill: "#111215", class: "ui" }, svg1);
+
+// Hero Dark Split-Flap Revenue Card (Left top)
+const heroRev = el("g", { opacity: 0 }, svg1);
+el("rect", { x: 112, y: 196, width: 1100, height: 264, rx: 18, fill: "#0f1013" }, heroRev);
+el("rect", { x: 112, y: 196, width: 1100, height: 10, rx: 4, fill: "#22c55e" }, heroRev);
+txt("Q3 FY27 QUARTERLY REVENUE · VERIFIED RESULTS", { x: 158, y: 248, "font-size": 17, "font-weight": 900, fill: "#86efac", "letter-spacing": 1.6, class: "mono" }, heroRev);
+const revNum = txt("$0.0B", { "data-qc": "1", x: 158, y: 374, "font-size": 116, "font-weight": 900, fill: "#ffffff", class: "mono" }, heroRev);
+el("rect", { x: 828, y: 294, width: 344, height: 84, rx: 12, fill: "#14532d", stroke: "#22c55e", "stroke-width": 2.5 }, heroRev);
+txt("+103% YoY", { "data-qc": "1", x: 1000, y: 349, "text-anchor": "middle", "font-size": 40, "font-weight": 900, fill: "#4ade80", class: "mono" }, heroRev);
+txt("MORE THAN DOUBLED IN 12 MONTHS", { x: 158, y: 428, "font-size": 18, "font-weight": 700, fill: "#94a3b8", class: "mono" }, heroRev);
+
+// Right top: Real Semiconductor Wafer Photo
+const waferG = el("g", { opacity: 0 }, svg1);
+el("clipPath", { id: "clipWafer" }, svg1);
+el("rect", { x: 1248, y: 196, width: 560, height: 264, rx: 16 }, document.getElementById("clipWafer"));
+el("image", { href: "assets/photos/semiconductor_wafer.jpg", x: 1248, y: 196, width: 560, height: 264, preserveAspectRatio: "xMidYMid slice", "clip-path": "url(#clipWafer)" }, waferG);
+el("rect", { x: 1248, y: 196, width: 560, height: 264, rx: 16, fill: "none", stroke: "#111215", "stroke-width": 2.5 }, waferG);
+el("rect", { x: 1266, y: 422, width: 332, height: 26, rx: 4, fill: "rgba(15,16,19,0.78)" }, waferG);
+txt("SILICON WAFER · WIKIMEDIA PUBLIC DOMAIN", { x: 1278, y: 440, "font-size": 12, "font-weight": 700, fill: "#f8fafc", class: "mono" }, waferG);
+
+// Bottom-left 3 Metric Cards (x=112..1350 -> leaving x=1420..1808 completely open for Fat Meme Cat!)
+const m1 = el("g", { opacity: 0 }, svg1);
+el("rect", { x: 112, y: 500, width: 392, height: 236, rx: 16, fill: "#ffffff", stroke: "#cbd5e1", "stroke-width": 2.5 }, m1);
+el("rect", { x: 112, y: 500, width: 392, height: 8, rx: 4, fill: "#15803d" }, m1);
+txt("DATA CENTER SALES", { x: 146, y: 548, "font-size": 16, "font-weight": 900, fill: "#15803d", class: "mono" }, m1);
+txt("$107.6B", { "data-qc": "1", x: 146, y: 632, "font-size": 64, "font-weight": 900, fill: "#111215", class: "mono" }, m1);
+txt("Vera Rubin racks non-stop", { x: 146, y: 694, "font-size": 21, "font-weight": 600, fill: "#475569", class: "ui" }, m1);
+
+const m2 = el("g", { opacity: 0 }, svg1);
+el("rect", { x: 534, y: 500, width: 392, height: 236, rx: 16, fill: "#ffffff", stroke: "#cbd5e1", "stroke-width": 2.5 }, m2);
+el("rect", { x: 534, y: 500, width: 392, height: 8, rx: 4, fill: "#15803d" }, m2);
+txt("GAAP NET PROFIT (90 DAYS)", { x: 568, y: 548, "font-size": 16, "font-weight": 900, fill: "#15803d", class: "mono" }, m2);
+txt("$65.3B", { "data-qc": "1", x: 568, y: 632, "font-size": 64, "font-weight": 900, fill: "#111215", class: "mono" }, m2);
+txt("Pure quarterly net income", { x: 568, y: 694, "font-size": 21, "font-weight": 600, fill: "#475569", class: "ui" }, m2);
+
+const m3 = el("g", { opacity: 0 }, svg1);
+el("rect", { x: 956, y: 500, width: 392, height: 236, rx: 16, fill: "#ffffff", stroke: "#cbd5e1", "stroke-width": 2.5 }, m3);
+el("rect", { x: 956, y: 500, width: 392, height: 8, rx: 4, fill: "#f5b700" }, m3);
+txt("GROSS MARGIN", { x: 990, y: 548, "font-size": 16, "font-weight": 900, fill: "#b45309", class: "mono" }, m3);
+txt("74.8%", { "data-qc": "1", x: 990, y: 632, "font-size": 64, "font-weight": 900, fill: "#111215", class: "mono" }, m3);
+txt("Software-tier hardware margin", { x: 990, y: 694, "font-size": 21, "font-weight": 600, fill: "#475569", class: "ui" }, m3);
+
+// Bottom Paradox Callout Bar (spans left x=112..1348 cleanly!)
+const paraBar = el("g", { opacity: 0 }, svg1);
+el("rect", { x: 112, y: 774, width: 1236, height: 146, rx: 16, fill: "#fef2f2", stroke: "#dc2626", "stroke-width": 3 }, paraBar);
+txt("THE PARADOX", { x: 152, y: 818, "font-size": 16, "font-weight": 900, fill: "#b91c1c", "letter-spacing": 1.6, class: "mono" }, paraBar);
+txt("A $65B/quarter profit machine does NOT crash -42% from weak GPU demand.", { "data-qc": "1", x: 152, y: 868, "font-size": 28, "font-weight": 900, fill: "#111215", class: "ui" }, paraBar);
+txt("So what actually cracked the dam?", { x: 152, y: 904, "font-size": 21, "font-weight": 700, fill: "#b91c1c", class: "ui" }, paraBar);
+
+// Restrained Supportive Character: Fat Meme Cat in dedicated bottom-right pocket (x=1610, y=932)
+const catActor = WP.createSupportActor(svg1, { pose: "cat_unimpressed", poses: ["cat_unimpressed", "cat_thinking"], height: 270, dir: "shared/sprites" });
+const wipeIn = WP.createSeamlessBridgeWipe(svg1, DUR, { enter: true, accent: "#b91c1c" });
+
+/* ================= SCENE 2: REAL DEC 4 SEC FORM NT 10-Q COVER (49.40 - 76.60s) ================= */
+const svg2 = document.getElementById("svg2");
+el("rect", { x: 0, y: 0, width: 1920, height: 82, fill: "rgba(15,16,19,0.72)" }, svg2);
+el("rect", { x: 72, y: 29, width: 10, height: 24, rx: 1, fill: "#f5b700" }, svg2);
+txt("02 · PRIMARY EVIDENCE — OFFICIAL SEC EDGAR FILING", { x: 98, y: 49, "font-size": 20, "font-weight": 800, fill: "#ffffff", "letter-spacing": 1.6, class: "ui" }, svg2);
+txt("FILED: DECEMBER 4, 2026 · FORM NT 10-Q", { x: 1848, y: 48, "text-anchor": "end", "font-size": 16, "font-weight": 700, fill: "#fde047", class: "mono" }, svg2);
+WP.addDeskProps(svg2);
+
+// Real Dec 4 NT 10-Q Cover (1080x1020 -> exact 770x727 crisp paper!)
+const ntCoverG = el("g", { opacity: 0 }, svg2);
+el("rect", { x: 194, y: 146, width: 786, height: 744, rx: 10, fill: "#ffffff", filter: "drop-shadow(0 18px 28px rgba(0,0,0,0.42))" }, ntCoverG);
+el("image", { href: "assets/docs/nvda_nt10q_cover_plate.png", x: 202, y: 154, width: 770, height: 727, preserveAspectRatio: "xMidYMid meet" }, ntCoverG);
+const hlNt1 = el("rect", { x: 350, y: 472, width: 0, height: 34, rx: 4, fill: "#f5e042", style: "mix-blend-mode:multiply", opacity: 0.85 }, ntCoverG);
+txt("SOURCE: SEC.GOV EDGAR · ACCESSION 0001045810-26-000095 (q3fy27nt10-q.htm)", { x: 202, y: 926, "font-size": 14, "font-weight": 700, fill: "#d1fae5", class: "mono" }, ntCoverG);
+
+// Right: Forensic Audit Breakdown Cards (lifted cleanly above coffee cup with >= 50px gap!)
+const f2a = el("g", { opacity: 0 }, svg2);
+el("rect", { x: 1044, y: 128, width: 740, height: 210, rx: 14, fill: "#ffffff", stroke: "#111215", "stroke-width": 2.5 }, f2a);
+el("rect", { x: 1044, y: 128, width: 12, height: 210, rx: 4, fill: "#dc2626" }, f2a);
+txt("FORM NT 10-Q · NOTIFICATION OF LATE FILING", { x: 1084, y: 172, "font-size": 16, "font-weight": 900, fill: "#b91c1c", class: "mono" }, f2a);
+txt("Nvidia Admitted It Could Not File On Time", { "data-qc": "1", x: 1084, y: 222, "font-size": 31, "font-weight": 900, fill: "#111215", class: "ui" }, f2a);
+txt("\"Without unreasonable effort or expense\"", { x: 1084, y: 270, "font-size": 24, "font-weight": 600, fill: "#475569", class: "ui" }, f2a);
+txt("Period Ended: October 25, 2026 · Santa Clara, CA", { x: 1084, y: 312, "font-size": 16, "font-weight": 700, fill: "#64748b", class: "mono" }, f2a);
+
+const f2b = el("g", { opacity: 0 }, svg2);
+el("rect", { x: 1044, y: 362, width: 740, height: 210, rx: 14, fill: "#0f1013", stroke: "#334155", "stroke-width": 2.5 }, f2b);
+el("rect", { x: 1044, y: 362, width: 12, height: 210, rx: 4, fill: "#f5b700" }, f2b);
+txt("SEC RULE 12b-25 · HARD CLOCK", { x: 1084, y: 406, "font-size": 16, "font-weight": 900, fill: "#f5b700", class: "mono" }, f2b);
+txt("5 Calendar Days of Grace", { "data-qc": "1", x: 1084, y: 466, "font-size": 42, "font-weight": 900, fill: "#ffffff", class: "ui" }, f2b);
+txt("Dec 4 Filing  +  5 Days  =  DEADLINE THIS WEEK", { "data-qc": "1", x: 1084, y: 530, "font-size": 22, "font-weight": 900, fill: "#fca5a5", class: "mono" }, f2b);
+
+const f2c = el("g", { opacity: 0 }, svg2);
+el("rect", { x: 1044, y: 596, width: 740, height: 216, rx: 14, fill: "#fef2f2", stroke: "#dc2626", "stroke-width": 3 }, f2c);
+txt("WHAT SENT INSTITUTIONS TO THE EXIT", { x: 1084, y: 642, "font-size": 16, "font-weight": 900, fill: "#b91c1c", class: "mono" }, f2c);
+txt("Not the late date alone —", { "data-qc": "1", x: 1084, y: 696, "font-size": 32, "font-weight": 900, fill: "#111215", class: "ui" }, f2c);
+txt("what Nvidia confessed in Part III.", { "data-qc": "1", x: 1084, y: 748, "font-size": 32, "font-weight": 900, fill: "#b91c1c", class: "ui" }, f2c);
+
+/* ================= SCENE 3: PART III "TONE AT THE TOP" (76.60 - 105.125s) ================= */
+const svg3 = document.getElementById("svg3");
+WP.createEditorialBackdrop(svg3, "02 · PART III NARRATIVE — TONE AT THE TOP", "SEC FORM NT 10-Q · ITEM PART III");
+
+// Left: Real Part III Plate (1080x1060 -> exact 740x726 clean card!)
+const p3Doc = el("g", { opacity: 0 }, svg3);
+el("rect", { x: 112, y: 146, width: 760, height: 746, rx: 14, fill: "#ffffff", stroke: "#111215", "stroke-width": 2.5 }, p3Doc);
+el("image", { href: "assets/docs/nvda_nt10q_part3_plate.png", x: 122, y: 156, width: 740, height: 726, preserveAspectRatio: "xMidYMid meet" }, p3Doc);
+const hlP3a = el("rect", { x: 156, y: 392, width: 0, height: 26, rx: 3, fill: "#f5e042", style: "mix-blend-mode:multiply", opacity: 0.85 }, p3Doc);
+const hlP3b = el("rect", { x: 156, y: 454, width: 0, height: 26, rx: 3, fill: "#f5e042", style: "mix-blend-mode:multiply", opacity: 0.85 }, p3Doc);
+txt("PRIMARY SOURCE: SEC EDGAR PART III NARRATIVE · FILED DEC 4, 2026", { x: 118, y: 932, "font-size": 14, "font-weight": 700, fill: "#64748b", class: "mono" }, p3Doc);
+
+// Top-right: SEC Headquarters Photo
+const secPhoto = el("g", { opacity: 0 }, svg3);
+el("clipPath", { id: "clipSecHq" }, svg3);
+el("rect", { x: 924, y: 146, width: 882, height: 224, rx: 14 }, document.getElementById("clipSecHq"));
+el("image", { href: "assets/photos/sec_headquarters.jpg", x: 924, y: 146, width: 882, height: 224, preserveAspectRatio: "xMidYMid slice", "clip-path": "url(#clipSecHq)" }, secPhoto);
+el("rect", { x: 924, y: 146, width: 882, height: 224, rx: 14, fill: "none", stroke: "#111215", "stroke-width": 2.5 }, secPhoto);
+el("rect", { x: 944, y: 332, width: 416, height: 26, rx: 4, fill: "rgba(15,16,19,0.78)" }, secPhoto);
+txt("U.S. SECURITIES & EXCHANGE COMMISSION · WASHINGTON, D.C.", { x: 956, y: 350, "font-size": 12, "font-weight": 700, fill: "#ffffff", class: "mono" }, secPhoto);
+
+// 3 Evidence Strips (y=396..752 -> leaving bottom-right x=1490..1806, y=760..980 cleanly open for Little Weirdo!)
+const s3Items = [
+  { id: "s3a", y: 396, num: "01", title: "MATERIAL WEAKNESSES IN ICFR", sub: "Independent board investigation found internal financial controls failed" },
+  { id: "s3b", y: 514, num: "02", title: "\"TONE AT THE TOP\" + UNESCALATED HOTLINE", sub: "Senior management failed to escalate internal Speak Up Hotline reports" },
+  { id: "s3c", y: 632, num: "03", title: "CONFLICTS OF INTEREST & EXPORT SCRUTINY", sub: "Code-of-conduct lapses + ongoing congressional export-control review" }
+];
+const s3Nodes = s3Items.map((it) => {
+  const g = el("g", { opacity: 0 }, svg3);
+  el("rect", { x: 924, y: it.y, width: 882, height: 100, rx: 12, fill: "#ffffff", stroke: "#cbd5e1", "stroke-width": 2 }, g);
+  el("rect", { x: 924, y: it.y, width: 72, height: 100, rx: 10, fill: "#b91c1c" }, g);
+  txt(it.num, { x: 960, y: it.y + 62, "text-anchor": "middle", "font-size": 30, "font-weight": 900, fill: "#ffffff", class: "mono" }, g);
+  txt(it.title, { "data-qc": "1", x: 1018, y: it.y + 42, "font-size": 22, "font-weight": 900, fill: "#111215", class: "ui" }, g);
+  txt(it.sub, { x: 1018, y: it.y + 76, "font-size": 18, "font-weight": 500, fill: "#475569", class: "ui" }, g);
+  return g;
+});
+
+// Summary Punchline Box (left side of bottom-right row: x=924..1480, y=762..892)
+const crackCard = el("g", { opacity: 0 }, svg3);
+el("rect", { x: 924, y: 766, width: 560, height: 126, rx: 14, fill: "#0f1013" }, crackCard);
+el("rect", { x: 924, y: 766, width: 12, height: 126, rx: 4, fill: "#f5b700" }, crackCard);
+txt("THE CHIPS WERE SELLING.", { "data-qc": "1", x: 962, y: 818, "font-size": 26, "font-weight": 900, fill: "#4ade80", class: "ui" }, crackCard);
+txt("THE CONTROLS WERE CRACKING.", { "data-qc": "1", x: 962, y: 864, "font-size": 26, "font-weight": 900, fill: "#f87171", class: "ui" }, crackCard);
+
+// Brief restrained Little Weirdo reading_doc in bottom-right pocket (x=1665, y=970)
+const weirdoRead = WP.createWeirdoActor(svg3, { pose: "reading_doc", poses: ["reading_doc"], height: 220, dir: "shared/sprites" });
+const wipeOut = WP.createSeamlessBridgeWipe(svg3, DUR, { exit: true, accent: "#b91c1c" });
+
+// 21 Surgical Curated SFX (12.0 SFX/min)
+const EV = [
+  { t: 0.05,  sample: "whoosh_deep",    gain: 0.62 },
+  { t: 10.2,  sample: "pop_clean",      gain: 0.55 },
+  { t: 14.5,  sample: "money_counter",  gain: 0.55, dur: 1.4 },
+  { t: 17.5,  sample: "cash_chime",     gain: 0.52 },
+  { t: 21.5,  sample: "pop_clean",      gain: 0.52 },
+  { t: 28.5,  sample: "pop_clean",      gain: 0.52 },
+  { t: 34.5,  sample: "bell_ding",      gain: 0.45 },
+  { t: 38.5,  sample: "suspense_sting", gain: 0.58 },
+  { t: 47.4,  sample: "wood_knock",     gain: 0.55 },
+  { t: 49.4,  sample: "whoosh_deep",    gain: 0.65 },
+  { t: 50.2,  sample: "paper_rustle",   gain: 0.58, dur: 1.1 },
+  { t: 55.0,  sample: "swish",          gain: 0.50 },
+  { t: 64.5,  sample: "clock_ticking",  gain: 0.45, dur: 2.0 },
+  { t: 76.6,  sample: "whoosh_deep",    gain: 0.65 },
+  { t: 77.2,  sample: "camera_shutter", gain: 0.55 },
+  { t: 80.6,  sample: "swish",          gain: 0.52 },
+  { t: 84.5,  sample: "ui_click",       gain: 0.55 },
+  { t: 88.2,  sample: "swish",          gain: 0.52 },
+  { t: 94.0,  sample: "ui_click",       gain: 0.55 },
+  { t: 101.0, sample: "glass_crack",    gain: 0.62, dur: 1.0 },
+  { t: 104.9, sample: "whoosh_deep",    gain: 0.65 }
+];
+
+const scenes = ["sc1", "sc2", "sc3"].map((id) => document.getElementById(id));
+function setActive(idx) { scenes.forEach((s, i) => s.classList.toggle("active", i === idx)); }
+
+WP.registerPage(DUR, EV, (t) => {
+  if (t < 49.40) {
+    setActive(0);
+    heroRev.setAttribute("opacity", eo(seg(t, 0.5, 1.3)).toFixed(3));
+    const rU = eo(seg(t, 1.2, 5.2));
+    revNum.textContent = `$${lerp(0, 115.8, rU).toFixed(1)}B`;
+    waferG.setAttribute("opacity", eo(seg(t, 0.8, 1.6)).toFixed(3));
+
+    m1.setAttribute("opacity", eo(seg(t, 21.2, 22.0)).toFixed(3));
+    m2.setAttribute("opacity", eo(seg(t, 28.2, 29.0)).toFixed(3));
+    m3.setAttribute("opacity", eo(seg(t, 34.2, 35.0)).toFixed(3));
+    paraBar.setAttribute("opacity", eo(seg(t, 38.2, 39.0)).toFixed(3));
+
+    if (t >= 38.4) {
+      catActor.update(t, {
+        pose: t < 44.5 ? "cat_unimpressed" : "cat_thinking",
+        action: t >= 47.0 ? "nod" : "idle",
+        fx: t >= 47.0 ? "question" : "none",
+        x: 1610, y: 932,
+        pop: WP.springPop(t, 38.4, 0.35),
+        speech: t >= 46.8 ? "Wait... why?" : ""
+      });
+    } else {
+      catActor.update(t, { opacity: 0 });
+    }
+    wipeIn.update(t);
+  } else if (t < 76.60) {
+    setActive(1);
+    ntCoverG.setAttribute("opacity", eo(seg(t, 49.6, 50.4)).toFixed(3));
+    hlNt1.setAttribute("width", (520 * eo(seg(t, 54.6, 56.6))).toFixed(1));
+    f2a.setAttribute("opacity", eo(seg(t, 54.2, 55.0)).toFixed(3));
+    f2b.setAttribute("opacity", eo(seg(t, 64.2, 65.0)).toFixed(3));
+    f2c.setAttribute("opacity", eo(seg(t, 72.0, 72.8)).toFixed(3));
+  } else {
+    setActive(2);
+    p3Doc.setAttribute("opacity", eo(seg(t, 76.8, 77.6)).toFixed(3));
+    secPhoto.setAttribute("opacity", eo(seg(t, 77.0, 77.8)).toFixed(3));
+    hlP3a.setAttribute("width", (540 * eo(seg(t, 80.5, 82.8))).toFixed(1));
+    hlP3b.setAttribute("width", (580 * eo(seg(t, 88.0, 90.5))).toFixed(1));
+
+    s3Nodes[0].setAttribute("opacity", eo(seg(t, 80.4, 81.2)).toFixed(3));
+    s3Nodes[1].setAttribute("opacity", eo(seg(t, 87.2, 88.0)).toFixed(3));
+    s3Nodes[2].setAttribute("opacity", eo(seg(t, 93.8, 94.6)).toFixed(3));
+    crackCard.setAttribute("opacity", eo(seg(t, 100.8, 101.6)).toFixed(3));
+
+    if (t >= 98.2) {
+      weirdoRead.update(t, {
+        pose: "reading_doc",
+        x: 1665, y: 970,
+        pop: WP.springPop(t, 98.2, 0.32)
+      });
+    } else {
+      weirdoRead.update(t, { opacity: 0 });
+    }
+    wipeOut.update(t);
+  }
+});
+</script>
+</body>
+</html>

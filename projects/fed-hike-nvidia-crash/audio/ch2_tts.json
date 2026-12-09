@@ -1,0 +1,10 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "voice": "voice_ku4zdthyaei6",
+  "turns": [
+    {
+      "style": "Speak with a crisp, articulate, dryly witty British documentary narrator voice at a natural, clear, unhurried pace (around 145-155 WPM). Sound sharp, investigative, engaging, and intelligent \u2014 subtle ironic emphasis on absurd numbers, crisp pauses on punchlines, clear enunciation on financial terms like 10-Q, Form S-3, WKSI, and 4.25 percent.",
+      "text": "Now turn to bomb number two \u2014 and honestly, this might be the strangest financial paradox of the decade. Pull up Nvidia's actual third-quarter fiscal 2027 numbers. On paper, the business looks superhuman. Quarterly revenue hit one hundred and fifteen point eight billion dollars \u2014 up one hundred and three percent from a year ago. Data Center sales alone hit one hundred and seven point six billion as the Vera Rubin architecture ramped across hyperscalers. Net income topped sixty-five point three billion dollars with seventy-four point eight percent gross margins. Read those numbers again. A company generating sixty-five billion dollars of quarterly profit does not collapse forty-two percent because demand vanished. So why is Wall Street panicking? Open the actual SEC EDGAR filing from December fourth \u2014 Form NT 10-Q, accession number zero zero zero one zero four five eight one zero, dash twenty-six, dash zero zero zero zero nine five. Nvidia admitted it could not file its quarterly Form 10-Q on time without unreasonable effort or expense. Under SEC Rule 12b-25, filing an NT 10-Q buys you exactly five calendar days of grace \u2014 which puts the drop-dead deadline squarely on today, December ninth. And buried inside Part Three is the real grenade: an independent board investigation uncovered material weaknesses in internal control over financial reporting. In black and white, the filing states senior management failed to set an appropriate tone at the top, flagging unescalated hotline complaints, conflict-of-interest lapses, and congressional export-control scrutiny. The chips were selling. The controls were cracking."
+    }
+  ]
+}

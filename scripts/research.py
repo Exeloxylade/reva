@@ -15,6 +15,7 @@ import mimetypes
 import os
 import re
 import shutil
+import subprocess
 import sys
 import urllib.parse
 import urllib.request
@@ -595,9 +596,17 @@ def add_source(study_dir, title, kind="article", url="", takeaway="", local_asse
         src_path = os.path.abspath(os.path.expanduser(local_asset))
         if not os.path.exists(src_path):
             raise SystemExit(f"local asset not found: {local_asset}")
-        dst_path = os.path.join(adir, os.path.basename(src_path))
-        if os.path.abspath(dst_path) != src_path:
-            shutil.copy2(src_path, dst_path)
+        adir_abs = os.path.abspath(adir)
+        try:
+            already_inside = os.path.commonpath([src_path, adir_abs]) == adir_abs
+        except ValueError:
+            already_inside = False
+        if already_inside:
+            dst_path = src_path
+        else:
+            dst_path = os.path.join(adir, os.path.basename(src_path))
+            if os.path.abspath(dst_path) != src_path:
+                shutil.copy2(src_path, dst_path)
         rel_asset = os.path.relpath(dst_path, study_dir).replace("\\", "/")
     elif download and url and url.startswith(("http://", "https://")):
         dst_path = _download_asset(url, adir, clean_title[:48])
@@ -871,12 +880,12 @@ def search_images(query, max_results=6, include_pdf=False):
     return out
 
 
-def fetch_source(study_dir, url, *, title="", kind="article", query="", max_chars=24000):
+def fetch_source(study_dir, url, *, title="", kind="article", query="", max_chars=24000, max_bytes=15 * 1024 * 1024, out_subdir=""):
     """Fetch an external URL (or file:// page/asset), cache readable text/binary in research/assets/, and log source."""
     clean_url = (url or "").strip()
     if not clean_url:
         raise ValueError("fetch requires non-empty URL")
-    adir = assets_dir(study_dir)
+    adir = os.path.join(assets_dir(study_dir), out_subdir) if out_subdir else assets_dir(study_dir)
     os.makedirs(adir, exist_ok=True)
 
     req = urllib.request.Request(clean_url, headers={"User-Agent": _USER_AGENT})
@@ -886,8 +895,8 @@ def fetch_source(study_dir, url, *, title="", kind="article", query="", max_char
     raw_slug = os.path.splitext(url_base)[0] or parsed.netloc or "source"
     slug = re.sub(r"[^a-zA-Z0-9_-]+", "-", title or raw_slug).strip("-").lower()[:48] or "source"
 
-    max_bytes = 15 * 1024 * 1024
-    with urllib.request.urlopen(req, timeout=20) as resp:
+    limit_bytes = int(max_bytes or (15 * 1024 * 1024))
+    with urllib.request.urlopen(req, timeout=30) as resp:
         ctype = (resp.headers.get("Content-Type") or "").split(";")[0].strip().lower()
         if not ctype and url_ext:
             ctype = mimetypes.guess_type("x" + url_ext)[0] or ""
@@ -898,13 +907,18 @@ def fetch_source(study_dir, url, *, title="", kind="article", query="", max_char
             if not blk:
                 break
             total += len(blk)
-            if total > max_bytes:
-                raise ValueError("fetched source exceeded 15 MB limit")
+            if total > limit_bytes:
+                raise ValueError(f"fetched source exceeded {limit_bytes // (1024 * 1024)} MB limit")
             chunks.append(blk)
     raw = b"".join(chunks)
 
-    is_binary = ctype.startswith("image/") or ctype == "application/pdf" or url_ext in (
-        ".png", ".jpg", ".jpeg", ".webp", ".svg", ".gif", ".pdf",
+    _video_exts = (".mp4", ".webm", ".mov", ".m4v")
+    _audio_exts = (".mp3", ".wav", ".ogg", ".flac", ".m4a")
+    _img_exts = (".png", ".jpg", ".jpeg", ".webp", ".svg", ".gif")
+    is_binary = (
+        ctype.startswith(("image/", "video/", "audio/"))
+        or ctype == "application/pdf"
+        or url_ext in (_img_exts + _video_exts + _audio_exts + (".pdf",))
     )
     if is_binary:
         ext_map = {
@@ -913,13 +927,28 @@ def fetch_source(study_dir, url, *, title="", kind="article", query="", max_char
             "image/webp": ".webp",
             "image/svg+xml": ".svg",
             "application/pdf": ".pdf",
+            "video/mp4": ".mp4",
+            "video/webm": ".webm",
+            "video/quicktime": ".mov",
+            "audio/mpeg": ".mp3",
+            "audio/wav": ".wav",
+            "audio/ogg": ".ogg",
         }
-        ext = url_ext if url_ext in (".png", ".jpg", ".jpeg", ".webp", ".svg", ".pdf") else ext_map.get(ctype, ".bin")
+        ext = url_ext if url_ext in (_img_exts + _video_exts + _audio_exts + (".pdf",)) else ext_map.get(ctype, ".bin")
         dst_path = os.path.join(adir, f"{slug}{ext}")
         with open(dst_path, "wb") as fp:
             fp.write(raw)
         final_title = _clean_text(title) or url_base or slug
-        final_kind = kind if kind != "article" else ("document" if ext == ".pdf" else "image")
+        if kind != "article":
+            final_kind = kind
+        elif ext == ".pdf":
+            final_kind = "document"
+        elif ext in _video_exts or ctype.startswith("video/"):
+            final_kind = "footage"
+        elif ext in _audio_exts or ctype.startswith("audio/"):
+            final_kind = "audio"
+        else:
+            final_kind = "image"
         rel_asset = os.path.relpath(dst_path, study_dir).replace("\\", "/")
         add_source(study_dir, final_title, kind=final_kind, url=clean_url, takeaway=f"Cached {ctype or ext} asset ({total} bytes).", local_asset=dst_path)
         return {
@@ -1201,40 +1230,448 @@ def _shop_images(query, max_results=5):
     return items[:max_results]
 
 
-def _shop_footage(query, max_results=5):
-    items = []
+_DOMAIN_ALIASES = {
+    "robotics-drones": ("drone", "uav", "quadcopter", "robot", "robotics", "propeller", "nozzle", "autonomous", "actuator", "humanoid", "quadruped", "eth", "mit", "epfl", "inspection"),
+    "engineering-hardware": ("engine", "machine", "hardware", "prototype", "mechanical", "motor", "gear", "hydraulic", "3d", "printed", "sensor", "microcontroller", "arduino", "pcb", "manufacturing"),
+    "space-aviation": ("space", "rocket", "nasa", "esa", "satellite", "orbit", "mars", "moon", "aircraft", "jet", "plane", "aerospace", "helicopter", "flight", "aviation", "turbine"),
+    "architecture-civil": ("concrete", "bridge", "building", "beam", "column", "rebar", "stirrup", "seismic", "earthquake", "civil", "construction", "tunnel", "dam", "architecture", "beton", "sengkang"),
+    "energy-climate": ("solar", "wind", "turbine", "battery", "grid", "nuclear", "fusion", "hydrogen", "energy", "power", "climate", "ev", "electric"),
+    "ai-computing": ("ai", "llm", "neural", "chip", "gpu", "semiconductor", "quantum", "computer", "vision", "software", "algorithm", "model"),
+    "science-nature": ("physics", "chemistry", "material", "materials", "optics", "laser", "ocean", "geology", "volcano", "weather", "science", "experiment"),
+    "medicine-bio": ("bio", "medical", "prosthetic", "surgery", "brain", "cell", "gene", "bionic", "health", "hospital", "neuralink"),
+    "history-geo": ("history", "war", "map", "route", "empire", "historical", "archival", "century", "geography", "city", "country"),
+}
+
+
+def source_directory_path(lab_dir=None):
+    """Locate `lab/browse_sources.json` (respecting REVA_LAB_DIR override with repo fallback)."""
+    for base in (C.lab_dir(lab_dir), os.path.join(C.REPO_ROOT, "lab")):
+        cand = os.path.join(base, "browse_sources.json")
+        if os.path.isfile(cand):
+            return cand
+    return os.path.join(C.REPO_ROOT, "lab", "browse_sources.json")
+
+
+def load_source_directory(lab_dir=None):
+    """Load the curated primary-source website, lab, RSS, and open-media directory."""
+    data = _read_json(source_directory_path(lab_dir)) or {}
+    return list(data.get("sources") or [])
+
+
+def infer_domains(text):
+    """Infer matching browse directory domains from free-form query/topic text."""
+    toks = {w.lower() for w in re.findall(r"[A-Za-z0-9_-]{2,}", text or "")}
+    if not toks:
+        return []
+    scored = []
+    for dom, kws in _DOMAIN_ALIASES.items():
+        hits = sum(1 for kw in kws if kw in toks or any(kw in t for t in toks if len(kw) >= 4))
+        if hits > 0:
+            scored.append((hits, dom))
+    scored.sort(key=lambda x: (-x[0], x[1]))
+    return [d for _, d in scored]
+
+
+def recommend_sources(query="", *, domain="", category="", video_only=False, rss_only=False, max_results=12, lab_dir=None):
+    """Rank curated websites, labs, press rooms, RSS feeds & open-media directories to visit."""
+    sources = load_source_directory(lab_dir=lab_dir)
+    q_low = _clean_text(query).lower()
+    q_toks = {w for w in re.findall(r"[a-z0-9_-]{2,}", q_low) if w not in _STOPWORDS}
+    dom_req = _clean_text(domain).lower()
+    cat_req = _clean_text(category).lower()
+    inferred = infer_domains(query)
+
+    ranked = []
+    for idx, src in enumerate(sources):
+        src_doms = [d.lower() for d in (src.get("domains") or [])]
+        src_cat = (src.get("category") or "").lower()
+        if cat_req and src_cat != cat_req:
+            continue
+        if dom_req and dom_req not in src_doms and not any(dom_req in d for d in src_doms):
+            continue
+        if video_only and not src.get("has_primary_video"):
+            continue
+        if rss_only and not (src.get("rss") or "").strip():
+            continue
+
+        score = 0
+        if dom_req and dom_req in src_doms:
+            score += 10
+        for rank_i, inf_d in enumerate(inferred[:3]):
+            if inf_d in src_doms:
+                score += max(2, 8 - rank_i * 2)
+        hay = " ".join([
+            src.get("id") or "",
+            src.get("name") or "",
+            src_cat,
+            " ".join(src_doms),
+            src.get("why_visit") or "",
+        ]).lower()
+        for t in q_toks:
+            if t in hay:
+                score += 3
+        if src.get("has_primary_video"):
+            score += 2
+        if src_cat in ("university-lab", "press-room"):
+            score += 1
+        ranked.append((-score, idx, src))
+
+    ranked.sort(key=lambda x: (x[0], x[1]))
+    out = []
+    for neg_sc, _, src in ranked[:int(max_results or 12)]:
+        item = dict(src)
+        item["score"] = -neg_sc
+        out.append(item)
+    return out
+
+
+def _xml_local(tag):
+    return tag.rsplit("}", 1)[-1].lower() if isinstance(tag, str) else ""
+
+
+def _xml_child_text(el, names):
+    wanted = set(names)
+    for ch in el:
+        if _xml_local(ch.tag) in wanted and ch.text:
+            return _clean_text(ch.text)
+    return ""
+
+
+def fetch_rss_feed(feed_url, max_items=8, timeout=10):
+    """Fetch and parse RSS 2.0, Atom, or RDF/RSS 1.0 feed into normalized story items."""
+    u = (feed_url or "").strip()
+    if not u:
+        return []
+    req = urllib.request.Request(u, headers={"User-Agent": _USER_AGENT})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        raw = resp.read().decode("utf-8", errors="replace")
+    root = ET.fromstring(raw)
+    entries = [el for el in root.iter() if _xml_local(el.tag) in ("item", "entry")]
+
+    wc = None
     try:
-        ia_q = f"mediatype:movies AND ({query})"
-        u = (
-            "https://archive.org/advancedsearch.php?q="
-            + urllib.parse.quote(ia_q)
-            + f"&fl[]=identifier,title,description&rows={min(max_results, 5)}&output=json"
-        )
-        data = _fetch_json(u, timeout=10)
-        for doc in ((data or {}).get("response") or {}).get("docs") or []:
-            ident = doc.get("identifier") or ""
-            if not ident:
-                continue
-            desc = doc.get("description")
-            if isinstance(desc, list):
-                desc = " ".join(map(str, desc))
-            items.append({
-                "aisle": "footage",
-                "kind": "footage",
-                "title": _clean_text(doc.get("title") or ident),
-                "url": f"https://archive.org/details/{ident}",
-                "download_url": "",
-                "license": "Internet Archive",
-                "provider": "internet-archive",
-                "snippet": _clean_text(desc or "Archival video item")[:240],
-            })
+        wc = _load_web_capture()
     except Exception:
         pass
+
+    out = []
+    for entry in entries[:max(int(max_items or 8) * 3, 20)]:
+        title = _xml_child_text(entry, ("title",))
+        link = _xml_child_text(entry, ("link",))
+        if not link:
+            for ch in entry:
+                if _xml_local(ch.tag) == "link":
+                    href = (ch.attrib.get("href") or "").strip()
+                    rel = (ch.attrib.get("rel") or "alternate").lower()
+                    if href and rel in ("alternate", ""):
+                        link = href
+                        break
+                    if href and not link:
+                        link = href
+        summary_raw = _xml_child_text(entry, ("description", "summary", "content", "encoded"))
+        summary = _clean_text(html.unescape(re.sub(r"<[^>]+>", " ", summary_raw or "")))
+        pub = _xml_child_text(entry, ("pubdate", "published", "updated", "date"))
+        if not title or not link:
+            continue
+        proj_links = []
+        if wc and summary_raw:
+            found = wc.extract_urls_from_text(summary_raw, base_url=link)
+            proj_links = (found.get("project_pages") or [])[:3]
+        out.append({
+            "title": title,
+            "url": link,
+            "published": pub,
+            "summary": summary[:280],
+            "project_links": proj_links,
+        })
+        if len(out) >= int(max_items or 8):
+            break
+    return out
+
+
+def discover_news(query="", *, domain="", source_ids=None, max_results=12, max_feeds=6, lab_dir=None):
+    """Scan live RSS/Atom feeds from `lab/browse_sources.json` to discover fresh tech/science stories."""
+    all_srcs = load_source_directory(lab_dir=lab_dir)
+    if source_ids:
+        wanted = {s.strip().lower() for s in source_ids if s.strip()}
+        feeds = [s for s in all_srcs if (s.get("id") or "").lower() in wanted and (s.get("rss") or "").strip()]
+    else:
+        feeds = recommend_sources(
+            query=query, domain=domain, rss_only=True, max_results=max_feeds, lab_dir=lab_dir
+        )
+
+    q_toks = {w.lower() for w in re.findall(r"[A-Za-z0-9_-]{2,}", query or "") if w.lower() not in _STOPWORDS}
+    items = []
+    errors = []
+    seen_urls = set()
+
+    for src in feeds:
+        rss_url = (src.get("rss") or "").strip()
+        if not rss_url:
+            continue
+        try:
+            per_feed = 12 if q_toks else max(3, int(max_results // max(1, len(feeds))) + 2)
+            rows = fetch_rss_feed(rss_url, max_items=per_feed)
+        except Exception as exc:
+            errors.append(f"{src.get('id')}: {exc}")
+            continue
+        for row in rows:
+            u = row.get("url") or ""
+            if not u or u in seen_urls:
+                continue
+            hay = f"{row.get('title', '')} {row.get('summary', '')}".lower()
+            score = sum(1 for t in q_toks if t in hay) if q_toks else 1
+            if q_toks and score == 0:
+                continue
+            seen_urls.add(u)
+            items.append({
+                "source_id": src.get("id") or "",
+                "source_name": src.get("name") or "",
+                "category": src.get("category") or "",
+                "has_primary_video": bool(src.get("has_primary_video")),
+                "title": row["title"],
+                "url": u,
+                "published": row.get("published") or "",
+                "summary": row.get("summary") or "",
+                "project_links": row.get("project_links") or [],
+                "score": score,
+            })
+
+    if q_toks:
+        items.sort(key=lambda x: (-x["score"], not x["has_primary_video"]))
+    return {
+        "query": _clean_text(query),
+        "domain": _clean_text(domain),
+        "feeds_checked": [{"id": s.get("id"), "name": s.get("name"), "rss": s.get("rss")} for s in feeds],
+        "items": items[:int(max_results or 12)],
+        "errors": errors,
+    }
+
+
+def search_youtube_videos(query, max_results=5, fetch_descriptions=False, timeout=25):
+    """Search YouTube via `python -m yt_dlp` and optionally extract outbound project URLs from descriptions."""
+    q = _clean_text(query)
+    if not q:
+        return []
+    n = max(1, min(int(max_results or 5), 10))
+    cmd = [sys.executable, "-m", "yt_dlp", "--dump-json", "--no-warnings", f"ytsearch{n}:{q}"]
+    if not fetch_descriptions:
+        cmd.insert(3, "--flat-playlist")
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
+    except Exception:
+        return []
+    if r.returncode != 0 and not (r.stdout or "").strip():
+        return []
+
+    wc = None
+    try:
+        wc = _load_web_capture()
+    except Exception:
+        pass
+
+    out = []
+    for line in (r.stdout or "").splitlines():
+        line = line.strip()
+        if not line.startswith("{"):
+            continue
+        try:
+            d = json.loads(line)
+        except Exception:
+            continue
+        vid = d.get("id") or ""
+        url = d.get("webpage_url") or (f"https://www.youtube.com/watch?v={vid}" if vid else "")
+        if not url:
+            continue
+        desc = d.get("description") or ""
+        ext_urls = wc.extract_urls_from_text(desc, base_url=url) if (wc and desc) else {"project_pages": [], "videos": [], "embeds": [], "other_urls": []}
+        dur = d.get("duration")
+        out.append({
+            "id": vid,
+            "title": _clean_text(d.get("title") or vid),
+            "channel": _clean_text(d.get("channel") or d.get("uploader") or ""),
+            "upload_date": str(d.get("upload_date") or ""),
+            "duration": int(dur) if isinstance(dur, (int, float)) else None,
+            "url": url,
+            "description": _clean_text(desc)[:320],
+            "project_pages": ext_urls.get("project_pages") or [],
+            "direct_videos": ext_urls.get("videos") or [],
+        })
+        if len(out) >= n:
+            break
+    return out
+
+
+def search_nasa_videos(query, max_results=4):
+    """Search NASA's zero-key Public Domain Video Library API (`images-api.nasa.gov`)."""
+    q = _clean_text(query)
+    if not q:
+        return []
+    try:
+        u = f"https://images-api.nasa.gov/search?q={urllib.parse.quote(q)}&media_type=video&page_size={min(int(max_results or 4), 6)}"
+        data = _fetch_json(u, timeout=10)
+    except Exception:
+        return []
+    out = []
+    for it in ((data or {}).get("collection") or {}).get("items") or []:
+        meta = (it.get("data") or [{}])[0]
+        nasa_id = meta.get("nasa_id") or ""
+        if not nasa_id:
+            continue
+        title = _clean_text(meta.get("title") or nasa_id)
+        desc = _clean_text(meta.get("description") or meta.get("description_508") or "")[:220]
+        href = it.get("href") or ""
+        dl_url = ""
+        if href and len(out) < 2:
+            try:
+                manifest = _fetch_json(href, timeout=6)
+                if isinstance(manifest, list):
+                    mp4s = [x for x in manifest if isinstance(x, str) and x.lower().endswith(".mp4")]
+                    preferred = [x for x in mp4s if "~medium" in x.lower() or "~orig" in x.lower() or "~mobile" in x.lower()]
+                    dl_url = (preferred[0] if preferred else (mp4s[0] if mp4s else ""))
+            except Exception:
+                pass
+        out.append({
+            "aisle": "footage",
+            "kind": "footage",
+            "title": title,
+            "url": f"https://images.nasa.gov/details/{urllib.parse.quote(nasa_id)}",
+            "download_url": dl_url,
+            "license": "Public Domain (NASA)",
+            "provider": "nasa-video",
+            "snippet": desc or f"NASA media {nasa_id}",
+        })
+        if len(out) >= int(max_results or 4):
+            break
+    return out
+
+
+def search_wikimedia_videos(query, max_results=4):
+    """Search Wikimedia Commons for CC/PD real-world video clips."""
+    q = _clean_text(query)
+    if not q:
+        return []
+    u = (
+        "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6"
+        f"&gsrsearch={urllib.parse.quote(q + ' filetype:video')}&gsrlimit={max(int(max_results or 4) * 2, 8)}"
+        "&prop=imageinfo&iiprop=url|mime|size|extmetadata&format=json"
+    )
+    try:
+        data = _fetch_json(u, timeout=10)
+    except Exception:
+        return []
+    pages = ((data or {}).get("query") or {}).get("pages") or {}
+    out = []
+    for p in pages.values():
+        ii = (p.get("imageinfo") or [{}])[0]
+        mime = (ii.get("mime") or "").lower()
+        url = (ii.get("url") or "").strip()
+        if not url or not (mime.startswith("video/") or url.lower().endswith((".webm", ".ogv", ".mp4"))):
+            continue
+        ext = ii.get("extmetadata") or {}
+        lic = _clean_text(re.sub(r"<[^>]+>", "", (ext.get("LicenseShortName") or {}).get("value") or "Wikimedia/CC"))
+        desc = _clean_text(re.sub(r"<[^>]+>", "", (ext.get("ImageDescription") or {}).get("value") or ""))
+        out.append({
+            "aisle": "footage",
+            "kind": "footage",
+            "title": (p.get("title") or "").replace("File:", "").strip() or os.path.basename(url),
+            "url": url,
+            "download_url": url,
+            "license": lic or "Wikimedia/CC",
+            "provider": "wikimedia-video",
+            "snippet": desc[:200] or f"{mime} {ii.get('width', '?')}x{ii.get('height', '?')}",
+        })
+        if len(out) >= int(max_results or 4):
+            break
+    return out
+
+
+def make_video_contact_sheet(video_path, out_jpg, cols=4, rows=3):
+    """Generate a single timestamped contact-sheet JPG for quick visual triage of candidate footage."""
+    ffmpeg = C.find_ffmpeg()
+    if not ffmpeg or not os.path.exists(video_path):
+        return ""
+    try:
+        info = C.probe_media(video_path)
+        dur = max(0.5, float(info.get("duration") or 1.0))
+    except Exception:
+        dur = 10.0
+    n_frames = max(1, int(cols) * int(rows))
+    fps_val = max(0.05, n_frames / dur)
+    os.makedirs(os.path.dirname(os.path.abspath(out_jpg)), exist_ok=True)
+    vf = f"fps={fps_val:.4f},scale=320:-1,tile={int(cols)}x{int(rows)}"
+    cmd = [ffmpeg, "-v", "error", "-y", "-i", video_path, "-vf", vf, "-frames:v", "1", out_jpg]
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=45)
+    if r.returncode == 0 and os.path.exists(out_jpg) and os.path.getsize(out_jpg) > 0:
+        return out_jpg
+    return ""
+
+
+def _shop_footage(query, max_results=5):
+    """Modern + archival footage aisle: YouTube primary demos, NASA PD Video, Wikimedia Video, Internet Archive, Pexels."""
+    items = []
+    limit = max(1, int(max_results or 5))
+
+    # 1. YouTube primary demos via python -m yt_dlp (zero API key)
+    yt_cap = max(2, limit // 2)
+    for yv in search_youtube_videos(query, max_results=yt_cap, fetch_descriptions=False):
+        dur_lbl = f" ({yv['duration']}s)" if yv.get("duration") else ""
+        ch_lbl = f"{yv['channel']} | " if yv.get("channel") else ""
+        items.append({
+            "aisle": "footage",
+            "kind": "footage",
+            "title": yv["title"],
+            "url": yv["url"],
+            "download_url": "",
+            "license": "YouTube (verify editorial/source rights)",
+            "provider": "youtube",
+            "snippet": f"{ch_lbl}{dur_lbl.strip()} — run `reva research hunt` to trace description links to raw MP4s".strip(" —"),
+        })
+
+    # 2. NASA Public Domain Video Library (zero API key)
+    if len(items) < limit:
+        items.extend(search_nasa_videos(query, max_results=max(1, limit - len(items))))
+
+    # 3. Wikimedia Commons CC/PD videos
+    if len(items) < limit:
+        items.extend(search_wikimedia_videos(query, max_results=max(1, limit - len(items))))
+
+    # 4. Internet Archive moving images
+    if len(items) < limit:
+        try:
+            ia_q = f"mediatype:movies AND ({query})"
+            u = (
+                "https://archive.org/advancedsearch.php?q="
+                + urllib.parse.quote(ia_q)
+                + f"&fl[]=identifier,title,description&rows={min(limit, 4)}&output=json"
+            )
+            data = _fetch_json(u, timeout=10)
+            for doc in ((data or {}).get("response") or {}).get("docs") or []:
+                ident = doc.get("identifier") or ""
+                if not ident:
+                    continue
+                desc = doc.get("description")
+                if isinstance(desc, list):
+                    desc = " ".join(map(str, desc))
+                items.append({
+                    "aisle": "footage",
+                    "kind": "footage",
+                    "title": _clean_text(doc.get("title") or ident),
+                    "url": f"https://archive.org/details/{ident}",
+                    "download_url": "",
+                    "license": "Internet Archive",
+                    "provider": "internet-archive",
+                    "snippet": _clean_text(desc or "Archival video item")[:240],
+                })
+        except Exception:
+            pass
+
+    # 5. Optional Pexels stock video if PEXELS_API_KEY is set
     pexels_key = (os.environ.get("PEXELS_API_KEY") or "").strip()
-    if pexels_key and len(items) < max_results:
+    if pexels_key and len(items) < limit:
         try:
             px = _fetch_json(
-                f"https://api.pexels.com/videos/search?query={urllib.parse.quote(query)}&per_page={min(max_results, 3)}",
+                f"https://api.pexels.com/videos/search?query={urllib.parse.quote(query)}&per_page={min(limit, 3)}",
                 headers={"Authorization": pexels_key},
                 timeout=8,
             )
@@ -1252,7 +1689,185 @@ def _shop_footage(query, max_results=5):
                 })
         except Exception:
             pass
-    return items[:max_results]
+    return items[:limit]
+
+
+def hunt_primary_footage(
+    study_dir,
+    query="",
+    *,
+    seed_urls=None,
+    max_yt=4,
+    max_pages=3,
+    download_mp4=0,
+    download_yt=0,
+    contact_sheets=True,
+    lab_dir=None,
+):
+    """2-Hop Primary-Source Footage Hunter:
+    Hop 1: YouTube search + description link extraction + curated directory recommendations + seed URLs.
+    Hop 2: Headless DOM browse on official project/lab pages to harvest raw .mp4/.webm/.mov + embeds.
+    Hop 3: Optional download into research/assets/footage/ + ffmpeg visual contact-sheet triage.
+    """
+    q = _clean_text(query)
+    seeds = [u.strip() for u in (seed_urls or []) if (u or "").strip()]
+    if not q and not seeds:
+        raise ValueError("hunt requires either a non-empty query or at least one --url")
+
+    if q:
+        record_search_query(study_dir, f"[hunt] {q}")
+
+    recommended_dirs = recommend_sources(q or " ".join(seeds), video_only=True, max_results=5, lab_dir=lab_dir)
+    wc = _load_web_capture()
+
+    youtube_hits = []
+    discovered_pages = list(seeds)
+    direct_videos = []
+    embedded_videos = []
+    browsed_pages = []
+    downloaded = []
+    sheets = []
+    errors = []
+
+    def _add_unique(lst, val):
+        if val and val not in lst:
+            lst.append(val)
+
+    # Hop 1: YouTube primary demo search + outbound project URL mining from descriptions
+    if q and int(max_yt or 0) > 0:
+        try:
+            youtube_hits = search_youtube_videos(q, max_results=int(max_yt), fetch_descriptions=True)
+            for yv in youtube_hits:
+                for purl in yv.get("project_pages") or []:
+                    _add_unique(discovered_pages, purl)
+                for vurl in yv.get("direct_videos") or []:
+                    _add_unique(direct_videos, vurl)
+        except Exception as exc:
+            errors.append(f"youtube_search: {exc}")
+
+    # Hop 2: Headless DOM harvest on seed + discovered project pages (plus 1-hop follow from news -> lab site)
+    visited = set()
+    queue = list(discovered_pages)
+    page_budget = max(0, int(max_pages or 0))
+    while queue and len(visited) < page_budget:
+        page_url = queue.pop(0)
+        if page_url in visited:
+            continue
+        visited.add(page_url)
+        try:
+            br = wc.browse_url(page_url, screenshot=False, wait_ms=4000)
+        except Exception as exc:
+            errors.append(f"browse({page_url}): {exc}")
+            continue
+        if not br.get("ok"):
+            errors.append(f"browse({page_url}): {br.get('reason') or 'failed'}")
+            continue
+        ml = br.get("media_links") or {}
+        vids = list(ml.get("videos") or [])
+        embs = list(ml.get("embeds") or [])
+        projs = list(ml.get("project_pages") or [])
+        for v in vids:
+            _add_unique(direct_videos, v)
+        for e in embs:
+            _add_unique(embedded_videos, e)
+        for p in projs:
+            _add_unique(discovered_pages, p)
+            if p not in visited and len(visited) + len(queue) < page_budget + 2:
+                queue.append(p)
+        browsed_pages.append({
+            "url": page_url,
+            "videos_found": len(vids),
+            "embeds_found": len(embs),
+            "project_links_found": len(projs),
+            "videos": vids,
+            "embeds": embs,
+            "project_pages": projs[:6],
+        })
+
+    # Hop 3: Optional download + ffmpeg visual contact-sheet triage
+    footage_dir = os.path.join(assets_dir(study_dir), "footage")
+    mp4_limit = max(0, int(download_mp4 or 0))
+    if mp4_limit > 0 and direct_videos:
+        os.makedirs(footage_dir, exist_ok=True)
+        for vurl in direct_videos[:mp4_limit]:
+            try:
+                dl = fetch_source(
+                    study_dir,
+                    vurl,
+                    kind="footage",
+                    max_bytes=80 * 1024 * 1024,
+                    out_subdir="footage",
+                )
+                abs_v = os.path.join(study_dir, dl["local_asset"])
+                sheet_rel = ""
+                if contact_sheets and os.path.exists(abs_v):
+                    stem = os.path.splitext(os.path.basename(abs_v))[0]
+                    sh_abs = make_video_contact_sheet(abs_v, os.path.join(footage_dir, f"sheet_{stem}.jpg"))
+                    if sh_abs:
+                        sheet_rel = os.path.relpath(sh_abs, study_dir).replace("\\", "/")
+                        sheets.append(sheet_rel)
+                dl["contact_sheet"] = sheet_rel
+                downloaded.append(dl)
+            except Exception as exc:
+                errors.append(f"download_mp4({vurl}): {exc}")
+
+    yt_limit = max(0, int(download_yt or 0))
+    yt_candidates = [yv["url"] for yv in youtube_hits] + [e for e in embedded_videos if "youtube.com" in e]
+    yt_unique = []
+    for u in yt_candidates:
+        _add_unique(yt_unique, u)
+    if yt_limit > 0 and yt_unique:
+        os.makedirs(footage_dir, exist_ok=True)
+        for yurl in yt_unique[:yt_limit]:
+            vid_m = re.search(r"v=([A-Za-z0-9_-]{11})", yurl)
+            slug = f"yt_{vid_m.group(1)}" if vid_m else f"yt_{len(downloaded)+1}"
+            out_mp4 = os.path.join(footage_dir, f"{slug}.mp4")
+            cmd = [
+                sys.executable, "-m", "yt_dlp",
+                "-f", "bestvideo[height<=720][ext=mp4]+bestaudio[ext=m4a]/best[height<=720][ext=mp4]/best",
+                "--merge-output-format", "mp4",
+                "-o", out_mp4,
+                yurl,
+            ]
+            try:
+                r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
+                if r.returncode == 0 and os.path.exists(out_mp4):
+                    title = next((yv["title"] for yv in youtube_hits if yv["url"] == yurl), slug)
+                    add_source(study_dir, title, kind="footage", url=yurl, takeaway="Downloaded primary YouTube footage via hunt.", local_asset=out_mp4)
+                    rel_v = os.path.relpath(out_mp4, study_dir).replace("\\", "/")
+                    sheet_rel = ""
+                    if contact_sheets:
+                        sh_abs = make_video_contact_sheet(out_mp4, os.path.join(footage_dir, f"sheet_{slug}.jpg"))
+                        if sh_abs:
+                            sheet_rel = os.path.relpath(sh_abs, study_dir).replace("\\", "/")
+                            sheets.append(sheet_rel)
+                    downloaded.append({"title": title, "url": yurl, "kind": "footage", "local_asset": rel_v, "contact_sheet": sheet_rel})
+                else:
+                    errors.append(f"download_yt({yurl}): {(r.stderr or 'yt-dlp failed').strip()[-200:]}")
+            except Exception as exc:
+                errors.append(f"download_yt({yurl}): {exc}")
+
+    manifest = {
+        "schema": "reva-footage-hunt",
+        "version": 1,
+        "query": q,
+        "seed_urls": seeds,
+        "recommended_directories": [{"id": s["id"], "name": s["name"], "url": s["url"], "why_visit": s.get("why_visit", "")} for s in recommended_dirs],
+        "youtube_hits": youtube_hits,
+        "browsed_pages": browsed_pages,
+        "direct_videos": direct_videos,
+        "embedded_videos": embedded_videos,
+        "discovered_project_pages": discovered_pages,
+        "downloaded": downloaded,
+        "contact_sheets": sheets,
+        "errors": errors,
+        "updated_at": _now_iso(),
+    }
+    os.makedirs(footage_dir, exist_ok=True)
+    manifest_path = os.path.join(footage_dir, "hunt_manifest.json")
+    _write_json(manifest_path, manifest)
+    manifest["manifest_asset"] = os.path.relpath(manifest_path, study_dir).replace("\\", "/")
+    return manifest
 
 
 def _shop_audio(query, max_results=5):
@@ -1280,6 +1895,30 @@ def _shop_audio(query, max_results=5):
 
 def _shop_models3d(query, max_results=5):
     items = []
+    # 1. Multi-source zero-key 3D asset search (local vault, Poly Haven, Khronos, Three.js examples, NASA 3D, Sketchfab)
+    try:
+        try:
+            from . import lab_assets
+        except ImportError:
+            import lab_assets
+        res = lab_assets.search_assets(query, kind="model", provider="all", limit=max_results)
+        for hit in res.get("results") or []:
+            items.append({
+                "aisle": "models3d",
+                "kind": "model3d",
+                "title": _clean_text(hit.get("name") or hit.get("ref") or "3D model"),
+                "url": hit.get("url") or hit.get("local_path") or "",
+                "download_url": "",
+                "asset_ref": hit.get("ref") or "",
+                "license": hit.get("license") or "CC0 / open",
+                "provider": hit.get("provider") or "models3d",
+                "snippet": _clean_text(f"{hit.get('summary', '')} | pull: reva assets pull {hit.get('ref', '')}"),
+            })
+        if items:
+            return items[:max_results]
+    except Exception:
+        pass
+    # Fallback direct Sketchfab search
     try:
         u = f"https://api.sketchfab.com/v3/search?type=models&downloadable=true&q={urllib.parse.quote(query)}&count={min(max_results, 5)}"
         sf = _fetch_json(u, timeout=10)

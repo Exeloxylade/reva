@@ -56,7 +56,7 @@ def main(argv=None):
             raise SystemExit("hyperframes / npx CLI not found on PATH")
         out_mp4 = os.path.join(here, "out.mp4")
         prefix = [hf] if os.path.basename(hf).lower().startswith("hyperframes") else [hf, "hyperframes"]
-        cmd = prefix + ["render", scene_path, "--out", out_mp4, "--width", str(w), "--height", str(h), "--fps", str(fps)]
+        cmd = prefix + ["render", here, "-c", a.scene, "-o", out_mp4, "--fps", str(fps)]
         r = subprocess.run(cmd, cwd=here)
         if r.returncode != 0 or not os.path.exists(out_mp4):
             raise SystemExit(f"HyperFrames render failed ({r.returncode})")

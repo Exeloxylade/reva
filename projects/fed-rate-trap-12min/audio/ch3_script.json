@@ -1,0 +1,26 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "voice": "voice_ku4zdthyaei6",
+  "turns": [
+    {
+      "style": "smiling conversational pivot, crisp clear diction, playful understated emphasis",
+      "text": "When a central bank raises interest rates, economics textbooks say it cools the whole economy smoothly, like turning down a thermostat in a living room. <short pause> In reality, it's more like turning off the heating in the basement while cranking up a fireplace in the penthouse. Let's look at who actually pays the bill first."
+    },
+    {
+      "style": "lively, slightly amused conversational breakdown, ultra clear numbers and enunciation, steady pace",
+      "text": "Start with housing. According to Freddie Mac's weekly survey on FRED, the average thirty-year fixed mortgage dropped to just two point seven three percent in early twenty twenty-one. As of this week, it sits at seven point two one percent \u2014 a jump of nearly four and a half percentage points. <short pause> Now strip away the bank brochure clutter and look at the raw monthly maths on a four hundred thousand dollar mortgage."
+    },
+    {
+      "style": "lively, slightly amused conversational breakdown, ultra clear numbers and enunciation, steady pace",
+      "text": "At two point seven three percent, your principal and interest payment is one thousand six hundred and twenty-nine dollars a month \u2014 roughly one hundred and eighty-six thousand dollars in total interest over thirty years. <short pause> For the exact same house at seven point two one percent, your monthly payment jumps to two thousand seven hundred and eighteen dollars. That is one thousand and eighty-nine extra dollars EVERY SINGLE MONTH \u2014 or three hundred and ninety-two thousand dollars in extra interest for the exact same roof."
+    },
+    {
+      "style": "clear, engaging analytical storytelling, crisp articulation, steady natural pace",
+      "text": "And if you think renting saves you from Fed hikes, look at the Federal Reserve's consumer credit table. Unlike thirty-year mortgages, credit card interest rates float directly with the Fed's prime rate. Back in twenty twenty-one, the average commercial bank credit card APR was fourteen point five one percent. Today, it sits at a staggering twenty-one point one nine percent \u2014 right as Americans carry one point one trillion dollars in revolving credit card balances."
+    },
+    {
+      "style": "warm, wry conversational punchline, crisp clear closing cadence",
+      "text": "Do the quick arithmetic on that. One point one trillion dollars at twenty-one percent works out to roughly two hundred and thirty-four billion dollars a year in credit card interest \u2014 draining straight out of household paycheques every twelve months. <short pause> Meanwhile, anyone who bought a home before twenty twenty-two sits safely behind a two point seven percent fixed-rate padlock, while younger and lower-income buyers slam face-first into a seven point two percent brick wall. And that's only half of the wealth gap."
+    }
+  ]
+}

@@ -1,0 +1,1348 @@
+{
+  "title": "Why Is The Fed Raising Rates TODAY While Nvidia Is Collapsing?",
+  "total_dur": 674.625,
+  "chapters": [
+    {
+      "ch": 1,
+      "label": "0:00-2:00 \u2014 Hook (2PM Double Bomb) + Fed Hike 4.00%-4.25%",
+      "dur": 100.25,
+      "raw_dur": 99.71,
+      "words": 289,
+      "wpm": 173.9,
+      "sentences": [
+        {
+          "t0": 0.0,
+          "t1": 0.83,
+          "text": "Wait a second."
+        },
+        {
+          "t0": 0.83,
+          "t1": 3.08,
+          "text": "Stop everything and look at the clock."
+        },
+        {
+          "t0": 3.08,
+          "t1": 9.23,
+          "text": "Today, Wednesday December ninth, two massive financial bombs are detonating on the exact same afternoon."
+        },
+        {
+          "t0": 9.23,
+          "t1": 9.88,
+          "text": "At two p.m."
+        },
+        {
+          "t0": 9.88,
+          "t1": 15.32,
+          "text": "Eastern, the Federal Reserve is raising interest rates again to four point two five percent."
+        },
+        {
+          "t0": 15.32,
+          "t1": 29.69,
+          "text": "And on the exact same deadline, Nvidia \u2014 the undisputed king of the AI boom, already down forty-two percent from its peak \u2014 has until the end of today to file its overdue Form 10-Q with the SEC, or risk losing its automatic shelf registration."
+        },
+        {
+          "t0": 29.69,
+          "t1": 31.58,
+          "text": "Think about how bizarre that is."
+        },
+        {
+          "t0": 31.58,
+          "t1": 38.91,
+          "text": "Usually, when the market's biggest company is in freefall, the central bank rushes in with rate cuts to cushion the landing."
+        },
+        {
+          "t0": 38.91,
+          "t1": 39.51,
+          "text": "Not today."
+        },
+        {
+          "t0": 39.51,
+          "t1": 44.77,
+          "text": "Today, the Fed is pulling the brake while Silicon Valley is already sliding off the road."
+        },
+        {
+          "t0": 44.77,
+          "t1": 51.04,
+          "text": "To understand why, pull up the Federal Reserve's own legal mandate: Section 2A of the Federal Reserve Act."
+        },
+        {
+          "t0": 51.04,
+          "t1": 56.72,
+          "text": "Congress gives the central bank two jobs \u2014 maximum employment, and stable prices at two percent."
+        },
+        {
+          "t0": 56.72,
+          "t1": 58.9,
+          "text": "Not protecting tech stock portfolios."
+        },
+        {
+          "t0": 58.9,
+          "t1": 61.33,
+          "text": "Look at the official FRED inflation data."
+        },
+        {
+          "t0": 61.33,
+          "t1": 63.46,
+          "text": "Inflation was supposed to be buried."
+        },
+        {
+          "t0": 63.46,
+          "t1": 72.68,
+          "text": "Instead, headline CPI turned straight back upward toward three point seven percent, and Core PCE \u2014 the Fed's favourite gauge \u2014 climbed four months in a row."
+        },
+        {
+          "t0": 72.68,
+          "t1": 75.82,
+          "text": "Worse still, the bond market started losing patience."
+        },
+        {
+          "t0": 75.82,
+          "t1": 84.75,
+          "text": "The ten-year Treasury yield crept dangerously toward the five point one percent danger zone where government debt service spirals and mortgages freeze."
+        },
+        {
+          "t0": 84.75,
+          "t1": 91.08,
+          "text": "If the Fed blinks today just to rescue AI stocks, bond vigilantes push long-term yields even higher anyway."
+        },
+        {
+          "t0": 91.08,
+          "t1": 92.38,
+          "text": "So the Fed is trapped."
+        },
+        {
+          "t0": 92.38,
+          "t1": 93.03,
+          "text": "At two p.m."
+        },
+        {
+          "t0": 93.03,
+          "t1": 99.71,
+          "text": "today, they hike twenty-five basis points to four to four and a quarter percent \u2014 no matter what Nvidia is doing."
+        }
+      ],
+      "pauses": [
+        {
+          "end": 2.95,
+          "dur": 0.25
+        },
+        {
+          "end": 5.42,
+          "dur": 0.33
+        },
+        {
+          "end": 10.3,
+          "dur": 0.41
+        },
+        {
+          "end": 16.28,
+          "dur": 0.36
+        },
+        {
+          "end": 18.42,
+          "dur": 0.3
+        },
+        {
+          "end": 19.21,
+          "dur": 0.24
+        },
+        {
+          "end": 24.02,
+          "dur": 0.28
+        },
+        {
+          "end": 29.14,
+          "dur": 0.28
+        },
+        {
+          "end": 32.46,
+          "dur": 0.62
+        },
+        {
+          "end": 34.65,
+          "dur": 0.6
+        },
+        {
+          "end": 40.96,
+          "dur": 0.5
+        },
+        {
+          "end": 41.68,
+          "dur": 0.25
+        },
+        {
+          "end": 46.79,
+          "dur": 0.57
+        },
+        {
+          "end": 50.83,
+          "dur": 0.37
+        },
+        {
+          "end": 53.33,
+          "dur": 0.38
+        },
+        {
+          "end": 55.67,
+          "dur": 0.27
+        },
+        {
+          "end": 56.77,
+          "dur": 0.22
+        },
+        {
+          "end": 59.03,
+          "dur": 0.44
+        },
+        {
+          "end": 61.52,
+          "dur": 0.48
+        },
+        {
+          "end": 64.06,
+          "dur": 0.37
+        },
+        {
+          "end": 66.25,
+          "dur": 0.24
+        },
+        {
+          "end": 74.94,
+          "dur": 0.63
+        },
+        {
+          "end": 77.99,
+          "dur": 0.4
+        },
+        {
+          "end": 85.69,
+          "dur": 0.4
+        },
+        {
+          "end": 88.75,
+          "dur": 0.29
+        },
+        {
+          "end": 92.17,
+          "dur": 0.4
+        },
+        {
+          "end": 93.75,
+          "dur": 0.49
+        },
+        {
+          "end": 100.25,
+          "dur": 0.62
+        }
+      ]
+    },
+    {
+      "ch": 2,
+      "label": "2:00-3:30 \u2014 Nvidia: The $115.8B Paradox & The 10-Q Bomb",
+      "dur": 100.0,
+      "raw_dur": 99.43,
+      "words": 253,
+      "wpm": 152.7,
+      "sentences": [
+        {
+          "t0": 0.0,
+          "t1": 6.38,
+          "text": "Now turn to bomb number two \u2014 and honestly, this might be the strangest financial paradox of the decade."
+        },
+        {
+          "t0": 6.38,
+          "t1": 9.94,
+          "text": "Pull up Nvidia's actual third-quarter fiscal 2027 numbers."
+        },
+        {
+          "t0": 9.94,
+          "t1": 12.39,
+          "text": "On paper, the business looks superhuman."
+        },
+        {
+          "t0": 12.39,
+          "t1": 20.06,
+          "text": "Quarterly revenue hit one hundred and fifteen point eight billion dollars \u2014 up one hundred and three percent from a year ago."
+        },
+        {
+          "t0": 20.06,
+          "t1": 27.79,
+          "text": "Data Center sales alone hit one hundred and seven point six billion as the Vera Rubin architecture ramped across hyperscalers."
+        },
+        {
+          "t0": 27.79,
+          "t1": 34.47,
+          "text": "Net income topped sixty-five point three billion dollars with seventy-four point eight percent gross margins."
+        },
+        {
+          "t0": 34.47,
+          "t1": 36.01,
+          "text": "Read those numbers again."
+        },
+        {
+          "t0": 36.01,
+          "t1": 43.86,
+          "text": "A company generating sixty-five billion dollars of quarterly profit does not collapse forty-two percent because demand vanished."
+        },
+        {
+          "t0": 43.86,
+          "t1": 45.82,
+          "text": "So why is Wall Street panicking?"
+        },
+        {
+          "t0": 45.82,
+          "t1": 57.41,
+          "text": "Open the actual SEC EDGAR filing from December fourth \u2014 Form NT 10-Q, accession number zero zero zero one zero four five eight one zero, dash twenty-six, dash zero zero zero zero nine five."
+        },
+        {
+          "t0": 57.41,
+          "t1": 63.85,
+          "text": "Nvidia admitted it could not file its quarterly Form 10-Q on time without unreasonable effort or expense."
+        },
+        {
+          "t0": 63.85,
+          "t1": 73.42,
+          "text": "Under SEC Rule 12b-25, filing an NT 10-Q buys you exactly five calendar days of grace \u2014 which puts the drop-dead deadline squarely on today, December ninth."
+        },
+        {
+          "t0": 73.42,
+          "t1": 83.24,
+          "text": "And buried inside Part Three is the real grenade: an independent board investigation uncovered material weaknesses in internal control over financial reporting."
+        },
+        {
+          "t0": 83.24,
+          "t1": 96.36,
+          "text": "In black and white, the filing states senior management failed to set an appropriate tone at the top, flagging unescalated hotline complaints, conflict-of-interest lapses, and congressional export-control scrutiny."
+        },
+        {
+          "t0": 96.36,
+          "t1": 97.77,
+          "text": "The chips were selling."
+        },
+        {
+          "t0": 97.77,
+          "t1": 99.43,
+          "text": "The controls were cracking."
+        }
+      ],
+      "pauses": [
+        {
+          "end": 2.03,
+          "dur": 0.38
+        },
+        {
+          "end": 6.2,
+          "dur": 0.28
+        },
+        {
+          "end": 6.77,
+          "dur": 0.52
+        },
+        {
+          "end": 11.25,
+          "dur": 0.63
+        },
+        {
+          "end": 12.13,
+          "dur": 0.31
+        },
+        {
+          "end": 14.01,
+          "dur": 0.36
+        },
+        {
+          "end": 20.81,
+          "dur": 0.66
+        },
+        {
+          "end": 27.8,
+          "dur": 0.62
+        },
+        {
+          "end": 34.23,
+          "dur": 0.76
+        },
+        {
+          "end": 35.6,
+          "dur": 0.53
+        },
+        {
+          "end": 37.56,
+          "dur": 0.24
+        },
+        {
+          "end": 42.71,
+          "dur": 0.31
+        },
+        {
+          "end": 44.66,
+          "dur": 0.63
+        },
+        {
+          "end": 47.88,
+          "dur": 0.39
+        },
+        {
+          "end": 51.76,
+          "dur": 0.26
+        },
+        {
+          "end": 53.22,
+          "dur": 0.34
+        },
+        {
+          "end": 54.3,
+          "dur": 0.31
+        },
+        {
+          "end": 58.6,
+          "dur": 0.7
+        },
+        {
+          "end": 64.94,
+          "dur": 0.65
+        },
+        {
+          "end": 71.74,
+          "dur": 0.25
+        },
+        {
+          "end": 75.68,
+          "dur": 0.72
+        },
+        {
+          "end": 78.6,
+          "dur": 0.59
+        },
+        {
+          "end": 84.73,
+          "dur": 0.67
+        },
+        {
+          "end": 90.33,
+          "dur": 0.51
+        },
+        {
+          "end": 96.98,
+          "dur": 0.9
+        },
+        {
+          "end": 98.3,
+          "dur": 0.49
+        },
+        {
+          "end": 100.0,
+          "dur": 0.62
+        }
+      ]
+    },
+    {
+      "ch": 3,
+      "label": "3:30-5:00 \u2014 Lose Your Shelf: The SEC Form S-3 & WKSI Trap",
+      "dur": 93.25,
+      "raw_dur": 92.77,
+      "words": 233,
+      "wpm": 150.7,
+      "sentences": [
+        {
+          "t0": 0.0,
+          "t1": 6.53,
+          "text": "Now you might be thinking: fine, the paperwork is five days late, big deal \u2014 send it next Monday."
+        },
+        {
+          "t0": 6.53,
+          "t1": 7.33,
+          "text": "Not so fast."
+        },
+        {
+          "t0": 7.33,
+          "t1": 16.35,
+          "text": "In corporate finance, missing that five-day 10-Q deadline triggers one of the nastiest hidden penalties in SEC law: losing your shelf."
+        },
+        {
+          "t0": 16.35,
+          "t1": 19.11,
+          "text": "Let's translate that out of lawyer-speak."
+        },
+        {
+          "t0": 19.11,
+          "t1": 26.1,
+          "text": "A mega-cap like Nvidia normally qualifies as a Well-Known Seasoned Issuer \u2014 a WKSI \u2014 under SEC Rule 405."
+        },
+        {
+          "t0": 26.1,
+          "t1": 30.88,
+          "text": "That status unlocks an automatic shelf registration called Form S-3ASR."
+        },
+        {
+          "t0": 30.88,
+          "t1": 35.72,
+          "text": "Think of an S-3 shelf like an open VIP fast-lane at the capital markets."
+        },
+        {
+          "t0": 35.72,
+          "t1": 44.06,
+          "text": "Need to issue five billion dollars in corporate bonds overnight, refinance debt, or run an equity offering before breakfast?"
+        },
+        {
+          "t0": 44.06,
+          "t1": 50.12,
+          "text": "You take securities straight off the shelf \u2014 effective immediately, zero SEC waiting room."
+        },
+        {
+          "t0": 50.12,
+          "t1": 53.68,
+          "text": "Now read General Instruction One-A-Three of Form S-3."
+        },
+        {
+          "t0": 53.68,
+          "t1": 62.16,
+          "text": "There is one ironclad rule to keep your shelf: you must file every single 10-K and 10-Q on time for twelve consecutive months."
+        },
+        {
+          "t0": 62.16,
+          "t1": 67.0,
+          "text": "Miss today's December ninth grace deadline, and the trapdoor snaps shut."
+        },
+        {
+          "t0": 67.0,
+          "t1": 69.22,
+          "text": "Nvidia becomes an untimely filer."
+        },
+        {
+          "t0": 69.22,
+          "t1": 73.4,
+          "text": "Automatic WKSI shelf privileges vanish for twelve full months."
+        },
+        {
+          "t0": 73.4,
+          "t1": 87.12,
+          "text": "Any new public offering gets shoved back onto slow, manual Form S-1 filings subject to full SEC staff review \u2014 right as credit agencies put the company on negative watch and the Fed hikes borrowing costs."
+        },
+        {
+          "t0": 87.12,
+          "t1": 92.77,
+          "text": "That is why every lawyer in Santa Clara is staring at the EDGAR upload button today."
+        }
+      ],
+      "pauses": [
+        {
+          "end": 0.53,
+          "dur": 0.28
+        },
+        {
+          "end": 1.71,
+          "dur": 0.28
+        },
+        {
+          "end": 2.45,
+          "dur": 0.33
+        },
+        {
+          "end": 4.42,
+          "dur": 0.34
+        },
+        {
+          "end": 5.22,
+          "dur": 0.4
+        },
+        {
+          "end": 6.87,
+          "dur": 0.84
+        },
+        {
+          "end": 8.1,
+          "dur": 0.52
+        },
+        {
+          "end": 16.46,
+          "dur": 0.24
+        },
+        {
+          "end": 18.91,
+          "dur": 0.8
+        },
+        {
+          "end": 21.14,
+          "dur": 0.32
+        },
+        {
+          "end": 25.61,
+          "dur": 0.25
+        },
+        {
+          "end": 28.91,
+          "dur": 0.31
+        },
+        {
+          "end": 29.33,
+          "dur": 0.23
+        },
+        {
+          "end": 34.55,
+          "dur": 0.47
+        },
+        {
+          "end": 35.08,
+          "dur": 0.34
+        },
+        {
+          "end": 39.75,
+          "dur": 0.23
+        },
+        {
+          "end": 43.17,
+          "dur": 0.36
+        },
+        {
+          "end": 46.63,
+          "dur": 0.25
+        },
+        {
+          "end": 49.02,
+          "dur": 0.34
+        },
+        {
+          "end": 50.49,
+          "dur": 0.33
+        },
+        {
+          "end": 52.49,
+          "dur": 0.72
+        },
+        {
+          "end": 53.09,
+          "dur": 0.41
+        },
+        {
+          "end": 57.0,
+          "dur": 0.43
+        },
+        {
+          "end": 59.9,
+          "dur": 0.25
+        },
+        {
+          "end": 65.42,
+          "dur": 0.47
+        },
+        {
+          "end": 65.83,
+          "dur": 0.25
+        },
+        {
+          "end": 69.46,
+          "dur": 0.3
+        },
+        {
+          "end": 72.15,
+          "dur": 0.32
+        },
+        {
+          "end": 76.07,
+          "dur": 0.33
+        },
+        {
+          "end": 88.01,
+          "dur": 0.47
+        },
+        {
+          "end": 93.25,
+          "dur": 0.59
+        }
+      ]
+    },
+    {
+      "ch": 4,
+      "label": "5:00-7:00 \u2014 Charts: Rates Up vs Stocks Down (The Duration Trap)",
+      "dur": 89.625,
+      "raw_dur": 89.12,
+      "words": 270,
+      "wpm": 181.8,
+      "sentences": [
+        {
+          "t0": 0.0,
+          "t1": 4.94,
+          "text": "Now put both bombs onto one canvas, because this is where the macro math gets ruthless."
+        },
+        {
+          "t0": 4.94,
+          "t1": 10.38,
+          "text": "Why does a quarter-point Fed hike hurt an AI giant ten times harder than a boring grocery chain?"
+        },
+        {
+          "t0": 10.38,
+          "t1": 11.46,
+          "text": "One word: duration."
+        },
+        {
+          "t0": 11.46,
+          "t1": 21.22,
+          "text": "Every stock price on Earth is simply the present value of all the cash that company will hand you in the future, discounted back to today using the risk-free interest rate."
+        },
+        {
+          "t0": 21.22,
+          "t1": 22.46,
+          "text": "Imagine two companies."
+        },
+        {
+          "t0": 22.46,
+          "t1": 30.18,
+          "text": "Company A is a dull utility or supermarket: most of its value comes from real cash dividends it pays you in the next two or three years."
+        },
+        {
+          "t0": 30.18,
+          "t1": 34.26,
+          "text": "Raise interest rates by one percent, and its fair value barely twitches."
+        },
+        {
+          "t0": 34.26,
+          "t1": 38.97,
+          "text": "Company B is a high-flying AI stock trading at thirty-five or forty times earnings."
+        },
+        {
+          "t0": 38.97,
+          "t1": 45.67,
+          "text": "You aren't buying this year's cash \u2014 you're buying massive exponential profits promised in years five, seven, and ten."
+        },
+        {
+          "t0": 45.67,
+          "t1": 54.69,
+          "text": "Now watch what happens inside the discounted cash flow formula when the Fed hikes back to four point two five percent and ten-year Treasury yields push higher."
+        },
+        {
+          "t0": 54.69,
+          "t1": 59.62,
+          "text": "Every future dollar gets divided by a bigger discount rate, compounded year after year."
+        },
+        {
+          "t0": 59.62,
+          "t1": 71.19,
+          "text": "A one percentage point jump in the risk-free floor can mechanically wipe twenty to thirty percent off the fair value of long-duration growth stocks \u2014 even if next quarter's earnings never miss by a penny."
+        },
+        {
+          "t0": 71.19,
+          "t1": 75.39,
+          "text": "Pull up FRED's ten-year Treasury yield right next to the Nasdaq Composite."
+        },
+        {
+          "t0": 75.39,
+          "t1": 82.48,
+          "text": "Every single cycle tells the exact same story: when yields surge upward, valuations compress first, and stories break second."
+        },
+        {
+          "t0": 82.48,
+          "t1": 89.12,
+          "text": "Higher rates don't just slow the economy \u2014 they shrink the gravitational ceiling on every AI multiple on Wall Street."
+        }
+      ],
+      "pauses": [
+        {
+          "end": 2.9,
+          "dur": 0.24
+        },
+        {
+          "end": 5.58,
+          "dur": 0.48
+        },
+        {
+          "end": 9.09,
+          "dur": 0.23
+        },
+        {
+          "end": 11.81,
+          "dur": 0.52
+        },
+        {
+          "end": 12.59,
+          "dur": 0.36
+        },
+        {
+          "end": 13.64,
+          "dur": 0.47
+        },
+        {
+          "end": 19.07,
+          "dur": 0.47
+        },
+        {
+          "end": 20.49,
+          "dur": 0.28
+        },
+        {
+          "end": 22.63,
+          "dur": 0.53
+        },
+        {
+          "end": 24.14,
+          "dur": 0.25
+        },
+        {
+          "end": 27.08,
+          "dur": 0.3
+        },
+        {
+          "end": 31.47,
+          "dur": 0.29
+        },
+        {
+          "end": 33.33,
+          "dur": 0.26
+        },
+        {
+          "end": 35.51,
+          "dur": 0.49
+        },
+        {
+          "end": 40.67,
+          "dur": 0.29
+        },
+        {
+          "end": 42.42,
+          "dur": 0.32
+        },
+        {
+          "end": 47.24,
+          "dur": 0.44
+        },
+        {
+          "end": 51.05,
+          "dur": 0.26
+        },
+        {
+          "end": 56.03,
+          "dur": 0.42
+        },
+        {
+          "end": 60.96,
+          "dur": 0.28
+        },
+        {
+          "end": 71.78,
+          "dur": 0.77
+        },
+        {
+          "end": 75.82,
+          "dur": 0.53
+        },
+        {
+          "end": 78.78,
+          "dur": 0.23
+        },
+        {
+          "end": 80.07,
+          "dur": 0.26
+        },
+        {
+          "end": 81.74,
+          "dur": 0.22
+        },
+        {
+          "end": 83.4,
+          "dur": 0.43
+        },
+        {
+          "end": 89.62,
+          "dur": 0.65
+        }
+      ]
+    },
+    {
+      "ch": 5,
+      "label": "7:00-9:00 \u2014 Charts: Anatomy of Nvidia's -42% Collapse",
+      "dur": 107.125,
+      "raw_dur": 106.6,
+      "words": 272,
+      "wpm": 153.1,
+      "sentences": [
+        {
+          "t0": 0.0,
+          "t1": 10.1,
+          "text": "Now zoom straight into Nvidia's 2026 price chart, because the slope tells you everything about how fast sentiment flips when macro tightening meets a governance shock."
+        },
+        {
+          "t0": 10.1,
+          "t1": 14.45,
+          "text": "For the first nine months of 2026, Nvidia looked completely unstoppable."
+        },
+        {
+          "t0": 14.45,
+          "t1": 16.2,
+          "text": "January near one ninety-four."
+        },
+        {
+          "t0": 16.2,
+          "t1": 17.84,
+          "text": "April breaking two sixteen."
+        },
+        {
+          "t0": 17.84,
+          "t1": 19.65,
+          "text": "May surging to two thirty-six."
+        },
+        {
+          "t0": 19.65,
+          "t1": 31.32,
+          "text": "And on October sixth, an all-time record high of two hundred forty-three dollars and thirty-seven cents \u2014 flirting with a six-trillion-dollar valuation and dominating every index fund on Earth."
+        },
+        {
+          "t0": 31.32,
+          "t1": 32.77,
+          "text": "Then the floor vanished."
+        },
+        {
+          "t0": 32.77,
+          "t1": 36.04,
+          "text": "November cracked sharply down through two hundred ten."
+        },
+        {
+          "t0": 36.04,
+          "t1": 38.94,
+          "text": "By December first, shares opened near one sixty."
+        },
+        {
+          "t0": 38.94,
+          "t1": 50.61,
+          "text": "And in the first week of December, after the Form NT 10-Q hit the SEC wire, Nvidia plunged straight into the one-thirties \u2014 closing around one hundred thirty-eight dollars and eighty-one cents."
+        },
+        {
+          "t0": 50.61,
+          "t1": 62.22,
+          "text": "From two forty-three down to one thirty-eight: a brutal forty-two point nine percent collapse in roughly sixty days, vapourising more than two and a half trillion dollars in peak market value."
+        },
+        {
+          "t0": 62.22,
+          "t1": 66.63,
+          "text": "Watch the three dominoes that turned a normal pullback into an avalanche."
+        },
+        {
+          "t0": 66.63,
+          "t1": 74.43,
+          "text": "Domino one: the Fed's pivot back toward four point two five percent compressed multiples across every mega-cap AI name overnight."
+        },
+        {
+          "t0": 74.43,
+          "t1": 91.54,
+          "text": "Domino two: the material weakness disclosure triggered strict institutional risk limits \u2014 giant pension funds and conservative mandates are literally barred by charter from holding full positions when management admits prior internal control assessments can no longer be relied upon."
+        },
+        {
+          "t0": 91.54,
+          "t1": 92.93,
+          "text": "Domino three: leverage."
+        },
+        {
+          "t0": 92.93,
+          "t1": 101.64,
+          "text": "Billions piled into two-times leveraged single-stock Nvidia ETFs and retail margin accounts hit automatic liquidation triggers all the way down."
+        },
+        {
+          "t0": 101.64,
+          "t1": 106.6,
+          "text": "Forced selling doesn't care about Vera Rubin gross margins \u2014 it just hits the bid."
+        }
+      ],
+      "pauses": [
+        {
+          "end": 3.82,
+          "dur": 0.42
+        },
+        {
+          "end": 7.72,
+          "dur": 0.31
+        },
+        {
+          "end": 10.78,
+          "dur": 0.85
+        },
+        {
+          "end": 15.36,
+          "dur": 0.58
+        },
+        {
+          "end": 27.79,
+          "dur": 0.46
+        },
+        {
+          "end": 30.47,
+          "dur": 0.3
+        },
+        {
+          "end": 33.55,
+          "dur": 0.89
+        },
+        {
+          "end": 35.15,
+          "dur": 0.46
+        },
+        {
+          "end": 38.0,
+          "dur": 0.29
+        },
+        {
+          "end": 51.69,
+          "dur": 0.58
+        },
+        {
+          "end": 54.16,
+          "dur": 0.32
+        },
+        {
+          "end": 62.93,
+          "dur": 0.89
+        },
+        {
+          "end": 65.86,
+          "dur": 0.28
+        },
+        {
+          "end": 67.44,
+          "dur": 0.65
+        },
+        {
+          "end": 68.48,
+          "dur": 0.47
+        },
+        {
+          "end": 75.49,
+          "dur": 0.73
+        },
+        {
+          "end": 76.53,
+          "dur": 0.39
+        },
+        {
+          "end": 88.99,
+          "dur": 0.25
+        },
+        {
+          "end": 91.13,
+          "dur": 0.95
+        },
+        {
+          "end": 92.49,
+          "dur": 0.46
+        },
+        {
+          "end": 93.5,
+          "dur": 0.49
+        },
+        {
+          "end": 102.15,
+          "dur": 0.26
+        },
+        {
+          "end": 107.12,
+          "dur": 0.6
+        }
+      ]
+    },
+    {
+      "ch": 6,
+      "label": "9:00-10:30 \u2014 Payoff: Who Wins When Fed Hikes + AI Crashes?",
+      "dur": 92.5,
+      "raw_dur": 92.03,
+      "words": 224,
+      "wpm": 146.0,
+      "sentences": [
+        {
+          "t0": 0.0,
+          "t1": 8.81,
+          "text": "So when the Federal Reserve hikes rates and the world's most iconic AI stock drops forty-two percent, where does all that money actually go?"
+        },
+        {
+          "t0": 8.81,
+          "t1": 16.11,
+          "text": "Here is the secret most panic headlines miss: wealth doesn't evaporate in a double shock \u2014 it quietly changes hands."
+        },
+        {
+          "t0": 16.11,
+          "t1": 22.6,
+          "text": "Let's look at the three clear winners cashing in right now while momentum traders stare at red screens."
+        },
+        {
+          "t0": 22.6,
+          "t1": 25.87,
+          "text": "Winner number one: the cash and Treasury-bill kings."
+        },
+        {
+          "t0": 25.87,
+          "t1": 34.43,
+          "text": "Look at the official FRED Money Market Fund ledger \u2014 over eight point four four trillion dollars is sitting in short-term cash vehicles."
+        },
+        {
+          "t0": 34.43,
+          "t1": 48.09,
+          "text": "Every time the Fed hikes to four point two five percent, those savers wake up to a guaranteed, risk-free paycheck of roughly four percent plus \u2014 zero volatility, zero SEC filing risk, zero forty-two percent drawdowns."
+        },
+        {
+          "t0": 48.09,
+          "t1": 51.49,
+          "text": "Winner number two: fortress-balance-sheet compounders."
+        },
+        {
+          "t0": 51.49,
+          "t1": 66.03,
+          "text": "Think of cash-heavy holding companies sitting on hundreds of billions in short-term Treasuries \u2014 earning billions in passive interest every quarter while waiting patiently for a forty percent liquidation sale on world-class assets."
+        },
+        {
+          "t0": 66.03,
+          "t1": 71.57,
+          "text": "Winner number three: short-duration cash-flow machines and Wall Street volatility desks."
+        },
+        {
+          "t0": 71.57,
+          "t1": 92.03,
+          "text": "Boring, deeply profitable businesses generating real free cash flow today \u2014 with locked-in low-rate debt and zero dependence on an automatic SEC shelf registration \u2014 quietly absorb rotating institutional capital, while options market makers harvest panic premiums every single time implied volatility spikes through the roof."
+        }
+      ],
+      "pauses": [
+        {
+          "end": 0.9,
+          "dur": 0.59
+        },
+        {
+          "end": 7.36,
+          "dur": 0.31
+        },
+        {
+          "end": 10.15,
+          "dur": 0.94
+        },
+        {
+          "end": 11.58,
+          "dur": 0.24
+        },
+        {
+          "end": 13.28,
+          "dur": 0.49
+        },
+        {
+          "end": 16.14,
+          "dur": 0.27
+        },
+        {
+          "end": 18.48,
+          "dur": 0.66
+        },
+        {
+          "end": 20.82,
+          "dur": 0.31
+        },
+        {
+          "end": 25.41,
+          "dur": 0.56
+        },
+        {
+          "end": 26.85,
+          "dur": 0.44
+        },
+        {
+          "end": 29.34,
+          "dur": 0.67
+        },
+        {
+          "end": 42.3,
+          "dur": 0.25
+        },
+        {
+          "end": 45.37,
+          "dur": 0.48
+        },
+        {
+          "end": 50.95,
+          "dur": 0.5
+        },
+        {
+          "end": 51.59,
+          "dur": 0.31
+        },
+        {
+          "end": 52.64,
+          "dur": 0.41
+        },
+        {
+          "end": 55.09,
+          "dur": 0.6
+        },
+        {
+          "end": 67.63,
+          "dur": 0.68
+        },
+        {
+          "end": 68.99,
+          "dur": 0.39
+        },
+        {
+          "end": 73.14,
+          "dur": 0.64
+        },
+        {
+          "end": 79.54,
+          "dur": 0.24
+        },
+        {
+          "end": 86.19,
+          "dur": 0.52
+        },
+        {
+          "end": 87.64,
+          "dur": 0.29
+        },
+        {
+          "end": 89.07,
+          "dur": 0.23
+        },
+        {
+          "end": 92.5,
+          "dur": 0.48
+        }
+      ]
+    },
+    {
+      "ch": 7,
+      "label": "10:30-12:00 \u2014 Evergreen Playoff: The Double-Shock Survival Protocol",
+      "dur": 91.875,
+      "raw_dur": 91.38,
+      "words": 248,
+      "wpm": 162.8,
+      "sentences": [
+        {
+          "t0": 0.0,
+          "t1": 5.58,
+          "text": "Here is why this story matters long after December ninth fades off the financial news ticker."
+        },
+        {
+          "t0": 5.58,
+          "t1": 26.84,
+          "text": "Whether it was fiber-optic telecom giants in the year two thousand, high-flying software stocks in twenty twenty-two, or AI chipmakers in twenty twenty-six, the exact same double shock repeats every single decade: sticky inflation forces a central bank to raise the risk-free floor at the exact moment a market darling reveals its first governance crack."
+        },
+        {
+          "t0": 26.84,
+          "t1": 43.41,
+          "text": "Look at all four primary-source receipts on one screen \u2014 the Federal Reserve's four point two five percent rate ceiling, FRED's sticky inflation rebound, Nvidia's December fourth Form NT 10-Q, and the eight point four four trillion dollar wall of cash earning risk-free yield."
+        },
+        {
+          "t0": 43.41,
+          "t1": 48.21,
+          "text": "So keep three timeless rules taped above your desk for every market cycle ahead."
+        },
+        {
+          "t0": 48.21,
+          "t1": 52.41,
+          "text": "Rule one: never confuse monstrous revenue with bulletproof governance."
+        },
+        {
+          "t0": 52.41,
+          "t1": 61.0,
+          "text": "One hundred and fifteen billion dollars in quarterly sales can still drop forty-two percent the afternoon an NT 10-Q questions tone at the top."
+        },
+        {
+          "t0": 61.0,
+          "t1": 63.76,
+          "text": "Rule two: respect the risk-free discount rate."
+        },
+        {
+          "t0": 63.76,
+          "t1": 75.59,
+          "text": "When the Federal Reserve pushes short-term yields above four percent, cash stops being dead weight and becomes paid patience \u2014 dry powder that pays you every morning to wait for the panic to clear."
+        },
+        {
+          "t0": 75.59,
+          "t1": 81.89,
+          "text": "And rule three: always read the primary filings before you trust the loudest cheerleader on social media."
+        },
+        {
+          "t0": 81.89,
+          "t1": 91.38,
+          "text": "The biggest traps on Wall Street aren't hidden in secret backrooms \u2014 they're sitting right there in black and white on federalreserve dot gov and sec dot gov."
+        }
+      ],
+      "pauses": [
+        {
+          "end": 6.09,
+          "dur": 0.59
+        },
+        {
+          "end": 9.81,
+          "dur": 0.24
+        },
+        {
+          "end": 15.43,
+          "dur": 0.47
+        },
+        {
+          "end": 19.88,
+          "dur": 0.63
+        },
+        {
+          "end": 28.52,
+          "dur": 0.82
+        },
+        {
+          "end": 31.81,
+          "dur": 0.57
+        },
+        {
+          "end": 34.84,
+          "dur": 0.27
+        },
+        {
+          "end": 37.25,
+          "dur": 0.33
+        },
+        {
+          "end": 45.91,
+          "dur": 1.04
+        },
+        {
+          "end": 46.44,
+          "dur": 0.26
+        },
+        {
+          "end": 51.34,
+          "dur": 0.41
+        },
+        {
+          "end": 52.17,
+          "dur": 0.33
+        },
+        {
+          "end": 55.69,
+          "dur": 0.37
+        },
+        {
+          "end": 64.21,
+          "dur": 0.92
+        },
+        {
+          "end": 64.99,
+          "dur": 0.27
+        },
+        {
+          "end": 67.12,
+          "dur": 0.35
+        },
+        {
+          "end": 73.61,
+          "dur": 0.22
+        },
+        {
+          "end": 77.44,
+          "dur": 0.49
+        },
+        {
+          "end": 78.76,
+          "dur": 0.43
+        },
+        {
+          "end": 83.38,
+          "dur": 0.47
+        },
+        {
+          "end": 91.88,
+          "dur": 0.73
+        }
+      ]
+    }
+  ]
+}

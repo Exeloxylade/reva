@@ -1,0 +1,85 @@
+{
+  "dur": 128.625,
+  "cues": [
+    {
+      "bed": "investigative",
+      "start": 0.0,
+      "end": 6.45,
+      "offset": 4.0,
+      "fade_in": 0.55,
+      "fade_out": 0.35,
+      "gain": 0.92,
+      "note": "S1: Two-Sided Interest Coin — Someone pays it vs someone collects it"
+    },
+    {
+      "bed": "dark_tension",
+      "start": 6.40,
+      "end": 16.35,
+      "offset": 12.0,
+      "fade_in": 0.35,
+      "fade_out": 0.45,
+      "gain": 1.08,
+      "note": "S2: Obsidian Chapter Divider 04 / The Cash Machine over NYSE Wall Street"
+    },
+    {
+      "bed": "investigative",
+      "start": 16.30,
+      "end": 40.15,
+      "offset": 22.0,
+      "fade_in": 0.45,
+      "fade_out": 0.10,
+      "gain": 0.94,
+      "note": "S3: Real FRED MMMFFAQ027S browser + $4.00T->$8.44T rocket chart + 4.37% T-Bill -> HARD SILENCE DROP #1 before 'zero stock-market risk.'"
+    },
+    {
+      "bed": "investigative",
+      "start": 42.15,
+      "end": 52.70,
+      "offset": 46.0,
+      "fade_in": 0.35,
+      "fade_out": 0.30,
+      "gain": 0.96,
+      "note": "S4A: Cash-Machine Arithmetic ($8.44T x 4.37% = $368B/yr)"
+    },
+    {
+      "bed": "dark_tension",
+      "start": 52.65,
+      "end": 62.80,
+      "offset": 38.0,
+      "fade_in": 0.30,
+      "fade_out": 0.12,
+      "gain": 1.14,
+      "note": "S4B: ColdFusion Obsidian Molten Liquid-Fill $1.01B/DAY over live NYSE B-roll -> HARD SILENCE DROP #2 before archival pull-quote 'Who actually owns that cash?'"
+    },
+    {
+      "bed": "investigative",
+      "start": 66.00,
+      "end": 106.50,
+      "offset": 62.0,
+      "fade_in": 0.45,
+      "fade_out": 0.40,
+      "gain": 0.94,
+      "note": "S5B-S6: Real Fed DFA + 3D Isometric 10x10 Wealth Cubes (32.5% vs 2.3%) + 35x Liquid Cash Chasm ($1.96T vs $55.95B)"
+    },
+    {
+      "bed": "dry_comedy",
+      "start": 106.45,
+      "end": 122.05,
+      "offset": 6.0,
+      "fade_in": 0.35,
+      "fade_out": 0.08,
+      "gain": 0.95,
+      "note": "S7: Smug Richard ($437K/yr doing nothing) vs deadpan Dave ($37/yr) -> HARD SILENCE DROP #3 right on 'barely enough for four coffees' + dry crickets!"
+    },
+    {
+      "bed": "dark_tension",
+      "start": 124.45,
+      "end": 128.625,
+      "offset": 76.0,
+      "fade_in": 0.15,
+      "fade_out": 0.75,
+      "gain": 1.12,
+      "note": "S8 Finale: 21.19% APR credit card anvil + asymmetric balance scale + real 1990-2026 wealth divergence chart"
+    }
+  ]
+}

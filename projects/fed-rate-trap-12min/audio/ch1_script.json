@@ -1,0 +1,26 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "voice": "voice_ku4zdthyaei6",
+  "turns": [
+    {
+      "style": "warm, upbeat conversational YouTube explainer, ultra clear crisp enunciation, comfortable engaging pace",
+      "text": "Today, December 9th, the Federal Reserve is doing the exact thing almost nobody expected a year ago. They're raising interest rates AGAIN \u2014 pushing the federal funds rate up to four point two five percent. <short pause> That's the second rate hike since September. And if you have a mortgage, a credit card balance, a car loan, or you're trying to land a better job, everything in your financial life just got a little more expensive."
+    },
+    {
+      "style": "clear, engaging analytical storytelling, crisp articulation, steady natural pace",
+      "text": "Wait a second. <short pause> Why on earth would the Fed keep hiking rates when thirty-year mortgages are already sitting at seven point two one percent, and average credit card rates are stuck above twenty-one percent? Most headlines tell you the simple story: inflation is up, so the Fed taps the brakes to cool everyone down equally. <short pause> Except... that's only half the truth."
+    },
+    {
+      "style": "lively, slightly amused conversational breakdown, ultra clear numbers and enunciation, steady pace",
+      "text": "Look closely at the bond market this week, and you'll spot the real panic button. The ten-year U.S. Treasury yield just surged to five point zero eight percent \u2014 knocking right on the door of a brutal five point one percent ceiling. Meanwhile, federal government interest payments have exploded past one point three three trillion dollars a year. <short pause> That is what Wall Street is quietly calling the five point one percent trap."
+    },
+    {
+      "style": "smiling conversational pivot, crisp clear diction, playful understated emphasis",
+      "text": "Here is the impossible bind facing the Fed today. If they DON'T hike rates while inflation is creeping back up, bond investors lose faith, push the ten-year yield past five point one percent, and mortgage rates march straight toward eight percent anyway. <short pause> But if they DO hike to four point two five percent, something far stranger happens underneath the surface of the American economy."
+    },
+    {
+      "style": "warm, wry conversational punchline, crisp clear closing cadence",
+      "text": "Because in today's economy, a Federal Reserve rate hike doesn't hit everyone equally. Not even close. <short pause> Over the next ten minutes, using the Fed's own live numbers, we're going to trace why they feel forced to keep hiking \u2014 and the hidden mechanism that turns every single rate hike into a machine that bills the bottom half of the country while quietly paying the richest households billions in risk-free cash."
+    }
+  ]
+}

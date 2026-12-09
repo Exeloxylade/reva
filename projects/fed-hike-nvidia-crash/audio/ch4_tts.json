@@ -1,0 +1,10 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "voice": "voice_ku4zdthyaei6",
+  "turns": [
+    {
+      "style": "Speak with a crisp, articulate, dryly witty British documentary narrator voice at a natural, clear, unhurried pace (around 145-155 WPM). Sound sharp, investigative, engaging, and intelligent \u2014 subtle ironic emphasis on absurd numbers, crisp pauses on punchlines, clear enunciation on financial terms like 10-Q, Form S-3, WKSI, and 4.25 percent.",
+      "text": "Now put both bombs onto one canvas, because this is where the macro math gets ruthless. Why does a quarter-point Fed hike hurt an AI giant ten times harder than a boring grocery chain? One word: duration. Every stock price on Earth is simply the present value of all the cash that company will hand you in the future, discounted back to today using the risk-free interest rate. Imagine two companies. Company A is a dull utility or supermarket: most of its value comes from real cash dividends it pays you in the next two or three years. Raise interest rates by one percent, and its fair value barely twitches. Company B is a high-flying AI stock trading at thirty-five or forty times earnings. You aren't buying this year's cash \u2014 you're buying massive exponential profits promised in years five, seven, and ten. Now watch what happens inside the discounted cash flow formula when the Fed hikes back to four point two five percent and ten-year Treasury yields push higher. Every future dollar gets divided by a bigger discount rate, compounded year after year. A one percentage point jump in the risk-free floor can mechanically wipe twenty to thirty percent off the fair value of long-duration growth stocks \u2014 even if next quarter's earnings never miss by a penny. Pull up FRED's ten-year Treasury yield right next to the Nasdaq Composite. Every single cycle tells the exact same story: when yields surge upward, valuations compress first, and stories break second. Higher rates don't just slow the economy \u2014 they shrink the gravitational ceiling on every AI multiple on Wall Street."
+    }
+  ]
+}

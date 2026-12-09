@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px; height: 1920px; overflow: hidden;
+    background: #ffffff;
+    font-family: "Arial Black", "Segoe UI Black", "Impact", sans-serif;
+  }
+  .canvas {
+    position: relative; width: 1080px; height: 1920px;
+    background: #ffffff;
+    background-image: radial-gradient(#cbd5e1 2.2px, transparent 2.2px);
+    background-size: 36px 36px;
+  }
+  svg.layer { position: absolute; inset: 0; width: 1080px; height: 1920px; z-index: 3; }
+  .pill-top {
+    position: absolute; top: 135px; left: 50%; transform: translateX(-50%) rotate(-1.2deg);
+    background: #0f172a;
+    border: 7px solid #16a34a;
+    border-radius: 34px;
+    padding: 20px 44px;
+    box-shadow: 0 12px 0 rgba(15,23,42,0.14), 0 18px 34px rgba(0,0,0,0.16);
+    white-space: nowrap;
+    font-size: 46px; font-weight: 900; letter-spacing: 1px;
+    color: #ffffff;
+    z-index: 5;
+  }
+  .pill-top .grn { color: #4ade80; }
+  .ai-chip {
+    position: absolute;
+    left: 65px; top: 1125px;
+    width: 390px; height: auto;
+    filter: drop-shadow(0 16px 20px rgba(15,23,42,0.18));
+    z-index: 6;
+  }
+  .weirdo-ptr {
+    position: absolute;
+    right: 16px; top: 845px;
+    width: 520px; height: auto;
+    filter: drop-shadow(0 20px 24px rgba(15,23,42,0.16));
+    z-index: 5;
+  }
+  .pill-bottom {
+    position: absolute; top: 1585px; left: 50%; transform: translateX(-50%);
+    background: #0f172a;
+    border: 6px solid #f5b700;
+    border-radius: 26px;
+    padding: 20px 44px;
+    box-shadow: 0 14px 28px rgba(0,0,0,0.22);
+    white-space: nowrap;
+    font-size: 48px; font-weight: 900; letter-spacing: 1.5px;
+    color: #facc15;
+    z-index: 7;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <svg class="layer" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="docShadow" x="-15%" y="-15%" width="135%" height="135%">
+        <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#0f172a" flood-opacity="0.20"/>
+      </filter>
+    </defs>
+
+    <!-- Giant Crisp Headline -->
+    <g text-anchor="middle" font-family="Arial Black, Segoe UI Black, Impact, sans-serif" font-weight="900">
+      <text x="540" y="400" font-size="108" fill="#cbd5e1" letter-spacing="-2">STILL CRASHED</text>
+      <text x="540" y="390" font-size="108" fill="#0f172a" stroke="#ffffff" stroke-width="10" paint-order="stroke fill" letter-spacing="-2">STILL CRASHED</text>
+
+      <text x="540" y="602" font-size="214" fill="#cbd5e1" letter-spacing="-4">-42%?!</text>
+      <text x="540" y="586" font-size="214" fill="#ef4444" stroke="#0f172a" stroke-width="26" stroke-linejoin="round" paint-order="stroke fill" letter-spacing="-4">-42%?!</text>
+    </g>
+
+    <!-- Tilted SEC FORM NT 10-Q Receipt Card on Left -->
+    <g transform="translate(56, 695) rotate(-4)" filter="url(#docShadow)">
+      <rect x="0" y="0" width="460" height="475" rx="22" fill="#ffffff" stroke="#0f172a" stroke-width="11"/>
+      <!-- Header bar -->
+      <rect x="0" y="0" width="460" height="76" rx="16" fill="#0f172a"/>
+      <rect x="0" y="45" width="460" height="31" fill="#0f172a"/>
+      <text x="230" y="51" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="30" fill="#facc15" letter-spacing="1.5">SEC FORM NT 10-Q</text>
+      <!-- Document faux lines & highlight bars -->
+      <rect x="34" y="108" width="240" height="22" rx="6" fill="#cbd5e1"/>
+      <rect x="34" y="148" width="388" height="28" rx="6" fill="#fef08a"/>
+      <rect x="44" y="156" width="340" height="12" rx="4" fill="#0f172a" opacity="0.65"/>
+      <rect x="34" y="194" width="360" height="18" rx="5" fill="#e2e8f0"/>
+      <rect x="34" y="228" width="388" height="28" rx="6" fill="#fef08a"/>
+      <rect x="44" y="236" width="310" height="12" rx="4" fill="#0f172a" opacity="0.65"/>
+      <rect x="34" y="276" width="330" height="18" rx="5" fill="#e2e8f0"/>
+      <rect x="34" y="310" width="375" height="18" rx="5" fill="#e2e8f0"/>
+      <rect x="34" y="346" width="290" height="18" rx="5" fill="#e2e8f0"/>
+
+      <!-- Bold Crimson Rubber Stamp: SEC LATE! -->
+      <g transform="translate(226, 308) rotate(-10)">
+        <rect x="-182" y="-62" width="364" height="124" rx="18" fill="#ffffff" fill-opacity="0.94" stroke="#dc2626" stroke-width="13"/>
+        <rect x="-166" y="-46" width="332" height="92" rx="10" fill="none" stroke="#dc2626" stroke-width="4" stroke-dasharray="10 6"/>
+        <text x="0" y="23" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="56" font-weight="900" fill="#dc2626" letter-spacing="1">SEC LATE!</text>
+      </g>
+    </g>
+  </svg>
+
+  <div class="pill-top">RECORD <span class="grn">$65.3B</span> PROFIT...</div>
+  <img class="weirdo-ptr" src="weirdo_pointer_gold_hd.png" alt="Deadpan Pointer Little Weirdo" />
+  <img class="ai-chip" src="ai_chip_crash_hd.png" alt="Crashing AI Chip" />
+  <div class="pill-bottom">THE 5-DAY SEC TRAP</div>
+</div>
+<script>
+  window.addEventListener('load', () => { setTimeout(() => { window.READY = true; }, 120); });
+</script>
+</body>
+</html>

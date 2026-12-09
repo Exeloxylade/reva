@@ -1,0 +1,24 @@
+CHAPTER 2: Bomb #2: Nvidia $115.8B Paradox & Dec 4 NT 10-Q
+WINDOW: global 147.875s -> 253.000s | LOCAL DUR = 105.125s (2523 frames @ 24fps)
+==============================================================================
+[  0.06s ->   4.76s] Now fly 3, 000 miles west to Santa Clara for bomb number 2.
+[  5.32s ->   9.07s] Because on paper, N VID IA 's collapse makes almost zero cents.
+[ 10.21s ->  13.88s] Open N VID IA 's actual third quarter fiscal 20 27 numbers.
+[ 14.53s ->  17.78s] Quarter ly revenue sur ged to $ 1 15.
+[ 17.78s ->  20.44s] 8 billion, more than doubling year - over - year.
+[ 21.49s ->  23.46s] Data center sales alone hit $ 10 7.
+[ 23.66s ->  27.32s] 6 billion as Vera Rub in R acks shipped non - stop.
+[ 28.44s ->  30.65s] GA AP net profit topped $ 65.
+[ 30.65s ->  35.78s] 3 billion in a single quarter at an astonishing 74.
+[ 35.78s ->  36.93s] 8 % gross margin.
+[ 38.29s ->  39.59s] Read that again.
+[ 39.59s ->  47.47s] A machine earning $ 65 billion in quarterly profit does not crash 42 % because customers got bored of GPU s.
+[ 47.47s ->  49.40s] So what cracked the dam?
+[ 49.40s ->  54.32s] Pull up N VID IA 's real SEC ED GA filing from December 4 th.
+[ 54.32s ->  57.65s] Form NT - 10 Q, notification of late filing.
+[ 57.65s ->  64.54s] N VID IA officially admitted it could not file its quarterly form 10 Q on time without unreasonable effort or expense.
+[ 64.60s ->  76.68s] Under SEC rule 12 B 25, filing that notice buys exactly five calendar days of grace, placing the drop dead deadline square ly in this very week.
+[ 76.68s ->  80.53s] And buried inside Part 3 is the real grenade.
+[ 80.53s ->  87.31s] An independent board investigation uncovered material weaknesses in internal control over financial reporting.
+[ 87.31s -> 101.18s] In plain black and white, the filing admits senior management failed to set an appropriate tone at the top, flag ging un es cal ated speak - up hot line reports, conflict of interest laps es, and congressional export control scrutiny.
+[101.18s -> 105.12s] The chips were selling, the corporate controls were cracking.

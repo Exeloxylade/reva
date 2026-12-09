@@ -1,6 +1,6 @@
 # Flow2API Code-Only Test Bench Harness
 
-Generates **Nano Banana 2.1 / Gemini Image** frames and **Omni 1.2 Flash (3–15s) / Veo 3.1** video clips directly in code inside REVA Engineering Lab — **zero UI, automatic headless Chromium connection**, reusing `Automated Lunch Free`'s pre-configured local `flow2api` service (`flowSetup.connectCli` + `--headless` + `wakeFlow` auto-retry + `shutdown` cleanup) or direct `FLOW2API_URL` / `FLOW2API_KEY` HTTP/SSE.
+Generates **Nano Banana 3 / Gemini Image** frames and **Omni 1.2 Flash (3–15s) / Veo 3.1** video clips directly in code inside REVA Engineering Lab — **zero UI, automatic headless Chromium connection**, reusing `Automated Lunch Free`'s pre-configured local `flow2api` service (`flowSetup.connectCli` + `--headless` + `wakeFlow` auto-retry + `shutdown` cleanup) or direct `FLOW2API_URL` / `FLOW2API_KEY` HTTP/SSE.
 
 ## Quick Commands
 

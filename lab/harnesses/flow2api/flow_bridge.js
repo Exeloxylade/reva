@@ -198,7 +198,7 @@ app.whenReady().then(async () => {
         headlessSupported: typeof flowSetup.connectCli === 'function',
         installed: Boolean(st.installed),
         state: running ? 'running' : st.state,
-        imageModel: cfg.imageModel || 'gemini-3.1-flash-image',
+        imageModel: cfg.imageModel || 'gemini-nano-banana-3-image',
         videoModel: cfg.videoModel || 'omni-1.2-flash',
         accountReady: acct ? acct.activeAccounts > 0 : Boolean(st.accountReady),
         activeAccounts: acct ? acct.activeAccounts : st.activeAccounts,

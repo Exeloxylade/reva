@@ -1,0 +1,26 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "voice": "voice_ku4zdthyaei6",
+  "turns": [
+    {
+      "style": "smiling conversational pivot, crisp clear diction, playful understated emphasis",
+      "text": "Okay, so wealthy savers win and working borrowers lose. Surely big corporations must be getting crushed by four point two five percent interest rates too, right? After all, companies borrow trillions of dollars. <short pause> Well... check the Federal Reserve's official corporate net interest table before you assume that."
+    },
+    {
+      "style": "lively, slightly amused conversational breakdown, ultra clear numbers and enunciation, steady pace",
+      "text": "In early twenty twenty, when the Fed funds rate was practically zero, U.S. nonfinancial corporations paid about three hundred and forty billion dollars a year in net interest. Since then, the Fed hiked rates more than eighty-fold. <short pause> So how much did corporate net interest explode by? <short pause> Almost nothing. Today it sits at three hundred and sixty-five billion dollars \u2014 barely seven percent higher than when money was literally free."
+    },
+    {
+      "style": "clear, engaging analytical storytelling, crisp articulation, steady natural pace",
+      "text": "How on earth did America's biggest companies dodge an eighty-fold jump in interest rates? One simple phrase: fixed-rate debt lock-in. <short pause> Back in twenty twenty and twenty twenty-one, giant S&P 500 companies issued mountains of ten-year and thirty-year corporate bonds locked at two to three percent. At the exact same time, U.S. nonfinancial corporations built up a two point seven nine trillion dollar war chest of cash and short-term deposits."
+    },
+    {
+      "style": "lively, slightly amused conversational breakdown, ultra clear numbers and enunciation, steady pace",
+      "text": "Think about the absurd maths of that trade. A cash-rich tech giant locked in a fixed bond at two point eight percent... and now parks its spare billions in Treasury bills earning four point three seven percent. <short pause> Every single time the Federal Reserve hikes rates to slow the economy down, those mega-corporations actually pocket a wider positive spread. Literally getting a pay rise from rate hikes \u2014 while small local businesses relying on floating bank loans get squeezed out of the market."
+    },
+    {
+      "style": "warm, wry conversational punchline, crisp clear closing cadence",
+      "text": "And the exact same dynamic shows up when assets go on sale. When seven point two one percent mortgages price out ordinary first-time buyers, housing demand cools and sellers cut prices. <short pause> Who walks straight past a seven percent mortgage wall without paying a penny in interest? All-cash buyers and institutional investors \u2014 using the risk-free cash income they just collected from the Fed's own rate hikes to buy real assets at a discount."
+    }
+  ]
+}

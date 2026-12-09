@@ -1,0 +1,54 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "voice": "voice_ku4zdthyaei6",
+  "turns": [
+    {
+      "style": "urgent tense storytelling hook, speaking briskly",
+      "text": "Three... two... one... BOOM! Today, Wednesday December ninth, TWO massive financial bombs are colliding on Wall Street on the EXACT same afternoon. At two p.m. Eastern, the Federal Reserve is hiking interest rates BACK up to four point two five percent. And on the exact same clock, Nvidia -- the undisputed king of the AI boom, already down FORTY-TWO percent from its October peak -- faces a drop-dead SEC deadline to file its overdue Form 10-Q, or LOSE its automatic shelf registration."
+    },
+    {
+      "style": "wry deadpan British wit, slightly amused",
+      "text": "<short pause> Wait a second. Usually, when the market's biggest company is tumbling off a cliff, the central bank rushes in with emergency rate CUTS and a warm blanket. Not today. Today, the Fed is slamming the brakes while Silicon Valley is already sliding sideways off the highway. <chuckle> So why on earth is the Fed raising rates while Nvidia is collapsing?"
+    },
+    {
+      "style": "firm sharp investigative analysis",
+      "text": "Pull up the Federal Reserve's actual rulebook: Section 2A of the Federal Reserve Act. Congress gave the Fed two legal jobs -- maximum employment, and stable prices at two percent. Notice what is NOT on that page? Rescuing tech stock portfolios. Look at the official FRED inflation receipts. Inflation was supposed to be dead and buried. Instead, headline CPI turned straight back up toward three point seven percent, and Core PCE -- the Fed's favourite gauge -- climbed four straight months. Meanwhile, the real boss of Wall Street -- the bond market -- started shoving the ten-year Treasury yield dangerously close to the five point one percent cliff where government interest bills spiral and mortgages freeze solid. If the Fed blinks today just to save AI stocks, bond vigilantes revolt and push yields even higher anyway. So the Fed is trapped. At two p.m. today, they hike twenty-five basis points to four to four and a quarter percent -- no matter what Nvidia is doing."
+    },
+    {
+      "style": "intrigued curious storyteller, bright cadence",
+      "text": "Now swing over to Santa Clara for bomb number two -- because this might be the weirdest financial paradox of the decade. Pull up Nvidia's actual third-quarter fiscal 2027 numbers. On paper, the business is printing money like a sci-fi supervillain. Quarterly revenue exploded to one hundred and fifteen point eight BILLION dollars -- up one hundred and three percent year over year. Data Center sales alone hit one hundred and seven point six billion as Vera Rubin racks shipped non-stop. Net profit topped sixty-five point three billion dollars at seventy-four point eight percent gross margins."
+    },
+    {
+      "style": "sharp investigative disbelief, crisp consonants",
+      "text": "<short pause> Read that again. A machine generating sixty-five billion dollars in quarterly profit does NOT crash forty-two percent because customers stopped buying GPUs. So why is Wall Street freaking out? Open Nvidia's REAL SEC EDGAR filing from December fourth -- Form NT 10-Q. Nvidia officially admitted it could NOT file its quarterly Form 10-Q on time without unreasonable effort or expense. Under SEC Rule 12b-25, filing that late notice buys you exactly FIVE calendar days of grace -- putting the hard deadline squarely on TODAY, December ninth. And buried right inside Part Three is the real grenade: an independent board investigation uncovered material weaknesses in internal control over financial reporting. In plain black and white, the filing admits senior management failed to set an appropriate tone at the top, flagging unescalated Speak Up Hotline reports, conflict-of-interest lapses, and congressional export-control scrutiny. The chips were selling. The controls were cracking."
+    },
+    {
+      "style": "bright breezy dry comedy, playful inflection",
+      "text": "Now maybe you're thinking: alright, the paperwork is five days late, big deal -- email it to the SEC on Monday, grab a coffee, move on. <short pause> Yeah... not so fast. In corporate finance, missing that five-day 10-Q grace period triggers one of the nastiest hidden trapdoors in SEC law: LOSING YOUR SHELF. Let's translate that out of lawyer-speak. A giant like Nvidia normally enjoys Well-Known Seasoned Issuer status -- WKSI -- under SEC Rule 405. That VIP badge unlocks an automatic shelf registration called Form S-3ASR. Picture an open express shelf at the capital markets: need to issue five billion dollars in bonds overnight, roll over debt, or sell equity before breakfast? You grab securities right off the shelf -- effective INSTANTLY, zero SEC waiting room."
+    },
+    {
+      "style": "tense building suspense, crisp urgency",
+      "text": "Now read General Instruction One-A-Three of Form S-3. There is one ironclad rule to keep that VIP shelf: you MUST file every single 10-K and 10-Q on time for twelve consecutive months. Miss today's December ninth deadline, and the trapdoor snaps open. Nvidia becomes an untimely filer. Automatic WKSI shelf privileges vanish for TWELVE FULL MONTHS. Any new public offering gets shoved back into slow, manual Form S-1 staff reviews -- right as credit agencies put the company on negative watch and the Fed hikes borrowing costs. That is why every corporate lawyer in Santa Clara is staring at the EDGAR upload button sweating bullets today."
+    },
+    {
+      "style": "clear authoritative explainer, energetic pace",
+      "text": "Now put BOTH bombs onto the exact same chart -- because math does NOT care about AI hype. Why does a quarter-point Fed hike smash an AI giant ten times harder than a boring supermarket? One word: DURATION. Every stock price on Earth is just the present value of future cash flows, discounted back to today using the risk-free interest rate. Put two companies under a giant steel hydraulic press. Company A is a dull grocery chain paying you real cash over the next two or three years. Drop a four point two five percent Fed rate weight on it, and its fair value barely twitches -- minus four percent. Company B is a forty-times-earnings AI superstar whose biggest profits live in years five, seven, and ten. Drop that EXACT same four point two five percent rate weight on Company B, and every distant future dollar gets crushed by compounding discount math -- wiping twenty-eight percent off its fair value even if next quarter's earnings never miss by a penny! Pull up FRED's ten-year Treasury yield next to the Nasdaq Composite. Every single cycle tells the exact same story: when risk-free yields surge, valuations compress first, and hype stories crack second."
+    },
+    {
+      "style": "dramatic analytical storyteller, building momentum",
+      "text": "Now zoom straight into Nvidia's 2026 price chart, because the cliff shows how brutally fast sentiment flips when macro tightening slams into a governance shock. For nine months, Nvidia looked invincible. January at one ninety-four. May surging to two thirty-six. October sixth hitting an all-time record high of two hundred forty-three dollars and thirty-seven cents -- nearly a SIX-TRILLION-DOLLAR titan. <short pause> Then the floor vanished. November cracked down through two hundred ten. December first opened near one sixty. And after the Form NT 10-Q hit the wire, shares plunged straight into the one-thirties -- closing around one hundred thirty-eight dollars and eighty-one cents. A savage FORTY-TWO POINT NINE percent collapse in sixty days, vapourising over two and a half TRILLION dollars in peak value."
+    },
+    {
+      "style": "sharp crisp analytical rhythm",
+      "text": "Watch the three dominoes that turned a pullback into an avalanche. Domino one: the Fed pivoting back to four point two five percent compressed multiples across every mega-cap AI stock. Domino two: the ICFR material weakness tripped strict institutional risk charters -- giant pension funds literally CANNOT hold full positions when prior internal control sign-offs can no longer be relied upon. Domino three: leverage. Billions jammed into two-times leveraged single-stock Nvidia ETFs and retail margin accounts hit automated liquidation triggers all the way down. Forced selling doesn't read Vera Rubin gross margins -- it just hits the bid."
+    },
+    {
+      "style": "wry amused storytelling, upbeat dry wit",
+      "text": "So when the Fed hikes rates and the world's favourite AI stock plunges forty-two percent, did two and a half trillion dollars vanish into outer space? Nope. Wealth never evaporates -- it quietly rotates into somebody else's pocket. Meet the three quiet winners cashing in today while leveraged AI traders stare at red screens. Winner one: the Cash and T-Bill Kings. Look at the official FRED Money Market Fund ledger -- over eight point four four TRILLION dollars parked in short-term cash. Every time the Fed hikes to four point two five percent, those savers wake up to a guaranteed risk-free yield north of four percent -- zero volatility, zero SEC 10-Q drama, zero forty-two percent drawdowns. Winner two: Fortress-Balance-Sheet Compounders sitting on hundreds of billions in Treasury bills -- collecting passive interest while patiently waiting for a forty percent liquidation sale on quality businesses. Winner three: Short-Duration Cash-Flow Machines and Wall Street Volatility Desks. Boring, deeply profitable companies earning real cash TODAY -- with locked-in low-rate debt and zero dependence on an SEC shelf -- quietly absorb institutional rotation, while options desks harvest panic premiums every time volatility spikes."
+    },
+    {
+      "style": "warm reflective concluding cadence, authoritative and crisp",
+      "text": "Here is why this story matters long after December ninth leaves the headlines. Whether it was telecom fiber in two thousand, cloud software in twenty twenty-two, or AI silicon in twenty twenty-six, the exact same double shock repeats every decade: sticky inflation forces the central bank to raise the risk-free floor at the exact moment a market darling reveals a governance crack. So tape three timeless Weird Protocol rules above your screen. Rule one: NEVER confuse monstrous revenue with bulletproof governance -- one hundred and fifteen billion in sales still drops forty-two percent the afternoon an NT 10-Q questions tone at the top. Rule two: respect the risk-free discount rate -- above four percent Fed Funds, cash isn't dead weight, it's paid patience. And rule three: read the primary filings before trusting the loudest hype account online. The biggest traps on Wall Street aren't locked in secret backrooms -- they're sitting right there in plain sight, on federalreserve dot gov and sec dot gov."
+    }
+  ]
+}

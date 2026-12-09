@@ -1,0 +1,105 @@
+{
+  "dur": 147.25,
+  "cues": [
+    {
+      "bed": "investigative",
+      "start": 0.0,
+      "end": 13.20,
+      "offset": 6.0,
+      "fade_in": 0.65,
+      "fade_out": 0.12,
+      "gain": 0.92,
+      "note": "S1: Wait a minute + 3 shielded groups -> SURGICAL SILENCE DROP #1 right before 'how do Fed rate hikes bring inflation down?'"
+    },
+    {
+      "bed": "dark_tension",
+      "start": 18.20,
+      "end": 22.70,
+      "offset": 18.0,
+      "fade_in": 0.35,
+      "fade_out": 0.40,
+      "gain": 1.08,
+      "note": "S2: Obsidian 06 / The Only Lever Left divider over Eccles Federal Reserve Building"
+    },
+    {
+      "bed": "investigative",
+      "start": 22.65,
+      "end": 47.40,
+      "offset": 28.0,
+      "fade_in": 0.45,
+      "fade_out": 0.45,
+      "gain": 0.94,
+      "note": "S3-S4: Blunt sledgehammer limits -> Real FRED JOLTS proof -> Dual labor cooling chart"
+    },
+    {
+      "bed": "dry_comedy",
+      "start": 47.45,
+      "end": 58.25,
+      "offset": 4.0,
+      "fade_in": 0.35,
+      "fade_out": 0.10,
+      "gain": 0.95,
+      "note": "S5A: Giant 4.25% sledgehammer bouncing off Richard's $8.44T shield -> SURGICAL SILENCE DROP #2 right before Main Street impact"
+    },
+    {
+      "bed": "investigative",
+      "start": 59.35,
+      "end": 70.90,
+      "offset": 48.0,
+      "fade_in": 0.30,
+      "fade_out": 0.45,
+      "gain": 0.92,
+      "note": "S5B: Sledgehammer smashes Dave & job-switchers -> Small businesses, hiring freezes, wage cooling"
+    },
+    {
+      "bed": "dark_tension",
+      "start": 70.85,
+      "end": 78.65,
+      "offset": 56.0,
+      "fade_in": 0.40,
+      "fade_out": 0.45,
+      "gain": 1.02,
+      "note": "S6A: Obsidian NYSE B-roll bridge into The Evergreen Playbook"
+    },
+    {
+      "bed": "investigative",
+      "start": 78.60,
+      "end": 109.80,
+      "offset": 70.0,
+      "fade_in": 0.50,
+      "fade_out": 0.55,
+      "gain": 0.94,
+      "note": "S6B: Crisp #FFFFFF Evergreen 3-Rule Playbook (Rule 01 scissors, Rule 02 coin pour, Rule 03 fixed fortress)"
+    },
+    {
+      "bed": "investigative",
+      "start": 109.75,
+      "end": 131.00,
+      "offset": 12.0,
+      "fade_in": 0.45,
+      "fade_out": 0.40,
+      "gain": 0.96,
+      "note": "S7A: Grand 4-Receipt Primary-Source Synthesis wall (4.25%, 5.1%, $8.44T, 32.5% vs 2.3%)"
+    },
+    {
+      "bed": "dark_tension",
+      "start": 131.05,
+      "end": 136.75,
+      "offset": 82.0,
+      "fade_in": 0.35,
+      "fade_out": 0.08,
+      "gain": 1.12,
+      "note": "S7B: Obsidian archival NYSE floor -> SURGICAL SILENCE DROP #3 right before mic-drop closing line!"
+    },
+    {
+      "bed": "investigative",
+      "start": 141.55,
+      "end": 147.25,
+      "offset": 2.0,
+      "fade_in": 0.55,
+      "fade_out": 1.05,
+      "gain": 0.88,
+      "note": "S8: Minimalist Signature Outro — warm resolving lift fading smoothly 146.20 -> 147.25s"
+    }
+  ]
+}

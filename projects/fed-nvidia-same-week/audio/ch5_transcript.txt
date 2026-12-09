@@ -1,0 +1,29 @@
+CHAPTER 5: Nvidia -42.9% Collapse & 3 Cascading Dominoes
+WINDOW: global 464.625s -> 573.500s | LOCAL DUR = 108.875s (2613 frames @ 24fps)
+==============================================================================
+[  0.10s ->   5.30s] Watch how brutally fast that tore through Nvidia 's 20 26 chart.
+[  5.38s ->   8.08s] For nine straight months, the stock looked invincible.
+[  8.10s ->  11.44s] January opened around $ 19 4.
+[ 11.46s ->  13.98s] May sur ged past 23 6.
+[ 13.98s ->  19.04s] October 6 th hit an all - time record high of $ 24 3.
+[ 19.04s ->  22.23s] 37, nearly a $ 6 trillion tit an.
+[ 22.33s ->  24.19s] Then, the floor vanished.
+[ 24.19s ->  27.13s] November cracked down through 210.
+[ 27.18s ->  37.69s] December 1 st opened near 160, and after the form NT 10 Q coll ided with the Fed 's haw k ish hike, shares dropped into the 130 s, closing near $ 13 8.
+[ 37.69s ->  38.62s] 81.
+[ 38.62s ->  40.12s] A savage 42.
+[ 40.58s ->  44.46s] 9 % collapse in 60 days, er asing over $ 2.
+[ 44.49s ->  45.62s] 5 trillion.
+[ 45.62s ->  51.92s] Bene ath the headlines, three mechanical dom ino es turned a pull back into an av alan che.
+[ 51.92s ->  54.65s] Dom ino 1 was macro compression.
+[ 54.65s ->  56.08s] With the Fed back at 4.
+[ 56.08s ->  61.86s] 25 %, valuation models across every mega - cap AI leader rep ric ed lower.
+[ 61.86s ->  65.59s] Dom ino 2 was institutional risk char ters.
+[ 65.70s ->  76.37s] Giant pension funds and sovereign des ks literally cannot hold full positions when a form NT 10 Q warn s prior internal control sign - offs may no longer be relied upon.
+[ 76.37s ->  78.65s] Compl iance des ks trim automatically.
+[ 79.46s ->  82.65s] And Dom ino 3 was pure retail leverage.
+[ 82.65s ->  90.16s] During autumn eu phoria, billions jam med into two times lever aged single - stock Nvidia ETF s and margin accounts.
+[ 90.17s ->  93.05s] L ever age feels like magic going up.
+[ 93.07s ->  95.76s] Coming down, it is a trap door of its own.
+[ 95.77s -> 103.02s] Once key support broke, automated margin calls and daily ETF re bal ancing forced mechanical selling, wave after wave.
+[103.02s -> 108.68s] For ced liquid ation does not read Vera Rub in gross margins, it just hits whatever bid is left.

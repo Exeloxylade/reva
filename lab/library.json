@@ -953,7 +953,7 @@
       "rejected_engines": [],
       "target_skill": "skills/reva-lab/SKILL.md",
       "template": "lab/harnesses/flow2api/render_bench.py",
-      "summary": "Scraped and embedded code-only Flow2API client & headless Automated-Lunch-Free bridge supporting Nano Banana 2.1 images (2k/4k, reference images) and Omni 1.2 Flash (3-15s) / Veo 3.1 video clips directly in REVA Lab with zero UI.",
+      "summary": "Scraped and embedded code-only Flow2API client & headless Automated-Lunch-Free bridge supporting Nano Banana 3 images (2k/4k, up to 14 reference images) and Omni 1.2 Flash (3-15s) / Veo 3.1 video clips directly in REVA Lab with zero UI.",
       "code_dir": "",
       "code_files": [
         "lab/kit/reva_flow.py",
@@ -971,7 +971,7 @@
       ],
       "code_libraries": [],
       "baseline": {
-        "default_image_model": "gemini-3.1-flash-image",
+        "default_image_model": "gemini-nano-banana-3-image",
         "default_video_model": "omni-1.2-flash",
         "omni_clip_seconds": "3-15s"
       },
@@ -979,6 +979,462 @@
         "reva-lab"
       ],
       "updated_at": "2026-11-29"
+    },
+    {
+      "id": "audio-driven-2d-puppet-cartoon",
+      "category": "2d-cartoon",
+      "tags": [
+        "2d-cartoon",
+        "meme",
+        "svg-puppet",
+        "lip-sync",
+        "captions",
+        "dialogue",
+        "shorts",
+        "high-cut-pace"
+      ],
+      "winning_engine": "hyperframes-2d",
+      "secondary_engines": [
+        "remotion"
+      ],
+      "rejected_engines": [
+        "plain-html-cdp: 2-3x slower screenshot loop (2.66 fps vs HyperFrames 5.60 fps overall / 8.28 fps internal)"
+      ],
+      "target_skill": "video-automation",
+      "template": "studies/that-explains-a-lot/bakeoff-3way/hyperframes/index.html",
+      "summary": "Audio-first minimal-rig 2D comedy animation: 1 wide SVG room + 3 fixed camera crops, 24fps RMS mouth lip-sync, deadpan eyelid swaps, 1-frame snap arm gestures, pulsing ambient TV glow, and editable HyperFrames .clip captions + native <audio>.",
+      "baseline": {
+        "aspect_ratio": "9:16",
+        "resolution": "1080x1920",
+        "fps": 24,
+        "benchmark_22s_sec": {
+          "hyperframes-2d": 63.8,
+          "hyperframes-cli-total": 94.3,
+          "remotion": 104.3,
+          "plain-html-cdp": 198.4
+        },
+        "cuts_per_min": 18.9
+      },
+      "used_in": [
+        "that-explains-a-lot"
+      ],
+      "updated_at": "2026-12-06"
+    },
+    {
+      "id": "blender-pbr-threejs-webgpu-25d",
+      "category": "3d-25d-explainer",
+      "tags": [
+        "blender",
+        "glb",
+        "threejs",
+        "webgpu",
+        "tsl",
+        "agx",
+        "gtao",
+        "2.5d",
+        "segment-zero",
+        "pbr",
+        "cartoon-cutout"
+      ],
+      "winning_engine": "threejs-r187-webgpu",
+      "secondary_engines": [
+        "blender-5.3-glb-author"
+      ],
+      "rejected_engines": [
+        "threejs-r170-webgl-effectcomposer",
+        "blender-eevee-untextured"
+      ],
+      "target_skill": "blender-threejs-25d",
+      "template": "studies/segment-zero-train/v9_master/anim_demo.html",
+      "summary": "Blender PBR GLB and Three.js WebGPU with unlit 2.5D cutouts, window-constrained drivers, and per-car placement along the rail grade. The live viewer verifies whole-train framing and cab reactions in portrait. The render baseline below is from the original short anim_demo benchmark.",
+      "baseline": {
+        "resolution": "1080x1920",
+        "fps": 30,
+        "sec_per_frame_gpu": 0.32,
+        "presets": "skills/blender-threejs-25d/presets.json"
+      },
+      "used_in": [
+        "segment-zero-train"
+      ],
+      "updated_at": "2026-12-07"
+    },
+    {
+      "id": "prompt-style-casual-finance",
+      "category": "prompt-style",
+      "tags": [
+        "prompt-style",
+        "automated-lunch-free",
+        "flat",
+        "2d",
+        "finance",
+        "whiteboard",
+        "doodle",
+        "highlighter",
+        "explainer",
+        "casual-finance",
+        "casual"
+      ],
+      "winning_engine": "automated-lunch-free",
+      "secondary_engines": [],
+      "rejected_engines": [],
+      "target_skill": "Automated-Lunch-Free/styles/casual-finance",
+      "template": "styles/casual-finance/casual-finance.style.json",
+      "summary": "Explain a counterintuitive macro-economic, market, or personal-finance paradox in 13-16 minutes by opening on frame 1 with a hard primary-source contradiction, knocking down easy explanations, proving each causal step with zoomed & highlighted official documents/charts on pure white, translating institutional jargon into plain-English doodle metaphors and red handwritten math, and closing with a sharp structural reframing. Reuse for any macroeconomics, investing, housing, policy, tech-business, or financial-history topic.",
+      "code_dir": "",
+      "code_files": [],
+      "code_symbols": [],
+      "code_libraries": [],
+      "baseline": {
+        "aspect_ratio": "16:9",
+        "framing": "flat",
+        "wpm": 194,
+        "avg_shot_sec": 2.96
+      },
+      "used_in": [
+        "casual-finance-ai-bubble"
+      ],
+      "updated_at": "2026-12-08"
+    },
+    {
+      "id": "master-econ-fusion-6ch",
+      "category": "style-system",
+      "tags": [
+        "6-channel-fusion",
+        "weird-protocol",
+        "casual-finance",
+        "primate-economics",
+        "how-money-works",
+        "monkey-explains",
+        "tscs",
+        "coldfusion",
+        "finance",
+        "economics",
+        "explainer",
+        "white-canvas",
+        "cutting-mat",
+        "obsidian"
+      ],
+      "winning_engine": "hyperframes-2d",
+      "secondary_engines": [],
+      "rejected_engines": [],
+      "target_skill": "weird-protocol",
+      "template": "projects/fed-rate-trap-12min/ch1_fusion.html",
+      "style_guide": "studio/styles/2d/master-econ-fusion/STYLE.md",
+      "summary": "Complete 6-channel 5-stage 2D finance/econ visual fusion (18 reverse-engineered studies: Casual Finance, Primate Economics, How Money Works, Monkey Explains, TSCS, ColdFusion). Crisp #FFFFFF micro-dot white canvas (zero TSCS topo lines), walnut/green cutting-mat receipts, naked-white slapstick skits, obsidian liquid-fill stakes, and real .gov/FRED/SEC B-roll & captures.",
+      "baseline": {
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "encoder": "h264_amf -quality quality -qp 16",
+        "audio_lufs": -18.5,
+        "voice": "voice_ku4zdthyaei6 (British Clear 2)"
+      },
+      "source_studies": [
+        "casual-finance-ai-bubble",
+        "casual-finance-safe-place",
+        "casual-finance-housing-crisis",
+        "primate-ai-bubble",
+        "primate-401k",
+        "primate-inflation",
+        "hmw-only-variable",
+        "hmw-jensen-huang",
+        "hmw-bullshit-jobs",
+        "monkey-ai-bankrupt",
+        "monkey-nvidia-china",
+        "monkey-ai-bubble-pop",
+        "tscs-ai-encryption",
+        "tscs-stock-market",
+        "tscs-indonesia-crash",
+        "cf-volkswagen",
+        "cf-xbox",
+        "cf-apollo13"
+      ],
+      "used_in": [
+        "fed-rate-trap-12min",
+        "fed-hike-nvidia-crash",
+        "short-fed-nvidia-week"
+      ],
+      "updated_at": "2026-12-09",
+      "parent_style": "simple-chart-econ-explainer"
+    },
+    {
+      "id": "casual-finance-whiteboard-receipts-ghosted-math",
+      "category": "evidence-receipts",
+      "tags": [
+        "casual-finance",
+        "whiteboard",
+        "scrolling-browser",
+        "highlighter",
+        "ghosted-math",
+        "upside-down-peek"
+      ],
+      "winning_engine": "hyperframes-2d",
+      "secondary_engines": [],
+      "rejected_engines": [],
+      "target_skill": "weird-protocol",
+      "template": "projects/fed-rate-trap-12min/ch1_fusion.html",
+      "style_guide": "studio/styles/2d/casual-finance/STYLE.md",
+      "summary": "Casual Finance signature devices: pure #FFFFFF whiteboard receipts, 3D scrolling real .gov/FRED/SEC browser viewports (.doc-viewport), multiply neon/yellow highlighter sweeps, isolated-row table ghosting (opacity 0.06 -> bold red live math), and upside-down top-edge character peeks.",
+      "source_studies": [
+        "casual-finance-ai-bubble",
+        "casual-finance-safe-place",
+        "casual-finance-housing-crisis"
+      ],
+      "used_in": [
+        "fed-rate-trap-12min",
+        "short-fed-nvidia-week"
+      ],
+      "updated_at": "2026-12-09"
+    },
+    {
+      "id": "hmw-cutting-mat-torn-paper-receipt",
+      "category": "evidence-receipts",
+      "tags": [
+        "how-money-works",
+        "cutting-mat",
+        "desk",
+        "torn-paper",
+        "dof-blur",
+        "whip-pan",
+        "iris-wipe",
+        "whiteboard"
+      ],
+      "winning_engine": "hyperframes-2d",
+      "secondary_engines": [],
+      "rejected_engines": [],
+      "target_skill": "weird-protocol",
+      "template": "projects/fed-rate-trap-12min/ch2_fusion.html",
+      "style_guide": "studio/styles/2d/master-econ-fusion/STYLE.md",
+      "summary": "How Money Works tactile walnut + teal-green (#1E5E49) architect's cutting-mat desk (with pencil + mug via WP.addDeskProps), tilted official paper receipts, jagged torn-paper callouts zooming forward over blur(5px) background with yellow highlighter sweeps, whip-pan blur, and circular green iris wipes.",
+      "source_studies": [
+        "hmw-only-variable",
+        "hmw-jensen-huang",
+        "hmw-bullshit-jobs"
+      ],
+      "used_in": [
+        "fed-rate-trap-12min",
+        "short-fed-nvidia-week"
+      ],
+      "updated_at": "2026-12-09",
+      "parent_style": "simple-chart-econ-explainer"
+    },
+    {
+      "id": "primate-monkey-naked-white-comedy",
+      "category": "comedy-animation",
+      "tags": [
+        "primate-economics",
+        "monkey-explains",
+        "naked-white",
+        "physical-comedy",
+        "scale-zoom",
+        "deadpan",
+        "snappy-cuts"
+      ],
+      "winning_engine": "hyperframes-2d",
+      "secondary_engines": [],
+      "rejected_engines": [],
+      "target_skill": "weird-protocol",
+      "template": "projects/fed-rate-trap-12min/ch3_fusion.html",
+      "style_guide": "studio/styles/2d/master-econ-fusion/STYLE.md",
+      "summary": "Primate Economics x Monkey Explains naked-white slapstick comedy: zero UI boxes, 1.5-2.5s snappy visual beat cuts (p90 = 2.6s), 10x camera scale zoom-outs, crowd multiplication, deadpan half-screen face close-ups + tiny side captions, and physical action metaphors.",
+      "source_studies": [
+        "primate-ai-bubble",
+        "primate-401k",
+        "primate-inflation",
+        "monkey-ai-bankrupt",
+        "monkey-nvidia-china",
+        "monkey-ai-bubble-pop"
+      ],
+      "used_in": [
+        "fed-rate-trap-12min",
+        "short-fed-nvidia-week"
+      ],
+      "updated_at": "2026-12-09",
+      "parent_style": "simple-chart-econ-explainer"
+    },
+    {
+      "id": "tscs-mechanical-data-devices",
+      "category": "data-animation",
+      "tags": [
+        "tscs",
+        "dominoes",
+        "split-flap",
+        "odometer",
+        "isometric-cubes",
+        "crimson-chart",
+        "slash-wipe"
+      ],
+      "winning_engine": "hyperframes-2d",
+      "secondary_engines": [],
+      "rejected_engines": [],
+      "target_skill": "weird-protocol",
+      "template": "projects/fed-rate-trap-12min/ch4_fusion.html",
+      "style_guide": "studio/styles/2d/master-econ-fusion/STYLE.md",
+      "summary": "TSCS procedural data devices (strictly WITHOUT topographic contour-line backgrounds): falling domino physics cascade, rolling split-flap mechanical odometer, 3D isometric 10x10 percentage cube grid, crimson area-fill FRED charts, forking bezier curves, and obsidian chapter dividers with 0.35s diagonal crimson slash wipes.",
+      "source_studies": [
+        "tscs-ai-encryption",
+        "tscs-stock-market",
+        "tscs-indonesia-crash"
+      ],
+      "used_in": [
+        "fed-rate-trap-12min",
+        "short-fed-nvidia-week"
+      ],
+      "updated_at": "2026-12-09",
+      "parent_style": "simple-chart-econ-explainer"
+    },
+    {
+      "id": "coldfusion-obsidian-cinematic-stakes",
+      "category": "cinematic-stakes",
+      "tags": [
+        "coldfusion",
+        "obsidian",
+        "liquid-fill",
+        "timeline",
+        "dot-matrix",
+        "pull-quote",
+        "selective-focus"
+      ],
+      "winning_engine": "hyperframes-2d",
+      "secondary_engines": [],
+      "rejected_engines": [],
+      "target_skill": "weird-protocol",
+      "template": "projects/fed-rate-trap-12min/ch5_fusion.html",
+      "style_guide": "studio/styles/2d/master-econ-fusion/STYLE.md",
+      "summary": "ColdFusion matte obsidian (#0F1013) dark-cinematic stakes: glowing liquid-fill hollow hero numbers, minimalist 1-in-100 proportion square matrices, horizontal scrolling crisis timelines, selective-focus document gray-out, and 2.5s italic pull-quote breathers.",
+      "source_studies": [
+        "cf-volkswagen",
+        "cf-xbox",
+        "cf-apollo13"
+      ],
+      "used_in": [
+        "fed-rate-trap-12min",
+        "short-fed-nvidia-week"
+      ],
+      "updated_at": "2026-12-09",
+      "parent_style": "simple-chart-econ-explainer"
+    },
+    {
+      "id": "weird-protocol-cast-and-vertical-shorts",
+      "category": "shorts-and-cast",
+      "tags": [
+        "weird-protocol",
+        "shorts",
+        "9:16",
+        "little-weirdo",
+        "sprites",
+        "karaoke-captions",
+        "hook",
+        "nomusic"
+      ],
+      "winning_engine": "hyperframes-2d",
+      "secondary_engines": [],
+      "rejected_engines": [],
+      "target_skill": "weird-protocol",
+      "template": "projects/short-fed-nvidia-week/ch1.html",
+      "style_guide": "studio/styles/2d/weird-protocol/STYLE.md",
+      "summary": "Weird Protocol animated character system (40 HD Little Weirdo & Friends PNG sprites driven by WP.createWeirdoActor/WP.createSupportActor) + vertical 9:16 1080x1920 Shorts format: explosive physical-comedy opening hook, 8 hyper-animated 6-channel beats, Whisper word-synced karaoke pop captions, VO + synced SFX only (no background music), and all-white #FFFFFF dot-grid Shorts thumbnails.",
+      "baseline": {
+        "aspect_ratio": "9:16",
+        "size": "1080x1920",
+        "fps": 24,
+        "audio": "VO + curated SFX only (no background music)"
+      },
+      "used_in": [
+        "short-fed-nvidia-week"
+      ],
+      "updated_at": "2026-12-09",
+      "parent_style": "simple-chart-econ-explainer"
+    },
+    {
+      "id": "casual-monkey-shorts-whiteboard",
+      "category": "shorts-2d-handdrawn",
+      "tags": [
+        "weird-protocol-shorts",
+        "casual-finance",
+        "monkey-explains",
+        "shorts",
+        "9:16",
+        "pure-white",
+        "handwritten",
+        "line-boil",
+        "raw-sec-filing",
+        "cartoon-skits",
+        "nomusic",
+        "approved"
+      ],
+      "winning_engine": "hyperframes-2d",
+      "secondary_engines": [],
+      "rejected_engines": [],
+      "target_skill": "weird-protocol-shorts",
+      "template": "studio/styles/2d/weird-protocol-shorts/showcase/ch1_v5_casual_monkey_template.html",
+      "style_guide": "studio/styles/2d/weird-protocol-shorts/STYLE.md",
+      "summary": "APPROVED Casual Finance x Monkey Explains 9:16 Shorts visualization engine: 100% pure #FFFFFF white paper (zero dark screens, zero templates/cards/subtitle boxes), live word-by-word handwritten Segoe Print / Comic Sans storytelling with slanted crimson/emerald marker stats, raw full-width primary SEC/Fed filings with sweeping mint/yellow highlights and foreground Little Weirdo desk/pointer/upside-down-peek acting, 6-fps hand-drawn ink line-boil cartoon skits, zero music, and 9 warm cartoon micro-pops (512 Hz centroid, 0.05% harsh, -25 dB vs VO).",
+      "code_symbols": [
+        "drawHandStory",
+        "drawRawFiling",
+        "sketchRect",
+        "sketchLine",
+        "drawSpeechBubble",
+        "drawCasualDesk",
+        "drawSketchedPaper",
+        "drawRedMarkerX",
+        "drawCashBill",
+        "drawGpuChip"
+      ],
+      "source_studies": [
+        "short-cf_cas-1",
+        "short-cf_cas-2",
+        "short-cf_cas-3",
+        "short-cf_cas-4",
+        "short-cf_cas-5",
+        "short-monkey-1",
+        "short-monkey-2",
+        "short-monkey-3",
+        "short-monkey-4",
+        "short-monkey-5"
+      ],
+      "baseline": {
+        "aspect_ratio": "9:16",
+        "size": "1080x1920",
+        "fps": 24,
+        "perf_avg_ms": 1.63,
+        "perf_p95_ms": 7.3,
+        "audio": "Dry Clear 2 VO + 9 warm cartoon micro-pops (-25 dB vs VO, 512 Hz, zero music)"
+      },
+      "used_in": [
+        "short-fed-nvidia-week"
+      ],
+      "updated_at": "2026-12-10",
+      "parent_style": "simple-chart-econ-explainer"
+    },
+    {
+      "id": "simple-chart-econ-explainer",
+      "category": "approved-style",
+      "tags": [
+        "simple-chart-econ-explainer",
+        "approved-style",
+        "2d",
+        "long-16x9",
+        "short-9x16",
+        "weird-protocol",
+        "casual-finance",
+        "monkey-explains",
+        "6-channel-fusion",
+        "scee-pro-v1",
+        "no-music-shorts"
+      ],
+      "winning_engine": "hyperframes-2d",
+      "secondary_engines": [],
+      "rejected_engines": [],
+      "target_skill": "simple-chart-econ-explainer",
+      "style_guide": "studio/styles/2d/simple-chart-econ-explainer/STYLE.md",
+      "template": "studio/styles/2d/simple-chart-econ-explainer/kit/scee_draw.js",
+      "summary": "APPROVED umbrella 2D style (Simple Chart Economic Explainer) covering two locked formats: Long 16:9 (6-channel fusion via master-econ-fusion + weird-protocol, 1 continuous CC-BY music track, -20 dB scee-pro-v1 SFX) and Short 9:16 (v5 Casual Finance x Monkey Explains pure #FFFFFF whiteboard, live handwritten storytelling, raw highlighted primary filings, 6-fps hand-drawn line boil, NO music, -25 dB warm micro-SFX). Shared 40 Little Weirdo & Friends sprites, British Clear 2 1-shot VO, script-forced Whisper alignment, and reusable Long/Short kit/.",
+      "used_in": [
+        "fed-rate-trap-12min",
+        "short-fed-nvidia-week"
+      ],
+      "updated_at": "2026-12-10"
     }
   ]
 }

@@ -1,0 +1,33 @@
+CHAPTER 1: Hook & Bomb #1: The Fed 4.25% Hike
+WINDOW: global 0.000s -> 147.875s | LOCAL DUR = 147.875s (3549 frames @ 24fps)
+==============================================================================
+[  0.01s ->   4.56s] This week on Wall Street something genuinely bizarre happened.
+[  5.36s ->   9.43s] Two separate financial bombs went off in the exact same week.
+[ 10.32s ->  14.06s] First, the Federal Reserve h iked interest rates back up to 4.
+[ 14.06s ->  27.68s] 25 % and in the very same week, Nvidia, the heavy weight champion of the artificial intelligence boom, collapsed 42 % from its peak and missed a critical SEC filing deadline.
+[ 29.05s ->  32.56s] Pause for a second and think about how upside down that is.
+[ 33.28s ->  40.78s] Normally, when the biggest stock on earth slides off a cliff, the central bank rush es in with emergency rate cuts and a warm blanket.
+[ 40.86s ->  42.00s] Not this week.
+[ 42.00s ->  49.11s] This week, the Federal Reserve slammed the brakes while Silicon Valley was already sk id ding sideways across the motor way.
+[ 49.76s ->  50.85s] Two bombs, one week.
+[ 50.87s ->  54.08s] So why on earth did they happen together?
+[ 55.85s ->  61.52s] To unt angle the collision, let 's open both files one by one, starting in Washington.
+[ 62.16s ->  65.44s] Why did the Fed hike rates right into an AI melt down?
+[ 66.56s ->  70.88s] Pull up the Fed 's actual rule book, Section 2 A of the Federal Reserve Act.
+[ 71.52s ->  78.98s] Congress gave the central bank just two legal jobs, maximum employment and stable prices at 2 % inflation.
+[ 78.98s ->  81.92s] Read every line on that page carefully.
+[ 82.49s ->  84.84s] Notice what he 's completely missing?
+[ 84.95s ->  86.80s] Res c uing tech stock portfol ios.
+[ 87.68s ->  90.48s] Now check the official FRE D inflation rece ipts.
+[ 90.61s ->  94.21s] All year Wall Street assumed inflation was neatly buried.
+[ 94.32s ->  99.46s] Instead, headline consumer price index inflation turned straight back up toward 3.
+[ 99.48s -> 109.56s] 7 %. Even worse, Core P CE, the Fed 's own favorite gauge, cre pt higher for four consecutive months, moving away from 2 % not toward it.
+[109.56s -> 117.20s] And while stock traders stared at graphics chips, the real boss of Wall Street, the Treasury bond market, started losing patience.
+[118.32s -> 122.66s] Look at the 10 - year Treasury yield, pressing danger ously close to the 5.
+[122.72s -> 123.43s] 1 % cliff.
+[124.00s -> 129.52s] Above 5 %, Federal interest bills spiral and 30 - year mort g ages freeze solid.
+[129.53s -> 131.49s] That left policymakers trapped.
+[131.63s -> 138.56s] If the Fed blink ed this week just to save AI stocks, bond vigil antes would dump Tre as uries and shove borrowing costs higher anyway.
+[139.20s -> 142.24s] So this week, the F OM C made the hard call.
+[142.24s -> 145.12s] H ike 25 basis points to 4 - 4.
+[145.12s -> 147.73s] 25 % regardless of what N VID IA was doing.

@@ -1,0 +1,1188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Weird Protocol Ep.1 — Ch5: Anatomy of Nvidia's -42.9% Collapse</title>
+<link rel="stylesheet" href="shared/weird_protocol.css" />
+<style>
+  .card-tag {
+    position: absolute;
+    left: 14px;
+    top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(15, 16, 19, 0.84);
+    padding: 5px 11px;
+    border-radius: 4px;
+    pointer-events: none;
+  }
+  .card-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    display: inline-block;
+  }
+  .card-tag-txt {
+    font-family: "Segoe UI", "Inter", Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: #f8fafc;
+    text-transform: uppercase;
+  }
+  .card-credit {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: rgba(15, 16, 19, 0.82);
+    color: #e2e8f0;
+    font-family: "Segoe UI", "Inter", Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- =====================================================================
+       SCENE 1 (0.00 -> 51.25s): Pure #FFFFFF Editorial — NVDA 2026 -42.9% Chart
+       Animated Crimson Area Chart + GPU Chip (Confident -> Shock) + NASA Wafer
+       ===================================================================== -->
+  <div id="s1" class="scene">
+    <svg id="s1-bg-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+    <div id="s1-wafer-card" class="broll-card" style="left:1384px; top:572px; width:448px; height:298px; border-color:#18191d; opacity:1;">
+      <img id="s1-wafer-img" src="assets/photos/semiconductor_wafer.jpg" alt="NASA Silicon Semiconductor Wafer" style="transform-origin:50% 50%; filter:contrast(1.06);" />
+      <div class="card-tag">
+        <span id="s1-wafer-dot" class="card-dot"></span>
+        <span id="s1-wafer-lbl" class="card-tag-txt">SILICON DEMAND · BOOMING</span>
+      </div>
+      <div class="credit-pill card-credit" data-qc-html="1">PHOTO: NASA / PUBLIC DOMAIN</div>
+    </div>
+    <svg id="s1-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- =====================================================================
+       SCENE 2 (51.25 -> 62.45s): Obsidian #0F1013 Real 12fps NYSE B-Roll
+       Molten Crimson Liquid-Fill -42.9% + -$2.5+ Trillion Vapourised
+       ===================================================================== -->
+  <div id="s2" class="scene" style="background:#0f1013;">
+    <canvas id="s2-broll-cv" class="broll-canvas" width="960" height="540"></canvas>
+    <svg id="s2-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+    <div id="s2-credit" class="credit-pill" data-qc-html="1">FOOTAGE: NEW YORK STOCK EXCHANGE · BROAD ST</div>
+  </div>
+
+  <!-- =====================================================================
+       SCENE 3 (62.45 -> 93.20s): Crisp #FFFFFF Physics Stage
+       3 Falling Dominoes Avalanche + REAL SEC EDGAR Form NT 10-Q Part III Plate
+       ===================================================================== -->
+  <div id="s3" class="scene">
+    <svg id="s3-bg-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+    <div id="s3-doc-wrap" style="position:absolute; inset:0; perspective:1400px; pointer-events:none;">
+      <!-- Exact plate aspect ratio: 1080x1060 (H/W=0.9815).
+           width=540 -> innerW=537 -> imgH=527.1px. height=468 -> scrollBox=432px.
+           scroll -10px..-88px -> 432+88 = 520px <= 527.1px -> ZERO white void! -->
+      <div id="s3-doc" class="doc-viewport" style="left:1296px; top:118px; width:540px; height:468px; opacity:0;">
+        <div class="doc-chrome">
+          <span class="doc-dot" style="background:#ef4444;"></span>
+          <span class="doc-dot" style="background:#f59e0b;"></span>
+          <span class="doc-dot" style="background:#22c55e;"></span>
+          <span class="doc-url">sec.gov/Archives/edgar/data/1045810/nvda-nt10q.htm</span>
+        </div>
+        <div class="doc-scroll-box">
+          <div id="s3-doc-inner" class="doc-inner">
+            <img src="assets/docs/nvda_nt10q_part3_plate.png" alt="SEC EDGAR NVIDIA Form NT 10-Q Part III Narrative" />
+            <!-- Pixel-verified row 26 (40.5%..41.3%): "material weaknesses in its internal control over financial reporting, or ICFR" -->
+            <div id="s3-hl-mw" class="doc-hl-bar" style="left:33.6%; top:40.2%; width:51.8%; height:1.7%; transform:scaleX(0);"></div>
+            <!-- Pixel-verified row 28 (45.0%..45.8%): "senior management failed to set an appropriate tone at the top." -->
+            <div id="s3-hl-tone" class="doc-hl-bar" style="left:43.8%; top:44.8%; width:43.0%; height:1.6%; transform:scaleX(0);"></div>
+            <!-- Pixel-verified rows 56-57 (97.6%..99.9%): "Management's conclusion... ICFR... should no longer be relied upon." -->
+            <div id="s3-hl-rely" class="doc-callout-box" style="left:7.8%; top:96.2%; width:82.8%; height:3.4%; border-width:2.5px; box-shadow:none; opacity:0;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <svg id="s3-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- =====================================================================
+       SCENE 4 (93.20 -> 107.125s): Crisp #FFFFFF + Real NYSE Floor Photo
+       Order-Book Margin Cascade + Split-Flap $243 -> $138 + Crimson Closing Stamp
+       ===================================================================== -->
+  <div id="s4" class="scene">
+    <svg id="s4-bg-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+    <div id="s4-nyse-card" class="broll-card" style="left:1120px; top:120px; width:712px; height:471px; border-color:#18191d; opacity:0;">
+      <img id="s4-nyse-img" src="assets/photos/nyse_trading_floor.jpg" alt="New York Stock Exchange Trading Floor" style="transform-origin:52% 44%; filter:grayscale(100%) contrast(1.16) brightness(0.95);" />
+      <div class="card-tag">
+        <span class="card-dot" style="background:#ef4444;"></span>
+        <span class="card-tag-txt">NYSE FLOOR · MARKET SELL ORDERS ONLY</span>
+      </div>
+      <div class="credit-pill card-credit" data-qc-html="1">PHOTO: NYSE TRADING FLOOR · WIKIMEDIA COMMONS</div>
+    </div>
+    <svg id="s4-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- Global Diagonal Crimson Slash Wipe Layer -->
+  <svg id="slash-svg" class="layer" viewBox="0 0 1920 1080" style="z-index:50; pointer-events:none;"></svg>
+
+</div>
+
+<script src="shared/weird_protocol_kit.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  const {
+    clamp, lerp, seg, eo, eio, step8, springPop, shakeXY,
+    el, txt, createEditorialBackdrop, createBrollPlayer,
+    createCrimsonFredChart, createFallingDominoes,
+    createSplitFlapOdometer, createLiquidFillStat,
+    createCrimsonSlashWipe, buildGpuChipCharacter, registerPage
+  } = window.WP;
+
+  const DUR = 107.125;
+
+  /* =========================================================================
+     GLOBAL CURATED STUDIO SFX CUE SHEET (58 Frame-Locked Zero-Latency Cues)
+     Uses ONLY verified keys from lab/kit/sfx_vault/manifest.json
+     ========================================================================= */
+  const EV = [
+    // Scene 1 (0.00 -> 51.25s): NVDA 2026 Price Collapse Chart + GPU Chip + NASA Wafer
+    { t: 0.15, sample: "whoosh_light", pitch: 1.00, gain: 0.56, pan: -0.15 },
+    { t: 1.40, sample: "pop_clean", pitch: 1.04, gain: 0.64, pan: 0.42 },
+    { t: 2.35, sample: "camera_shutter", pitch: 1.00, gain: 0.74, pan: 0.45 },
+    { t: 10.85, sample: "swish", pitch: 1.02, gain: 0.54, pan: -0.20 },
+    { t: 15.45, sample: "ui_click", pitch: 0.96, gain: 0.72, pan: -0.45 },
+    { t: 17.45, sample: "bubble_pop", pitch: 1.02, gain: 0.64, pan: -0.28 },
+    { t: 19.55, sample: "bubble_pop", pitch: 1.12, gain: 0.66, pan: -0.15 },
+    { t: 22.80, sample: "swish", pitch: 1.14, gain: 0.58, pan: 0.05 },
+    { t: 24.15, sample: "cash_chime", pitch: 1.02, gain: 0.80, pan: 0.12 },
+    { t: 24.45, sample: "bell_ding", pitch: 1.06, gain: 0.58, pan: 0.18 },
+    { t: 27.65, sample: "pop_clean", pitch: 1.08, gain: 0.62, pan: 0.42 },
+    { t: 33.48, sample: "suspense_sting", pitch: 0.98, gain: 0.78, pan: 0.00 },
+    { t: 33.62, sample: "glass_crack", pitch: 1.04, gain: 0.64, pan: 0.18, dur: 0.95 },
+    { t: 35.60, sample: "heavy_lever", pitch: 0.94, gain: 0.54, pan: 0.15, dur: 0.80 },
+    { t: 36.45, sample: "glass_crack", pitch: 0.96, gain: 0.68, pan: 0.22, dur: 0.75 },
+    { t: 39.70, sample: "glass_crack", pitch: 0.88, gain: 0.74, pan: 0.28, dur: 0.85 },
+    { t: 43.40, sample: "keyboard", pitch: 1.04, gain: 0.60, pan: 0.15, dur: 1.15 },
+    { t: 44.80, sample: "tension_riser", pitch: 1.02, gain: 0.56, pan: 0.20, dur: 2.30 },
+    { t: 47.45, sample: "anvil_drop", pitch: 0.96, gain: 0.86, pan: 0.22 },
+    { t: 47.62, sample: "cinema_boom", pitch: 0.94, gain: 0.74, pan: 0.10 },
+
+    // Scene 2 (51.25 -> 62.45s): Obsidian NYSE 12fps B-Roll + Molten -42.9% & -$2.5T
+    { t: 51.05, sample: "whoosh_deep", pitch: 0.98, gain: 0.76, pan: 0.00 },
+    { t: 51.30, sample: "cinema_boom", pitch: 0.90, gain: 0.84, pan: 0.00 },
+    { t: 51.75, sample: "ui_click", pitch: 1.02, gain: 0.70, pan: -0.30 },
+    { t: 52.35, sample: "ui_click", pitch: 0.94, gain: 0.70, pan: 0.00 },
+    { t: 52.95, sample: "ui_click", pitch: 0.88, gain: 0.70, pan: 0.30 },
+    { t: 53.35, sample: "tension_riser", pitch: 1.00, gain: 0.62, pan: 0.00, dur: 2.35 },
+    { t: 55.70, sample: "cinema_boom", pitch: 0.88, gain: 0.88, pan: 0.00 },
+    { t: 57.55, sample: "money_counter", pitch: 0.94, gain: 0.56, pan: 0.00, dur: 1.85 },
+
+    // Scene 3 (62.45 -> 93.20s): 3 Falling Dominoes Avalanche + Real SEC NT 10-Q Part III
+    { t: 62.25, sample: "whoosh_deep", pitch: 1.02, gain: 0.72, pan: 0.00 },
+    { t: 63.10, sample: "paper_rustle", pitch: 1.00, gain: 0.72, pan: 0.45, dur: 1.05 },
+    { t: 64.40, sample: "pop_clean", pitch: 0.96, gain: 0.64, pan: -0.35 },
+    { t: 65.10, sample: "pop_clean", pitch: 1.04, gain: 0.64, pan: -0.08 },
+    { t: 65.80, sample: "pop_clean", pitch: 1.12, gain: 0.64, pan: 0.18 },
+    { t: 67.45, sample: "swish", pitch: 1.02, gain: 0.62, pan: -0.40 },
+    { t: 68.45, sample: "wood_knock", pitch: 0.92, gain: 0.84, pan: -0.40, dur: 0.36 },
+    { t: 68.60, sample: "heavy_lever", pitch: 0.96, gain: 0.62, pan: -0.35, dur: 1.10 },
+    { t: 75.55, sample: "swish", pitch: 0.98, gain: 0.62, pan: -0.10 },
+    { t: 76.50, sample: "wood_knock", pitch: 0.86, gain: 0.86, pan: -0.10, dur: 0.36 },
+    { t: 76.62, sample: "glass_crack", pitch: 1.00, gain: 0.66, pan: 0.08, dur: 0.95 },
+    { t: 77.35, sample: "paper_swipe", pitch: 1.06, gain: 0.62, pan: 0.45, dur: 0.65 },
+    { t: 79.95, sample: "swish", pitch: 1.08, gain: 0.58, pan: 0.45 },
+    { t: 85.45, sample: "ui_click", pitch: 1.08, gain: 0.82, pan: 0.45 },
+    { t: 85.62, sample: "bell_ding", pitch: 0.96, gain: 0.56, pan: 0.45 },
+    { t: 91.20, sample: "swish", pitch: 0.92, gain: 0.66, pan: 0.15 },
+    { t: 91.95, sample: "wood_knock", pitch: 0.80, gain: 0.88, pan: 0.18, dur: 0.38 },
+    { t: 92.05, sample: "anvil_drop", pitch: 0.92, gain: 0.80, pan: 0.18 },
+
+    // Scene 4 (93.20 -> 107.125s): Order-Book Margin Cascade + Split-Flap $243 -> $138 + NYSE Photo + Stamp
+    { t: 93.05, sample: "whoosh_deep", pitch: 0.98, gain: 0.74, pan: 0.00 },
+    { t: 93.55, sample: "camera_snap", pitch: 1.00, gain: 0.72, pan: 0.42, dur: 0.85 },
+    { t: 94.20, sample: "wood_knock", pitch: 0.96, gain: 0.80, pan: -0.35, dur: 0.30 },
+    { t: 94.55, sample: "money_counter", pitch: 0.96, gain: 0.54, pan: -0.20, dur: 1.75 },
+    { t: 95.30, sample: "ui_click", pitch: 0.94, gain: 0.76, pan: -0.05 },
+    { t: 96.40, sample: "heavy_lever", pitch: 0.92, gain: 0.62, pan: -0.35, dur: 0.85 },
+    { t: 96.55, sample: "glass_crack", pitch: 0.94, gain: 0.60, pan: -0.10, dur: 0.70 },
+    { t: 97.65, sample: "ui_click", pitch: 0.86, gain: 0.76, pan: -0.05 },
+    { t: 98.60, sample: "anvil_drop", pitch: 0.98, gain: 0.84, pan: -0.35 },
+    { t: 99.65, sample: "ui_click", pitch: 0.80, gain: 0.80, pan: -0.05 },
+    { t: 101.85, sample: "suspense_sting", pitch: 0.96, gain: 0.74, pan: 0.25 },
+    { t: 102.25, sample: "cinema_boom", pitch: 0.88, gain: 0.90, pan: 0.20 }
+  ];
+
+  /* =========================================================================
+     GLOBAL CRIMSON SLASH WIPE OVERLAY
+     ========================================================================= */
+  const SLASH_MARKS = [51.05, 62.25, 93.05];
+  const slashWipe = createCrimsonSlashWipe(document.getElementById("slash-svg"), { accent: "#b91c1c" });
+
+  /* =========================================================================
+     PRELOAD REAL 12FPS NYSE VIDEO B-ROLL (96 FRAMES)
+     ========================================================================= */
+  const brollNyse = createBrollPlayer(document.getElementById("s2-broll-cv"), {
+    dir: "assets/frames/nyse_broll", count: 96, fps: 12
+  });
+
+  /* =========================================================================
+     SCENE 1 (0.00 -> 51.25s): NVDA 2026 -42.9% Price Collapse Chart
+     ========================================================================= */
+  const s1BgSvg = document.getElementById("s1-bg-svg");
+  createEditorialBackdrop(s1BgSvg, "05 · ANATOMY OF THE -42% COLLAPSE", "NVDA 2026 MONTHLY PRICE PATH · PEAK TO TROUGH");
+
+  const s1Svg = document.getElementById("s1-svg");
+  const s1ShakeWrap = el("g", {}, s1Svg);
+
+  const NVDA_2026 = [
+    ["Jan", 194.04], ["Feb", 197.17], ["Mar", 188.45], ["Apr", 216.34],
+    ["May", 236.00], ["Jun", 231.75], ["Jul", 214.15], ["Aug", 230.21],
+    ["Sep", 234.50], ["Oct 6", 243.37], ["Nov", 209.98], ["Dec 1", 159.98],
+    ["Dec 9", 138.81]
+  ];
+
+  // Drawdown vertical shaded crash zone (behind chart line, Oct 6 -> Dec 9)
+  const s1CrashZone = el("g", { opacity: 0 }, s1ShakeWrap);
+  el("rect", {
+    x: 1009, y: 235, width: 284, height: 615,
+    fill: "rgba(220, 38, 38, 0.085)"
+  }, s1CrashZone);
+  el("line", {
+    x1: 1009, y1: 235, x2: 1009, y2: 850,
+    stroke: "#b91c1c", "stroke-width": 2.4, "stroke-dasharray": "8 6"
+  }, s1CrashZone);
+  txt("60-DAY CRASH ZONE", {
+    x: 1151, y: 834, "text-anchor": "middle", "font-size": 15, "font-weight": 800,
+    fill: "#b91c1c", "letter-spacing": 1.3, class: "mono", "data-qc": "1"
+  }, s1CrashZone);
+
+  const nvdaChart = createCrimsonFredChart(s1ShakeWrap, {
+    x: 158, y: 235, w: 1135, h: 615,
+    title: "NVIDIA (NVDA) · 2026 Peak-to-Trough Collapse",
+    subtitle: "Monthly Price Trajectory & Key Breakpoints · Jan – Dec 9, 2026 (USD)",
+    source: "SOURCE: NASDAQ HISTORICAL TAPE / SEC EDGAR FORM NT 10-Q (DEC 4, 2026)",
+    data: NVDA_2026,
+    color: "#b91c1c",
+    fillTop: "rgba(185, 28, 28, 0.24)",
+    yMin: 110, yMax: 265,
+    yTicks: [120, 160, 200, 240],
+    yFmt: (v) => "$" + v,
+    xLabels: [
+      { idxFrac: 0 / 12, text: "Jan" },
+      { idxFrac: 2 / 12, text: "Mar" },
+      { idxFrac: 4 / 12, text: "May" },
+      { idxFrac: 6 / 12, text: "Jul" },
+      { idxFrac: 8 / 12, text: "Sep" },
+      { idxFrac: 9 / 12, text: "Oct 6" },
+      { idxFrac: 10 / 12, text: "Nov" },
+      { idxFrac: 11 / 12, text: "Dec 1" },
+      { idxFrac: 12 / 12, text: "Dec 9" }
+    ],
+    refLines: [
+      { val: 243.37, label: "RECORD PEAK · $243.37", color: "#15803d", dash: "10 8", labelLeft: true, labelBelow: false },
+      { val: 210.00, label: "NOV SUPPORT CRACK ($210)", color: "#b91c1c", dash: "8 7", labelLeft: true, labelBelow: true },
+      { val: 138.81, label: "DEC 9 TROUGH · $138.81", color: "#b91c1c", dash: "10 8", labelLeft: true, labelBelow: false }
+    ],
+    idPrefix: "nvda26"
+  });
+
+  // Helper to build crisp chart callout badges
+  function makeCalloutBadge(parent, { cx, cy, w, h, bg, stroke, titleTxt, subTxt, titleCol = "#ffffff", subCol = "#fecaca", ptrX = null, ptrY = null }) {
+    const wrap = el("g", { opacity: 0 }, parent);
+    if (ptrX !== null && ptrY !== null) {
+      el("line", {
+        x1: cx, y1: cy, x2: ptrX, y2: ptrY,
+        stroke: stroke || bg, "stroke-width": 2.6, "stroke-dasharray": "5 4"
+      }, wrap);
+      el("circle", { cx: ptrX, cy: ptrY, r: 7, fill: bg, stroke: "#ffffff", "stroke-width": 2.5 }, wrap);
+    }
+    const card = el("g", { transform: `translate(${cx}, ${cy}) scale(0)` }, wrap);
+    el("rect", {
+      x: -w / 2, y: -h / 2, width: w, height: h, rx: 8,
+      fill: bg, stroke: stroke || "#111215", "stroke-width": 2.5,
+      filter: "drop-shadow(0 10px 18px rgba(15,23,42,0.18))"
+    }, card);
+    if (subTxt) {
+      txt(titleTxt, {
+        x: 0, y: -4, "text-anchor": "middle", "font-size": 19, "font-weight": 900,
+        fill: titleCol, "letter-spacing": 0.8, class: "ui", "data-qc": "1"
+      }, card);
+      txt(subTxt, {
+        x: 0, y: 18, "text-anchor": "middle", "font-size": 14, "font-weight": 700,
+        fill: subCol, "letter-spacing": 0.9, class: "mono", "data-qc": "1"
+      }, card);
+    } else {
+      txt(titleTxt, {
+        x: 0, y: 7, "text-anchor": "middle", "font-size": 19, "font-weight": 900,
+        fill: titleCol, "letter-spacing": 0.8, class: "ui", "data-qc": "1"
+      }, card);
+    }
+    return { wrap, card, cx, cy };
+  }
+
+  // Exact chart point coordinates from nvdaChart.pts:
+  // pts[0] Jan $194.04, pts[3] Apr $216.34, pts[4] May $236, pts[9] Oct 6 $243.37,
+  // pts[10] Nov $209.98, pts[11] Dec 1 $159.98, pts[12] Dec 9 $138.81
+  const ptJan = nvdaChart.pts[0];
+  const ptApr = nvdaChart.pts[3];
+  const ptMay = nvdaChart.pts[4];
+  const ptPeak = nvdaChart.pts[9];
+  const ptNov = nvdaChart.pts[10];
+  const ptDec1 = nvdaChart.pts[11];
+  const ptDec9 = nvdaChart.pts[12];
+
+  // Early ascent micro-pills (non-overlapping with ref lines and badges)
+  const badgeJan = makeCalloutBadge(nvdaChart.cam, {
+    cx: 245, cy: 586, w: 164, h: 38, bg: "#111215", stroke: "#111215",
+    titleTxt: "JAN · $194.04", titleCol: "#ffffff", ptrX: ptJan[0], ptrY: ptJan[1]
+  });
+  const badgeApr = makeCalloutBadge(nvdaChart.cam, {
+    cx: 382, cy: 356, w: 158, h: 38, bg: "#1e293b", stroke: "#111215",
+    titleTxt: "APR · $216.34", titleCol: "#ffffff", ptrX: ptApr[0], ptrY: ptApr[1]
+  });
+  const badgeMay = makeCalloutBadge(nvdaChart.cam, {
+    cx: 604, cy: 294, w: 164, h: 38, bg: "#15803d", stroke: "#14532d",
+    titleTxt: "MAY · $236.00", titleCol: "#ffffff", ptrX: ptMay[0], ptrY: ptMay[1]
+  });
+
+  // Hero Peak Badge: OCT 6 PEAK · $243.37 (~$6T)
+  const badgePeak = makeCalloutBadge(nvdaChart.cam, {
+    cx: 1009, cy: 246, w: 344, h: 58, bg: "#15803d", stroke: "#0f1013",
+    titleTxt: "OCT 6 PEAK · $243.37", subTxt: "~$6.0 TRILLION MARKET CAP",
+    titleCol: "#ffffff", subCol: "#dcfce7", ptrX: ptPeak[0], ptrY: ptPeak[1]
+  });
+
+  // Breakdown Badge 1: NOV CRACK · $210
+  const badge210 = makeCalloutBadge(nvdaChart.cam, {
+    cx: 1190, cy: 382, w: 204, h: 46, bg: "#b91c1c", stroke: "#111215",
+    titleTxt: "NOV · $209.98", titleCol: "#ffffff", ptrX: ptNov[0], ptrY: ptNov[1]
+  });
+
+  // Breakdown Badge 2: DEC 1 · $160
+  const badge160 = makeCalloutBadge(nvdaChart.cam, {
+    cx: 1020, cy: 616, w: 206, h: 46, bg: "#b91c1c", stroke: "#111215",
+    titleTxt: "DEC 1 · $159.98", titleCol: "#ffffff", ptrX: ptDec1[0], ptrY: ptDec1[1]
+  });
+
+  // Trough Badge: DEC 9 · $138.81 (-42.9%)
+  const badgeTrough = makeCalloutBadge(nvdaChart.cam, {
+    cx: 1020, cy: 760, w: 332, h: 62, bg: "#0f1013", stroke: "#dc2626",
+    titleTxt: "DEC 9 · $138.81 (-42.9%)", subTxt: "POST FORM NT 10-Q SHOCK",
+    titleCol: "#ffffff", subCol: "#fca5a5", ptrX: ptDec9[0], ptrY: ptDec9[1]
+  });
+
+  // Scene 1 Right Panel (x: 1384..1832): Animated GPU Chip Character Card + Live Readout
+  const s1Panel = el("g", {}, s1ShakeWrap);
+  el("rect", {
+    x: 1384, y: 120, width: 448, height: 422, rx: 12,
+    fill: "#f8fafc", stroke: "#cbd5e1", "stroke-width": 2.2,
+    filter: "drop-shadow(0 12px 24px rgba(15,23,42,0.08))"
+  }, s1Panel);
+  const s1PanelTopBar = el("rect", { x: 1384, y: 120, width: 448, height: 10, rx: 4, fill: "#15803d" }, s1Panel);
+  const s1PanelMood = txt("AI CHIP SENTIMENT · PEAK EUPHORIA", {
+    x: 1608, y: 160, "text-anchor": "middle", "font-size": 15, "font-weight": 800,
+    fill: "#15803d", "letter-spacing": 1.3, class: "mono"
+  }, s1Panel);
+
+  // GPU Chip Character (WP.buildGpuChipCharacter — zero peach heads!)
+  const s1GpuWrap = el("g", { transform: "translate(1608, 308)" }, s1Panel);
+  const s1Gpu = buildGpuChipCharacter(0, 0, 0.84, "NVDA GPU");
+  s1GpuWrap.appendChild(s1Gpu.g);
+
+  // Extra shock sweat drop on left cheek & red panic aura ring
+  const s1PanicAura = el("circle", {
+    cx: 0, cy: 0, r: 122, fill: "none", stroke: "#dc2626",
+    "stroke-width": 5, "stroke-dasharray": "12 10", opacity: 0
+  }, s1GpuWrap);
+  const s1Sweat2 = el("path", {
+    d: "M -98 -58 C -108 -34, -84 -28, -88 -46 Z",
+    fill: "#60a5fa", stroke: "#111215", "stroke-width": 3.5, opacity: 0
+  }, s1GpuWrap);
+
+  // Live Ticker Readout Strip at bottom of GPU card (dynamic text NOT data-qc so readcheck never flags rapid ticks)
+  el("rect", { x: 1408, y: 452, width: 400, height: 68, rx: 8, fill: "#111215" }, s1Panel);
+  txt("NVDA TAPE", {
+    x: 1428, y: 478, "font-size": 12, "font-weight": 800, fill: "#94a3b8", "letter-spacing": 1.3, class: "mono"
+  }, s1Panel);
+  const s1LivePrice = txt("$194.04", {
+    x: 1428, y: 508, "font-size": 28, "font-weight": 900, fill: "#ffffff", class: "mono"
+  }, s1Panel);
+  const s1LivePctLbl = txt("YTD VS JAN", {
+    x: 1788, y: 478, "text-anchor": "end", "font-size": 12, "font-weight": 800, fill: "#94a3b8", "letter-spacing": 1.3, class: "mono"
+  }, s1Panel);
+  const s1LivePct = txt("ASCENT", {
+    x: 1788, y: 508, "text-anchor": "end", "font-size": 26, "font-weight": 900, fill: "#4ade80", class: "mono"
+  }, s1Panel);
+
+  // Bottom editorial note below NASA wafer card (y: 896..962, strictly inside 1384..1832)
+  el("rect", { x: 1384, y: 892, width: 448, height: 76, rx: 8, fill: "#fef2f2", stroke: "#fecaca", "stroke-width": 1.8 }, s1Panel);
+  el("rect", { x: 1384, y: 892, width: 8, height: 76, rx: 3, fill: "#b91c1c" }, s1Panel);
+  txt("THE PARADOX OF DEC 2026", {
+    x: 1408, y: 920, "font-size": 14, "font-weight": 900, fill: "#b91c1c", "letter-spacing": 1.2, class: "mono", "data-qc": "1"
+  }, s1Panel);
+  txt("Silicon ran hot — macro & ICFR cracked price.", {
+    x: 1408, y: 949, "font-size": 18, "font-weight": 700, fill: "#1e293b", class: "ui", "data-qc": "1"
+  }, s1Panel);
+
+  const s1WaferCard = document.getElementById("s1-wafer-card");
+  const s1WaferImg = document.getElementById("s1-wafer-img");
+  const s1WaferDot = document.getElementById("s1-wafer-dot");
+  const s1WaferLbl = document.getElementById("s1-wafer-lbl");
+
+  function sampleNvdaPrice(u) {
+    const fIdx = clamp(u) * (NVDA_2026.length - 1);
+    const i0 = Math.min(NVDA_2026.length - 2, Math.floor(fIdx));
+    const fr = fIdx - i0;
+    return lerp(NVDA_2026[i0][1], NVDA_2026[i0 + 1][1], fr);
+  }
+
+  function updateS1(t) {
+    // Micro camera shake on "floor vanished" (33.55s) and trough slam (47.45s)
+    const [sh1x, sh1y] = shakeXY(t, 33.55, 11, 7);
+    const [sh2x, sh2y] = shakeXY(t, 47.45, 13, 9);
+    s1ShakeWrap.setAttribute("transform", `translate(${(sh1x + sh2x).toFixed(1)}, ${(sh1y + sh2y).toFixed(1)})`);
+
+    // Speech-synced chart progress u in [0..1] across 13 monthly data points (indices 0..12)
+    let u = 0;
+    if (t < 15.2) {
+      u = lerp(0.015, 0.09, eo(seg(t, 0.3, 14.5)));
+    } else if (t < 17.6) {
+      u = lerp(0.09, 3 / 12, eo(seg(t, 15.2, 17.5)));      // Jan -> Apr ($216.34)
+    } else if (t < 20.0) {
+      u = lerp(3 / 12, 4 / 12, eo(seg(t, 17.6, 19.7)));    // Apr -> May ($236.00)
+    } else if (t < 24.4) {
+      u = lerp(4 / 12, 9 / 12, eio(seg(t, 20.0, 24.2)));   // May -> Oct 6 Peak ($243.37)
+    } else if (t < 33.55) {
+      u = 9 / 12;                                          // Hold on Oct 6 Peak (~$6T)
+    } else if (t < 37.8) {
+      u = lerp(9 / 12, 10 / 12, eo(seg(t, 35.15, 37.3)));  // Oct 6 -> Nov ($209.98)
+    } else if (t < 41.2) {
+      u = lerp(10 / 12, 11 / 12, eo(seg(t, 38.0, 40.6)));  // Nov -> Dec 1 ($159.98)
+    } else {
+      u = lerp(11 / 12, 1.0, eo(seg(t, 42.5, 47.5)));      // Dec 1 -> Dec 9 ($138.81)
+    }
+
+    const zoom = 1.0 + 0.025 * eo(seg(t, 18.0, 32.0)) - 0.025 * eo(seg(t, 33.6, 36.5));
+    nvdaChart.update(u, t, {
+      zoom,
+      refProgs: [
+        eo(seg(t, 23.6, 25.0)),   // $243.37 peak line
+        eo(seg(t, 35.6, 37.0)),   // $210 crack line
+        eo(seg(t, 46.8, 48.2))    // $138.81 trough line
+      ]
+    });
+
+    // Crash zone shading appears once floor vanishes (33.55s)
+    s1CrashZone.setAttribute("opacity", eo(seg(t, 33.55, 35.4)).toFixed(3));
+
+    // Pop badges cleanly synced to narration
+    const setBadge = (b, t0) => {
+      const sp = springPop(t, t0, 0.36);
+      b.wrap.setAttribute("opacity", sp > 0.02 ? "1" : "0");
+      b.card.setAttribute("transform", `translate(${b.cx}, ${b.cy}) scale(${sp.toFixed(3)})`);
+    };
+    setBadge(badgeJan, 15.40);
+    setBadge(badgeApr, 17.45);
+    setBadge(badgeMay, 19.55);
+    setBadge(badgePeak, 24.15);
+    setBadge(badge210, 36.45);
+    setBadge(badge160, 39.70);
+    setBadge(badgeTrough, 47.45);
+
+    // GPU Chip character animation: Confident (0..33.55s) -> Wide-Eyed Sweating Shock (33.55..51.25s)
+    const isShock = t >= 33.55;
+    if (!isShock) {
+      const bob = Math.sin(t * 4.2) * 5.5;
+      const tilt = Math.sin(step8(t) * 2.4) * 2.2;
+      s1GpuWrap.setAttribute("transform", `translate(1608, ${(308 + bob).toFixed(1)}) rotate(${tilt.toFixed(2)})`);
+      s1Gpu.pupL.setAttribute("cx", (-25 + Math.sin(t * 1.4) * 3.5).toFixed(1));
+      s1Gpu.pupL.setAttribute("cy", "2");
+      s1Gpu.pupR.setAttribute("cx", (31 + Math.sin(t * 1.4) * 3.5).toFixed(1));
+      s1Gpu.pupR.setAttribute("cy", "2");
+      s1Gpu.brows.setAttribute("d", "M -50 -24 Q -28 -34 -10 -22 M 10 -22 Q 28 -34 50 -24");
+      s1Gpu.mouth.setAttribute("d", "M -28 42 Q 0 68 28 42");
+      s1Gpu.sweat.setAttribute("opacity", "0");
+      s1Sweat2.setAttribute("opacity", "0");
+      s1PanicAura.setAttribute("opacity", "0");
+      s1PanelTopBar.setAttribute("fill", "#15803d");
+      s1PanelMood.textContent = "AI CHIP SENTIMENT · PEAK EUPHORIA";
+      s1PanelMood.setAttribute("fill", "#15803d");
+    } else {
+      const dt = t - 33.55;
+      const jitterX = Math.sin(t * 44) * (dt < 1.2 ? 5.5 : 2.2);
+      const jitterY = Math.cos(t * 37) * (dt < 1.2 ? 4.0 : 1.8);
+      const tilt = Math.sin(t * 19) * 3.2;
+      s1GpuWrap.setAttribute("transform", `translate(${(1608 + jitterX).toFixed(1)}, ${(308 + jitterY).toFixed(1)}) rotate(${tilt.toFixed(2)})`);
+      // Wide-eyed look down-left toward the crashing chart
+      s1Gpu.pupL.setAttribute("cx", "-33");
+      s1Gpu.pupL.setAttribute("cy", "10");
+      s1Gpu.pupR.setAttribute("cx", "23");
+      s1Gpu.pupR.setAttribute("cy", "10");
+      s1Gpu.brows.setAttribute("d", "M -52 -15 L -12 -31 M 12 -31 L 52 -15");
+      s1Gpu.mouth.setAttribute("d", "M -24 54 Q 0 32 24 54");
+      const sw = 0.72 + 0.28 * Math.sin(t * 9.5);
+      s1Gpu.sweat.setAttribute("opacity", sw.toFixed(2));
+      s1Sweat2.setAttribute("opacity", (0.65 + 0.35 * Math.cos(t * 8.2)).toFixed(2));
+      s1PanicAura.setAttribute("opacity", (0.35 + 0.30 * Math.sin(t * 11)).toFixed(2));
+      s1PanicAura.setAttribute("transform", `rotate(${(dt * 32).toFixed(1)})`);
+      s1PanelTopBar.setAttribute("fill", "#b91c1c");
+      s1PanelMood.textContent = "GOVERNANCE + MACRO PANIC";
+      s1PanelMood.setAttribute("fill", "#b91c1c");
+    }
+
+    // Live NVDA ticker readout inside GPU card
+    const px = sampleNvdaPrice(u);
+    s1LivePrice.textContent = "$" + px.toFixed(2);
+    s1LivePctLbl.textContent = isShock ? "VS OCT 6 PEAK" : "YTD VS JAN";
+    if (!isShock) {
+      const gain = ((px - 194.04) / 194.04) * 100;
+      s1LivePct.textContent = (gain >= 0 ? "+" : "") + gain.toFixed(1) + "% YTD";
+      s1LivePct.setAttribute("fill", "#4ade80");
+    } else {
+      const dd = ((px - 243.37) / 243.37) * 100;
+      const ddTrunc = Math.trunc(dd * 10) / 10;
+      s1LivePct.textContent = ddTrunc.toFixed(1) + "%";
+      s1LivePct.setAttribute("fill", "#f87171");
+    }
+
+    // NASA Wafer Photo Card crisp immediate presence & slow Ken Burns zoom
+    const wPop = eo(seg(t, 0.0, 0.65));
+    s1WaferCard.style.opacity = lerp(0.85, 1.0, wPop).toFixed(3);
+    s1WaferCard.style.transform = `translateY(${lerp(8, 0, wPop).toFixed(1)}px)`;
+    const wZoom = lerp(1.00, 1.09, seg(t, 0.0, 51.0));
+    s1WaferImg.style.transform = `scale(${wZoom.toFixed(4)})`;
+    s1WaferDot.style.background = isShock ? "#ef4444" : "#22c55e";
+    s1WaferLbl.textContent = isShock ? "CHIPS SELLING · STOCK CRASHING" : "SILICON DEMAND · BOOMING";
+  }
+
+  /* =========================================================================
+     SCENE 2 (51.25 -> 62.45s): Obsidian NYSE 12fps B-Roll + Molten -42.9%
+     ========================================================================= */
+  const s2Svg = document.getElementById("s2-svg");
+  const s2ShakeWrap = el("g", {}, s2Svg);
+
+  // Subtle top editorial obsidian header bar
+  el("rect", { x: 92, y: 88, width: 10, height: 28, rx: 1, fill: "#dc2626" }, s2ShakeWrap);
+  txt("CHAPTER 05 · PEAK TO TROUGH WIPEOUT", {
+    x: 116, y: 110, "font-size": 21, "font-weight": 800, fill: "#f8fafc",
+    "letter-spacing": 1.8, class: "ui", "data-qc": "1"
+  }, s2ShakeWrap);
+  txt("OCT 6 – DEC 9, 2026", {
+    x: 1828, y: 110, "text-anchor": "end", "font-size": 17, "font-weight": 700,
+    fill: "#94a3b8", "letter-spacing": 1.5, class: "mono", "data-qc": "1"
+  }, s2ShakeWrap);
+  el("line", { x1: 92, y1: 132, x2: 1828, y2: 132, stroke: "rgba(255,255,255,0.18)", "stroke-width": 1.5 }, s2ShakeWrap);
+
+  // Three top telemetry stat pills
+  const s2PillsData = [
+    { cx: 480, label: "OCT 6 RECORD HIGH", val: "$243.37", col: "#4ade80", t0: 51.25 },
+    { cx: 960, label: "DEC 9 CLOSE", val: "$138.81", col: "#f87171", t0: 51.38 },
+    { cx: 1440, label: "COLLAPSE WINDOW", val: "60 DAYS", col: "#facc15", t0: 51.50 }
+  ];
+  const s2Pills = s2PillsData.map((d) => {
+    const g = el("g", { transform: `translate(${d.cx}, 212) scale(0)` }, s2ShakeWrap);
+    el("rect", {
+      x: -185, y: -44, width: 370, height: 88, rx: 10,
+      fill: "rgba(15, 16, 19, 0.84)", stroke: "rgba(255,255,255,0.22)", "stroke-width": 2
+    }, g);
+    txt(d.label, {
+      x: 0, y: -12, "text-anchor": "middle", "font-size": 14, "font-weight": 800,
+      fill: "#94a3b8", "letter-spacing": 1.5, class: "mono", "data-qc": "1"
+    }, g);
+    txt(d.val, {
+      x: 0, y: 26, "text-anchor": "middle", "font-size": 34, "font-weight": 900,
+      fill: d.col, class: "mono", "data-qc": "1"
+    }, g);
+    return { g, cx: d.cx, t0: d.t0 };
+  });
+
+  // Giant Molten Crimson Liquid-Fill Stat: -42.9% (fontSize: 248 fits 100% cleanly inside -560..+560 wave clip!)
+  const liqNvda = createLiquidFillStat(s2ShakeWrap, {
+    cx: 960, cy: 565,
+    label: "-42.9%",
+    sub: "$2.5+ TRILLION PEAK MARKET CAP VAPOURISED IN 60 DAYS",
+    fontSize: 248,
+    fillCol: "#dc2626",
+    idPrefix: "liq-nvda"
+  });
+
+  // Bottom dramatic market-cap wipeout counter bar
+  const s2WipeG = el("g", { transform: "translate(960, 825) scale(0)" }, s2ShakeWrap);
+  el("rect", {
+    x: -440, y: -56, width: 880, height: 112, rx: 12,
+    fill: "rgba(15, 16, 19, 0.90)", stroke: "#dc2626", "stroke-width": 3,
+    filter: "drop-shadow(0 18px 34px rgba(0,0,0,0.55))"
+  }, s2WipeG);
+  el("rect", { x: -440, y: -56, width: 12, height: 112, rx: 4, fill: "#dc2626" }, s2WipeG);
+  txt("PEAK MARKET VALUE ERASED", {
+    x: -395, y: -12, "font-size": 16, "font-weight": 800, fill: "#fca5a5",
+    "letter-spacing": 1.6, class: "mono", "data-qc": "1"
+  }, s2WipeG);
+  txt("FROM ~$6.0T TO ~$3.4T IN TWO MONTHS", {
+    x: -395, y: 24, "font-size": 21, "font-weight": 700, fill: "#e2e8f0",
+    class: "ui", "data-qc": "1"
+  }, s2WipeG);
+  const s2TrilVal = txt("-$2.5T+", {
+    x: 405, y: 18, "text-anchor": "end", "font-size": 62, "font-weight": 900,
+    fill: "#ef4444", class: "mono"
+  }, s2WipeG);
+
+  function updateS2(t) {
+    const lt = Math.max(0, t - 51.25);
+    const [shx, shy] = shakeXY(t, 55.70, 12, 8);
+    s2ShakeWrap.setAttribute("transform", `translate(${shx.toFixed(1)}, ${shy.toFixed(1)})`);
+
+    // Real 12fps moving NYSE B-roll with cinematic push-in
+    brollNyse.draw(lt, {
+      zoom: lerp(1.02, 1.11, seg(lt, 0, 11.2)),
+      panX: lerp(-12, 14, seg(lt, 0, 11.2)),
+      panY: -4,
+      overlay: "rgba(15, 16, 19, 0.72)",
+      desat: 0.84,
+      contrast: 1.18,
+      bright: 0.82,
+      vignette: true
+    });
+
+    // Telemetry pills pop in cleanly
+    for (const p of s2Pills) {
+      const sp = springPop(t, p.t0, 0.34);
+      p.g.setAttribute("transform", `translate(${p.cx}, 212) scale(${sp.toFixed(3)})`);
+    }
+
+    // Molten crimson fill climbs cleanly across 51.25 -> 55.85s (vivid crimson wave right at 51.62s!)
+    const fillFrac = lerp(0.32, 1.0, eio(seg(t, 51.25, 55.85)));
+    liqNvda.update(fillFrac, t);
+
+    // Bottom -$2.5T+ wipeout bar slams in as narrator hits "two and a half trillion dollars"
+    const wSp = springPop(t, 56.80, 0.36);
+    s2WipeG.setAttribute("transform", `translate(960, 825) scale(${wSp.toFixed(3)})`);
+    const tril = lerp(0.0, 2.55, eo(seg(t, 56.90, 58.35)));
+    s2TrilVal.textContent = tril >= 2.50 ? "-$2.5T+" : ("-$" + tril.toFixed(1) + "T");
+  }
+
+  /* =========================================================================
+     SCENE 3 (62.45 -> 93.20s): 3 Falling Dominoes + Real SEC NT 10-Q Plate
+     ========================================================================= */
+  const s3BgSvg = document.getElementById("s3-bg-svg");
+  createEditorialBackdrop(s3BgSvg, "05 · THREE DOMINOES OF THE CRASH", "MACRO + GOVERNANCE + LEVERAGE");
+
+  const s3Svg = document.getElementById("s3-svg");
+  const s3ShakeWrap = el("g", {}, s3Svg);
+
+  // Left-aligned header clearing top-right SEC document viewport (x: 1296..1836)
+  txt("How a Pullback Became an Avalanche", {
+    x: 96, y: 152, "font-size": 44, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1"
+  }, s3ShakeWrap);
+  txt("Three sequential triggers forced mechanical institutional & retail selling.", {
+    x: 96, y: 194, "font-size": 22, "font-weight": 500, fill: "#64748b", class: "editorial", "font-style": "italic", "data-qc": "1"
+  }, s3ShakeWrap);
+
+  // Three Trigger Cards positioned cleanly ABOVE dominoes (y: 238..424, dominoes sit y: 518..748)
+  // All 3 fit within x: 96..1234 -> 62px clean gutter from right SEC doc (x: 1296)!
+  const s3CardSpecs = [
+    {
+      x: 96, y: 236, w: 356, h: 176, domX: 288, t0: 67.35,
+      num: "DOMINO 01 · MACRO", title: "Fed Pivot -> 4.25%",
+      line1: "Higher risk-free floor shrinks",
+      line2: "every mega-cap AI multiple.",
+      accent: "#b91c1c"
+    },
+    {
+      x: 478, y: 236, w: 356, h: 176, domX: 593, t0: 75.45,
+      num: "DOMINO 02 · GOVERNANCE", title: "ICFR Material Weakness",
+      line1: "Pension charters bar holding full",
+      line2: "size when controls can't be relied on.",
+      accent: "#b91c1c"
+    },
+    {
+      x: 860, y: 236, w: 356, h: 176, domX: 898, t0: 91.10,
+      num: "DOMINO 03 · LEVERAGE", title: "2x NVDA ETF Margin",
+      line1: "Leveraged ETFs & margin calls",
+      line2: "trigger automatic forced dumps.",
+      accent: "#0f1013"
+    }
+  ];
+
+  const s3DomHits = [68.45, 76.50, 91.95];
+  const s3Cards = s3CardSpecs.map((c, idx) => {
+    const wrap = el("g", { opacity: 0 }, s3ShakeWrap);
+    // Dashed connector line from card bottom straight down to domino head (fades cleanly as domino falls!)
+    const connG = el("g", {}, wrap);
+    el("line", {
+      x1: c.domX, y1: c.y + c.h + 4, x2: c.domX, y2: 506,
+      stroke: c.accent, "stroke-width": 2.4, "stroke-dasharray": "6 5", opacity: 0.65
+    }, connG);
+    el("circle", { cx: c.domX, cy: 506, r: 5, fill: c.accent }, connG);
+
+    const card = el("g", { transform: `translate(${c.x + c.w / 2}, ${c.y + c.h / 2}) scale(0)` }, wrap);
+    el("rect", {
+      x: -c.w / 2, y: -c.h / 2, width: c.w, height: c.h, rx: 10,
+      fill: "#ffffff", stroke: "#cbd5e1", "stroke-width": 2.2,
+      filter: "drop-shadow(0 12px 24px rgba(15,23,42,0.10))"
+    }, card);
+    el("rect", { x: -c.w / 2, y: -c.h / 2, width: c.w, height: 8, rx: 3, fill: c.accent }, card);
+    txt(c.num, {
+      x: -c.w / 2 + 18, y: -c.h / 2 + 38, "font-size": 14, "font-weight": 900,
+      fill: c.accent, "letter-spacing": 1.3, class: "mono", "data-qc": "1"
+    }, card);
+    txt(c.title, {
+      x: -c.w / 2 + 18, y: -c.h / 2 + 76, "font-size": 24, "font-weight": 900,
+      fill: "#111215", class: "ui", "data-qc": "1"
+    }, card);
+    txt(c.line1, {
+      x: -c.w / 2 + 18, y: -c.h / 2 + 114, "font-size": 17, "font-weight": 600,
+      fill: "#475569", class: "ui", "data-qc": "1"
+    }, card);
+    txt(c.line2, {
+      x: -c.w / 2 + 18, y: -c.h / 2 + 140, "font-size": 17, "font-weight": 600,
+      fill: "#475569", class: "ui", "data-qc": "1"
+    }, card);
+    return { wrap, connG, card, cx: c.x + c.w / 2, cy: c.y + c.h / 2, t0: c.t0, tHit: s3DomHits[idx] };
+  });
+
+  // 3 Falling Dominoes anchored cleanly left/center (ZERO overlap with right SEC doc plate!)
+  const dominoes = createFallingDominoes(s3ShakeWrap, [
+    { label: "FED HIKE -> 4.25%", sub: "Multiple Compression", tHit: 68.45 },
+    { label: "NT 10-Q ICFR CRACK", sub: "Pension Risk Limits", tHit: 76.50 },
+    { label: "2x NVDA ETF MARGIN", sub: "Forced Liquidation", tHit: 91.95 }
+  ], { startX: 335, gap: 305, baseY: 748 });
+
+  // Right-side SEC Evidence Caption Card right below .doc-viewport (x: 1296..1836, y: 604..726)
+  const s3ReceiptCard = el("g", { opacity: 0 }, s3ShakeWrap);
+  el("rect", {
+    x: 1296, y: 604, width: 540, height: 122, rx: 10,
+    fill: "#111215", stroke: "#b91c1c", "stroke-width": 2.8,
+    filter: "drop-shadow(0 12px 24px rgba(15,23,42,0.16))"
+  }, s3ReceiptCard);
+  el("rect", { x: 1296, y: 604, width: 10, height: 122, rx: 3, fill: "#dc2626" }, s3ReceiptCard);
+  txt("PRIMARY EVIDENCE · SEC FORM NT 10-Q", {
+    x: 1324, y: 638, "font-size": 14, "font-weight": 900, fill: "#f5e042",
+    "letter-spacing": 1.3, class: "mono", "data-qc": "1"
+  }, s3ReceiptCard);
+  txt("ICFR Material Weaknesses Disclosed", {
+    x: 1324, y: 672, "font-size": 22, "font-weight": 900, fill: "#ffffff",
+    class: "ui", "data-qc": "1"
+  }, s3ReceiptCard);
+  txt("Prior FY26 ICFR opinion: 'should no longer be relied upon'", {
+    x: 1324, y: 704, "font-size": 16, "font-weight": 600, fill: "#fca5a5",
+    class: "ui", "data-qc": "1"
+  }, s3ReceiptCard);
+
+  // Bottom Avalanche Severity Meter Rail (x: 96..1836, y: 890..968)
+  const s3Rail = el("g", {}, s3ShakeWrap);
+  el("rect", { x: 96, y: 892, width: 1740, height: 74, rx: 10, fill: "#f8fafc", stroke: "#cbd5e1", "stroke-width": 2 }, s3Rail);
+  txt("SELLING PRESSURE ESCALATION", {
+    x: 124, y: 924, "font-size": 14, "font-weight": 900, fill: "#64748b", "letter-spacing": 1.4, class: "mono", "data-qc": "1"
+  }, s3Rail);
+  el("rect", { x: 124, y: 938, width: 1684, height: 14, rx: 7, fill: "#e2e8f0" }, s3Rail);
+  const s3BarFill = el("rect", { x: 124, y: 938, width: 120, height: 14, rx: 7, fill: "#b91c1c" }, s3Rail);
+  const s3StageLbl = txt("STAGE 0 · NORMAL PULLBACK", {
+    x: 1808, y: 924, "text-anchor": "end", "font-size": 16, "font-weight": 900, fill: "#b91c1c", "letter-spacing": 1.2, class: "mono"
+  }, s3Rail);
+
+  const s3Doc = document.getElementById("s3-doc");
+  const s3DocInner = document.getElementById("s3-doc-inner");
+  const s3HlMw = document.getElementById("s3-hl-mw");
+  const s3HlTone = document.getElementById("s3-hl-tone");
+  const s3HlRely = document.getElementById("s3-hl-rely");
+
+  function updateS3(t) {
+    // Tactile shake on each domino slam
+    const [d1x, d1y] = shakeXY(t, 68.82, 7, 5);
+    const [d2x, d2y] = shakeXY(t, 76.88, 9, 6);
+    const [d3x, d3y] = shakeXY(t, 92.30, 12, 8);
+    s3ShakeWrap.setAttribute("transform", `translate(${(d1x + d2x + d3x).toFixed(1)}, ${(d1y + d2y + d3y).toFixed(1)})`);
+
+    // Update falling dominoes physics
+    dominoes.update(t);
+
+    // Pop Trigger Cards & cleanly fade dangling vertical connector once its domino tips
+    for (const c of s3Cards) {
+      const sp = springPop(t, c.t0, 0.36);
+      c.wrap.setAttribute("opacity", sp > 0.02 ? "1" : "0");
+      c.card.setAttribute("transform", `translate(${c.cx}, ${c.cy}) scale(${sp.toFixed(3)})`);
+      c.connG.setAttribute("opacity", (1 - eo(seg(t, c.tHit, c.tHit + 0.32))).toFixed(3));
+    }
+
+    // Real SEC NT 10-Q Part III Evidence Plate entry + smooth zero-void scroll
+    const docIn = eo(seg(t, 62.75, 63.75));
+    s3Doc.style.opacity = docIn.toFixed(3);
+    const tiltY = lerp(-8, -1.5, docIn);
+    const liftY = lerp(24, 0, docIn);
+    s3Doc.style.transform = `translateY(${liftY.toFixed(1)}px) rotateY(${tiltY.toFixed(2)}deg)`;
+
+    // Scroll from -10px down to -96.5px (429+96.5=525.5px < 527.1px -> ZERO white void, red border 100% unclipped!)
+    const scrollY = lerp(-10, -96.5, eio(seg(t, 81.8, 85.4)));
+    s3DocInner.style.transform = `translateY(${scrollY.toFixed(1)}px)`;
+
+    // Pixel-locked SEC highlights synced to Domino 2 narration
+    s3HlMw.style.transform = `scaleX(${eo(seg(t, 77.2, 78.3)).toFixed(3)})`;
+    s3HlTone.style.transform = `scaleX(${eo(seg(t, 79.8, 80.9)).toFixed(3)})`;
+    s3HlRely.style.opacity = eo(seg(t, 85.4, 86.2)).toFixed(3);
+
+    s3ReceiptCard.setAttribute("opacity", eo(seg(t, 63.5, 64.4)).toFixed(3));
+
+    // Bottom avalanche escalation rail
+    let barFrac = 0.08;
+    let stageTxt = "STAGE 0 · NORMAL PULLBACK";
+    if (t >= 91.95) {
+      barFrac = lerp(0.72, 1.0, eo(seg(t, 91.95, 92.85)));
+      stageTxt = "STAGE 3 · FULL MARGIN AVALANCHE";
+    } else if (t >= 76.50) {
+      barFrac = lerp(0.38, 0.72, eo(seg(t, 76.50, 82.0)));
+      stageTxt = "STAGE 2 · INSTITUTIONAL RISK-LIMIT SELLING";
+    } else if (t >= 68.45) {
+      barFrac = lerp(0.08, 0.38, eo(seg(t, 68.45, 71.5)));
+      stageTxt = "STAGE 1 · MACRO MULTIPLE COMPRESSION";
+    }
+    s3BarFill.setAttribute("width", (1684 * barFrac).toFixed(1));
+    s3StageLbl.textContent = stageTxt;
+  }
+
+  /* =========================================================================
+     SCENE 4 (93.20 -> 107.125s): Order-Book Margin Cascade + NYSE Floor Photo
+     ========================================================================= */
+  const s4BgSvg = document.getElementById("s4-bg-svg");
+  createEditorialBackdrop(s4BgSvg, "05 · FORCED LIQUIDATION CASCADE", "LEVERAGE MEETS THIN BIDS · DEC 2026");
+
+  const s4Svg = document.getElementById("s4-svg");
+  const s4ShakeWrap = el("g", {}, s4Svg);
+
+  // Left Headline
+  txt("The Forced-Selling Order Book", {
+    x: 96, y: 146, "font-size": 40, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1"
+  }, s4ShakeWrap);
+  txt("Automatic margin liquidations crush thin bids all the way down.", {
+    x: 96, y: 186, "font-size": 21, "font-weight": 500, fill: "#64748b", class: "editorial", "font-style": "italic", "data-qc": "1"
+  }, s4ShakeWrap);
+
+  // Mechanical Split-Flap Odometer clicking rapidly $243 -> $138 (cleanly scaled to fit Left Top!)
+  const s4OdoWrap = el("g", { transform: "translate(576, 304) scale(0.68)" }, s4ShakeWrap);
+  const s4Odo = createSplitFlapOdometer(s4OdoWrap, {
+    cx: 0, cy: 0, chars: 7, suffix: "NVDA TAPE · FORCED DROP"
+  });
+  s4Odo.setText("$243.37");
+
+  // Order-Book Cascade Container Frame (x: 96..1064, y: 452..972)
+  el("rect", {
+    x: 96, y: 452, width: 968, height: 520, rx: 12,
+    fill: "#f8fafc", stroke: "#cbd5e1", "stroke-width": 2.2,
+    filter: "drop-shadow(0 12px 24px rgba(15,23,42,0.08))"
+  }, s4ShakeWrap);
+  el("rect", { x: 96, y: 452, width: 968, height: 42, rx: 10, fill: "#111215" }, s4ShakeWrap);
+  el("rect", { x: 96, y: 482, width: 968, height: 12, fill: "#111215" }, s4ShakeWrap);
+  txt("FORCED SELL TRIGGERS", {
+    x: 124, y: 480, "font-size": 15, "font-weight": 800, fill: "#fca5a5", "letter-spacing": 1.4, class: "mono", "data-qc": "1"
+  }, s4ShakeWrap);
+  txt("LIVE BID DEPTH LADDER (NVDA)", {
+    x: 598, y: 480, "font-size": 15, "font-weight": 800, fill: "#f5e042", "letter-spacing": 1.4, class: "mono", "data-qc": "1"
+  }, s4ShakeWrap);
+
+  // Vertical divider inside Order-Book panel
+  el("line", { x1: 564, y1: 506, x2: 564, y2: 954, stroke: "#cbd5e1", "stroke-width": 2, "stroke-dasharray": "6 6" }, s4ShakeWrap);
+
+  // 3 Stacked Forced-Sell Blocks dropping onto the order book (Left column: x: 122..536)
+  const s4SellSpecs = [
+    {
+      y: 520, t0: 94.10, bg: "#b91c1c", border: "#7f1d1d",
+      tag: "TRIGGER 01 · DAILY REBALANCE",
+      title: "2x LEVERAGED NVDA ETF",
+      sub: "Mechanical EOD market sell waves"
+    },
+    {
+      y: 668, t0: 96.35, bg: "#991b1b", border: "#450a0a",
+      tag: "TRIGGER 02 · BROKER LIQUIDATION",
+      title: "RETAIL MARGIN CALL",
+      sub: "Positions dumped automatically at bid"
+    },
+    {
+      y: 816, t0: 98.55, bg: "#111215", border: "#dc2626",
+      tag: "TRIGGER 03 · SYSTEMATIC FLOW",
+      title: "ALGO STOP-LOSS SWEEP",
+      sub: "Zero valuation filter — pure momentum"
+    }
+  ];
+
+  const s4SellBlocks = s4SellSpecs.map((b) => {
+    const g = el("g", { opacity: 0 }, s4ShakeWrap);
+    el("rect", {
+      x: 122, y: b.y, width: 412, height: 124, rx: 10,
+      fill: b.bg, stroke: b.border, "stroke-width": 3,
+      filter: "drop-shadow(0 10px 18px rgba(15,23,42,0.18))"
+    }, g);
+    txt(b.tag, {
+      x: 142, y: b.y + 30, "font-size": 13, "font-weight": 800,
+      fill: "#f5e042", "letter-spacing": 1.2, class: "mono", "data-qc": "1"
+    }, g);
+    txt(b.title, {
+      x: 142, y: b.y + 68, "font-size": 25, "font-weight": 900,
+      fill: "#ffffff", class: "ui", "data-qc": "1"
+    }, g);
+    txt(b.sub, {
+      x: 142, y: b.y + 100, "font-size": 16, "font-weight": 600,
+      fill: "#fecaca", class: "ui", "data-qc": "1"
+    }, g);
+    // Rightward red impact arrow hitting the bid column
+    el("path", {
+      d: `M 540 ${b.y + 62} L 578 ${b.y + 62} M 566 ${b.y + 50} L 578 ${b.y + 62} L 566 ${b.y + 74}`,
+      fill: "none", stroke: "#dc2626", "stroke-width": 4.5, "stroke-linecap": "round", "stroke-linejoin": "round"
+    }, g);
+    return { g, t0: b.t0 };
+  });
+
+  // Right Column inside Order-Book Panel (x: 594..1038): 6 Bid Depth Bars capped cleanly left of "BID DEPTH" statusTxt!
+  const s4BidsSpec = [
+    { px: "$210.00", initW: 204, tWipe: 94.45 },
+    { px: "$192.50", initW: 182, tWipe: 95.35 },
+    { px: "$175.00", initW: 160, tWipe: 96.55 },
+    { px: "$160.00", initW: 138, tWipe: 97.65 },
+    { px: "$148.00", initW: 116, tWipe: 98.85 },
+    { px: "$138.81", initW: 94,  tWipe: 999.0 } // Final surviving trough bid
+  ];
+
+  const s4Bids = s4BidsSpec.map((bd, i) => {
+    const ry = 524 + i * 71;
+    const row = el("g", {}, s4ShakeWrap);
+    el("rect", { x: 594, y: ry, width: 444, height: 54, rx: 6, fill: "#ffffff", stroke: "#e2e8f0", "stroke-width": 1.6 }, row);
+    const bar = el("rect", { x: 716, y: ry + 9, width: bd.initW, height: 36, rx: 5, fill: i === 5 ? "#b91c1c" : "#15803d" }, row);
+    const pTxt = txt(bd.px, {
+      x: 610, y: ry + 35, "font-size": 21, "font-weight": 900, fill: "#111215", class: "mono", "data-qc": "1"
+    }, row);
+    const statusTxt = txt(i === 5 ? "LAST BID" : "BID DEPTH", {
+      x: 1024, y: ry + 33, "text-anchor": "end", "font-size": 14, "font-weight": 800,
+      fill: i === 5 ? "#b91c1c" : "#15803d", "letter-spacing": 1.0, class: "mono"
+    }, row);
+    const strike = el("line", {
+      x1: 604, y1: ry + 27, x2: 704, y2: ry + 27,
+      stroke: "#dc2626", "stroke-width": 3.5, opacity: 0
+    }, row);
+    return { bar, pTxt, statusTxt, strike, initW: bd.initW, tWipe: bd.tWipe, isLast: i === 5 };
+  });
+
+  // Right Side Bottom (x: 1120..1832, y: 622..972): Bold Crimson Closing Documentary Stamp
+  const s4StampWrap = el("g", { opacity: 0 }, s4ShakeWrap);
+  const s4StampCard = el("g", { transform: "translate(1476, 797) scale(0)" }, s4StampWrap);
+  el("rect", {
+    x: -356, y: -175, width: 712, height: 350, rx: 12,
+    fill: "#0f1013", stroke: "#dc2626", "stroke-width": 4,
+    filter: "drop-shadow(0 22px 44px rgba(15,23,42,0.28))"
+  }, s4StampCard);
+  el("rect", { x: -356, y: -175, width: 16, height: 350, rx: 4, fill: "#dc2626" }, s4StampCard);
+
+  // Angled "MARKET ORDER" badge top-right of stamp card
+  const sealG = el("g", { transform: "translate(230, -124) rotate(7)" }, s4StampCard);
+  el("rect", { x: -96, y: -20, width: 192, height: 40, rx: 5, fill: "rgba(220,38,38,0.18)", stroke: "#ef4444", "stroke-width": 3 }, sealG);
+  txt("MARKET SELL", {
+    x: 0, y: 7, "text-anchor": "middle", "font-size": 17, "font-weight": 900,
+    fill: "#fca5a5", "letter-spacing": 1.6, class: "mono", "data-qc": "1"
+  }, sealG);
+
+  txt("DOCUMENTARY VERDICT", {
+    x: -316, y: -124, "font-size": 15, "font-weight": 900, fill: "#f5e042",
+    "letter-spacing": 1.8, class: "mono", "data-qc": "1"
+  }, s4StampCard);
+  txt("FORCED SELLING DOESN'T CARE", {
+    x: -316, y: -56, "font-size": 36, "font-weight": 900, fill: "#ffffff",
+    class: "ui", "data-qc": "1"
+  }, s4StampCard);
+  txt("ABOUT MARGINS —", {
+    x: -316, y: -6, "font-size": 36, "font-weight": 900, fill: "#e2e8f0",
+    class: "ui", "data-qc": "1"
+  }, s4StampCard);
+  txt("IT HITS THE BID.", {
+    x: -316, y: 60, "font-size": 52, "font-weight": 900, fill: "#ef4444",
+    class: "ui", "data-qc": "1"
+  }, s4StampCard);
+
+  el("line", { x1: -316, y1: 96, x2: 320, y2: 96, stroke: "rgba(255,255,255,0.18)", "stroke-width": 1.8 }, s4StampCard);
+  txt("VERA RUBIN MARGIN: 74.8%  ·  MARGIN CALL MERCY: 0.0%", {
+    x: -316, y: 134, "font-size": 16, "font-weight": 800, fill: "#94a3b8",
+    "letter-spacing": 1.1, class: "mono", "data-qc": "1"
+  }, s4StampCard);
+
+  const s4NyseCard = document.getElementById("s4-nyse-card");
+  const s4NyseImg = document.getElementById("s4-nyse-img");
+
+  function updateS4(t) {
+    // Micro camera shakes on each forced sell block + final closing stamp slam
+    const [b1x, b1y] = shakeXY(t, 94.25, 6, 4);
+    const [b2x, b2y] = shakeXY(t, 96.50, 7, 5);
+    const [b3x, b3y] = shakeXY(t, 98.70, 9, 6);
+    const [stx, sty] = shakeXY(t, 102.25, 13, 8);
+    s4ShakeWrap.setAttribute("transform", `translate(${(b1x + b2x + b3x + stx).toFixed(1)}, ${(b1y + b2y + b3y + sty).toFixed(1)})`);
+
+    // Split-Flap Odometer rapid mechanical click-down ($243.37 -> $138.81 across 93.6 -> 100.8s)
+    const odoU = eo(seg(t, 93.65, 100.80));
+    const stepPrice = Math.round(lerp(243.37, 138.81, odoU) * 100) / 100;
+    const snapped = odoU >= 0.995 ? 138.81 : (odoU <= 0.01 ? 243.37 : (Math.floor(stepPrice * 2) / 2));
+    s4Odo.setText("$" + snapped.toFixed(2));
+
+    // Forced-Sell blocks drop in sequentially with crisp physics
+    for (const blk of s4SellBlocks) {
+      const u = eo(seg(t, blk.t0, blk.t0 + 0.34));
+      blk.g.setAttribute("opacity", u > 0.02 ? "1" : "0");
+      const dy = lerp(-44, 0, u);
+      blk.g.setAttribute("transform", `translate(0, ${dy.toFixed(1)})`);
+    }
+
+    // Order-book bid bars get crushed and wiped red from top to bottom
+    for (const bd of s4Bids) {
+      if (bd.isLast) {
+        const pulse = t >= 99.6 ? (1.0 + 0.06 * Math.sin(t * 14)) : 1.0;
+        bd.bar.setAttribute("width", (bd.initW * pulse).toFixed(1));
+        bd.bar.setAttribute("fill", t >= 99.5 ? "#dc2626" : "#b91c1c");
+        bd.statusTxt.textContent = t >= 99.5 ? "HIT AT BID" : "LAST BID";
+      } else {
+        const wu = eo(seg(t, bd.tWipe, bd.tWipe + 0.48));
+        if (wu <= 0.01) {
+          bd.bar.setAttribute("width", String(bd.initW));
+          bd.bar.setAttribute("fill", "#15803d");
+          bd.statusTxt.textContent = "BID DEPTH";
+          bd.statusTxt.setAttribute("fill", "#15803d");
+          bd.pTxt.setAttribute("fill", "#111215");
+          bd.strike.setAttribute("opacity", "0");
+        } else {
+          bd.bar.setAttribute("width", lerp(bd.initW, 18, wu).toFixed(1));
+          bd.bar.setAttribute("fill", "#ef4444");
+          bd.statusTxt.textContent = "WIPED";
+          bd.statusTxt.setAttribute("fill", "#dc2626");
+          bd.pTxt.setAttribute("fill", "#94a3b8");
+          bd.strike.setAttribute("opacity", wu.toFixed(2));
+        }
+      }
+    }
+
+    // Real NYSE Trading Floor press photo card reveal & slow Ken Burns zoom
+    const nIn = eo(seg(t, 93.35, 94.15));
+    s4NyseCard.style.opacity = nIn.toFixed(3);
+    s4NyseCard.style.transform = `translateY(${lerp(22, 0, nIn).toFixed(1)}px)`;
+    const nZoom = lerp(1.00, 1.09, seg(t, 93.3, DUR));
+    s4NyseImg.style.transform = `scale(${nZoom.toFixed(4)})`;
+
+    // Bold Crimson Closing Stamp slams in on "Forced selling doesn't care about Vera Rubin gross margins — it just hits the bid."
+    const stSp = springPop(t, 102.15, 0.36);
+    s4StampWrap.setAttribute("opacity", stSp > 0.02 ? "1" : "0");
+    s4StampCard.setAttribute("transform", `translate(1476, 797) scale(${stSp.toFixed(3)})`);
+  }
+
+  /* =========================================================================
+     MASTER DETERMINISTIC RENDER LOOP (window.render / window.renderAt)
+     ========================================================================= */
+  const scenes = {
+    s1: document.getElementById("s1"),
+    s2: document.getElementById("s2"),
+    s3: document.getElementById("s3"),
+    s4: document.getElementById("s4")
+  };
+
+  function activateScene(id) {
+    for (const [k, node] of Object.entries(scenes)) {
+      if (k === id) node.classList.add("active");
+      else node.classList.remove("active");
+    }
+  }
+
+  let _brollWarmed = false;
+  function warmBrollOnce() {
+    if (_brollWarmed) return;
+    _brollWarmed = true;
+    brollNyse.draw(0, {
+      zoom: 1.02, panX: -12, panY: -4,
+      overlay: "rgba(15, 16, 19, 0.72)", desat: 0.84, contrast: 1.18, bright: 0.82, vignette: true
+    });
+  }
+
+  function render(tRaw) {
+    warmBrollOnce();
+    const t = clamp(Number(tRaw) || 0, 0, DUR);
+    if (t < 51.25) {
+      activateScene("s1");
+      updateS1(t);
+    } else if (t < 62.45) {
+      activateScene("s2");
+      updateS2(t);
+    } else if (t < 93.20) {
+      activateScene("s3");
+      updateS3(t);
+    } else {
+      activateScene("s4");
+      updateS4(t);
+    }
+    slashWipe.update(t, SLASH_MARKS);
+  }
+
+  
+  // === WEIRD PROTOCOL V2 WHISPER TIME-LOCK + FUN CHARACTER OVERLAY + SEAMLESS BRIDGE ===
+  const V2_DUR = 79.750;
+  const V2_PTS = [[0.0, 0.0], [24.8, 33.55], [38.0, 51.25], [45.8, 62.45], [65.8, 93.2], [79.75, 107.125]];
+  function v2MapT(t) {
+    if (t <= V2_PTS[0][0]) return V2_PTS[0][1];
+    for (let i = 0; i < V2_PTS.length - 1; i++) {
+      const [a0, b0] = V2_PTS[i], [a1, b1] = V2_PTS[i + 1];
+      if (t <= a1) return b0 + ((t - a0) / Math.max(1e-6, a1 - a0)) * (b1 - b0);
+    }
+    return V2_PTS[V2_PTS.length - 1][1];
+  }
+  function v2InvT(origT) {
+    if (origT <= V2_PTS[0][1]) return V2_PTS[0][0];
+    for (let i = 0; i < V2_PTS.length - 1; i++) {
+      const [a0, b0] = V2_PTS[i], [a1, b1] = V2_PTS[i + 1];
+      if (origT <= b1) return a0 + ((origT - b0) / Math.max(1e-6, b1 - b0)) * (a1 - a0);
+    }
+    return V2_PTS[V2_PTS.length - 1][0];
+  }
+  const V2_EV = (EV).map(e => Object.assign({}, e, { t: Number(v2InvT(e.t).toFixed(3)) }))
+    .concat([{"t": 0.04, "sample": "whoosh_deep", "amp": 0.9}, {"t": 24.85, "sample": "cinema_boom", "amp": 0.98}, {"t": 24.95, "sample": "glass_crack", "amp": 0.95}, {"t": 66.1, "sample": "anvil_drop", "amp": 0.96}, {"t": 79.53, "sample": "whoosh_deep", "amp": 0.92}])
+    .filter(e => e.t >= 0 && e.t <= V2_DUR - 0.05)
+    .sort((a, b) => a.t - b.t);
+
+  // --- V2 HILARIOUS "CHAD 2x NVDA" HAIR-ON-FIRE + CRASH EXPLOSION + SEAMLESS BRIDGES (CH5) ---
+  const v2Svg = WP.el("svg", { class: "layer", viewBox: "0 0 1920 1080", style: "z-index:88; pointer-events:none;" });
+  document.getElementById("stage").appendChild(v2Svg);
+  const v2ChadW = WP.el("g", { transform: "translate(1745, 760)", opacity: 0 }, v2Svg);
+  const v2Chad = WP.createComicCast(v2ChadW, { role: "retail_bro", scale: 0.56 });
+  const v2Boom = WP.createExplosionBurst(v2Svg, { cx: 1080, cy: 480, scale: 1.15 });
+  const v2Bridge = WP.createSeamlessBridgeWipe(v2Svg, V2_DUR, { enter: true, exit: true, accent: "#b91c1c" });
+
+  function updateV2Overlay(t) {
+    v2Bridge.update(t);
+    v2Boom.update(t, 24.85, 1.50);
+    // S1 (10..37.5s): Chad 2x NVDA cheering at Oct 6 peak, then HAIR ON FIRE screaming when floor vanishes at 24.8s!
+    if (t >= 10.0 && t < 37.5) {
+      const p = WP.springPop(t, 10.4, 0.36);
+      const panic = t >= 24.8;
+      v2ChadW.setAttribute("opacity", p > 0.05 ? "1" : "0");
+      v2ChadW.setAttribute("transform", `translate(1260, 775) scale(${p.toFixed(3)})`);
+      v2Chad.update(t, { expr: panic ? "scream" : "grin", onFire: panic, flail: panic, showSweat: panic, tilt: panic ? Math.sin(t * 14) * 7 : Math.sin(t * 3) * 3 });
+    } else if (t >= 66.2 && t < 79.4) {
+      // S4: Panicking Chad 2x getting liquidated on the Order Book!
+      const p = WP.springPop(t, 66.4, 0.34);
+      v2ChadW.setAttribute("opacity", p > 0.05 ? "1" : "0");
+      v2ChadW.setAttribute("transform", `translate(185, 315) scale(${p.toFixed(3)})`);
+      v2Chad.update(t, { expr: "scream", onFire: true, flail: true, showSweat: true, tilt: Math.sin(t * 16) * 8 });
+    } else {
+      v2ChadW.setAttribute("opacity", "0");
+    }
+  }
+
+  const _origRenderFn = render;
+  function v2Render(t) {
+    _origRenderFn(v2MapT(t));
+    updateV2Overlay(t);
+  }
+  WP.registerPage(V2_DUR, V2_EV, v2Render);
+
+})();
+</script>
+</body>
+</html>

@@ -32,7 +32,7 @@ def cmd_transcribe(a, root):
 
 
 def cmd_research(a, root):
-    O.run_research(root, a.study, a, focus="code")
+    O.run_research(root, getattr(a, "study", None), a, focus="code")
 
 
 def cmd_doctor(a, root):

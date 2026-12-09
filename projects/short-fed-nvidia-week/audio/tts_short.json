@@ -1,0 +1,26 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "voice": "voice_ku4zdthyaei6",
+  "turns": [
+    {
+      "style": "punchy, intriguing British documentary storyteller, clear and sharp",
+      "text": "Two financial bombs just went off in the exact same week. <short pause> The Fed hiked rates to four point two five percent, while Nvidia crashed forty-two percent and missed a critical SEC filing deadline."
+    },
+    {
+      "style": "dry, crisp British documentary tone with subtle irony",
+      "text": "Normally, when the biggest stock on Earth plunges off a cliff, the Fed cuts rates to save it. <short pause> Not this time. Pull up Section Two A of the Federal Reserve Act. Their legal job is fighting three point seven percent inflation, not rescuing tech portfolios."
+    },
+    {
+      "style": "investigative, sharp British documentary tone",
+      "text": "Meanwhile, Nvidia made a record one hundred fifteen billion dollars in one quarter. <short pause> So why did it crash? Buried inside their real Form NT Ten-Q, the board admitted internal financial control weaknesses and failed tone at the top."
+    },
+    {
+      "style": "focused, dramatic British documentary tone",
+      "text": "Miss the five-day SEC grace clock, and Nvidia loses its automatic express funding shelf for twelve full months. <short pause> Stack a four point two five percent rate press on top of forty-times earnings, and forced leverage selling turned a dip into a two point five trillion dollar wipeout."
+    },
+    {
+      "style": "warm, wry British closing tone, clear and unhurried",
+      "text": "So who actually won? Eight point four trillion dollars parked in cash collecting four percent risk-free, while leveraged traders got liquidated. <short pause> Tap the related video below for the full twelve-minute breakdown."
+    }
+  ]
+}

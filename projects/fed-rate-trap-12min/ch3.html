@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Ch3 — Channel 1: The Variable-Debt Squeeze</title>
+<link rel="stylesheet" href="shared/cf_style.css" />
+</head>
+<body>
+<div id="stage">
+
+  <!-- S1 (0.00 -> 15.95): Textbook Thermostat vs Basement Freeze / Penthouse Fireplace -->
+  <div id="s1" class="scene">
+    <svg id="s1-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S2 (15.95 -> 20.65): Green Chalkboard Pivot #2 -->
+  <div id="s2" class="scene">
+    <svg id="s2-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S3 (20.65 -> 36.60): Live FRED 30-Yr Mortgage Chart (2.73% -> 7.21%) + Upside-Down Host -->
+  <div id="s3" class="scene">
+    <svg id="s3-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S4 (36.60 -> 74.10): Ghosted Bank Mortgage Table + Red Handwritten Math (+$1,089/mo, +$392k) -->
+  <div id="s4" class="scene">
+    <div id="s4-tbl" class="tbl-wrap" style="top:46px;">
+      <div class="tbl-sticky-head">
+        <div class="tbl-header-bar">
+          <span class="tbl-brand">FREDDIE MAC PMMS — $400,000 30-YR FIXED MORTGAGE COMPARISON</span>
+          <span class="tbl-sub">Principal &amp; Interest Schedule (FRED: MORTGAGE30US)</span>
+        </div>
+      </div>
+      <div class="tbl-viewport" style="height:500px;">
+        <div id="s4-scroll" class="tbl-scroll-inner">
+          <table class="fin-tbl">
+            <thead>
+              <tr>
+                <th style="width:36%;">Loan Scenario / Line Item</th>
+                <th class="num" style="width:16%;">Rate (APR)</th>
+                <th class="num" style="width:22%;">Monthly Payment</th>
+                <th class="num" style="width:26%;">30-Yr Total Interest</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-ghost"><td>Origination &amp; Underwriting Fee (Est.)</td><td class="num">0.75%</td><td class="num">—</td><td class="num">$3,000</td></tr>
+              <tr class="row-ghost"><td>Title Insurance &amp; Settlement Services</td><td class="num">—</td><td class="num">—</td><td class="num">$2,450</td></tr>
+              <tr class="row-keep" id="s4-row-2021">
+                <td>Jan 2021 — $400,000 Fixed Mortgage</td>
+                <td class="num" style="color:#15803d;">2.73%</td>
+                <td class="num"><span class="cell-box" id="s4-c1">$1,629 / mo<svg class="cell-box-svg" viewBox="0 0 160 46" preserveAspectRatio="none"><rect id="s4-b1" x="2" y="2" width="156" height="42" rx="6" fill="none" stroke="#15803d" stroke-width="5" stroke-dasharray="400" stroke-dashoffset="400"/></svg></span></td>
+                <td class="num">$186,440</td>
+              </tr>
+              <tr class="row-ghost"><td>Property Tax &amp; Hazard Escrow Reserve</td><td class="num">—</td><td class="num">$485 / mo</td><td class="num">Escrow</td></tr>
+              <tr class="row-ghost"><td>Private Mortgage Insurance (20% Down)</td><td class="num">0.00%</td><td class="num">$0 / mo</td><td class="num">$0</td></tr>
+              <tr class="row-keep" id="s4-row-2026">
+                <td>Dec 2026 — Same $400,000 House</td>
+                <td class="num" style="color:#dc1e22;">7.21%</td>
+                <td class="num"><span class="cell-box" id="s4-c2">$2,718 / mo<svg class="cell-box-svg" viewBox="0 0 160 46" preserveAspectRatio="none"><rect id="s4-b2" x="2" y="2" width="156" height="42" rx="6" fill="none" stroke="#dc1e22" stroke-width="5" stroke-dasharray="400" stroke-dashoffset="400"/></svg></span></td>
+                <td class="num" style="color:#dc1e22;">$578,480</td>
+              </tr>
+              <tr class="row-ghost"><td>Optional 1-Point Buydown Quote</td><td class="num">6.96%</td><td class="num">$2,650 / mo</td><td class="num">$554,000</td></tr>
+              <tr class="row-ghost"><td>Recording &amp; Flood Certification</td><td class="num">—</td><td class="num">—</td><td class="num">$420</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <svg id="s4-svg" class="layer" viewBox="0 0 1920 1080" style="pointer-events:none;"></svg>
+  </div>
+
+  <!-- S5 (74.10 -> 101.20): Live FRED Credit Card APR (14.51% -> 21.19%) + $1.105T Debt Card -->
+  <div id="s5" class="scene">
+    <svg id="s5-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S6 (101.20 -> 114.80): Credit Card Interest Drain Math ($1.105T x 21.19% = $234B/yr) -->
+  <div id="s6" class="scene">
+    <svg id="s6-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S7 (114.80 -> 130.00): Doodle Skit — Golden 2.7% Padlock vs 7.2% Brick Wall -->
+  <div id="s7" class="scene">
+    <svg id="s7-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+</div>
+
+<script src="shared/fred_compact.js"></script>
+<script src="shared/cf_kit.js"></script>
+<script>
+(function () {
+  "use strict";
+  const {
+    clamp, lerp, seg, eo, eio, springPop, dropBounce, shakeXY,
+    el, txt, createLivingHost, buildHouse, buildCreditCard, buildDollarBill,
+    buildMiniStickman, buildChalkboardScene, createFredChart, registerPageContract
+  } = window.CF;
+  const FD = window.FRED_DATA;
+  const DUR = 130.000;
+
+  /* =========================================================================
+     S1 (0.00 -> 15.95): Textbook Thermostat vs Basement Freeze / Penthouse Fireplace
+     ========================================================================= */
+  const s1Svg = document.getElementById("s1-svg");
+  txt("What Textbooks Say vs. What Actually Happens", { x: 960, y: 92, "text-anchor": "middle", "font-size": 46, "font-weight": 800, fill: "#111827", class: "ui", "data-qc": "1" }, s1Svg);
+
+  // Left card: Textbook Thermostat
+  const s1Left = el("g", { transform: "translate(460, 480)" }, s1Svg);
+  el("rect", { x: -310, y: -310, width: 620, height: 600, rx: 18, fill: "#f8fafc", stroke: "#0d0d0d", "stroke-width": 7 }, s1Left);
+  txt("ECONOMICS TEXTBOOK", { x: 0, y: -252, "text-anchor": "middle", "font-size": 28, "font-weight": 800, fill: "#1d6fb8", class: "ui", "data-qc": "1" }, s1Left);
+  txt("\"Smoothly cools the whole room\"", { x: 0, y: -210, "text-anchor": "middle", "font-size": 24, fill: "#475569", class: "hand" }, s1Left);
+  // Thermostat dial
+  el("circle", { cx: 0, cy: 10, r: 145, fill: "#ffffff", stroke: "#0d0d0d", "stroke-width": 8 }, s1Left);
+  el("circle", { cx: 0, cy: 10, r: 112, fill: "#e0f2fe", stroke: "#1d6fb8", "stroke-width": 5 }, s1Left);
+  const s1DialNeedle = el("line", { x1: 0, y1: 10, x2: 52, y2: -62, stroke: "#dc1e22", "stroke-width": 9, "stroke-linecap": "round" }, s1Left);
+  el("circle", { cx: 0, cy: 10, r: 14, fill: "#0d0d0d" }, s1Left);
+  const s1TempTxt = txt("74°F", { x: 0, y: 215, "text-anchor": "middle", "font-size": 44, fill: "#1d6fb8", class: "hand", "data-qc": "1" }, s1Left);
+
+  // Right card: Reality — 2-floor cutaway (Penthouse Fireplace + Basement Freeze)
+  const s1Right = el("g", { transform: "translate(1140, 480)", opacity: 0 }, s1Svg);
+  el("rect", { x: -330, y: -310, width: 660, height: 600, rx: 18, fill: "#ffffff", stroke: "#0d0d0d", "stroke-width": 7 }, s1Right);
+  txt("IN REALITY", { x: 0, y: -252, "text-anchor": "middle", "font-size": 28, "font-weight": 800, fill: "#dc1e22", class: "ui", "data-qc": "1" }, s1Right);
+  // Top floor: Penthouse (warm amber)
+  el("rect", { x: -290, y: -215, width: 580, height: 225, rx: 10, fill: "#fff7ed", stroke: "#0d0d0d", "stroke-width": 6 }, s1Right);
+  txt("THE PENTHOUSE: FIREPLACE CRANKED UP!", { x: 0, y: -176, "text-anchor": "middle", "font-size": 22, "font-weight": 800, fill: "#c2410c", class: "ui", "data-qc": "1" }, s1Right);
+  // Fireplace doodle
+  el("rect", { x: -240, y: -145, width: 120, height: 135, rx: 6, fill: "#b45309", stroke: "#0d0d0d", "stroke-width": 5 }, s1Right);
+  el("path", { d: "M -215 -10 Q -215 -92 -180 -92 Q -145 -92 -145 -10 Z", fill: "#1e293b", stroke: "#0d0d0d", "stroke-width": 4 }, s1Right);
+  const s1Flame = el("path", { d: "M -198 -14 Q -180 -85 -162 -14 Q -180 -42 -198 -14 Z", fill: "#f97316", stroke: "#facc15", "stroke-width": 3 }, s1Right);
+  // Happy penthouse guy + cash
+  s1Right.appendChild(buildMiniStickman(85, -75, 0.95, "smile"));
+  s1Right.appendChild(buildDollarBill(195, -95, -10, 0.72));
+  s1Right.appendChild(buildDollarBill(215, -55, 8, 0.72));
+
+  // Bottom floor: Basement (icy blue)
+  el("rect", { x: -290, y: 32, width: 580, height: 228, rx: 10, fill: "#eff6ff", stroke: "#0d0d0d", "stroke-width": 6 }, s1Right);
+  txt("THE BASEMENT: HEATING TURNED OFF!", { x: 0, y: 72, "text-anchor": "middle", "font-size": 22, "font-weight": 800, fill: "#1d4ed8", class: "ui", "data-qc": "1" }, s1Right);
+  const s1Shiver = el("g", { transform: "translate(-40, 185)" }, s1Right);
+  s1Shiver.appendChild(buildMiniStickman(0, 0, 0.95, "sad"));
+  // Snowflakes
+  for (const [sx, sy] of [[-210, 155], [-160, 210], [140, 155], [210, 200]]) {
+    el("path", { d: `M ${sx-16} ${sy} L ${sx+16} ${sy} M ${sx} ${sy-16} L ${sx} ${sy+16} M ${sx-11} ${sy-11} L ${sx+11} ${sy+11} M ${sx+11} ${sy-11} L ${sx-11} ${sy+11}`, stroke: "#3b82f6", "stroke-width": 4, "stroke-linecap": "round" }, s1Right);
+  }
+  txt("BRRR...", { x: 65, y: 175, "font-size": 30, fill: "#1d4ed8", class: "hand" }, s1Right);
+
+  const s1HostG = el("g", { transform: "translate(1755, 690)" }, s1Svg);
+  const s1Host = createLivingHost(s1HostG, { pointer: "left", scale: 0.68 });
+
+  /* =========================================================================
+     S2 (15.95 -> 20.65): Green Chalkboard Pivot #2
+     ========================================================================= */
+  const s2Svg = document.getElementById("s2-svg");
+  const s2Chalk = buildChalkboardScene(s2Svg, "s2-host", "Channel #1:", "Who Pays the Bill?", "ch3s2");
+
+  /* =========================================================================
+     S3 (20.65 -> 36.60): Live FRED 30-Yr Mortgage Chart (2.73% -> 7.21%)
+     ========================================================================= */
+  const s3Svg = document.getElementById("s3-svg");
+  const s3Chart = createFredChart(s3Svg, {
+    x: 155, y: 205, w: 1210, h: 660,
+    title: "U.S. 30-Year Fixed Mortgage Rate (2020–2026)",
+    subtitle: "Freddie Mac Primary Mortgage Market Survey (FRED: MORTGAGE30US)",
+    source: "Source: Freddie Mac / Federal Reserve Bank of St. Louis (FRED: MORTGAGE30US)",
+    series: [{ data: FD.mortgage30, color: "#1d6fb8", strokeWidth: 8, dotColor: "#dc1e22" }],
+    yMin: 2.0, yMax: 8.5,
+    yTicks: [2, 3, 4, 5, 6, 7, 8],
+    yFmt: (v) => `${v}%`,
+    xLabels: [
+      { idxFrac: 0.00, text: "2020" },
+      { idxFrac: 0.16, text: "2021" },
+      { idxFrac: 0.33, text: "2022" },
+      { idxFrac: 0.50, text: "2023" },
+      { idxFrac: 0.67, text: "2024" },
+      { idxFrac: 0.84, text: "2025" },
+      { idxFrac: 1.00, text: "Dec '26" }
+    ]
+  });
+
+  // 2.73% callout pill near Jan 2021 trough
+  const s3LowY = s3Chart.mapY(2.73);
+  const s3LowG = el("g", { transform: `translate(360, ${(s3LowY + 62).toFixed(1)}) scale(0)` }, s3Chart.cam);
+  el("rect", { x: -128, y: -32, width: 256, height: 64, rx: 10, fill: "#dcfce7", stroke: "#15803d", "stroke-width": 4.5 }, s3LowG);
+  txt("2.73% (Jan 2021)", { x: 0, y: 10, "text-anchor": "middle", "font-size": 26, "font-weight": 800, fill: "#14532d", class: "ui", "data-qc": "1" }, s3LowG);
+
+  // 7.21% callout pill at Dec 2026
+  const s3HiY = s3Chart.mapY(7.21);
+  const s3HiG = el("g", { transform: `translate(1310, ${(s3HiY - 62).toFixed(1)}) scale(0)` }, s3Chart.cam);
+  el("rect", { x: -135, y: -34, width: 270, height: 68, rx: 10, fill: "#fee2e2", stroke: "#dc1e22", "stroke-width": 5 }, s3HiG);
+  txt("7.21% (Dec 2026)", { x: 0, y: 10, "text-anchor": "middle", "font-size": 27, "font-weight": 800, fill: "#991b1b", class: "ui", "data-qc": "1" }, s3HiG);
+
+  // Giant red vertical gap arrow between 2.73% and 7.21%
+  const s3GapG = el("g", { opacity: 0 }, s3Chart.cam);
+  el("line", { x1: 1445, y1: s3LowY, x2: 1445, y2: s3HiY, stroke: "#dc1e22", "stroke-width": 9, "stroke-linecap": "round" }, s3GapG);
+  el("path", { d: `M 1425 ${s3HiY + 26} L 1445 ${s3HiY} L 1465 ${s3HiY + 26}`, fill: "none", stroke: "#dc1e22", "stroke-width": 9, "stroke-linecap": "round", "stroke-linejoin": "round" }, s3GapG);
+  el("rect", { x: 1472, y: (s3LowY + s3HiY) / 2 - 44, width: 280, height: 88, rx: 12, fill: "#dc1e22", stroke: "#0d0d0d", "stroke-width": 5 }, s3GapG);
+  txt("+4.48 pts JUMP!", { x: 1612, y: (s3LowY + s3HiY) / 2 + 12, "text-anchor": "middle", "font-size": 31, "font-weight": 800, fill: "#ffffff", class: "ui", "data-qc": "1" }, s3GapG);
+
+  // Upside-down shocked host dropping from top-right!
+  const s3HostG = el("g", { transform: "translate(1685, -240)" }, s3Svg);
+  const s3Host = createLivingHost(s3HostG, { pointer: "none", scale: 0.72, upsideDown: true });
+
+  /* =========================================================================
+     S4 (36.60 -> 74.10): Ghosted Mortgage Table + Red Handwritten Math
+     ========================================================================= */
+  const s4Scroll = document.getElementById("s4-scroll");
+  const s4GhostRows = Array.from(document.querySelectorAll("#s4 tr.row-ghost"));
+  const s4B1 = document.getElementById("s4-b1");
+  const s4B2 = document.getElementById("s4-b2");
+  const s4Svg = document.getElementById("s4-svg");
+
+  // Handwritten math card below the isolated rows (y = 585..980)
+  const s4MathG = el("g", { opacity: 0 }, s4Svg);
+  el("rect", { x: 115, y: 580, width: 1300, height: 420, rx: 20, fill: "#ffffff", stroke: "#e2e8f0", "stroke-width": 4 }, s4MathG);
+  const s4Eq1 = txt("$2,718/mo   −   $1,629/mo   =", { x: 155, y: 678, "font-size": 46, fill: "#111827", class: "hand", opacity: 0, "data-qc": "1" }, s4MathG);
+  const s4Eq1Ans = txt("+$1,089 / MONTH!", { x: 870, y: 678, "font-size": 50, fill: "#dc1e22", class: "hand", opacity: 0, "data-qc": "1" }, s4MathG);
+  const s4Line = el("line", { x1: 155, y1: 724, x2: 155, y2: 724, stroke: "#dc1e22", "stroke-width": 6, "stroke-linecap": "round" }, s4MathG);
+  const s4Eq2 = txt("$578,480   −   $186,440   =", { x: 155, y: 814, "font-size": 40, fill: "#475569", class: "hand", opacity: 0, "data-qc": "1" }, s4MathG);
+  const s4Eq2Ans = txt("+$392,000 EXTRA INTEREST", { x: 720, y: 814, "font-size": 42, fill: "#dc1e22", class: "hand", opacity: 0, "data-qc": "1" }, s4MathG);
+  const s4PunchG = el("g", { transform: "translate(765, 922) scale(0)" }, s4MathG);
+  el("rect", { x: -490, y: -38, width: 980, height: 76, rx: 12, fill: "#fee2e2", stroke: "#dc1e22", "stroke-width": 5 }, s4PunchG);
+  txt("FOR THE EXACT SAME HOUSE — SAME ROOF!", { x: 0, y: 12, "text-anchor": "middle", "font-size": 34, "font-weight": 800, fill: "#991b1b", class: "ui", "data-qc": "1" }, s4PunchG);
+
+  const s4HostG = el("g", { transform: "translate(1725, 745)" }, s4Svg);
+  const s4Host = createLivingHost(s4HostG, { pointer: "left", scale: 0.76 });
+
+  /* =========================================================================
+     S5 (74.10 -> 101.20): FRED Credit Card APR (14.51% -> 21.19%) + $1.105T
+     ========================================================================= */
+  const s5Svg = document.getElementById("s5-svg");
+  const ccApr19 = FD.cc_apr.filter(d => d[0] >= "2019-01-01");
+  const s5Chart = createFredChart(s5Svg, {
+    x: 150, y: 205, w: 1120, h: 650,
+    title: "Commercial Bank Credit Card Interest Rate (APR)",
+    subtitle: "Variable rates float directly with the Fed's prime rate (FRED: TERMCBCCALLNS)",
+    source: "Source: Federal Reserve Board G.19 / FRED (TERMCBCCALLNS, CCLACBW027SBOG)",
+    series: [{ data: ccApr19, color: "#dc1e22", strokeWidth: 8, dotColor: "#991b1b" }],
+    yMin: 12, yMax: 24.5,
+    yTicks: [12, 14, 16, 18, 20, 22, 24],
+    yFmt: (v) => `${v}%`,
+    xLabels: [
+      { idxFrac: 0.00, text: "2019" },
+      { idxFrac: 0.27, text: "2021" },
+      { idxFrac: 0.53, text: "2023" },
+      { idxFrac: 0.80, text: "2025" },
+      { idxFrac: 1.00, text: "Q3 '26" }
+    ]
+  });
+
+  const s5LowG = el("g", { transform: `translate(560, ${(s5Chart.mapY(14.51) + 56).toFixed(1)}) scale(0)` }, s5Chart.cam);
+  el("rect", { x: -120, y: -30, width: 240, height: 60, rx: 10, fill: "#f1f5f9", stroke: "#475569", "stroke-width": 4 }, s5LowG);
+  txt("14.51% (2021)", { x: 0, y: 9, "text-anchor": "middle", "font-size": 25, "font-weight": 800, fill: "#1e293b", class: "ui", "data-qc": "1" }, s5LowG);
+
+  const s5HiG = el("g", { transform: `translate(1155, ${(s5Chart.mapY(21.19) - 78).toFixed(1)}) scale(0)` }, s5Chart.cam);
+  el("rect", { x: -130, y: -32, width: 260, height: 64, rx: 10, fill: "#dc1e22", stroke: "#0d0d0d", "stroke-width": 4.5 }, s5HiG);
+  txt("21.19% APR NOW!", { x: 0, y: 10, "text-anchor": "middle", "font-size": 26, "font-weight": 800, fill: "#ffffff", class: "ui", "data-qc": "1" }, s5HiG);
+
+  // Right column: menacing red credit card + $1.105T debt balance callout
+  const s5CardG = el("g", { transform: "translate(1600, -180)" }, s5Svg);
+  s5CardG.appendChild(buildCreditCard(0, 0, 1.15, "21.19% APR"));
+
+  const s5DebtG = el("g", { transform: "translate(1600, 620) scale(0)" }, s5Svg);
+  el("rect", { x: -245, y: -110, width: 490, height: 220, rx: 16, fill: "#fff1f2", stroke: "#dc1e22", "stroke-width": 6 }, s5DebtG);
+  txt("REVOLVING CARD DEBT", { x: 0, y: -56, "text-anchor": "middle", "font-size": 24, "font-weight": 800, fill: "#991b1b", class: "ui", "data-qc": "1" }, s5DebtG);
+  txt("$1.105 TRILLION", { x: 0, y: 18, "text-anchor": "middle", "font-size": 52, fill: "#dc1e22", class: "hand", "data-qc": "1" }, s5DebtG);
+  txt("All-time high — floats with Fed rate", { x: 0, y: 74, "text-anchor": "middle", "font-size": 21, "font-weight": 600, fill: "#475569", class: "ui" }, s5DebtG);
+
+  /* =========================================================================
+     S6 (101.20 -> 114.80): Credit Card Interest Drain Math ($234B/year)
+     ========================================================================= */
+  const s6Svg = document.getElementById("s6-svg");
+  txt("The Annual Credit Card Drain", { x: 960, y: 120, "text-anchor": "middle", "font-size": 50, "font-weight": 800, fill: "#111827", class: "ui", "data-qc": "1" }, s6Svg);
+
+  const s6EqA = el("g", { transform: "translate(865, 320) scale(0)" }, s6Svg);
+  txt("$1.105 TRILLION   ×   21.19% APR", { x: 0, y: 0, "text-anchor": "middle", "font-size": 54, fill: "#1e293b", class: "hand", "data-qc": "1" }, s6EqA);
+
+  const s6EqB = el("g", { transform: "translate(865, 505) scale(0)" }, s6Svg);
+  el("rect", { x: -495, y: -86, width: 990, height: 158, rx: 20, fill: "#fee2e2", stroke: "#dc1e22", "stroke-width": 7 }, s6EqB);
+  txt("≈  $234 BILLION / YEAR", { x: 0, y: 18, "text-anchor": "middle", "font-size": 70, fill: "#dc1e22", class: "hand", "data-qc": "1" }, s6EqB);
+
+  const s6SubG = el("g", { transform: "translate(865, 725) scale(0)" }, s6Svg);
+  txt("Draining straight out of household paycheques every 12 months", { x: 0, y: 0, "text-anchor": "middle", "font-size": 32, "font-weight": 700, fill: "#334155", class: "ui", "data-qc": "1" }, s6SubG);
+  el("rect", { x: -300, y: 46, width: 600, height: 68, rx: 12, fill: "#fef3c7", stroke: "#d97706", "stroke-width": 4.5 }, s6SubG);
+  txt("Credit Card Delinquency Rate: 2.83% (FRED)", { x: 0, y: 90, "text-anchor": "middle", "font-size": 27, "font-weight": 800, fill: "#92400e", class: "ui", "data-qc": "1" }, s6SubG);
+
+  // Draining $ bills floating downward on far-left margin (zero overlap with math box!)
+  const s6Bills = [0, 1, 2, 3, 4].map((i) => {
+    const b = buildDollarBill(105 + (i % 2) * 58, 260 + i * 110, -18 + i * 9, 0.78);
+    s6Svg.appendChild(b);
+    return { b, baseX: 105 + (i % 2) * 58, baseY: 260 + i * 110, phase: i * 1.1 };
+  });
+
+  const s6HostG = el("g", { transform: "translate(1695, 680)" }, s6Svg);
+  const s6Host = createLivingHost(s6HostG, { pointer: "left", scale: 0.80 });
+
+  /* =========================================================================
+     S7 (114.80 -> 130.00): Doodle Skit — Golden 2.7% Padlock vs 7.2% Brick Wall
+     ========================================================================= */
+  const s7Svg = document.getElementById("s7-svg");
+  txt("The Two Americas Created by One Rate Hike", { x: 960, y: 100, "text-anchor": "middle", "font-size": 46, "font-weight": 800, fill: "#111827", class: "ui", "data-qc": "1" }, s7Svg);
+  // Divider dashed line
+  el("line", { x1: 960, y1: 160, x2: 960, y2: 860, stroke: "#cbd5e1", "stroke-width": 5, "stroke-dasharray": "16 14" }, s7Svg);
+
+  // Left: Pre-2022 Homeowner behind 2.7% Golden Padlock
+  const s7LeftG = el("g", { transform: "translate(480, 500) scale(0)" }, s7Svg);
+  el("circle", { cx: 0, cy: -10, r: 225, fill: "#fef9c3", opacity: 0.7 }, s7LeftG);
+  s7LeftG.appendChild(buildHouse(-30, -25, 1.35, "#e9e3d5", true, "2.73% LOCKED IN"));
+  s7LeftG.appendChild(buildMiniStickman(185, 55, 1.15, "smile"));
+  txt("BOUGHT BEFORE 2022", { x: 0, y: -255, "text-anchor": "middle", "font-size": 30, "font-weight": 800, fill: "#15803d", class: "ui", "data-qc": "1" }, s7LeftG);
+  txt("Safely shielded behind a fixed-rate padlock", { x: 0, y: 245, "text-anchor": "middle", "font-size": 25, fill: "#334155", class: "hand" }, s7LeftG);
+
+  // Right: Towering 7.2% Brick Wall + Younger buyer slamming into it
+  const s7RightG = el("g", { transform: "translate(1440, 500)", opacity: 0 }, s7Svg);
+  txt("YOUNGER & LOWER-INCOME BUYERS", { x: 0, y: -255, "text-anchor": "middle", "font-size": 30, "font-weight": 800, fill: "#dc1e22", class: "ui", "data-qc": "1" }, s7RightG);
+  // Brick wall
+  const s7Wall = el("g", { transform: "translate(110, -180)" }, s7RightG);
+  el("rect", { x: 0, y: 0, width: 210, height: 360, rx: 6, fill: "#b91c1c", stroke: "#0d0d0d", "stroke-width": 7 }, s7Wall);
+  for (let row = 0; row < 9; row++) {
+    const ry = row * 40;
+    el("line", { x1: 0, y1: ry, x2: 210, y2: ry, stroke: "#fecaca", "stroke-width": 3 }, s7Wall);
+    const off = (row % 2) * 35;
+    for (let cx = off + 50; cx < 200; cx += 70) {
+      el("line", { x1: cx, y1: ry, x2: cx, y2: ry + 40, stroke: "#fecaca", "stroke-width": 3 }, s7Wall);
+    }
+  }
+  el("rect", { x: 22, y: 120, width: 166, height: 112, rx: 10, fill: "#ffffff", stroke: "#0d0d0d", "stroke-width": 5 }, s7Wall);
+  txt("7.21%", { x: 105, y: 175, "text-anchor": "middle", "font-size": 46, fill: "#dc1e22", class: "hand", "data-qc": "1" }, s7Wall);
+  txt("BRICK WALL", { x: 105, y: 212, "text-anchor": "middle", "font-size": 21, "font-weight": 800, fill: "#0d0d0d", class: "ui" }, s7Wall);
+
+  // Stickman running into wall + comic bonk stars
+  const s7Runner = el("g", { transform: "translate(-220, 65)" }, s7RightG);
+  s7Runner.appendChild(buildMiniStickman(0, 0, 1.25, "sad"));
+  const s7Bonk = el("g", { transform: "translate(38, -58)", opacity: 0 }, s7RightG);
+  txt("BONK!", { x: -82, y: -26, "font-size": 36, fill: "#dc1e22", class: "hand" }, s7Bonk);
+  el("path", { d: "M 18 10 L -10 -14 M 18 10 L -16 14 M 18 10 L -2 36", stroke: "#f59e0b", "stroke-width": 6, "stroke-linecap": "round" }, s7Bonk);
+  txt("Slamming face-first into 7.2% mortgages + 21% cards", { x: 0, y: 245, "text-anchor": "middle", "font-size": 24, fill: "#334155", class: "hand" }, s7RightG);
+
+  // Closing tease pill
+  const s7Tease = el("g", { transform: "translate(960, 965) scale(0)" }, s7Svg);
+  el("rect", { x: -420, y: -38, width: 840, height: 76, rx: 14, fill: "#0f172a", stroke: "#0d0d0d", "stroke-width": 5 }, s7Tease);
+  txt("AND THAT'S ONLY HALF OF THE WEALTH GAP  ->", { x: 0, y: 12, "text-anchor": "middle", "font-size": 31, "font-weight": 800, fill: "#e2ff32", class: "ui", "data-qc": "1" }, s7Tease);
+
+  /* =========================================================================
+     MASTER DETERMINISTIC RENDERER
+     ========================================================================= */
+  const SCENES = [
+    ["s1", 0.00, 15.95],
+    ["s2", 15.95, 20.65],
+    ["s3", 20.65, 36.60],
+    ["s4", 36.60, 74.10],
+    ["s5", 74.10, 101.20],
+    ["s6", 101.20, 114.80],
+    ["s7", 114.80, DUR + 1]
+  ];
+
+  function render(t) {
+    t = clamp(t, 0, DUR);
+    for (const [id, a, b] of SCENES) {
+      document.getElementById(id).classList.toggle("active", t >= a && t < b);
+    }
+
+    if (t < 15.95) {
+      const lp = springPop(t, 0.15, 0.42);
+      s1Left.setAttribute("transform", `translate(460, 480) scale(${lp.toFixed(3)})`);
+      const coolP = eio(seg(t, 3.0, 8.8));
+      const ang = lerp(-55, -135, coolP) * Math.PI / 180;
+      s1DialNeedle.setAttribute("x2", (Math.cos(ang) * 82).toFixed(1));
+      s1DialNeedle.setAttribute("y2", (10 + Math.sin(ang) * 82).toFixed(1));
+      s1TempTxt.textContent = `${Math.round(lerp(74, 68, coolP))}°F`;
+
+      const rp = springPop(t, 9.8, 0.42);
+      s1Right.setAttribute("opacity", rp > 0.01 ? "1" : "0");
+      s1Right.setAttribute("transform", `translate(1140, 480) scale(${rp.toFixed(3)})`);
+      const flick = 1 + Math.sin(t * 22) * 0.14;
+      s1Flame.setAttribute("transform", `translate(-180, -14) scale(1, ${flick.toFixed(3)}) translate(180, 14)`);
+      const shx = t >= 10.5 ? Math.sin(t * 48) * 4.5 : 0;
+      s1Shiver.setAttribute("transform", `translate(${(-40 + shx).toFixed(1)}, 185)`);
+      s1Host.update(t, { expr: t >= 10.2 ? "smirk" : "smile", headTilt: t >= 10.2 ? -6 : 4, armAngle: t >= 10.2 ? -10 : 0, gazeX: -8 });
+    } else if (t < 20.65) {
+      s2Chalk.update(t, 16.0);
+    } else if (t < 36.60) {
+      // S3: Mortgage chart draws cleanly 21.0 -> 33.5
+      const p1 = eio(seg(t, 21.0, 27.5)) * 0.20;
+      const p2 = eio(seg(t, 27.5, 33.2)) * 0.80;
+      s3Chart.update(p1 + p2, t, { zoom: lerp(1.0, 1.03, seg(t, 28.0, 35.0)) });
+      const lp = springPop(t, 25.5, 0.38);
+      s3LowG.setAttribute("transform", `translate(360, ${(s3LowY + 62).toFixed(1)}) scale(${lp.toFixed(3)})`);
+      const hp = springPop(t, 31.8, 0.38);
+      s3HiG.setAttribute("transform", `translate(1310, ${(s3HiY - 62).toFixed(1)}) scale(${hp.toFixed(3)})`);
+      s3GapG.setAttribute("opacity", eo(seg(t, 32.8, 33.6)).toFixed(2));
+      const hd = dropBounce(t, 32.2, -240, 145, 0.56);
+      s3HostG.setAttribute("transform", `translate(1685, ${hd.y.toFixed(1)})`);
+      s3Host.update(t, { expr: "shock", headTilt: Math.sin(t * 9) * 3, gazeX: -8, gazeY: 4 });
+    } else if (t < 74.10) {
+      // S4: Scroll table slightly then ghost out clutter rows
+      const scrY = lerp(0, -52, eio(seg(t, 37.5, 41.2)));
+      s4Scroll.style.transform = `translateY(${scrY.toFixed(1)}px)`;
+      const gOp = lerp(1.0, 0.06, eio(seg(t, 41.2, 43.0)));
+      for (const r of s4GhostRows) r.style.opacity = gOp.toFixed(3);
+      s4B1.setAttribute("stroke-dashoffset", ((1 - eo(seg(t, 45.2, 46.4))) * 400).toFixed(1));
+      s4B2.setAttribute("stroke-dashoffset", ((1 - eo(seg(t, 56.8, 58.0))) * 400).toFixed(1));
+
+      s4MathG.setAttribute("opacity", eo(seg(t, 63.0, 63.8)).toFixed(2));
+      s4Eq1.setAttribute("opacity", eo(seg(t, 63.8, 64.5)).toFixed(2));
+      s4Eq1Ans.setAttribute("opacity", eo(seg(t, 64.8, 65.5)).toFixed(2));
+      s4Line.setAttribute("x2", lerp(175, 1320, eo(seg(t, 65.8, 66.8))).toFixed(1));
+      s4Eq2.setAttribute("opacity", eo(seg(t, 67.6, 68.4)).toFixed(2));
+      s4Eq2Ans.setAttribute("opacity", eo(seg(t, 68.8, 69.6)).toFixed(2));
+      const pp = springPop(t, 70.6, 0.42);
+      const [sx, sy] = shakeXY(t, 70.6, 10, 7);
+      s4PunchG.setAttribute("transform", `translate(${(765 + sx).toFixed(1)}, ${(922 + sy).toFixed(1)}) scale(${pp.toFixed(3)})`);
+
+      const expr = t >= 64.8 ? "shock" : (t >= 56.0 ? "frown" : "neutral");
+      s4Host.update(t, { expr, headTilt: t >= 64.8 ? -7 : 2, armAngle: t >= 64.8 ? -12 : 0, gazeX: -10 });
+    } else if (t < 101.20) {
+      const p = eio(seg(t, 75.5, 93.0));
+      s5Chart.update(p, t, { zoom: lerp(1.0, 1.03, seg(t, 88.0, 99.0)) });
+      s5LowG.setAttribute("transform", `translate(560, ${(s5Chart.mapY(14.51) + 56).toFixed(1)}) scale(${springPop(t, 86.2, 0.38).toFixed(3)})`);
+      s5HiG.setAttribute("transform", `translate(1155, ${(s5Chart.mapY(21.19) - 78).toFixed(1)}) scale(${springPop(t, 92.2, 0.38).toFixed(3)})`);
+      const cd = dropBounce(t, 91.5, -180, 315, 0.56);
+      const tilt = Math.sin(t * 4) * 3;
+      s5CardG.setAttribute("transform", `translate(1600, ${cd.y.toFixed(1)}) rotate(${tilt.toFixed(1)}) scale(${cd.sx.toFixed(3)}, ${cd.sy.toFixed(3)})`);
+      s5CardG.setAttribute("opacity", cd.op.toFixed(2));
+      s5DebtG.setAttribute("transform", `translate(1600, 650) scale(${springPop(t, 95.2, 0.42).toFixed(3)})`);
+    } else if (t < 114.80) {
+      s6EqA.setAttribute("transform", `translate(865, 320) scale(${springPop(t, 102.0, 0.42).toFixed(3)})`);
+      const bp = springPop(t, 105.6, 0.44);
+      const [sx, sy] = shakeXY(t, 105.6, 12, 8);
+      s6EqB.setAttribute("transform", `translate(${(865 + sx).toFixed(1)}, ${(505 + sy).toFixed(1)}) scale(${bp.toFixed(3)})`);
+      s6SubG.setAttribute("transform", `translate(865, 725) scale(${springPop(t, 108.5, 0.42).toFixed(3)})`);
+      for (const item of s6Bills) {
+        const yOff = ((t - 101.2) * 85 + item.phase * 90) % 720;
+        const xWob = Math.sin(t * 3.5 + item.phase) * 26;
+        item.b.setAttribute("transform", `translate(${(item.baseX + xWob).toFixed(1)}, ${(180 + yOff).toFixed(1)}) rotate(${(Math.sin(t * 2 + item.phase) * 18).toFixed(1)}) scale(0.82)`);
+        item.b.setAttribute("opacity", t > 105.2 ? "0.9" : "0");
+      }
+      s6Host.update(t, { expr: t >= 105.6 ? "shock" : "frown", headTilt: -5, armAngle: t >= 105.6 ? -14 : 0, gazeX: -10 });
+    } else {
+      // S7: Golden 2.7% Padlock vs 7.2% Brick Wall
+      s7LeftG.setAttribute("transform", `translate(480, 500) scale(${springPop(t, 115.2, 0.45).toFixed(3)})`);
+      const rOp = eo(seg(t, 118.2, 119.0));
+      s7RightG.setAttribute("opacity", rOp.toFixed(2));
+      // Runner sprints from x=-240 to x=62 (bonks wall at 120.8s!) and recoils slightly
+      let rx = -240;
+      if (t < 120.8) rx = lerp(-240, 66, eo(seg(t, 118.6, 120.8)));
+      else rx = lerp(66, 26, eo(seg(t, 120.8, 121.6)));
+      const [bx, by] = shakeXY(t, 120.8, 12, 8);
+      s7Runner.setAttribute("transform", `translate(${(rx + bx).toFixed(1)}, ${(65 + by).toFixed(1)})`);
+      s7Bonk.setAttribute("opacity", t >= 120.7 && t < 124.5 ? Math.max(0, 1 - (t - 122.0) / 2.5).toFixed(2) : "0");
+      s7Tease.setAttribute("transform", `translate(960, 965) scale(${springPop(t, 125.0, 0.44).toFixed(3)})`);
+    }
+  }
+
+  registerPageContract(DUR, render);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+{
+  "dur": 91.875,
+  "cues": [
+    {
+      "bed": "dark_tension",
+      "start": 0.0,
+      "end": 27.65,
+      "offset": 14.0,
+      "fade_in": 0.65,
+      "fade_out": 0.45,
+      "gain": 1.04,
+      "note": "Scene 1: Obsidian NYSE 12fps B-Roll — Evergreen Cycle (2000 Fiber Optics -> 2022 Cloud Software -> 2026 AI Silicon) + Double-Shock mechanism"
+    },
+    {
+      "bed": "investigative",
+      "start": 27.85,
+      "end": 45.05,
+      "offset": 6.0,
+      "fade_in": 0.45,
+      "fade_out": 0.45,
+      "gain": 0.94,
+      "note": "Scene 2: Crisp #FFFFFF 4 Primary-Source Receipts (FOMC 4.25%, FRED CPI 3.7%, NVDA NT 10-Q ICFR, FRED $8.44T Cash Wall)"
+    },
+    {
+      "bed": "investigative",
+      "start": 45.25,
+      "end": 63.35,
+      "offset": 38.0,
+      "fade_in": 0.45,
+      "fade_out": 0.10,
+      "gain": 0.94,
+      "note": "Scene 3A: Three Timeless Rules intro + Rule 01 ($115.8B sales vs -42% NT 10-Q) -> SURGICAL SILENCE DROP #1 before Rule Two pivot"
+    },
+    {
+      "bed": "investigative",
+      "start": 64.90,
+      "end": 82.95,
+      "offset": 72.0,
+      "fade_in": 0.35,
+      "fade_out": 0.35,
+      "gain": 0.96,
+      "note": "Scene 3B: Rule 02 (Paid Patience above 4% Fed Funds) + Rule 03 (Read Primary Filings before social cheerleaders)"
+    },
+    {
+      "bed": "dark_tension",
+      "start": 83.05,
+      "end": 86.38,
+      "offset": 68.0,
+      "fade_in": 0.30,
+      "fade_out": 0.08,
+      "gain": 1.08,
+      "note": "Scene 4: Green Cutting Mat reveals Nvidia Form NT 10-Q Part III -> SURGICAL SILENCE DROP #2 (86.38-91.875s) right before 'they're sitting right there in black and white' and sharp documentary close 'IN PLAIN SIGHT.'"
+    }
+  ]
+}

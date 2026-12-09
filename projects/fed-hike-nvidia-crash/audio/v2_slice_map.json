@@ -1,0 +1,12 @@
+{
+  "master_dur": 577.625,
+  "chapters": [
+    { "ch": 1, "global_start": 0.000,   "global_end": 106.500, "dur": 106.500, "enter_wipe": false, "exit_wipe": true  },
+    { "ch": 2, "global_start": 106.500, "global_end": 205.625, "dur": 99.125,  "enter_wipe": true,  "exit_wipe": true  },
+    { "ch": 3, "global_start": 205.625, "global_end": 295.125, "dur": 89.500,  "enter_wipe": true,  "exit_wipe": true  },
+    { "ch": 4, "global_start": 295.125, "global_end": 361.625, "dur": 66.500,  "enter_wipe": true,  "exit_wipe": true  },
+    { "ch": 5, "global_start": 361.625, "global_end": 441.375, "dur": 79.750,  "enter_wipe": true,  "exit_wipe": true  },
+    { "ch": 6, "global_start": 441.375, "global_end": 515.625, "dur": 74.250,  "enter_wipe": true,  "exit_wipe": true  },
+    { "ch": 7, "global_start": 515.625, "global_end": 577.625, "dur": 62.000,  "enter_wipe": true,  "exit_wipe": false }
+  ]
+}

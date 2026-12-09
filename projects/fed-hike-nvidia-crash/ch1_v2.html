@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Weird Protocol Ep1 v2 — Ch1: 2PM Double Bomb Hook &amp; Fed Hike</title>
+<link rel="stylesheet" href="shared/weird_protocol.css">
+<style>
+  .led-clock {
+    font-family: "Consolas", "Courier New", monospace;
+    font-weight: 900;
+    letter-spacing: 4px;
+  }
+  .doc-viewport { transform-style: preserve-3d; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- =====================================================================
+       SCENE 1 (0.00 -> 26.40s): EXPLOSIVE 2:00 PM DOUBLE-BOMB COLD OPEN!!
+       0.00-1.55s: Pitch-black NYSE B-roll + glowing red LED 3..2..1 countdown
+       1.55-7.80s: DETONATION #1! Steel FED 4.25% bomb slams down + explosion burst + shockwaves!
+       7.80-17.20s: DETONATION #2! Flaming NVDA -42% GPU rocket + SEC 10-Q bomb collides head-on!
+       17.20-26.40s: Smoke clears -> Smoking Weird Protocol Mascot blown back + "WAIT A SECOND."!
+       ===================================================================== -->
+  <section id="s1" class="scene active">
+    <canvas id="s1-broll" class="broll-canvas" width="960" height="540"></canvas>
+    <div id="s1-credit" class="credit-pill" data-qc-html="1">FOOTAGE: NEW YORK STOCK EXCHANGE · BROAD ST</div>
+    <svg id="s1-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+  </section>
+
+  <!-- =====================================================================
+       SCENE 2 (26.40 -> 45.35s): OBSIDIAN FOMC B-ROLL + FUN COMIC CONTRAST
+       Panicking "Chad 2x NVDA" begging for rate cut + warm blanket vs Fed slamming brake + Smug Weird Mascot!
+       ===================================================================== -->
+  <section id="s2" class="scene">
+    <canvas id="s2-broll" class="broll-canvas" width="960" height="540"></canvas>
+    <div class="credit-pill" data-qc-html="1">FOOTAGE: FEDERAL RESERVE FOMC PODIUM</div>
+    <svg id="s2-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+  </section>
+
+  <!-- =====================================================================
+       SCENE 3 (45.35 -> 62.10s): GREEN CUTTING MAT — FEDERAL RESERVE ACT §2A
+       Real .gov capture + Weird Protocol Mascot pointing right at the Dual Mandate!
+       ===================================================================== -->
+  <section id="s3" class="scene">
+    <div class="desk-stage"><div class="desk-grid"></div></div>
+    <svg id="s3-props" class="layer" viewBox="0 0 1920 1080"></svg>
+    <div id="s3-doc" class="doc-viewport" style="left:170px; top:140px; width:820px; height:690px; opacity:0;">
+      <div class="doc-chrome">
+        <span class="doc-dot" style="background:#ef4444;"></span>
+        <span class="doc-dot" style="background:#f59e0b;"></span>
+        <span class="doc-dot" style="background:#22c55e;"></span>
+        <span class="doc-url">federalreserve.gov/aboutthefed/section2a.htm</span>
+      </div>
+      <div class="doc-scroll-box">
+        <div id="s3-doc-inner" class="doc-inner">
+          <img src="assets/docs/fed_act_2a_plate.png" alt="Federal Reserve Act Section 2A" />
+          <div id="s3-hl1" class="doc-hl-bar" style="left:36.2%; top:50.2%; width:53.5%; height:4.4%; transform:scaleX(0);"></div>
+          <div id="s3-box" class="doc-callout-box" style="left:35.0%; top:41.5%; width:58.0%; height:19.5%; opacity:0;"></div>
+        </div>
+      </div>
+    </div>
+    <svg id="s3-fg" class="layer" viewBox="0 0 1920 1080" style="pointer-events:none;"></svg>
+  </section>
+
+  <!-- =====================================================================
+       SCENE 4 (62.10 -> 77.20s): CRISP #FFFFFF — FRED CPI 3.7% U-TURN + CORE PCE
+       ===================================================================== -->
+  <section id="s4" class="scene">
+    <svg id="s4-bg" class="layer" viewBox="0 0 1920 1080"></svg>
+    <div id="s4-doc" class="doc-viewport" style="left:94px; top:136px; width:560px; height:588px; opacity:0;">
+      <div class="doc-chrome">
+        <span class="doc-dot" style="background:#ef4444;"></span>
+        <span class="doc-dot" style="background:#f59e0b;"></span>
+        <span class="doc-dot" style="background:#22c55e;"></span>
+        <span class="doc-url">fred.stlouisfed.org/series/CPIAUCSL</span>
+      </div>
+      <div class="doc-scroll-box">
+        <div id="s4-doc-inner" class="doc-inner">
+          <img src="assets/docs/fred_cpi_plate.png" alt="FRED CPI Inflation" />
+          <div id="s4-box" class="doc-callout-box" style="left:75.5%; top:39.0%; width:18.5%; height:22.0%; opacity:0;"></div>
+        </div>
+      </div>
+    </div>
+    <svg id="s4-fg" class="layer" viewBox="0 0 1920 1080" style="pointer-events:none;"></svg>
+  </section>
+
+  <!-- =====================================================================
+       SCENE 5 (77.20 -> 106.500s): BOND VIGILANTES 5.1% + FOMC HIKE TO 4.25%
+       ===================================================================== -->
+  <section id="s5" class="scene">
+    <svg id="s5-bg" class="layer" viewBox="0 0 1920 1080"></svg>
+    <div id="s5-doc-10y" class="doc-viewport" style="left:94px; top:146px; width:570px; height:596px; opacity:0;">
+      <div class="doc-chrome">
+        <span class="doc-dot" style="background:#ef4444;"></span>
+        <span class="doc-dot" style="background:#f59e0b;"></span>
+        <span class="doc-dot" style="background:#22c55e;"></span>
+        <span class="doc-url">fred.stlouisfed.org/series/DGS10</span>
+      </div>
+      <div class="doc-scroll-box">
+        <div id="s5-10y-inner" class="doc-inner">
+          <img src="assets/docs/fred_dgs10_plate.png" alt="FRED 10-Year Treasury Yield" />
+          <div id="s5-10y-box" class="doc-callout-box" style="left:77.0%; top:35.0%; width:17.5%; height:22.0%; opacity:0;"></div>
+        </div>
+      </div>
+    </div>
+    <div id="s5-doc-fomc" class="doc-viewport" style="left:94px; top:146px; width:740px; height:670px; opacity:0;">
+      <div class="doc-chrome">
+        <span class="doc-dot" style="background:#ef4444;"></span>
+        <span class="doc-dot" style="background:#f59e0b;"></span>
+        <span class="doc-dot" style="background:#22c55e;"></span>
+        <span class="doc-url">federalreserve.gov/newsevents/pressreleases/monetary</span>
+      </div>
+      <div class="doc-scroll-box">
+        <div id="s5-fomc-inner" class="doc-inner">
+          <img src="assets/docs/fomc_statement_plate.png" alt="Federal Reserve FOMC Press Release" />
+          <div id="s5-fomc-hl" class="doc-hl-bar" style="left:6.5%; top:43.2%; width:83%; height:5.2%; transform:scaleX(0);"></div>
+          <div id="s5-fomc-box" class="doc-callout-box" style="left:5.5%; top:55.5%; width:87%; height:14.5%; opacity:0;"></div>
+        </div>
+      </div>
+    </div>
+    <svg id="s5-fg" class="layer" viewBox="0 0 1920 1080" style="pointer-events:none;"></svg>
+  </section>
+
+  <!-- GLOBAL TRANSITION WIPE & BRIDGE LAYER -->
+  <svg id="wipe-layer" class="layer" viewBox="0 0 1920 1080" style="z-index:95; pointer-events:none;"></svg>
+</div>
+
+<script src="shared/weird_protocol_kit.js"></script>
+<script>
+(function () {
+  const {
+    clamp, lerp, seg, eo, eio, springPop, shakeXY, el, txt,
+    createEditorialBackdrop, createBrollPlayer, addDeskProps,
+    createCrimsonFredChart, createLiquidFillStat, createCrimsonSlashWipe,
+    createSeamlessBridgeWipe, buildFedBuilding, buildGpuChipCharacter,
+    buildSecFolderCharacter, buildDollarBill, createWeirdMascotActor,
+    createComicCast, createExplosionBurst, registerPage
+  } = window.WP;
+
+  // EXACT Whisper-locked Ch1 span: 0.000s -> 106.500s
+  const DUR = 106.500;
+
+  // Frame-locked 27-SFX Vault Cues synced to Whisper master_anchors.json!
+  const EV = [
+    // Scene 1: 3... 2... 1... BOOM! Double Detonation Hook
+    { t: 0.18, sample: "clock_ticking", amp: 0.85 },
+    { t: 0.20, sample: "tension_riser", amp: 0.85 },
+    { t: 0.69, sample: "wood_knock",    amp: 0.85 },
+    { t: 1.17, sample: "wood_knock",    amp: 0.92 },
+    { t: 1.48, sample: "cinema_boom",   amp: 1.00 },
+    { t: 1.56, sample: "glass_crack",   amp: 0.95 },
+    { t: 5.20, sample: "whoosh_deep",   amp: 0.92 },
+    { t: 6.10, sample: "heavy_lever",   amp: 0.95 },
+    { t: 6.40, sample: "anvil_drop",    amp: 0.95 },
+    { t: 12.10, sample: "whoosh_sweep", amp: 0.95 },
+    { t: 13.05, sample: "cinema_boom",  amp: 1.00 },
+    { t: 13.15, sample: "glass_crack",  amp: 0.95 },
+    { t: 17.50, sample: "whoosh_light", amp: 0.90 },
+    { t: 18.60, sample: "pop_clean",    amp: 0.90 },
+    { t: 22.80, sample: "bell_ding",    amp: 0.85 },
+    { t: 26.20, sample: "whoosh_deep",  amp: 0.95 },
+    // Scene 2: "Wait a second..." + Panicking Chad 2x vs Fed Brake
+    { t: 26.50, sample: "suspense_sting", amp: 0.92 },
+    { t: 29.80, sample: "whoosh_light",   amp: 0.85 },
+    { t: 33.40, sample: "anvil_drop",     amp: 0.95 },
+    { t: 35.80, sample: "heavy_lever",    amp: 0.95 },
+    { t: 37.90, sample: "glass_crack",    amp: 0.90 },
+    { t: 41.40, sample: "pop_clean",      amp: 0.90 },
+    { t: 45.15, sample: "whoosh_deep",    amp: 0.95 },
+    // Scene 3: Green Cutting Mat — Fed Act Section 2A
+    { t: 45.55, sample: "paper_rustle",   amp: 0.95 },
+    { t: 49.50, sample: "pop_clean",      amp: 0.88 },
+    { t: 51.80, sample: "swish",          amp: 0.92 },
+    { t: 54.40, sample: "mouse_click",    amp: 0.90 },
+    { t: 57.50, sample: "suspense_sting", amp: 0.92 },
+    { t: 59.10, sample: "wood_knock",     amp: 0.88 },
+    { t: 61.90, sample: "whoosh_deep",    amp: 0.95 },
+    // Scene 4: FRED CPI U-Turn
+    { t: 62.35, sample: "paper_rustle",   amp: 0.92 },
+    { t: 66.20, sample: "swish",          amp: 0.90 },
+    { t: 69.00, sample: "glass_crack",    amp: 0.85 },
+    { t: 72.10, sample: "pop_clean",      amp: 0.88 },
+    { t: 74.00, sample: "ui_click",       amp: 0.85 },
+    { t: 75.30, sample: "ui_click",       amp: 0.85 },
+    { t: 76.95, sample: "whoosh_deep",    amp: 0.95 },
+    // Scene 5: Bond Vigilantes 5.1% + FOMC Hike 4.25%
+    { t: 77.50, sample: "paper_rustle",   amp: 0.92 },
+    { t: 81.50, sample: "tension_riser",  amp: 0.85 },
+    { t: 84.50, sample: "cinema_boom",    amp: 0.92 },
+    { t: 89.20, sample: "wood_knock",     amp: 0.88 },
+    { t: 93.80, sample: "paper_swipe",    amp: 0.95 },
+    { t: 97.40, sample: "swish",          amp: 0.90 },
+    { t: 100.80, sample: "heavy_lever",   amp: 0.95 },
+    { t: 102.20, sample: "cinema_boom",   amp: 0.98 },
+    { t: 106.28, sample: "whoosh_deep",   amp: 0.95 }
+  ];
+
+  // =========================================================================
+  // SCENE 1 (0.00 -> 26.40s): EXPLOSIVE 2:00 PM DOUBLE BOMB COLD OPEN!
+  // =========================================================================
+  const s1Canvas = document.getElementById("s1-broll");
+  const s1Broll = createBrollPlayer(s1Canvas, { dir: "assets/frames/nyse_broll", count: 96, fps: 12 });
+  const s1Credit = document.getElementById("s1-credit");
+  const s1Svg = document.getElementById("s1-svg");
+  const s1Cam = el("g", {}, s1Svg);
+
+  // Subtle crimson radar scanlines on dark NYSE background
+  const s1DarkOverlay = el("g", {}, s1Cam);
+  el("rect", { x: 64, y: 64, width: 1792, height: 952, fill: "none", stroke: "rgba(239,68,68,0.28)", "stroke-width": 2.5 }, s1DarkOverlay);
+  el("rect", { x: 96, y: 92, width: 320, height: 42, rx: 6, fill: "#dc2626" }, s1DarkOverlay);
+  txt("DEC 9, 2026 · LIVE COLLISION", { x: 256, y: 120, "text-anchor": "middle", "font-size": 17, "font-weight": 900, fill: "#ffffff", "letter-spacing": 1.6, class: "mono", "data-qc": "1" }, s1DarkOverlay);
+  txt("WALL STREET · 2:00 PM EASTERN", { x: 1824, y: 120, "text-anchor": "end", "font-size": 17, "font-weight": 800, fill: "#fca5a5", "letter-spacing": 1.8, class: "mono", "data-qc": "1" }, s1DarkOverlay);
+
+  // Phase 1A (0.00 -> 1.95s): Giant Red LED Countdown "3... 2... 1... BOOM!"
+  const s1CountG = el("g", {}, s1Cam);
+  el("rect", { x: 510, y: 310, width: 900, height: 320, rx: 22, fill: "rgba(11,12,14,0.88)", stroke: "#ef4444", "stroke-width": 6, filter: "drop-shadow(0 0 42px rgba(239,68,68,0.5))" }, s1CountG);
+  const s1LedBig = txt("1:59:57", { x: 960, y: 505, "text-anchor": "middle", "font-size": 172, fill: "#ef4444", class: "led-clock", "data-qc": "1" }, s1CountG);
+  const s1LedSub = txt("COUNTDOWN TO 2:00 PM ET", { x: 960, y: 590, "text-anchor": "middle", "font-size": 24, "font-weight": 900, fill: "#ffc400", "letter-spacing": 3.5, class: "mono", "data-qc": "1" }, s1CountG);
+
+  // Phase 1B (1.55 -> 17.80s): TWO PHYSICAL BOMBS COLLIDING!
+  const s1Arena = el("g", { opacity: 0 }, s1Cam);
+  // Flying market candlesticks blasted sideways in background
+  const candles = [];
+  for (let i = 0; i < 10; i++) {
+    const cg = el("g", {}, s1Arena);
+    el("line", { x1: 0, y1: -55, x2: 0, y2: 55, stroke: i % 2 === 0 ? "#ef4444" : "#22c55e", "stroke-width": 4 }, cg);
+    el("rect", { x: -14, y: -32, width: 28, height: 64, rx: 3, fill: i % 2 === 0 ? "#ef4444" : "#22c55e", stroke: "#111215", "stroke-width": 3 }, cg);
+    candles.push({ g: cg, x0: 240 + i * 160, y0: 760 - (i % 3) * 40, vx: (i - 4.5) * 85, vy: -220 - (i % 4) * 55, spin: (i % 2 === 0 ? 1 : -1) * 140 });
+  }
+
+  // BOMB #1: Giant Steel FED 4.25% Heavy Iron Bomb dropping onto left-center!
+  const s1Bomb1 = el("g", { transform: "translate(540, -240)", opacity: 0 }, s1Arena);
+  // Lit sparking fuse
+  el("path", { d: "M 0 -132 Q 26 -188 68 -174", fill: "none", stroke: "#d97706", "stroke-width": 9, "stroke-linecap": "round" }, s1Bomb1);
+  const fuseSpark1 = el("circle", { cx: 68, cy: -174, r: 16, fill: "#ffc400", stroke: "#ef4444", "stroke-width": 5 }, s1Bomb1);
+  // Bomb casing + Fed emblem
+  el("rect", { x: -42, y: -152, width: 84, height: 34, rx: 8, fill: "#334155", stroke: "#111215", "stroke-width": 6 }, s1Bomb1);
+  el("circle", { cx: 0, cy: 0, r: 136, fill: "#18191d", stroke: "#ef4444", "stroke-width": 8, filter: "drop-shadow(0 22px 40px rgba(0,0,0,0.65))" }, s1Bomb1);
+  el("ellipse", { cx: -46, cy: -52, rx: 34, ry: 18, fill: "rgba(255,255,255,0.16)", transform: "rotate(-28, -46, -52)" }, s1Bomb1);
+  txt("BOMB #1 · FED HIKE", { x: 0, y: -42, "text-anchor": "middle", "font-size": 19, "font-weight": 900, fill: "#fca5a5", "letter-spacing": 1.6, class: "mono", "data-qc": "1" }, s1Bomb1);
+  txt("4.25%", { x: 0, y: 38, "text-anchor": "middle", "font-size": 84, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s1Bomb1);
+  txt("2:00 PM ET · +25 BPS", { x: 0, y: 82, "text-anchor": "middle", "font-size": 18, "font-weight": 900, fill: "#ffc400", class: "mono", "data-qc": "1" }, s1Bomb1);
+
+  // BOMB #2: Flaming NVDA -42% GPU Rocket + SEC 10-Q Deadline Bomb streaking from right!
+  const s1Bomb2 = el("g", { transform: "translate(2300, 500)", opacity: 0 }, s1Arena);
+  // Fiery rocket tail plume
+  const rocketFlame = el("path", { d: "M 150 -48 Q 280 -10 340 0 Q 280 10 150 48 Q 210 0 150 -48 Z", fill: "#ef4444", stroke: "#ffc400", "stroke-width": 6 }, s1Bomb2);
+  el("rect", { x: -185, y: -116, width: 340, height: 232, rx: 22, fill: "#0f172a", stroke: "#ffc400", "stroke-width": 8, filter: "drop-shadow(0 22px 44px rgba(0,0,0,0.65))" }, s1Bomb2);
+  el("rect", { x: -185, y: -116, width: 340, height: 48, rx: 14, fill: "#dc2626" }, s1Bomb2);
+  txt("BOMB #2 · NVIDIA + SEC 10-Q", { x: -15, y: -85, "text-anchor": "middle", "font-size": 17, "font-weight": 900, fill: "#ffffff", "letter-spacing": 1.3, class: "mono", "data-qc": "1" }, s1Bomb2);
+  txt("-42%", { x: -15, y: 34, "text-anchor": "middle", "font-size": 82, "font-weight": 900, fill: "#ef4444", class: "ui", "data-qc": "1" }, s1Bomb2);
+  txt("FILE 10-Q TODAY OR LOSE SHELF", { x: -15, y: 88, "text-anchor": "middle", "font-size": 17, "font-weight": 900, fill: "#ffc400", class: "mono", "data-qc": "1" }, s1Bomb2);
+
+  // Two full kinetic explosion bursts BEHIND the headline banner so headline stays 100% legible!
+  const boom1 = createExplosionBurst(s1Cam, { cx: 960, cy: 520, scale: 1.50 });
+  const boom2 = createExplosionBurst(s1Cam, { cx: 1020, cy: 550, scale: 1.68 });
+
+  // Giant Comic Collision Headline Banner (on top of starburst!)
+  const s1Banner = el("g", { transform: "translate(960, 198) scale(0)", opacity: 0 }, s1Cam);
+  el("rect", { x: -660, y: -48, width: 1320, height: 96, rx: 14, fill: "#111215", stroke: "#ffc400", "stroke-width": 5 }, s1Banner);
+  txt("TWO FINANCIAL BOMBS. ONE AFTERNOON.", { x: 0, y: 16, "text-anchor": "middle", "font-size": 46, "font-weight": 900, fill: "#ffffff", "letter-spacing": 2.4, class: "ui", "data-qc": "1" }, s1Banner);
+
+  // Phase 1C (17.60 -> 26.40s): Smoke clears to CRISP WHITE + Smoking Weird Protocol Mascot!
+  const s1MascotStage = el("g", { opacity: 0 }, s1Cam);
+  createEditorialBackdrop(s1MascotStage, "WEIRD PROTOCOL · DEC 9 DOUBLE SHOCK", "FED 4.25%  ×  NVIDIA -42%");
+  const s1HostWrap = el("g", { transform: "translate(520, 600)" }, s1MascotStage);
+  const s1Host = createWeirdMascotActor(s1HostWrap, { imgSrc: "shared/mascot_badge.png", scale: 1.18, pointer: "right" });
+
+  // Right-side Summary Cards beside Smoking Mascot!
+  const s1SummaryG = el("g", {}, s1MascotStage);
+  el("rect", { x: 960, y: 205, width: 820, height: 220, rx: 14, fill: "#ffffff", stroke: "#b91c1c", "stroke-width": 5, filter: "drop-shadow(0 16px 32px rgba(15,23,42,0.12))" }, s1SummaryG);
+  el("rect", { x: 960, y: 205, width: 820, height: 52, rx: 10, fill: "#b91c1c" }, s1SummaryG);
+  txt("BOMB #1 · FEDERAL RESERVE (2:00 PM ET)", { x: 992, y: 239, "font-size": 21, "font-weight": 900, fill: "#ffffff", "letter-spacing": 1.3, class: "mono", "data-qc": "1" }, s1SummaryG);
+  txt("HIKING RATES BACK TO 4.00% – 4.25%", { x: 992, y: 318, "font-size": 36, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1" }, s1SummaryG);
+  txt("Tightening credit right into an AI market meltdown.", { x: 992, y: 368, "font-size": 23, "font-weight": 600, fill: "#475569", class: "ui", "data-qc": "1" }, s1SummaryG);
+
+  el("rect", { x: 960, y: 475, width: 820, height: 235, rx: 14, fill: "#ffffff", stroke: "#111215", "stroke-width": 5, filter: "drop-shadow(0 16px 32px rgba(15,23,42,0.12))" }, s1SummaryG);
+  el("rect", { x: 960, y: 475, width: 820, height: 52, rx: 10, fill: "#111215" }, s1SummaryG);
+  txt("BOMB #2 · NVIDIA SEC 10-Q DEADLINE (TODAY)", { x: 992, y: 509, "font-size": 21, "font-weight": 900, fill: "#ffc400", "letter-spacing": 1.3, class: "mono", "data-qc": "1" }, s1SummaryG);
+  txt("-42% CRASH  +  LOSE SHELF RISK", { x: 992, y: 588, "font-size": 36, "font-weight": 900, fill: "#b91c1c", class: "ui", "data-qc": "1" }, s1SummaryG);
+  txt("5-day Rule 12b-25 grace window expires tonight.", { x: 992, y: 638, "font-size": 23, "font-weight": 600, fill: "#475569", class: "ui", "data-qc": "1" }, s1SummaryG);
+  const s1FoldMini = buildSecFolderCharacter(1685, 608, 0.52, "10-Q");
+  s1FoldMini.stamp.setAttribute("opacity", "1");
+  s1SummaryG.appendChild(s1FoldMini.g);
+
+  // Bottom Hook Punch Bar
+  el("rect", { x: 960, y: 760, width: 820, height: 84, rx: 10, fill: "#ffc400", stroke: "#111215", "stroke-width": 4.5 }, s1SummaryG);
+  txt("SAME CLOCK. SAME DAY. ZERO MERCY.", { x: 1370, y: 814, "text-anchor": "middle", "font-size": 30, "font-weight": 900, fill: "#111215", "letter-spacing": 1.6, class: "ui", "data-qc": "1" }, s1SummaryG);
+
+  // =========================================================================
+  // SCENE 2 (26.40 -> 45.35s): OBSIDIAN FOMC B-ROLL + COMIC CHAD 2x VS FED BRAKE!
+  // =========================================================================
+  const s2Canvas = document.getElementById("s2-broll");
+  const s2Broll = createBrollPlayer(s2Canvas, { dir: "assets/frames/fed_fomc_podium", count: 96, fps: 12 });
+  const s2Svg = document.getElementById("s2-svg");
+  const s2Cam = el("g", {}, s2Svg);
+
+  txt("THE DECEMBER 9 PARADOX", { x: 96, y: 112, "font-size": 22, "font-weight": 900, fill: "#ffc400", "letter-spacing": 2.4, class: "mono", "data-qc": "1" }, s2Cam);
+  const s2Liq = createLiquidFillStat(s2Cam, {
+    cx: 480, cy: 560, label: "4.25%",
+    sub: "SLAMMING THE BRAKES INTO A CRASH",
+    fontSize: 220, fillCol: "#ef4444", idPrefix: "s2-liq"
+  });
+
+  // Right-side Comic Skit Stage inside Obsidian Scene: Panicking Chad 2x vs Fed Brake!
+  const s2BoxA = el("g", {}, s2Cam);
+  el("rect", { x: 940, y: 170, width: 880, height: 340, rx: 16, fill: "rgba(15,23,42,0.88)", stroke: "#475569", "stroke-width": 3.5 }, s2BoxA);
+  txt("NORMAL CRASH PLAYBOOK", { x: 980, y: 218, "font-size": 19, "font-weight": 900, fill: "#94a3b8", "letter-spacing": 1.6, class: "mono", "data-qc": "1" }, s2BoxA);
+  txt("Stock Crashes → Fed Rushes In With Rate Cuts", { x: 980, y: 274, "font-size": 32, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s2BoxA);
+  txt("+ emergency liquidity & a warm blanket", { x: 980, y: 318, "font-size": 22, "font-weight": 600, fill: "#cbd5e1", class: "ui", "data-qc": "1" }, s2BoxA);
+
+  // Hilarious Panicking Retail Bro ("Chad 2x NVDA") inside Box A begging for cuts!
+  const s2ChadWrap = el("g", { transform: "translate(1685, 345)" }, s2BoxA);
+  const s2Chad = createComicCast(s2ChadWrap, { role: "retail_bro", scale: 0.62 });
+
+  // Crimson slash X + "NOT TODAY." stamp over Box A!
+  const s2SlashX = el("g", { opacity: 0 }, s2Cam);
+  el("line", { x1: 960, y1: 190, x2: 1800, y2: 490, stroke: "#ef4444", "stroke-width": 12, "stroke-linecap": "round" }, s2SlashX);
+  el("line", { x1: 1800, y1: 190, x2: 960, y2: 490, stroke: "#ef4444", "stroke-width": 12, "stroke-linecap": "round" }, s2SlashX);
+  const s2NotToday = el("g", { transform: "translate(1380, 340) rotate(-7) scale(0)" }, s2SlashX);
+  el("rect", { x: -180, y: -44, width: 360, height: 88, rx: 12, fill: "#dc2626", stroke: "#ffffff", "stroke-width": 5 }, s2NotToday);
+  txt("NOT TODAY.", { x: 0, y: 16, "text-anchor": "middle", "font-size": 44, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s2NotToday);
+
+  // Box B: Reality Today + Smug Weird Protocol Mascot chuckling!
+  const s2BoxB = el("g", { opacity: 0 }, s2Cam);
+  el("rect", { x: 940, y: 555, width: 880, height: 355, rx: 16, fill: "rgba(127,29,29,0.92)", stroke: "#ffc400", "stroke-width": 4.5 }, s2BoxB);
+  txt("TODAY · DECEMBER 9, 2026", { x: 980, y: 604, "font-size": 19, "font-weight": 900, fill: "#ffc400", "letter-spacing": 1.6, class: "mono", "data-qc": "1" }, s2BoxB);
+  txt("Nvidia -42% → FED HIKES +25 BPS", { x: 980, y: 668, "font-size": 36, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s2BoxB);
+  txt("Slamming the brakes while Silicon Valley slides.", { x: 980, y: 716, "font-size": 24, "font-weight": 700, fill: "#fecaca", class: "ui", "data-qc": "1" }, s2BoxB);
+  const s2HostWrap = el("g", { transform: "translate(1690, 775)" }, s2BoxB);
+  const s2Host = createWeirdMascotActor(s2HostWrap, { imgSrc: "shared/mascot_badge.png", scale: 0.72 });
+
+  // =========================================================================
+  // SCENE 3 (45.35 -> 62.10s): GREEN CUTTING MAT — FEDERAL RESERVE ACT §2A
+  // =========================================================================
+  const s3Props = document.getElementById("s3-props");
+  addDeskProps(s3Props);
+  const s3Fg = document.getElementById("s3-fg");
+  const s3Doc = document.getElementById("s3-doc");
+  const s3DocInner = document.getElementById("s3-doc-inner");
+  const s3Hl1 = document.getElementById("s3-hl1");
+  const s3Box = document.getElementById("s3-box");
+
+  el("rect", { x: 170, y: 74, width: 520, height: 44, rx: 6, fill: "#ffc400" }, s3Fg);
+  txt("OFFICIAL LAW · 12 U.S.C. § 225A (SECTION 2A)", { x: 430, y: 103, "text-anchor": "middle", "font-size": 18, "font-weight": 900, fill: "#111215", "letter-spacing": 1.3, class: "mono", "data-qc": "1" }, s3Fg);
+
+  // Right-side Mandate Cards + Pointing Weird Protocol Mascot!
+  const s3Card1 = el("g", { opacity: 0 }, s3Fg);
+  el("rect", { x: 1055, y: 148, width: 695, height: 120, rx: 12, fill: "#faf8f2", stroke: "#111215", "stroke-width": 4.5 }, s3Card1);
+  el("rect", { x: 1055, y: 148, width: 16, height: 120, rx: 4, fill: "#15803d" }, s3Card1);
+  txt("LEGAL JOB #1 · CONGRESS MANDATE", { x: 1094, y: 186, "font-size": 16, "font-weight": 900, fill: "#15803d", class: "mono", "data-qc": "1" }, s3Card1);
+  txt("MAXIMUM EMPLOYMENT", { x: 1094, y: 234, "font-size": 34, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1" }, s3Card1);
+
+  const s3Card2 = el("g", { opacity: 0 }, s3Fg);
+  el("rect", { x: 1055, y: 296, width: 695, height: 120, rx: 12, fill: "#faf8f2", stroke: "#111215", "stroke-width": 4.5 }, s3Card2);
+  el("rect", { x: 1055, y: 296, width: 16, height: 120, rx: 4, fill: "#b91c1c" }, s3Card2);
+  txt("LEGAL JOB #2 · PRICE STABILITY", { x: 1094, y: 334, "font-size": 16, "font-weight": 900, fill: "#b91c1c", class: "mono", "data-qc": "1" }, s3Card2);
+  txt("STABLE PRICES AT 2.0%", { x: 1094, y: 382, "font-size": 34, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1" }, s3Card2);
+
+  // Mascot pointing straight left toward the Federal Reserve Act doc!
+  const s3HostWrap = el("g", { transform: "translate(1410, 660)" }, s3Fg);
+  const s3Host = createWeirdMascotActor(s3HostWrap, { imgSrc: "shared/mascot_badge.png", scale: 0.88, pointer: "left" });
+
+  // Bottom crimson punchline bar (clears mug & pencil cleanly!)
+  const s3Punch = el("g", { opacity: 0 }, s3Fg);
+  el("rect", { x: 170, y: 866, width: 1410, height: 84, rx: 10, fill: "#b91c1c", stroke: "#ffffff", "stroke-width": 4 }, s3Punch);
+  txt("NOT ON THAT PAGE: RESCUING TECH STOCK PORTFOLIOS.", { x: 875, y: 920, "text-anchor": "middle", "font-size": 33, "font-weight": 900, fill: "#ffffff", "letter-spacing": 1.3, class: "ui", "data-qc": "1" }, s3Punch);
+
+  // =========================================================================
+  // SCENE 4 (62.10 -> 77.20s): CRISP #FFFFFF — FRED CPI 3.7% U-TURN + CORE PCE
+  // =========================================================================
+  const s4Bg = document.getElementById("s4-bg");
+  const s4Fg = document.getElementById("s4-fg");
+  createEditorialBackdrop(s4Bg, "01 · WHY THE FED MUST HIKE", "FRED · CPIAUCSL & CORE PCE");
+
+  const s4Doc = document.getElementById("s4-doc");
+  const s4DocInner = document.getElementById("s4-doc-inner");
+  const s4Box = document.getElementById("s4-box");
+
+  const cpiChart = createCrimsonFredChart(s4Bg, {
+    x: 740, y: 245, w: 1055, h: 420,
+    title: "Headline CPI Turned Straight Back Up",
+    subtitle: "U.S. Consumer Price Index (YoY %, 2024–Late 2026)",
+    source: "Source: Bureau of Labor Statistics / FRED (CPIAUCSL)",
+    data: [
+      ["M24", 3.5], ["J24", 3.0], ["S24", 2.4], ["J25", 2.9], ["J25B", 2.5],
+      ["O25", 2.6], ["J26", 2.9], ["A26", 3.1], ["J26B", 3.4], ["O26", 3.7]
+    ],
+    yMin: 1.5, yMax: 4.2,
+    yTicks: [2.0, 2.5, 3.0, 3.5, 4.0],
+    xLabels: [
+      { idxFrac: 0.0, text: "2024" }, { idxFrac: 0.36, text: "2025" },
+      { idxFrac: 0.72, text: "Mid '26" }, { idxFrac: 1.0, text: "Late '26" }
+    ],
+    refLines: [{ val: 2.0, label: "2.0% FED TARGET", color: "#15803d", labelLeft: true }],
+    idPrefix: "v2-cpi"
+  });
+
+  const s4UturnPill = el("g", { transform: "translate(1660, 246) scale(0)" }, s4Fg);
+  el("rect", { x: -135, y: -28, width: 270, height: 56, rx: 10, fill: "#b91c1c", stroke: "#111215", "stroke-width": 4 }, s4UturnPill);
+  txt("3.7% U-TURN!", { x: 0, y: 10, "text-anchor": "middle", "font-size": 28, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s4UturnPill);
+
+  // Core PCE 4-Month Climb Bar Box (Bottom Right)
+  const s4PceBox = el("g", { opacity: 0 }, s4Fg);
+  el("rect", { x: 700, y: 765, width: 1120, height: 205, rx: 14, fill: "#ffffff", stroke: "#111215", "stroke-width": 4 }, s4PceBox);
+  el("rect", { x: 700, y: 765, width: 1120, height: 42, rx: 10, fill: "#111215" }, s4PceBox);
+  txt("CORE PCE — THE FED'S FAVOURITE GAUGE · 4 STRAIGHT MONTHS UP", { x: 728, y: 793, "font-size": 17, "font-weight": 900, fill: "#ffc400", "letter-spacing": 1.3, class: "mono", "data-qc": "1" }, s4PceBox);
+  txt("3.00% → 3.14%", { x: 730, y: 882, "font-size": 46, "font-weight": 900, fill: "#b91c1c", class: "ui", "data-qc": "1" }, s4PceBox);
+  txt("Refusing to return to 2.0%", { x: 730, y: 924, "font-size": 22, "font-weight": 700, fill: "#475569", class: "ui", "data-qc": "1" }, s4PceBox);
+
+  const pceBars = [
+    { lbl: "M1", v: "3.00%", h: 52, col: "#334155" },
+    { lbl: "M2", v: "3.04%", h: 68, col: "#334155" },
+    { lbl: "M3", v: "3.09%", h: 86, col: "#1e293b" },
+    { lbl: "M4", v: "3.14%", h: 112, col: "#b91c1c" }
+  ].map((b, i) => {
+    const bx = 1235 + i * 138;
+    const r = el("rect", { x: bx, y: 940 - b.h, width: 92, height: b.h, rx: 6, fill: b.col }, s4PceBox);
+    const vt = txt(b.v, { x: bx + 46, y: 932 - b.h, "text-anchor": "middle", "font-size": 18, "font-weight": 900, fill: b.col, class: "mono", "data-qc": "1" }, s4PceBox);
+    return { r, vt, b };
+  });
+
+  // Left note under FRED CPI plate
+  el("rect", { x: 94, y: 765, width: 560, height: 205, rx: 14, fill: "#fef2f2", stroke: "#b91c1c", "stroke-width": 4 }, s4Fg);
+  txt("INFLATION WAS SUPPOSED TO BE DEAD.", { x: 122, y: 830, "font-size": 23, "font-weight": 900, fill: "#7f1d1d", class: "ui", "data-qc": "1" }, s4Fg);
+  txt("Instead, it turned right back around.", { x: 122, y: 882, "font-size": 24, "font-weight": 700, fill: "#111215", class: "ui", "data-qc": "1" }, s4Fg);
+  txt("SOURCE: ST. LOUIS FED · FRED CPIAUCSL", { x: 122, y: 936, "font-size": 15, "font-weight": 800, fill: "#64748b", class: "mono", "data-qc": "1" }, s4Fg);
+
+  // =========================================================================
+  // SCENE 5 (77.20 -> 106.500s): BOND VIGILANTES 5.1% -> FOMC HIKE TO 4.25%
+  // =========================================================================
+  const s5Bg = document.getElementById("s5-bg");
+  const s5Fg = document.getElementById("s5-fg");
+  createEditorialBackdrop(s5Bg, "01 · THE 5.1% BOND VIGILANTE TRAP", "FRED DGS10 · FOMC DECISION");
+
+  const s5Doc10y = document.getElementById("s5-doc-10y");
+  const s510yInner = document.getElementById("s5-10y-inner");
+  const s510yBox = document.getElementById("s5-10y-box");
+  const s5DocFomc = document.getElementById("s5-doc-fomc");
+  const s5FomcInner = document.getElementById("s5-fomc-inner");
+  const s5FomcHl = document.getElementById("s5-fomc-hl");
+  const s5FomcBox = document.getElementById("s5-fomc-box");
+
+  // Phase 5A (77.20 -> 93.60s): 10Y Bond Vigilantes Trap
+  const s5PhaseA = el("g", {}, s5Fg);
+  el("rect", { x: 94, y: 768, width: 570, height: 180, rx: 14, fill: "#111215", stroke: "#b91c1c", "stroke-width": 4.5 }, s5PhaseA);
+  txt("5.1% DANGER CLIFF", { x: 379, y: 836, "text-anchor": "middle", "font-size": 40, "font-weight": 900, fill: "#ef4444", class: "ui", "data-qc": "1" }, s5PhaseA);
+  txt("Debt service spirals · Mortgages freeze solid", { x: 379, y: 896, "text-anchor": "middle", "font-size": 21, "font-weight": 700, fill: "#e2e8f0", class: "ui", "data-qc": "1" }, s5PhaseA);
+
+  const s5FedWrap = el("g", { transform: "translate(880, 560)" }, s5PhaseA);
+  const s5Fed = buildFedBuilding(0, 0, 0.92, "THE FED");
+  s5FedWrap.appendChild(s5Fed.g);
+
+  // Two fork cards showing why the Fed is trapped!
+  const s5Opt1 = el("g", { opacity: 0 }, s5PhaseA);
+  el("rect", { x: 1120, y: 200, width: 695, height: 245, rx: 14, fill: "#ffffff", stroke: "#b91c1c", "stroke-width": 4.5 }, s5Opt1);
+  el("rect", { x: 1120, y: 200, width: 695, height: 48, rx: 10, fill: "#b91c1c" }, s5Opt1);
+  txt("IF FED BLINKS TO SAVE AI STOCKS...", { x: 1152, y: 232, "font-size": 19, "font-weight": 900, fill: "#ffffff", class: "mono", "data-qc": "1" }, s5Opt1);
+  txt("Bond Vigilantes Revolt!", { x: 1152, y: 312, "font-size": 36, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1" }, s5Opt1);
+  txt("Long-term Treasury yields spike past 5.1% anyway.", { x: 1152, y: 366, "font-size": 23, "font-weight": 600, fill: "#475569", class: "ui", "data-qc": "1" }, s5Opt1);
+
+  const s5Opt2 = el("g", { opacity: 0 }, s5PhaseA);
+  el("rect", { x: 1120, y: 545, width: 695, height: 245, rx: 14, fill: "#ffffff", stroke: "#111215", "stroke-width": 4.5 }, s5Opt2);
+  el("rect", { x: 1120, y: 545, width: 695, height: 48, rx: 10, fill: "#111215" }, s5Opt2);
+  txt("THE ONLY MOVE LEFT · TODAY 2:00 PM", { x: 1152, y: 577, "font-size": 19, "font-weight": 900, fill: "#ffc400", class: "mono", "data-qc": "1" }, s5Opt2);
+  txt("HIKE +25 BPS → 4.00% – 4.25%", { x: 1152, y: 656, "font-size": 34, "font-weight": 900, fill: "#b91c1c", class: "ui", "data-qc": "1" }, s5Opt2);
+  txt("Defend inflation credibility — ignore Silicon Valley.", { x: 1152, y: 710, "font-size": 23, "font-weight": 600, fill: "#475569", class: "ui", "data-qc": "1" }, s5Opt2);
+
+  // Phase 5B (93.60 -> 106.500s): FOMC Press Release + Rate Lever Slam + Mascot Shrug!
+  const s5PhaseB = el("g", { opacity: 0 }, s5Fg);
+  txt("THE FED IS TRAPPED.", { x: 1365, y: 230, "text-anchor": "middle", "font-size": 52, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1" }, s5PhaseB);
+  const s5LeverPivot = el("g", { transform: "translate(1070, 470)" }, s5PhaseB);
+  el("rect", { x: -48, y: 12, width: 96, height: 44, rx: 8, fill: "#1e293b", stroke: "#111215", "stroke-width": 5 }, s5LeverPivot);
+  const s5LeverArm = el("g", {}, s5LeverPivot);
+  el("line", { x1: 0, y1: 14, x2: 0, y2: -118, stroke: "#111215", "stroke-width": 12, "stroke-linecap": "round" }, s5LeverArm);
+  el("circle", { cx: 0, cy: -124, r: 22, fill: "#dc2626", stroke: "#111215", "stroke-width": 5 }, s5LeverArm);
+
+  const s5HostWrap = el("g", { transform: "translate(1545, 505)" }, s5PhaseB);
+  const s5Host = createWeirdMascotActor(s5HostWrap, { imgSrc: "shared/mascot_badge.png", scale: 0.72 });
+
+  const s5Stamp = el("g", { transform: "translate(1365, 735) rotate(-2) scale(0)" }, s5PhaseB);
+  el("rect", { x: -415, y: -62, width: 830, height: 124, rx: 14, fill: "#b91c1c", stroke: "#111215", "stroke-width": 6 }, s5Stamp);
+  txt("+25 BPS → 4.00% – 4.25%", { x: 0, y: 18, "text-anchor": "middle", "font-size": 52, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s5Stamp);
+
+  const s5CloseBar = el("g", { opacity: 0 }, s5PhaseB);
+  el("rect", { x: 945, y: 845, width: 840, height: 76, rx: 10, fill: "#111215" }, s5CloseBar);
+  txt("NO MATTER WHAT NVIDIA IS DOING.", { x: 1365, y: 894, "text-anchor": "middle", "font-size": 31, "font-weight": 900, fill: "#ffc400", "letter-spacing": 1.6, class: "ui", "data-qc": "1" }, s5CloseBar);
+
+  // Global Crimson Slash Wipes + Seamless Bridge Wipe OUT at 106.28 -> 106.500s!
+  const wipeSvg = document.getElementById("wipe-layer");
+  const slashWipe = createCrimsonSlashWipe(wipeSvg, { accent: "#b91c1c" });
+  const bridgeOut = createSeamlessBridgeWipe(wipeSvg, DUR, { enter: false, exit: true, accent: "#b91c1c" });
+
+  const scenes = [
+    document.getElementById("s1"), document.getElementById("s2"),
+    document.getElementById("s3"), document.getElementById("s4"),
+    document.getElementById("s5")
+  ];
+  function showScene(idx) { scenes.forEach((s, i) => s.classList.toggle("active", i === idx)); }
+
+  function render(t) {
+    slashWipe.update(t, [26.22, 45.16, 61.92, 77.00]);
+    bridgeOut.update(t);
+
+    if (t < 26.40) {
+      showScene(0);
+      const isMascotPhase = t >= 17.55;
+      s1Credit.style.display = isMascotPhase ? "none" : "block";
+      if (!isMascotPhase) {
+        s1Broll.draw(t, { zoom: lerp(1.04, 1.16, seg(t, 0, 17.5)), overlay: "rgba(11,12,14,0.72)", desat: 0.72 });
+      }
+      // Heavy kinetic impact camera shake on Detonation #1 (1.48s) and Detonation #2 (13.05s)!
+      const [x1, y1] = shakeXY(t, 1.48, 28, 20);
+      const [x2, y2] = shakeXY(t, 6.20, 14, 10);
+      const [x3, y3] = shakeXY(t, 13.05, 34, 24);
+      s1Cam.setAttribute("transform", `translate(${(x1 + x2 + x3).toFixed(1)}, ${(y1 + y2 + y3).toFixed(1)})`);
+
+      // Phase 1A: 3... 2... 1... BOOM! LED Clock (0.00 -> 1.75s)
+      if (t < 1.78) {
+        s1CountG.setAttribute("opacity", "1");
+        if (t < 0.65) { s1LedBig.textContent = "1:59:57"; s1LedSub.textContent = "THREE..."; }
+        else if (t < 1.12) { s1LedBig.textContent = "1:59:58"; s1LedSub.textContent = "TWO..."; }
+        else if (t < 1.44) { s1LedBig.textContent = "1:59:59"; s1LedSub.textContent = "ONE..."; }
+        else { s1LedBig.textContent = "2:00:00"; s1LedSub.textContent = "BOOM!!"; s1LedBig.setAttribute("fill", "#ffc400"); }
+      } else {
+        s1CountG.setAttribute("opacity", "0");
+      }
+
+      // Phase 1B: Double Bombs Arena (1.50 -> 17.55s)
+      const inArena = (t >= 1.50 && !isMascotPhase);
+      s1Arena.setAttribute("opacity", inArena ? "1" : "0");
+      s1Banner.setAttribute("opacity", inArena ? "1" : "0");
+      if (inArena) {
+        const bp = springPop(t, 1.65, 0.36);
+        s1Banner.setAttribute("transform", `translate(960, 198) scale(${bp.toFixed(3)})`);
+
+        // Flying candlesticks blasted outward from 1.50s
+        const cdt = Math.max(0, t - 1.50);
+        candles.forEach((c) => {
+          const cx = c.x0 + c.vx * cdt * 0.65;
+          const cy = c.y0 + c.vy * cdt * 0.65 + 210 * cdt * cdt * 0.35;
+          c.g.setAttribute("transform", `translate(${cx.toFixed(1)}, ${cy.toFixed(1)}) rotate(${(c.spin * cdt).toFixed(1)})`);
+          c.g.setAttribute("opacity", clamp(1 - cdt * 0.22).toFixed(2));
+        });
+
+        // Bomb #1 (Fed 4.25%) drops in from top -> visible once inside frame (5.45s+)!
+        s1Bomb1.setAttribute("opacity", t >= 5.45 ? "1" : "0");
+        const b1Drop = eo(seg(t, 5.20, 6.20));
+        const b1Y = lerp(180, 585, b1Drop);
+        const b1Recoil = t >= 13.05 ? lerp(0, -65, eo(seg(t, 13.05, 13.45))) : 0;
+        const b1Rot = t >= 13.05 ? lerp(0, -11, eo(seg(t, 13.05, 13.45))) : Math.sin(t * 9) * 2.5;
+        s1Bomb1.setAttribute("transform", `translate(${(540 + b1Recoil).toFixed(1)}, ${b1Y.toFixed(1)}) rotate(${b1Rot.toFixed(1)})`);
+        fuseSpark1.setAttribute("r", (14 + Math.sin(t * 36) * 6).toFixed(1));
+
+        // Bomb #2 (Nvidia -42% GPU Rocket) streaks in from right -> visible cleanly inside frame (12.40s+)!
+        s1Bomb2.setAttribute("opacity", t >= 12.40 ? "1" : "0");
+        const b2Fly = eo(seg(t, 12.30, 13.08));
+        const b2X = lerp(1720, 1295, b2Fly);
+        const b2Y = 585 + Math.sin(t * 22) * (t < 13.1 ? 6 : 2);
+        const b2Rot = t >= 13.05 ? lerp(-4, 6, eo(seg(t, 13.05, 13.45))) : -4;
+        s1Bomb2.setAttribute("transform", `translate(${b2X.toFixed(1)}, ${b2Y.toFixed(1)}) rotate(${b2Rot.toFixed(1)})`);
+        rocketFlame.setAttribute("transform", `scale(${(0.9 + Math.sin(t * 40) * 0.25).toFixed(2)}, 1)`);
+      } else {
+        s1Bomb1.setAttribute("opacity", "0");
+        s1Bomb2.setAttribute("opacity", "0");
+      }
+
+      // Trigger full kinetic explosions right on Whisper BOOM (1.48s) and Collision (13.05s)!
+      boom1.update(t, 1.48, 1.75);
+      boom2.update(t, 13.05, 2.00);
+
+      // Phase 1C (17.55 -> 26.40s): Crisp White Stage + Smoking Weird Protocol Mascot!
+      s1MascotStage.setAttribute("opacity", isMascotPhase ? "1" : "0");
+      if (isMascotPhase) {
+        const lt = t - 17.55;
+        const mSlide = eo(seg(lt, 0.0, 0.55));
+        const mx = lerp(-180, 480, mSlide);
+        s1HostWrap.setAttribute("transform", `translate(${mx.toFixed(1)}, 650)`);
+        const sp = springPop(t, 18.60, 0.34);
+        s1Host.update(t, {
+          mood: "smoking",
+          tilt: lerp(-22, -4, mSlide),
+          speech: t >= 24.5 ? "WAIT A SECOND..." : "DOUBLE BOMB?!",
+          speechScale: sp
+        });
+      }
+    } else if (t < 45.35) {
+      showScene(1);
+      const lt = t - 26.40;
+      s2Broll.draw(lt, { zoom: lerp(1.03, 1.12, seg(lt, 0, 19)), overlay: "rgba(15,16,19,0.78)", desat: 0.78 });
+      const [sx, sy] = shakeXY(t, 35.80, 14, 9);
+      s2Cam.setAttribute("transform", `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
+      s2Liq.update(eio(seg(lt, 0.2, 4.5)), t);
+
+      // Chad 2x NVDA panicking & flailing with hair on fire!
+      s2Chad.update(t, { expr: "scream", onFire: true, flail: true, showSweat: true, tilt: Math.sin(t * 10) * 6 });
+
+      // "NOT TODAY." slash slam at 35.80s!
+      const slashOn = t >= 35.60;
+      s2SlashX.setAttribute("opacity", slashOn ? eo(seg(t, 35.60, 35.95)).toFixed(2) : "0");
+      const np = springPop(t, 35.75, 0.36);
+      s2NotToday.setAttribute("transform", `translate(1380, 340) rotate(-7) scale(${np.toFixed(3)})`);
+
+      // Box B Reality + Smug Weird Protocol Mascot chuckling!
+      const bIn = eo(seg(t, 36.20, 37.00));
+      s2BoxB.setAttribute("opacity", bIn.toFixed(2));
+      s2Host.update(t, {
+        mood: "smug",
+        speech: t >= 41.2 ? "WHY HIKE?!" : "BRAKES ON!",
+        speechScale: springPop(t, 37.0, 0.34)
+      });
+    } else if (t < 62.10) {
+      showScene(2);
+      const lt = t - 45.35;
+      const dIn = eo(seg(lt, 0.0, 0.75));
+      const scY = lerp(0, -40, eio(seg(lt, 3.0, 11.0)));
+      s3Doc.style.opacity = dIn.toFixed(2);
+      s3Doc.style.transform = `perspective(1400px) rotateY(${lerp(-9, -2, dIn).toFixed(2)}deg) translateY(${lerp(28, 0, dIn).toFixed(1)}px)`;
+      s3DocInner.style.transform = `translateY(${scY.toFixed(1)}px)`;
+      s3Hl1.style.transform = `scaleX(${eo(seg(t, 51.75, 53.10)).toFixed(3)})`;
+      s3Box.style.opacity = eo(seg(t, 54.30, 54.85)).toFixed(2);
+      s3Card1.setAttribute("opacity", eo(seg(t, 49.40, 50.10)).toFixed(2));
+      s3Card2.setAttribute("opacity", eo(seg(t, 51.60, 52.30)).toFixed(2));
+      s3Punch.setAttribute("opacity", eo(seg(t, 57.40, 58.10)).toFixed(2));
+      s3Host.update(t, {
+        mood: t >= 57.4 ? "shock" : "smug",
+        speech: t >= 57.4 ? "NOT TECH STOCKS!" : "READ THE LAW!",
+        speechScale: springPop(t, 47.0, 0.36)
+      });
+    } else if (t < 77.20) {
+      showScene(3);
+      const lt = t - 62.10;
+      const dIn = eo(seg(lt, 0.0, 0.70));
+      s4Doc.style.opacity = dIn.toFixed(2);
+      s4Doc.style.transform = `translateY(${lerp(24, 0, dIn).toFixed(1)}px)`;
+      s4DocInner.style.transform = `translateY(${lerp(0, -30, eio(seg(lt, 2.0, 10.0))).toFixed(1)}px)`;
+      s4Box.style.opacity = eo(seg(lt, 4.0, 4.6)).toFixed(2);
+
+      cpiChart.update(eio(seg(lt, 0.3, 6.8)), t, { zoom: lerp(1.0, 1.025, seg(lt, 0, 15)), refProgs: [eo(seg(lt, 1.5, 3.0))] });
+      const up = springPop(lt, 6.8, 0.36);
+      s4UturnPill.setAttribute("transform", `translate(1660, 246) scale(${up.toFixed(3)})`);
+      s4PceBox.setAttribute("opacity", eo(seg(lt, 8.8, 9.6)).toFixed(2));
+      pceBars.forEach((pb, i) => {
+        const bp = eo(seg(lt, 9.5 + i * 0.75, 10.1 + i * 0.75));
+        const ch = pb.b.h * bp;
+        pb.r.setAttribute("y", (940 - ch).toFixed(1));
+        pb.r.setAttribute("height", ch.toFixed(1));
+        pb.vt.setAttribute("opacity", bp.toFixed(2));
+      });
+    } else {
+      showScene(4);
+      const lt = t - 77.20;
+      const isFomc = t >= 93.60;
+      s5PhaseA.setAttribute("opacity", isFomc ? "0" : "1");
+      s5PhaseB.setAttribute("opacity", isFomc ? "1" : "0");
+
+      if (!isFomc) {
+        s5DocFomc.style.opacity = "0";
+        const dIn = eo(seg(lt, 0.0, 0.7));
+        s5Doc10y.style.opacity = dIn.toFixed(2);
+        s510yInner.style.transform = `translateY(${lerp(0, -34, eio(seg(lt, 2.0, 12.0))).toFixed(1)}px)`;
+        s510yBox.style.opacity = eo(seg(lt, 5.0, 5.7)).toFixed(2);
+        s5Fed.sweat.setAttribute("opacity", lt > 3.0 ? "1" : "0");
+        s5FedWrap.setAttribute("transform", `translate(880, ${(560 + Math.sin(t * 6) * 5).toFixed(1)})`);
+        s5Opt1.setAttribute("opacity", eo(seg(lt, 7.2, 8.0)).toFixed(2));
+        s5Opt2.setAttribute("opacity", eo(seg(lt, 11.5, 12.3)).toFixed(2));
+      } else {
+        s5Doc10y.style.opacity = "0";
+        const ft = t - 93.60;
+        const fIn = eo(seg(ft, 0.0, 0.65));
+        s5DocFomc.style.opacity = fIn.toFixed(2);
+        s5FomcInner.style.transform = `translateY(${lerp(0, -32, eio(seg(ft, 1.5, 9.0))).toFixed(1)}px)`;
+        s5FomcHl.style.transform = `scaleX(${eo(seg(ft, 3.6, 4.8)).toFixed(3)})`;
+        s5FomcBox.style.opacity = eo(seg(ft, 5.0, 5.6)).toFixed(2);
+
+        const levAng = lerp(-34, 34, eo(seg(ft, 7.0, 7.75)));
+        s5LeverArm.setAttribute("transform", `rotate(${levAng.toFixed(1)})`);
+        s5Host.update(t, {
+          mood: ft > 7.2 ? "shock" : "idle",
+          speech: ft > 7.2 ? "HIKE AGAIN!" : "NO ESCAPE!",
+          speechScale: springPop(ft, 2.0, 0.35)
+        });
+        const stP = springPop(ft, 8.2, 0.36);
+        s5Stamp.setAttribute("transform", `translate(1365, 735) rotate(-2) scale(${stP.toFixed(3)})`);
+        s5CloseBar.setAttribute("opacity", eo(seg(ft, 9.5, 10.2)).toFixed(2));
+      }
+    }
+  }
+
+  registerPage(DUR, EV, render);
+})();
+</script>
+</body>
+</html>

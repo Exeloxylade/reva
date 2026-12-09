@@ -6,6 +6,7 @@ import importlib.util
 import os
 import re
 import shutil
+import subprocess
 
 try:
     from . import _common as C
@@ -76,6 +77,58 @@ def _check_npm_pkg(pkg):
     return False
 
 
+_WSL_DISTROS_CACHE = None
+
+
+def _has_wsl_distro():
+    """Return True if Windows Subsystem for Linux has at least one installed distro."""
+    global _WSL_DISTROS_CACHE
+    if _WSL_DISTROS_CACHE is not None:
+        return _WSL_DISTROS_CACHE
+    if os.name != "nt" or not shutil.which("wsl"):
+        _WSL_DISTROS_CACHE = False
+        return False
+    try:
+        res = subprocess.run(
+            ["wsl", "--list", "--quiet"],
+            capture_output=True,
+            timeout=10.0,
+        )
+        raw = (res.stdout or b"").replace(b"\x00", b"").decode("utf-8", errors="ignore").strip()
+        _WSL_DISTROS_CACHE = (res.returncode == 0) and bool(raw)
+    except Exception:
+        _WSL_DISTROS_CACHE = False
+    return _WSL_DISTROS_CACHE
+
+
+def _check_wsl_or_bin(bin_names):
+    """Resolve binary natively on PATH or inside default WSL distro on Windows."""
+    hits = []
+    for b in (bin_names or []):
+        hit = shutil.which(b)
+        if hit and hit not in hits:
+            hits.append(hit)
+    if hits:
+        return hits
+    if _has_wsl_distro():
+        for b in (bin_names or []):
+            if not re.match(r"^[a-zA-Z0-9_.-]+$", str(b)):
+                continue
+            try:
+                res = subprocess.run(
+                    ["wsl", "bash", "-lc", f"command -v {b}"],
+                    capture_output=True,
+                    text=True,
+                    timeout=12.0,
+                )
+                out = (res.stdout or "").strip()
+                if res.returncode == 0 and out:
+                    hits.append(f"wsl:{out}")
+            except Exception:
+                pass
+    return hits
+
+
 def probe_engine(eng, lab_root=None):
     """Probe live machine availability for one registered engine."""
     probes = eng.get("probes") or {}
@@ -127,6 +180,14 @@ def probe_engine(eng, lab_root=None):
     if npm_pkg:
         checks.append(_check_npm_pkg(npm_pkg))
 
+    wsl_bins = probes.get("wsl_or_bin") or []
+    if wsl_bins:
+        w_hits = _check_wsl_or_bin(wsl_bins)
+        for h in w_hits:
+            if h not in resolved_bins:
+                resolved_bins.append(h)
+        checks.append(bool(w_hits))
+
     env_var = probes.get("env_var")
     if env_var:
         checks.append(bool(os.environ.get(env_var)))
@@ -149,6 +210,7 @@ def probe_engine(eng, lab_root=None):
         "name": eng.get("name"),
         "kind": eng.get("kind"),
         "status": status,
+        "opt_in_only": bool(eng.get("opt_in_only", False)),
         "callable_via": eng.get("callable_via") or "",
         "resolved_bins": resolved_bins,
         "resolved_skills": resolved_skills,
@@ -206,6 +268,8 @@ def register_engine(entry, lab_root=None):
         "strengths": strengths,
         "limitations": list(entry.get("limitations") or []),
     }
+    if entry.get("opt_in_only"):
+        record["opt_in_only"] = True
     if entry.get("harness"):
         record["harness"] = entry["harness"]
     if entry.get("install_hint"):
@@ -276,6 +340,7 @@ def _stage_kit_files(engine_id, bench_dir, lab_root=None):
         "d3-charts": ("reva_motion.js",),
         "manim": ("manim_schematic.py",),
         "flow2api": ("reva_flow.py",),
+        "colab-gpu": ("reva_colab.py",),
         "ffmpeg-compositor": ("reva_compose.py", "reva_track.py"),
     }
     needed = kit_map.get(engine_id) or ()
@@ -421,7 +486,7 @@ def init_bench(study_dir, technique, engine_id, aspect=None, lab_root=None, from
                 {
                     "kind": "image",
                     "aspect": "9:16" if chosen_aspect == "9:16" else "16:9",
-                    "model": "gemini-3.1-flash-image",
+                    "model": "gemini-nano-banana-3-image",
                     "size": "",
                     "seconds": max(3, min(15, round(dur_sec))),
                     "prompt": f"Clean studio visual plate for '{technique}': {prompt_hint}. Simple realistic composition, zero overlaid text.",
@@ -441,7 +506,7 @@ def init_bench(study_dir, technique, engine_id, aspect=None, lab_root=None, from
     }
 
 
-def recommend_for_study(study_dir, tags=None, lab_root=None):
+def recommend_for_study(study_dir, tags=None, lab_root=None, include_opt_in=False):
     """Recommend matching reusable patterns and candidate test-bench engines for a study."""
     st = _read_json(os.path.join(study_dir, "study.json")) or {}
     ms = _read_json(os.path.join(study_dir, "ref", "measure.json")) or {}
@@ -507,7 +572,11 @@ def recommend_for_study(study_dir, tags=None, lab_root=None):
                 sig_words.add(p)
 
     scored = []
+    opt_in_skipped = []
     for eng in inv["engines"]:
+        if eng.get("opt_in_only") and not include_opt_in:
+            opt_in_skipped.append(eng)
+            continue
         strengths = [s.lower() for s in eng["strengths"]]
         strength_words = set()
         for s in strengths:
@@ -563,4 +632,8 @@ def recommend_for_study(study_dir, tags=None, lab_root=None):
         "matching_patterns": patterns,
         "ready_candidates": ready_candidates,
         "upgrade_candidates": upgrade_candidates,
+        "opt_in_engines": [
+            {"id": e["id"], "name": e["name"], "status": e["status"], "opt_in_only": True}
+            for e in opt_in_skipped
+        ],
     }

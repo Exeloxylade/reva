@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Weird Protocol Ep. 1 · Ch7 — The Double-Shock Survival Protocol</title>
+<link rel="stylesheet" href="shared/weird_protocol.css" />
+<style>
+  /* Local Ch7 editorial receipt cards (pure white architectural 2x2 grid, zero white voids) */
+  .receipt-card {
+    position: absolute;
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    box-shadow: 0 18px 38px rgba(15,23,42,0.10), 0 3px 10px rgba(15,23,42,0.05);
+    overflow: hidden;
+    display: flex;
+    will-change: transform, opacity;
+  }
+  .receipt-doc-pane {
+    position: relative;
+    width: 396px;
+    height: 100%;
+    border-right: 1.5px solid #e2e8f0;
+    background: #ffffff;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .receipt-mini-chrome {
+    height: 26px;
+    background: #1c1e24;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .receipt-mini-dot { width: 7px; height: 7px; border-radius: 50%; }
+  .receipt-mini-url {
+    margin-left: 6px;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 10.5px;
+    color: #cbd5e1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .receipt-mini-scroll {
+    position: relative;
+    width: 100%;
+    height: calc(100% - 26px);
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .receipt-mini-inner {
+    position: relative;
+    width: 100%;
+    transform-origin: top left;
+  }
+  .receipt-mini-inner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+  }
+  .receipt-stat-pane {
+    flex: 1;
+    padding: 24px 26px 22px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #ffffff;
+    position: relative;
+  }
+  .receipt-accent-top {
+    position: absolute;
+    left: 0; top: 0; right: 0;
+    height: 6px;
+  }
+  .receipt-kicker {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    color: #475569;
+  }
+  .receipt-num {
+    margin-top: 10px;
+    font-size: 60px;
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: -1.4px;
+  }
+  .receipt-sub {
+    margin-top: 12px;
+    font-size: 21px;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1.28;
+  }
+  .receipt-src {
+    margin-top: 16px;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #64748b;
+    letter-spacing: 0.5px;
+  }
+  .receipt-badge {
+    display: inline-block;
+    margin-top: 12px;
+    align-self: flex-start;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- =========================================================================
+       SCENE 1 (0.00 -> 28.00s): Obsidian #0F1013 Real 12fps NYSE B-Roll
+       The Evergreen Cycle: 2000 -> 2022 -> 2026 + Double-Shock Mechanism
+       ========================================================================= -->
+  <div id="s1" class="scene" style="background:#0f1013;">
+    <canvas id="s1-broll-cv" class="broll-canvas" width="1280" height="720"></canvas>
+    <svg id="s1-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+    <div class="credit-pill">FOOTAGE: NEW YORK STOCK EXCHANGE · BROAD ST</div>
+  </div>
+
+  <!-- =========================================================================
+       SCENE 2 (28.00 -> 45.30s): Crisp #FFFFFF Editorial
+       ALL FOUR PRIMARY-SOURCE RECEIPTS ON ONE CANVAS (2x2 Architectural Grid)
+       ========================================================================= -->
+  <div id="s2" class="scene">
+    <svg id="s2-bg-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+
+    <div id="s2-receipts" style="position:absolute; inset:0; pointer-events:none;">
+      <!-- Receipt 01 (Top-Left): FOMC Statement Plate (1030x950, H/W=0.922 -> 396*0.922*1.12=409px - 18px = 391px > 362px -> ZERO VOID!) -->
+      <div id="s2-r1" class="receipt-card" style="left:96px; top:174px; width:844px; height:392px; opacity:0;">
+        <div class="receipt-doc-pane">
+          <div class="receipt-mini-chrome">
+            <span class="receipt-mini-dot" style="background:#ef4444;"></span>
+            <span class="receipt-mini-dot" style="background:#f59e0b;"></span>
+            <span class="receipt-mini-dot" style="background:#22c55e;"></span>
+            <span class="receipt-mini-url">federalreserve.gov · FOMC Statement</span>
+          </div>
+          <div class="receipt-mini-scroll">
+            <div class="receipt-mini-inner" style="transform:translateY(-16px) scale(1.06); transform-origin:top center;">
+              <img src="assets/docs/fomc_statement_plate.png" alt="Federal Reserve FOMC Statement" />
+              <div id="s2-box1" class="doc-callout-box" style="left:3.6%; top:58.0%; width:64.5%; height:14.2%; border-width:2.5px; opacity:0;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="receipt-stat-pane">
+          <div class="receipt-accent-top" style="background:#b91c1c;"></div>
+          <div data-qc-html="1" class="receipt-kicker">RECEIPT 01 · FED 4.25%</div>
+          <div data-qc-html="1" class="receipt-num" style="color:#b91c1c;">4.25%</div>
+          <div data-qc-html="1" class="receipt-sub">FOMC Target Rate Ceiling</div>
+          <div class="receipt-src">FEDERALRESERVE.GOV · FOMC RELEASE</div>
+          <div class="receipt-badge">PRIMARY .GOV SOURCE</div>
+        </div>
+      </div>
+
+      <!-- Receipt 02 (Top-Right): FRED CPI Plate (1170x1250, H/W=1.068 -> 396*1.068=423px - 42px = 381px > 362px -> ZERO VOID!) -->
+      <div id="s2-r2" class="receipt-card" style="left:980px; top:174px; width:844px; height:392px; opacity:0;">
+        <div class="receipt-doc-pane">
+          <div class="receipt-mini-chrome">
+            <span class="receipt-mini-dot" style="background:#ef4444;"></span>
+            <span class="receipt-mini-dot" style="background:#f59e0b;"></span>
+            <span class="receipt-mini-dot" style="background:#22c55e;"></span>
+            <span class="receipt-mini-url">fred.stlouisfed.org/series/CPIAUCSL</span>
+          </div>
+          <div class="receipt-mini-scroll">
+            <div class="receipt-mini-inner" style="transform:translateY(-42px);">
+              <img src="assets/docs/fred_cpi_plate.png" alt="FRED CPI Inflation Plate" />
+              <div id="s2-box2" class="doc-callout-box" style="left:1.8%; top:21.5%; width:25.8%; height:8.5%; border-width:2.5px; opacity:0;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="receipt-stat-pane">
+          <div class="receipt-accent-top" style="background:#b91c1c;"></div>
+          <div data-qc-html="1" class="receipt-kicker">RECEIPT 02 · CPI 3.7% REBOUND</div>
+          <div data-qc-html="1" class="receipt-num" style="color:#b91c1c;">3.7%</div>
+          <div data-qc-html="1" class="receipt-sub">Sticky Inflation Rebound</div>
+          <div class="receipt-src">FRED.STLOUISFED.ORG · CPIAUCSL</div>
+          <div class="receipt-badge">ST. LOUIS FED DATA</div>
+        </div>
+      </div>
+
+      <!-- Receipt 03 (Bottom-Left): NVDA NT 10-Q Part III Plate (1080x1060, H/W=0.981 -> 396*0.981*1.18=458px - 76px = 382px > 362px -> ZERO VOID!) -->
+      <div id="s2-r3" class="receipt-card" style="left:96px; top:592px; width:844px; height:392px; opacity:0;">
+        <div class="receipt-doc-pane">
+          <div class="receipt-mini-chrome">
+            <span class="receipt-mini-dot" style="background:#ef4444;"></span>
+            <span class="receipt-mini-dot" style="background:#f59e0b;"></span>
+            <span class="receipt-mini-dot" style="background:#22c55e;"></span>
+            <span class="receipt-mini-url">sec.gov/edgar · NVDA Form NT 10-Q</span>
+          </div>
+          <div class="receipt-mini-scroll">
+            <div class="receipt-mini-inner" style="transform:translateY(-60px) scale(1.10); transform-origin:top center;">
+              <img src="assets/docs/nvda_nt10q_part3_plate.png" alt="SEC EDGAR Nvidia NT 10-Q Part III" />
+              <div id="s2-hl3" class="doc-hl-bar" style="left:51.8%; top:44.5%; width:35.2%; height:2.3%; transform:scaleX(0);"></div>
+              <div id="s2-box3" class="doc-callout-box" style="left:10.4%; top:43.8%; width:77.2%; height:3.6%; border-width:2px; opacity:0;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="receipt-stat-pane">
+          <div class="receipt-accent-top" style="background:#111215;"></div>
+          <div data-qc-html="1" class="receipt-kicker">RECEIPT 03 · NVDA NT 10-Q ICFR</div>
+          <div data-qc-html="1" class="receipt-num" style="color:#111215; font-size:52px;">NT 10-Q</div>
+          <div data-qc-html="1" class="receipt-sub">Material Weakness · Tone at the Top</div>
+          <div class="receipt-src">SEC.GOV · EDGAR PART III · DEC 4</div>
+          <div class="receipt-badge" style="color:#b91c1c; border-color:#fecaca; background:#fef2f2;">INTERNAL CONTROL CRACK</div>
+        </div>
+      </div>
+
+      <!-- Receipt 04 (Bottom-Right): FRED MMF Plate (1170x1250, H/W=1.068 -> 396*1.068=423px - 42px = 381px > 362px -> ZERO VOID!) -->
+      <div id="s2-r4" class="receipt-card" style="left:980px; top:592px; width:844px; height:392px; opacity:0;">
+        <div class="receipt-doc-pane">
+          <div class="receipt-mini-chrome">
+            <span class="receipt-mini-dot" style="background:#ef4444;"></span>
+            <span class="receipt-mini-dot" style="background:#f59e0b;"></span>
+            <span class="receipt-mini-dot" style="background:#22c55e;"></span>
+            <span class="receipt-mini-url">fred.stlouisfed.org · MMMFFAQ027S</span>
+          </div>
+          <div class="receipt-mini-scroll">
+            <div class="receipt-mini-inner" style="transform:translateY(-42px);">
+              <img src="assets/docs/fred_mmf_plate.png" alt="FRED Money Market Funds $8.44T" />
+              <div id="s2-box4" class="doc-callout-box" style="border-color:#15803d; background:rgba(21,128,61,0.10); left:1.8%; top:21.5%; width:26.0%; height:8.6%; border-width:2.5px; opacity:0;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="receipt-stat-pane">
+          <div class="receipt-accent-top" style="background:#15803d;"></div>
+          <div data-qc-html="1" class="receipt-kicker">RECEIPT 04 · $8.44T CASH WALL</div>
+          <div data-qc-html="1" class="receipt-num" style="color:#15803d;">$8.44T</div>
+          <div data-qc-html="1" class="receipt-sub">Money Market Cash Earning 4%+</div>
+          <div class="receipt-src">FRED.STLOUISFED.ORG · MMMFFAQ027S</div>
+          <div class="receipt-badge" style="color:#15803d; border-color:#bbf7d0; background:#f0fdf4;">RISK-FREE YIELD WALL</div>
+        </div>
+      </div>
+    </div>
+
+    <svg id="s2-fg-svg" class="layer" viewBox="0 0 1920 1080" style="pointer-events:none;"></svg>
+  </div>
+
+  <!-- =========================================================================
+       SCENE 3 (45.30 -> 83.10s): Crisp #FFFFFF Editorial
+       THE 3 TIMELESS RULES (Staggered Documentary Cards + Institutional Icons)
+       ========================================================================= -->
+  <div id="s3" class="scene">
+    <svg id="s3-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- =========================================================================
+       SCENE 4 (83.10 -> 91.875s): Green Cutting Mat #1E5E49
+       Final Documentary Punchline on Real SEC NT 10-Q Part III Filing
+       ========================================================================= -->
+  <div id="s4" class="scene">
+    <div class="desk-stage"></div>
+    <div class="desk-grid"></div>
+    <svg id="s4-desk-svg" class="layer" viewBox="0 0 1920 1080"></svg>
+
+    <!-- Center Real SEC EDGAR Document Viewport (780x730, scrollBox=694px, imgH=763px, scroll -55px -> ZERO white void!) -->
+    <div id="s4-doc-wrap" style="position:absolute; inset:0; perspective:1500px; pointer-events:none;">
+      <div id="s4-doc" class="doc-viewport" style="left:570px; top:70px; width:780px; height:730px;">
+        <div class="doc-chrome">
+          <span class="doc-dot" style="background:#ef4444;"></span>
+          <span class="doc-dot" style="background:#f59e0b;"></span>
+          <span class="doc-dot" style="background:#22c55e;"></span>
+          <span class="doc-url">sec.gov/Archives/edgar/data/1045810 · NVIDIA Form NT 10-Q (Part III)</span>
+        </div>
+        <div class="doc-scroll-box">
+          <div id="s4-doc-inner" class="doc-inner">
+            <img src="assets/docs/nvda_nt10q_part3_plate.png" alt="SEC EDGAR Nvidia Form NT 10-Q Part III Narrative" />
+            <!-- Pixel-verified golden multiply highlighter #1: "material weaknesses in its internal control over financial reporting, or ICFR" -->
+            <div id="s4-hl1" class="doc-hl-bar" style="left:39.0%; top:40.0%; width:42.2%; height:2.0%; transform:scaleX(0);"></div>
+            <!-- Pixel-verified golden multiply highlighter #2: "senior management failed to set an appropriate tone at the top." -->
+            <div id="s4-hl2" class="doc-hl-bar" style="left:51.8%; top:44.5%; width:35.2%; height:2.2%; transform:scaleX(0);"></div>
+            <!-- Surgical crimson callout locking directly around "tone at the top." -->
+            <div id="s4-callout" class="doc-callout-box" style="left:77.6%; top:43.9%; width:9.8%; height:3.1%; border-width:3px; opacity:0;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <svg id="s4-fg-svg" class="layer" viewBox="0 0 1920 1080" style="pointer-events:none;"></svg>
+  </div>
+
+  <!-- Global Diagonal Crimson + Obsidian Slash Wipe Layer -->
+  <svg id="slash-svg" class="layer" viewBox="0 0 1920 1080" style="z-index:50; pointer-events:none;"></svg>
+
+</div>
+
+<script src="shared/weird_protocol_kit.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  const {
+    clamp, lerp, seg, eo, eio, springPop, shakeXY, el, txt,
+    createEditorialBackdrop, createBrollPlayer, addDeskProps,
+    createCrimsonSlashWipe, buildFedBuilding, buildDollarBill,
+    buildSecFolderCharacter, registerPage
+  } = window.WP;
+
+  const DUR = 91.875;
+
+  /* =========================================================================
+     CURATED STUDIO SFX CUE SHEET (54 Frame-Locked Zero-Latency Cues)
+     100% verified sample keys from lab/kit/sfx_vault/manifest.json
+     Synced directly to real voice pauses in audio/ch7_sync.wav
+     ========================================================================= */
+  const EV = [
+    // Scene 1 (0.00 - 28.00s): Obsidian NYSE B-Roll + 2000 -> 2022 -> 2026 Timeline + Double-Shock Mechanism
+    { t: 0.15, sample: "cinema_boom",    pitch: 0.94, gain: 0.78, pan:  0.00 },
+    { t: 0.48, sample: "whoosh_sweep",   pitch: 1.02, gain: 0.54, pan:  0.00, dur: 0.75 },
+    { t: 3.60, sample: "ui_click",       pitch: 1.00, gain: 0.62, pan:  0.00 },
+    { t: 6.12, sample: "whoosh_light",   pitch: 0.98, gain: 0.52, pan: -0.55 },
+    { t: 6.22, sample: "pop_clean",      pitch: 0.94, gain: 0.70, pan: -0.55 },
+    { t: 9.65, sample: "swish",          pitch: 1.02, gain: 0.62, pan: -0.25 },
+    { t: 10.00, sample: "pop_clean",     pitch: 1.02, gain: 0.70, pan:  0.00 },
+    { t: 12.52, sample: "swish",         pitch: 1.08, gain: 0.64, pan:  0.28 },
+    { t: 12.85, sample: "pop_clean",     pitch: 1.12, gain: 0.72, pan:  0.55 },
+    { t: 12.92, sample: "cinema_boom",   pitch: 1.00, gain: 0.68, pan:  0.35 },
+    { t: 15.50, sample: "heavy_lever",   pitch: 1.04, gain: 0.60, pan:  0.00, dur: 0.72 },
+    { t: 19.95, sample: "pop_clean",     pitch: 0.96, gain: 0.68, pan: -0.40 },
+    { t: 23.40, sample: "ui_click",      pitch: 1.08, gain: 0.78, pan:  0.00 },
+    { t: 23.70, sample: "pop_clean",     pitch: 1.06, gain: 0.68, pan:  0.40 },
+    { t: 26.20, sample: "glass_crack",   pitch: 0.96, gain: 0.56, pan:  0.35, dur: 0.55 },
+    { t: 27.80, sample: "whoosh_deep",   pitch: 1.00, gain: 0.68, pan:  0.00 },
+
+    // Scene 2 (28.00 - 45.30s): All Four Primary-Source Receipts on One Canvas (2x2 Grid)
+    { t: 28.20, sample: "whoosh_light",  pitch: 1.04, gain: 0.52, pan:  0.00 },
+    { t: 31.68, sample: "paper_rustle",  pitch: 1.00, gain: 0.58, pan: -0.45, dur: 0.62 },
+    { t: 31.82, sample: "camera_shutter",pitch: 0.96, gain: 0.78, pan: -0.45 },
+    { t: 33.40, sample: "mouse_click",   pitch: 1.02, gain: 0.76, pan: -0.40 },
+    { t: 34.72, sample: "paper_rustle",  pitch: 1.04, gain: 0.58, pan:  0.45, dur: 0.62 },
+    { t: 34.86, sample: "camera_shutter",pitch: 1.02, gain: 0.78, pan:  0.45 },
+    { t: 35.90, sample: "mouse_click",   pitch: 1.08, gain: 0.76, pan:  0.40 },
+    { t: 37.18, sample: "paper_rustle",  pitch: 0.96, gain: 0.58, pan: -0.45, dur: 0.62 },
+    { t: 37.34, sample: "camera_shutter",pitch: 0.98, gain: 0.78, pan: -0.45 },
+    { t: 38.60, sample: "swish",         pitch: 1.12, gain: 0.64, pan: -0.35 },
+    { t: 40.18, sample: "paper_rustle",  pitch: 1.02, gain: 0.58, pan:  0.45, dur: 0.62 },
+    { t: 40.34, sample: "camera_shutter",pitch: 1.08, gain: 0.78, pan:  0.45 },
+    { t: 41.40, sample: "cash_chime",    pitch: 1.04, gain: 0.60, pan:  0.40 },
+    { t: 43.40, sample: "mouse_click",   pitch: 1.12, gain: 0.74, pan:  0.00 },
+    { t: 45.10, sample: "whoosh_deep",   pitch: 0.98, gain: 0.68, pan:  0.00 },
+
+    // Scene 3 (45.30 - 83.10s): The 3 Timeless Rules (SEC Folder, Dollar Stack, Fed Building)
+    { t: 45.55, sample: "whoosh_light",  pitch: 1.02, gain: 0.52, pan:  0.00 },
+    { t: 47.20, sample: "ui_click",      pitch: 1.00, gain: 0.64, pan:  0.00 },
+    { t: 51.32, sample: "whoosh_light",  pitch: 0.96, gain: 0.54, pan: -0.20 },
+    { t: 51.40, sample: "pop_clean",     pitch: 0.95, gain: 0.72, pan: -0.20 },
+    { t: 55.65, sample: "ui_click",      pitch: 1.04, gain: 0.72, pan:  0.25 },
+    { t: 58.50, sample: "wood_knock",    pitch: 0.94, gain: 0.78, pan: -0.45 },
+    { t: 58.62, sample: "glass_crack",   pitch: 1.04, gain: 0.52, pan:  0.40, dur: 0.48 },
+    { t: 64.18, sample: "whoosh_light",  pitch: 1.02, gain: 0.54, pan: -0.20 },
+    { t: 64.26, sample: "pop_clean",     pitch: 1.04, gain: 0.72, pan: -0.20 },
+    { t: 69.90, sample: "cash_chime",    pitch: 1.06, gain: 0.68, pan: -0.35 },
+    { t: 73.25, sample: "coin_clink",    pitch: 1.04, gain: 0.68, pan:  0.20, dur: 0.85 },
+    { t: 77.38, sample: "whoosh_light",  pitch: 1.08, gain: 0.54, pan: -0.20 },
+    { t: 77.46, sample: "pop_clean",     pitch: 1.12, gain: 0.72, pan: -0.20 },
+    { t: 78.75, sample: "bell_ding",     pitch: 1.06, gain: 0.58, pan:  0.35 },
+    { t: 82.90, sample: "whoosh_deep",   pitch: 0.94, gain: 0.70, pan:  0.00 },
+
+    // Scene 4 (83.10 - 91.875s): Green Cutting Mat + Real SEC NT 10-Q Filing + "IN PLAIN SIGHT."
+    { t: 83.14, sample: "paper_swipe",   pitch: 0.98, gain: 0.74, pan:  0.00, dur: 0.72 },
+    { t: 83.80, sample: "camera_shutter",pitch: 0.96, gain: 0.74, pan: -0.45 },
+    { t: 84.65, sample: "swish",         pitch: 0.98, gain: 0.68, pan:  0.00 },
+    { t: 86.68, sample: "swish",         pitch: 1.10, gain: 0.76, pan:  0.15 },
+    { t: 87.55, sample: "mouse_click",   pitch: 1.04, gain: 0.82, pan:  0.40 },
+    { t: 88.25, sample: "pop_clean",     pitch: 1.02, gain: 0.68, pan:  0.00 },
+    { t: 89.55, sample: "cinema_boom",   pitch: 0.88, gain: 0.86, pan:  0.00 },
+    { t: 89.68, sample: "swish",         pitch: 0.94, gain: 0.62, pan:  0.00 }
+  ];
+
+  const SLASH_MARKS = [27.80, 45.10, 82.90];
+  const slashWipe = createCrimsonSlashWipe(document.getElementById("slash-svg"));
+
+  /* =========================================================================
+     REAL 12FPS VIDEO B-ROLL PLAYER (NYSE Broad St — Deterministic 96 Frames)
+     ========================================================================= */
+  const brollNyse = createBrollPlayer(document.getElementById("s1-broll-cv"), {
+    dir: "assets/frames/nyse_broll",
+    count: 96,
+    fps: 12
+  });
+
+  /* =========================================================================
+     SCENE 1 (0.00 -> 28.00s): Obsidian NYSE B-Roll + 3-Era Timeline
+     ========================================================================= */
+  const s1Svg = document.getElementById("s1-svg");
+  const s1Shake = el("g", {}, s1Svg);
+
+  // Subtle architectural dark frame hairlines inside safe margins
+  el("line", { x1: 96, y1: 86, x2: 1824, y2: 86, stroke: "rgba(255,255,255,0.14)", "stroke-width": 1.2 }, s1Shake);
+  el("line", { x1: 96, y1: 988, x2: 1824, y2: 988, stroke: "rgba(255,255,255,0.12)", "stroke-width": 1.2 }, s1Shake);
+
+  // Top Documentary Title Header
+  const s1Header = el("g", {}, s1Shake);
+  const s1KickerG = el("g", { transform: "translate(960, 126)", opacity: 0 }, s1Header);
+  el("rect", { x: -214, y: -20, width: 428, height: 40, rx: 4, fill: "rgba(185,28,28,0.28)", stroke: "#dc2626", "stroke-width": 1.8 }, s1KickerG);
+  txt("07 · EVERGREEN CYCLE ANALYSIS", { x: 0, y: 7, "text-anchor": "middle", "font-size": 17, "font-weight": 800, fill: "#f5e042", "letter-spacing": 2.4, class: "mono", "data-qc": "1" }, s1KickerG);
+
+  const s1Title = txt("THE DOUBLE-SHOCK SURVIVAL PROTOCOL", {
+    x: 960, y: 214, "text-anchor": "middle", "font-size": 62, "font-weight": 900,
+    fill: "#ffffff", "letter-spacing": -0.6, class: "ui", opacity: 0, "data-qc": "1"
+  }, s1Header);
+  const s1Sub = txt("Why the exact same macro + governance trap repeats every decade", {
+    x: 960, y: 264, "text-anchor": "middle", "font-size": 27, "font-style": "italic",
+    fill: "#cbd5e1", class: "editorial", opacity: 0, "data-qc": "1"
+  }, s1Header);
+  const s1Rule = el("rect", { x: 960, y: 290, width: 0, height: 5, rx: 2, fill: "#dc2626" }, s1Header);
+
+  // 3-Era Timeline Connecting Crimson Beams (y = 480)
+  const s1TrackBg = el("line", { x1: 360, y1: 480, x2: 1560, y2: 480, stroke: "rgba(255,255,255,0.16)", "stroke-width": 3, "stroke-dasharray": "10 8", opacity: 0 }, s1Shake);
+  const s1Beam1Glow = el("line", { x1: 360, y1: 480, x2: 360, y2: 480, stroke: "#ef4444", "stroke-width": 14, "stroke-linecap": "round", opacity: 0 }, s1Shake);
+  const s1Beam1Core = el("line", { x1: 360, y1: 480, x2: 360, y2: 480, stroke: "#dc2626", "stroke-width": 5, "stroke-linecap": "round", opacity: 0 }, s1Shake);
+  const s1Beam2Glow = el("line", { x1: 960, y1: 480, x2: 960, y2: 480, stroke: "#ef4444", "stroke-width": 14, "stroke-linecap": "round", opacity: 0 }, s1Shake);
+  const s1Beam2Core = el("line", { x1: 960, y1: 480, x2: 960, y2: 480, stroke: "#dc2626", "stroke-width": 5, "stroke-linecap": "round", opacity: 0 }, s1Shake);
+  const s1PulseDot = el("circle", { cx: 360, cy: 480, r: 9, fill: "#f5e042", stroke: "#dc2626", "stroke-width": 3, opacity: 0 }, s1Shake);
+
+  // 3 Era Cards (2000 · FIBER OPTICS, 2022 · CLOUD SOFTWARE, 2026 · AI SILICON)
+  const eraSpecs = [
+    {
+      cx: 360, year: "2000", tag: "2000 · FIBER OPTICS",
+      line1: "Telecom Capex Mania", line2: "6.5% Fed Hike + Accounting Crack",
+      isHot: false
+    },
+    {
+      cx: 960, year: "2022", tag: "2022 · CLOUD SOFTWARE",
+      line1: "Zero-Rate SaaS Multiples", line2: "0% → 5.25% Valuation Compression",
+      isHot: false
+    },
+    {
+      cx: 1560, year: "2026", tag: "2026 · AI SILICON",
+      line1: "Fed 4.25% Sticky CPI Hike", line2: "Nvidia -42% NT 10-Q Shock",
+      isHot: true
+    }
+  ];
+
+  const eraNodes = eraSpecs.map((it) => {
+    const g = el("g", { transform: `translate(${it.cx}, 480) scale(0)` }, s1Shake);
+    // Subtle outer glow for 2026 active card
+    if (it.isHot) {
+      el("rect", { x: -230, y: -118, width: 460, height: 236, rx: 14, fill: "rgba(220,38,38,0.18)" }, g);
+    }
+    el("rect", {
+      x: -220, y: -108, width: 440, height: 216, rx: 10,
+      fill: "rgba(17,18,21,0.94)",
+      stroke: it.isHot ? "#dc2626" : "rgba(255,255,255,0.28)",
+      "stroke-width": it.isHot ? 3.5 : 2,
+      filter: "drop-shadow(0 16px 30px rgba(0,0,0,0.45))"
+    }, g);
+    el("rect", { x: -220, y: -108, width: 440, height: 8, rx: 3, fill: it.isHot ? "#dc2626" : "#64748b" }, g);
+    txt(it.year, {
+      x: 0, y: -38, "text-anchor": "middle", "font-size": 56, "font-weight": 900,
+      fill: it.isHot ? "#ef4444" : "#ffffff", class: "ui", "data-qc": "1"
+    }, g);
+    txt(it.tag, {
+      x: 0, y: 4, "text-anchor": "middle", "font-size": 21, "font-weight": 800,
+      fill: it.isHot ? "#f5e042" : "#e2e8f0", "letter-spacing": 1.5, class: "mono", "data-qc": "1"
+    }, g);
+    el("line", { x1: -175, y1: 26, x2: 175, y2: 26, stroke: "rgba(255,255,255,0.16)", "stroke-width": 1.6 }, g);
+    txt(it.line1, { x: 0, y: 58, "text-anchor": "middle", "font-size": 19.5, "font-weight": 700, fill: "#f1f5f9", class: "ui", "data-qc": "1" }, g);
+    txt(it.line2, { x: 0, y: 86, "text-anchor": "middle", "font-size": 17.5, "font-weight": 600, fill: "#94a3b8", class: "ui" }, g);
+    return { g, cx: it.cx };
+  });
+
+  // Decade Repeat Crimson Banner (y = 666)
+  const s1Banner = el("g", { transform: "translate(960, 666) scale(0)" }, s1Shake);
+  el("rect", { x: -395, y: -24, width: 790, height: 48, rx: 6, fill: "#b91c1c", stroke: "rgba(255,255,255,0.22)", "stroke-width": 1.6 }, s1Banner);
+  txt("SAME DOUBLE SHOCK · EVERY SINGLE DECADE", {
+    x: 0, y: 8, "text-anchor": "middle", "font-size": 21, "font-weight": 800,
+    fill: "#ffffff", "letter-spacing": 2.2, class: "mono", "data-qc": "1"
+  }, s1Banner);
+
+  // Two Bottom Mechanism Cards (Shock A + Shock B, y = 834, height = 166 -> y = 751..917)
+  const s1ShockA = el("g", { transform: "translate(510, 834) scale(0)" }, s1Shake);
+  el("rect", { x: -370, y: -82, width: 740, height: 164, rx: 10, fill: "rgba(17,18,21,0.92)", stroke: "rgba(255,255,255,0.22)", "stroke-width": 2 }, s1ShockA);
+  el("rect", { x: -370, y: -82, width: 12, height: 164, rx: 3, fill: "#dc2626" }, s1ShockA);
+  txt("SHOCK 01 · MACRO RATE FLOOR", { x: -332, y: -38, "font-size": 16, "font-weight": 800, fill: "#f5e042", "letter-spacing": 1.8, class: "mono", "data-qc": "1" }, s1ShockA);
+  txt("Sticky Inflation Forces Rate Hikes", { x: -332, y: 12, "font-size": 31, "font-weight": 800, fill: "#ffffff", class: "ui", "data-qc": "1" }, s1ShockA);
+  txt("Central bank raises the risk-free floor while multiples price perfection", { x: -332, y: 52, "font-size": 19, "font-weight": 600, fill: "#cbd5e1", class: "ui" }, s1ShockA);
+
+  const s1Plus = el("g", { transform: "translate(960, 834) scale(0)" }, s1Shake);
+  el("circle", { cx: 0, cy: 0, r: 36, fill: "#dc2626", stroke: "#ffffff", "stroke-width": 3 }, s1Plus);
+  el("path", { d: "M -14 0 L 14 0 M 0 -14 L 0 14", stroke: "#ffffff", "stroke-width": 6, "stroke-linecap": "round" }, s1Plus);
+
+  const s1ShockB = el("g", { transform: "translate(1410, 834) scale(0)" }, s1Shake);
+  el("rect", { x: -370, y: -82, width: 740, height: 164, rx: 10, fill: "rgba(17,18,21,0.92)", stroke: "rgba(255,255,255,0.22)", "stroke-width": 2 }, s1ShockB);
+  el("rect", { x: -370, y: -82, width: 12, height: 164, rx: 3, fill: "#f5e042" }, s1ShockB);
+  txt("SHOCK 02 · GOVERNANCE CRACK", { x: -332, y: -38, "font-size": 16, "font-weight": 800, fill: "#ef4444", "letter-spacing": 1.8, class: "mono", "data-qc": "1" }, s1ShockB);
+  txt("Market Darling Reveals First Fracture", { x: -332, y: 12, "font-size": 31, "font-weight": 800, fill: "#ffffff", class: "ui", "data-qc": "1" }, s1ShockB);
+  txt("Internal controls crack at the exact moment liquidity tightens", { x: -332, y: 52, "font-size": 19, "font-weight": 600, fill: "#cbd5e1", class: "ui" }, s1ShockB);
+  const s1CrackMark = el("path", {
+    d: "M 328 -82 L 304 -32 L 332 6 L 296 52 L 322 82",
+    fill: "none", stroke: "#ef4444", "stroke-width": 4.5, "stroke-linejoin": "round", opacity: 0
+  }, s1ShockB);
+
+  /* =========================================================================
+     SCENE 2 (28.00 -> 45.30s): Crisp #FFFFFF Editorial — 4 Primary Receipts
+     ========================================================================= */
+  createEditorialBackdrop(
+    document.getElementById("s2-bg-svg"),
+    "07 · ALL FOUR PRIMARY RECEIPTS",
+    "VERIFIED .GOV + SEC EDGAR + FRED"
+  );
+  const s2FgSvg = document.getElementById("s2-fg-svg");
+  const s2Headline = txt("All Four Primary-Source Receipts — On One Canvas", {
+    x: 960, y: 140, "text-anchor": "middle", "font-size": 42, "font-weight": 800,
+    fill: "#111215", class: "ui", opacity: 0, "data-qc": "1"
+  }, s2FgSvg);
+
+  const s2Cards = [1, 2, 3, 4].map((i) => document.getElementById(`s2-r${i}`));
+  const s2Boxes = [1, 2, 3, 4].map((i) => document.getElementById(`s2-box${i}`));
+  const s2Hl3 = document.getElementById("s2-hl3");
+
+  /* =========================================================================
+     SCENE 3 (45.30 -> 83.10s): Crisp #FFFFFF Editorial — The 3 Timeless Rules
+     ========================================================================= */
+  const s3Svg = document.getElementById("s3-svg");
+  createEditorialBackdrop(s3Svg, "07 · THREE TIMELESS RULES", "THE DOUBLE-SHOCK SURVIVAL PROTOCOL");
+  const s3Shake = el("g", {}, s3Svg);
+
+  const s3Headline = txt("Three Timeless Rules — Taped Above Your Desk", {
+    x: 960, y: 148, "text-anchor": "middle", "font-size": 42, "font-weight": 800,
+    fill: "#111215", class: "ui", opacity: 0, "data-qc": "1"
+  }, s3Shake);
+
+  // Subtle architectural slot guides visible during 45.30..51.35 intro sentence
+  const s3CardY = [312, 582, 852];
+  const s3Slots = s3CardY.map((cy, idx) => {
+    const sg = el("g", { opacity: 0 }, s3Shake);
+    el("rect", {
+      x: 105, y: cy - 116, width: 1710, height: 232, rx: 12,
+      fill: "#f8fafc", stroke: "#cbd5e1", "stroke-width": 2, "stroke-dasharray": "10 8"
+    }, sg);
+    txt(`0${idx + 1}`, { x: 162, y: cy + 20, "font-size": 58, "font-weight": 900, fill: "#cbd5e1", class: "mono" }, sg);
+    return sg;
+  });
+
+  function buildRuleCard(cy, accent, pillStr, headStr, subStr, heroBig, heroSub, opts = {}) {
+    const g = el("g", { transform: `translate(960, ${cy}) scale(0)` }, s3Shake);
+    el("rect", {
+      x: -855, y: -116, width: 1710, height: 232, rx: 12,
+      fill: "#ffffff", stroke: "#cbd5e1", "stroke-width": 2.2,
+      filter: "drop-shadow(0 14px 28px rgba(15,23,42,0.08))"
+    }, g);
+    el("rect", { x: -855, y: -116, width: 12, height: 232, rx: 4, fill: accent }, g);
+
+    // Left bespoke icon stage (width 380)
+    el("rect", { x: -843, y: -114, width: 380, height: 228, fill: "#f8fafc" }, g);
+    el("line", { x1: -463, y1: -116, x2: -463, y2: 116, stroke: "#e2e8f0", "stroke-width": 2 }, g);
+
+    // Middle editorial text column (x = -424 .. +540)
+    el("rect", { x: -424, y: -82, width: 116, height: 34, rx: 6, fill: accent }, g);
+    txt(pillStr, {
+      x: -366, y: -59, "text-anchor": "middle", "font-size": 16, "font-weight": 900,
+      fill: "#ffffff", "letter-spacing": 1.4, class: "mono", "data-qc": "1"
+    }, g);
+    txt(headStr, {
+      x: -424, y: 4, "font-size": opts.headSize || 31, "font-weight": 900,
+      fill: "#111215", class: "ui", "data-qc": "1"
+    }, g);
+    txt(subStr, {
+      x: -424, y: 54, "font-size": opts.subSize || 22, "font-weight": opts.subMono ? 700 : 600,
+      fill: opts.subMono ? "#1e293b" : "#475569", class: opts.subMono ? "mono" : "ui", "data-qc": "1"
+    }, g);
+
+    // Right hero stat column (x = +558 .. +855, centered at +706)
+    el("line", { x1: 558, y1: -80, x2: 558, y2: 80, stroke: "#e2e8f0", "stroke-width": 2 }, g);
+    const heroNode = txt(heroBig, {
+      x: 706, y: 10, "text-anchor": "middle", "font-size": opts.heroSize || 52, "font-weight": 900,
+      fill: opts.heroCol || accent, class: "ui", "data-qc": "1"
+    }, g);
+    txt(heroSub, {
+      x: 706, y: 48, "text-anchor": "middle", "font-size": 15, "font-weight": 800,
+      fill: "#64748b", "letter-spacing": 1.3, class: "mono"
+    }, g);
+
+    const art = el("g", { transform: "translate(-653, 0)" }, g);
+    return { g, art, heroNode, cy };
+  }
+
+  // RULE 01: SEC Folder Character Mini Badge (buildSecFolderCharacter)
+  const s3R1 = buildRuleCard(
+    s3CardY[0], "#b91c1c", "RULE 01",
+    "NEVER CONFUSE REVENUE WITH GOVERNANCE",
+    "$115.8B Sales != Immune to -42% NT 10-Q Crack",
+    "-42%", "TONE AT THE TOP",
+    { headSize: 31, heroSize: 56 }
+  );
+  const s3SecWrap = el("g", { transform: "translate(0, 4)" }, s3R1.art);
+  const s3SecFolder = buildSecFolderCharacter(0, 0, 0.72, "NT 10-Q");
+  s3SecWrap.appendChild(s3SecFolder.g);
+
+  // RULE 02: Dollar Bill Green Stack (buildDollarBill)
+  const s3R2 = buildRuleCard(
+    s3CardY[1], "#15803d", "RULE 02",
+    "RESPECT THE RISK-FREE DISCOUNT RATE",
+    "Above 4% Fed Funds, Cash = Paid Patience",
+    "4.25%+", "PAID PATIENCE",
+    { headSize: 31, heroSize: 48 }
+  );
+  const s3CashGlow = el("circle", { cx: 0, cy: 18, r: 72, fill: "#22c55e", opacity: 0.14 }, s3R2.art);
+  const s3Bills = [
+    { node: buildDollarBill(0, 0, 0, 0.94), baseRot: -16, baseX: -24, baseY: 38 },
+    { node: buildDollarBill(0, 0, 0, 0.96), baseRot: -5,  baseX: -8,  baseY: 28 },
+    { node: buildDollarBill(0, 0, 0, 0.98), baseRot: 6,   baseX: 8,   baseY: 18 },
+    { node: buildDollarBill(0, 0, 0, 1.00), baseRot: 15,  baseX: 22,  baseY: 8 }
+  ];
+  s3Bills.forEach((b) => s3R2.art.appendChild(b.node));
+  const s3YieldPill = el("g", { transform: "translate(0, -76) scale(0)" }, s3R2.art);
+  el("rect", { x: -72, y: -18, width: 144, height: 36, rx: 18, fill: "#111215", stroke: "#15803d", "stroke-width": 2.5 }, s3YieldPill);
+  txt("+4.25% YIELD", { x: 0, y: 6, "text-anchor": "middle", "font-size": 14, "font-weight": 900, fill: "#f5e042", "letter-spacing": 1.0, class: "mono" }, s3YieldPill);
+
+  // RULE 03: Fed Building Mini Badge (buildFedBuilding)
+  const s3R3 = buildRuleCard(
+    s3CardY[2], "#111215", "RULE 03",
+    "READ PRIMARY FILINGS BEFORE SOCIAL HEADLINES",
+    "federalreserve.gov · fred.stlouisfed.org · sec.gov",
+    ".GOV", "PRIMARY FILINGS",
+    { headSize: 28, subSize: 20, subMono: true, heroSize: 52, heroCol: "#b91c1c" }
+  );
+  const s3FedWrap = el("g", { transform: "translate(-44, 18)" }, s3R3.art);
+  const s3Fed = buildFedBuilding(0, 0, 0.43, "THE FED");
+  s3FedWrap.appendChild(s3Fed.g);
+  // Crisp verified SEC + FRED mini filing tags alongside the Fed building
+  const s3Seal = el("g", { transform: "translate(106, -4) scale(0)" }, s3R3.art);
+  el("rect", { x: -50, y: -44, width: 100, height: 88, rx: 8, fill: "#ffffff", stroke: "#111215", "stroke-width": 3.5 }, s3Seal);
+  el("rect", { x: -50, y: -44, width: 100, height: 22, rx: 6, fill: "#b91c1c" }, s3Seal);
+  txt("EDGAR", { x: 0, y: -28, "text-anchor": "middle", "font-size": 12, "font-weight": 900, fill: "#ffffff", "letter-spacing": 1.2, class: "mono" }, s3Seal);
+  el("line", { x1: -32, y1: -4, x2: 32, y2: -4, stroke: "#94a3b8", "stroke-width": 3, "stroke-linecap": "round" }, s3Seal);
+  el("line", { x1: -32, y1: 10, x2: 24, y2: 10, stroke: "#94a3b8", "stroke-width": 3, "stroke-linecap": "round" }, s3Seal);
+  el("circle", { cx: 24, cy: 26, r: 13, fill: "#15803d" }, s3Seal);
+  el("path", { d: "M 18 26 L 22 30 L 30 21", fill: "none", stroke: "#ffffff", "stroke-width": 3, "stroke-linecap": "round", "stroke-linejoin": "round" }, s3Seal);
+
+  /* =========================================================================
+     SCENE 4 (83.10 -> 91.875s): Green Cutting Mat + Real SEC NT 10-Q Close
+     ========================================================================= */
+  const s4DeskSvg = document.getElementById("s4-desk-svg");
+  addDeskProps(s4DeskSvg);
+
+  const s4Doc = document.getElementById("s4-doc");
+  const s4DocInner = document.getElementById("s4-doc-inner");
+  const s4Hl1 = document.getElementById("s4-hl1");
+  const s4Hl2 = document.getElementById("s4-hl2");
+  const s4Callout = document.getElementById("s4-callout");
+
+  const s4FgSvg = document.getElementById("s4-fg-svg");
+  const s4Shake = el("g", {}, s4FgSvg);
+
+  // Left evidence desk stamp card (clears pencil x < 220 and doc x >= 570)
+  const s4Exhibit = el("g", { transform: "translate(390, 212) scale(0)" }, s4Shake);
+  el("rect", { x: -145, y: -74, width: 290, height: 148, rx: 8, fill: "rgba(15,16,19,0.92)", stroke: "rgba(255,255,255,0.24)", "stroke-width": 2, filter: "drop-shadow(0 16px 28px rgba(0,0,0,0.42))" }, s4Exhibit);
+  el("rect", { x: -145, y: -74, width: 290, height: 8, rx: 3, fill: "#b91c1c" }, s4Exhibit);
+  txt("EXHIBIT D · SEC EDGAR", { x: 0, y: -32, "text-anchor": "middle", "font-size": 15, "font-weight": 800, fill: "#f5e042", "letter-spacing": 1.8, class: "mono", "data-qc": "1" }, s4Exhibit);
+  txt("FORM NT 10-Q", { x: 0, y: 12, "text-anchor": "middle", "font-size": 30, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s4Exhibit);
+  txt("PART III · DEC 4, 2026", { x: 0, y: 48, "text-anchor": "middle", "font-size": 15, "font-weight": 700, fill: "#cbd5e1", "letter-spacing": 1.2, class: "mono" }, s4Exhibit);
+
+  // Right verbatim evidence note + leader line pointing straight to "tone at the top."
+  const s4Leader = el("path", {
+    d: "M 1396 402 L 1354 402 L 1254 402",
+    fill: "none", stroke: "#f5e042", "stroke-width": 3.5, "stroke-dasharray": "220", "stroke-dashoffset": "220", opacity: 0
+  }, s4Shake);
+  const s4LeaderDot = el("circle", { cx: 1254, cy: 402, r: 6.5, fill: "#f5e042", stroke: "#111215", "stroke-width": 2.5, opacity: 0 }, s4Shake);
+
+  const s4Note = el("g", { transform: "translate(1582, 402) scale(0)" }, s4Shake);
+  el("rect", { x: -186, y: -82, width: 372, height: 164, rx: 8, fill: "#faf8f2", stroke: "#111215", "stroke-width": 3, filter: "drop-shadow(0 18px 34px rgba(0,0,0,0.45))" }, s4Note);
+  el("rect", { x: -186, y: -82, width: 372, height: 10, rx: 3, fill: "#b91c1c" }, s4Note);
+  txt("VERBATIM SEC FILING", { x: 0, y: -38, "text-anchor": "middle", "font-size": 14.5, "font-weight": 900, fill: "#b91c1c", "letter-spacing": 2.0, class: "mono", "data-qc": "1" }, s4Note);
+  txt("“TONE AT THE TOP”", { x: 0, y: 14, "text-anchor": "middle", "font-size": 31, "font-style": "italic", "font-weight": 700, fill: "#111215", class: "editorial", "data-qc": "1" }, s4Note);
+  el("line", { x1: -140, y1: 34, x2: 140, y2: 34, stroke: "#cbd5e1", "stroke-width": 1.6 }, s4Note);
+  txt("Black & White · Unredacted", { x: 0, y: 62, "text-anchor": "middle", "font-size": 17, "font-weight": 700, fill: "#475569", class: "ui" }, s4Note);
+
+  // Stacked Crisp Editorial Lower-Third Documentary Close (clears BOTH pencil AND coffee mug with generous margin!)
+  // Bar 1 (88.20s): Official primary-source domain ribbon (x=440..1480, y=822..872)
+  const s4DomainBar = el("g", { transform: "translate(960, 847) scale(0)" }, s4Shake);
+  el("rect", {
+    x: -520, y: -25, width: 1040, height: 50, rx: 6,
+    fill: "rgba(15,16,19,0.94)", stroke: "rgba(255,255,255,0.22)", "stroke-width": 1.8,
+    filter: "drop-shadow(0 12px 24px rgba(0,0,0,0.42))"
+  }, s4DomainBar);
+  el("rect", { x: -520, y: -25, width: 10, height: 50, rx: 3, fill: "#f5e042" }, s4DomainBar);
+  txt("FEDERALRESERVE.GOV  ·  FRED.STLOUISFED.ORG  ·  SEC.GOV", {
+    x: 4, y: 8, "text-anchor": "middle", "font-size": 21, "font-weight": 800,
+    fill: "#f5e042", "letter-spacing": 2.0, class: "mono", "data-qc": "1"
+  }, s4DomainBar);
+
+  // Bar 2 (89.50s): Sharp documentary punchline "IN PLAIN SIGHT." (x=520..1400, y=886..1000)
+  const s4PunchBar = el("g", { transform: "translate(960, 943) scale(0)" }, s4Shake);
+  el("rect", {
+    x: -440, y: -57, width: 880, height: 114, rx: 10,
+    fill: "rgba(15,16,19,0.96)", stroke: "#dc2626", "stroke-width": 2.5,
+    filter: "drop-shadow(0 20px 44px rgba(0,0,0,0.54))"
+  }, s4PunchBar);
+  el("rect", { x: -440, y: -57, width: 14, height: 114, rx: 4, fill: "#dc2626" }, s4PunchBar);
+  txt("“IN PLAIN SIGHT.”", {
+    x: 6, y: 18, "text-anchor": "middle", "font-size": 62, "font-weight": 900,
+    fill: "#ffffff", "letter-spacing": 3.4, class: "ui", "data-qc": "1"
+  }, s4PunchBar);
+  const s4Underline = el("rect", { x: 0, y: 36, width: 0, height: 6, rx: 3, fill: "#dc2626" }, s4PunchBar);
+
+  /* =========================================================================
+     MASTER DETERMINISTIC RENDERER (Zero Reflow, < 4ms p95)
+     ========================================================================= */
+  const SCENES = [
+    ["s1",  0.00, 28.00],
+    ["s2", 28.00, 45.30],
+    ["s3", 45.30, 83.10],
+    ["s4", 83.10, DUR + 1]
+  ];
+
+  function render(t) {
+    t = clamp(t, 0, DUR);
+    for (const [id, a, b] of SCENES) {
+      document.getElementById(id).classList.toggle("active", t >= a && t < b);
+    }
+
+    if (t < 28.00) {
+      // SCENE 1: Obsidian NYSE 12fps B-Roll + 2000 -> 2022 -> 2026 Timeline + Double-Shock
+      brollNyse.draw(t * 0.92, {
+        zoom: lerp(1.02, 1.13, t / 28.0),
+        panX: lerp(0, -16, t / 28.0),
+        panY: lerp(0, -8, t / 28.0),
+        overlay: "rgba(12,13,17,0.73)",
+        desat: 0.78,
+        contrast: 1.18,
+        bright: 0.86,
+        vignette: true
+      });
+
+      const [sx1, sy1] = shakeXY(t, 12.90, 8, 5);
+      const [sx2, sy2] = shakeXY(t, 26.20, 9, 6);
+      s1Shake.setAttribute("transform", `translate(${(sx1 + sx2).toFixed(1)}, ${(sy1 + sy2).toFixed(1)})`);
+
+      s1KickerG.setAttribute("opacity", eo(seg(t, 0.00, 0.24)).toFixed(2));
+      s1Title.setAttribute("opacity", eo(seg(t, 0.00, 0.30)).toFixed(2));
+      s1Sub.setAttribute("opacity", eo(seg(t, 0.22, 0.78)).toFixed(2));
+      const rW = eo(seg(t, 0.16, 0.95)) * 520;
+      s1Rule.setAttribute("x", (960 - rW * 0.5).toFixed(1));
+      s1Rule.setAttribute("width", rW.toFixed(1));
+
+      s1TrackBg.setAttribute("opacity", eo(seg(t, 5.40, 6.10)).toFixed(2));
+
+      // 3 Era Cards pop sequentially (2000, 2022, 2026)
+      const eraStarts = [6.20, 10.00, 12.85];
+      eraNodes.forEach((n, i) => {
+        const sc = springPop(t, eraStarts[i], 0.42);
+        const bob = t > eraStarts[i] + 0.5 ? Math.sin(t * 2.4 + i * 1.4) * 2.2 : 0;
+        n.g.setAttribute("transform", `translate(${n.cx}, ${(480 + bob).toFixed(1)}) scale(${sc.toFixed(3)})`);
+      });
+
+      // Crimson connecting beams sweep between eras
+      const b1 = eio(seg(t, 9.55, 10.10));
+      s1Beam1Glow.setAttribute("opacity", b1 > 0.01 ? "0.34" : "0");
+      s1Beam1Core.setAttribute("opacity", b1 > 0.01 ? "1" : "0");
+      s1Beam1Glow.setAttribute("x2", lerp(360, 960, b1).toFixed(1));
+      s1Beam1Core.setAttribute("x2", lerp(360, 960, b1).toFixed(1));
+
+      const b2 = eio(seg(t, 12.45, 12.98));
+      s1Beam2Glow.setAttribute("opacity", b2 > 0.01 ? "0.34" : "0");
+      s1Beam2Core.setAttribute("opacity", b2 > 0.01 ? "1" : "0");
+      s1Beam2Glow.setAttribute("x2", lerp(960, 1560, b2).toFixed(1));
+      s1Beam2Core.setAttribute("x2", lerp(960, 1560, b2).toFixed(1));
+
+      // Living crimson energy pulse traveling across the 3-era timeline once locked
+      if (t >= 13.50) {
+        const u = ((t - 13.50) * 0.34) % 1;
+        s1PulseDot.setAttribute("opacity", (Math.sin(u * Math.PI) * 0.95).toFixed(2));
+        s1PulseDot.setAttribute("cx", lerp(360, 1560, u).toFixed(1));
+      } else {
+        s1PulseDot.setAttribute("opacity", "0");
+      }
+
+      // Repeat banner + 2 mechanism cards
+      s1Banner.setAttribute("transform", `translate(960, 666) scale(${springPop(t, 15.50, 0.42).toFixed(3)})`);
+      s1ShockA.setAttribute("transform", `translate(510, 834) scale(${springPop(t, 19.95, 0.42).toFixed(3)})`);
+      s1Plus.setAttribute("transform", `translate(960, 834) scale(${springPop(t, 23.40, 0.36).toFixed(3)})`);
+      s1ShockB.setAttribute("transform", `translate(1410, 834) scale(${springPop(t, 23.70, 0.42).toFixed(3)})`);
+      s1CrackMark.setAttribute("opacity", eo(seg(t, 26.15, 26.55)).toFixed(2));
+
+    } else if (t < 45.30) {
+      // SCENE 2: All Four Primary-Source Receipts on One Canvas (2x2 Grid)
+      s2Headline.setAttribute("opacity", eo(seg(t, 28.10, 28.65)).toFixed(2));
+
+      const cardTimes = [31.72, 34.76, 37.22, 40.22];
+      const boxTimes  = [33.35, 35.85, 38.90, 41.35];
+
+      s2Cards.forEach((card, i) => {
+        const p = springPop(t, cardTimes[i], 0.44);
+        const dy = lerp(24, 0, eo(seg(t, cardTimes[i], cardTimes[i] + 0.40)));
+        const activePulse = (t >= cardTimes[i] && t < (cardTimes[i + 1] || 45.30)) ? 1.008 : 1.0;
+        card.style.opacity = clamp(p * 1.35, 0, 1).toFixed(2);
+        card.style.transform = `scale(${(lerp(0.88, 1.0, p) * activePulse).toFixed(3)}) translateY(${dy.toFixed(1)}px)`;
+        s2Boxes[i].style.opacity = eo(seg(t, boxTimes[i], boxTimes[i] + 0.38)).toFixed(2);
+      });
+
+      const hl3P = eo(seg(t, 38.55, 39.45));
+      s2Hl3.style.transform = `scaleX(${hl3P.toFixed(3)})`;
+
+    } else if (t < 83.10) {
+      // SCENE 3: The 3 Timeless Rules (Staggered Documentary Cards)
+      const [sx, sy] = shakeXY(t, 58.50, 7, 5);
+      s3Shake.setAttribute("transform", `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
+      s3Headline.setAttribute("opacity", eo(seg(t, 45.45, 46.05)).toFixed(2));
+
+      // Blueprint slot rails fade cleanly in during intro sentence, then sit beneath cards
+      s3Slots.forEach((sg, i) => {
+        sg.setAttribute("opacity", eo(seg(t, 46.40 + i * 0.45, 47.00 + i * 0.45)).toFixed(2));
+      });
+
+      // Rule 01 (pops at 51.35s, OVERDUE stamp slams at 58.50s)
+      s3R1.g.setAttribute("transform", `translate(960, ${s3R1.cy}) scale(${springPop(t, 51.35, 0.44).toFixed(3)})`);
+      const secBob = Math.sin(t * 3.4) * 3.5;
+      s3SecWrap.setAttribute("transform", `translate(0, ${(4 + secBob).toFixed(1)})`);
+      const eyeX = Math.sin(t * 2.8) * 3.2;
+      s3SecFolder.pupL.setAttribute("cx", (-22 + eyeX).toFixed(1));
+      s3SecFolder.pupR.setAttribute("cx", (26 + eyeX).toFixed(1));
+      s3SecFolder.stamp.setAttribute("opacity", eo(seg(t, 58.45, 58.78)).toFixed(2));
+
+      // Rule 02 (pops at 64.20s, dollar bills fan + yield pill pops at 69.90s)
+      s3R2.g.setAttribute("transform", `translate(960, ${s3R2.cy}) scale(${springPop(t, 64.20, 0.44).toFixed(3)})`);
+      const fan = eo(seg(t, 69.80, 70.65));
+      s3CashGlow.setAttribute("opacity", (0.14 + fan * (0.20 + Math.sin(t * 6.0) * 0.06)).toFixed(2));
+      s3Bills.forEach((b, idx) => {
+        const spread = (idx - 1.5) * fan * 10;
+        const floatY = Math.sin(t * 3.2 + idx * 0.9) * 2.8;
+        const rot = b.baseRot + (idx - 1.5) * fan * 4.5;
+        b.node.setAttribute("transform", `translate(${(b.baseX + spread).toFixed(1)}, ${(b.baseY + floatY).toFixed(1)}) rotate(${rot.toFixed(1)}) scale(0.95)`);
+      });
+      s3YieldPill.setAttribute("transform", `translate(0, -76) scale(${springPop(t, 69.90, 0.38).toFixed(3)})`);
+
+      // Rule 03 (pops at 77.42s, Fed building scans calmly + EDGAR verified seal pops at 78.70s)
+      s3R3.g.setAttribute("transform", `translate(960, ${s3R3.cy}) scale(${springPop(t, 77.42, 0.44).toFixed(3)})`);
+      const fedBob = Math.sin(t * 3.0) * 2.5;
+      s3FedWrap.setAttribute("transform", `translate(-44, ${(18 + fedBob).toFixed(1)})`);
+      const scanX = Math.sin(t * 2.4) * 4.0;
+      s3Fed.pupL.setAttribute("cx", (-18 + scanX).toFixed(1));
+      s3Fed.pupR.setAttribute("cx", (26 + scanX).toFixed(1));
+      s3Seal.setAttribute("transform", `translate(106, -4) scale(${springPop(t, 78.70, 0.38).toFixed(3)})`);
+
+    } else {
+      // SCENE 4 (83.10 -> 91.875s): Green Cutting Mat + Real NVDA NT 10-Q Part III + "IN PLAIN SIGHT."
+      const dt = t - 83.10;
+      const [sx, sy] = shakeXY(t, 89.55, 8, 5);
+      s4Shake.setAttribute("transform", `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
+
+      // Smooth 3D perspective settle + gentle scroll (-4px -> -55px, ZERO white footer void!)
+      const uIn = eo(seg(dt, 0.00, 0.85));
+      const uScroll = eio(seg(dt, 0.10, 6.40));
+      const rx = lerp(5.5, 0.6, uIn);
+      const ry = lerp(-3.0, 0.0, uIn);
+      const docScale = lerp(0.95, 1.00, uIn) * lerp(1.00, 1.018, seg(dt, 0.85, 8.75));
+      s4Doc.style.opacity = clamp(uIn * 1.4, 0, 1).toFixed(2);
+      s4Doc.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${docScale.toFixed(4)})`;
+      s4DocInner.style.transform = `translateY(${lerp(-4, -55, uScroll).toFixed(1)}px)`;
+
+      // Golden #F5E042 multiply highlights (material weaknesses -> tone at the top)
+      s4Hl1.style.transform = `scaleX(${eo(seg(t, 84.60, 85.70)).toFixed(3)})`;
+      s4Hl2.style.transform = `scaleX(${eo(seg(t, 86.65, 87.85)).toFixed(3)})`;
+      s4Callout.style.opacity = eo(seg(t, 87.50, 87.90)).toFixed(2);
+
+      // Left EXHIBIT D card & Right "TONE AT THE TOP" verbatim callout
+      s4Exhibit.setAttribute("transform", `translate(390, 212) scale(${springPop(t, 83.75, 0.42).toFixed(3)})`);
+      const leadP = eo(seg(t, 87.45, 88.00));
+      s4Leader.setAttribute("opacity", leadP > 0.02 ? "0.95" : "0");
+      s4Leader.setAttribute("stroke-dashoffset", ((1 - leadP) * 220).toFixed(1));
+      s4LeaderDot.setAttribute("opacity", leadP > 0.7 ? "1" : "0");
+      s4Note.setAttribute("transform", `translate(1582, 402) scale(${springPop(t, 87.55, 0.42).toFixed(3)})`);
+
+      // Stacked editorial lower-third: domain ribbon at 88.20s, "IN PLAIN SIGHT." bar at 89.50s!
+      s4DomainBar.setAttribute("transform", `translate(960, 847) scale(${springPop(t, 88.20, 0.40).toFixed(3)})`);
+      s4PunchBar.setAttribute("transform", `translate(960, 943) scale(${springPop(t, 89.50, 0.42).toFixed(3)})`);
+      const uW = eo(seg(t, 89.62, 90.45)) * 590;
+      s4Underline.setAttribute("x", (-uW * 0.5).toFixed(1));
+      s4Underline.setAttribute("width", uW.toFixed(1));
+    }
+
+    slashWipe.update(t, SLASH_MARKS);
+  }
+
+  
+  // === WEIRD PROTOCOL V2 WHISPER TIME-LOCK + FUN CHARACTER OVERLAY + SEAMLESS BRIDGE ===
+  const V2_DUR = 62.000;
+  const V2_PTS = [[0.0, 0.0], [15.0, 28.0], [23.5, 45.3], [53.4, 83.1], [62.0, 91.875]];
+  function v2MapT(t) {
+    if (t <= V2_PTS[0][0]) return V2_PTS[0][1];
+    for (let i = 0; i < V2_PTS.length - 1; i++) {
+      const [a0, b0] = V2_PTS[i], [a1, b1] = V2_PTS[i + 1];
+      if (t <= a1) return b0 + ((t - a0) / Math.max(1e-6, a1 - a0)) * (b1 - b0);
+    }
+    return V2_PTS[V2_PTS.length - 1][1];
+  }
+  function v2InvT(origT) {
+    if (origT <= V2_PTS[0][1]) return V2_PTS[0][0];
+    for (let i = 0; i < V2_PTS.length - 1; i++) {
+      const [a0, b0] = V2_PTS[i], [a1, b1] = V2_PTS[i + 1];
+      if (origT <= b1) return a0 + ((origT - b0) / Math.max(1e-6, b1 - b0)) * (a1 - a0);
+    }
+    return V2_PTS[V2_PTS.length - 1][0];
+  }
+  const V2_EV = (EV).map(e => Object.assign({}, e, { t: Number(v2InvT(e.t).toFixed(3)) }))
+    .concat([{"t": 0.04, "sample": "whoosh_deep", "amp": 0.9}, {"t": 23.6, "sample": "pop_clean", "amp": 0.9}, {"t": 53.5, "sample": "paper_swipe", "amp": 0.95}, {"t": 59.5, "sample": "cinema_boom", "amp": 0.95}])
+    .filter(e => e.t >= 0 && e.t <= V2_DUR - 0.05)
+    .sort((a, b) => a.t - b.t);
+
+  // --- V2 WEIRD PROTOCOL MASCOT HOSTING THE 3 TIMELESS RULES + SEAMLESS BRIDGE IN (CH7) ---
+  const v2Svg = WP.el("svg", { class: "layer", viewBox: "0 0 1920 1080", style: "z-index:88; pointer-events:none;" });
+  document.getElementById("stage").appendChild(v2Svg);
+  const v2HostW = WP.el("g", { transform: "translate(205, 165)", opacity: 0 }, v2Svg);
+  const v2Host = WP.createWeirdMascotActor(v2HostW, { imgSrc: "shared/mascot_badge.png", scale: 0.42 });
+  const v2Bridge = WP.createSeamlessBridgeWipe(v2Svg, V2_DUR, { enter: true, exit: false, accent: "#b91c1c" });
+
+  function updateV2Overlay(t) {
+    v2Bridge.update(t);
+    // S3 (24.0..53.0s): Weird Protocol Mascot cleanly positioned in top-left open header pocket (zero overlap with Rule cards!)
+    if (t >= 24.0 && t < 53.0) {
+      const p = WP.springPop(t, 24.4, 0.36);
+      v2HostW.setAttribute("opacity", p > 0.05 ? "1" : "0");
+      v2HostW.setAttribute("transform", `translate(195, 162) scale(${p.toFixed(3)})`);
+      const sp = t >= 48.0 ? "READ SEC.GOV!" : t >= 39.8 ? "PAID PATIENCE!" : "RULE #1!";
+      v2Host.update(t, { mood: "smug", speech: sp, speechScale: WP.springPop(t, 25.0, 0.34) });
+    } else {
+      v2HostW.setAttribute("opacity", "0");
+    }
+  }
+
+  const _origRenderFn = render;
+  function v2Render(t) {
+    _origRenderFn(v2MapT(t));
+    updateV2Overlay(t);
+  }
+  WP.registerPage(V2_DUR, V2_EV, v2Render);
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1146 @@
+{
+  "schema": "reva-github-video-skills",
+  "version": 1,
+  "updated_at": "2026-12-08",
+  "purpose": "Verified GitHub catalog of 2D & 3D video-making engines, libraries, shaders/VFX, Blender/AI-to-3D tools, and agent SKILL.md packs so REVA selects proven techniques instead of guessing.",
+  "craft_principles": {
+    "universal_direction": [
+      "Direct before coding: pick 1-2 external benchmark works (what to learn vs what not to copy), write 3 candidate narrative structures, choose the strongest, and design 1 medium-native signature move at the emotional peak (lemomo-ai/lemo-opuscar).",
+      "Judge a film in order: sound -> rhythm -> camera -> directing (performance, staging, emotional arc). Pretty frames alone are only a starting point (lemo-opuscar).",
+      "Single source of truth timeline: drive picture render(t), TTS word timings, procedural foley, music ducking, and captions from one deterministic seekable clock — never unbound requestAnimationFrame or setInterval (lemo-opuscar, hyperframes, remotion).",
+      "Deliver-and-verify loop: never accept exit code 0 blindly; render multi-beat contact sheets, inspect frames visually, and enforce mechanical defect gates before final MP4 export (iart-ai/motion-skills, aminghaseminia/blender-animation-skill, img2threejs)."
+    ],
+    "anti_slop_2d": [
+      "Kill slide-deck opacity fades: replace <section class='scene'> crossfades with a continuous spatial #world canvas camera rig (into -> settle -> look -> home, Z-axis camThrough portal zooms, damped trauma shake) (roedyrustam/cinematic-motion-engine).",
+      "Use ease-out / spring physics for entrances and ease-in for exits; never linear easing or default generic transitions; keep micro-motion tight and purposeful (emilkowalski/skills, greensock/GSAP, motiondivision/motion).",
+      "Add motion cues: directional SVG <feGaussianBlur> during whip-pans (and verify zero lingering blur on settled beats), tactile paper cutout rims / steps(5) stop-motion jitter / cyanotype blueprint stroke-draw / multiply marker highlights (cinematic-motion-engine, lemo-opuscar).",
+      "Articulated 2D characters: drive SVG puppet rigs via joint proxies J(el, tx, ty) + 10-viseme syllable lip-sync compiled from Whisper JSON/SRT/VTT instead of static cutouts or 1-viseme-per-word blinking (cinematic-motion-engine).",
+      "Rebuild reference UIs as live crisp HTML/SVG instead of animating flat blurry screenshots, and sync procedural foley hits on exact motion impact frames (farhan-syah/motion-video-skill)."
+    ],
+    "anti_slop_3d": [
+      "Never stop at raw primitive kitbashing: either import real detailed GLB assets (Blender / Poly Haven / Sketchfab / Hunyuan3D-2 / TRELLIS) OR run a vision-gated multi-pass sculpting loop (blockout -> structural -> form -> material -> surface -> lighting -> interaction -> optimization) (img2threejs, ahujasid/mcp-for-blender).",
+      "Stay on current Three.js r185+ WebGPU + TSL (Three.js Shading Language): use WebGPURenderer + RenderPipeline (AgX tone mapping, GTAO ambient contact shading, HDR selective bloom, DoF), HDRLoader (not RGBELoader), Timer (not Clock), and a no-post baseline that still reads cleanly (CloudAI-X/threejs-skills, linegel/threejs-complete-set-of-skill, dgreenheck/webgpu-claude-skill).",
+      "Use real 3D techniques instead of cheap fakes: GPU compute particles/trails (three.quarks, Three-VFX) instead of flat sprites; real boolean CSG cutaways (three-bvh-csg) or TSL SDF cross-section caps instead of toggling mesh visibility; physically based sky/clouds (three-geospatial, linegel volumetric clouds) and real foliage (ez-tree).",
+      "Enforce physical material & lighting discipline: single-sun alignment with physical sun-to-sky ratios, sun-stripped HDRI fill, TSL triplanar whiteout normals, specular anti-aliasing, crease/bevel rules, and frame-to-frame temporal stability (scottstts/Threejs-Awesome-Graphics-Agent-Skills).",
+      "Animate with the 12 Disney principles in pure seekable time functions: anticipation, volume-preserving squash & stretch, overlapping follow-through, arcs, settle overshoot, and camera lens/DOF grammar (matinsizen/ai-3d-animator-skill)."
+    ]
+  },
+  "repos": [
+    {
+      "id": "hyperframes",
+      "repo": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "stars": 96995,
+      "dimension": "2d",
+      "domain": "2d_engines",
+      "priority": "adopt-now",
+      "summary": "Open-source deterministic HTML/CSS/GSAP-to-MP4 AI video engine built specifically for coding agents.",
+      "techniques": [
+        "Deterministic paused-timeline frame seeking (hf-seek) via headless browser + FFmpeg",
+        "Native HTML/CSS/SVG/GSAP/Canvas compositions with live browser preview",
+        "Reusable block catalog (data charts, kinetic type, product demos, remakes)",
+        "Bundled agent SKILL.md for Claude Code, Codex, Cursor, and Antigravity"
+      ],
+      "solves": "Eliminates real-time frame drops and lets agents author crisp web-native 2D motion graphics and hybrid Three.js scenes.",
+      "when_to_use": "Editorial explainers, product launches, kinetic typography, data cards, and web-native 2D videos (already integrated in REVA).",
+      "install_or_cdn": "npx hyperframes preview | npx hyperframes render"
+    },
+    {
+      "id": "remotion",
+      "repo": "remotion-dev/remotion",
+      "url": "https://github.com/remotion-dev/remotion",
+      "stars": 78197,
+      "dimension": "hybrid",
+      "domain": "2d_engines",
+      "priority": "adopt-now",
+      "summary": "Industry-standard React framework for programmatic frame-exact 2D, data-driven, and @remotion/three 3D videos.",
+      "techniques": [
+        "Pure frame-indexed React components via useCurrentFrame(), interpolate(), and spring() physics",
+        "Built-in multi-track <Sequence>, <Audio>, captions/Whisper alignment, and @remotion/three R3F bridge",
+        "Parameterized batch video generation from JSON/CSV datasets",
+        "Official agent skills pack (remotion-dev/skills)"
+      ],
+      "solves": "Turns complex multi-scene timelines, captions, spring physics, and data templates into reusable composable React components.",
+      "when_to_use": "Data-driven explainers, repeatable YouTube templates, caption-heavy Shorts, and React + Three.js hybrid videos.",
+      "install_or_cdn": "npx create-video@latest --skills"
+    },
+    {
+      "id": "manim-community",
+      "repo": "ManimCommunity/manim",
+      "url": "https://github.com/ManimCommunity/manim",
+      "stars": 43677,
+      "dimension": "2d",
+      "domain": "2d_engines",
+      "priority": "adopt-now",
+      "summary": "Community-maintained Python mathematical & technical diagram animation engine (3Blue1Brown style).",
+      "techniques": [
+        "Smooth mathematical morphing (Transform, ReplacementTransform, TransformMatchingTex)",
+        "Exact geometric constructions, LaTeX equations, vector fields, coordinate plots, and graph algorithms",
+        "Rate functions, camera zooming (MovingCameraScene), and crisp anti-aliased vector rendering"
+      ],
+      "solves": "Removes clunky CSS/SVG hacks when animating equations, geometry proofs, neural nets, signal processing, or algorithms.",
+      "when_to_use": "Math, physics, CS/AI algorithms, engineering schematics, and clean 3Blue1Brown-grade technical explainers.",
+      "install_or_cdn": "pip install manim"
+    },
+    {
+      "id": "manim-3b1b",
+      "repo": "3b1b/manim",
+      "url": "https://github.com/3b1b/manim",
+      "stars": 97440,
+      "dimension": "2d",
+      "domain": "2d_engines",
+      "priority": "reference",
+      "summary": "Original OpenGL-accelerated ManimGL engine created by Grant Sanderson (3Blue1Brown).",
+      "techniques": [
+        "Real-time GPU/OpenGL shader-backed vector animation with interactive scrubbing",
+        "Custom GLSL shaders on vector mobjects and fast 3D surface plots"
+      ],
+      "solves": "Ultra-fast interactive shader-powered math visualization (prefer ManimCommunity for stable headless CLI production).",
+      "when_to_use": "Reference for 3b1b pacing/visual grammar or GPU-heavy math scenes.",
+      "install_or_cdn": "pip install manimgl"
+    },
+    {
+      "id": "motion-canvas",
+      "repo": "motion-canvas/motion-canvas",
+      "url": "https://github.com/motion-canvas/motion-canvas",
+      "stars": 20815,
+      "dimension": "2d",
+      "domain": "2d_engines",
+      "priority": "adopt-now",
+      "summary": "TypeScript procedural 2D animation engine built around generator timelines, reactive signals, and a live visual scrubber.",
+      "techniques": [
+        "Generator choreography (yield* all(...), chain(...), sequence(...)) synchronized to audio voiceover markers",
+        "Reactive signals so linked arrows, labels, layouts, and code blocks update automatically as targets move",
+        "Built-in code diffing/highlighting animations, vector splines, and flexbox layout inside Canvas2D"
+      ],
+      "solves": "Replaces brittle absolute-second keyframe spreadsheets with clean sequential choreography where connected elements stay glued automatically.",
+      "when_to_use": "Software/system architecture explainers, code walkthroughs, UI flow diagrams, and polished technical YouTube explainers.",
+      "install_or_cdn": "npm init @motion-canvas@latest"
+    },
+    {
+      "id": "revideo",
+      "repo": "midrender/revideo",
+      "url": "https://github.com/midrender/revideo",
+      "stars": 4267,
+      "dimension": "2d",
+      "domain": "2d_engines",
+      "priority": "reference",
+      "summary": "MIT-licensed headless programmatic video engine forked from Motion Canvas for automated server/CLI rendering.",
+      "techniques": [
+        "Motion Canvas generator/signal scene syntax with headless CLI/Node batch export",
+        "Native video/audio clip compositing and dynamic variable injection"
+      ],
+      "solves": "Gives Motion Canvas's clean procedural 2D graphics a fully scriptable headless render pipeline.",
+      "when_to_use": "Automated headless rendering of Motion Canvas-style technical explainers.",
+      "install_or_cdn": "npm init @revideo@latest"
+    },
+    {
+      "id": "fframes",
+      "repo": "dmtrKovalenko/fframes",
+      "url": "https://github.com/dmtrKovalenko/fframes",
+      "stars": 6266,
+      "dimension": "2d",
+      "domain": "2d_engines",
+      "priority": "reference",
+      "summary": "Rust/SVG ultra-fast programmatic video renderer bypassing browser capture overhead.",
+      "techniques": [
+        "Direct SVG-to-frame rasterization in Rust/C++ piped to FFmpeg at multiples of realtime speed",
+        "Deterministic frame-index functional composition with zero Chromium overhead"
+      ],
+      "solves": "Eliminates headless Chrome bottlenecks for pure 2D vector/typography videos.",
+      "when_to_use": "High-speed pure vector/SVG 2D videos and bulk shorts generation.",
+      "install_or_cdn": "https://github.com/dmtrKovalenko/fframes"
+    },
+    {
+      "id": "html-video",
+      "repo": "nexu-io/html-video",
+      "url": "https://github.com/nexu-io/html-video",
+      "stars": 4995,
+      "dimension": "2d",
+      "domain": "2d_engines",
+      "priority": "reference",
+      "summary": "Lightweight HTML/CSS/data-to-MP4 programmatic video tool tailored for coding agents.",
+      "techniques": [
+        "Zero-config HTML/CSS/JS capture to MP4 with deterministic clock override",
+        "Agent-friendly template workflow for quick data & explainer cards"
+      ],
+      "solves": "Fast lightweight alternative when a full React/Remotion project is overkill.",
+      "when_to_use": "Quick HTML/CSS data videos and lightweight motion cards.",
+      "install_or_cdn": "https://github.com/nexu-io/html-video"
+    },
+    {
+      "id": "diffusionstudio-core",
+      "repo": "diffusionstudio/core",
+      "url": "https://github.com/diffusionstudio/core",
+      "stars": null,
+      "dimension": "2d",
+      "domain": "2d_engines",
+      "priority": "reference",
+      "summary": "Fast browser-based video compositing engine powered by hardware WebCodecs + PixiJS.",
+      "techniques": [
+        "WebCodecs GPU video decoding/encoding directly inside Chromium",
+        "Layer/track timeline compositing with captions, filters, and keyframes"
+      ],
+      "solves": "Speeds up browser-side multi-clip compositing using native WebCodecs instead of frame-by-frame PNG dumps.",
+      "when_to_use": "Fast compositing of footage + captions + 2D graphics inside Chromium.",
+      "install_or_cdn": "npm install @diffusionstudio/core"
+    },
+    {
+      "id": "editly",
+      "repo": "mifi/editly",
+      "url": "https://github.com/mifi/editly",
+      "stars": null,
+      "dimension": "2d",
+      "domain": "2d_engines",
+      "priority": "reference",
+      "summary": "Declarative JSON/CLI non-linear video editor with GLSL transitions, audio mixing, and Canvas/Fabric layers.",
+      "techniques": [
+        "GLSL shader cross-transitions between video/image clips (gl-transitions)",
+        "Declarative clip spec with automatic Ken Burns pan/zoom, audio ducking, and title overlays"
+      ],
+      "solves": "Fast deterministic assembly of B-roll, stills, and shader transitions without brittle giant FFmpeg filter strings.",
+      "when_to_use": "Documentary B-roll assembly, fast edit reels, and GLSL transition stitching.",
+      "install_or_cdn": "npm install -g editly"
+    },
+    {
+      "id": "gsap",
+      "repo": "greensock/GSAP",
+      "url": "https://github.com/greensock/GSAP",
+      "stars": 31972,
+      "dimension": "2d",
+      "domain": "2d_animation_and_vector",
+      "priority": "adopt-now",
+      "summary": "Gold-standard JavaScript timeline animation engine for frame-accurate choreography of DOM, SVG, Canvas, and Three.js.",
+      "techniques": [
+        "Master gsap.timeline({ paused: true }) + tl.seek(t) for 100% deterministic frame rendering",
+        "MotionPath, MorphSVG, DrawSVG stroke reveals, SplitText kinetic typography, Flip layout transitions, and custom Bezier/spring eases"
+      ],
+      "solves": "Replaces jerky CSS keyframes with silky broadcast-grade staggered choreography and exact time-seeking.",
+      "when_to_use": "Every HTML/SVG/Canvas/Three.js timeline in REVA (already core to HyperFrames and CME).",
+      "install_or_cdn": "https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"
+    },
+    {
+      "id": "animejs",
+      "repo": "juliangarnier/anime",
+      "url": "https://github.com/juliangarnier/anime",
+      "stars": 75555,
+      "dimension": "2d",
+      "domain": "2d_animation_and_vector",
+      "priority": "reference",
+      "summary": "Lightweight, expressive JavaScript animation library (v4) with grid staggering, SVG morphing, and additive springs.",
+      "techniques": [
+        "2D grid ripple staggers (stagger(val, { grid: [cols, rows], from: 'center' }))",
+        "SVG line drawing, morphing, and timeline seek(ms) for crisp geometric motion graphics"
+      ],
+      "solves": "Ultra-clean rhythmic geometric staggers and lightweight SVG animation without heavy bundle weight.",
+      "when_to_use": "Geometric grids, minimalist motion graphics, and SVG icon/path choreography.",
+      "install_or_cdn": "https://esm.sh/animejs@4"
+    },
+    {
+      "id": "motion-dev",
+      "repo": "motiondivision/motion",
+      "url": "https://github.com/motiondivision/motion",
+      "stars": 36170,
+      "dimension": "2d",
+      "domain": "2d_animation_and_vector",
+      "priority": "reference",
+      "summary": "Modern physics-driven web/React animation library (formerly Framer Motion) with spring solver and layout projection.",
+      "techniques": [
+        "True physical spring curves (stiffness, damping, mass) and perceptual bounce springs",
+        "Shared-element layout morphing (layoutId) for seamless UI state transitions"
+      ],
+      "solves": "Eliminates robotic bezier feel in UI explainers and SaaS product demos.",
+      "when_to_use": "Remotion/React videos, UI walkthroughs, and modern Apple/Linear-grade product explainers.",
+      "install_or_cdn": "npm install motion"
+    },
+    {
+      "id": "pixijs",
+      "repo": "pixijs/pixijs",
+      "url": "https://github.com/pixijs/pixijs",
+      "stars": 49052,
+      "dimension": "2d",
+      "domain": "2d_animation_and_vector",
+      "priority": "study-and-port",
+      "summary": "High-performance 2D WebGL2/WebGPU sprite, mesh, filter, and particle renderer (v8).",
+      "techniques": [
+        "GPU-accelerated 2D displacement maps, bloom, god-rays, motion blur, and CRT/halftone shaders",
+        "Thousands of crisp 2D sprites/particles at 60fps where DOM/SVG chokes",
+        "Mesh deformation (2D puppet warping / skeletal skinning)"
+      ],
+      "solves": "Breaks the DOM/SVG performance ceiling for dense 2D particles, fluid 2D FX, and rich textured 2D worlds.",
+      "when_to_use": "High-density 2D explainers, 2D game-like simulations, shader-heavy 2D animation.",
+      "install_or_cdn": "https://esm.sh/pixi.js@8"
+    },
+    {
+      "id": "roughjs",
+      "repo": "rough-stuff/rough",
+      "url": "https://github.com/rough-stuff/rough",
+      "stars": 21583,
+      "dimension": "2d",
+      "domain": "2d_animation_and_vector",
+      "priority": "adopt-now",
+      "summary": "Procedural sketchy, hand-drawn, hachure/cross-hatch graphics library for Canvas and SVG.",
+      "techniques": [
+        "Deterministic seeded hand-drawn strokes (seed parameter) for boil-free or deliberate 5fps stop-motion boiling",
+        "Hachure, zig-zag, cross-hatch, and watercolor-style sketch fills on charts, diagrams, and maps"
+      ],
+      "solves": "Instantly kills sterile corporate PowerPoint vector look — gives diagrams genuine editorial/whiteboard warmth.",
+      "when_to_use": "Whiteboard/sketchnote explainers, visual journalism, hand-drawn charts, and Vox/Kurzgesagt-adjacent editorial styles.",
+      "install_or_cdn": "https://esm.sh/roughjs"
+    },
+    {
+      "id": "rive-wasm",
+      "repo": "rive-app/rive-wasm",
+      "url": "https://github.com/rive-app/rive-wasm",
+      "stars": 1056,
+      "dimension": "2d",
+      "domain": "2d_animation_and_vector",
+      "priority": "study-and-port",
+      "summary": "State-machine-driven interactive 2D vector bone/mesh animation runtime (successor to Lottie).",
+      "techniques": [
+        "2D skeletal bone rigging, IK constraints, and vector mesh deformation",
+        "State-machine blending between idle, talk, walk, and react clips driven programmatically by script events"
+      ],
+      "solves": "Provides true studio-grade 2D rigged character animation inside HTML/WebGL video pipelines.",
+      "when_to_use": "Mascot/character 2D explainers (Kurzgesagt/Duolingo quality) when a .riv rig is available.",
+      "install_or_cdn": "https://esm.sh/@rive-app/canvas"
+    },
+    {
+      "id": "thorvg",
+      "repo": "thorvg/thorvg",
+      "url": "https://github.com/thorvg/thorvg",
+      "stars": 1952,
+      "dimension": "2d",
+      "domain": "2d_animation_and_vector",
+      "priority": "reference",
+      "summary": "Ultra-fast C++/WASM/WebGPU vector & Lottie rendering engine.",
+      "techniques": [
+        "Hardware-accelerated SVG & Lottie playback with exact frame stepping and minimal memory overhead"
+      ],
+      "solves": "Renders complex Lottie/SVG animations cleanly without heavy lottie-web DOM lag.",
+      "when_to_use": "Embedding complex Lottie vector rigs into deterministic video renders.",
+      "install_or_cdn": "https://github.com/thorvg/thorvg"
+    },
+    {
+      "id": "theatrejs",
+      "repo": "theatre-js/theatre",
+      "url": "https://github.com/theatre-js/theatre",
+      "stars": 13273,
+      "dimension": "hybrid",
+      "domain": "2d_animation_and_vector",
+      "priority": "study-and-port",
+      "summary": "Visual timeline & keyframe graph editor for Three.js, DOM, SVG, and WebGL with JSON state export.",
+      "techniques": [
+        "Studio-grade Bezier graph editor in the browser that exports clean state.json for headless playback",
+        "sequence.position = t deterministic scrubbing for both Three.js cameras and 2D DOM overlays"
+      ],
+      "solves": "Bridges code-only guessing and visual keyframe craft — lets humans or agents tweak camera/timing curves interactively and lock state.json.",
+      "when_to_use": "Complex cinematic 3D camera flights and multi-property choreography that need visual curve polishing.",
+      "install_or_cdn": "npm install @theatre/core @theatre/studio"
+    },
+    {
+      "id": "d3",
+      "repo": "d3/d3",
+      "url": "https://github.com/d3/d3",
+      "stars": 114089,
+      "dimension": "2d",
+      "domain": "2d_maps_and_data",
+      "priority": "adopt-now",
+      "summary": "Foundational JavaScript library for data-driven SVG/Canvas charts, geographic projections, force layouts, and morphs.",
+      "techniques": [
+        "Exact scales, geographic projections (d3-geo), force-directed networks, sankeys, treemaps, and smooth path interpolation",
+        "Pair with Rough.js or GSAP DrawSVG/stroke-dashoffset for broadcast data storytelling"
+      ],
+      "solves": "Eliminates fake hand-coded charts — every bar, curve, map border, and axis is mathematically grounded in real data.",
+      "when_to_use": "Finance, geopolitics, science, and documentary data visualizations (already wired into REVA).",
+      "install_or_cdn": "https://esm.sh/d3@7"
+    },
+    {
+      "id": "maplibre-gl-js",
+      "repo": "maplibre/maplibre-gl-js",
+      "url": "https://github.com/maplibre/maplibre-gl-js",
+      "stars": 12269,
+      "dimension": "hybrid",
+      "domain": "2d_maps_and_data",
+      "priority": "adopt-now",
+      "summary": "Open-source WebGL vector map & 3D globe/terrain renderer (Vox / Johnny Harris / RealLifeLore map style).",
+      "techniques": [
+        "Vector tile styling (custom dark/parchment/satellite palettes), 3D globe projection, DEM 3D terrain extrusion",
+        "Deterministic camera fly-to + animated GeoJSON glowing routes and 3D Three.js custom layers on real lat/lon"
+      ],
+      "solves": "Upgrades flat 2D map SVGs into silky 3D-tilted terrain flyovers with real coastlines, elevation, and crisp vector labels.",
+      "when_to_use": "Geopolitics, history, military/logistics routes, and Vox-style map explainers.",
+      "install_or_cdn": "https://esm.sh/maplibre-gl"
+    },
+    {
+      "id": "deck-gl",
+      "repo": "visgl/deck.gl",
+      "url": "https://github.com/visgl/deck.gl",
+      "stars": null,
+      "dimension": "hybrid",
+      "domain": "2d_maps_and_data",
+      "priority": "reference",
+      "summary": "GPU-powered large-scale geospatial & 3D data visualization layers (arcs, trips, hexbin towers, point clouds).",
+      "techniques": [
+        "TripsLayer animated glowing vehicle/flight paths, ArcLayer trade flows, ColumnLayer/HexagonLayer 3D data towers",
+        "Overlays seamlessly on MapLibre GL"
+      ],
+      "solves": "Renders tens of thousands of glowing animated global flows, flight trails, or city data columns at 60fps.",
+      "when_to_use": "Global trade, aviation, supply-chain, telecom, and demographic 3D map stories.",
+      "install_or_cdn": "https://esm.sh/deck.gl"
+    },
+    {
+      "id": "threejs",
+      "repo": "mrdoob/three.js",
+      "url": "https://github.com/mrdoob/three.js",
+      "stars": 120600,
+      "dimension": "3d",
+      "domain": "3d_webgpu_and_threejs_core",
+      "priority": "adopt-now",
+      "summary": "Core web 3D engine; r185+ brings production WebGPURenderer, TSL node shaders, GPU compute, and RenderPipeline post-FX.",
+      "techniques": [
+        "WebGPURenderer + TSL (three/tsl) node shaders compiling transparently to WGSL/GLSL",
+        "Built-in RenderPipeline passes: pass(scene, camera) -> gtao -> dof -> bloom -> AgX tone mapping",
+        "Official WebGPU/TSL reference examples: tsl_vfx_flames, tsl_vfx_tornado, tsl_raging_sea, tsl_procedural_terrain, webgpu_compute_particles"
+      ],
+      "solves": "Foundation of REVA's approved 3d/blender-webgpu-25d pipeline — closes the gap between web 3D and Blender EEVEE.",
+      "when_to_use": "Primary 3D real-time & deterministic video renderer in REVA (always target r185+ WebGPU/TSL, NOT legacy WebGL2).",
+      "install_or_cdn": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js"
+    },
+    {
+      "id": "react-three-fiber",
+      "repo": "pmndrs/react-three-fiber",
+      "url": "https://github.com/pmndrs/react-three-fiber",
+      "stars": 34199,
+      "dimension": "3d",
+      "domain": "3d_webgpu_and_threejs_core",
+      "priority": "reference",
+      "summary": "Declarative React renderer for Three.js with huge pmndrs ecosystem (drei, postprocessing, rapier, uikit).",
+      "techniques": [
+        "Declarative componentized 3D scenes that plug directly into Remotion via @remotion/three",
+        "Access to pmndrs/drei staging, cameras, environment maps, shaders, and pmndrs/uikit spatial 3D HUDs"
+      ],
+      "solves": "Best choice when combining Remotion 2D React motion graphics with Three.js 3D shots inside one codebase.",
+      "when_to_use": "Remotion + Three.js hybrid pipelines or component-heavy interactive 3D apps.",
+      "install_or_cdn": "npm install @react-three/fiber @react-three/drei"
+    },
+    {
+      "id": "drei",
+      "repo": "pmndrs/drei",
+      "url": "https://github.com/pmndrs/drei",
+      "stars": 10243,
+      "dimension": "3d",
+      "domain": "3d_webgpu_and_threejs_core",
+      "priority": "study-and-port",
+      "summary": "Battle-tested Three.js/R3F studio helpers: ContactShadows, MeshTransmissionMaterial, MeshReflectorMaterial, Sparkles, Clouds, CameraShake, Lightformer.",
+      "techniques": [
+        "Lightformer procedural studio softbox HDRI lighting rigs (no flat ambient lighting)",
+        "MeshTransmissionMaterial (physically plausible frosted glass/lenses) & MeshReflectorMaterial (wet floors)",
+        "ContactShadows, AccumulativeShadows (soft studio shadow baking), Float, and CameraShake"
+      ],
+      "solves": "Turns sterile bare Three.js scenes into studio-lit product/engineering showcases immediately.",
+      "when_to_use": "Direct use in R3F, or study/port its vanilla `drei-vanilla` shader patterns into REVA's WebGPU kit.",
+      "install_or_cdn": "npm install @react-three/drei (or @pmndrs/vanilla)"
+    },
+    {
+      "id": "postprocessing",
+      "repo": "pmndrs/postprocessing",
+      "url": "https://github.com/pmndrs/postprocessing",
+      "stars": 3047,
+      "dimension": "3d",
+      "domain": "3d_webgpu_and_threejs_core",
+      "priority": "reference",
+      "summary": "High-performance single-pass merged post-processing library for WebGL Three.js scenes (N8AO, selective Bloom, DoF, ToneMapping).",
+      "techniques": [
+        "Merged shader passes (minimal VRAM bandwidth) for Selective Bloom, DepthOfField, Vignette, ChromaticAberration, SMAA",
+        "Note: For Three.js r185+ WebGPU scenes, use native TSL RenderPipeline instead!"
+      ],
+      "solves": "Best post-FX stack whenever a WebGL2 fallback scene is required.",
+      "when_to_use": "Legacy WebGL2 Three.js scenes only (WebGPU scenes should use native Three.js TSL RenderPipeline).",
+      "install_or_cdn": "npm install postprocessing"
+    },
+    {
+      "id": "playcanvas-engine",
+      "repo": "playcanvas/engine",
+      "url": "https://github.com/playcanvas/engine",
+      "stars": 17444,
+      "dimension": "3d",
+      "domain": "3d_webgpu_and_threejs_core",
+      "priority": "reference",
+      "summary": "Open-source WebGPU + WebGL2 3D engine with industry-leading Gaussian Splatting, clustered lighting, and PBR pipeline.",
+      "techniques": [
+        "Native WebGPU rendering + first-class 3D Gaussian Splat (.ply/.sog) streaming and shadows",
+        "Clustered area lights and hardware-accelerated skinning"
+      ],
+      "solves": "Strong alternative web 3D engine especially when a video centers on Gaussian Splat environments.",
+      "when_to_use": "Gaussian Splat-heavy architectural or real-world flythrough videos.",
+      "install_or_cdn": "https://esm.sh/playcanvas"
+    },
+    {
+      "id": "three-quarks",
+      "repo": "Alchemist0823/three.quarks",
+      "url": "https://github.com/Alchemist0823/three.quarks",
+      "stars": 1429,
+      "dimension": "3d",
+      "domain": "3d_vfx_cutaways_and_realism",
+      "priority": "adopt-now",
+      "summary": "Unity-style production VFX & particle system for Three.js (explosions, muzzle blasts, turbine exhaust, smoke, sparks, trails, ribbons).",
+      "techniques": [
+        "Batched instanced particles, stretched billboards, mesh particles, and ribbon trails with noise turbulence",
+        "Sub-emitters (projectile -> impact flash -> debris + smoke plume) and deterministic system.update(dt) stepping",
+        "Visual JSON preset authoring for fire, muzzle flash, sparks, plasma, dust, and shockwaves"
+      ],
+      "solves": "Completely eliminates fake flat 2D sprite/cone explosions and exhausts in engineering & military/science 3D explainers.",
+      "when_to_use": "Any 3D video needing realistic fire, smoke, exhaust plumes, sparks, shockwaves, fluid sprays, or energy flows.",
+      "install_or_cdn": "https://esm.sh/three.quarks"
+    },
+    {
+      "id": "three-vfx",
+      "repo": "mustache-dev/Three-VFX",
+      "url": "https://github.com/mustache-dev/Three-VFX",
+      "stars": 155,
+      "dimension": "3d",
+      "domain": "3d_vfx_cutaways_and_realism",
+      "priority": "adopt-now",
+      "summary": "WebGPU-native GPU compute particle system for Three.js (vanilla-vfx & r3f-vfx) with bezier lifetime curves.",
+      "techniques": [
+        "100% GPU compute shader particle simulation (gravity, turbulence, attractors, collisions) in Three.js WebGPU",
+        "Decoupled emitters (Point, Box, Sphere, Cone, Disk, Edge) + Bezier curves for size, opacity, velocity, and rotation",
+        "Works directly with WebGPURenderer (unlike older WebGL-only particle libs)"
+      ],
+      "solves": "Native WebGPU particle VFX that composes cleanly inside REVA's r187 WebGPU + TSL RenderPipeline.",
+      "when_to_use": "High-count GPU particles inside WebGPURenderer scenes (sparks, dust, turbine flow, weather).",
+      "install_or_cdn": "npm install vanilla-vfx (or r3f-vfx)"
+    },
+    {
+      "id": "three-bvh-csg",
+      "repo": "gkjohnson/three-bvh-csg",
+      "url": "https://github.com/gkjohnson/three-bvh-csg",
+      "stars": 970,
+      "dimension": "3d",
+      "domain": "3d_vfx_cutaways_and_realism",
+      "priority": "adopt-now",
+      "summary": "Fast BVH-accelerated real-time 3D Boolean CSG operations (SUBTRACTION, INTERSECTION, UNION) for Three.js.",
+      "techniques": [
+        "True solid-capped 3D cutaway slicing on arbitrary GLB meshes with custom cross-section cap materials (e.g., glowing orange/machined steel cut faces)",
+        "Animated slicing box/plane subtracting armor hull, engine casing, or building walls cleanly without hollow paper-thin shell artifacts"
+      ],
+      "solves": "Fixes the biggest failure in 3D engineering explainers (ugly hollow clipping planes or fake opacity toggles when revealing interiors like a tank armor stack or jet turbine).",
+      "when_to_use": "EVERY mechanical, vehicle, engine, weapon, architecture, or anatomy cutaway shot!",
+      "install_or_cdn": "https://esm.sh/three-bvh-csg"
+    },
+    {
+      "id": "three-gpu-pathtracer",
+      "repo": "gkjohnson/three-gpu-pathtracer",
+      "url": "https://github.com/gkjohnson/three-gpu-pathtracer",
+      "stars": 2103,
+      "dimension": "3d",
+      "domain": "3d_vfx_cutaways_and_realism",
+      "priority": "study-and-port",
+      "summary": "Physically based GPU path tracer built on Three.js + three-mesh-bvh for Cycles-grade global illumination in the browser.",
+      "techniques": [
+        "True multi-bounce global illumination, soft area-light shadows, caustics, metallic reflections, and physical camera DoF",
+        "Progressive sample accumulation per deterministic rendered video frame (e.g. 32-128 SPP per frame for hero shots)"
+      ],
+      "solves": "Achieves Blender Cycles-level photorealistic hero product/engineering stills & slow camera shots right inside Three.js.",
+      "when_to_use": "Hero intro shots, metallic/glass product explainers, and museum-grade cutaway reveals where real-time speed isn't required.",
+      "install_or_cdn": "https://esm.sh/three-gpu-pathtracer"
+    },
+    {
+      "id": "three-geospatial",
+      "repo": "takram-design-engineering/three-geospatial",
+      "url": "https://github.com/takram-design-engineering/three-geospatial",
+      "stars": 1812,
+      "dimension": "3d",
+      "domain": "3d_vfx_cutaways_and_realism",
+      "priority": "adopt-now",
+      "summary": "Physically based atmospheric scattering, volumetric raymarched clouds, and planetary/aerial perspective for Three.js.",
+      "techniques": [
+        "Bruneton precomputed Rayleigh + Mie sky & aerial perspective matching sun elevation (golden hour to high altitude)",
+        "Volumetric raymarched cloud layers with cloud shadows and realistic distance haze",
+        "Pairs with 3D Tiles / terrain for aviation, space, and outdoor military/engineering scenes"
+      ],
+      "solves": "Eliminates flat gradient skyboxes and cardboard fog — instantly gives outdoor 3D worlds cinematic atmospheric depth.",
+      "when_to_use": "Outdoor worlds, aircraft/rockets/trains/tanks, geography, and any scene with wide horizon views.",
+      "install_or_cdn": "npm install @takram/three-atmosphere @takram/three-clouds"
+    },
+    {
+      "id": "ez-tree",
+      "repo": "dgreenheck/ez-tree",
+      "url": "https://github.com/dgreenheck/ez-tree",
+      "stars": 1815,
+      "dimension": "3d",
+      "domain": "3d_vfx_cutaways_and_realism",
+      "priority": "adopt-now",
+      "summary": "Procedural realistic 3D tree & foliage generator for Three.js with species presets and wind shaders.",
+      "techniques": [
+        "Parametric branching recursion (oak, pine, aspen, bush presets) with real bark & alpha-tested leaf cards",
+        "Seeded deterministic generation + exportable GLB/Three.js mesh for instanced forests"
+      ],
+      "solves": "Kills ugly lollipop sphere/cone procedural trees in outdoor 3D explainer worlds.",
+      "when_to_use": "Any outdoor 3D environment needing realistic trees without downloading giant 200MB foliage packs.",
+      "install_or_cdn": "https://esm.sh/@dgreenheck/ez-tree"
+    },
+    {
+      "id": "camera-controls",
+      "repo": "yomotsu/camera-controls",
+      "url": "https://github.com/yomotsu/camera-controls",
+      "stars": null,
+      "dimension": "3d",
+      "domain": "3d_vfx_cutaways_and_realism",
+      "priority": "reference",
+      "summary": "Smooth, damped camera control & framing helper (fitToBox, setLookAt, truck, dolly) for Three.js.",
+      "techniques": [
+        "Exact bounds-derived framing (fitToBox) so subjects never clip out of 9:16 or 16:9 safe areas",
+        "Smooth damped transitions between authored camera bookmarks"
+      ],
+      "solves": "Prevents bad off-center framing and harsh linear camera jumps.",
+      "when_to_use": "Automated hero framing and smooth camera transitions in Three.js viewers and explainers.",
+      "install_or_cdn": "https://esm.sh/camera-controls"
+    },
+    {
+      "id": "pascal-editor",
+      "repo": "pascalorg/editor",
+      "url": "https://github.com/pascalorg/editor",
+      "stars": 26055,
+      "dimension": "3d",
+      "domain": "3d_vfx_cutaways_and_realism",
+      "priority": "reference",
+      "summary": "Agent-friendly browser-first 3D architecture / BIM software with MCP & CLI built on Three.js.",
+      "techniques": [
+        "Parametric full-thickness walls, doors, windows, slabs, roofs, and floorplans driven via CLI/MCP",
+        "Clean architectural cutaway views and room-by-room staging"
+      ],
+      "solves": "Eliminates manual box-stacking when building multi-room interiors, buildings, or architectural explainers.",
+      "when_to_use": "Architecture, construction, smart-home, plumbing/HVAC, and real-estate 3D explainers.",
+      "install_or_cdn": "https://github.com/pascalorg/editor"
+    },
+    {
+      "id": "three-vrm",
+      "repo": "pixiv/three-vrm",
+      "url": "https://github.com/pixiv/three-vrm",
+      "stars": 2336,
+      "dimension": "3d",
+      "domain": "3d_characters_splats_and_physics",
+      "priority": "study-and-port",
+      "summary": "Standard humanoid 3D character loader (VRM 1.0) for Three.js with spring-bone hair/cloth, eye look-at, and facial blendshapes.",
+      "techniques": [
+        "Normalized humanoid skeleton retargeting (Mixamo FBX/GLB motions work across any VRM character)",
+        "Built-in lip-sync viseme expressions (aa/ih/ou/ee/oh), blink, emotions, and secondary spring-bone physics"
+      ],
+      "solves": "Upgrades stiff primitive 3D characters or flat 2D cutouts to expressive rigged 3D presenters when full 3D characters are desired.",
+      "when_to_use": "3D narrator hosts, character-driven stories, and human-scale architectural/engineering explainers.",
+      "install_or_cdn": "https://esm.sh/@pixiv/three-vrm"
+    },
+    {
+      "id": "talkinghead",
+      "repo": "met4citizen/TalkingHead",
+      "url": "https://github.com/met4citizen/TalkingHead",
+      "stars": 1736,
+      "dimension": "3d",
+      "domain": "3d_characters_splats_and_physics",
+      "priority": "study-and-port",
+      "summary": "Real-time 3D full-body avatar lip-sync, gesture, mood, and camera framing class for Three.js.",
+      "techniques": [
+        "Word-timed phoneme-to-viseme mouth animation synced to TTS audio timestamps",
+        "Procedural head nods, blinks, eye gaze tracking, breathing, and upper-body speaking gestures"
+      ],
+      "solves": "Turns a static 3D avatar into a natural talking presenter synced to REVA's Gemini TTS voiceover.",
+      "when_to_use": "Presenter-led 3D explainers, podcasts, and educational channels.",
+      "install_or_cdn": "https://github.com/met4citizen/TalkingHead"
+    },
+    {
+      "id": "spark-splats",
+      "repo": "sparkjsdev/spark",
+      "url": "https://github.com/sparkjsdev/spark",
+      "stars": 4028,
+      "dimension": "3d",
+      "domain": "3d_characters_splats_and_physics",
+      "priority": "adopt-now",
+      "summary": "Advanced 3D Gaussian Splatting renderer native to Three.js (combines photoreal real-world scans with 3D meshes & HUD).",
+      "techniques": [
+        "Loads .ply/.splat/.spz/.ksplat Gaussian Splats directly into standard Three.js scenes alongside GLB meshes and 2.5D characters",
+        "GPU-sorted splats with custom shader effects (dissolve, scan-wave, cutaway reveal)"
+      ],
+      "solves": "Lets you place 2.5D characters or 3D explainer callouts inside photorealistic real-world scanned locations instead of empty procedural rooms.",
+      "when_to_use": "Real-world location explainers, museums, factories, urban scenes, and photoreal backdrops.",
+      "install_or_cdn": "https://esm.sh/@sparkjsdev/spark"
+    },
+    {
+      "id": "supersplat",
+      "repo": "playcanvas/supersplat",
+      "url": "https://github.com/playcanvas/supersplat",
+      "stars": 10781,
+      "dimension": "3d",
+      "domain": "3d_characters_splats_and_physics",
+      "priority": "reference",
+      "summary": "Browser-based 3D Gaussian Splat editor for cleaning, cropping, aligning, and compressing .ply/.sog scenes.",
+      "techniques": [
+        "Crop noisy floater splats, align horizon/floor, author camera fly-through splines, and compress splats for web playback"
+      ],
+      "solves": "Prepares clean, lightweight real-world 3D scans for Spark/Three.js or PlayCanvas videos.",
+      "when_to_use": "Cleaning and authoring camera paths for any Gaussian Splat backdrop.",
+      "install_or_cdn": "https://superspl.at/editor"
+    },
+    {
+      "id": "rapier",
+      "repo": "dimforge/rapier",
+      "url": "https://github.com/dimforge/rapier",
+      "stars": 6247,
+      "dimension": "3d",
+      "domain": "3d_characters_splats_and_physics",
+      "priority": "study-and-port",
+      "summary": "Deterministic Rust/WASM 2D & 3D rigid-body physics engine for Three.js and browser video renders.",
+      "techniques": [
+        "Fixed-timestep deterministic rigid-body collisions, joints, suspensions, gears, and falling debris",
+        "Step physics deterministically at fixed dt=1/60 per video frame so renders are 100% reproducible"
+      ],
+      "solves": "Replaces stiff fake keyframed falls, bounces, vehicle suspension, and collisions with real physical weight.",
+      "when_to_use": "Dominoes, vehicle suspension, projectile impacts, gears/mechanisms, and physics explainers.",
+      "install_or_cdn": "https://esm.sh/@dimforge/rapier3d-compat"
+    },
+    {
+      "id": "joltphysics-js",
+      "repo": "jrouwe/JoltPhysics.js",
+      "url": "https://github.com/jrouwe/JoltPhysics.js",
+      "stars": null,
+      "dimension": "3d",
+      "domain": "3d_characters_splats_and_physics",
+      "priority": "reference",
+      "summary": "AAA C++ JoltPhysics engine compiled to WebAssembly (tracked vehicles, soft bodies, wheeled suspensions, ragdolls).",
+      "techniques": [
+        "Native TrackedVehicleController (real tank treads & bogie suspension!) and WheeledVehicleController",
+        "Soft-body cloth/deformable meshes and large-scale rigid-body stacks"
+      ],
+      "solves": "Real tank-tread suspension, vehicle recoil, and soft-body physics directly in Three.js.",
+      "when_to_use": "Tanks, wheeled vehicles, heavy machinery, and physics-heavy engineering videos.",
+      "install_or_cdn": "https://esm.sh/jolt-physics"
+    },
+    {
+      "id": "mcp-for-blender",
+      "repo": "ahujasid/mcp-for-blender",
+      "url": "https://github.com/ahujasid/mcp-for-blender",
+      "stars": 37732,
+      "dimension": "3d",
+      "domain": "3d_blender_procedural_and_ai3d",
+      "priority": "adopt-now",
+      "summary": "Top-ranked (#1 in awesome-3d-skills benchmarks) live MCP bridge letting AI agents inspect, sculpt, shade, light, and render directly inside Blender.",
+      "techniques": [
+        "Live interactive bpy execution + viewport screenshot inspection + Poly Haven / Hyper3D / Sketchfab direct import inside Blender",
+        "Preserves an editable .blend file AND exports clean PBR .glb worlds for Three.js WebGPU"
+      ],
+      "solves": "Fixes blind one-shot Blender Python scripting — lets agents iteratively inspect and refine real hero 3D models & worlds.",
+      "when_to_use": "Authoring detailed hero vehicles/machines/worlds for REVA's approved 3d/blender-webgpu-25d pipeline.",
+      "install_or_cdn": "uvx blender-mcp"
+    },
+    {
+      "id": "infinigen",
+      "repo": "princeton-vl/infinigen",
+      "url": "https://github.com/princeton-vl/infinigen",
+      "stars": 7531,
+      "dimension": "3d",
+      "domain": "3d_blender_procedural_and_ai3d",
+      "priority": "study-and-port",
+      "summary": "Princeton's procedural photorealistic 3D world generator built on Blender Geometry Nodes & procedural shaders.",
+      "techniques": [
+        "100% procedural Blender Geometry Nodes generators for terrain, rocks, trees, weather, interiors, furniture, and architectural rooms",
+        "Mathematically detailed meshes + real procedural Cycles/EEVEE PBR materials exportable to GLB"
+      ],
+      "solves": "Generates rich, non-repetitive, photorealistic natural and indoor Blender worlds automatically.",
+      "when_to_use": "Procedural nature/interior Blender worlds when stock assets don't match the scene brief.",
+      "install_or_cdn": "https://github.com/princeton-vl/infinigen"
+    },
+    {
+      "id": "genesis-world",
+      "repo": "Genesis-Embodied-AI/genesis-world",
+      "url": "https://github.com/Genesis-Embodied-AI/genesis-world",
+      "stars": 30372,
+      "dimension": "3d",
+      "domain": "3d_blender_procedural_and_ai3d",
+      "priority": "reference",
+      "summary": "Ultra-fast GPU physics & photorealistic raytraced simulation platform (fluids, smoke, cloth, soft bodies, robotics, rigid bodies).",
+      "techniques": [
+        "MPM/SPH/FEM/rigid-body unified GPU physics solver running orders of magnitude faster than CPU sims",
+        "Built-in photorealistic LuisaRender path tracer for exporting physics-driven explainer clips"
+      ],
+      "solves": "Produces jaw-dropping real fluid, granular, destruction, and mechanical simulations that Three.js alone cannot compute.",
+      "when_to_use": "Physics, fluids, aerodynamics, robotics, and materials-science 3D explainer shots.",
+      "install_or_cdn": "pip install genesis-world"
+    },
+    {
+      "id": "hunyuan3d-2",
+      "repo": "Tencent-Hunyuan/Hunyuan3D-2",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2",
+      "stars": 15696,
+      "dimension": "3d",
+      "domain": "3d_blender_procedural_and_ai3d",
+      "priority": "adopt-now",
+      "summary": "Open-weights high-resolution image/text-to-3D textured GLB generator (shape diffusion + PBR texture paint).",
+      "techniques": [
+        "Generate a clean hero reference image first (e.g. Gemini Image), then reconstruct a sharp high-res textured GLB mesh in minutes",
+        "Remesh/optimize in Blender or glTF-Transform and drop straight into REVA's WebGPU scene"
+      ],
+      "solves": "Permanently eliminates boxy procedural hero objects (tanks, engines, organs, planes, props) when no free CC0 GLB exists!",
+      "when_to_use": "Any custom hero 3D prop/vehicle/character missing from Poly Haven / Sketchfab / NASA vaults.",
+      "install_or_cdn": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2 (or HuggingFace Space / Colab)"
+    },
+    {
+      "id": "trellis",
+      "repo": "microsoft/TRELLIS",
+      "url": "https://github.com/microsoft/TRELLIS",
+      "stars": 14495,
+      "dimension": "3d",
+      "domain": "3d_blender_procedural_and_ai3d",
+      "priority": "adopt-now",
+      "summary": "Microsoft's Structured 3D Latents model generating clean textured GLB meshes AND 3D Gaussian Splats from a single image.",
+      "techniques": [
+        "Single-image to clean textured mesh (.glb) or Gaussian Splat (.ply) with sharp silhouette fidelity",
+        "MIT-licensed and easily runnable on Colab GPU via REVA Colab bridge"
+      ],
+      "solves": "Fastest open MIT workflow to turn any concept art or photo into a production-ready Three.js GLB or Splat.",
+      "when_to_use": "Hero props, diorama pieces, buildings, and vehicles via image -> 3D -> Three.js WebGPU.",
+      "install_or_cdn": "https://github.com/microsoft/TRELLIS"
+    },
+    {
+      "id": "triposg",
+      "repo": "VAST-AI-Research/TripoSG",
+      "url": "https://github.com/VAST-AI-Research/TripoSG",
+      "stars": null,
+      "dimension": "3d",
+      "domain": "3d_blender_procedural_and_ai3d",
+      "priority": "reference",
+      "summary": "Rectified-flow high-fidelity sharp-edge 3D mesh synthesis (strong on mechanical/hard-surface geometry).",
+      "techniques": [
+        "High-resolution signed-distance geometry with crisp hard-surface edges suitable for mechanical explainers"
+      ],
+      "solves": "Produces sharper mechanical edges than blobby earlier image-to-3D models.",
+      "when_to_use": "Hard-surface mechanical props when Hunyuan3D-2 / TRELLIS soften edges too much.",
+      "install_or_cdn": "https://github.com/VAST-AI-Research/TripoSG"
+    },
+    {
+      "id": "gltf-transform",
+      "repo": "donmccurdy/glTF-Transform",
+      "url": "https://github.com/donmccurdy/glTF-Transform",
+      "stars": null,
+      "dimension": "3d",
+      "domain": "3d_blender_procedural_and_ai3d",
+      "priority": "adopt-now",
+      "summary": "Essential CLI & SDK for optimizing, inspecting, compressing (Draco/Meshopt/KTX2/WebP), pruning, and welding glTF/GLB assets.",
+      "techniques": [
+        "gltf-transform optimize in.glb out.glb --texture-compress webp --compress meshopt shrinks 80MB Blender/AI GLBs to ~3MB",
+        "Center/normalize bounds, weld vertices, compute normals, and deduplicate materials programmatically"
+      ],
+      "solves": "Prevents browser OOM crashes and slow frame loads when using high-detail Blender or Hunyuan3D-2/TRELLIS GLBs.",
+      "when_to_use": "Post-export step on every heavy Blender or AI-generated GLB before Three.js rendering.",
+      "install_or_cdn": "npx @gltf-transform/cli optimize input.glb output.glb"
+    },
+    {
+      "id": "lemo-opuscar",
+      "repo": "lemomo-ai/lemo-opuscar",
+      "url": "https://github.com/lemomo-ai/lemo-opuscar",
+      "stars": 26665,
+      "dimension": "hybrid",
+      "domain": "agent_skill_packs",
+      "priority": "adopt-now",
+      "summary": "99 complete code-made film styles across 15 visual categories + DIRECTOR.md + TECHNIQUE.md + sampled music/foley pipeline.",
+      "techniques": [
+        "15 curated style families: Edit & Documentary, Painting & Illustration, Sketch & Board, Traditional Crafts, Printmaking (risograph/woodcut/halftone), Graphic & Type, Line Diagrams, Cartoons, Games, Film & Tape, Screens & Interfaces, Light & Lines, 3D & Miniature, Instruments & Evidence, Data & Maps",
+        "DIRECTOR.md method: benchmark first (learn vs don't copy) -> 3 candidate structures -> 1 medium-native peak move -> sound/rhythm/camera/directing order",
+        "Single-source-of-truth timeline driving render(t) HTML/WebGL, TTS + Whisper alignment, real sampled instruments (freepats/salamander/vsco2ce), procedural foley, and two-pass -14 LUFS mux"
+      ],
+      "solves": "Directly solves REVA's 'all styles are slop' problem — proves how 99 distinct non-slop 2D & 3D styles are engineered in pure code.",
+      "when_to_use": "Gold-standard blueprint whenever designing a new REVA 2D or 3D STYLE.md!",
+      "install_or_cdn": "https://github.com/lemomo-ai/lemo-opuscar (gallery: https://lemomo-ai.github.io/lemo-opuscar/)"
+    },
+    {
+      "id": "cinematic-motion-engine",
+      "repo": "roedyrustam/cinematic-motion-engine",
+      "url": "https://github.com/roedyrustam/cinematic-motion-engine",
+      "stars": null,
+      "dimension": "2d",
+      "domain": "agent_skill_packs",
+      "priority": "adopt-now",
+      "summary": "Modular 6-skill broadcast motion graphics studio suite (supports Antigravity & Bahasa Indonesia!) with 8 Anti-PPT Laws, #world spatial camera, 10-viseme SVG cartoon rig, and GPU export.",
+      "techniques": [
+        "Unified #world (4720x3880) continuous spatial camera rig (into -> settle -> look -> home, Z-axis camThrough portal zooms, damped trauma shake) + SVG directional motion blur",
+        "12 broadcast style themes (swiss-grid, kartun-kolase, jurnalisme-visual, katalog-putih, sketsa-vintage cyanotype, kartun-panggung, brutalist-telemetry, editorial-film, isometric-blueprint, spatial-optics, data-sculpture)",
+        "Articulated SVG puppet rig J(el, tx, ty) + Whisper JSON/SRT/VTT -> 10-viseme syllable lip-sync at 60fps",
+        "8-Law Mechanical Anti-PPT static AST linter + 12-beat WCAG contrast & lingering-blur telemetry gate + AMF/NVENC GPU exporter"
+      ],
+      "solves": "Single strongest blueprint on GitHub for building REVA's first truly non-slop, broadcast-grade 2D style library (including native Indonesian explainer workflows!).",
+      "when_to_use": "Designing REVA's approved 2D motion graphics, kinetic typography, visual journalism, and 2D cartoon stage styles.",
+      "install_or_cdn": "https://github.com/roedyrustam/cinematic-motion-engine"
+    },
+    {
+      "id": "linegel-threejs-webgpu-skills",
+      "repo": "linegel/threejs-complete-set-of-skill",
+      "url": "https://github.com/linegel/threejs-complete-set-of-skill",
+      "stars": null,
+      "dimension": "3d",
+      "domain": "agent_skill_packs",
+      "priority": "adopt-now",
+      "summary": "27 installable Three.js r185 WebGPU/TSL expert skills covering every cinematic 3D rendering subsystem + falsifiable visual validation.",
+      "techniques": [
+        "Dedicated WebGPU/TSL recipes for ambient contact shading, HDR bloom, exposure/color grading, scalable CSM shadows, volumetric clouds, sky/atmosphere/haze, spectral FFT ocean, water optics, rain/snow/wet surfaces, dynamic surface effects, procedural vegetation/buildings/planets/creatures, particles/trails, and one-writer camera rigs",
+        "Includes threejs-choose-skills causal router and threejs-visual-validation screenshot-backed falsifiable claim gates"
+      ],
+      "solves": "Directly upgrades REVA's approved 3d/blender-webgpu-25d pipeline with production-grade TSL weather, sky, ocean, shadows, bloom, and exposure craft.",
+      "when_to_use": "Whenever authoring any Three.js r185+ WebGPU/TSL scene in REVA.",
+      "install_or_cdn": "npx skills@latest add linegel/threejs-complete-set-of-skill --list"
+    },
+    {
+      "id": "scottstts-threejs-awesome-graphics",
+      "repo": "scottstts/Threejs-Awesome-Graphics-Agent-Skills",
+      "url": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills",
+      "stars": null,
+      "dimension": "3d",
+      "domain": "agent_skill_packs",
+      "priority": "adopt-now",
+      "summary": "Taste-and-realism focused Three.js graphics skill pack with visual example gallery covering PBR physics, TSL parallax occlusion, voxel fire/smoke, and defect audits.",
+      "techniques": [
+        "threejs-reference-reading: decode reference images into physical identities, light evidence, and misreading prevention",
+        "threejs-procedural-materials: TSL triplanar whiteout normals, specular AA, derived maps for basecolor-only models, parallax occlusion mapping",
+        "threejs-procedural-vfx: WebGPU voxel fire & smoke, SDF collisions, sparks, dissolving debris, filmic lens flare",
+        "threejs-temporal-stability: MSAA + specular AA vs TAA, 15-20% guard bands, and a mandatory 'no-post baseline that still reads'"
+      ],
+      "solves": "Teaches taste, lighting discipline, and real WebGPU visual effects so 3D renders stop looking plastic or noisy.",
+      "when_to_use": "Upgrading 3D lighting, material realism, procedural VFX, and temporal anti-aliasing in REVA.",
+      "install_or_cdn": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills"
+    },
+    {
+      "id": "img2threejs",
+      "repo": "img2threejs/img2threejs",
+      "url": "https://github.com/img2threejs/img2threejs",
+      "stars": 22852,
+      "dimension": "3d",
+      "domain": "agent_skill_packs",
+      "priority": "adopt-now",
+      "summary": "Quality-gated procedural Three.js object reconstruction pipeline from a reference image + character rigging plugin.",
+      "techniques": [
+        "8-stage vision-reviewed sculpting ladder: blockout -> structural -> form -> material -> surface -> lighting -> interaction -> optimization",
+        "Deterministic Python validation scripts gate every pass so tokens are spent only on visual judgment and code fixes",
+        "Modular plugins including character rigging (skeleton from GLB, skin conditioning, 12-check rig gate) and environments"
+      ],
+      "solves": "Prevents 'boxy procedural tank slop' whenever procedural Three.js hero objects must be sculpted from reference photos.",
+      "when_to_use": "When a custom hero 3D object must be built procedurally in Three.js or validated against a reference image.",
+      "install_or_cdn": "npx --yes img2threejs@latest install"
+    },
+    {
+      "id": "dgreenheck-webgpu-tsl-skill",
+      "repo": "dgreenheck/webgpu-claude-skill",
+      "url": "https://github.com/dgreenheck/webgpu-claude-skill",
+      "stars": null,
+      "dimension": "3d",
+      "domain": "agent_skill_packs",
+      "priority": "adopt-now",
+      "summary": "Focused Three.js r183+ WebGPU & TSL (Three.js Shading Language) reference skill covering compute shaders, storage buffers, post-FX, and custom WGSL.",
+      "techniques": [
+        "Clean TSL syntax cheatsheet (Fn, If, Loop, uniform, storage buffers, avoiding variable reassignment traps)",
+        "Ready-to-adapt GPU compute particle system, custom WGSL node hooks, Earth atmosphere shader, and device-loss recovery"
+      ],
+      "solves": "Eliminates LLM hallucinations of outdated GLSL/WebGL patterns when writing Three.js WebGPU TSL shaders.",
+      "when_to_use": "Writing any custom TSL shader, compute particle system, or cutaway material in Three.js WebGPU.",
+      "install_or_cdn": "https://github.com/dgreenheck/webgpu-claude-skill"
+    },
+    {
+      "id": "cloudai-threejs-skills",
+      "repo": "CloudAI-X/threejs-skills",
+      "url": "https://github.com/CloudAI-X/threejs-skills",
+      "stars": null,
+      "dimension": "3d",
+      "domain": "agent_skill_packs",
+      "priority": "adopt-now",
+      "summary": "13 verified Three.js r186 API skills (ranked #2 fastest 5/5 look in awesome-3d-skills benchmarks) including Common Mistakes guardrails.",
+      "techniques": [
+        "Up-to-date r186 APIs: HDRLoader (not RGBELoader), Timer (not Clock), WebGPU RenderPipeline (not PostProcessing), BatchedMesh, gltf-transform Draco/Meshopt/KTX2",
+        "Explicit compile-stall & shader-recompile avoidance rules (matching REVA's WebGPU render findings)"
+      ],
+      "solves": "Stops LLMs from mixing broken r150/r160 Three.js APIs into modern r186/r187 scenes.",
+      "when_to_use": "Core Three.js r186/r187 coding reference across geometry, loaders, shaders, animation, and performance.",
+      "install_or_cdn": "npx skills add cloudai-x/threejs-skills"
+    },
+    {
+      "id": "majid-threejs-game-skills",
+      "repo": "majidmanzarpour/threejs-game-skills",
+      "url": "https://github.com/majidmanzarpour/threejs-game-skills",
+      "stars": null,
+      "dimension": "3d",
+      "domain": "agent_skill_packs",
+      "priority": "study-and-port",
+      "summary": "10 Antigravity-native Three.js skills with director routing, AAA VFX starter kit, deterministic test hooks, and reusable .glb world saving.",
+      "techniques": [
+        "Native Antigravity install target (-a antigravity) with director skill routing graphics, VFX, assets, audio, and Playwright visual-regression checks",
+        "Ranked #3 in awesome-3d-skills benchmarks for rich environmental storytelling saved to reusable .glb"
+      ],
+      "solves": "Shows how to structure rich, detailed Three.js worlds with deterministic visual verification in Antigravity.",
+      "when_to_use": "Rich 3D environments, dynamic camera rigs, and Antigravity multi-skill director workflows.",
+      "install_or_cdn": "npx skills add majidmanzarpour/threejs-game-skills --skill '*' -a antigravity -g -y"
+    },
+    {
+      "id": "iart-motion-skills",
+      "repo": "iart-ai/motion-skills",
+      "url": "https://github.com/iart-ai/motion-skills",
+      "stars": null,
+      "dimension": "hybrid",
+      "domain": "agent_skill_packs",
+      "priority": "adopt-now",
+      "summary": "56 open-source motion graphics & video skills split across 19 specialized packs with a mandatory deliver-and-verify loop.",
+      "techniques": [
+        "Dedicated packs for TikTok/Shorts, YouTube, Explainer videos, Vox-style editorial maps, Data animation, Kinetic typography, Motion design, WebGL/3D, Manim, Generative illustration, Lower thirds, and B-roll",
+        "Strict deliver-and-verify loop: render frame -> screenshot -> inspect safe areas, loops, type contrast, and timing"
+      ],
+      "solves": "Gives domain-specific craft rules for every 2D & hybrid YouTube/Shorts sub-genre instead of one generic prompt.",
+      "when_to_use": "Choosing specialized 2D craft workflows (maps, data charts, kinetic type, b-roll, Shorts safe zones).",
+      "install_or_cdn": "npx skills add iart-ai/explainer-video-skills (or any of the 19 packs)"
+    },
+    {
+      "id": "emilkowalski-skills",
+      "repo": "emilkowalski/skills",
+      "url": "https://github.com/emilkowalski/skills",
+      "stars": 63478,
+      "dimension": "2d",
+      "domain": "agent_skill_packs",
+      "priority": "adopt-now",
+      "summary": "High-taste UI & motion design skills (Vercel/Linear craft) encoding easing selection, timing curves, and animation review.",
+      "techniques": [
+        "Explicit anti-slop motion taste rules (e.g., ease-out for entrances, fast snappy exits, natural spring physics, avoiding slow floaty UI motion)",
+        "Performance and UI polish cheatsheets + structured animation review checklist"
+      ],
+      "solves": "Fixes the 'agents lack animation taste' problem in 2D UI, HUD callouts, and kinetic motion graphics.",
+      "when_to_use": "Authoring or critiquing ANY 2D motion curve, callout card, HUD badge, or UI transition.",
+      "install_or_cdn": "npx skills@latest add emilkowalski/skills"
+    },
+    {
+      "id": "aming-blender-animation-skill",
+      "repo": "aminghaseminia/blender-animation-skill",
+      "url": "https://github.com/aminghaseminia/blender-animation-skill",
+      "stars": null,
+      "dimension": "hybrid",
+      "domain": "agent_skill_packs",
+      "priority": "study-and-port",
+      "summary": "6 composable skills routing scenes across Blender bpy (spatial 3D), Remotion (2D type/charts), Manim (math), Motion Design (taste), and FFmpeg (finishing).",
+      "techniques": [
+        "Multi-engine scene router (motion-studio): stop forcing 2D text into 3D or 3D products into CSS",
+        "Preview ladder (low-res fast stills -> frame QC -> editable .blend + validated final MP4)"
+      ],
+      "solves": "Clean multi-engine orchestration across Blender, Remotion, Manim, and FFmpeg with zero blind renders.",
+      "when_to_use": "Hybrid videos combining Blender hero 3D shots with Remotion/Manim 2D explainers.",
+      "install_or_cdn": "https://github.com/aminghaseminia/blender-animation-skill"
+    },
+    {
+      "id": "matinsizen-ai-3d-animator",
+      "repo": "matinsizen/ai-3d-animator-skill",
+      "url": "https://github.com/matinsizen/ai-3d-animator-skill",
+      "stars": null,
+      "dimension": "3d",
+      "domain": "agent_skill_packs",
+      "priority": "study-and-port",
+      "summary": "Three.js + Blender 3D animation skill with 14 art-style bibles, 5 rigged procedural models, and the 12 Disney animation principles.",
+      "techniques": [
+        "12 principles of animation implemented as seekable pure time functions (anticipation, squash & stretch with volume preservation, overlapping tails/limbs, settle overshoot, arcs)",
+        "14 complete art-style bibles (palettes, geometry laws, exact material values, lighting rigs, motion personalities) + dual Three.js/Blender templates"
+      ],
+      "solves": "Eliminates stiff robotic 3D motion ('gray cube with linear easing') in character and vehicle animation.",
+      "when_to_use": "Animating 3D characters, vehicles, robots, and stylized dioramas in Three.js or Blender.",
+      "install_or_cdn": "https://github.com/matinsizen/ai-3d-animator-skill"
+    },
+    {
+      "id": "farhan-motion-video-skill",
+      "repo": "farhan-syah/motion-video-skill",
+      "url": "https://github.com/farhan-syah/motion-video-skill",
+      "stars": null,
+      "dimension": "2d",
+      "domain": "agent_skill_packs",
+      "priority": "study-and-port",
+      "summary": "Directed HTML/CSS/SVG motion-graphics MP4 skill with live HTML UI rebuilding, scene-by-scene still-sheet QC, and frame-exact SFX synthesis.",
+      "techniques": [
+        "Never animate flat blurry screenshots — rebuild reference UIs as sharp live HTML/SVG",
+        "Fact-sheet grounding before writing direction.md + 3 concepts -> pick strongest + per-scene check still sheets",
+        "Frame-exact synthesized motion SFX aligned to visual hits and music bars"
+      ],
+      "solves": "Clean production discipline for product explainers, app walkthroughs, data stories, and kinetic typography.",
+      "when_to_use": "2D SaaS/tech explainers, tutorial demos, and brief-to-MP4 HTML/SVG videos.",
+      "install_or_cdn": "https://github.com/farhan-syah/motion-video-skill"
+    },
+    {
+      "id": "remotion-dev-skills",
+      "repo": "remotion-dev/skills",
+      "url": "https://github.com/remotion-dev/skills",
+      "stars": null,
+      "dimension": "2d",
+      "domain": "agent_skill_packs",
+      "priority": "adopt-now",
+      "summary": "Official Remotion agent skills pack (/remotion-best-practices, /remotion-markup, /remotion-maps, /remotion-captions, /remotion-render).",
+      "techniques": [
+        "Authoritative Remotion patterns for compositions, maps, word-level captions, audio sync, and headless rendering"
+      ],
+      "solves": "Prevents broken React/Remotion animation hooks and non-deterministic CSS transitions.",
+      "when_to_use": "Whenever generating or editing a Remotion video project.",
+      "install_or_cdn": "npx skills add remotion-dev/skills"
+    },
+    {
+      "id": "vumichien-manim-skill",
+      "repo": "vumichien/manim-skill",
+      "url": "https://github.com/vumichien/manim-skill",
+      "stars": null,
+      "dimension": "2d",
+      "domain": "agent_skill_packs",
+      "priority": "reference",
+      "summary": "4-role agent pipeline turning papers, math, and technical concepts into verified Manim Community animations.",
+      "techniques": [
+        "4-role split (concept planner -> storyboarder -> Manim coder -> visual QC reviewer) with PowerShell Windows support"
+      ],
+      "solves": "Stops Manim label overlaps, clipped equations, and messy pacing.",
+      "when_to_use": "Math, paper-explainer, and algorithm 2D videos in Manim.",
+      "install_or_cdn": "https://github.com/vumichien/manim-skill"
+    },
+    {
+      "id": "frankxai-awesome-motion-skills",
+      "repo": "frankxai/awesome-motion-design-agent-skills",
+      "url": "https://github.com/frankxai/awesome-motion-design-agent-skills",
+      "stars": null,
+      "dimension": "2d",
+      "domain": "agent_skill_packs",
+      "priority": "reference",
+      "summary": "Curated index + 5 installable motion-design SKILL.md workflows spanning GSAP, Motion, Remotion, Lottie, and Rive.",
+      "techniques": [
+        "Doctrine: static visual hierarchy first, animate only to clarify state or narrative, easing studies, and motion QA evals"
+      ],
+      "solves": "Reference hub for choosing between GSAP, Motion, Remotion, Lottie, and Rive.",
+      "when_to_use": "2D motion design architecture and easing QA.",
+      "install_or_cdn": "https://github.com/frankxai/awesome-motion-design-agent-skills"
+    },
+    {
+      "id": "zhuyansen-awesome-3d-skills",
+      "repo": "zhuyansen/awesome-3d-skills",
+      "url": "https://github.com/zhuyansen/awesome-3d-skills",
+      "stars": null,
+      "dimension": "3d",
+      "domain": "agent_skill_packs",
+      "priority": "reference",
+      "summary": "Benchmarked directory of 223 open-source 3D MCP servers and agent skills (Blender, Three.js, Unity, Godot, Unreal, CAD, AI-3D).",
+      "techniques": [
+        "End-to-end benchmarked rankings comparing build time, token cost, and visual look score across 25 3D agent tools"
+      ],
+      "solves": "Eliminates guesswork when discovering new 3D MCP servers or skills across Blender/Three.js/CAD/Godot.",
+      "when_to_use": "Periodic radar checks for new 3D agent tools and benchmarks.",
+      "install_or_cdn": "https://github.com/zhuyansen/awesome-3d-skills"
+    },
+    {
+      "id": "awesome-opus55-videos",
+      "repo": "yihui-dev/awesome-opus5-5-videos",
+      "url": "https://github.com/yihui-dev/awesome-opus5-5-videos",
+      "stars": 17316,
+      "dimension": "hybrid",
+      "domain": "agent_skill_packs",
+      "priority": "reference",
+      "summary": "703 real prompts & 418 live remakes of viral code-generated motion graphics, explainers, and 3D scenes.",
+      "techniques": [
+        "Study concrete working prompt-to-code pairs across 58 motion graphics, 16 explainers, and 14 3D scenes"
+      ],
+      "solves": "Provides real benchmark examples of what makes viral code-made videos hook viewers in the first 3 seconds.",
+      "when_to_use": "Benchmark inspiration before writing TREATMENT.md.",
+      "install_or_cdn": "https://github.com/yihui-dev/awesome-opus5-5-videos"
+    }
+  ]
+}

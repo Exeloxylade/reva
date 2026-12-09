@@ -1,0 +1,437 @@
+{
+  "source": "https://www.youtube.com/watch?v=2P6QerHOCGE (Free-to-use SFX pack, curated)",
+  "sr": 48000,
+  "samples": {
+    "mouse_click": {
+      "file": "mouse_click.wav",
+      "category": "docs_ui",
+      "dur": 0.164,
+      "usage": "Crisp real mouse click (calendar / UI click)",
+      "eq": {
+        "hpf": 55,
+        "lpf": 1800,
+        "bell_db": -5.5,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "ui_click": {
+      "file": "ui_click.wav",
+      "category": "docs_ui",
+      "dur": 0.194,
+      "usage": "Minimal dry UI click (data tick / counter)",
+      "eq": {
+        "hpf": 55,
+        "lpf": 1800,
+        "bell_db": -5.5,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "keyboard": {
+      "file": "keyboard.wav",
+      "category": "docs_ui",
+      "dur": 1.454,
+      "usage": "Real mechanical keyboard burst (FRED search / terminal)",
+      "eq": {
+        "hpf": 55,
+        "lpf": 1800,
+        "bell_db": -5.5,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "paper_rustle": {
+      "file": "paper_rustle.wav",
+      "category": "docs_ui",
+      "dur": 0.4,
+      "usage": "Real tactile paper drop / handling on cutting mat",
+      "eq": {
+        "hpf": 55,
+        "lpf": 1800,
+        "bell_db": -5.5,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "paper_swipe": {
+      "file": "paper_swipe.wav",
+      "category": "docs_ui",
+      "dur": 0.4,
+      "usage": "Crisp page flip / paper tear swipe",
+      "eq": {
+        "hpf": 55,
+        "lpf": 1800,
+        "bell_db": -5.5,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "camera_shutter": {
+      "file": "camera_shutter.wav",
+      "category": "docs_ui",
+      "dur": 0.123,
+      "usage": "Clean SLR camera shutter snap (photo / evidence)",
+      "eq": {
+        "hpf": 55,
+        "lpf": 1800,
+        "bell_db": -5.5,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "camera_snap": {
+      "file": "camera_snap.wav",
+      "category": "docs_ui",
+      "dur": 0.4,
+      "usage": "Classic DSLR shutter + wind (archival flash)",
+      "eq": {
+        "hpf": 55,
+        "lpf": 1800,
+        "bell_db": -5.5,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "cash_chime": {
+      "file": "cash_chime.wav",
+      "category": "finance",
+      "dur": 0.339,
+      "usage": "Crisp short cash register cha-ching",
+      "eq": {
+        "hpf": 55,
+        "lpf": 1950,
+        "bell_db": -5.5,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "money_counter": {
+      "file": "money_counter.wav",
+      "category": "finance",
+      "dur": 1.774,
+      "usage": "Real high-speed bill-counting machine ($1.33T / +$1B)",
+      "eq": {
+        "hpf": 55,
+        "lpf": 1950,
+        "bell_db": -5.5,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "coin_clink": {
+      "file": "coin_clink.wav",
+      "category": "finance",
+      "dur": 0.45,
+      "usage": "Bright metallic coin clink",
+      "eq": {
+        "hpf": 55,
+        "lpf": 1950,
+        "bell_db": -5.5,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "apple_pay": {
+      "file": "apple_pay.wav",
+      "category": "finance",
+      "dur": 0.45,
+      "usage": "Clean modern digital payment double-ping",
+      "eq": {
+        "hpf": 55,
+        "lpf": 1950,
+        "bell_db": -5.5,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "whoosh_light": {
+      "file": "whoosh_light.wav",
+      "category": "transition",
+      "dur": 0.45,
+      "usage": "Tight airy whip-pan / card flick",
+      "eq": {
+        "hpf": 55,
+        "lpf": 1650,
+        "bell_db": -5.5,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "whoosh_deep": {
+      "file": "whoosh_deep.wav",
+      "category": "transition",
+      "dur": 0.45,
+      "usage": "Smooth cinematic crimson slash transition",
+      "eq": {
+        "hpf": 55,
+        "lpf": 1650,
+        "bell_db": -5.5,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "whoosh_sweep": {
+      "file": "whoosh_sweep.wav",
+      "category": "transition",
+      "dur": 0.45,
+      "usage": "Modern sleek cinema sweep",
+      "eq": {
+        "hpf": 55,
+        "lpf": 1650,
+        "bell_db": -5.5,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "swish": {
+      "file": "swish.wav",
+      "category": "transition",
+      "dur": 0.302,
+      "usage": "Fast nimble arrow / highlight swish",
+      "eq": {
+        "hpf": 55,
+        "lpf": 1650,
+        "bell_db": -5.5,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "tension_riser": {
+      "file": "tension_riser.wav",
+      "category": "tension",
+      "dur": 0.915,
+      "usage": "Dark ColdFusion build riser (5.1% Trap buildup)",
+      "eq": {
+        "hpf": 55,
+        "lpf": 1500,
+        "bell_db": -5.5,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "cinema_boom": {
+      "file": "cinema_boom.wav",
+      "category": "impact",
+      "dur": 0.6,
+      "usage": "Deep dark obsidian chapter / stat impact",
+      "eq": {
+        "hpf": 55,
+        "lpf": 1400,
+        "bell_db": -5.5,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "clock_ticking": {
+      "file": "clock_ticking.wav",
+      "category": "tension",
+      "dur": 2.751,
+      "usage": "Moody mechanical clock ticks (Impossible Bind)",
+      "eq": {
+        "hpf": 55,
+        "lpf": 1500,
+        "bell_db": -5.5,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "glass_crack": {
+      "file": "glass_crack.wav",
+      "category": "impact",
+      "dur": 0.6,
+      "usage": "Sharp glass/ceiling break (5.1% ceiling / tear)",
+      "eq": {
+        "hpf": 55,
+        "lpf": 1400,
+        "bell_db": -5.5,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "heavy_lever": {
+      "file": "heavy_lever.wav",
+      "category": "mech",
+      "dur": 0.5,
+      "usage": "Heavy stone/vault mechanical shift (Fed rate lever)",
+      "eq": {
+        "hpf": 55,
+        "lpf": 1500,
+        "bell_db": -5.5,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "wood_knock": {
+      "file": "wood_knock.wav",
+      "category": "mech",
+      "dur": 0.435,
+      "usage": "Crisp woody bamboo hit (domino / comic bonk)",
+      "eq": {
+        "hpf": 55,
+        "lpf": 1500,
+        "bell_db": -5.5,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "pop_clean": {
+      "file": "pop_clean.wav",
+      "category": "comedy",
+      "dur": 0.247,
+      "usage": "Bouncy friendly pop (bars / badges / icons)",
+      "eq": {
+        "hpf": 55,
+        "lpf": 1700,
+        "bell_db": -5.5,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "bubble_pop": {
+      "file": "bubble_pop.wav",
+      "category": "comedy",
+      "dur": 0.233,
+      "usage": "Crisp playful bubble pop",
+      "eq": {
+        "hpf": 55,
+        "lpf": 1700,
+        "bell_db": -5.5,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "anvil_drop": {
+      "file": "anvil_drop.wav",
+      "category": "comedy",
+      "dur": 0.35,
+      "usage": "Heavy comic metal slam (mortgage bill onto Dave)",
+      "eq": {
+        "hpf": 55,
+        "lpf": 1700,
+        "bell_db": -5.5,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "crickets": {
+      "file": "crickets.wav",
+      "category": "comedy",
+      "dur": 2.45,
+      "usage": "Dry comedic crickets (Dave's empty wallet + moth)",
+      "eq": {
+        "hpf": 55,
+        "lpf": 1700,
+        "bell_db": -5.5,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "suspense_sting": {
+      "file": "suspense_sting.wav",
+      "category": "comedy",
+      "dur": 0.158,
+      "usage": "Snappy comedic freeze sting ('WAIT A SECOND.')",
+      "eq": {
+        "hpf": 55,
+        "lpf": 1700,
+        "bell_db": -5.5,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "bell_ding": {
+      "file": "bell_ding.wav",
+      "category": "ui",
+      "dur": 0.175,
+      "usage": "Crisp classic emphasis ding",
+      "eq": {
+        "hpf": 55,
+        "lpf": 1800,
+        "bell_db": -5.5,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "marker_scribble": {
+      "file": "marker_scribble.wav",
+      "category": "docs_ui",
+      "dur": 0.778,
+      "usage": "Natural whiteboard marker scribble stroke (handwritten charts/labels; full natural tail)",
+      "eq": {
+        "hpf": 55,
+        "lpf": 1800,
+        "bell_db": -5.5,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "highlighter_sweep": {
+      "file": "highlighter_sweep.wav",
+      "category": "docs_ui",
+      "dur": 0.44,
+      "usage": "Soft real highlighter pen sweep across SEC/Fed primary filings (full natural tail)",
+      "eq": {
+        "hpf": 55,
+        "lpf": 1800,
+        "bell_db": -5.5,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "rubber_stamp": {
+      "file": "rubber_stamp.wav",
+      "category": "docs_ui",
+      "dur": 0.335,
+      "usage": "Crisp office rubber ink-stamp hit + release for LATE!/HIKE/BUST stamps (natural tail)",
+      "eq": {
+        "hpf": 55,
+        "lpf": 1800,
+        "bell_db": -5.5,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "pencil_write": {
+      "file": "pencil_write.wav",
+      "category": "docs_ui",
+      "dur": 0.647,
+      "usage": "Tactile pencil writing stroke on white paper for handwritten math/captions (natural tail)",
+      "eq": {
+        "hpf": 55,
+        "lpf": 1800,
+        "bell_db": -5.5,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "comic_boing": {
+      "file": "comic_boing.wav",
+      "category": "comedy",
+      "dur": 0.826,
+      "usage": "Classic cartoon spring boing (full natural bounce; use SPARINGLY on true bounce/rebound punchlines only)",
+      "eq": {
+        "hpf": 55,
+        "lpf": 1700,
+        "bell_db": -5.5,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "comic_fart": {
+      "file": "comic_fart.wav",
+      "category": "comedy",
+      "dur": 0.591,
+      "usage": "Dry short comedic cartoon deflation/fart (full natural envelope; use SPARINGLY on deadpan bubble-pop/crash gags only)",
+      "eq": {
+        "hpf": 55,
+        "lpf": 1700,
+        "bell_db": -5.5,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    }
+  },
+  "eq_profile": "scee-pro-v1",
+  "raw_dir": "raw"
+}

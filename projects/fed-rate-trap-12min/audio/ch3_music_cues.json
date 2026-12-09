@@ -1,0 +1,115 @@
+{
+  "dur": 130.0,
+  "cues": [
+    {
+      "bed": "dry_comedy",
+      "start": 0.0,
+      "end": 9.65,
+      "offset": 2.0,
+      "fade_in": 0.60,
+      "fade_out": 0.25,
+      "gain": 0.90,
+      "note": "S1A: Playful textbook thermostat smoothly cooling the room"
+    },
+    {
+      "bed": "investigative",
+      "start": 9.95,
+      "end": 15.95,
+      "offset": 6.0,
+      "fade_in": 0.30,
+      "fade_out": 0.35,
+      "gain": 0.94,
+      "note": "S1B: Reality cutaway — basement freeze vs penthouse fireplace"
+    },
+    {
+      "bed": "dark_tension",
+      "start": 15.95,
+      "end": 18.60,
+      "offset": 12.0,
+      "fade_in": 0.30,
+      "fade_out": 0.12,
+      "gain": 1.08,
+      "note": "S2: 03 / Who Pays the Bill? obsidian divider -> HARD SILENCE DROP #1 (18.60-20.80) on 'Start with housing.'"
+    },
+    {
+      "bed": "investigative",
+      "start": 20.80,
+      "end": 36.60,
+      "offset": 22.0,
+      "fade_in": 0.40,
+      "fade_out": 0.45,
+      "gain": 0.95,
+      "note": "S3: Real FRED MORTGAGE30US browser proof + interactive crimson 2.73% -> 7.21% chart"
+    },
+    {
+      "bed": "investigative",
+      "start": 36.60,
+      "end": 63.95,
+      "offset": 40.0,
+      "fade_in": 0.45,
+      "fade_out": 0.35,
+      "gain": 0.92,
+      "note": "S4A-B: Bank loan sheet on cutting mat, ghosting clutter, $1,629 vs $2,718 comparison"
+    },
+    {
+      "bed": "dark_tension",
+      "start": 63.95,
+      "end": 70.85,
+      "offset": 30.0,
+      "fade_in": 0.30,
+      "fade_out": 0.10,
+      "gain": 1.08,
+      "note": "S4C: +$1,089/MO & +$392K split-flap odometer -> HARD SILENCE DROP #2 (70.85-74.15) on 'for the exact same roof.'"
+    },
+    {
+      "bed": "investigative",
+      "start": 74.15,
+      "end": 91.85,
+      "offset": 60.0,
+      "fade_in": 0.45,
+      "fade_out": 0.35,
+      "gain": 0.94,
+      "note": "S5A-B: Real FRED TERMCBCCALLNS browser proof + interactive crimson 14.51% -> 21.19% chart"
+    },
+    {
+      "bed": "dark_tension",
+      "start": 91.85,
+      "end": 101.20,
+      "offset": 50.0,
+      "fade_in": 0.35,
+      "fade_out": 0.40,
+      "gain": 1.14,
+      "note": "S5C: ColdFusion obsidian molten 21.19% & $1.105T over real moving Wall Street ticker B-roll"
+    },
+    {
+      "bed": "investigative",
+      "start": 101.20,
+      "end": 115.20,
+      "offset": 80.0,
+      "fade_in": 0.40,
+      "fade_out": 0.45,
+      "gain": 0.94,
+      "note": "S6: Dave's $8,000 credit-card bonfire -> ~$234B/yr aggregate drain + 2.83% delinquency"
+    },
+    {
+      "bed": "dry_comedy",
+      "start": 115.20,
+      "end": 124.20,
+      "offset": 16.0,
+      "fade_in": 0.35,
+      "fade_out": 0.08,
+      "gain": 0.92,
+      "note": "S7A: Cozy 2.7% padlocked house vs Dave sprinting into 7.21% wall -> HARD SILENCE DROP #3 (124.20-128.10) on BONK + crickets!"
+    },
+    {
+      "bed": "dark_tension",
+      "start": 128.10,
+      "end": 130.0,
+      "offset": 88.0,
+      "fade_in": 0.25,
+      "fade_out": 0.45,
+      "gain": 1.10,
+      "note": "S7B: Closing tease — 'And that's only half of the wealth gap.'"
+    }
+  ]
+}

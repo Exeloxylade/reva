@@ -1,0 +1,173 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 1920px; height: 1080px; overflow: hidden;
+  background: #ffffff;
+  font-family: "Segoe UI", "Inter", Arial, sans-serif;
+  color: #111215;
+  -webkit-font-smoothing: antialiased;
+}
+#stage { position: relative; width: 1920px; height: 1080px; background: #ffffff; overflow: hidden; }
+.scene { position: absolute; inset: 0; width: 1920px; height: 1080px; display: none; overflow: hidden; }
+.scene.active { display: block; }
+svg.layer { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
+
+/* Weird Protocol Brand Typography */
+.ui { font-family: "Segoe UI", "Inter", Arial, sans-serif; }
+.editorial { font-family: Georgia, "Times New Roman", serif; }
+.hand { font-family: "Segoe Print", "Ink Free", "Comic Sans MS", cursive; font-weight: 700; }
+.mono { font-family: "Consolas", "Courier New", monospace; font-weight: 700; }
+
+/* Brand Tokens */
+:root {
+  --wp-white: #ffffff;
+  --wp-gold: #ffc400;
+  --wp-ink: #111215;
+  --wp-obsidian: #0f1013;
+  --wp-crimson: #b91c1c;
+  --wp-emerald: #15803d;
+  --wp-mat: #1e5e49;
+  --wp-hl: #f5e042;
+}
+
+/* Primary-Source Evidence Cutting Mat (Real .gov / SEC / Newspaper Desk) */
+.desk-stage {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, #277358 0%, #1c5843 68%, #133c2e 100%);
+  box-shadow: inset 0 0 0 38px #3c271a, inset 0 0 110px rgba(0,0,0,0.45);
+}
+.desk-grid {
+  position: absolute; inset: 38px;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.12) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 20px 20px, 20px 20px;
+  border: 2px solid rgba(255,255,255,0.28);
+}
+
+.paper-clip {
+  position: absolute;
+  background: #faf8f2;
+  color: #16181c;
+  box-shadow: 0 24px 52px rgba(0,0,0,0.45), 0 4px 12px rgba(0,0,0,0.28);
+  will-change: transform, filter, opacity;
+}
+.paper-hl {
+  padding: 2px 6px;
+  border-radius: 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background: linear-gradient(#f5e042, #f5e042) no-repeat left center / 0% 100%;
+}
+
+/* Primary-Source Real Document Browser Frame */
+.doc-viewport {
+  position: absolute;
+  overflow: hidden;
+  background: #ffffff;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+  box-shadow: 0 24px 56px rgba(15,23,42,0.16), 0 4px 14px rgba(15,23,42,0.08);
+  will-change: transform, opacity;
+}
+.doc-chrome {
+  height: 36px;
+  background: #1c1e24;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  gap: 8px;
+}
+.doc-dot { width: 10px; height: 10px; border-radius: 50%; background: #475569; }
+.doc-dot.gold { background: #ffc400; }
+.doc-url {
+  margin-left: 10px;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 13px;
+  color: #cbd5e1;
+  letter-spacing: 0.4px;
+}
+.doc-scroll-box {
+  position: relative;
+  width: 100%;
+  height: calc(100% - 36px);
+  overflow: hidden;
+  background: #ffffff;
+}
+.doc-inner {
+  position: relative;
+  width: 100%;
+  transform-origin: top left;
+  will-change: transform;
+}
+.doc-inner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+.doc-hl-bar {
+  position: absolute;
+  background: #f5e042;
+  mix-blend-mode: multiply;
+  border-radius: 2px;
+  pointer-events: none;
+  transform-origin: left center;
+}
+.doc-callout-box {
+  position: absolute;
+  border: 4px solid #dc2626;
+  background: rgba(220,38,38,0.08);
+  border-radius: 5px;
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.65);
+  pointer-events: none;
+}
+
+/* Real Documentary Video B-Roll Canvas & Press Photo Plates */
+.broll-canvas {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  display: block;
+}
+.broll-card {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 3px solid #18191d;
+  box-shadow: 0 22px 48px rgba(0,0,0,0.22);
+  background: #0f1013;
+}
+.broll-card canvas, .broll-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.credit-pill {
+  position: absolute;
+  right: 28px;
+  bottom: 22px;
+  padding: 5px 12px;
+  border-radius: 4px;
+  background: rgba(15,16,19,0.78);
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.wp-gold-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 4px;
+  background: #ffc400;
+  color: #111215;
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Simple Chart Economic Explainer — Short Starter (9:16)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #ffffff; }
+  #fx { display: block; width: 1080px; height: 1920px; background: #ffffff; }
+</style>
+</head>
+<body>
+<canvas id="fx" width="1080" height="1920"></canvas>
+<script src="shared/scee_draw.js"></script>
+<script>
+window.DUR = 6.0;
+window.EV = [];
+
+const canvas = document.getElementById("fx");
+const SPRITES = {
+  weirdo_talk: "shared/sprites/weirdo_idle_talk.png",
+  weirdo_pointer: "shared/sprites/weirdo_deadpan_pointer.png",
+};
+
+let d = null;
+
+function renderBeat1(t) {
+  d.clearWhite();
+  d.drawHandStory(t, [
+    [{ txt: "Simple Chart", at: 0.05 }, { txt: "Economic", at: 0.35 }],
+    [{ txt: "$1.0 TRILLION", at: 0.70, size: 102, col: "#15803d", bold: true, tilt: -0.02 }],
+    [{ txt: "whiteboard", at: 1.25 }, { txt: "storytelling", at: 1.65, col: "#15803d", bold: true }],
+  ], 240, 96);
+
+  // Hand-drawn simple bar chart card
+  const cx = 190, cy = 660, cw = 700, ch = 430;
+  d.sketchRect(cx, cy, cw, ch, "#f8fafc", "#111827", 6, 11);
+  d.sketchLine(cx + 60, cy + ch - 70, cx + cw - 50, cy + ch - 70, "#111827", 5, 12);
+  const bars = [
+    { x: cx + 120, h: 110, col: "#93c5fd", at: 0.45 },
+    { x: cx + 300, h: 195, col: "#fde047", at: 0.85 },
+    { x: cx + 480, h: 280, col: "#4ade80", at: 1.25 },
+  ];
+  bars.forEach((b, idx) => {
+    const u = d.easeOut(d.inv(t, b.at, b.at + 0.45));
+    const bh = b.h * u;
+    if (bh > 2) d.sketchRect(b.x, cy + ch - 70 - bh, 110, bh, b.col, "#111827", 5, 20 + idx);
+  });
+
+  // Cash doodle + Little Weirdo host
+  d.drawCashBill(865, 625 + Math.sin(t * 5) * 8, 0.14, 1.0, "$", "#86efac");
+  d.drawSprite("weirdo_talk", 540, 1455 + Math.sin(t * 7) * 6, 440, Math.sin(t * 3) * 0.03);
+}
+
+function renderBeat2(t) {
+  d.clearWhite();
+  d.drawHandStory(t, [
+    [{ txt: "Always read the", at: 3.05 }],
+    [{ txt: "PRIMARY FILING", at: 3.45, size: 92, col: "#dc2626", bold: true, tilt: -0.02 }],
+    [{ txt: "before the hype", at: 4.10, strikeAt: 4.85 }],
+  ], 235, 96);
+
+  // Hand-drawn sketched filing prop + callout
+  const pop = d.easeBack(d.inv(t, 3.0, 3.45));
+  if (pop > 0.02) d.drawSketchedPaper(310, 880, 320 * pop, 410 * pop, "SEC 10-Q", "#dc2626", -0.06, 44);
+  d.drawSpeechBubble(750, 740, 380, 145, 595, 920, "Read the\nreceipt!", 38, "#111827", 51);
+
+  // Little Weirdo foreground acting + wooden desk
+  d.drawSprite("weirdo_pointer", 650, 1200 + Math.sin(t * 6) * 5, 420, 0.02);
+  d.drawCasualDesk(1360);
+}
+
+window.render = function (t) {
+  if (!d) return;
+  const sec = d.clamp(Number(t) || 0, 0, window.DUR);
+  d.setTime(sec);
+  if (sec < 3.0) renderBeat1(sec);
+  else renderBeat2(sec);
+};
+window.setTime = window.render;
+
+window.TEXTS = function () {
+  return [{ id: "story", text: (d && d.lastText()) || "Simple Chart Economic Explainer", opacity: 1 }];
+};
+
+SCEE.loadImages(SPRITES).then((images) => {
+  d = SCEE.create(canvas, { images });
+  for (const wt of [0, 1.5, 3.5, 5.2, 0]) window.render(wt);
+  window.READY = true;
+  document.body.dataset.ready = "1";
+});
+</script>
+</body>
+</html>

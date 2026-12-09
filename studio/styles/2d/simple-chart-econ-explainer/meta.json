@@ -1,0 +1,79 @@
+{
+  "slug": "simple-chart-econ-explainer",
+  "name": "Simple Chart Economic Explainer",
+  "dimension": "2d",
+  "status": "approved",
+  "triple_confirm_lock": true,
+  "approved_at": "2026-12-10",
+  "modify_guard": {
+    "required": "triple_confirm",
+    "rule": "Before modifying this approved umbrella style, its Long/Short sub-styles, kit/, cast sprites, branding, voice, or core lab/kit/ scripts, ALWAYS ask the user 3 explicit confirmations and save a checkpoint via python lab/kit/wp_backup.py save."
+  },
+  "formats": {
+    "long": {
+      "aspect": "16:9",
+      "size": "1920x1080",
+      "fps": 24,
+      "style_guide": "studio/styles/2d/master-econ-fusion/STYLE.md",
+      "channel_guide": "studio/styles/2d/weird-protocol/STYLE.md",
+      "music": "Awaiting fresh user-approved Long music tracks (previous 5 CC-BY tracks deleted by user 2026-12-10)",
+      "sfx_rel_db": -20.0,
+      "tts_pacing": {
+        "profile": "calm_crisp_continuous",
+        "sweet_spot_wpm": [158, 175],
+        "pass_wpm": [150, 185],
+        "hook_sec": 35,
+        "hook_max_wpm": 188,
+        "approved_refs": [
+          "projects/fed-rate-trap-12min/audio/ch1_script.json",
+          "projects/fed-hike-nvidia-crash/audio/ch1_tts.json"
+        ],
+        "discharged_ref": "projects/fed-nvidia-same-week/audio/tts_half_a.json (too slow/sleepy 144.5 WPM)",
+        "style_prompt": "warm, crisp, articulate, dryly witty British YouTube explainer — clear enunciation, comfortable engaging steady pace, sharp investigative wit",
+        "banned_prompt_phrases": ["speaking slowly", "slowly and clearly", "deliberate slow pacing"]
+      },
+      "reference_masters": [
+        "projects/fed-hike-nvidia-crash/out/weird_protocol_ep1_fed_nvidia_master.mp4",
+        "projects/fed-rate-trap-12min/out/fed_rate_trap_12min_v4_master.mp4"
+      ]
+    },
+    "short": {
+      "aspect": "9:16",
+      "size": "1080x1920",
+      "fps": 24,
+      "style_guide": "studio/styles/2d/weird-protocol-shorts/STYLE.md",
+      "music": "NONE (--no-music user-locked)",
+      "sfx_rel_db": -25.0,
+      "tts_pacing": {
+        "profile": "fast_punchy_exciting",
+        "sweet_spot_wpm": [165, 195],
+        "pass_wpm": [150, 200],
+        "hook_sec": 10,
+        "hook_max_wpm": 205,
+        "baseline_ref": "projects/short-fed-nvidia-week/audio/v4_vo.wav",
+        "style_prompt": "energetic, punchy, witty British explainer — fast crisp storytelling, sharp hooks, lively playful emphasis, zero dragging"
+      },
+      "reference_master": "projects/short-fed-nvidia-week/out/weird_protocol_short_v5_casual_monkey.mp4"
+    }
+  },
+  "shared": {
+    "sprites_dir": "studio/styles/2d/weird-protocol/assets/sprites/",
+    "voice_id": "voice_ku4zdthyaei6",
+    "voice_label": "British Male Clear 2 (gemini-3.8-flash-tts, Key #1)",
+    "sfx_vault": "lab/kit/sfx_vault/manifest.json",
+    "sfx_raw_dir": "lab/kit/sfx_vault/raw/",
+    "mixer_cli": "lab/kit/wp_master_mix.py",
+    "whisper_cli": "lab/kit/wp_whisper.py",
+    "publish_kit_cli": "studio/styles/2d/simple-chart-econ-explainer/kit/scee_publish_kit.py",
+    "creativity_rule": "Kit = floor, never ceiling — always invent fresh topic-specific skits & visual metaphors every episode",
+    "upload_kit_preference": "Always prepare hook-aligned Title A/B, Description, Tags, and All-White #FFFFFF Thumbnail checked against opening hook + whole video after render completes"
+  },
+  "showcase": [
+    "showcase/kit_v2_showcase_9x16.jpg",
+    "showcase/kit_v2_showcase_16x9.jpg"
+  ],
+  "sfx_count": 33,
+  "sfx_eq_profile": "scee-pro-v1",
+  "kit_dir": "kit",
+  "updated_at": "2026-12-10"
+}

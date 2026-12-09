@@ -227,7 +227,54 @@ SFX_REGISTRY = {
 }
 
 
+SFX_VAULT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sfx_vault")
+_VAULT_CACHE = {}
+
+
+def load_vault_sample(name, v=1.0, pitch=1.0, dur=None):
+    """Load a curated 48kHz stereo WAV from lab/kit/sfx_vault/ with optional pitch resample and dur trim."""
+    key = str(name or "").strip().lower()
+    if not key:
+        return None
+    if key not in _VAULT_CACHE:
+        path = os.path.join(SFX_VAULT_DIR, f"{key}.wav")
+        if not os.path.isfile(path):
+            _VAULT_CACHE[key] = None
+        else:
+            with wave.open(path, "rb") as wf:
+                ch = wf.getnchannels()
+                file_sr = wf.getframerate()
+                raw = wf.readframes(wf.getnframes())
+            arr = np.frombuffer(raw, dtype="<i2").astype(np.float32) / 32768.0
+            arr = arr.reshape(-1, 2) if ch == 2 else np.stack([arr, arr], axis=1)
+            if file_sr != SR and len(arr) > 1:
+                n_out = max(1, int(round(len(arr) * SR / float(file_sr))))
+                xs = np.linspace(0, len(arr) - 1, n_out, dtype=np.float32)
+                arr = np.stack([np.interp(xs, np.arange(len(arr)), arr[:, c]) for c in (0, 1)], axis=1).astype(np.float32)
+            _VAULT_CACHE[key] = arr
+    base = _VAULT_CACHE.get(key)
+    if base is None:
+        return None
+    out = base.copy()
+    p = float(pitch or 1.0)
+    if abs(p - 1.0) > 1e-3 and len(out) > 2:
+        n_out = max(2, int(round(len(out) / p)))
+        xs = np.linspace(0, len(out) - 1, n_out, dtype=np.float32)
+        out = np.stack([np.interp(xs, np.arange(len(out)), out[:, c]) for c in (0, 1)], axis=1).astype(np.float32)
+    if dur is not None:
+        max_n = max(1, int(round(float(dur) * SR)))
+        if len(out) > max_n:
+            out = out[:max_n].copy()
+            fo = min(int(0.035 * SR), len(out))
+            if fo > 1:
+                out[-fo:] *= np.linspace(1.0, 0.0, fo, dtype=np.float32)[:, None]
+    return (out * float(v)).astype(np.float32)
+
+
 def synth_event(kind, v=1.0, pitch=1.0, dur=None):
+    samp = load_vault_sample(kind, v=v, pitch=pitch, dur=dur)
+    if samp is not None:
+        return samp
     fn = SFX_REGISTRY.get(str(kind or "pop").strip().lower(), pop)
     return fn(v=v, pitch=pitch, dur=dur)
 
@@ -270,8 +317,12 @@ def add(buf, x, at, gain=1.0, pan=0.0):
     ang = (pan_c + 1.0) * (np.pi / 4.0)
     l = np.cos(ang) * 1.4142135 * float(gain)
     r = np.sin(ang) * 1.4142135 * float(gain)
-    buf[s:e, 0] += x[:n] * l
-    buf[s:e, 1] += x[:n] * r
+    if x.ndim == 2:
+        buf[s:e, 0] += x[:n, 0] * l
+        buf[s:e, 1] += x[:n, 1] * r
+    else:
+        buf[s:e, 0] += x[:n] * l
+        buf[s:e, 1] += x[:n] * r
 
 
 def save_wav(out_path, buf, sr=SR):
@@ -303,12 +354,12 @@ def render_events(events_or_path, out_wav, *, dur_override=None, master_gain=0.8
     buf = np.zeros((int(round(dur * SR)), 2), dtype=np.float32)
     for ev in evs:
         sig = synth_event(
-            ev.get("type", "pop"),
+            ev.get("sample") or ev.get("type", "pop"),
             v=float(ev.get("v", 1.0)),
             pitch=float(ev.get("pitch", 1.0)),
             dur=ev.get("dur"),
         )
-        add(buf, sig, float(ev.get("t") or 0.0), gain=float(ev.get("gain", 0.55)), pan=float(ev.get("pan", 0.0)))
+        add(buf, sig, float(ev.get("t") or 0.0), gain=float(ev.get("gain", ev.get("amp", 0.55))), pan=float(ev.get("pan", 0.0)))
 
     buf[:, 0] = limit(buf[:, 0] * float(master_gain), ceil=0.92)
     buf[:, 1] = limit(buf[:, 1] * float(master_gain), ceil=0.92)
@@ -331,6 +382,12 @@ def main(argv=None):
 
     a = ap.parse_args(argv)
     if a.cmd == "list":
+        print("Curated Studio Vault (lab/kit/sfx_vault/):")
+        if os.path.isdir(SFX_VAULT_DIR):
+            for fn in sorted(os.listdir(SFX_VAULT_DIR)):
+                if fn.endswith(".wav"):
+                    print(f"  {fn[:-4]:16} -> sfx_vault/{fn}")
+        print("\nProcedural Primitives:")
         for k in sorted(SFX_REGISTRY.keys()):
             print(f"  {k:16} -> {SFX_REGISTRY[k].__name__}")
         return

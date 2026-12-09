@@ -1,0 +1,117 @@
+{
+  "docs": [
+    {
+      "slug": "fed_act_2a",
+      "url": "https://www.federalreserve.gov/aboutthefed/section2a.htm",
+      "ok": true,
+      "blocked": false,
+      "plate": "assets/docs/fed_act_2a_plate.png",
+      "size": [
+        1030,
+        918
+      ],
+      "blue_rule_pct": 19.2
+    },
+    {
+      "slug": "fred_cpi",
+      "url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+      "ok": true,
+      "blocked": false,
+      "plate": "assets/docs/fred_cpi_plate.png",
+      "size": [
+        1170,
+        1250
+      ],
+      "blue_rule_pct": 20.5
+    },
+    {
+      "slug": "fred_mortgage30",
+      "url": "https://fred.stlouisfed.org/series/MORTGAGE30US",
+      "ok": true,
+      "blocked": false,
+      "plate": "assets/docs/fred_mortgage30_plate.png",
+      "size": [
+        1170,
+        1250
+      ],
+      "blue_rule_pct": 20.5
+    },
+    {
+      "slug": "fred_ccapr",
+      "url": "https://fred.stlouisfed.org/series/TERMCBCCALLNS",
+      "ok": true,
+      "blocked": false,
+      "plate": "assets/docs/fred_ccapr_plate.png",
+      "size": [
+        1170,
+        1250
+      ],
+      "blue_rule_pct": 20.5
+    },
+    {
+      "slug": "fred_mmf",
+      "url": "https://fred.stlouisfed.org/series/MMMFFAQ027S",
+      "ok": true,
+      "blocked": false,
+      "plate": "assets/docs/fred_mmf_plate.png",
+      "size": [
+        1170,
+        1250
+      ],
+      "blue_rule_pct": 20.5
+    },
+    {
+      "slug": "fred_corp_int",
+      "url": "https://fred.stlouisfed.org/series/B471RC1Q027SBEA",
+      "ok": true,
+      "blocked": false,
+      "plate": "assets/docs/fred_corp_int_plate.png",
+      "size": [
+        1170,
+        1250
+      ],
+      "blue_rule_pct": 22.8
+    },
+    {
+      "slug": "fred_jolts",
+      "url": "https://fred.stlouisfed.org/series/JTSJOL",
+      "ok": true,
+      "blocked": false,
+      "plate": "assets/docs/fred_jolts_plate.png",
+      "size": [
+        1170,
+        1250
+      ],
+      "blue_rule_pct": 20.5
+    }
+  ],
+  "photos": [
+    {
+      "slug": "paul_volcker",
+      "ok": true,
+      "path": "assets/photos/paul_volcker.jpg",
+      "title": "File:Portrait of Paul A. Volcker by Luis Alvarez Roure.jpg",
+      "license": "CC BY-SA 3.0",
+      "size": [
+        3000,
+        3992
+      ]
+    },
+    {
+      "slug": "suburban_houses",
+      "ok": false,
+      "err": "no match"
+    },
+    {
+      "slug": "manhattan_towers",
+      "ok": true,
+      "path": "assets/photos/manhattan_towers.jpg",
+      "title": "File:Lower Manhattan skyline from Upper New York Bay, 20231001 1031 0838.jpg",
+      "license": "CC BY-SA 4.0",
+      "size": [
+        5166,
+        2190
+      ]
+    }
+  ]
+}
