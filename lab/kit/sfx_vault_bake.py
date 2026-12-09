@@ -33,6 +33,13 @@ CATEGORY_LPF = {
     "ui": 1800.0,
     "docs_ui": 1800.0,
     "finance": 1950.0,
+    "meme_fx": 2800.0,
+    "meme_vocal": 4800.0,
+}
+
+CATEGORY_BELL_DB = {
+    "meme_fx": -2.0,
+    "meme_vocal": 0.0,
 }
 
 CATEGORY_MAX_DUR = {
@@ -44,6 +51,8 @@ CATEGORY_MAX_DUR = {
     "docs_ui": 0.40,
     "finance": 0.45,
 }
+
+NATURAL_TAIL_CATEGORIES = {"meme_fx", "meme_vocal"}
 
 EXEMPT_LONG_BEDS = {
     "tension_riser",
@@ -98,15 +107,18 @@ def active_rms(sig: np.ndarray, thresh_rel: float = 0.10) -> float:
     return float(np.sqrt(np.mean(act * act))) + 1e-9
 
 
-def sculpt_fft(seg: np.ndarray, sr: int, lpf_hz: float) -> np.ndarray:
+def sculpt_fft(seg: np.ndarray, sr: int, lpf_hz: float, bell_db: float = BELL_DB) -> np.ndarray:
     n = len(seg)
     nfft = 1 << max(1, (n - 1).bit_length())
     freqs = np.fft.rfftfreq(nfft, 1.0 / sr)
     hp = 1.0 / np.sqrt(1.0 + (HPF_HZ / np.maximum(freqs, 1.0)) ** 6)
     hp[0] = 0.0
     lp = 1.0 / np.sqrt(1.0 + (freqs / max(lpf_hz, 200.0)) ** 8)
-    bell = np.exp(-0.5 * ((freqs - BELL_HZ) / (2000.0 * 0.65)) ** 2)
-    dip = 10.0 ** ((BELL_DB * bell) / 20.0)
+    if abs(bell_db) > 1e-4:
+        bell = np.exp(-0.5 * ((freqs - BELL_HZ) / (2000.0 * 0.65)) ** 2)
+        dip = 10.0 ** ((bell_db * bell) / 20.0)
+    else:
+        dip = 1.0
     H = (hp * lp * dip).astype(np.float32)
     out = np.zeros_like(seg)
     for c in range(2):
@@ -114,7 +126,7 @@ def sculpt_fft(seg: np.ndarray, sr: int, lpf_hz: float) -> np.ndarray:
     return out
 
 
-def trim_shape(seg: np.ndarray, sr: int, max_dur: float | None, exempt: bool) -> np.ndarray:
+def trim_shape(seg: np.ndarray, sr: int, max_dur: float | None, exempt: bool, fade_ms: float = 80.0) -> np.ndarray:
     mono = 0.5 * (seg[:, 0] + seg[:, 1])
     pk = float(np.max(np.abs(mono))) + 1e-9
     idx = np.where(np.abs(mono) >= pk * 0.035)[0]
@@ -129,7 +141,7 @@ def trim_shape(seg: np.ndarray, sr: int, max_dur: float | None, exempt: bool) ->
     if att > 1:
         seg[:att] *= (0.5 - 0.5 * np.cos(np.linspace(0.0, math.pi, att, dtype=np.float32)))[:, None]
     if exempt:
-        fade = min(int(sr * 0.080), len(seg) - att)
+        fade = min(int(sr * (fade_ms / 1000.0)), len(seg) - att)
         if fade > 1:
             u = np.linspace(0.0, 1.0, fade, dtype=np.float32)
             seg[-fade:] *= (0.5 + 0.5 * np.cos(u * math.pi))[:, None]
@@ -199,12 +211,14 @@ def main() -> int:
             shutil.copy2(dst_wav, raw_wav)
 
         fc = CATEGORY_LPF.get(cat, 1800.0)
-        exempt = name in EXEMPT_LONG_BEDS
+        bell_db = CATEGORY_BELL_DB.get(cat, BELL_DB)
+        exempt = (name in EXEMPT_LONG_BEDS) or (cat in NATURAL_TAIL_CATEGORIES)
         max_dur = None if exempt else CATEGORY_MAX_DUR.get(cat, 0.40)
+        fade_ms = 45.0 if cat in NATURAL_TAIL_CATEGORIES else 80.0
 
         raw = load_stereo_48k(raw_wav)
-        shaped = trim_shape(raw, SR, max_dur=max_dur, exempt=exempt)
-        eqd = sculpt_fft(shaped, SR, lpf_hz=fc)
+        shaped = trim_shape(raw, SR, max_dur=max_dur, exempt=exempt, fade_ms=fade_ms)
+        eqd = sculpt_fft(shaped, SR, lpf_hz=fc, bell_db=bell_db)
         baked = normalize_and_guard(eqd)
 
         write_stereo_48k(dst_wav, baked)
@@ -218,7 +232,7 @@ def main() -> int:
         info["eq"] = {
             "hpf": int(HPF_HZ),
             "lpf": int(fc),
-            "bell_db": BELL_DB,
+            "bell_db": bell_db,
             "bell_hz": int(BELL_HZ),
         }
         info["active_rms_dbfs"] = TARGET_ACTIVE_RMS_DBFS
@@ -230,8 +244,9 @@ def main() -> int:
         if pk_db > -2.99:
             failures.append(f"{name}: peak {pk_db:.2f} dBFS > -3.0")
             flag += " !PK"
-        if harsh_pct >= 3.0:
-            failures.append(f"{name}: >=4kHz {harsh_pct:.2f}% >= 3%")
+        harsh_cap = 15.0 if cat == "meme_vocal" else (8.0 if cat == "meme_fx" else 3.0)
+        if harsh_pct >= harsh_cap:
+            failures.append(f"{name}: >=4kHz {harsh_pct:.2f}% >= {harsh_cap:.0f}%")
             flag += " !HARSH"
 
         print(f"{name:<18} {cat:<10} {dur:>6.3f} {int(fc):>6} {rms_db:>8.2f} {pk_db:>7.2f} {cent:>8.0f} {harsh_pct:>6.2f}%{flag}")

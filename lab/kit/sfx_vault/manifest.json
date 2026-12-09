@@ -365,10 +365,387 @@
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
+    },
+    "undertaker_bell": {
+      "file": "undertaker_bell.wav",
+      "category": "meme_fx",
+      "dur": 2.971,
+      "usage": "Ominous deep Undertaker gong bell",
+      "eq": {
+        "hpf": 55,
+        "lpf": 2800,
+        "bell_db": -2.0,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "vine_boom": {
+      "file": "vine_boom.wav",
+      "category": "meme_fx",
+      "dur": 1.28,
+      "usage": "Classic deadpan Vine Boom bass hit",
+      "eq": {
+        "hpf": 55,
+        "lpf": 2800,
+        "bell_db": -2.0,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "among_us_reveal": {
+      "file": "among_us_reveal.wav",
+      "category": "meme_fx",
+      "dur": 2.88,
+      "usage": "Suspicious imposter reveal bass sting",
+      "eq": {
+        "hpf": 55,
+        "lpf": 2800,
+        "bell_db": -2.0,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "few_moments_later": {
+      "file": "few_moments_later.wav",
+      "category": "meme_vocal",
+      "dur": 1.88,
+      "usage": "Classic French narrator time-skip gag",
+      "eq": {
+        "hpf": 55,
+        "lpf": 4800,
+        "bell_db": 0.0,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "disappear_scream": {
+      "file": "disappear_scream.wav",
+      "category": "meme_vocal",
+      "dur": 2.293,
+      "usage": "Fading echo scream as something vanishes",
+      "eq": {
+        "hpf": 55,
+        "lpf": 4800,
+        "bell_db": 0.0,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "spongebob_fail": {
+      "file": "spongebob_fail.wav",
+      "category": "meme_fx",
+      "dur": 3.397,
+      "usage": "Classic sad wah-wah-waaah trombone fail",
+      "eq": {
+        "hpf": 55,
+        "lpf": 2800,
+        "bell_db": -2.0,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "yeet": {
+      "file": "yeet.wav",
+      "category": "meme_vocal",
+      "dur": 0.653,
+      "usage": "Crisp single YEET throw gag",
+      "eq": {
+        "hpf": 55,
+        "lpf": 4800,
+        "bell_db": 0.0,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "anime_wow": {
+      "file": "anime_wow.wav",
+      "category": "meme_vocal",
+      "dur": 2.709,
+      "usage": "Sparkly anime 'Woooow!' admiration reaction",
+      "eq": {
+        "hpf": 55,
+        "lpf": 4800,
+        "bell_db": 0.0,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "oof": {
+      "file": "oof.wav",
+      "category": "meme_vocal",
+      "dur": 0.341,
+      "usage": "Classic instant OOF hit",
+      "eq": {
+        "hpf": 55,
+        "lpf": 4800,
+        "bell_db": 0.0,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "windows_error": {
+      "file": "windows_error.wav",
+      "category": "meme_fx",
+      "dur": 0.68,
+      "usage": "Classic Windows XP error ding (brain freeze / bug)",
+      "eq": {
+        "hpf": 55,
+        "lpf": 2800,
+        "bell_db": -2.0,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "windows_startup": {
+      "file": "windows_startup.wav",
+      "category": "meme_fx",
+      "dur": 3.152,
+      "usage": "Classic Windows startup chime (reboot/waking up)",
+      "eq": {
+        "hpf": 55,
+        "lpf": 2800,
+        "bell_db": -2.0,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "wowwww": {
+      "file": "wowwww.wav",
+      "category": "meme_vocal",
+      "dur": 2.285,
+      "usage": "Surprised 'Woooow' meme reaction",
+      "eq": {
+        "hpf": 55,
+        "lpf": 4800,
+        "bell_db": 0.0,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "bruh": {
+      "file": "bruh.wav",
+      "category": "meme_vocal",
+      "dur": 0.482,
+      "usage": "Deadpan 'Bruh' (top-tier economic comedy sting)",
+      "eq": {
+        "hpf": 55,
+        "lpf": 4800,
+        "bell_db": 0.0,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "who_are_you": {
+      "file": "who_are_you.wav",
+      "category": "meme_vocal",
+      "dur": 3.524,
+      "usage": "Kazoo Kid 'Wait a minute, who are you?'",
+      "eq": {
+        "hpf": 55,
+        "lpf": 4800,
+        "bell_db": 0.0,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "fbi_open_up": {
+      "file": "fbi_open_up.wav",
+      "category": "meme_vocal",
+      "dur": 1.822,
+      "usage": "'FBI OPEN UP!' door-kick gag (SEC raid jokes!)",
+      "eq": {
+        "hpf": 55,
+        "lpf": 4800,
+        "bell_db": 0.0,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "taco_bell": {
+      "file": "taco_bell.wav",
+      "category": "meme_fx",
+      "dur": 1.322,
+      "usage": "Iconic Taco Bell bong bell hit",
+      "eq": {
+        "hpf": 55,
+        "lpf": 2800,
+        "bell_db": -2.0,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "no_god_please_no": {
+      "file": "no_god_please_no.wav",
+      "category": "meme_vocal",
+      "dur": 6.346,
+      "usage": "Michael Scott 'NO GOD PLEASE NO!'",
+      "eq": {
+        "hpf": 55,
+        "lpf": 4800,
+        "bell_db": 0.0,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "heavenly_music": {
+      "file": "heavenly_music.wav",
+      "category": "meme_fx",
+      "dur": 7.24,
+      "usage": "Angelic choir 'Ahhhh' reveal (trimmed cleanly to 7.2s)",
+      "eq": {
+        "hpf": 55,
+        "lpf": 2800,
+        "bell_db": -2.0,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "just_do_it": {
+      "file": "just_do_it.wav",
+      "category": "meme_vocal",
+      "dur": 3.342,
+      "usage": "Shia LaBeouf 'DO IT! Just do it!'",
+      "eq": {
+        "hpf": 55,
+        "lpf": 4800,
+        "bell_db": 0.0,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "hello_there": {
+      "file": "hello_there.wav",
+      "category": "meme_vocal",
+      "dur": 0.58,
+      "usage": "Obi-Wan 'Hello there'",
+      "eq": {
+        "hpf": 55,
+        "lpf": 4800,
+        "bell_db": 0.0,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "thats_pretty_good": {
+      "file": "thats_pretty_good.wav",
+      "category": "meme_vocal",
+      "dur": 2.705,
+      "usage": "'Hey, that's pretty good!' approval gag",
+      "eq": {
+        "hpf": 55,
+        "lpf": 4800,
+        "bell_db": 0.0,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "two_hours_later": {
+      "file": "two_hours_later.wav",
+      "category": "meme_vocal",
+      "dur": 1.791,
+      "usage": "SpongeBob French narrator '2 hours later...'",
+      "eq": {
+        "hpf": 55,
+        "lpf": 4800,
+        "bell_db": 0.0,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "why_are_you_running": {
+      "file": "why_are_you_running.wav",
+      "category": "meme_vocal",
+      "dur": 2.768,
+      "usage": "'Why are you running?' panic selloff gag",
+      "eq": {
+        "hpf": 55,
+        "lpf": 4800,
+        "bell_db": 0.0,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "drum_roll": {
+      "file": "drum_roll.wav",
+      "category": "meme_fx",
+      "dur": 4.441,
+      "usage": "Classic suspense snare drum roll",
+      "eq": {
+        "hpf": 55,
+        "lpf": 2800,
+        "bell_db": -2.0,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "mario_kart_start": {
+      "file": "mario_kart_start.wav",
+      "category": "meme_fx",
+      "dur": 5.495,
+      "usage": "3-2-1-GO countdown beeps",
+      "eq": {
+        "hpf": 55,
+        "lpf": 2800,
+        "bell_db": -2.0,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "mission_failed": {
+      "file": "mission_failed.wav",
+      "category": "meme_vocal",
+      "dur": 2.823,
+      "usage": "'Mission failed, we'll get em next time'",
+      "eq": {
+        "hpf": 55,
+        "lpf": 4800,
+        "bell_db": 0.0,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "hey_what_happened": {
+      "file": "hey_what_happened.wav",
+      "category": "meme_vocal",
+      "dur": 1.342,
+      "usage": "Confused 'Hey, what happened?'",
+      "eq": {
+        "hpf": 55,
+        "lpf": 4800,
+        "bell_db": 0.0,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "rubber_duck": {
+      "file": "rubber_duck.wav",
+      "category": "meme_fx",
+      "dur": 0.433,
+      "usage": "Short cute rubber duck squeak",
+      "eq": {
+        "hpf": 55,
+        "lpf": 2800,
+        "bell_db": -2.0,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
+    },
+    "fart_meme": {
+      "file": "fart_meme.wav",
+      "category": "meme_fx",
+      "dur": 0.361,
+      "usage": "Snappy classic viral meme fart (Top 10 Farts #1; sparing comedic gag)",
+      "eq": {
+        "hpf": 55,
+        "lpf": 2800,
+        "bell_db": -2.0,
+        "bell_hz": 2200
+      },
+      "active_rms_dbfs": -20.0
     }
   },
   "eq_profile": "scee-pro-v1",
   "raw_dir": "raw",
   "ear_verified_at": "2026-12-10",
-  "ear_verified_count": 28
+  "ear_verified_count": 57
 }

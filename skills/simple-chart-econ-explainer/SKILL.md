@@ -60,8 +60,8 @@ Both copy `shared/scee_draw.js` (`window.SCEE`) and all **40 animated Little Wei
   - Long: `python lab/kit/reva_render.py qc projects/<slug>/ch1.html --size 1920x1080 --gl none`
   - Always visually inspect `qc/qc_sheet.jpg`.
 
-### Step D — Mix Master Audio (Pre-Baked `scee-pro-v1` 28-WAV Ear-Approved SFX Vault + Auto `-18.5 LUFS`)
-All 28 WAVs in `lab/kit/sfx_vault/` are ear-approved and have `scee-pro-v1` warm EQ + `-20 dBFS` active RMS baked in (raw originals preserved in `lab/kit/sfx_vault/raw/`; natural tails preserved for `marker_scribble`, `comic_boing`, `comic_fart` — never cut too fast/hard; re-bake anytime via `python lab/kit/sfx_vault_bake.py`). Use `comic_boing` / `comic_fart` sparingly on genuine comedic punchlines only.
+### Step D — Mix Master Audio (Pre-Baked `scee-pro-v1` 57-WAV Ear-Approved SFX & Meme Vault + Auto `-18.5 LUFS`)
+All 57 WAVs (`28` core editorial foley + `29` ear-approved meme SFX/vocals including `vine_boom`, `bruh`, `yeet`, `fbi_open_up`, `fart_meme`, `spongebob_fail`, `windows_error`, `taco_bell`, etc.) in `lab/kit/sfx_vault/` are ear-approved and normalized to `-20.0 dBFS` active RMS (raw originals preserved in `lab/kit/sfx_vault/raw/`; full natural tails preserved on all meme & comedy clips; re-bake anytime via `python lab/kit/sfx_vault_bake.py`). Use meme & comedy punchlines sparingly on genuine comedic beats only.
 - **Short 9:16 (NO music, `-25 dB` speech-ducked SFX, auto `-18.5 LUFS`):**
   ```powershell
   python lab/kit/wp_master_mix.py projects/<slug> --chapters 1 --vo audio/master_vo.wav --no-music --sfx-rel-db -25 --out audio/master_mix.wav
