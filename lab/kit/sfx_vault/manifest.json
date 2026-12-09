@@ -80,19 +80,6 @@
       },
       "active_rms_dbfs": -20.0
     },
-    "camera_snap": {
-      "file": "camera_snap.wav",
-      "category": "docs_ui",
-      "dur": 0.4,
-      "usage": "Classic DSLR shutter + wind (archival flash)",
-      "eq": {
-        "hpf": 55,
-        "lpf": 1800,
-        "bell_db": -5.5,
-        "bell_hz": 2200
-      },
-      "active_rms_dbfs": -20.0
-    },
     "cash_chime": {
       "file": "cash_chime.wav",
       "category": "finance",
@@ -210,32 +197,6 @@
       },
       "active_rms_dbfs": -20.0
     },
-    "cinema_boom": {
-      "file": "cinema_boom.wav",
-      "category": "impact",
-      "dur": 0.6,
-      "usage": "Deep dark obsidian chapter / stat impact",
-      "eq": {
-        "hpf": 55,
-        "lpf": 1400,
-        "bell_db": -5.5,
-        "bell_hz": 2200
-      },
-      "active_rms_dbfs": -20.0
-    },
-    "clock_ticking": {
-      "file": "clock_ticking.wav",
-      "category": "tension",
-      "dur": 2.751,
-      "usage": "Moody mechanical clock ticks (Impossible Bind)",
-      "eq": {
-        "hpf": 55,
-        "lpf": 1500,
-        "bell_db": -5.5,
-        "bell_hz": 2200
-      },
-      "active_rms_dbfs": -20.0
-    },
     "glass_crack": {
       "file": "glass_crack.wav",
       "category": "impact",
@@ -249,37 +210,11 @@
       },
       "active_rms_dbfs": -20.0
     },
-    "heavy_lever": {
-      "file": "heavy_lever.wav",
-      "category": "mech",
-      "dur": 0.5,
-      "usage": "Heavy stone/vault mechanical shift (Fed rate lever)",
-      "eq": {
-        "hpf": 55,
-        "lpf": 1500,
-        "bell_db": -5.5,
-        "bell_hz": 2200
-      },
-      "active_rms_dbfs": -20.0
-    },
     "pop_clean": {
       "file": "pop_clean.wav",
       "category": "comedy",
       "dur": 0.247,
       "usage": "Bouncy friendly pop (bars / badges / icons)",
-      "eq": {
-        "hpf": 55,
-        "lpf": 1700,
-        "bell_db": -5.5,
-        "bell_hz": 2200
-      },
-      "active_rms_dbfs": -20.0
-    },
-    "bubble_pop": {
-      "file": "bubble_pop.wav",
-      "category": "comedy",
-      "dur": 0.233,
-      "usage": "Crisp playful bubble pop",
       "eq": {
         "hpf": 55,
         "lpf": 1700,
@@ -314,19 +249,6 @@
       },
       "active_rms_dbfs": -20.0
     },
-    "bell_ding": {
-      "file": "bell_ding.wav",
-      "category": "ui",
-      "dur": 0.175,
-      "usage": "Crisp classic emphasis ding",
-      "eq": {
-        "hpf": 55,
-        "lpf": 1800,
-        "bell_db": -5.5,
-        "bell_hz": 2200
-      },
-      "active_rms_dbfs": -20.0
-    },
     "marker_scribble": {
       "file": "marker_scribble.wav",
       "category": "docs_ui",
@@ -345,19 +267,6 @@
       "category": "comedy",
       "dur": 0.826,
       "usage": "Classic cartoon spring boing (full natural bounce; use SPARINGLY on true bounce/rebound punchlines only)",
-      "eq": {
-        "hpf": 55,
-        "lpf": 1700,
-        "bell_db": -5.5,
-        "bell_hz": 2200
-      },
-      "active_rms_dbfs": -20.0
-    },
-    "comic_fart": {
-      "file": "comic_fart.wav",
-      "category": "comedy",
-      "dur": 0.591,
-      "usage": "Dry short comedic cartoon deflation/fart (full natural envelope; use SPARINGLY on deadpan bubble-pop/crash gags only)",
       "eq": {
         "hpf": 55,
         "lpf": 1700,
@@ -449,19 +358,6 @@
       "category": "meme_vocal",
       "dur": 0.653,
       "usage": "Crisp single YEET throw gag",
-      "eq": {
-        "hpf": 55,
-        "lpf": 4800,
-        "bell_db": 0.0,
-        "bell_hz": 2200
-      },
-      "active_rms_dbfs": -20.0
-    },
-    "anime_wow": {
-      "file": "anime_wow.wav",
-      "category": "meme_vocal",
-      "dur": 2.709,
-      "usage": "Sparkly anime 'Woooow!' admiration reaction",
       "eq": {
         "hpf": 55,
         "lpf": 4800,
@@ -747,5 +643,5 @@
   "eq_profile": "scee-pro-v1",
   "raw_dir": "raw",
   "ear_verified_at": "2026-12-10",
-  "ear_verified_count": 57
+  "ear_verified_count": 49
 }

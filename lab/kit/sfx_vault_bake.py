@@ -56,14 +56,12 @@ NATURAL_TAIL_CATEGORIES = {"meme_fx", "meme_vocal"}
 
 EXEMPT_LONG_BEDS = {
     "tension_riser",
-    "clock_ticking",
     "crickets",
     "money_counter",
     "keyboard",
     # Natural-tail whiteboard & comedy SFX (never chopped to 0.35s/0.40s!)
     "marker_scribble",
     "comic_boing",
-    "comic_fart",
 }
 
 TARGET_ACTIVE_RMS_DBFS = -20.0

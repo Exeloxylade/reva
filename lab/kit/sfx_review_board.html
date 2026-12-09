@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>REVA SFX Speed Review Board (57 Ear-Approved Sounds)</title>
+<title>REVA SFX Similarity & Final Review Board (49 Final Ear-Approved Sounds)</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: #f8fafc; color: #0f172a; padding: 20px; max-width: 1120px; margin: 0 auto;
+    background: #f8fafc; color: #0f172a; padding: 20px; max-width: 1180px; margin: 0 auto;
   }
   header {
     position: sticky; top: 0; z-index: 10; background: #ffffff;
@@ -15,513 +15,696 @@
     margin-bottom: 18px; box-shadow: 0 6px 20px rgba(15,23,42,0.08);
   }
   .top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-  h1 { font-size: 20px; font-weight: 800; }
-  .stats { display: flex; gap: 10px; font-size: 13px; font-weight: 700; }
+  h1 { font-size: 19px; font-weight: 800; }
+  .stats { display: flex; gap: 8px; font-size: 13px; font-weight: 700; flex-wrap: wrap; }
   .pill { padding: 4px 10px; border-radius: 999px; border: 1.5px solid #cbd5e1; background: #f1f5f9; }
   .pill.good { background: #dcfce7; border-color: #16a34a; color: #166534; }
   .pill.bad { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+  .pill.sim { background: #ffedd5; border-color: #ea580c; color: #9a3412; }
   .pill.todo { background: #fef9c3; border-color: #ca8a04; color: #854d0e; }
-  .controls {
-    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center;
-  }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
   button {
     cursor: pointer; border: 2px solid #0f172a; border-radius: 9px;
-    padding: 7px 13px; font-weight: 700; font-size: 13px; background: #fff; color: #0f172a;
-    transition: transform 0.08s, background 0.1s;
+    padding: 6px 12px; font-weight: 700; font-size: 12.5px; background: #fff; color: #0f172a;
   }
-  button:hover { transform: translateY(-1px); background: #f1f5f9; }
+  button:hover { background: #f1f5f9; }
   button.primary { background: #0f172a; color: #fff; }
-  button.primary:hover { background: #1e293b; }
   button.good-btn { background: #22c55e; color: #fff; border-color: #15803d; }
   button.bad-btn { background: #ef4444; color: #fff; border-color: #b91c1c; }
+  button.compare-btn { background: #ea580c; color: #fff; border-color: #9a3412; padding: 5px 11px; font-size: 12px; }
   button.active-filter { background: #2563eb; color: #fff; border-color: #1d4ed8; }
-  .keys {
-    margin-top: 10px; font-size: 12.5px; color: #475569;
-    display: flex; flex-wrap: wrap; gap: 14px;
+  .keys { margin-top: 10px; font-size: 12.5px; color: #475569; display: flex; flex-wrap: wrap; gap: 14px; }
+  kbd { background: #e2e8f0; border: 1px solid #94a3b8; border-radius: 5px; padding: 1px 6px; font-family: monospace; font-weight: 700; color: #0f172a; }
+  .group-box {
+    margin-bottom: 18px; border-radius: 14px; padding: 14px;
+    border: 2px solid #cbd5e1; background: #ffffff;
   }
-  kbd {
-    background: #e2e8f0; border: 1px solid #94a3b8; border-radius: 5px;
-    padding: 1px 6px; font-family: monospace; font-weight: 700; color: #0f172a;
+  .group-box.sim-box {
+    border-color: #f97316; background: #fff7ed;
   }
-  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
-  .card {
-    background: #fff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 12px 14px;
-    display: flex; flex-direction: column; gap: 8px; transition: border-color 0.12s, box-shadow 0.12s;
+  .group-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 12px;
   }
+  .group-title { font-size: 15px; font-weight: 800; color: #0f172a; }
+  .sim-box .group-title { color: #9a3412; }
+  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 10px; }
+  .card { background: #fff; border: 2px solid #cbd5e1; border-radius: 11px; padding: 11px 13px; display: flex; flex-direction: column; gap: 7px; }
   .card.selected { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.22); }
   .card.v-good { border-color: #16a34a; background: #f0fdf4; }
   .card.v-bad { border-color: #dc2626; background: #fef2f2; }
   .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .name { font-weight: 800; font-size: 15px; font-family: ui-monospace, monospace; }
-  .meta { font-size: 12px; color: #475569; }
-  .usage { font-size: 12.5px; color: #334155; line-height: 1.35; min-height: 32px; }
-  .actions { display: flex; gap: 6px; align-items: center; }
+  .name { font-weight: 800; font-size: 14.5px; font-family: ui-monospace, monospace; }
+  .sim-tag { background: #fed7aa; color: #9a3412; font-size: 10.5px; font-weight: 800; padding: 2px 6px; border-radius: 5px; margin-left: 5px; }
+  .meta { font-size: 11.5px; color: #475569; white-space: nowrap; }
+  .usage { font-size: 12px; color: #334155; line-height: 1.35; min-height: 28px; }
+  .actions { display: flex; gap: 6px; }
   .actions button { flex: 1; padding: 6px 8px; font-size: 12.5px; }
-  .note-in {
-    width: 100%; border: 1.5px solid #cbd5e1; border-radius: 7px; padding: 5px 8px;
-    font-size: 12px; background: #fff;
-  }
-  .toast {
-    position: fixed; bottom: 22px; right: 22px; background: #0f172a; color: #fff;
-    padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 13px;
-    opacity: 0; pointer-events: none; transition: opacity 0.2s;
-  }
-  .toast.show { opacity: 1; }
-  textarea#exportBox {
-    width: 100%; margin-top: 16px; min-height: 120px; border: 2px solid #0f172a;
-    border-radius: 10px; padding: 10px; font-family: ui-monospace, monospace; font-size: 12.5px;
-  }
+  .note-in { width: 100%; border: 1.5px solid #cbd5e1; border-radius: 7px; padding: 5px 8px; font-size: 12px; background: #fff; }
+  textarea#exportBox { width: 100%; margin-top: 16px; min-height: 120px; border: 2px solid #0f172a; border-radius: 10px; padding: 10px; font-family: ui-monospace, monospace; font-size: 12.5px; }
 </style>
 </head>
 <body>
-
 <header>
   <div class="top-row">
-    <h1>REVA SFX Speed Review Board (<span id="totalCnt">33</span> Sounds)</h1>
+    <h1>REVA SFX Similarity &amp; Final Review (<span id="totalCnt">49</span> Approved Sounds)</h1>
     <div class="stats">
-      <span class="pill good">GOOD: <span id="goodCnt">0</span></span>
-      <span class="pill bad">BAD: <span id="badCnt">0</span></span>
-      <span class="pill todo">LEFT: <span id="todoCnt">0</span></span>
+      <span class="pill sim">DEDUPED VAULT: 49</span>
+      <span class="pill good">KEEP: <span id="goodCnt">0</span></span>
+      <span class="pill bad">CUT / DUP: <span id="badCnt">0</span></span>
+      <span class="pill todo">LEFT: <span id="todoCnt">49</span></span>
     </div>
   </div>
   <div class="controls">
     <button class="primary" id="btnStart">▶ Start Unreviewed</button>
     <button id="btnMode">Source: BAKED (scee-pro-v1)</button>
     <button id="btnAuto">Auto-Next: ON</button>
-    <button class="good-btn" id="btnCopy">📋 Copy Report for Antigravity</button>
     <span style="margin-left:auto; display:flex; gap:6px; flex-wrap:wrap;" id="filters">
-      <button data-f="all" class="active-filter">All</button>
+      <button data-f="all" class="active-filter">All (49)</button>
+      <button data-f="similar">Similar Only (0)</button>
+      <button data-f="unique">All Unique (49)</button>
       <button data-f="todo">Unreviewed</button>
-      <button data-f="good">Good</button>
-      <button data-f="bad">Bad</button>
+      <button data-f="good">Keep</button>
+      <button data-f="bad">Cut</button>
     </span>
   </div>
   <div class="keys">
-    <span><kbd>Space</kbd> / <kbd>R</kbd> Play</span>
-    <span><kbd>G</kbd> Good + Next</span>
-    <span><kbd>B</kbd> Bad + Next</span>
-    <span><kbd>←</kbd> / <kbd>→</kbd> Prev / Next</span>
+    <span><kbd>Space</kbd>/<kbd>R</kbd> Play</span>
+    <span><kbd>G</kbd> Keep + Next</span>
+    <span><kbd>B</kbd> Cut/Duplicate + Next</span>
+    <span><kbd>←</kbd>/<kbd>→</kbd> Prev / Next</span>
     <span><kbd>T</kbd> Toggle Baked vs Raw</span>
   </div>
 </header>
 
-<div class="list" id="list"></div>
-
-<textarea id="exportBox" readonly placeholder="Your review summary updates live here — click 'Copy Report for Antigravity' and paste it back in chat!"></textarea>
-<div class="toast" id="toast">Copied! Paste into chat.</div>
+<div id="groupsRoot"></div>
+<textarea id="exportBox" readonly></textarea>
 
 <script>
+const GROUPS = [
+  {
+    "gid": "g_docs_ui",
+    "label": "DOCS & UI FOLEY (7)",
+    "similar": false,
+    "ids": [
+      "mouse_click",
+      "ui_click",
+      "keyboard",
+      "paper_rustle",
+      "paper_swipe",
+      "camera_shutter",
+      "marker_scribble"
+    ]
+  },
+  {
+    "gid": "g_finance",
+    "label": "FINANCE & MONEY (4)",
+    "similar": false,
+    "ids": [
+      "cash_chime",
+      "money_counter",
+      "coin_clink",
+      "apple_pay"
+    ]
+  },
+  {
+    "gid": "g_transition",
+    "label": "TRANSITIONS & WHOOSHES (4)",
+    "similar": false,
+    "ids": [
+      "whoosh_light",
+      "whoosh_deep",
+      "whoosh_sweep",
+      "swish"
+    ]
+  },
+  {
+    "gid": "g_impact",
+    "label": "IMPACTS (1)",
+    "similar": false,
+    "ids": [
+      "glass_crack"
+    ]
+  },
+  {
+    "gid": "g_tension",
+    "label": "TENSION & SUSPENSE (1)",
+    "similar": false,
+    "ids": [
+      "tension_riser"
+    ]
+  },
+  {
+    "gid": "g_comedy",
+    "label": "COMEDY FOLEY (4)",
+    "similar": false,
+    "ids": [
+      "pop_clean",
+      "anvil_drop",
+      "crickets",
+      "comic_boing"
+    ]
+  },
+  {
+    "gid": "g_meme_fx",
+    "label": "MEME FX & STINGS (12)",
+    "similar": false,
+    "ids": [
+      "undertaker_bell",
+      "vine_boom",
+      "among_us_reveal",
+      "spongebob_fail",
+      "windows_error",
+      "windows_startup",
+      "taco_bell",
+      "heavenly_music",
+      "drum_roll",
+      "mario_kart_start",
+      "rubber_duck",
+      "fart_meme"
+    ]
+  },
+  {
+    "gid": "g_meme_vocal",
+    "label": "MEME VOCAL PUNCHLINES (16)",
+    "similar": false,
+    "ids": [
+      "few_moments_later",
+      "disappear_scream",
+      "yeet",
+      "oof",
+      "wowwww",
+      "bruh",
+      "who_are_you",
+      "fbi_open_up",
+      "no_god_please_no",
+      "just_do_it",
+      "hello_there",
+      "thats_pretty_good",
+      "two_hours_later",
+      "why_are_you_running",
+      "mission_failed",
+      "hey_what_happened"
+    ]
+  }
+];
 const SAMPLES = [
   {
     "id": "mouse_click",
     "file": "mouse_click.wav",
     "cat": "docs_ui",
     "dur": 0.164,
-    "usage": "Crisp real mouse click (calendar / UI click)"
+    "usage": "Crisp real mouse click (calendar / UI click)",
+    "gid": "g_docs_ui",
+    "glabel": "DOCS & UI FOLEY",
+    "similar": false
   },
   {
     "id": "ui_click",
     "file": "ui_click.wav",
     "cat": "docs_ui",
     "dur": 0.194,
-    "usage": "Minimal dry UI click (data tick / counter)"
+    "usage": "Minimal dry UI click (data tick / counter)",
+    "gid": "g_docs_ui",
+    "glabel": "DOCS & UI FOLEY",
+    "similar": false
   },
   {
     "id": "keyboard",
     "file": "keyboard.wav",
     "cat": "docs_ui",
     "dur": 1.454,
-    "usage": "Real mechanical keyboard burst (FRED search / terminal)"
+    "usage": "Real mechanical keyboard burst (FRED search / terminal)",
+    "gid": "g_docs_ui",
+    "glabel": "DOCS & UI FOLEY",
+    "similar": false
   },
   {
     "id": "paper_rustle",
     "file": "paper_rustle.wav",
     "cat": "docs_ui",
     "dur": 0.4,
-    "usage": "Real tactile paper drop / handling on cutting mat"
+    "usage": "Real tactile paper drop / handling on cutting mat",
+    "gid": "g_docs_ui",
+    "glabel": "DOCS & UI FOLEY",
+    "similar": false
   },
   {
     "id": "paper_swipe",
     "file": "paper_swipe.wav",
     "cat": "docs_ui",
     "dur": 0.4,
-    "usage": "Crisp page flip / paper tear swipe"
+    "usage": "Crisp page flip / paper tear swipe",
+    "gid": "g_docs_ui",
+    "glabel": "DOCS & UI FOLEY",
+    "similar": false
   },
   {
     "id": "camera_shutter",
     "file": "camera_shutter.wav",
     "cat": "docs_ui",
     "dur": 0.123,
-    "usage": "Clean SLR camera shutter snap (photo / evidence)"
-  },
-  {
-    "id": "camera_snap",
-    "file": "camera_snap.wav",
-    "cat": "docs_ui",
-    "dur": 0.4,
-    "usage": "Classic DSLR shutter + wind (archival flash)"
-  },
-  {
-    "id": "cash_chime",
-    "file": "cash_chime.wav",
-    "cat": "finance",
-    "dur": 0.339,
-    "usage": "Crisp short cash register cha-ching"
-  },
-  {
-    "id": "money_counter",
-    "file": "money_counter.wav",
-    "cat": "finance",
-    "dur": 1.774,
-    "usage": "Real high-speed bill-counting machine ($1.33T / +$1B)"
-  },
-  {
-    "id": "coin_clink",
-    "file": "coin_clink.wav",
-    "cat": "finance",
-    "dur": 0.45,
-    "usage": "Bright metallic coin clink"
-  },
-  {
-    "id": "apple_pay",
-    "file": "apple_pay.wav",
-    "cat": "finance",
-    "dur": 0.45,
-    "usage": "Clean modern digital payment double-ping"
-  },
-  {
-    "id": "whoosh_light",
-    "file": "whoosh_light.wav",
-    "cat": "transition",
-    "dur": 0.45,
-    "usage": "Tight airy whip-pan / card flick"
-  },
-  {
-    "id": "whoosh_deep",
-    "file": "whoosh_deep.wav",
-    "cat": "transition",
-    "dur": 0.45,
-    "usage": "Smooth cinematic crimson slash transition"
-  },
-  {
-    "id": "whoosh_sweep",
-    "file": "whoosh_sweep.wav",
-    "cat": "transition",
-    "dur": 0.45,
-    "usage": "Modern sleek cinema sweep"
-  },
-  {
-    "id": "swish",
-    "file": "swish.wav",
-    "cat": "transition",
-    "dur": 0.302,
-    "usage": "Fast nimble arrow / highlight swish"
-  },
-  {
-    "id": "tension_riser",
-    "file": "tension_riser.wav",
-    "cat": "tension",
-    "dur": 0.915,
-    "usage": "Dark ColdFusion build riser (5.1% Trap buildup)"
-  },
-  {
-    "id": "cinema_boom",
-    "file": "cinema_boom.wav",
-    "cat": "impact",
-    "dur": 0.6,
-    "usage": "Deep dark obsidian chapter / stat impact"
-  },
-  {
-    "id": "clock_ticking",
-    "file": "clock_ticking.wav",
-    "cat": "tension",
-    "dur": 2.751,
-    "usage": "Moody mechanical clock ticks (Impossible Bind)"
-  },
-  {
-    "id": "glass_crack",
-    "file": "glass_crack.wav",
-    "cat": "impact",
-    "dur": 0.6,
-    "usage": "Sharp glass/ceiling break (5.1% ceiling / tear)"
-  },
-  {
-    "id": "heavy_lever",
-    "file": "heavy_lever.wav",
-    "cat": "mech",
-    "dur": 0.5,
-    "usage": "Heavy stone/vault mechanical shift (Fed rate lever)"
-  },
-  {
-    "id": "pop_clean",
-    "file": "pop_clean.wav",
-    "cat": "comedy",
-    "dur": 0.247,
-    "usage": "Bouncy friendly pop (bars / badges / icons)"
-  },
-  {
-    "id": "bubble_pop",
-    "file": "bubble_pop.wav",
-    "cat": "comedy",
-    "dur": 0.233,
-    "usage": "Crisp playful bubble pop"
-  },
-  {
-    "id": "anvil_drop",
-    "file": "anvil_drop.wav",
-    "cat": "comedy",
-    "dur": 0.35,
-    "usage": "Heavy comic metal slam (mortgage bill onto Dave)"
-  },
-  {
-    "id": "crickets",
-    "file": "crickets.wav",
-    "cat": "comedy",
-    "dur": 2.45,
-    "usage": "Dry comedic crickets (Dave's empty wallet + moth)"
-  },
-  {
-    "id": "bell_ding",
-    "file": "bell_ding.wav",
-    "cat": "ui",
-    "dur": 0.175,
-    "usage": "Crisp classic emphasis ding"
+    "usage": "Clean SLR camera shutter snap (photo / evidence)",
+    "gid": "g_docs_ui",
+    "glabel": "DOCS & UI FOLEY",
+    "similar": false
   },
   {
     "id": "marker_scribble",
     "file": "marker_scribble.wav",
     "cat": "docs_ui",
     "dur": 0.778,
-    "usage": "Natural whiteboard marker scribble stroke (handwritten charts/labels; full natural tail)"
+    "usage": "Natural whiteboard marker scribble stroke (handwritten charts/labels; full natural tail)",
+    "gid": "g_docs_ui",
+    "glabel": "DOCS & UI FOLEY",
+    "similar": false
+  },
+  {
+    "id": "cash_chime",
+    "file": "cash_chime.wav",
+    "cat": "finance",
+    "dur": 0.339,
+    "usage": "Crisp short cash register cha-ching",
+    "gid": "g_finance",
+    "glabel": "FINANCE & MONEY",
+    "similar": false
+  },
+  {
+    "id": "money_counter",
+    "file": "money_counter.wav",
+    "cat": "finance",
+    "dur": 1.774,
+    "usage": "Real high-speed bill-counting machine ($1.33T / +$1B)",
+    "gid": "g_finance",
+    "glabel": "FINANCE & MONEY",
+    "similar": false
+  },
+  {
+    "id": "coin_clink",
+    "file": "coin_clink.wav",
+    "cat": "finance",
+    "dur": 0.45,
+    "usage": "Bright metallic coin clink",
+    "gid": "g_finance",
+    "glabel": "FINANCE & MONEY",
+    "similar": false
+  },
+  {
+    "id": "apple_pay",
+    "file": "apple_pay.wav",
+    "cat": "finance",
+    "dur": 0.45,
+    "usage": "Clean modern digital payment double-ping",
+    "gid": "g_finance",
+    "glabel": "FINANCE & MONEY",
+    "similar": false
+  },
+  {
+    "id": "whoosh_light",
+    "file": "whoosh_light.wav",
+    "cat": "transition",
+    "dur": 0.45,
+    "usage": "Tight airy whip-pan / card flick",
+    "gid": "g_transition",
+    "glabel": "TRANSITIONS & WHOOSHES",
+    "similar": false
+  },
+  {
+    "id": "whoosh_deep",
+    "file": "whoosh_deep.wav",
+    "cat": "transition",
+    "dur": 0.45,
+    "usage": "Smooth cinematic crimson slash transition",
+    "gid": "g_transition",
+    "glabel": "TRANSITIONS & WHOOSHES",
+    "similar": false
+  },
+  {
+    "id": "whoosh_sweep",
+    "file": "whoosh_sweep.wav",
+    "cat": "transition",
+    "dur": 0.45,
+    "usage": "Modern sleek cinema sweep",
+    "gid": "g_transition",
+    "glabel": "TRANSITIONS & WHOOSHES",
+    "similar": false
+  },
+  {
+    "id": "swish",
+    "file": "swish.wav",
+    "cat": "transition",
+    "dur": 0.302,
+    "usage": "Fast nimble arrow / highlight swish",
+    "gid": "g_transition",
+    "glabel": "TRANSITIONS & WHOOSHES",
+    "similar": false
+  },
+  {
+    "id": "glass_crack",
+    "file": "glass_crack.wav",
+    "cat": "impact",
+    "dur": 0.6,
+    "usage": "Sharp glass/ceiling break (5.1% ceiling / tear)",
+    "gid": "g_impact",
+    "glabel": "IMPACTS",
+    "similar": false
+  },
+  {
+    "id": "tension_riser",
+    "file": "tension_riser.wav",
+    "cat": "tension",
+    "dur": 0.915,
+    "usage": "Dark ColdFusion build riser (5.1% Trap buildup)",
+    "gid": "g_tension",
+    "glabel": "TENSION & SUSPENSE",
+    "similar": false
+  },
+  {
+    "id": "pop_clean",
+    "file": "pop_clean.wav",
+    "cat": "comedy",
+    "dur": 0.247,
+    "usage": "Bouncy friendly pop (bars / badges / icons)",
+    "gid": "g_comedy",
+    "glabel": "COMEDY FOLEY",
+    "similar": false
+  },
+  {
+    "id": "anvil_drop",
+    "file": "anvil_drop.wav",
+    "cat": "comedy",
+    "dur": 0.35,
+    "usage": "Heavy comic metal slam (mortgage bill onto Dave)",
+    "gid": "g_comedy",
+    "glabel": "COMEDY FOLEY",
+    "similar": false
+  },
+  {
+    "id": "crickets",
+    "file": "crickets.wav",
+    "cat": "comedy",
+    "dur": 2.45,
+    "usage": "Dry comedic crickets (Dave's empty wallet + moth)",
+    "gid": "g_comedy",
+    "glabel": "COMEDY FOLEY",
+    "similar": false
   },
   {
     "id": "comic_boing",
     "file": "comic_boing.wav",
     "cat": "comedy",
     "dur": 0.826,
-    "usage": "Classic cartoon spring boing (full natural bounce; use SPARINGLY on true bounce/rebound punchlines only)"
-  },
-  {
-    "id": "comic_fart",
-    "file": "comic_fart.wav",
-    "cat": "comedy",
-    "dur": 0.591,
-    "usage": "Dry short comedic cartoon deflation/fart (full natural envelope; use SPARINGLY on deadpan bubble-pop/crash gags only)"
+    "usage": "Classic cartoon spring boing (full natural bounce; use SPARINGLY on true bounce/rebound punchlines only)",
+    "gid": "g_comedy",
+    "glabel": "COMEDY FOLEY",
+    "similar": false
   },
   {
     "id": "undertaker_bell",
     "file": "undertaker_bell.wav",
     "cat": "meme_fx",
     "dur": 2.971,
-    "usage": "Ominous deep Undertaker gong bell"
+    "usage": "Ominous deep Undertaker gong bell",
+    "gid": "g_meme_fx",
+    "glabel": "MEME FX & STINGS",
+    "similar": false
   },
   {
     "id": "vine_boom",
     "file": "vine_boom.wav",
     "cat": "meme_fx",
     "dur": 1.28,
-    "usage": "Classic deadpan Vine Boom bass hit"
+    "usage": "Classic deadpan Vine Boom bass hit",
+    "gid": "g_meme_fx",
+    "glabel": "MEME FX & STINGS",
+    "similar": false
   },
   {
     "id": "among_us_reveal",
     "file": "among_us_reveal.wav",
     "cat": "meme_fx",
     "dur": 2.88,
-    "usage": "Suspicious imposter reveal bass sting"
-  },
-  {
-    "id": "few_moments_later",
-    "file": "few_moments_later.wav",
-    "cat": "meme_vocal",
-    "dur": 1.88,
-    "usage": "Classic French narrator time-skip gag"
-  },
-  {
-    "id": "disappear_scream",
-    "file": "disappear_scream.wav",
-    "cat": "meme_vocal",
-    "dur": 2.293,
-    "usage": "Fading echo scream as something vanishes"
+    "usage": "Suspicious imposter reveal bass sting",
+    "gid": "g_meme_fx",
+    "glabel": "MEME FX & STINGS",
+    "similar": false
   },
   {
     "id": "spongebob_fail",
     "file": "spongebob_fail.wav",
     "cat": "meme_fx",
     "dur": 3.397,
-    "usage": "Classic sad wah-wah-waaah trombone fail"
-  },
-  {
-    "id": "yeet",
-    "file": "yeet.wav",
-    "cat": "meme_vocal",
-    "dur": 0.653,
-    "usage": "Crisp single YEET throw gag"
-  },
-  {
-    "id": "anime_wow",
-    "file": "anime_wow.wav",
-    "cat": "meme_vocal",
-    "dur": 2.709,
-    "usage": "Sparkly anime 'Woooow!' admiration reaction"
-  },
-  {
-    "id": "oof",
-    "file": "oof.wav",
-    "cat": "meme_vocal",
-    "dur": 0.341,
-    "usage": "Classic instant OOF hit"
+    "usage": "Classic sad wah-wah-waaah trombone fail",
+    "gid": "g_meme_fx",
+    "glabel": "MEME FX & STINGS",
+    "similar": false
   },
   {
     "id": "windows_error",
     "file": "windows_error.wav",
     "cat": "meme_fx",
     "dur": 0.68,
-    "usage": "Classic Windows XP error ding (brain freeze / bug)"
+    "usage": "Classic Windows XP error ding (brain freeze / bug)",
+    "gid": "g_meme_fx",
+    "glabel": "MEME FX & STINGS",
+    "similar": false
   },
   {
     "id": "windows_startup",
     "file": "windows_startup.wav",
     "cat": "meme_fx",
     "dur": 3.152,
-    "usage": "Classic Windows startup chime (reboot/waking up)"
-  },
-  {
-    "id": "wowwww",
-    "file": "wowwww.wav",
-    "cat": "meme_vocal",
-    "dur": 2.285,
-    "usage": "Surprised 'Woooow' meme reaction"
-  },
-  {
-    "id": "bruh",
-    "file": "bruh.wav",
-    "cat": "meme_vocal",
-    "dur": 0.482,
-    "usage": "Deadpan 'Bruh' (top-tier economic comedy sting)"
-  },
-  {
-    "id": "who_are_you",
-    "file": "who_are_you.wav",
-    "cat": "meme_vocal",
-    "dur": 3.524,
-    "usage": "Kazoo Kid 'Wait a minute, who are you?'"
-  },
-  {
-    "id": "fbi_open_up",
-    "file": "fbi_open_up.wav",
-    "cat": "meme_vocal",
-    "dur": 1.822,
-    "usage": "'FBI OPEN UP!' door-kick gag (SEC raid jokes!)"
+    "usage": "Classic Windows startup chime (reboot/waking up)",
+    "gid": "g_meme_fx",
+    "glabel": "MEME FX & STINGS",
+    "similar": false
   },
   {
     "id": "taco_bell",
     "file": "taco_bell.wav",
     "cat": "meme_fx",
     "dur": 1.322,
-    "usage": "Iconic Taco Bell bong bell hit"
-  },
-  {
-    "id": "no_god_please_no",
-    "file": "no_god_please_no.wav",
-    "cat": "meme_vocal",
-    "dur": 6.346,
-    "usage": "Michael Scott 'NO GOD PLEASE NO!'"
+    "usage": "Iconic Taco Bell bong bell hit",
+    "gid": "g_meme_fx",
+    "glabel": "MEME FX & STINGS",
+    "similar": false
   },
   {
     "id": "heavenly_music",
     "file": "heavenly_music.wav",
     "cat": "meme_fx",
     "dur": 7.24,
-    "usage": "Angelic choir 'Ahhhh' reveal (trimmed cleanly to 7.2s)"
-  },
-  {
-    "id": "just_do_it",
-    "file": "just_do_it.wav",
-    "cat": "meme_vocal",
-    "dur": 3.342,
-    "usage": "Shia LaBeouf 'DO IT! Just do it!'"
-  },
-  {
-    "id": "hello_there",
-    "file": "hello_there.wav",
-    "cat": "meme_vocal",
-    "dur": 0.58,
-    "usage": "Obi-Wan 'Hello there'"
-  },
-  {
-    "id": "thats_pretty_good",
-    "file": "thats_pretty_good.wav",
-    "cat": "meme_vocal",
-    "dur": 2.705,
-    "usage": "'Hey, that's pretty good!' approval gag"
-  },
-  {
-    "id": "two_hours_later",
-    "file": "two_hours_later.wav",
-    "cat": "meme_vocal",
-    "dur": 1.791,
-    "usage": "SpongeBob French narrator '2 hours later...'"
-  },
-  {
-    "id": "why_are_you_running",
-    "file": "why_are_you_running.wav",
-    "cat": "meme_vocal",
-    "dur": 2.768,
-    "usage": "'Why are you running?' panic selloff gag"
+    "usage": "Angelic choir 'Ahhhh' reveal (trimmed cleanly to 7.2s)",
+    "gid": "g_meme_fx",
+    "glabel": "MEME FX & STINGS",
+    "similar": false
   },
   {
     "id": "drum_roll",
     "file": "drum_roll.wav",
     "cat": "meme_fx",
     "dur": 4.441,
-    "usage": "Classic suspense snare drum roll"
+    "usage": "Classic suspense snare drum roll",
+    "gid": "g_meme_fx",
+    "glabel": "MEME FX & STINGS",
+    "similar": false
   },
   {
     "id": "mario_kart_start",
     "file": "mario_kart_start.wav",
     "cat": "meme_fx",
     "dur": 5.495,
-    "usage": "3-2-1-GO countdown beeps"
-  },
-  {
-    "id": "mission_failed",
-    "file": "mission_failed.wav",
-    "cat": "meme_vocal",
-    "dur": 2.823,
-    "usage": "'Mission failed, we'll get em next time'"
-  },
-  {
-    "id": "hey_what_happened",
-    "file": "hey_what_happened.wav",
-    "cat": "meme_vocal",
-    "dur": 1.342,
-    "usage": "Confused 'Hey, what happened?'"
+    "usage": "3-2-1-GO countdown beeps",
+    "gid": "g_meme_fx",
+    "glabel": "MEME FX & STINGS",
+    "similar": false
   },
   {
     "id": "rubber_duck",
     "file": "rubber_duck.wav",
     "cat": "meme_fx",
     "dur": 0.433,
-    "usage": "Short cute rubber duck squeak"
+    "usage": "Short cute rubber duck squeak",
+    "gid": "g_meme_fx",
+    "glabel": "MEME FX & STINGS",
+    "similar": false
   },
   {
     "id": "fart_meme",
     "file": "fart_meme.wav",
     "cat": "meme_fx",
     "dur": 0.361,
-    "usage": "Snappy classic viral meme fart (Top 10 Farts #1; sparing comedic gag)"
+    "usage": "Snappy classic viral meme fart (Top 10 Farts #1; sparing comedic gag)",
+    "gid": "g_meme_fx",
+    "glabel": "MEME FX & STINGS",
+    "similar": false
+  },
+  {
+    "id": "few_moments_later",
+    "file": "few_moments_later.wav",
+    "cat": "meme_vocal",
+    "dur": 1.88,
+    "usage": "Classic French narrator time-skip gag",
+    "gid": "g_meme_vocal",
+    "glabel": "MEME VOCAL PUNCHLINES",
+    "similar": false
+  },
+  {
+    "id": "disappear_scream",
+    "file": "disappear_scream.wav",
+    "cat": "meme_vocal",
+    "dur": 2.293,
+    "usage": "Fading echo scream as something vanishes",
+    "gid": "g_meme_vocal",
+    "glabel": "MEME VOCAL PUNCHLINES",
+    "similar": false
+  },
+  {
+    "id": "yeet",
+    "file": "yeet.wav",
+    "cat": "meme_vocal",
+    "dur": 0.653,
+    "usage": "Crisp single YEET throw gag",
+    "gid": "g_meme_vocal",
+    "glabel": "MEME VOCAL PUNCHLINES",
+    "similar": false
+  },
+  {
+    "id": "oof",
+    "file": "oof.wav",
+    "cat": "meme_vocal",
+    "dur": 0.341,
+    "usage": "Classic instant OOF hit",
+    "gid": "g_meme_vocal",
+    "glabel": "MEME VOCAL PUNCHLINES",
+    "similar": false
+  },
+  {
+    "id": "wowwww",
+    "file": "wowwww.wav",
+    "cat": "meme_vocal",
+    "dur": 2.285,
+    "usage": "Surprised 'Woooow' meme reaction",
+    "gid": "g_meme_vocal",
+    "glabel": "MEME VOCAL PUNCHLINES",
+    "similar": false
+  },
+  {
+    "id": "bruh",
+    "file": "bruh.wav",
+    "cat": "meme_vocal",
+    "dur": 0.482,
+    "usage": "Deadpan 'Bruh' (top-tier economic comedy sting)",
+    "gid": "g_meme_vocal",
+    "glabel": "MEME VOCAL PUNCHLINES",
+    "similar": false
+  },
+  {
+    "id": "who_are_you",
+    "file": "who_are_you.wav",
+    "cat": "meme_vocal",
+    "dur": 3.524,
+    "usage": "Kazoo Kid 'Wait a minute, who are you?'",
+    "gid": "g_meme_vocal",
+    "glabel": "MEME VOCAL PUNCHLINES",
+    "similar": false
+  },
+  {
+    "id": "fbi_open_up",
+    "file": "fbi_open_up.wav",
+    "cat": "meme_vocal",
+    "dur": 1.822,
+    "usage": "'FBI OPEN UP!' door-kick gag (SEC raid jokes!)",
+    "gid": "g_meme_vocal",
+    "glabel": "MEME VOCAL PUNCHLINES",
+    "similar": false
+  },
+  {
+    "id": "no_god_please_no",
+    "file": "no_god_please_no.wav",
+    "cat": "meme_vocal",
+    "dur": 6.346,
+    "usage": "Michael Scott 'NO GOD PLEASE NO!'",
+    "gid": "g_meme_vocal",
+    "glabel": "MEME VOCAL PUNCHLINES",
+    "similar": false
+  },
+  {
+    "id": "just_do_it",
+    "file": "just_do_it.wav",
+    "cat": "meme_vocal",
+    "dur": 3.342,
+    "usage": "Shia LaBeouf 'DO IT! Just do it!'",
+    "gid": "g_meme_vocal",
+    "glabel": "MEME VOCAL PUNCHLINES",
+    "similar": false
+  },
+  {
+    "id": "hello_there",
+    "file": "hello_there.wav",
+    "cat": "meme_vocal",
+    "dur": 0.58,
+    "usage": "Obi-Wan 'Hello there'",
+    "gid": "g_meme_vocal",
+    "glabel": "MEME VOCAL PUNCHLINES",
+    "similar": false
+  },
+  {
+    "id": "thats_pretty_good",
+    "file": "thats_pretty_good.wav",
+    "cat": "meme_vocal",
+    "dur": 2.705,
+    "usage": "'Hey, that's pretty good!' approval gag",
+    "gid": "g_meme_vocal",
+    "glabel": "MEME VOCAL PUNCHLINES",
+    "similar": false
+  },
+  {
+    "id": "two_hours_later",
+    "file": "two_hours_later.wav",
+    "cat": "meme_vocal",
+    "dur": 1.791,
+    "usage": "SpongeBob French narrator '2 hours later...'",
+    "gid": "g_meme_vocal",
+    "glabel": "MEME VOCAL PUNCHLINES",
+    "similar": false
+  },
+  {
+    "id": "why_are_you_running",
+    "file": "why_are_you_running.wav",
+    "cat": "meme_vocal",
+    "dur": 2.768,
+    "usage": "'Why are you running?' panic selloff gag",
+    "gid": "g_meme_vocal",
+    "glabel": "MEME VOCAL PUNCHLINES",
+    "similar": false
+  },
+  {
+    "id": "mission_failed",
+    "file": "mission_failed.wav",
+    "cat": "meme_vocal",
+    "dur": 2.823,
+    "usage": "'Mission failed, we'll get em next time'",
+    "gid": "g_meme_vocal",
+    "glabel": "MEME VOCAL PUNCHLINES",
+    "similar": false
+  },
+  {
+    "id": "hey_what_happened",
+    "file": "hey_what_happened.wav",
+    "cat": "meme_vocal",
+    "dur": 1.342,
+    "usage": "Confused 'Hey, what happened?'",
+    "gid": "g_meme_vocal",
+    "glabel": "MEME VOCAL PUNCHLINES",
+    "similar": false
   }
 ];
-const STORE_KEY = "reva_sfx_review_v3";
-const DEFAULT_VERDICTS = {};
-
-let state = { verdicts: { ...DEFAULT_VERDICTS }, notes: {} };
+const STORE_KEY = "reva_sfx_final_49_v1";
+let state = { verdicts: {}, notes: {} };
 try {
   const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
-  if (saved && saved.verdicts) {
-    state.verdicts = { ...DEFAULT_VERDICTS, ...saved.verdicts };
-    state.notes = saved.notes || {};
-  }
+  if (saved && saved.verdicts) { state.verdicts = saved.verdicts; state.notes = saved.notes || {}; }
 } catch (_) {}
 
 let useRaw = false;
@@ -529,14 +712,14 @@ let autoNext = true;
 let filterMode = "all";
 let selectedId = SAMPLES[0].id;
 let activeAudio = null;
+let compareToken = 0;
 
-function saveState() {
-  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (_) {}
-}
-
+function saveState() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (_) {} }
 function visibleSamples() {
   return SAMPLES.filter(s => {
     const v = state.verdicts[s.id] || "";
+    if (filterMode === "similar") return s.similar;
+    if (filterMode === "unique") return !s.similar;
     if (filterMode === "todo") return !v;
     if (filterMode === "good") return v === "good";
     if (filterMode === "bad") return v === "bad";
@@ -544,38 +727,56 @@ function visibleSamples() {
   });
 }
 
-function playSample(id) {
+function playSample(id, onEnded = null) {
   const s = SAMPLES.find(x => x.id === id);
   if (!s) return;
   selectedId = id;
-  if (activeAudio) { activeAudio.pause(); activeAudio.currentTime = 0; }
+  if (activeAudio) { activeAudio.onended = null; activeAudio.pause(); activeAudio.currentTime = 0; }
   const src = (useRaw ? "sfx_vault/raw/" : "sfx_vault/") + s.file;
   activeAudio = new Audio(src);
-  activeAudio.play().catch(err => console.error("Play failed:", src, err));
+  if (onEnded) activeAudio.onended = onEnded;
+  activeAudio.play().catch(err => console.error(err));
   render();
   const card = document.querySelector(`[data-id="${id}"]`);
   if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
+function compareGroup(gid) {
+  const g = GROUPS.find(x => x.gid === gid);
+  if (!g || !g.ids.length) return;
+  const tok = ++compareToken;
+  let i = 0;
+  function next() {
+    if (tok !== compareToken || i >= g.ids.length) return;
+    const sid = g.ids[i++];
+    playSample(sid, () => {
+      if (tok !== compareToken) return;
+      setTimeout(next, 350);
+    });
+  }
+  next();
+}
+
 function mark(id, verdict) {
+  compareToken++;
   if (state.verdicts[id] === verdict) delete state.verdicts[id];
   else state.verdicts[id] = verdict;
   saveState();
   render();
   if (autoNext && state.verdicts[id]) {
     const vis = visibleSamples();
-    let idx = vis.findIndex(x => x.id === id);
-    let next = vis[idx + 1] || SAMPLES.find(x => !state.verdicts[x.id]);
+    const idx = vis.findIndex(x => x.id === id);
+    const next = vis[idx + 1] || SAMPLES.find(x => !state.verdicts[x.id]);
     if (next) setTimeout(() => playSample(next.id), 120);
   }
 }
 
 function step(delta) {
+  compareToken++;
   const vis = visibleSamples();
   if (!vis.length) return;
   let idx = vis.findIndex(x => x.id === selectedId);
-  if (idx < 0) idx = 0;
-  else idx = (idx + delta + vis.length) % vis.length;
+  idx = idx < 0 ? 0 : (idx + delta + vis.length) % vis.length;
   playSample(vis[idx].id);
 }
 
@@ -584,74 +785,67 @@ function buildReport() {
   const bad = SAMPLES.filter(s => state.verdicts[s.id] === "bad").map(s => s.id);
   const todo = SAMPLES.filter(s => !state.verdicts[s.id]).map(s => s.id);
   const notes = Object.entries(state.notes).filter(([_, v]) => v && v.trim()).map(([k, v]) => `  - ${k}: ${v.trim()}`);
-  let out = `SFX REVIEW (${good.length} GOOD / ${bad.length} BAD / ${todo.length} UNREVIEWED)\n`;
-  out += `GOOD: ${good.join(", ") || "(none)"}\n`;
-  out += `BAD: ${bad.join(", ") || "(none)"}\n`;
+  let out = `SFX SIMILARITY REVIEW (${good.length} KEEP / ${bad.length} CUT / ${todo.length} UNREVIEWED)\n`;
+  out += `KEEP: ${good.join(", ") || "(none)"}\n`;
+  out += `CUT: ${bad.join(", ") || "(none)"}\n`;
   if (todo.length) out += `UNREVIEWED: ${todo.join(", ")}\n`;
   if (notes.length) out += `NOTES:\n${notes.join("\n")}\n`;
   return out;
 }
 
 function render() {
-  const goodCnt = SAMPLES.filter(s => state.verdicts[s.id] === "good").length;
-  const badCnt = SAMPLES.filter(s => state.verdicts[s.id] === "bad").length;
+  const gCnt = SAMPLES.filter(s => state.verdicts[s.id] === "good").length;
+  const bCnt = SAMPLES.filter(s => state.verdicts[s.id] === "bad").length;
   document.getElementById("totalCnt").textContent = SAMPLES.length;
-  document.getElementById("goodCnt").textContent = goodCnt;
-  document.getElementById("badCnt").textContent = badCnt;
-  document.getElementById("todoCnt").textContent = SAMPLES.length - goodCnt - badCnt;
+  document.getElementById("goodCnt").textContent = gCnt;
+  document.getElementById("badCnt").textContent = bCnt;
+  document.getElementById("todoCnt").textContent = SAMPLES.length - gCnt - bCnt;
 
-  const list = document.getElementById("list");
-  const vis = visibleSamples();
-  list.innerHTML = vis.map((s, i) => {
-    const v = state.verdicts[s.id] || "";
-    const note = (state.notes[s.id] || "").replace(/"/g, "&quot;");
-    const cls = ["card", s.id === selectedId ? "selected" : "", v ? "v-" + v : ""].join(" ");
-    return `<div class="${cls}" data-id="${s.id}">
-      <div class="card-head">
-        <span class="name">#${SAMPLES.indexOf(s) + 1} ${s.id}</span>
-        <span class="meta">${s.cat} · ${s.dur}s</span>
+  const visSet = new Set(visibleSamples().map(s => s.id));
+  const root = document.getElementById("groupsRoot");
+  root.innerHTML = GROUPS.map(grp => {
+    const items = grp.ids.filter(id => visSet.has(id)).map(id => SAMPLES.find(s => s.id === id));
+    if (!items.length) return "";
+    const cmpBtn = grp.similar ? `<button class="compare-btn" onclick="compareGroup('${grp.gid}')">▶ Compare All ${items.length} Back-to-Back</button>` : "";
+    const cards = items.map(s => {
+      const v = state.verdicts[s.id] || "";
+      const note = (state.notes[s.id] || "").replace(/"/g, "&quot;");
+      const cls = ["card", s.id === selectedId ? "selected" : "", v ? "v-" + v : ""].join(" ");
+      const tag = s.similar ? `<span class="sim-tag">SIMILAR</span>` : "";
+      return `<div class="${cls}" data-id="${s.id}">
+        <div class="card-head">
+          <span class="name">${s.id}${tag}</span>
+          <span class="meta">${s.cat} · ${s.dur}s</span>
+        </div>
+        <div class="usage">${s.usage}</div>
+        <div class="actions">
+          <button onclick="compareToken++;playSample('${s.id}')">▶ Play</button>
+          <button class="${v === 'good' ? 'good-btn' : ''}" onclick="mark('${s.id}','good')">✓ Keep</button>
+          <button class="${v === 'bad' ? 'bad-btn' : ''}" onclick="mark('${s.id}','bad')">✕ Cut</button>
+        </div>
+        <input class="note-in" placeholder="Optional note (e.g. keep over other, trim, rename)" value="${note}" oninput="setNote('${s.id}', this.value)" />
+      </div>`;
+    }).join("");
+    return `<div class="group-box ${grp.similar ? 'sim-box' : ''}">
+      <div class="group-head">
+        <div class="group-title">${grp.label}</div>
+        ${cmpBtn}
       </div>
-      <div class="usage">${s.usage}</div>
-      <div class="actions">
-        <button onclick="playSample('${s.id}')">▶ Play</button>
-        <button class="${v === 'good' ? 'good-btn' : ''}" onclick="mark('${s.id}','good')">✓ Good</button>
-        <button class="${v === 'bad' ? 'bad-btn' : ''}" onclick="mark('${s.id}','bad')">✕ Bad</button>
-      </div>
-      <input class="note-in" placeholder="Optional note (e.g. cut too hard, too quiet, replace)" value="${note}" oninput="setNote('${s.id}', this.value)" />
+      <div class="list">${cards}</div>
     </div>`;
   }).join("");
 
   document.getElementById("exportBox").value = buildReport();
 }
 
-function setNote(id, val) {
-  state.notes[id] = val;
-  saveState();
-  document.getElementById("exportBox").value = buildReport();
-}
-
-document.getElementById("btnStart").onclick = () => {
-  const first = SAMPLES.find(s => !state.verdicts[s.id]) || SAMPLES[0];
-  playSample(first.id);
-};
+function setNote(id, val) { state.notes[id] = val; saveState(); document.getElementById("exportBox").value = buildReport(); }
+document.getElementById("btnStart").onclick = () => { compareToken++; playSample((visibleSamples().find(s => !state.verdicts[s.id]) || visibleSamples()[0] || SAMPLES[0]).id); };
 document.getElementById("btnMode").onclick = (e) => {
   useRaw = !useRaw;
-  e.target.textContent = useRaw ? "Source: RAW (un-EQ'd)" : "Source: BAKED (scee-pro-v1)";
+  e.target.textContent = useRaw ? "Source: RAW (Original)" : "Source: BAKED (scee-pro-v1)";
   playSample(selectedId);
 };
-document.getElementById("btnAuto").onclick = (e) => {
-  autoNext = !autoNext;
-  e.target.textContent = autoNext ? "Auto-Next: ON" : "Auto-Next: OFF";
-};
-document.getElementById("btnCopy").onclick = () => {
-  const txt = buildReport();
-  navigator.clipboard?.writeText(txt).catch(() => {});
-  const box = document.getElementById("exportBox");
-  box.select(); document.execCommand("copy");
-  const t = document.getElementById("toast");
-  t.classList.add("show");
-  setTimeout(() => t.classList.remove("show"), 1800);
-};
+document.getElementById("btnAuto").onclick = (e) => { autoNext = !autoNext; e.target.textContent = autoNext ? "Auto-Next: ON" : "Auto-Next: OFF"; };
 document.querySelectorAll("#filters button").forEach(btn => {
   btn.onclick = () => {
     filterMode = btn.dataset.f;
@@ -660,18 +854,16 @@ document.querySelectorAll("#filters button").forEach(btn => {
     render();
   };
 });
-
 document.addEventListener("keydown", (e) => {
   if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
   const k = e.key.toLowerCase();
-  if (k === " " || k === "r") { e.preventDefault(); playSample(selectedId); }
+  if (k === " " || k === "r") { e.preventDefault(); compareToken++; playSample(selectedId); }
   else if (k === "g" || k === "1") { e.preventDefault(); mark(selectedId, "good"); }
   else if (k === "b" || k === "2") { e.preventDefault(); mark(selectedId, "bad"); }
   else if (k === "arrowright" || k === "arrowdown" || k === "s") { e.preventDefault(); step(1); }
   else if (k === "arrowleft" || k === "arrowup") { e.preventDefault(); step(-1); }
   else if (k === "t") { e.preventDefault(); document.getElementById("btnMode").click(); }
 });
-
 render();
 </script>
 </body>
