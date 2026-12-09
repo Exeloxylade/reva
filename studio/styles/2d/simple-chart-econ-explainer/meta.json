@@ -73,6 +73,7 @@
     "showcase/kit_v2_showcase_16x9.jpg"
   ],
   "sfx_count": 49,
+  "sfx_procedural_allowed": true,
   "sfx_eq_profile": "scee-pro-v1",
   "kit_dir": "kit",
   "updated_at": "2026-12-10"

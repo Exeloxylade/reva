@@ -22,7 +22,7 @@ This kit sits directly under `studio/styles/2d/simple-chart-econ-explainer/kit/`
 
 | Tool | Role | Key Commands |
 |---|---|---|
-| `lab/kit/sfx_vault_bake.py` | Re-bake `scee-pro-v1` EQ across all 49 ear-approved deduped SFX WAVs (`21` core foley + `28` meme SFX; preserves raw originals in `sfx_vault/raw/` and full natural tails on all meme & comedy clips) | `python lab/kit/sfx_vault_bake.py` |
+| `lab/kit/sfx_vault_bake.py` | Re-bake `scee-pro-v1` EQ across all 49 ear-approved deduped SFX WAVs (`21` core foley + `28` meme SFX; preserves raw originals in `sfx_vault/raw/` and full natural tails on all meme & comedy clips; procedural SFX via `reva_sfx.py` or custom synthesis also allowed whenever needed) | `python lab/kit/sfx_vault_bake.py` |
 | `lab/kit/sfx_review_board.html` | Interactive 1-click / keyboard SFX audition & Good/Bad review board (`G`/`B`/`Space`/`T` Baked vs Raw) | Open in browser (`lab/kit/sfx_review_board.html`) |
 | `lab/kit/wp_whisper.py` | Local Whisper word aligner with optional ground-truth `--script` forced alignment | `python lab/kit/wp_whisper.py <vo.wav> --script <script.txt\|.json> --out <words.json>` |
 | `lab/kit/wp_audio_qc.py` | Gate 1 narration WPM & parity QC with strictly split `--format long` (`150–185 WPM`, sweet spot `158–175`) vs. `--format short` (`150–200 WPM`, sweet spot `165–195`) | **Long:** `python lab/kit/wp_audio_qc.py <vo.wav> --format long --words <words.json> --target-min 12`<br>**Short:** `python lab/kit/wp_audio_qc.py <vo.wav> --format short --words <words.json> --target-sec 56` |
