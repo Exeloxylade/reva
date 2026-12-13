@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Weird Protocol — Ch3: Accounting Magic — Cardboard Boxes, +$450M Asset & Skit #2 (Fun Rebuild v2)</title>
+<link rel="stylesheet" href="shared/fusion_style.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- S1 [0.00 - 24.40]: GIANT CARDBOARD BOX ("DAVE'S VIE BOX — TOTALLY NOT MINE!") -->
+  <div class="scene active" id="s1">
+    <svg class="layer" id="s1-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S2 [24.40 - 52.35]: SHOVING $118B DYNAMITE IN THE BOX + SIGNED BLANK CHECKBOOK OUTSIDE! -->
+  <div class="scene" id="s2">
+    <svg class="layer" id="s2-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S3 [52.35 - 67.20]: ROOMMATE'S LAMBORGHINI ANALOGY + DEALERSHIP KNOCKING ON YOUR DOOR! -->
+  <div class="scene" id="s3">
+    <svg class="layer" id="s3-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S4 [67.20 - 92.50]: FAST NOTE 8 PAGE 17 RECEIPT FLASH (LEVEL 3 CREDIT DERIVATIVES) -->
+  <div class="scene" id="s4">
+    <svg class="layer" id="s4-svg" viewBox="0 0 1920 1080"></svg>
+    <div class="doc-viewport" id="s4-doc" data-role="evidence-doc" style="left:96px;top:198px;width:1040px;height:650px;">
+      <div class="doc-chrome">
+        <span class="doc-dot" style="background:#ef4444;"></span><span class="doc-dot" style="background:#f59e0b;"></span><span class="doc-dot" style="background:#22c55e;"></span>
+        <span class="doc-url">sec.gov · NVIDIA Q3 FY27 FORM 10-Q · NOTE 8 CREDIT DERIVATIVES (PAGE 17)</span>
+      </div>
+      <div class="doc-scroll-box">
+        <div class="doc-inner" id="s4-doc-in" style="transform-origin:45% 60%;">
+          <img src="assets/docs/nvda_10q_note8_derivatives.png">
+          <div class="doc-hl-bar" id="s4-hl0" style="left:14%;top:51.8%;width:42%;height:5.8%;transform:scaleX(0);background:#fef08a;"></div>
+          <div class="doc-hl-bar" id="s4-hl1" style="left:12%;top:61.2%;width:31%;height:6.2%;transform:scaleX(0);background:#86efac;"></div>
+          <div class="doc-hl-bar" id="s4-hl2" style="left:60%;top:61.2%;width:37%;height:6.2%;transform:scaleX(0);background:#fca5a5;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S5 [92.50 - 123.80]: CARTOON GAG — LEVEL 3 EXCEL MAGIC MACHINE (-$118B -> +$450M GOLD BAR!) -->
+  <div class="scene" id="s5">
+    <svg class="layer" id="s5-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S6 [123.80 - 173.00]: PRIMATE NAKED-WHITE COMEDY SKIT #2 — AUDITOR VS CFO EXCEL MAGIC! -->
+  <div class="scene" id="s6" style="background:#ffffff;">
+    <svg class="layer" id="s6-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S7 [173.00 - 188.20]: FAIR PLAY SPLIT — NOT ENRON VS REAL CHIPS -->
+  <div class="scene" id="s7">
+    <svg class="layer" id="s7-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S8 [188.20 - 211.55]: BOOM FEATHER VS CREDIT-SQUEEZE ANVIL SEESAW -->
+  <div class="scene" id="s8">
+    <svg class="layer" id="s8-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S9 [211.55 - 224.80]: TEASE — SCROLL ONE INCH UP ON PAGE 18 (SECOND SAFETY NET!) -->
+  <div class="scene" id="s9">
+    <svg class="layer" id="s9-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <svg class="layer" id="overlay-svg" viewBox="0 0 1920 1080" style="pointer-events:none;z-index:99;"></svg>
+</div>
+
+<script src="shared/weird_protocol_kit.js"></script>
+<script src="shared/cartoon_gags.js"></script>
+<script>
+(function(){
+  const { el, txt, clamp, lerp, seg, eo, eio, springPop, shakeXY,
+          createEditorialBackdrop, createCrimsonSlashWipe,
+          createWeirdoActor, registerPage } = window.WP;
+  const { createCardboardBoxVIE, createExcelMagicMachine } = window.GAGS;
+
+  const DUR = 224.80;
+  const scenes = ["s1","s2","s3","s4","s5","s6","s7","s8","s9"].map(id => document.getElementById(id));
+  function showScene(idx){ scenes.forEach((s,i)=> s.classList.toggle("active", i===idx)); }
+
+  // === S1 [0 - 24.40]: INTRO TO VIE (NO DEGREE NEEDED — JUST A CARDBOARD BOX!) ===
+  const s1Svg = document.getElementById("s1-svg");
+  createEditorialBackdrop(s1Svg, "ACT III · ACCOUNTING MAGIC", "VARIABLE INTEREST ENTITIES (VIE)");
+  txt("No Accounting Degree Needed", { x: 112, y: 178, "font-size": 58, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1" }, s1Svg);
+  const s1Box = el("g", { transform: "translate(960, 575)" }, s1Svg);
+  el("rect", { x: -340, y: -210, width: 680, height: 390, rx: 16, fill: "#d99b52", stroke: "#111215", "stroke-width": 8 }, s1Box);
+  el("rect", { x: -360, y: -235, width: 720, height: 54, rx: 8, fill: "#e6b373", stroke: "#111215", "stroke-width": 7 }, s1Box);
+  txt("V.I.E.", { x: 0, y: -42, "text-anchor": "middle", "font-size": 120, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1" }, s1Box);
+  txt("VARIABLE INTEREST ENTITY", { x: 0, y: 26, "text-anchor": "middle", "font-size": 30, "font-weight": 900, fill: "#7c2d12", class: "mono" }, s1Box);
+  txt("Rule: Only on your ledger", { x: 0, y: 90, "text-anchor": "middle", "font-size": 26, "font-weight": 800, fill: "#111215", class: "ui" }, s1Box);
+  txt("if YOU run daily construction!", { x: 0, y: 126, "text-anchor": "middle", "font-size": 26, "font-weight": 800, fill: "#111215", class: "ui" }, s1Box);
+  const s1Weirdo = createWeirdoActor(s1Svg, { pose: "deadpan_pointer", poses: ["deadpan_pointer"], height: 290, anchor: "bottom" });
+
+  // === S2 [24.40 - 52.35]: SHOVING $118B DYNAMITE IN DAVE'S BOX + SIGNED BLANK CHECKBOOK! ===
+  const s2Svg = document.getElementById("s2-svg");
+  createEditorialBackdrop(s2Svg, "THE MAGIC SPELL · PAGE 19", '"WE ARE NOT THE PRIMARY BENEFICIARY"');
+  txt("Shove $118B in Dave's Box — Hold the Checkbook!", { x: 112, y: 175, "font-size": 50, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1" }, s2Svg);
+  const s2Vie = createCardboardBoxVIE(s2Svg, { cx: 960, cy: 605 });
+
+  // === S3 [52.35 - 67.20]: ROOMMATE'S LAMBORGHINI ANALOGY ===
+  const s3Svg = document.getElementById("s3-svg");
+  createEditorialBackdrop(s3Svg, "PLAIN ENGLISH ANALOGY", "CO-SIGNING YOUR BROKE ROOMMATE'S LAMBO");
+  txt("Co-Signing Your Broke Roommate's Lambo", { x: 112, y: 178, "font-size": 52, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1" }, s3Svg);
+  // Stylized sleek comic-inked Exotic Supercar Wedge (Lambo!)
+  const s3Car = el("g", { transform: "translate(520, 520)" }, s3Svg);
+  // Road shadow + exhaust speed streaks
+  el("ellipse", { cx: 0, cy: 96, rx: 325, ry: 22, fill: "rgba(15,23,42,0.16)" }, s3Car);
+  el("path", { d: "M -365 25 L -445 25 M -355 48 L -420 48", stroke: "#f97316", "stroke-width": 8, "stroke-linecap": "round" }, s3Car);
+  // Rear GT Spoiler wing
+  el("polygon", { points: "-305,-42 -260,-42 -270,5 -300,5", fill: "#111215" }, s3Car);
+  el("path", { d: "M -338 -52 L -240 -52 L -248 -36 L -330 -36 Z", fill: "#111215", stroke: "#dc2626", "stroke-width": 4 }, s3Car);
+  // Low angular Lamborghini wedge body
+  el("path", { d: "M -315 48 L -290 -24 L -165 -36 L -55 -96 L 105 -94 L 220 -26 L 328 -2 L 336 48 Z", fill: "#dc2626", stroke: "#111215", "stroke-width": 8, "stroke-linejoin": "round" }, s3Car);
+  // Side intake vent + racing highlight
+  el("polygon", { points: "-155,-8 -48,-24 -62,24 -165,24", fill: "#111215" }, s3Car);
+  el("line", { x1: -275, y1: -8, x2: 295, y2: 14, stroke: "#fca5a5", "stroke-width": 4, "stroke-linecap": "round" }, s3Car);
+  // Sleek tinted angular windshield & side window
+  el("polygon", { points: "-132,-38 -48,-84 94,-82 184,-30", fill: "#0f172a", stroke: "#111215", "stroke-width": 5 }, s3Car);
+  el("line", { x1: -50, y1: -76, x2: 12, y2: -36, stroke: "#38bdf8", "stroke-width": 7, opacity: 0.75 }, s3Car);
+  // Glowing angular headlight
+  el("polygon", { points: "265,-8 320,2 308,16 254,8", fill: "#fef08a", stroke: "#111215", "stroke-width": 3.5 }, s3Car);
+  // Alloy wheels + red calipers
+  [-188, 185].forEach((wx) => {
+    el("circle", { cx: wx, cy: 52, r: 54, fill: "#111215" }, s3Car);
+    el("circle", { cx: wx, cy: 52, r: 34, fill: "#e2e8f0", stroke: "#111215", "stroke-width": 5 }, s3Car);
+    el("circle", { cx: wx, cy: 52, r: 14, fill: "#dc2626" }, s3Car);
+  });
+  // License plate badge under car
+  el("rect", { x: -165, y: 122, width: 330, height: 50, rx: 10, fill: "#facc15", stroke: "#111215", "stroke-width": 5 }, s3Car);
+  txt("$400K LAMBO LEASE", { x: 0, y: 156, "text-anchor": "middle", "font-size": 26, "font-weight": 900, fill: "#111215", class: "mono", "data-qc": "1" }, s3Car);
+  // Front door repo stamp on right
+  const s3Knock = el("g", { transform: "translate(1420, 560) scale(0)" }, s3Svg);
+  el("rect", { x: -300, y: -165, width: 600, height: 325, rx: 18, fill: "#111215", stroke: "#dc2626", "stroke-width": 8 }, s3Knock);
+  txt("KNOCK KNOCK!", { x: 0, y: -60, "text-anchor": "middle", "font-size": 58, "font-weight": 900, fill: "#facc15", class: "ui", "data-qc": "1" }, s3Knock);
+  txt("ROOMMATE BOUGHT MEMECOINS.", { x: 0, y: 15, "text-anchor": "middle", "font-size": 28, "font-weight": 800, fill: "#ffffff", class: "mono" }, s3Knock);
+  txt("NOW YOU PAY!", { x: 0, y: 92, "text-anchor": "middle", "font-size": 52, "font-weight": 900, fill: "#dc2626", class: "ui", "data-qc": "1" }, s3Knock);
+  const s3Weirdo = createWeirdoActor(s3Svg, { pose: "capy_shock", poses: ["capy_chill", "capy_shock"], height: 270, anchor: "bottom" });
+
+  // === S4 [67.20 - 92.50]: FAST NOTE 8 PAGE 17 RECEIPT FLASH ===
+  const s4Svg = document.getElementById("s4-svg");
+  createEditorialBackdrop(s4Svg, "PRIMARY RECEIPT · NOTE 8 · PAGE 17", "LEVEL 3 CREDIT DERIVATIVES");
+  const s4DocIn = document.getElementById("s4-doc-in");
+  const s4Hl0 = document.getElementById("s4-hl0");
+  const s4Hl1 = document.getElementById("s4-hl1");
+  const s4Hl2 = document.getElementById("s4-hl2");
+  const s4Right = el("g", { transform: "translate(1190, 200)" }, s4Svg);
+  txt("HOW NVIDIA VALUED $118B", { x: 0, y: 30, "font-size": 22, "font-weight": 900, fill: "#64748b", class: "mono" }, s4Right);
+  const s4QBox = el("g", { transform: "translate(0, 80)" }, s4Right);
+  el("rect", { x: 0, y: 0, width: 640, height: 225, rx: 14, fill: "#111215" }, s4QBox);
+  txt("LIABILITY RECORDED:", { x: 320, y: 66, "text-anchor": "middle", "font-size": 25, "font-weight": 900, fill: "#f5e042", class: "mono" }, s4QBox);
+  const s4Ans = txt("???", { x: 320, y: 168, "text-anchor": "middle", "font-size": 78, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s4QBox);
+  const s4Asset = el("g", { transform: "translate(0, 355)", opacity: 0 }, s4Right);
+  el("rect", { x: 0, y: 0, width: 640, height: 240, rx: 16, fill: "#15803d" }, s4Asset);
+  txt("+$450M", { x: 320, y: 135, "text-anchor": "middle", "font-size": 122, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s4Asset);
+  txt("BOOKED AS AN ASSET!!", { x: 320, y: 202, "text-anchor": "middle", "font-size": 32, "font-weight": 900, fill: "#f5e042", class: "mono", "data-qc": "1" }, s4Asset);
+
+  // === S5 [92.50 - 123.80]: CARTOON GAG — LEVEL 3 EXCEL MAGIC CONVERTER MACHINE ===
+  const s5Svg = document.getElementById("s5-svg");
+  createEditorialBackdrop(s5Svg, "COMEDY TROPHY ACCOUNTING", "-$118B IN → +$450M GOLD BAR OUT!");
+  txt("The Level 3 Excel Magic Machine", { x: 112, y: 178, "font-size": 56, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1" }, s5Svg);
+  const s5Mach = createExcelMagicMachine(s5Svg, { cx: 960, cy: 585 });
+  const s5Weirdo = createWeirdoActor(s5Svg, { pose: "frog_greedy", poses: ["frog_greedy", "smug_shades"], height: 255, anchor: "bottom" });
+
+  // === S6 [123.80 - 173.00]: SKIT #2 — AUDITOR VS CFO EXCEL MAGIC ===
+  const s6Svg = document.getElementById("s6-svg");
+  el("rect", { x: 0, y: 0, width: 1920, height: 1080, fill: "#faf8f4" }, s6Svg);
+  el("rect", { x: 0, y: 740, width: 1920, height: 340, fill: "#efe9dc" }, s6Svg);
+  el("line", { x1: 0, y1: 740, x2: 1920, y2: 740, stroke: "#d6cdbc", "stroke-width": 5 }, s6Svg);
+  const s6Board = el("g", { transform: "translate(960, 290)" }, s6Svg);
+  el("rect", { x: -305, y: -175, width: 610, height: 310, rx: 12, fill: "#ffffff", stroke: "#111215", "stroke-width": 6 }, s6Board);
+  txt("LEVEL 3 EXCEL MODEL", { x: 0, y: -118, "text-anchor": "middle", "font-size": 25, "font-weight": 900, fill: "#64748b", class: "mono" }, s6Board);
+  const s6E1 = txt("Guarantees: -$118,000,000,000", { x: 0, y: -46, "text-anchor": "middle", "font-size": 28, "font-weight": 900, fill: "#b91c1c", class: "mono", opacity: 0 }, s6Board);
+  const s6E2 = txt("VIE Magic:   × 0 = $0 DEBT", { x: 0, y: 16, "text-anchor": "middle", "font-size": 29, "font-weight": 900, fill: "#111215", class: "mono", opacity: 0 }, s6Board);
+  const s6E3 = txt("Asset Value: +$450,000,000", { x: 0, y: 84, "text-anchor": "middle", "font-size": 35, "font-weight": 900, fill: "#15803d", class: "mono", opacity: 0, "data-qc": "1" }, s6Board);
+  // Illustrated Executive CFO Mahogany Desk in Center!
+  const s6Desk = el("g", { transform: "translate(960, 745)" }, s6Svg);
+  el("rect", { x: -275, y: -58, width: 550, height: 170, rx: 10, fill: "#7c2d12", stroke: "#111215", "stroke-width": 6 }, s6Desk);
+  el("rect", { x: -295, y: -74, width: 590, height: 28, rx: 6, fill: "#9a3412", stroke: "#111215", "stroke-width": 5 }, s6Desk);
+  el("rect", { x: -135, y: -6, width: 270, height: 52, rx: 6, fill: "#facc15", stroke: "#111215", "stroke-width": 4 }, s6Desk);
+  txt("CFO OFFICE", { x: 0, y: 28, "text-anchor": "middle", "font-size": 24, "font-weight": 900, fill: "#111215", class: "mono" }, s6Desk);
+  // Green Excel laptop on desk
+  el("rect", { x: -75, y: -148, width: 150, height: 76, rx: 8, fill: "#166534", stroke: "#111215", "stroke-width": 5 }, s6Desk);
+  txt("EXCEL", { x: 0, y: -102, "text-anchor": "middle", "font-size": 24, "font-weight": 900, fill: "#4ade80", class: "mono" }, s6Desk);
+  el("line", { x1: 180, y1: 870, x2: 1740, y2: 870, stroke: "#111215", "stroke-width": 6, "stroke-linecap": "round" }, s6Svg);
+  const s6Aud = createWeirdoActor(s6Svg, { pose: "capy_coffee", poses: ["capy_coffee", "capy_shock"], height: 375, anchor: "bottom" });
+  const s6Cfo = createWeirdoActor(s6Svg, { pose: "frog_suit", poses: ["frog_suit", "frog_pointer", "frog_greedy"], height: 380, anchor: "bottom" });
+  txt("AUDITOR", { x: 430, y: 916, "text-anchor": "middle", "font-size": 24, "font-weight": 900, fill: "#475569", class: "mono" }, s6Svg);
+  txt("CORPORATE CFO", { x: 1490, y: 916, "text-anchor": "middle", "font-size": 24, "font-weight": 900, fill: "#15803d", class: "mono" }, s6Svg);
+  el("rect", { x: 140, y: 944, width: 1640, height: 84, rx: 16, fill: "#111215" }, s6Svg);
+  const s6Cap = txt("", { x: 960, y: 998, "text-anchor": "middle", "font-size": 36, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s6Svg);
+
+  // === S7 [173.00 - 188.20]: NOT ENRON VS REAL CHIPS ===
+  const s7Svg = document.getElementById("s7-svg");
+  createEditorialBackdrop(s7Svg, "FAIR PLAY CHECK", "THIS IS NOT ENRON");
+  txt("Real Chips. Real Profit. Legally Disclosed.", { x: 112, y: 178, "font-size": 54, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1" }, s7Svg);
+  const s7L = el("g", { transform: "translate(112, 265)" }, s7Svg);
+  el("rect", { x: 0, y: 0, width: 790, height: 555, rx: 18, fill: "#fef2f2", stroke: "#dc2626", "stroke-width": 6 }, s7L);
+  txt("✕  ENRON (2001)", { x: 48, y: 85, "font-size": 46, "font-weight": 900, fill: "#dc2626", class: "ui", "data-qc": "1" }, s7L);
+  txt("• Fake profits & secret fraud", { x: 48, y: 205, "font-size": 34, "font-weight": 800, fill: "#111215", class: "ui" }, s7L);
+  txt("• Shredding invoices in a basement", { x: 48, y: 295, "font-size": 34, "font-weight": 800, fill: "#111215", class: "ui" }, s7L);
+  txt("• Hidden from investors illegally", { x: 48, y: 385, "font-size": 34, "font-weight": 800, fill: "#111215", class: "ui" }, s7L);
+  const s7R = el("g", { transform: "translate(1018, 265)" }, s7Svg);
+  el("rect", { x: 0, y: 0, width: 790, height: 555, rx: 18, fill: "#f0fdf4", stroke: "#15803d", "stroke-width": 6 }, s7R);
+  txt("✓  NVIDIA (2026)", { x: 48, y: 85, "font-size": 46, "font-weight": 900, fill: "#15803d", class: "ui", "data-qc": "1" }, s7R);
+  txt("• Real GPUs & massive real margins", { x: 48, y: 205, "font-size": 34, "font-weight": 800, fill: "#111215", class: "ui" }, s7R);
+  txt("• Every dollar disclosed in Note 10", { x: 48, y: 295, "font-size": 34, "font-weight": 800, fill: "#111215", class: "ui" }, s7R);
+  txt("• 100% legal under U.S. GAAP", { x: 48, y: 385, "font-size": 34, "font-weight": 800, fill: "#15803d", class: "ui" }, s7R);
+
+  // === S8 [188.20 - 211.55]: BOOM FEATHER VS CREDIT-SQUEEZE ANVIL ===
+  const s8Svg = document.getElementById("s8-svg");
+  createEditorialBackdrop(s8Svg, "WHEN THE MUSIC STOPS", "BOOM FEATHER VS SQUEEZE ANVIL");
+  txt("How Credit Guarantees Snap Back", { x: 112, y: 178, "font-size": 56, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1" }, s8Svg);
+  const s8Left = el("g", { transform: "translate(112, 265)" }, s8Svg);
+  el("rect", { x: 0, y: 0, width: 790, height: 560, rx: 18, fill: "#f0fdf4", stroke: "#15803d", "stroke-width": 5 }, s8Left);
+  txt("IN AN AI BOOM", { x: 48, y: 74, "font-size": 28, "font-weight": 900, fill: "#15803d", class: "mono" }, s8Left);
+  txt("$0 COST", { x: 48, y: 215, "font-size": 116, "font-weight": 900, fill: "#15803d", class: "ui", "data-qc": "1" }, s8Left);
+  txt("Floats light as a feather while tenants pay!", { x: 48, y: 345, "font-size": 32, "font-weight": 800, fill: "#111215", class: "ui" }, s8Left);
+  const s8Right = el("g", { transform: "translate(1018, 265)", opacity: 0 }, s8Svg);
+  el("rect", { x: 0, y: 0, width: 790, height: 560, rx: 18, fill: "#111215", stroke: "#dc2626", "stroke-width": 6 }, s8Right);
+  txt("IN A CREDIT SQUEEZE", { x: 48, y: 74, "font-size": 28, "font-weight": 900, fill: "#fca5a5", class: "mono" }, s8Right);
+  txt("SNAP-BACK!", { x: 48, y: 215, "font-size": 108, "font-weight": 900, fill: "#dc2626", class: "ui", "data-qc": "1" }, s8Right);
+  txt("Slams onto the ledger in $10B+ chunks!", { x: 48, y: 345, "font-size": 32, "font-weight": 800, fill: "#ffffff", class: "ui" }, s8Right);
+  txt("Right when Wall Street is already panicking!", { x: 48, y: 425, "font-size": 28, "font-weight": 800, fill: "#f5e042", class: "ui" }, s8Right);
+
+  // === S9 [211.55 - 224.80]: TEASE — SCROLL UP TO PAGE 18! ===
+  const s9Svg = document.getElementById("s9-svg");
+  createEditorialBackdrop(s9Svg, "WAIT — THERE'S MORE!", "SCROLL UP ONE INCH TO PAGE 18");
+  const s9Card = el("g", { transform: "translate(960, 520)" }, s9Svg);
+  el("rect", { x: -690, y: -195, width: 1380, height: 390, rx: 22, fill: "#111215", stroke: "#f5e042", "stroke-width": 8 }, s9Card);
+  txt("$118B WASN'T EVEN HALF OF NOTE 10", { x: 0, y: -75, "text-anchor": "middle", "font-size": 36, "font-weight": 900, fill: "#fca5a5", class: "mono", "data-qc": "1" }, s9Card);
+  txt("↑  PAGE 18: ANOTHER $32B TRAP!", { x: 0, y: 60, "text-anchor": "middle", "font-size": 68, "font-weight": 900, fill: "#f5e042", class: "ui", "data-qc": "1" }, s9Card);
+
+  const slash = createCrimsonSlashWipe(document.getElementById("overlay-svg"));
+  const WIPE_MARKS = [24.2, 52.15, 67.0, 92.3, 123.6, 172.8, 188.0, 211.35];
+
+  // === LOUD UNDUCKED MEME & COMEDY SFX ===
+  const EV = [
+    {"t": 0.4, "sample": "comic_boing", "gain": 0.86},
+    {"t": 5.4, "sample": "pop_clean", "gain": 0.78},
+    {"t": 14.5, "sample": "marker_scribble", "gain": 0.76},
+    {"t": 24.2, "sample": "whoosh_deep", "gain": 0.80},
+    {"t": 29.8, "sample": "among_us_reveal", "gain": 0.88},
+    {"t": 37.2, "sample": "rubber_duck", "gain": 0.88},
+    {"t": 44.8, "sample": "cash_chime", "gain": 0.86},
+    {"t": 52.15, "sample": "whoosh_sweep", "gain": 0.78},
+    {"t": 55.0, "sample": "apple_pay", "gain": 0.85},
+    {"t": 61.5, "sample": "fbi_open_up", "gain": 0.92},
+    {"t": 67.0, "sample": "paper_swipe", "gain": 0.82},
+    {"t": 74.5, "sample": "marker_scribble", "gain": 0.78},
+    {"t": 84.5, "sample": "drum_roll", "gain": 0.84},
+    {"t": 92.3, "sample": "whoosh_deep", "gain": 0.80},
+    {"t": 93.2, "sample": "vine_boom", "gain": 0.98},
+    {"t": 96.4, "sample": "windows_startup", "gain": 0.94},
+    {"t": 99.0, "sample": "cash_chime", "gain": 0.90},
+    {"t": 115.2, "sample": "wowwww", "gain": 0.86},
+    {"t": 120.5, "sample": "bruh", "gain": 0.92},
+    {"t": 123.6, "sample": "whoosh_deep", "gain": 0.78},
+    {"t": 126.0, "sample": "pop_clean", "gain": 0.76},
+    {"t": 135.2, "sample": "comic_boing", "gain": 0.86},
+    {"t": 142.8, "sample": "pop_clean", "gain": 0.76},
+    {"t": 148.9, "sample": "comic_boing", "gain": 0.86},
+    {"t": 157.9, "sample": "cash_chime", "gain": 0.88},
+    {"t": 161.2, "sample": "vine_boom", "gain": 0.94},
+    {"t": 167.2, "sample": "bruh", "gain": 0.94},
+    {"t": 170.8, "sample": "crickets", "gain": 0.92},
+    {"t": 172.8, "sample": "whoosh_deep", "gain": 0.78},
+    {"t": 176.5, "sample": "pop_clean", "gain": 0.76},
+    {"t": 182.0, "sample": "cash_chime", "gain": 0.80},
+    {"t": 188.0, "sample": "whoosh_sweep", "gain": 0.80},
+    {"t": 191.5, "sample": "taco_bell", "gain": 0.88},
+    {"t": 200.5, "sample": "anvil_drop", "gain": 0.96},
+    {"t": 203.2, "sample": "glass_crack", "gain": 0.90},
+    {"t": 211.35, "sample": "whoosh_deep", "gain": 0.80},
+    {"t": 216.2, "sample": "among_us_reveal", "gain": 0.90},
+    {"t": 221.0, "sample": "tension_riser", "gain": 0.80}
+  ];
+
+  function render(t) {
+    slash.update(t, WIPE_MARKS);
+    if (t < 24.40) {
+      showScene(0);
+      const lt = t;
+      s1Box.setAttribute("transform", `translate(960, ${(575 + Math.sin(t * 2.5) * 6).toFixed(1)}) rotate(${(Math.sin(t * 1.4) * 1.5).toFixed(1)})`);
+      s1Weirdo.update(t, { pose: "deadpan_pointer", x: 1620, y: 905, flipX: true, scale: 1.0, action: "pointTap", fx: "none" });
+    } else if (t < 52.35) {
+      showScene(1);
+      const lt = t - 24.40;
+      s2Vie.update(seg(lt, 4.0, 14.0), seg(lt, 18.0, 21.0), t);
+    } else if (t < 67.20) {
+      showScene(2);
+      const lt = t - 52.35;
+      const [sx, sy] = shakeXY(lt, 9.2, 11, 8);
+      s3Svg.setAttribute("transform", `translate(${sx.toFixed(1)},${sy.toFixed(1)})`);
+      s3Car.setAttribute("transform", `translate(${lerp(240, 480, eo(seg(lt, 0.0, 2.5))).toFixed(1)}, ${(520 + Math.sin(t * 12) * 3).toFixed(1)})`);
+      s3Knock.setAttribute("transform", `translate(1420, 560) scale(${springPop(lt, 9.0, 0.42).toFixed(3)})`);
+      s3Weirdo.update(t, { pose: lt > 9.0 ? "capy_shock" : "capy_chill", x: 920, y: 890, scale: 0.96, action: lt > 9.0 ? "panic" : "hop", fx: lt > 9.0 ? "exclaim" : "sparkles" });
+    } else if (t < 92.50) {
+      showScene(3);
+      const lt = t - 67.20;
+      s4DocIn.style.transform = `scale(${lerp(1.0, 1.045, clamp(lt / 25.3)).toFixed(4)})`;
+      s4Hl0.style.transform = `scaleX(${eo(seg(lt, 5.5, 7.2)).toFixed(3)})`;
+      s4Hl1.style.transform = `scaleX(${eo(seg(lt, 18.0, 19.8)).toFixed(3)})`;
+      s4Hl2.style.transform = `scaleX(${eo(seg(lt, 20.5, 22.2)).toFixed(3)})`;
+      s4Ans.textContent = lt > 20.5 ? '"NOT SIGNIFICANT"' : "???";
+      s4Ans.setAttribute("fill", lt > 20.5 ? "#fca5a5" : "#ffffff");
+      s4Ans.setAttribute("font-size", lt > 20.5 ? "54" : "86");
+      s4Asset.setAttribute("opacity", eo(seg(lt, 21.5, 23.0)).toFixed(2));
+    } else if (t < 123.80) {
+      showScene(4);
+      const lt = t - 92.50;
+      const [sx, sy] = shakeXY(lt, 4.0, 10, 7);
+      s5Svg.setAttribute("transform", `translate(${sx.toFixed(1)},${sy.toFixed(1)})`);
+      s5Mach.update(seg(lt, 0.2, 8.5), t);
+      s5Weirdo.update(t, { pose: lt > 5 ? "frog_greedy" : "smug_shades", x: 1680, y: 915, scale: 0.96, action: "hop", fx: "sparkles" });
+    } else if (t < 173.00) {
+      showScene(5);
+      const lt = t - 123.80;
+      const audTalk = (lt < 11.2) || (lt >= 19.1 && lt < 23.4) || (lt >= 35.1 && lt < 44.1);
+      const cfoTalk = (lt >= 11.2 && lt < 19.1) || (lt >= 23.4 && lt < 35.1) || (lt >= 44.1);
+      s6E1.setAttribute("opacity", eo(seg(lt, 2.0, 3.0)).toFixed(2));
+      s6E2.setAttribute("opacity", eo(seg(lt, 13.0, 14.2)).toFixed(2));
+      s6E3.setAttribute("opacity", eo(seg(lt, 28.0, 29.4)).toFixed(2));
+      s6Aud.update(t, { pose: lt > 35 || lt < 11.2 ? "capy_shock" : "capy_coffee", x: 430, y: 866, scale: audTalk ? 1.07 : 0.95, action: audTalk ? "hop" : "idle", fx: lt > 35 ? "exclaim" : (lt < 11.2 ? "question" : "none") });
+      s6Cfo.update(t, { pose: lt > 23.4 ? "frog_greedy" : (lt > 11.2 ? "frog_pointer" : "frog_suit"), x: 1490, y: 866, flipX: true, scale: cfoTalk ? 1.07 : 0.95, action: cfoTalk ? "pointTap" : "idle", fx: lt > 23.4 ? "sparkles" : "none" });
+      let cap = "";
+      if (lt < 11.2) cap = '"We co-signed $118B of leases and power plants for our customers?"';
+      else if (lt < 19.1) cap = '"Technically, unconsolidated VIEs. Completely different vibe."';
+      else if (lt < 23.4) cap = '"Vibe noted. So how big is the liability?"';
+      else if (lt < 35.1) cap = '"Not significant! Level 3 says +$450M — so we booked an asset!"';
+      else if (lt < 44.1) cap = '"Co-signing a $105B rent check made us $450M richer?!"';
+      else cap = '"As long as nobody misses rent, math is whatever Excel says!"';
+      s6Cap.textContent = cap;
+    } else if (t < 188.20) {
+      showScene(6);
+      const lt = t - 173.00;
+      s7Svg.setAttribute("transform", `translate(960,540) scale(${lerp(1.0, 1.03, clamp(lt / 15.2)).toFixed(4)}) translate(-960,-540)`);
+    } else if (t < 211.55) {
+      showScene(7);
+      const lt = t - 188.20;
+      const [sx, sy] = shakeXY(lt, 12.3, 10, 7);
+      s8Svg.setAttribute("transform", `translate(${sx.toFixed(1)},${sy.toFixed(1)})`);
+      s8Left.setAttribute("transform", `translate(112, ${(265 + Math.sin(t * 2.2) * 8).toFixed(1)})`);
+      const pR = eo(seg(lt, 11.8, 13.0));
+      s8Right.setAttribute("opacity", pR.toFixed(2));
+      s8Right.setAttribute("transform", `translate(1018, ${lerp(160, 265, pR).toFixed(1)})`);
+    } else {
+      showScene(8);
+      const lt = t - 211.55;
+      s9Card.setAttribute("transform", `translate(960, ${(520 + Math.sin(t * 3.5) * 6).toFixed(1)}) scale(${lerp(0.96, 1.03, clamp(lt / 13.2)).toFixed(4)})`);
+    }
+  }
+  registerPage(DUR, EV, render);
+})();
+</script>
+</body>
+</html>

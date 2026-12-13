@@ -1,0 +1,1229 @@
+{
+  "dur": 957.801,
+  "ev": [
+    {
+      "t": 0.45,
+      "sample": "camera_shutter",
+      "gain": 0.46,
+      "pan": -0.15,
+      "role": "photo",
+      "anchor": 0.45,
+      "note": "Pets.com 2000 warehouse opener"
+    },
+    {
+      "t": 5.55,
+      "sample": "vine_boom",
+      "gain": 0.58,
+      "pan": 0.12,
+      "role": "impact",
+      "anchor": 5.55,
+      "note": "286 Texas data centers bank money reveal"
+    },
+    {
+      "t": 10.6,
+      "sample": "pop_clean",
+      "gain": 0.48,
+      "pan": 0,
+      "role": "reveal",
+      "anchor": 10.6,
+      "note": "286x bigger stamp"
+    },
+    {
+      "t": 17.6,
+      "sample": "whoosh_deep",
+      "gain": 0.52,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 17.6,
+      "note": "Slash wipe to ERCOT cutting mat"
+    },
+    {
+      "t": 18.25,
+      "sample": "paper_rustle",
+      "gain": 0.54,
+      "pan": 0,
+      "role": "document",
+      "anchor": 18.25,
+      "note": "ERCOT Dec 10 Impact Report hits desk"
+    },
+    {
+      "t": 29.8,
+      "sample": "swish",
+      "gain": 0.46,
+      "pan": -0.1,
+      "role": "transition",
+      "anchor": 29.8,
+      "note": "56,000 data points highlight"
+    },
+    {
+      "t": 37.25,
+      "sample": "pop_clean",
+      "gain": 0.5,
+      "pan": 0.1,
+      "role": "reveal",
+      "anchor": 37.25,
+      "note": "429 facilities row highlighted"
+    },
+    {
+      "t": 45.95,
+      "sample": "anvil_drop",
+      "gain": 0.54,
+      "pan": 0,
+      "role": "impact",
+      "anchor": 45.95,
+      "note": "286 = 67% NO end-use customer slam"
+    },
+    {
+      "t": 49.4,
+      "sample": "bruh",
+      "gain": 0.48,
+      "pan": 0.22,
+      "role": "reaction",
+      "anchor": 49.4,
+      "note": "Zero customer deadpan punchline"
+    },
+    {
+      "t": 59.45,
+      "sample": "marker_scribble",
+      "gain": 0.46,
+      "pan": 0,
+      "role": "writing",
+      "anchor": 59.45,
+      "note": "61% of all electricity circle"
+    },
+    {
+      "t": 63.35,
+      "sample": "whoosh_sweep",
+      "gain": 0.52,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 63.35,
+      "note": "Wipe into full Texas 429-site Data Center Map"
+    },
+    {
+      "t": 68.8,
+      "sample": "ui_click",
+      "gain": 0.44,
+      "pan": -0.22,
+      "role": "click",
+      "anchor": 68.8,
+      "note": "Permian Basin cluster lock"
+    },
+    {
+      "t": 71.5,
+      "sample": "ui_click",
+      "gain": 0.44,
+      "pan": -0.05,
+      "role": "click",
+      "anchor": 71.5,
+      "note": "Abilene Stargate 1.2 GW lock"
+    },
+    {
+      "t": 78.5,
+      "sample": "ui_click",
+      "gain": 0.44,
+      "pan": 0.18,
+      "role": "click",
+      "anchor": 78.5,
+      "note": "DFW / Austin-SA / Houston lock"
+    },
+    {
+      "t": 86.75,
+      "sample": "tension_riser",
+      "gain": 0.52,
+      "pan": 0,
+      "role": "tension",
+      "anchor": 86.75,
+      "note": "177.4 GW tower climbing"
+    },
+    {
+      "t": 92.2,
+      "sample": "whoosh_light",
+      "gain": 0.46,
+      "pan": 0.15,
+      "role": "transition",
+      "anchor": 92.2,
+      "note": "Shift to GW Tower Comparison"
+    },
+    {
+      "t": 99.7,
+      "sample": "pop_clean",
+      "gain": 0.5,
+      "pan": -0.18,
+      "role": "reveal",
+      "anchor": 99.7,
+      "note": "91.1 GW Texas record peak line"
+    },
+    {
+      "t": 102.6,
+      "sample": "vine_boom",
+      "gain": 0.54,
+      "pan": 0.15,
+      "role": "impact",
+      "anchor": 102.6,
+      "note": "Nearly DOUBLE entire state reveal"
+    },
+    {
+      "t": 105.7,
+      "sample": "whoosh_light",
+      "gain": 0.48,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 105.7,
+      "note": "Skeptic counter-argument cut"
+    },
+    {
+      "t": 112.4,
+      "sample": "paper_swipe",
+      "gain": 0.48,
+      "pan": -0.15,
+      "role": "document",
+      "anchor": 112.4,
+      "note": "Duplicate queue paperwork swipe"
+    },
+    {
+      "t": 121.6,
+      "sample": "whoosh_sweep",
+      "gain": 0.52,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 121.6,
+      "note": "Camera zoom onto Region C Dallas-Fort Worth"
+    },
+    {
+      "t": 127.1,
+      "sample": "pop_clean",
+      "gain": 0.5,
+      "pan": 0.15,
+      "role": "reveal",
+      "anchor": 127.1,
+      "note": "57% water vs 12% power disparity"
+    },
+    {
+      "t": 136.4,
+      "sample": "swish",
+      "gain": 0.46,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 136.4,
+      "note": "89% closed-loop power trade-off"
+    },
+    {
+      "t": 145.1,
+      "sample": "anvil_drop",
+      "gain": 0.5,
+      "pan": -0.15,
+      "role": "impact",
+      "anchor": 145.1,
+      "note": "118 diesel backup loads / 66 GW SB6"
+    },
+    {
+      "t": 152.5,
+      "sample": "whoosh_deep",
+      "gain": 0.52,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 152.5,
+      "note": "Exit slash wipe into Ch2"
+    },
+    {
+      "t": 153.11,
+      "sample": "whoosh_deep",
+      "gain": 0.54,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 153.11,
+      "note": "Chapter 2 divider entry"
+    },
+    {
+      "t": 156.06,
+      "sample": "whoosh_light",
+      "gain": 0.48,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 156.06,
+      "note": "Chapter 2 exit into house-flipper skit"
+    },
+    {
+      "t": 160.36,
+      "sample": "pop_clean",
+      "gain": 0.5,
+      "pan": -0.2,
+      "role": "reveal",
+      "anchor": 160.36,
+      "note": "Normal real estate order"
+    },
+    {
+      "t": 168.76,
+      "sample": "comic_boing",
+      "gain": 0.48,
+      "pan": 0,
+      "role": "bounce",
+      "anchor": 168.76000000000002,
+      "note": "Order flips upside down"
+    },
+    {
+      "t": 177.16,
+      "sample": "whoosh_sweep",
+      "gain": 0.5,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 177.16,
+      "note": "Sweep to West Texas queue playbook"
+    },
+    {
+      "t": 184.76,
+      "sample": "pop_clean",
+      "gain": 0.48,
+      "pan": -0.18,
+      "role": "reveal",
+      "anchor": 184.76000000000002,
+      "note": "Step 1 West Texas dirt / 5 GW bid"
+    },
+    {
+      "t": 196.16,
+      "sample": "ui_click",
+      "gain": 0.46,
+      "pan": 0.05,
+      "role": "click",
+      "anchor": 196.16000000000003,
+      "note": "Step 2 ERCOT queue + transformer slot"
+    },
+    {
+      "t": 203.36,
+      "sample": "cash_chime",
+      "gain": 0.5,
+      "pan": 0.15,
+      "role": "payment",
+      "anchor": 203.36,
+      "note": "Golden queue ticket shines"
+    },
+    {
+      "t": 209.56,
+      "sample": "whoosh_light",
+      "gain": 0.48,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 209.56,
+      "note": "Step 3 Bank vault comedy skit"
+    },
+    {
+      "t": 215.46,
+      "sample": "apple_pay",
+      "gain": 0.48,
+      "pan": 0.2,
+      "role": "payment",
+      "anchor": 215.46,
+      "note": "Bank writes construction loan"
+    },
+    {
+      "t": 221.46,
+      "sample": "anvil_drop",
+      "gain": 0.5,
+      "pan": 0,
+      "role": "impact",
+      "anchor": 221.46,
+      "note": "Empty concrete shell lands"
+    },
+    {
+      "t": 230.16,
+      "sample": "crickets",
+      "gain": 0.46,
+      "pan": -0.1,
+      "role": "reaction",
+      "anchor": 230.16000000000003,
+      "note": "Empty box sits silent in desert"
+    },
+    {
+      "t": 236.81,
+      "sample": "whoosh_deep",
+      "gain": 0.54,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 236.81,
+      "note": "Slash into 54% Flipping Hands Texas Map"
+    },
+    {
+      "t": 244.01,
+      "sample": "vine_boom",
+      "gain": 0.56,
+      "pan": 0,
+      "role": "impact",
+      "anchor": 244.01,
+      "note": "54% flipping hands / 64% power reveal"
+    },
+    {
+      "t": 250.56,
+      "sample": "swish",
+      "gain": 0.46,
+      "pan": -0.15,
+      "role": "transition",
+      "anchor": 250.56,
+      "note": "Gold transfer arcs ignite across Texas"
+    },
+    {
+      "t": 262.16,
+      "sample": "cash_chime",
+      "gain": 0.46,
+      "pan": 0.18,
+      "role": "payment",
+      "anchor": 262.16,
+      "note": "Speculator markup flip"
+    },
+    {
+      "t": 270.46,
+      "sample": "pop_clean",
+      "gain": 0.48,
+      "pan": 0.2,
+      "role": "reveal",
+      "anchor": 270.46000000000004,
+      "note": "24% foreign ownership chain"
+    },
+    {
+      "t": 277.46,
+      "sample": "whoosh_sweep",
+      "gain": 0.52,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 277.46000000000004,
+      "note": "Wipe to cutting mat tax break receipt"
+    },
+    {
+      "t": 279.76,
+      "sample": "money_counter",
+      "gain": 0.48,
+      "pan": -0.1,
+      "role": "counting",
+      "anchor": 279.76,
+      "note": "$214B tax breaks rolling"
+    },
+    {
+      "t": 289.36,
+      "sample": "bruh",
+      "gain": 0.48,
+      "pan": 0.18,
+      "role": "reaction",
+      "anchor": 289.36,
+      "note": "Only 16% picked Texas for tax breaks"
+    },
+    {
+      "t": 297.16,
+      "sample": "paper_swipe",
+      "gain": 0.48,
+      "pan": -0.12,
+      "role": "document",
+      "anchor": 297.15999999999997,
+      "note": "22% noise / 21% traffic / 6% lighting"
+    },
+    {
+      "t": 309.06,
+      "sample": "whoosh_deep",
+      "gain": 0.52,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 309.06,
+      "note": "Exit slash into Chapter 3"
+    },
+    {
+      "t": 309.71,
+      "sample": "whoosh_deep",
+      "gain": 0.54,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 309.71,
+      "note": "Chapter 3 divider"
+    },
+    {
+      "t": 312.71,
+      "sample": "whoosh_light",
+      "gain": 0.48,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 312.71,
+      "note": "Into Sponsor Equity vs Borrowed Mountain"
+    },
+    {
+      "t": 318.36,
+      "sample": "pop_clean",
+      "gain": 0.48,
+      "pan": -0.15,
+      "role": "reveal",
+      "anchor": 318.36,
+      "note": "Thin sponsor equity slice"
+    },
+    {
+      "t": 323.16,
+      "sample": "anvil_drop",
+      "gain": 0.52,
+      "pan": 0.15,
+      "role": "impact",
+      "anchor": 323.16,
+      "note": "Towering borrowed debt stack drops"
+    },
+    {
+      "t": 329.46,
+      "sample": "whoosh_sweep",
+      "gain": 0.52,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 329.46,
+      "note": "$4.0 Trillion split-flap & junk bond split"
+    },
+    {
+      "t": 331.16,
+      "sample": "money_counter",
+      "gain": 0.5,
+      "pan": 0,
+      "role": "counting",
+      "anchor": 331.16,
+      "note": "$4.0 trillion counter spinning"
+    },
+    {
+      "t": 354.16,
+      "sample": "vine_boom",
+      "gain": 0.54,
+      "pan": 0.12,
+      "role": "impact",
+      "anchor": 354.16,
+      "note": "$37B of $80B rated JUNK"
+    },
+    {
+      "t": 359.16,
+      "sample": "whoosh_light",
+      "gain": 0.48,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 359.16,
+      "note": "7% Big Tech vs 15-16% Junk Debt"
+    },
+    {
+      "t": 363.96,
+      "sample": "pop_clean",
+      "gain": 0.48,
+      "pan": -0.2,
+      "role": "reveal",
+      "anchor": 363.96,
+      "note": "7% AA-rated halo"
+    },
+    {
+      "t": 369.06,
+      "sample": "tension_riser",
+      "gain": 0.52,
+      "pan": 0.15,
+      "role": "tension",
+      "anchor": 369.06,
+      "note": "15%-16% junk yield jump"
+    },
+    {
+      "t": 375.91,
+      "sample": "marker_scribble",
+      "gain": 0.5,
+      "pan": 0,
+      "role": "writing",
+      "anchor": 375.90999999999997,
+      "note": "Ghosted math $1B x 15% = $150M/yr"
+    },
+    {
+      "t": 381.66,
+      "sample": "cash_chime",
+      "gain": 0.48,
+      "pan": 0.18,
+      "role": "payment",
+      "anchor": 381.65999999999997,
+      "note": "$12.5M every single month"
+    },
+    {
+      "t": 385.76,
+      "sample": "crickets",
+      "gain": 0.44,
+      "pan": -0.15,
+      "role": "reaction",
+      "anchor": 385.76,
+      "note": "Echoing with crickets"
+    },
+    {
+      "t": 389.66,
+      "sample": "whoosh_sweep",
+      "gain": 0.52,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 389.65999999999997,
+      "note": "Wall Street to 401k plumbing diagram"
+    },
+    {
+      "t": 394.06,
+      "sample": "ui_click",
+      "gain": 0.44,
+      "pan": -0.22,
+      "role": "click",
+      "anchor": 394.06,
+      "note": "Global banks syndicate lines"
+    },
+    {
+      "t": 401.76,
+      "sample": "ui_click",
+      "gain": 0.44,
+      "pan": 0,
+      "role": "click",
+      "anchor": 401.76,
+      "note": "Private credit giants pack BDCs"
+    },
+    {
+      "t": 410.36,
+      "sample": "anvil_drop",
+      "gain": 0.5,
+      "pan": 0.22,
+      "role": "impact",
+      "anchor": 410.36,
+      "note": "401k-adjacent retirement plumbing"
+    },
+    {
+      "t": 428.36,
+      "sample": "whoosh_deep",
+      "gain": 0.55,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 428.36,
+      "note": "Slash into Same-Day Dec 10 Batch Zero Audit"
+    },
+    {
+      "t": 429.76,
+      "sample": "paper_rustle",
+      "gain": 0.54,
+      "pan": 0,
+      "role": "document",
+      "anchor": 429.76,
+      "note": "Batch Zero Audit Table 1 hits cutting mat"
+    },
+    {
+      "t": 449.56,
+      "sample": "vine_boom",
+      "gain": 0.58,
+      "pan": 0,
+      "role": "impact",
+      "anchor": 449.56,
+      "note": "18 PROJECTS DISQUALIFIED (11,237 MW!)"
+    },
+    {
+      "t": 459.96,
+      "sample": "swish",
+      "gain": 0.46,
+      "pan": 0.12,
+      "role": "transition",
+      "anchor": 459.96000000000004,
+      "note": "12 Base Load + 6 Studied Load highlights"
+    },
+    {
+      "t": 468.06,
+      "sample": "whoosh_sweep",
+      "gain": 0.52,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 468.06,
+      "note": "Into Obsidian Texas Map Batch Zero Red-X strikes"
+    },
+    {
+      "t": 477.96,
+      "sample": "glass_crack",
+      "gain": 0.5,
+      "pan": -0.15,
+      "role": "impact",
+      "anchor": 477.96000000000004,
+      "note": "First red-X strikes slam across Texas"
+    },
+    {
+      "t": 480.76,
+      "sample": "pop_clean",
+      "gain": 0.46,
+      "pan": 0.15,
+      "role": "reveal",
+      "anchor": 480.76,
+      "note": "Remaining Batch Zero disqualifications"
+    },
+    {
+      "t": 489.06,
+      "sample": "ui_click",
+      "gain": 0.46,
+      "pan": 0,
+      "role": "click",
+      "anchor": 489.06,
+      "note": "Dec 17 PUCT / Jan 2027 checkpoints"
+    },
+    {
+      "t": 497.01,
+      "sample": "whoosh_deep",
+      "gain": 0.54,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 497.01,
+      "note": "Exit slash into Chapter 4"
+    },
+    {
+      "t": 497.69,
+      "sample": "whoosh_deep",
+      "gain": 0.54,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 497.69,
+      "note": "Chapter 4 divider"
+    },
+    {
+      "t": 500.69,
+      "sample": "whoosh_light",
+      "gain": 0.48,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 500.69,
+      "note": "Into CoreWeave circular loop"
+    },
+    {
+      "t": 505.74,
+      "sample": "pop_clean",
+      "gain": 0.46,
+      "pan": -0.2,
+      "role": "reveal",
+      "anchor": 505.74,
+      "note": "Node 1 Bank lends"
+    },
+    {
+      "t": 508.94,
+      "sample": "pop_clean",
+      "gain": 0.46,
+      "pan": 0.1,
+      "role": "reveal",
+      "anchor": 508.94,
+      "note": "Node 2-3 Nvidia GPUs"
+    },
+    {
+      "t": 514.04,
+      "sample": "pop_clean",
+      "gain": 0.46,
+      "pan": -0.15,
+      "role": "reveal",
+      "anchor": 514.04,
+      "note": "Node 4-5 Hope OpenAI rents"
+    },
+    {
+      "t": 519.29,
+      "sample": "whoosh_sweep",
+      "gain": 0.52,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 519.29,
+      "note": "CoreWeave Q3 2026 10-Q hits cutting mat"
+    },
+    {
+      "t": 519.89,
+      "sample": "paper_rustle",
+      "gain": 0.54,
+      "pan": 0,
+      "role": "document",
+      "anchor": 519.89,
+      "note": "Balance sheet landing"
+    },
+    {
+      "t": 529.34,
+      "sample": "anvil_drop",
+      "gain": 0.52,
+      "pan": 0.1,
+      "role": "impact",
+      "anchor": 529.34,
+      "note": "$87.5B total liabilities vs $4.0B equity"
+    },
+    {
+      "t": 539.04,
+      "sample": "swish",
+      "gain": 0.48,
+      "pan": -0.12,
+      "role": "transition",
+      "anchor": 539.04,
+      "note": "$46.9B carrying debt + $18.7B leases"
+    },
+    {
+      "t": 552.14,
+      "sample": "whoosh_light",
+      "gain": 0.48,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 552.14,
+      "note": "SEC 2026-2030 Debt Maturity Wall"
+    },
+    {
+      "t": 557.34,
+      "sample": "vine_boom",
+      "gain": 0.56,
+      "pan": 0.05,
+      "role": "impact",
+      "anchor": 557.34,
+      "note": "$11.0B maturing in 2027 alone!"
+    },
+    {
+      "t": 567.09,
+      "sample": "whoosh_deep",
+      "gain": 0.52,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 567.09,
+      "note": "Income Statement shock reveal"
+    },
+    {
+      "t": 567.64,
+      "sample": "paper_swipe",
+      "gain": 0.5,
+      "pan": 0,
+      "role": "document",
+      "anchor": 567.64,
+      "note": "Q3 2026 Operations plate"
+    },
+    {
+      "t": 573.34,
+      "sample": "bruh",
+      "gain": 0.5,
+      "pan": 0.22,
+      "role": "reaction",
+      "anchor": 573.34,
+      "note": "$14M operating income on $8.31B sales!"
+    },
+    {
+      "t": 582.04,
+      "sample": "vine_boom",
+      "gain": 0.58,
+      "pan": 0,
+      "role": "impact",
+      "anchor": 582.04,
+      "note": "$2.02 BILLION net interest expense!"
+    },
+    {
+      "t": 596.34,
+      "sample": "whoosh_light",
+      "gain": 0.48,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 596.34,
+      "note": "GPU Depreciation Collateral Trap"
+    },
+    {
+      "t": 601.04,
+      "sample": "windows_error",
+      "gain": 0.44,
+      "pan": -0.15,
+      "role": "reaction",
+      "anchor": 601.04,
+      "note": "Fast-aging GPU collateral vs fixed debt"
+    },
+    {
+      "t": 609.74,
+      "sample": "whoosh_sweep",
+      "gain": 0.52,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 609.74,
+      "note": "SEC Note 8 Debt Rate Table"
+    },
+    {
+      "t": 613.14,
+      "sample": "marker_scribble",
+      "gain": 0.48,
+      "pan": 0,
+      "role": "writing",
+      "anchor": 613.14,
+      "note": "15% DDTL 1.0 / 12% Magnetar / 11% DDTL 2.0"
+    },
+    {
+      "t": 625.34,
+      "sample": "tension_riser",
+      "gain": 0.52,
+      "pan": 0.1,
+      "role": "tension",
+      "anchor": 625.34,
+      "note": "2031-2032 notes hit 15-16% distressed yields"
+    },
+    {
+      "t": 633.34,
+      "sample": "paper_rustle",
+      "gain": 0.54,
+      "pan": 0,
+      "role": "document",
+      "anchor": 633.34,
+      "note": "Dec 9, 2026 Form 8-K warrant raise"
+    },
+    {
+      "t": 639.04,
+      "sample": "pop_clean",
+      "gain": 0.48,
+      "pan": 0.15,
+      "role": "reveal",
+      "anchor": 639.04,
+      "note": "7M shares + 43M + 50M warrants"
+    },
+    {
+      "t": 649.14,
+      "sample": "whoosh_deep",
+      "gain": 0.52,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 649.14,
+      "note": "Drop OpenAI into the loop"
+    },
+    {
+      "t": 654.04,
+      "sample": "cash_chime",
+      "gain": 0.48,
+      "pan": -0.15,
+      "role": "payment",
+      "anchor": 654.04,
+      "note": "$22B+ CoreWeave-OpenAI contracts"
+    },
+    {
+      "t": 671.34,
+      "sample": "anvil_drop",
+      "gain": 0.54,
+      "pan": 0.12,
+      "role": "impact",
+      "anchor": 671.34,
+      "note": "OpenAI revenue stalled near $50B"
+    },
+    {
+      "t": 685.54,
+      "sample": "whoosh_sweep",
+      "gain": 0.52,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 685.54,
+      "note": "OpenAI $50B funnel vs 286 shells + dominoes"
+    },
+    {
+      "t": 693.74,
+      "sample": "glass_crack",
+      "gain": 0.52,
+      "pan": 0,
+      "role": "impact",
+      "anchor": 693.74,
+      "note": "Cannot rent 286 empty shells \u2014 loop snaps!"
+    },
+    {
+      "t": 699.94,
+      "sample": "ui_click",
+      "gain": 0.5,
+      "pan": -0.24,
+      "role": "click",
+      "anchor": 699.94,
+      "note": "Domino 1 falls"
+    },
+    {
+      "t": 701.74,
+      "sample": "ui_click",
+      "gain": 0.5,
+      "pan": -0.06,
+      "role": "click",
+      "anchor": 701.74,
+      "note": "Domino 2-3 fall"
+    },
+    {
+      "t": 704.04,
+      "sample": "vine_boom",
+      "gain": 0.56,
+      "pan": 0.18,
+      "role": "impact",
+      "anchor": 704.04,
+      "note": "Entire corridor freezes cold"
+    },
+    {
+      "t": 712.74,
+      "sample": "whoosh_deep",
+      "gain": 0.54,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 712.74,
+      "note": "Exit slash into Chapter 5"
+    },
+    {
+      "t": 713.41,
+      "sample": "whoosh_deep",
+      "gain": 0.54,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 713.41,
+      "note": "Chapter 5 divider"
+    },
+    {
+      "t": 716.41,
+      "sample": "whoosh_light",
+      "gain": 0.48,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 716.41,
+      "note": "2000 vs 2026 filing test intro"
+    },
+    {
+      "t": 723.86,
+      "sample": "paper_rustle",
+      "gain": 0.52,
+      "pan": -0.1,
+      "role": "document",
+      "anchor": 723.86,
+      "note": "Pets.com Q3 2000 filings drop on desk"
+    },
+    {
+      "t": 730.26,
+      "sample": "whoosh_sweep",
+      "gain": 0.5,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 730.26,
+      "note": "Feb 2000 IPO & Sock Puppet comedy"
+    },
+    {
+      "t": 735.66,
+      "sample": "cash_chime",
+      "gain": 0.48,
+      "pan": -0.15,
+      "role": "payment",
+      "anchor": 735.66,
+      "note": "$82.5M IPO raised"
+    },
+    {
+      "t": 750.76,
+      "sample": "pop_clean",
+      "gain": 0.48,
+      "pan": 0.1,
+      "role": "reveal",
+      "anchor": 750.76,
+      "note": "27% below cost kibble shipping"
+    },
+    {
+      "t": 760.06,
+      "sample": "paper_swipe",
+      "gain": 0.5,
+      "pan": 0,
+      "role": "document",
+      "anchor": 760.06,
+      "note": "Pets.com Q3 2000 Operations plate"
+    },
+    {
+      "t": 767.66,
+      "sample": "spongebob_fail",
+      "gain": 0.46,
+      "pan": 0.2,
+      "role": "reaction",
+      "anchor": 767.66,
+      "note": "-$6.9M gross loss + $60.7M ads -> -$84.9M loss"
+    },
+    {
+      "t": 781.86,
+      "sample": "whoosh_deep",
+      "gain": 0.52,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 781.86,
+      "note": "Pets.com Nov 7 2000 Form 8-K liquidation"
+    },
+    {
+      "t": 782.46,
+      "sample": "paper_rustle",
+      "gain": 0.54,
+      "pan": 0,
+      "role": "document",
+      "anchor": 782.46,
+      "note": "Form 8-K lands on desk"
+    },
+    {
+      "t": 791.06,
+      "sample": "anvil_drop",
+      "gain": 0.52,
+      "pan": 0,
+      "role": "impact",
+      "anchor": 791.06,
+      "note": "9:00 AM zero offers \u2014 255 of 320 laid off"
+    },
+    {
+      "t": 801.76,
+      "sample": "undertaker_bell",
+      "gain": 0.46,
+      "pan": 0,
+      "role": "impact",
+      "anchor": 801.76,
+      "note": "Closed at 9 cents \u2014 dead 268 days after IPO"
+    },
+    {
+      "t": 808.26,
+      "sample": "whoosh_sweep",
+      "gain": 0.54,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 808.26,
+      "note": "THE KNOCKOUT: Sept 30 2000 Balance Sheet"
+    },
+    {
+      "t": 808.86,
+      "sample": "paper_rustle",
+      "gain": 0.52,
+      "pan": 0,
+      "role": "document",
+      "anchor": 808.86,
+      "note": "Balance sheet lands"
+    },
+    {
+      "t": 818.76,
+      "sample": "pop_clean",
+      "gain": 0.48,
+      "pan": 0.1,
+      "role": "reveal",
+      "anchor": 818.76,
+      "note": "ZERO long-term bank debt!"
+    },
+    {
+      "t": 827.06,
+      "sample": "marker_scribble",
+      "gain": 0.48,
+      "pan": 0,
+      "role": "writing",
+      "anchor": 827.06,
+      "note": "Only $719,000 in capital leases"
+    },
+    {
+      "t": 840.16,
+      "sample": "whoosh_deep",
+      "gain": 0.55,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 840.16,
+      "note": "Obsidian Side-by-Side Knockout: Equity vs Debt"
+    },
+    {
+      "t": 845.76,
+      "sample": "vine_boom",
+      "gain": 0.56,
+      "pan": 0.15,
+      "role": "impact",
+      "anchor": 845.76,
+      "note": "$719K leases vs $46.9B CoreWeave debt!"
+    },
+    {
+      "t": 858.46,
+      "sample": "glass_crack",
+      "gain": 0.5,
+      "pan": 0.15,
+      "role": "impact",
+      "anchor": 858.46,
+      "note": "Leverage transmits losses straight into banks"
+    },
+    {
+      "t": 871.41,
+      "sample": "whoosh_deep",
+      "gain": 0.54,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 871.41,
+      "note": "Exit slash into Chapter 6"
+    },
+    {
+      "t": 872.08,
+      "sample": "whoosh_deep",
+      "gain": 0.54,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 872.0799999999999,
+      "note": "Chapter 6 divider"
+    },
+    {
+      "t": 874.98,
+      "sample": "whoosh_light",
+      "gain": 0.48,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 874.9799999999999,
+      "note": "Honest counter-case 2001 dark fiber"
+    },
+    {
+      "t": 882.13,
+      "sample": "pop_clean",
+      "gain": 0.48,
+      "pan": 0.12,
+      "role": "reveal",
+      "anchor": 882.13,
+      "note": "Amazon & Chewy survived on cheap leftovers"
+    },
+    {
+      "t": 891.83,
+      "sample": "whoosh_sweep",
+      "gain": 0.52,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 891.8299999999999,
+      "note": "Final Texas Data Center Map split"
+    },
+    {
+      "t": 896.43,
+      "sample": "pop_clean",
+      "gain": 0.48,
+      "pan": -0.15,
+      "role": "reveal",
+      "anchor": 896.43,
+      "note": "24% emerald cash-backed Big Tech dots"
+    },
+    {
+      "t": 909.73,
+      "sample": "cash_chime",
+      "gain": 0.48,
+      "pan": 0.18,
+      "role": "payment",
+      "anchor": 909.7299999999999,
+      "note": "Hyperscalers buy shells at bankruptcy discounts"
+    },
+    {
+      "t": 921.93,
+      "sample": "whoosh_deep",
+      "gain": 0.52,
+      "pan": 0,
+      "role": "transition",
+      "anchor": 921.93,
+      "note": "Three concrete checkpoints"
+    },
+    {
+      "t": 924.73,
+      "sample": "ui_click",
+      "gain": 0.46,
+      "pan": -0.2,
+      "role": "click",
+      "anchor": 924.7299999999999,
+      "note": "Checkpoint 1: Dec 17 PUCT meeting"
+    },
+    {
+      "t": 930.13,
+      "sample": "ui_click",
+      "gain": 0.46,
+      "pan": 0,
+      "role": "click",
+      "anchor": 930.13,
+      "note": "Checkpoint 2: Jan 2027 Batch Zero restart"
+    },
+    {
+      "t": 934.73,
+      "sample": "ui_click",
+      "gain": 0.46,
+      "pan": 0.2,
+      "role": "click",
+      "anchor": 934.7299999999999,
+      "note": "Checkpoint 3: 15-16% yields vs $50B OpenAI"
+    },
+    {
+      "t": 939.43,
+      "sample": "tension_riser",
+      "gain": 0.5,
+      "pan": 0,
+      "role": "tension",
+      "anchor": 939.43,
+      "note": "Into Obsidian Goosebump Finale"
+    },
+    {
+      "t": 951.33,
+      "sample": "vine_boom",
+      "gain": 0.54,
+      "pan": 0,
+      "role": "impact",
+      "anchor": 951.3299999999999,
+      "note": "Final verdict: leverage on empty concrete"
+    }
+  ]
+}

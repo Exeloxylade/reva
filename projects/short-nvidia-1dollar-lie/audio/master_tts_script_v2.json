@@ -1,0 +1,26 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "voice": "voice_ku4zdthyaei6",
+  "turns": [
+    {
+      "style": "fast, energetic, punchy British explainer hook, rapid crisp delivery, zero dragging",
+      "text": "Nvidia's CEO just cut his salary to ONE DOLLAR, gave up one hundred eighty-nine million, and STILL woke up worth one hundred nine billion. Facebook is crying: 'Bro went from one hundred ninety-two billion to one hundred ninety-one point nine nine nine billion — how will he eat?' <chuckle> You'd be eating instant noodles by Tuesday — yet Jensen Huang just ran Wall Street's cleanest magic trick."
+    },
+    {
+      "style": "witty dry British comedy, brisk lively rhythm",
+      "text": "Somebody start a GoFundMe! Except with that much Nvidia stock, one normal eleven-day rebound puts all one hundred eighty-nine million right back. That's like dropping a quarter and finding a yacht in your couch cushions. Even funnier — last year he still made thirty-six point three million: twenty-four point eight million stock, six million bonus, and four million 'other.' What is four million of 'other' — leather jackets?!"
+    },
+    {
+      "style": "sharp rapid-fire finance explainer, bright punchy energy",
+      "text": "Billionaires LOVE a one-dollar salary because paychecks are a tax trap. Make a million in California and the IRS eats half your pizza — over fifty percent gone! Stock? Zero tax until you sell. Need cash? Like Steve Jobs and Mark Zuckerberg, pledge your shares at a bank and borrow fifty million. Loans aren't income — ZERO tax."
+    },
+    {
+      "style": "mischievous sharp investigative punch, crisp fast pace",
+      "text": "So why announce ONE DOLLAR right now? Magician's trick: wave the shiny dollar in your left hand, so nobody reads Nvidia's real SEC Form NT 10-Q in the right. Delayed filing, controls 'not effective,' DOJ and SEC circling — while the interim CFO quietly got twenty point two five million! Wait — the CEO goes on a one-dollar diet while the substitute teacher gets twenty million?!"
+    },
+    {
+      "style": "wry authoritative mic-drop closer, crisp confident punch",
+      "text": "A one-dollar salary isn't a sacrifice — it's tax code and PR distraction rolled into one. One dollar on paper, billions in reality — genius, or scam?"
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>EP2 Thumb A — Pure White Editorial Pattern-Interrupt</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #ffffff;
+    font-family: "Segoe UI", "Inter", "Arial Black", sans-serif;
+  }
+  .stage {
+    position: relative; width: 1920px; height: 1080px;
+    background:
+      radial-gradient(circle at 75% 32%, rgba(15, 23, 42, 0.13) 0%, rgba(15, 23, 42, 0.04) 24%, rgba(255,255,255,0) 44%),
+      radial-gradient(circle at 24% 78%, rgba(16, 185, 129, 0.12) 0%, rgba(255,255,255,0) 42%),
+      radial-gradient(#cbd5e1 2px, transparent 2px);
+    background-size: 100% 100%, 100% 100%, 42px 42px;
+    background-color: #ffffff;
+  }
+  /* Subtle tilted SEC filing ghost on far right edge */
+  .sec-ghost {
+    position: absolute; right: -40px; top: 40px; width: 520px;
+    opacity: 0.09; transform: rotate(7deg); filter: grayscale(100%) contrast(1.3);
+    border: 2px solid #94a3b8;
+  }
+  /* Tighter, BIGGER, sharp studio-graded Jensen Huang on right */
+  .ceo-wrap {
+    position: absolute; right: -70px; bottom: -255px; width: 1220px; height: 1330px;
+    pointer-events: none;
+  }
+  .ceo-img {
+    width: 100%; height: 100%; object-fit: contain; object-position: bottom center;
+    transform: scaleX(-1);
+    filter: contrast(1.18) saturate(1.12) brightness(1.03)
+            drop-shadow(-18px 18px 28px rgba(15, 23, 42, 0.24));
+  }
+  /* Crisp editorial left stack */
+  .left-col {
+    position: absolute; left: 74px; top: 64px; width: 880px;
+    display: flex; flex-direction: column; align-items: flex-start;
+  }
+  .pill {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 12px;
+    font-size: 42px; font-weight: 900; letter-spacing: 3.5px; text-transform: uppercase;
+  }
+  .pill-top {
+    background: #111827; color: #ffffff;
+    box-shadow: 0 8px 0 #dc2626;
+    margin-bottom: 6px;
+  }
+  .num-one-wrap {
+    position: relative; display: inline-block; line-height: 0.92;
+    margin-top: 4px;
+  }
+  .num-one {
+    font-family: "Arial Black", "Impact", "Segoe UI", sans-serif;
+    font-size: 335px; font-weight: 900; letter-spacing: -10px;
+    color: #0f172a;
+    text-shadow: 10px 10px 0 rgba(15, 23, 42, 0.10);
+  }
+  .salary-tag {
+    position: absolute; left: 456px; top: 136px;
+    font-size: 80px; font-weight: 900; letter-spacing: 2px;
+    color: #64748b; text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .slash-svg {
+    position: absolute; left: -36px; top: 16px; width: 520px; height: 310px;
+    overflow: visible;
+  }
+  .arrow-row {
+    position: relative; width: 100%; height: 124px; margin: 4px 0 8px 24px;
+  }
+  .pill-bot {
+    background: #15803d; color: #ffffff;
+    box-shadow: 0 8px 0 #052e16;
+    margin-bottom: 10px;
+  }
+  .num-billions {
+    font-family: "Arial Black", "Impact", "Segoe UI", sans-serif;
+    font-size: 232px; font-weight: 900; letter-spacing: -7px; line-height: 0.94;
+    color: #16a34a;
+    -webkit-text-stroke: 8px #052e16;
+    paint-order: stroke fill;
+    text-shadow: 12px 12px 0 rgba(5, 46, 22, 0.16);
+  }
+  /* Bold crimson stamp floating cleanly top-center-right */
+  .stamp {
+    position: absolute; left: 500px; top: 438px;
+    transform: rotate(-7deg);
+    background: #dc2626; color: #ffffff;
+    border: 7px solid #0f172a;
+    border-radius: 14px;
+    padding: 14px 34px;
+    font-family: "Arial Black", "Impact", sans-serif;
+    font-size: 68px; font-weight: 900; letter-spacing: 2px;
+    box-shadow: 10px 10px 0 #0f172a;
+    text-transform: uppercase;
+    z-index: 5;
+  }
+  /* Subtle Weird Protocol corner bar (top-right, clear of duration badge) */
+  .top-accent {
+    position: absolute; top: 0; left: 0; right: 0; height: 14px;
+    background: linear-gradient(90deg, #dc2626 0%, #dc2626 48%, #16a34a 48%, #16a34a 100%);
+    z-index: 8;
+  }
+  /* Hanging Little Weirdo peeking half-body cleanly in the top-right corner! */
+  .hanging-weirdo {
+    position: absolute; right: 16px; top: -124px; width: 310px;
+    transform: rotate(-10deg);
+    transform-origin: top center;
+    filter: drop-shadow(-6px 10px 0 rgba(15, 23, 42, 0.14));
+    z-index: 6;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="top-accent"></div>
+  <img class="sec-ghost" src="assets/docs/nvda_nt10q_cover_plate.png" alt="" />
+
+  <div class="left-col">
+    <div class="pill pill-top">ON PAPER</div>
+    <div class="num-one-wrap">
+      <div class="num-one">$1</div>
+      <div class="salary-tag">SALARY</div>
+      <!-- Thick hand-drawn red marker slash through $1 -->
+      <svg class="slash-svg" viewBox="0 0 520 310">
+        <path d="M 18 262 Q 245 142 465 36" fill="none" stroke="#dc2626" stroke-width="34" stroke-linecap="round" />
+        <path d="M 28 272 Q 250 156 472 52" fill="none" stroke="#991b1b" stroke-width="10" stroke-linecap="round" opacity="0.55" />
+      </svg>
+    </div>
+
+    <div class="arrow-row">
+      <svg width="460" height="120" viewBox="0 0 460 120" style="overflow:visible;">
+        <path d="M 135 6 Q 112 66 155 104" fill="none" stroke="#dc2626" stroke-width="22" stroke-linecap="round" />
+        <path d="M 118 76 L 159 109 L 178 60" fill="none" stroke="#dc2626" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </div>
+
+    <div class="pill pill-bot">IN REALITY</div>
+    <div class="num-billions">$109B</div>
+  </div>
+
+  <div class="stamp">THE TRICK</div>
+
+  <img class="hanging-weirdo" src="shared/sprites/weirdo_upside_down_peek.png" alt="Hanging Little Weirdo" />
+
+  <div class="ceo-wrap">
+    <img class="ceo-img" src="assets/photos/jensen_huang_cutout.png" alt="Jensen Huang" />
+  </div>
+</div>
+<script>
+window.DUR = 1.0;
+window.EV = [];
+window.render = function(){};
+window.setTime = window.render;
+window.TEXTS = () => [{ id: "t", text: "ON PAPER $1 SALARY IN REALITY $109B THE TRICK", opacity: 1 }];
+window.addEventListener("load", () => {
+  window.READY = true;
+  document.body.dataset.ready = "1";
+});
+</script>
+</body>
+</html>

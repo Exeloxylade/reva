@@ -1,0 +1,50 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "speakers": [
+    { "speaker": "Narrator", "voice": "Sadaltager" },
+    { "speaker": "Boss", "voice": "Algenib" },
+    { "speaker": "Nick", "voice": "Puck" }
+  ],
+  "turns": [
+    {
+      "speaker": "Narrator",
+      "style": "dramatic documentary hook, brisk steady cadence",
+      "text": "One twenty-eight-year-old trader hid a BILLION-dollar loss inside a single secret error account... and destroyed a two-hundred-thirty-three-year-old British bank in a single weekend."
+    },
+    {
+      "speaker": "Narrator",
+      "style": "warm, calm documentary narrator, clear deliberate pacing",
+      "text": "<long pause> Every bad trade went straight into Account Triple-Eight-Eight-Eight. Off the books. Completely invisible to London."
+    },
+    {
+      "speaker": "Boss",
+      "style": "older posh British executive, bewildered and suspicious",
+      "text": "<throat-clearing> Wait a second... how is ONE guy in Singapore making ALL of our profits?"
+    },
+    {
+      "speaker": "Nick",
+      "style": "breezy, overly confident young male, quick grin",
+      "text": "Pure skill."
+    },
+    {
+      "speaker": "Nick",
+      "style": "quiet wry deadpan confession, tiny pause before speaking",
+      "text": "<short pause> Mostly."
+    },
+    {
+      "speaker": "Narrator",
+      "style": "tense, building thriller suspense, firm clear projection",
+      "text": "<short pause> Then, in January nineteen ninety-five, an earthquake struck Kobe, Japan. The Tokyo market plunged... and Nick's secret bet exploded."
+    },
+    {
+      "speaker": "Narrator",
+      "style": "sharp, punchy rhythmic escalation, dramatic weight",
+      "text": "Eight hundred twenty-seven MILLION pounds vanished. Barings collapsed overnight... and was sold for ONE single pound."
+    },
+    {
+      "speaker": "Narrator",
+      "style": "somber, reflective, unhurried emotional documentary finale",
+      "text": "<long pause> Two hundred thirty-three years to build... <short pause> and one pound to buy."
+    }
+  ]
+}

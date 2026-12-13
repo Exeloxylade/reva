@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Weird Protocol — Ch1: The Number (ERCOT Dec 10 &amp; Texas Data Center Map)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0b0e17; }
+  #fx { display: block; width: 1920px; height: 1080px; background: #0b0e17; }
+</style>
+</head>
+<body>
+<canvas id="fx" width="1920" height="1080"></canvas>
+<script src="shared/scee_draw.js"></script>
+<script src="shared/ep3_anim.js"></script>
+<script src="shared/ep3_props.js"></script>
+<script src="shared/editorial_map_kit.js"></script>
+<script>
+"use strict";
+
+// Global offset: 0.000s -> 152.960s
+const DUR = 152.960;
+window.DUR = DUR;
+
+// 29 curated SFX cues (~11.4/min — crisp, ear-approved sfx_vault whitelist)
+window.EV = [
+  { t: 0.45,  sample: "camera_shutter",  gain: 0.46, pan: -0.15, role: "photo",      anchor: 0.45,   note: "Pets.com 2000 warehouse opener" },
+  { t: 5.55,  sample: "vine_boom",       gain: 0.58, pan:  0.12, role: "impact",     anchor: 5.55,   note: "286 Texas data centers bank money reveal" },
+  { t: 10.60, sample: "pop_clean",       gain: 0.48, pan:  0.00, role: "reveal",     anchor: 10.60,  note: "286x bigger stamp" },
+  { t: 17.60, sample: "whoosh_deep",     gain: 0.52, pan:  0.00, role: "transition", anchor: 17.60,  note: "Slash wipe to ERCOT cutting mat" },
+  { t: 18.25, sample: "paper_rustle",    gain: 0.54, pan:  0.00, role: "document",   anchor: 18.25,  note: "ERCOT Dec 10 Impact Report hits desk" },
+  { t: 29.80, sample: "swish",           gain: 0.46, pan: -0.10, role: "transition", anchor: 29.80,  note: "56,000 data points highlight" },
+  { t: 37.25, sample: "pop_clean",       gain: 0.50, pan:  0.10, role: "reveal",     anchor: 37.25,  note: "429 facilities row highlighted" },
+  { t: 45.95, sample: "anvil_drop",      gain: 0.54, pan:  0.00, role: "impact",     anchor: 45.95,  note: "286 = 67% NO end-use customer slam" },
+  { t: 49.40, sample: "bruh",            gain: 0.48, pan:  0.22, role: "reaction",   anchor: 49.40,  note: "Zero customer deadpan punchline" },
+  { t: 59.45, sample: "marker_scribble", gain: 0.46, pan:  0.00, role: "writing",    anchor: 59.45,  note: "61% of all electricity circle" },
+  { t: 63.35, sample: "whoosh_sweep",    gain: 0.52, pan:  0.00, role: "transition", anchor: 63.35,  note: "Wipe into full Texas 429-site Data Center Map" },
+  { t: 68.80, sample: "ui_click",        gain: 0.44, pan: -0.22, role: "click",      anchor: 68.80,  note: "Permian Basin cluster lock" },
+  { t: 71.50, sample: "ui_click",        gain: 0.44, pan: -0.05, role: "click",      anchor: 71.50,  note: "Abilene Stargate 1.2 GW lock" },
+  { t: 78.50, sample: "ui_click",        gain: 0.44, pan:  0.18, role: "click",      anchor: 78.50,  note: "DFW / Austin-SA / Houston lock" },
+  { t: 86.75, sample: "tension_riser",   gain: 0.52, pan:  0.00, role: "tension",    anchor: 86.75,  note: "177.4 GW tower climbing" },
+  { t: 92.20, sample: "whoosh_light",    gain: 0.46, pan:  0.15, role: "transition", anchor: 92.20,  note: "Shift to GW Tower Comparison" },
+  { t: 99.70, sample: "pop_clean",       gain: 0.50, pan: -0.18, role: "reveal",     anchor: 99.70,  note: "91.1 GW Texas record peak line" },
+  { t: 102.60,sample: "vine_boom",       gain: 0.54, pan:  0.15, role: "impact",     anchor: 102.60, note: "Nearly DOUBLE entire state reveal" },
+  { t: 105.70,sample: "whoosh_light",    gain: 0.48, pan:  0.00, role: "transition", anchor: 105.70, note: "Skeptic counter-argument cut" },
+  { t: 112.40,sample: "paper_swipe",     gain: 0.48, pan: -0.15, role: "document",   anchor: 112.40, note: "Duplicate queue paperwork swipe" },
+  { t: 121.60,sample: "whoosh_sweep",    gain: 0.52, pan:  0.00, role: "transition", anchor: 121.60, note: "Camera zoom onto Region C Dallas-Fort Worth" },
+  { t: 127.10,sample: "pop_clean",       gain: 0.50, pan:  0.15, role: "reveal",     anchor: 127.10, note: "57% water vs 12% power disparity" },
+  { t: 136.40,sample: "swish",           gain: 0.46, pan:  0.00, role: "transition", anchor: 136.40, note: "89% closed-loop power trade-off" },
+  { t: 145.10,sample: "anvil_drop",      gain: 0.50, pan: -0.15, role: "impact",     anchor: 145.10, note: "118 diesel backup loads / 66 GW SB6" },
+  { t: 152.50,sample: "whoosh_deep",     gain: 0.52, pan:  0.00, role: "transition", anchor: 152.50, note: "Exit slash wipe into Ch2" }
+];
+
+const canvas = document.getElementById("fx");
+const ctx = canvas.getContext("2d");
+
+const SPRITES = {
+  ercot_impact:           "assets/docs/ercot_impact_plate.png",
+  weirdo_shock_head_grab: "shared/sprites/weirdo_shock_head_grab.png",
+  weirdo_pointer_talk:    "shared/sprites/weirdo_pointer_talk.png",
+  weirdo_pointer_blink:   "shared/sprites/weirdo_pointer_blink.png",
+  weirdo_deadpan_pointer: "shared/sprites/weirdo_deadpan_pointer.png",
+  weirdo_idle_talk:       "shared/sprites/weirdo_idle_talk.png",
+  weirdo_idle_blink:      "shared/sprites/weirdo_idle_blink.png",
+  weirdo_deadpan_idle:    "shared/sprites/weirdo_deadpan_idle.png",
+  weirdo_thinking_glasses:"shared/sprites/weirdo_thinking_glasses.png",
+  weirdo_panic_fire:      "shared/sprites/weirdo_panic_fire.png",
+  weirdo_panic_fire_b:    "shared/sprites/weirdo_panic_fire_b.png",
+  cat_unimpressed:        "shared/sprites/cat_unimpressed.png",
+  debt_bag:               "shared/sprites/debt_bag.png",
+};
+
+let d, ep, props, mapKit, IMGS = {};
+let lastT = -1;
+
+// SCENE 1A (0.00 -> 17.65s): ColdFusion Obsidian Hook (Locked Word-for-Word!)
+function renderHook(t) {
+  ep.withCamera(t, 0, 17.65, { z0: 1.00, z1: 1.045, shakeAt: 5.55, shakeAmp: 12, shakeDur: 0.35 }, () => {
+    ep.drawObsidianStage(t, "#ef4444");
+
+    // Top discreet broadcast eyebrow
+    ctx.fillStyle = "rgba(255,255,255,0.08)";
+    ctx.fillRect(620, 44, 680, 42);
+    ctx.fillStyle = "#dc2626";
+    ctx.fillRect(620, 44, 10, 42);
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = `800 19px ${ep.FONT_MONO}`;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("ERCOT FILING · DEC 10, 2026 INVESTIGATION", 965, 65);
+    ep.trackText("eyebrow", "ERCOT FILING DEC 10 2026", 620, 44, 680, 42);
+
+    // Left Side: 2000 Pets.com warehouse + Sock Puppet
+    const leftU = d.easeOut(d.inv(t, 0.0, 1.4));
+    ctx.save();
+    ctx.globalAlpha = 0.25 + 0.75 * leftU;
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = `900 32px ${ep.FONT_MONO}`;
+    ctx.textAlign = "center";
+    ctx.fillText("2000 · PETS.COM", 440, 185);
+    props.drawServerShell(440, 430, 420, 250, { t, occupied: false, cracked: t > 3.6, label: "EMPTY WAREHOUSE" });
+    props.drawSockPuppet(645, 515, 0.62, t, t > 3.6);
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = `800 24px ${ep.FONT_MONO}`;
+    ctx.fillText("IPO EQUITY · NO CUSTOMERS", 440, 625);
+    ctx.restore();
+    ep.trackText("l_hook", "2000 PETS.COM EMPTY WAREHOUSE", 220, 160, 440, 480);
+
+    // Center divider arrow
+    const arrU = d.easeOut(d.inv(t, 4.6, 5.4));
+    if (arrU > 0.02) {
+      ctx.save();
+      ctx.globalAlpha = arrU;
+      ctx.fillStyle = "#facc15";
+      ctx.font = `900 54px ${ep.FONT_BOLD}`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("VS", 920, 420);
+      ctx.restore();
+    }
+
+    // Right Side: 2026 Texas — Giant liquid-fill "286" + BANK MONEY
+    const rightU = d.easeOut(d.inv(t, 4.9, 6.8));
+    if (rightU > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = rightU;
+      ctx.fillStyle = "#fca5a5";
+      ctx.font = `900 32px ${ep.FONT_MONO}`;
+      ctx.textAlign = "center";
+      ctx.fillText("2026 · TEXAS GRID", 1420, 185);
+      ep.drawLiquidNumber(1420, 380, "286", 240, d.inv(t, 5.1, 8.2), "#ffffff", "#ef4444", t);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `900 36px ${ep.FONT_BOLD}`;
+      ctx.fillText("EMPTY DATA CENTERS", 1420, 545);
+      ctx.fillStyle = "#facc15";
+      ctx.font = `900 28px ${ep.FONT_MONO}`;
+      ctx.fillText("BUILT WITH BANK MONEY", 1420, 600);
+      ctx.restore();
+      ep.trackText("r_hook", "2026 TEXAS 286 EMPTY DATA CENTERS BANK MONEY", 1120, 160, 600, 480);
+    }
+
+    // Bottom punchline banner + Little Weirdo Shocked (10.5s -> 17.65s)
+    const botU = d.easeBack(d.inv(t, 10.4, 11.2));
+    if (botU > 0.02) {
+      ctx.save();
+      ctx.translate(960, 815);
+      ctx.scale(botU, botU);
+      ctx.fillStyle = "#dc2626";
+      ctx.fillRect(-480, -48, 960, 96);
+      ctx.strokeStyle = "#facc15"; ctx.lineWidth = 4;
+      ctx.strokeRect(-480, -48, 960, 96);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `900 40px ${ep.FONT_BOLD}`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(t > 13.8 ? "TEXAS POWER COMPANY JUST PROVED IT" : "PETS.COM WITH LEVERAGE · 286x BIGGER", 0, 2);
+      ctx.restore();
+      ep.drawActor("weirdo_shock_head_grab", 1690, 825, 250, t, { enterAt: 10.6, mood: "shock" });
+      ep.drawActor("debt_bag", 230, 825, 200, t, { enterAt: 6.2 });
+    }
+  });
+}
+
+// SCENE 1B (17.65 -> 63.35s): HMW Teal Cutting Mat — Official ERCOT Dec 10 Filing
+function renderErcotFiling(t) {
+  const lt = t - 17.65;
+  document.body.dataset.role = "evidence-doc";
+  ep.withCamera(t, 17.65, 63.35, { z0: 1.00, z1: 1.035, shakeAt: 45.95, shakeAmp: 10, shakeDur: 0.30 }, () => {
+    ep.drawCuttingMat(t, "PRIMARY FILING · ERCOT · PUCT PROJECT 59142");
+
+    // Scrolling real verified ERCOT Impact Report table on left/center
+    const docEnter = d.easeBack(d.inv(lt, 0.25, 0.85));
+    const scrollF = d.easeInOut(d.inv(t, 36.0, 56.0)) * 0.14;
+    const hls = [
+      { x: 0.03, y: 0.214, w: 0.94, h: 0.040, col: "#fef08a", prog: d.inv(t, 37.2, 38.6) }, // 429 facilities
+      { x: 0.03, y: 0.263, w: 0.94, h: 0.040, col: "#fecaca", prog: d.inv(t, 45.9, 47.4) }, // 286 (67%) NO customer
+      { x: 0.03, y: 0.312, w: 0.94, h: 0.040, col: "#fef08a", prog: d.inv(t, 59.4, 60.8) }, // 61% of power
+    ];
+    ep.drawDocumentPlate("ercot_impact", 110, 138, 1140, 850, "ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf", scrollF, hls, {
+      rot: -0.012, scale: docEnter
+    });
+
+    // Right focal spotlight callout (ONE clean bold stat block, zero dashboard clutter!)
+    const rx = 1580;
+    if (t < 45.8) {
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = `900 28px ${ep.FONT_MONO}`;
+      ctx.textAlign = "center";
+      ctx.fillText("DEC 10, 2026", rx, 230);
+      ctx.fillStyle = "#facc15";
+      ctx.font = `900 132px ${ep.FONT_BOLD}`;
+      ctx.fillText(t < 37.0 ? "56K" : "429", rx, 370);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `800 32px ${ep.FONT_SANS}`;
+      ctx.fillText(t < 37.0 ? "RFI DATA POINTS" : "SURVEYED SITES", rx, 460);
+      ep.drawActor("weirdo_pointer_talk", rx, 760, 290, t, { talking: true, enterAt: 18.4, flipX: true });
+      ep.trackText("stat_1b", t < 37.0 ? "DEC 10 2026 56K DATA POINTS" : "429 SURVEYED SITES", 1320, 200, 520, 320);
+    } else {
+      // 286 (67%) ZERO CUSTOMERS shock stat!
+      const slamU = d.easeBack(d.inv(t, 45.95, 46.5));
+      ctx.save();
+      ctx.translate(rx, 355);
+      ctx.scale(slamU, slamU);
+      ctx.fillStyle = "#dc2626";
+      ctx.fillRect(-255, -145, 510, 290);
+      ctx.strokeStyle = "#facc15"; ctx.lineWidth = 5;
+      ctx.strokeRect(-255, -145, 510, 290);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `900 132px ${ep.FONT_BOLD}`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("286", 0, -35);
+      ctx.fillStyle = "#fef08a";
+      ctx.font = `900 34px ${ep.FONT_MONO}`;
+      ctx.fillText("67% · ZERO CUSTOMERS", 0, 58);
+      if (t > 59.4) {
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `800 26px ${ep.FONT_MONO}`;
+        ctx.fillText("61% OF ALL POWER REQUESTED", 0, 108);
+      }
+      ctx.restore();
+      ep.drawActor(t > 49.3 && t < 53.5 ? "cat_unimpressed" : "weirdo_shock_head_grab", rx, 775, 290, t, { enterAt: 46.0 });
+      ep.trackText("stat_286", "286 SITES 67% ZERO CUSTOMERS 61% POWER", 1320, 200, 520, 320);
+    }
+  });
+}
+
+// SCENE 1C (63.35 -> 92.20s): REUSABLE TEXAS DATA CENTER MAP (EditorialMapKit!)
+function renderTexasMapSurvey(t) {
+  document.body.dataset.role = "";
+  ep.drawEditorialCanvas(t, "CHAPTER 01 · TEXAS DATA CENTER MAP", "SOURCE: ERCOT DEC 10, 2026");
+
+  const revealU = d.easeOut(d.inv(t, 63.8, 76.5));
+  const emptyU  = d.easeInOut(d.inv(t, 77.5, 81.0));
+
+  // Smooth camera glide synced exactly to spoken Permian (69.8s), Abilene (72s), DFW (79.3s)
+  let cam = { focusLon: -99.85, focusLat: 31.25, zoom: 1.02 };
+  let hlHub = null;
+  if (t >= 68.8 && t < 71.5) {
+    const u = d.easeInOut(d.inv(t, 68.8, 70.0));
+    cam = { focusLon: d.lerp(-99.85, -102.6, u), focusLat: d.lerp(31.25, 31.3, u), zoom: d.lerp(1.02, 1.38, u) };
+    hlHub = "permian";
+  } else if (t >= 71.5 && t < 78.5) {
+    const u = d.easeInOut(d.inv(t, 71.5, 73.0));
+    cam = { focusLon: d.lerp(-102.6, -99.73, u), focusLat: d.lerp(31.3, 32.45, u), zoom: d.lerp(1.38, 1.48, u) };
+    hlHub = "abilene";
+  } else if (t >= 78.5 && t < 83.2) {
+    const u = d.easeInOut(d.inv(t, 78.5, 79.8));
+    cam = { focusLon: d.lerp(-99.73, -97.2, u), focusLat: d.lerp(32.45, 31.4, u), zoom: d.lerp(1.48, 1.24, u) };
+    hlHub = "dfw";
+  } else if (t >= 83.2) {
+    const u = d.easeInOut(d.inv(t, 83.2, 85.0));
+    cam = { focusLon: d.lerp(-97.2, -99.85, u), focusLat: d.lerp(31.4, 31.25, u), zoom: d.lerp(1.24, 1.03, u) };
+  }
+
+  // Left 65% of screen: Crisp Editorial Texas Data Center Map!
+  mapKit.drawTexasMap({
+    x: 84, y: 108, w: 1180, h: 900, t,
+    theme: "editorial",
+    revealU,
+    emptyHighlightU: emptyU,
+    highlightHub: hlHub,
+    cam
+  });
+
+  // Right 30% clean single focal ledger (zero SaaS dashboard boxes!)
+  const rx = 1580;
+  const shownSites = Math.round(429 * revealU);
+  const shownGw = (177.4 * d.easeOut(d.inv(t, 64.5, 87.8))).toFixed(1);
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#64748b";
+  ctx.font = `800 22px ${ep.FONT_MONO}`;
+  ctx.fillText(emptyU > 0.5 ? "UNCONTRACTED SHELLS" : "ERCOT SURVEYED SITES", rx, 195);
+
+  ctx.fillStyle = emptyU > 0.5 ? "#dc2626" : "#0f172a";
+  ctx.font = `900 124px ${ep.FONT_BOLD}`;
+  ctx.fillText(emptyU > 0.5 ? "286" : String(shownSites), rx, 310);
+
+  ctx.fillStyle = "#111827";
+  ctx.font = `800 28px ${ep.FONT_SANS}`;
+  ctx.fillText(emptyU > 0.5 ? "OF 429 HAVE ZERO CUSTOMERS" : "TEXAS DATA CENTERS", rx, 395);
+
+  // Horizontal ink divider
+  d.sketchLine(1340, 445, 1820, 445, "#0f172a", 4, 21);
+
+  // Live climbing GW demand readout
+  ctx.fillStyle = "#b91c1c";
+  ctx.font = `900 84px ${ep.FONT_BOLD}`;
+  ctx.fillText(`${shownGw} GW`, rx, 540);
+  ctx.fillStyle = "#475569";
+  ctx.font = `800 22px ${ep.FONT_MONO}`;
+  ctx.fillText(t > 88.5 ? "184.3 GW GROSS PEAK BY 2032" : "TOTAL POWER REQUESTED", rx, 608);
+
+  // Clean 2-dot map legend
+  ctx.fillStyle = "#dc2626";
+  ctx.beginPath(); ctx.arc(1395, 678, 9, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#0f172a"; ctx.font = `800 20px ${ep.FONT_MONO}`; ctx.textAlign = "left";
+  ctx.fillText("286 EMPTY (67%)", 1418, 684);
+
+  ctx.fillStyle = "#0f766e";
+  ctx.beginPath(); ctx.arc(1395, 722, 9, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#0f172a";
+  ctx.fillText("143 CONTRACTED / PARTIAL", 1418, 728);
+
+  ep.drawActor("weirdo_pointer_talk", rx, 895, 210, t, { talking: true, flipX: true, enterAt: 64.0 });
+  ep.trackText("map_stat", `${shownSites} SITES ${shownGw} GW TEXAS MAP`, 1320, 170, 520, 580);
+}
+
+// SCENE 1D (92.20 -> 105.70s): 91.1 GW Record Peak vs 177.4 GW Tower Shock!
+function renderGwComparison(t) {
+  document.body.dataset.role = "";
+  ep.withCamera(t, 92.20, 105.70, { z0: 1.00, z1: 1.03, shakeAt: 102.6, shakeAmp: 10, shakeDur: 0.3 }, () => {
+    ep.drawEditorialCanvas(t, "CHAPTER 01 · DOUBLE THE ENTIRE STATE", "ERCOT PEAK VS DATA CENTER QUEUE");
+    ep.drawHeadline("THEY ASKED FOR DOUBLE TEXAS", 136, { size: 64, col: "#0f172a", underline: "#dc2626" });
+
+    const u = d.inv(t, 92.5, 102.2);
+    props.drawGwTowerChart(240, 210, 1040, 770, u, t, false);
+
+    // Right side comedy reaction
+    ep.drawActor("weirdo_shock_head_grab", 1565, 675, 310, t, { enterAt: 99.6, mood: t > 102.4 ? "shock" : null });
+    if (t > 100.2) {
+      d.drawSpeechBubble(1555, 350, 440, 170, 1525, 505, "2x THE WHOLE\nSTATE OF TEXAS?!", 36, "#dc2626", 44);
+    }
+    ep.trackText("gw_cmp", "91.1 GW PEAK VS 177.4 GW REQUESTED 61% EMPTY", 240, 110, 1480, 820);
+  });
+}
+
+// SCENE 1E (105.70 -> 121.60s): Naked-White Skeptic Test ("Duplicate Applications?")
+function renderSkepticTest(t) {
+  document.body.dataset.role = "";
+  ep.withCamera(t, 105.70, 121.60, { z0: 1.00, z1: 1.035 }, () => {
+    ep.drawNakedWhite(t);
+    ep.drawHeadline("WAIT — JUST DUPLICATE QUEUE SHOPPING?", 132, { size: 54, col: "#0f172a" });
+
+    // Left: Skeptic with 3 county applications
+    ep.drawActor("weirdo_thinking_glasses", 420, 620, 320, t, { enterAt: 105.9, talking: true });
+    for (let i = 0; i < 3; i++) {
+      const pu = d.easeBack(d.inv(t, 108.5 + i * 0.65, 109.1 + i * 0.65));
+      if (pu > 0.02) {
+        const px = 770 + i * 280, py = 460 + Math.sin(t * 2 + i) * 6;
+        ctx.save();
+        ctx.translate(px, py); ctx.scale(pu, pu);
+        d.sketchRect(-105, -135, 210, 270, "#ffffff", "#111827", 5, 31 + i);
+        ctx.fillStyle = "#111827"; ctx.font = `900 24px ${ep.FONT_MONO}`; ctx.textAlign = "center";
+        ctx.fillText(`COUNTY #${i + 1}`, 0, -78);
+        d.sketchLine(-70, -40, 70, -40, "#94a3b8", 4, i + 1);
+        d.sketchLine(-70, 0, 50, 0, "#94a3b8", 4, i + 2);
+        d.sketchLine(-70, 40, 65, 40, "#94a3b8", 4, i + 3);
+        ctx.fillStyle = "#0f766e"; ctx.font = `800 20px ${ep.FONT_MONO}`;
+        ctx.fillText("500 MW BID", 0, 92);
+        ctx.restore();
+      }
+    }
+
+    // Stamp "REAL LAND, WATER & DIESEL FOOTPRINTS" at 114.2s
+    const stampU = d.easeBack(d.inv(t, 114.2, 114.8));
+    if (stampU > 0.02) {
+      ctx.save();
+      ctx.translate(1060, 820); ctx.scale(stampU, stampU);
+      ctx.fillStyle = "#dc2626";
+      ctx.fillRect(-620, -48, 1240, 96);
+      ctx.strokeStyle = "#111827"; ctx.lineWidth = 4;
+      ctx.strokeRect(-620, -48, 1240, 96);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `900 32px ${ep.FONT_BOLD}`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("NOT HARMLESS PAPERWORK — REAL WATER & GRID STRAIN", 0, 2);
+      ctx.restore();
+    }
+    ep.trackText("skep_txt", "DUPLICATE SHOPPING VS REAL WATER AND GRID STRAIN", 220, 100, 1500, 780);
+  });
+}
+
+// SCENE 1F (121.60 -> 152.96s): Region C (Dallas-Fort Worth) Map Zoom — 57% Water vs 12% Load + SB6 Diesel!
+function renderDfwWaterZoom(t) {
+  document.body.dataset.role = "";
+  ep.drawEditorialCanvas(t, "CHAPTER 01 · REGION C (DFW) WATER & POWER FOOTPRINT", "TWDB & ERCOT REPORT · DEC 10, 2026");
+
+  const zoomU = d.easeInOut(d.inv(t, 121.6, 124.2));
+  const cam = {
+    focusLon: d.lerp(-99.85, -96.95, zoomU),
+    focusLat: d.lerp(31.25, 32.82, zoomU),
+    zoom: d.lerp(1.03, 2.25, zoomU)
+  };
+  mapKit.drawTexasMap({
+    x: 84, y: 108, w: 1060, h: 900, t,
+    theme: "editorial",
+    revealU: 1.0,
+    emptyHighlightU: 0.75,
+    waterSpotU: d.inv(t, 123.0, 125.0),
+    highlightHub: "dfw",
+    cam
+  });
+
+  // Right clean visual proof: DFW 12% Power vs 57% Water bars -> 89% Closed Loop -> 118 SB6 Diesel
+  const rx = 1520;
+  if (t < 135.8) {
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#0f172a"; ctx.font = `900 36px ${ep.FONT_BOLD}`;
+    ctx.fillText("DALLAS–FORT WORTH", rx, 195);
+    ctx.fillStyle = "#0284c7"; ctx.font = `800 22px ${ep.FONT_MONO}`;
+    ctx.fillText("REGION C WATER DISPARITY", rx, 240);
+
+    // Side-by-side clean sketched bars (12% Load vs 57% Water!)
+    const bu = d.easeOut(d.inv(t, 124.8, 128.0));
+    const baseY = 670, maxH = 340;
+    const h1 = maxH * (12 / 65) * bu;
+    const h2 = maxH * (57 / 65) * bu;
+    d.sketchRect(1310, baseY - h1, 165, h1, "#64748b", "#111827", 4.5, 51);
+    d.sketchRect(1560, baseY - h2, 165, h2, "#0284c7", "#111827", 4.5, 52);
+
+    ctx.fillStyle = "#334155"; ctx.font = `900 44px ${ep.FONT_BOLD}`;
+    ctx.fillText("12%", 1392, baseY - h1 - 18);
+    ctx.fillStyle = "#0284c7";
+    ctx.fillText("57%", 1642, baseY - h2 - 18);
+
+    ctx.fillStyle = "#0f172a"; ctx.font = `800 22px ${ep.FONT_MONO}`;
+    ctx.fillText("GRID LOAD", 1392, baseY + 34);
+    ctx.fillText("WATER DRAW", 1642, baseY + 34);
+
+    if (t > 130.5) {
+      ctx.fillStyle = "#b91c1c"; ctx.font = `900 26px ${ep.FONT_MONO}`;
+      ctx.fillText("+3% DROUGHT SHORTFALL", rx, 775);
+    }
+    ep.drawActor("weirdo_idle_talk", rx, 920, 190, t, { talking: true });
+    ep.trackText("dfw_stat", "DFW 12% GRID LOAD 57% WATER DRAW", 1220, 170, 620, 640);
+  } else {
+    // 89% Closed-Loop Cooling -> MORE Peak Power + 118 Loads / 66 GW Diesel Backup (SB6)
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#dc2626"; ctx.font = `900 112px ${ep.FONT_BOLD}`;
+    ctx.fillText(t < 144.8 ? "89%" : "66 GW", rx, 310);
+    ctx.fillStyle = "#0f172a"; ctx.font = `900 32px ${ep.FONT_BOLD}`;
+    ctx.fillText(t < 144.8 ? "CLOSED-LOOP COOLING" : "ON-SITE BACKUP DIESEL", rx, 400);
+    ctx.fillStyle = "#475569"; ctx.font = `800 24px ${ep.FONT_MONO}`;
+    ctx.fillText(t < 144.8 ? "SAVES WATER -> PULLS MORE PEAK POWER" : "118 LARGE LOADS · TEXAS SENATE BILL 6", rx, 458);
+
+    ep.drawActor("weirdo_panic_fire", rx, 755, 290, t, { enterAt: 136.5 });
+    ep.trackText("dfw_sb6", t < 144.8 ? "89% CLOSED LOOP MORE PEAK POWER" : "118 LOADS 66 GW BACKUP DIESEL SB6", 1220, 220, 620, 320);
+  }
+}
+
+window.render = function (t) {
+  const sec = Math.max(0, Math.min(DUR, Number(t) || 0));
+  lastT = sec;
+  window._revaLastT = sec;
+  d.setTime(sec);
+  ep.resetTexts();
+
+  if (sec < 17.65) {
+    renderHook(sec);
+  } else if (sec < 63.35) {
+    renderErcotFiling(sec);
+  } else if (sec < 92.20) {
+    renderTexasMapSurvey(sec);
+  } else if (sec < 105.70) {
+    renderGwComparison(sec);
+  } else if (sec < 121.60) {
+    renderSkepticTest(sec);
+  } else {
+    renderDfwWaterZoom(sec);
+  }
+
+  // Crisp crimson slash transitions at major act pivots
+  if (sec >= 17.35 && sec <= 17.95) ep.drawCrimsonSlashWipe(d.inv(sec, 17.35, 17.95));
+  if (sec >= 63.05 && sec <= 63.65) ep.drawCrimsonSlashWipe(d.inv(sec, 63.05, 63.65));
+  if (sec >= 152.50) ep.drawCrimsonSlashWipe(d.inv(sec, 152.50, DUR) * 0.5);
+};
+
+window.TEXTS = function (t) {
+  if (Math.abs((Number(t) || 0) - lastT) > 0.01) window.render(t);
+  return ep.getTexts();
+};
+
+SCEE.loadImages(SPRITES).then((images) => {
+  IMGS = images;
+  d = SCEE.create(canvas, { images });
+  ep = EP2.create(canvas, d, images);
+  props = EP3Props.create(canvas, d);
+  mapKit = EditorialMapKit.create(canvas);
+  [0, 12, 35, 70, 98, 130].forEach((ts) => window.render(ts));
+  window.render(0);
+  window.READY = true;
+  document.body.dataset.ready = "1";
+});
+</script>
+</body>
+</html>

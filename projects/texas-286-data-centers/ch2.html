@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Weird Protocol — Ch2: How Do You Build With No Customer?</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0b0e17; }
+  #fx { display: block; width: 1920px; height: 1080px; background: #0b0e17; }
+</style>
+</head>
+<body>
+<canvas id="fx" width="1920" height="1080"></canvas>
+<script src="shared/scee_draw.js"></script>
+<script src="shared/ep3_anim.js"></script>
+<script src="shared/ep3_props.js"></script>
+<script src="shared/editorial_map_kit.js"></script>
+<script>
+"use strict";
+
+// Global offset: 152.960s -> 309.560s (DUR = 156.600s)
+const DUR = 156.600;
+const OFF = 152.960;
+window.DUR = DUR;
+
+// 27 curated SFX cues (~10.3/min)
+window.EV = [
+  { t: 0.15,  sample: "whoosh_deep",     gain: 0.54, pan:  0.00, role: "transition", anchor: OFF + 0.15,   note: "Chapter 2 divider entry" },
+  { t: 3.10,  sample: "whoosh_light",    gain: 0.48, pan:  0.00, role: "transition", anchor: OFF + 3.10,   note: "Chapter 2 exit into house-flipper skit" },
+  { t: 7.40,  sample: "pop_clean",       gain: 0.50, pan: -0.20, role: "reveal",     anchor: OFF + 7.40,   note: "Normal real estate order" },
+  { t: 15.80, sample: "comic_boing",     gain: 0.48, pan:  0.00, role: "bounce",     anchor: OFF + 15.80,  note: "Order flips upside down" },
+  { t: 24.20, sample: "whoosh_sweep",    gain: 0.50, pan:  0.00, role: "transition", anchor: OFF + 24.20,  note: "Sweep to West Texas queue playbook" },
+  { t: 31.80, sample: "pop_clean",       gain: 0.48, pan: -0.18, role: "reveal",     anchor: OFF + 31.80,  note: "Step 1 West Texas dirt / 5 GW bid" },
+  { t: 43.20, sample: "ui_click",        gain: 0.46, pan:  0.05, role: "click",      anchor: OFF + 43.20,  note: "Step 2 ERCOT queue + transformer slot" },
+  { t: 50.40, sample: "cash_chime",      gain: 0.50, pan:  0.15, role: "payment",    anchor: OFF + 50.40,  note: "Golden queue ticket shines" },
+  { t: 56.60, sample: "whoosh_light",    gain: 0.48, pan:  0.00, role: "transition", anchor: OFF + 56.60,  note: "Step 3 Bank vault comedy skit" },
+  { t: 62.50, sample: "apple_pay",       gain: 0.48, pan:  0.20, role: "payment",    anchor: OFF + 62.50,  note: "Bank writes construction loan" },
+  { t: 68.50, sample: "anvil_drop",      gain: 0.50, pan:  0.00, role: "impact",     anchor: OFF + 68.50,  note: "Empty concrete shell lands" },
+  { t: 77.20, sample: "crickets",        gain: 0.46, pan: -0.10, role: "reaction",   anchor: OFF + 77.20,  note: "Empty box sits silent in desert" },
+  { t: 83.85, sample: "whoosh_deep",     gain: 0.54, pan:  0.00, role: "transition", anchor: OFF + 83.85,  note: "Slash into 54% Flipping Hands Texas Map" },
+  { t: 91.05, sample: "vine_boom",       gain: 0.56, pan:  0.00, role: "impact",     anchor: OFF + 91.05,  note: "54% flipping hands / 64% power reveal" },
+  { t: 97.60, sample: "swish",           gain: 0.46, pan: -0.15, role: "transition", anchor: OFF + 97.60,  note: "Gold transfer arcs ignite across Texas" },
+  { t: 109.20,sample: "cash_chime",      gain: 0.46, pan:  0.18, role: "payment",    anchor: OFF + 109.20, note: "Speculator markup flip" },
+  { t: 117.50,sample: "pop_clean",       gain: 0.48, pan:  0.20, role: "reveal",     anchor: OFF + 117.50, note: "24% foreign ownership chain" },
+  { t: 124.50,sample: "whoosh_sweep",    gain: 0.52, pan:  0.00, role: "transition", anchor: OFF + 124.50, note: "Wipe to cutting mat tax break receipt" },
+  { t: 126.80,sample: "money_counter",   gain: 0.48, pan: -0.10, role: "counting",   anchor: OFF + 126.80, note: "$214B tax breaks rolling" },
+  { t: 136.40,sample: "bruh",            gain: 0.48, pan:  0.18, role: "reaction",   anchor: OFF + 136.40, note: "Only 16% picked Texas for tax breaks" },
+  { t: 144.20,sample: "paper_swipe",     gain: 0.48, pan: -0.12, role: "document",   anchor: OFF + 144.20, note: "22% noise / 21% traffic / 6% lighting" },
+  { t: 156.10,sample: "whoosh_deep",     gain: 0.52, pan:  0.00, role: "transition", anchor: OFF + 156.10, note: "Exit slash into Chapter 3" }
+];
+
+const canvas = document.getElementById("fx");
+const ctx = canvas.getContext("2d");
+
+const SPRITES = {
+  ercot_impact:        "assets/docs/ercot_impact_plate.png",
+  weirdo_idle_talk:    "shared/sprites/weirdo_idle_talk.png",
+  weirdo_idle_blink:   "shared/sprites/weirdo_idle_blink.png",
+  weirdo_deadpan_idle: "shared/sprites/weirdo_deadpan_idle.png",
+  weirdo_pointer_talk: "shared/sprites/weirdo_pointer_talk.png",
+  weirdo_pointer_blink:"shared/sprites/weirdo_pointer_blink.png",
+  weirdo_deadpan_pointer:"shared/sprites/weirdo_deadpan_pointer.png",
+  weirdo_smug_shades:  "shared/sprites/weirdo_smug_shades.png",
+  weirdo_rich_lounger: "shared/sprites/weirdo_rich_lounger.png",
+  frog_suit:           "shared/sprites/frog_suit.png",
+  frog_greedy:         "shared/sprites/frog_greedy.png",
+  cat_unimpressed:     "shared/sprites/cat_unimpressed.png",
+  fed_temple:          "shared/sprites/fed_temple.png",
+};
+
+let d, ep, props, mapKit, IMGS = {};
+let lastT = -1;
+
+// SCENE 2A (3.1 -> 24.2s): Naked-White House-Flipper Upside-Down Sequence
+function renderHouseFlip(t) {
+  document.body.dataset.role = "";
+  ep.withCamera(t, 3.1, 24.2, { z0: 1.00, z1: 1.03 }, () => {
+    ep.drawNakedWhite(t);
+    const flipU = d.easeInOut(d.inv(t, 15.6, 17.0));
+    ep.drawHeadline(flipU > 0.5 ? "TEXAS 2026: FLIPPED UPSIDE DOWN" : "HOW DO YOU BUILD WITH ZERO CUSTOMERS?", 125, {
+      size: 56, col: flipU > 0.5 ? "#dc2626" : "#0f172a", underline: flipU > 0.5 ? "#dc2626" : "#0f766e"
+    });
+
+    // Two big hand-drawn steps that literally swap vertically when flipU transitions 0 -> 1!
+    const topY = d.lerp(360, 640, flipU);
+    const botY = d.lerp(640, 360, flipU);
+
+    // Block A: FIND TENANT FIRST
+    d.sketchRect(460, topY - 82, 980, 164, flipU > 0.5 ? "#fef2f2" : "#ecfdf5", "#111827", 5, 12);
+    ctx.fillStyle = flipU > 0.5 ? "#b91c1c" : "#047857";
+    ctx.font = `900 44px ${ep.FONT_BOLD}`;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(flipU > 0.5 ? "STEP 2: PRAY A TENANT SHOWS UP" : "STEP 1: SIGN ANCHOR TENANT FIRST", 950, topY - 12);
+    ctx.fillStyle = "#475569"; ctx.font = `700 24px ${ep.FONT_MONO}`;
+    ctx.fillText(flipU > 0.5 ? "(NO SIGNED LEASE · PURE SPECULATION)" : "(NORMAL COMMERCIAL REAL ESTATE)", 950, topY + 38);
+
+    // Block B: LOCK LAND + POWER + BUILD
+    d.sketchRect(460, botY - 82, 980, 164, flipU > 0.5 ? "#fefce8" : "#f8fafc", "#111827", 5, 19);
+    ctx.fillStyle = flipU > 0.5 ? "#b45309" : "#0f172a";
+    ctx.font = `900 44px ${ep.FONT_BOLD}`;
+    ctx.fillText(flipU > 0.5 ? "STEP 1: LOCK LAND + ERCOT POWER" : "STEP 2: POUR CONCRETE & BUILD", 950, botY - 12);
+    ctx.fillStyle = "#475569"; ctx.font = `700 24px ${ep.FONT_MONO}`;
+    ctx.fillText(flipU > 0.5 ? "(LIKE FLIPPING HOUSES IN 2006)" : "(GUARANTEED CASH FLOW)", 950, botY + 38);
+
+    ep.drawActor("weirdo_pointer_talk", 240, 690, 270, t, { talking: true, enterAt: 3.3 });
+    ep.drawActor("frog_suit", 1675, 700, 250, t, { enterAt: 16.0, flipX: true });
+    ep.trackText("ch2_flip", "LOCK LAND AND POWER FIRST PRAY TENANT SHOWS UP", 420, 100, 1080, 640);
+  });
+}
+
+// SCENE 2B (24.2 -> 56.6s): Editorial West Texas Dirt + Golden ERCOT Queue Ticket
+function renderQueuePlaybook(t) {
+  document.body.dataset.role = "";
+  ep.withCamera(t, 24.2, 56.6, { z0: 1.00, z1: 1.035 }, () => {
+    ep.drawEditorialCanvas(t, "CHAPTER 02 · THE SPECULATOR PLAYBOOK", "PECOS · REEVES · ABILENE");
+    ep.drawHeadline("THE QUEUE SPOT IS THE ASSET", 132, { size: 62, col: "#0f172a", underline: "#eab308" });
+
+    // Left: West Texas zoom map showing Permian/Abilene
+    const cam = { focusLon: -101.4, focusLat: 31.8, zoom: 1.75 };
+    mapKit.drawTexasMap({
+      x: 90, y: 210, w: 780, h: 740, t,
+      theme: "editorial",
+      revealU: 1.0,
+      emptyHighlightU: 0.85,
+      highlightHub: t < 39 ? "permian" : "abilene",
+      cam
+    });
+
+    // Right: Step 1 -> Step 2 -> Giant Golden Queue Ticket
+    const rx = 1380;
+    if (t < 43.0) {
+      d.sketchRect(980, 260, 800, 220, "#ffffff", "#111827", 5, 31);
+      ctx.fillStyle = "#b91c1c"; ctx.font = `900 26px ${ep.FONT_MONO}`; ctx.textAlign = "left";
+      ctx.fillText("STEP 01 · OPTION CHEAP SCRUBLAND", 1020, 320);
+      ctx.fillStyle = "#0f172a"; ctx.font = `900 44px ${ep.FONT_BOLD}`;
+      ctx.fillText("PECOS & REEVES: UP TO 5 GW", 1020, 390);
+      ctx.fillStyle = "#475569"; ctx.font = `700 24px ${ep.FONT_MONO}`;
+      ctx.fillText("MULTI-YEAR TRANSFORMER & SUBSTATION BACKLOG", 1020, 444);
+      ep.drawActor("weirdo_idle_talk", 1380, 740, 280, t, { talking: true, enterAt: 24.5 });
+      ep.trackText("pb1", "STEP 1 OPTION WEST TEXAS LAND UP TO 5 GW", 980, 260, 800, 240);
+    } else {
+      const tickU = d.easeBack(d.inv(t, 43.2, 44.0));
+      ctx.save();
+      ctx.translate(rx, 430);
+      ctx.scale(tickU, tickU);
+      props.drawGoldenQueueTicket(0, 0, 740, 240, -0.04 + Math.sin(t * 2.5) * 0.015, "ERCOT QUEUE TICKET", "LOCKED GRID PLUG · TRANSFORMER SLOT RESERVED", t);
+      ctx.restore();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#0f172a"; ctx.font = `900 34px ${ep.FONT_BOLD}`;
+      ctx.fillText("NOT SOFTWARE. A PLUG INTO THE WALL.", rx, 640);
+      ep.drawActor("weirdo_smug_shades", rx, 855, 250, t, { enterAt: 48.0 });
+      ep.trackText("pb2", "ERCOT QUEUE TICKET PLUG INTO THE WALL", 980, 280, 800, 420);
+    }
+  });
+}
+
+// SCENE 2C (56.6 -> 83.85s): Naked-White Bank Loan & Empty Desert Shell Skit
+function renderBankSkit(t) {
+  document.body.dataset.role = "";
+  ep.withCamera(t, 56.6, 83.85, { z0: 1.00, z1: 1.03, shakeAt: 68.5, shakeAmp: 9, shakeDur: 0.3 }, () => {
+    ep.drawNakedWhite(t);
+
+    if (t < 68.0) {
+      // Developer waves Golden Ticket at Bank Vault -> Cash Bills fly out!
+      ep.drawHeadline("STEP 3: WAVE THE POWER TICKET AT THE BANK", 118, { size: 52, col: "#0f172a" });
+      ep.drawActor("frog_suit", 410, 680, 310, t, { enterAt: 56.8, talking: true });
+      props.drawGoldenQueueTicket(780, 500, 400, 145, -0.08 + Math.sin(t * 5) * 0.03, "300 MW LOCKED", "LEND ME $500M!", t);
+      ep.drawActor("fed_temple", 1480, 590, 420, t, { enterAt: 57.0 });
+
+      // Animated bank loan cash flying from bank back to developer!
+      if (t > 62.2) {
+        for (let i = 0; i < 6; i++) {
+          const u = ((t - 62.2) * 0.85 + i * 0.16) % 1;
+          const bx = d.lerp(1320, 560, u);
+          const by = d.lerp(560, 630, u) - Math.sin(u * Math.PI) * 140;
+          d.drawCashBill(bx, by, u * 4, 1.0, "$", "#86efac");
+        }
+        ctx.fillStyle = "#15803d"; ctx.font = `900 38px ${ep.FONT_BOLD}`; ctx.textAlign = "center";
+        ctx.fillText("CONSTRUCTION LOAN APPROVED!", 960, 895);
+      }
+      ep.trackText("bank_skit", "WAVE POWER TICKET AT BANK CONSTRUCTION LOAN APPROVED", 280, 100, 1360, 820);
+    } else {
+      // Giant empty steel shell in desert + monthly bank bill
+      ep.drawHeadline(t > 76.5 ? "IF NOBODY RENTS IT? BANK STILL BILLS YOU." : "EMPTY SHELL BUILT — NOW PRAY FOR OPENAI", 118, {
+        size: 50, col: t > 76.5 ? "#dc2626" : "#0f172a"
+      });
+      const shU = d.easeBack(d.inv(t, 68.4, 69.2));
+      ctx.save();
+      ctx.translate(820, 560); ctx.scale(shU, shU);
+      props.drawServerShell(0, 0, 740, 420, { t, occupied: false, label: "EMPTY SHELL · NO TENANT", sign: "FOR LEASE 300 MW" });
+      ctx.restore();
+
+      // Bank monthly invoice ticking on right
+      if (t > 76.5) {
+        props.drawInterestClock(1530, 480, 145, t, "INTEREST DUE", "1ST OF EVERY MONTH");
+        ep.drawActor("cat_unimpressed", 1530, 855, 220, t, { enterAt: 77.0 });
+      } else {
+        ep.drawActor("weirdo_rich_lounger", 1535, 675, 290, t, { enterAt: 70.0 });
+        d.drawSpeechBubble(1525, 360, 420, 145, 1500, 520, "OpenAI will show\nup... right?", 32, "#111827", 55);
+      }
+      ep.trackText("shell_skit", "EMPTY SHELL BUILT BANK BILLS EVERY MONTH", 280, 100, 1380, 820);
+    }
+  });
+}
+
+// SCENE 2D (83.85 -> 124.50s): ColdFusion Obsidian Texas Map — 54% FLIPPING HANDS GOLD ARCS!
+function renderFlipMap(t) {
+  document.body.dataset.role = "";
+  ep.drawObsidianStage(t, "#facc15");
+
+  // Top breadcrumb
+  ctx.fillStyle = "#facc15";
+  ctx.fillRect(84, 38, 12, 26);
+  ctx.fillStyle = "#f8fafc";
+  ctx.font = `800 20px ${ep.FONT_MONO}`;
+  ctx.textAlign = "left"; ctx.textBaseline = "middle";
+  ctx.fillText("CHAPTER 02 · SPECULATIVE FLIPPING MAP (ERCOT DEC 10)", 110, 51);
+
+  const flipU = d.inv(t, 91.2, 106.0);
+  mapKit.drawTexasMap({
+    x: 78, y: 100, w: 1180, h: 910, t,
+    theme: "obsidian",
+    revealU: 1.0,
+    emptyHighlightU: 0.9,
+    flipArcsU: flipU,
+    cam: { focusLon: -99.85, focusLat: 31.25, zoom: 1.03 }
+  });
+
+  // Right focal shock counter
+  const rx = 1580;
+  ctx.textAlign = "center";
+  ep.drawLiquidNumber(rx, 300, "54%", 200, d.inv(t, 90.8, 94.5), "#ffffff", "#facc15", t);
+  ctx.fillStyle = "#ffffff"; ctx.font = `900 36px ${ep.FONT_BOLD}`;
+  ctx.fillText("ALREADY FLIPPING HANDS", rx, 455);
+  ctx.fillStyle = "#facc15"; ctx.font = `800 26px ${ep.FONT_MONO}`;
+  ctx.fillText("64% OF ALL REQUESTED POWER", rx, 510);
+
+  if (t > 105.0) {
+    ctx.fillStyle = "#cbd5e1"; ctx.font = `700 24px ${ep.FONT_SANS}`;
+    ctx.fillText("CHANGED OWNERS IN 24 MO OR PENDING SALE", rx, 578);
+  }
+  if (t > 117.2) {
+    ctx.fillStyle = "#ef4444";
+    ctx.fillRect(1320, 635, 520, 88);
+    ctx.fillStyle = "#ffffff"; ctx.font = `900 28px ${ep.FONT_MONO}`;
+    ctx.fillText("24% FOREIGN OWNERSHIP CHAIN", rx, 680);
+  }
+
+  ep.drawActor("frog_greedy", rx, 875, 225, t, { enterAt: 91.5 });
+  ep.trackText("flip_54", "54% FLIPPING HANDS 64% POWER 24% FOREIGN CHAIN", 1300, 180, 560, 560);
+}
+
+// SCENE 2E (124.50 -> 156.60s): Cutting Mat — $214B Tax Breaks vs Only 16% Primary Driver + Local Studies
+function renderTaxAndStudies(t) {
+  document.body.dataset.role = "evidence-doc";
+  ep.withCamera(t, 124.50, 156.60, { z0: 1.00, z1: 1.035 }, () => {
+    ep.drawCuttingMat(t, "ERCOT REPORT · PUBLIC TAX BREAKS & LOCAL STUDIES");
+
+    const hls = [
+      { x: 0.03, y: 0.605, w: 0.94, h: 0.042, col: "#fef08a", prog: d.inv(t, 126.5, 128.5) }, // $214B tax breaks
+      { x: 0.03, y: 0.703, w: 0.94, h: 0.042, col: "#fecaca", prog: d.inv(t, 143.8, 146.0) }, // 22%/21%/6% studies
+    ];
+    ep.drawDocumentPlate("ercot_impact", 96, 136, 1100, 855, "ercot.com · Data Center State and Community Impact Report (Dec 10, 2026)", 1.0, hls, {
+      rot: -0.01, scale: d.easeBack(d.inv(t, 124.7, 125.3))
+    });
+
+    const rx = 1560;
+    if (t < 142.5) {
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#facc15"; ctx.font = `900 108px ${ep.FONT_BOLD}`;
+      ctx.fillText("$214B", rx, 290);
+      ctx.fillStyle = "#ffffff"; ctx.font = `900 30px ${ep.FONT_BOLD}`;
+      ctx.fillText("EXPECTED TAX BREAKS", rx, 375);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = `800 22px ${ep.FONT_MONO}`;
+      ctx.fillText("$167B SALES TAX · $42B PROPERTY", rx, 425);
+
+      if (t > 136.0) {
+        ctx.fillStyle = "#dc2626";
+        ctx.fillRect(1280, 480, 560, 110);
+        ctx.fillStyle = "#ffffff"; ctx.font = `900 32px ${ep.FONT_BOLD}`;
+        ctx.fillText("ONLY 16% SAID TAX BREAKS", rx, 520);
+        ctx.fillStyle = "#fef08a"; ctx.font = `800 24px ${ep.FONT_MONO}`;
+        ctx.fillText("WERE WHY THEY PICKED TEXAS", rx, 562);
+      }
+      ep.drawActor("cat_unimpressed", rx, 815, 250, t, { enterAt: 136.2 });
+      ep.trackText("tax_214", "$214B TAX BREAKS ONLY 16% PRIMARY DRIVER", 1260, 200, 600, 420);
+    } else {
+      // Completed local studies bar trio (22% noise, 21% traffic, 6% lighting!)
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#ffffff"; ctx.font = `900 34px ${ep.FONT_BOLD}`;
+      ctx.fillText("LOCAL STUDIES FINISHED", rx, 225);
+
+      const items = [
+        { lbl: "NOISE STUDY", pct: 22, y: 315 },
+        { lbl: "TRAFFIC STUDY", pct: 21, y: 445 },
+        { lbl: "LIGHTING STUDY", pct: 6, y: 575 },
+      ];
+      items.forEach((it, i) => {
+        const u = d.easeOut(d.inv(t, 144.0 + i * 1.6, 145.4 + i * 1.6));
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#f8fafc"; ctx.font = `800 24px ${ep.FONT_MONO}`;
+        ctx.fillText(it.lbl, 1275, it.y);
+        ctx.fillStyle = "rgba(255,255,255,0.16)";
+        ctx.fillRect(1275, it.y + 20, 520, 42);
+        ctx.fillStyle = "#ef4444";
+        ctx.fillRect(1275, it.y + 20, 520 * (it.pct / 100) * u, 42);
+        ctx.fillStyle = "#facc15"; ctx.font = `900 30px ${ep.FONT_BOLD}`;
+        ctx.fillText(`${it.pct}%`, 1295 + 520 * (it.pct / 100) * u, it.y + 52);
+      });
+      ep.drawActor("weirdo_deadpan_pointer", rx, 845, 230, t, { enterAt: 144.2 });
+      ep.trackText("studies_low", "22% NOISE 21% TRAFFIC 6% LIGHTING STUDIES", 1260, 200, 600, 440);
+    }
+  });
+}
+
+window.render = function (t) {
+  const sec = Math.max(0, Math.min(DUR, Number(t) || 0));
+  lastT = sec;
+  window._revaLastT = sec;
+  d.setTime(sec);
+  ep.resetTexts();
+
+  if (ep.drawChapterCard(sec, 0.0, 3.1, "02", "THE QUEUE FLIPPERS", "How Do You Build With Zero Customers?")) return;
+
+  if (sec < 24.2) {
+    renderHouseFlip(sec);
+  } else if (sec < 56.6) {
+    renderQueuePlaybook(sec);
+  } else if (sec < 83.85) {
+    renderBankSkit(sec);
+  } else if (sec < 124.50) {
+    renderFlipMap(sec);
+  } else {
+    renderTaxAndStudies(sec);
+  }
+
+  if (sec >= 83.55 && sec <= 84.15) ep.drawCrimsonSlashWipe(d.inv(sec, 83.55, 84.15));
+  if (sec >= 124.20 && sec <= 124.80) ep.drawCrimsonSlashWipe(d.inv(sec, 124.20, 124.80));
+  if (sec >= DUR - 0.45) ep.drawCrimsonSlashWipe(d.inv(sec, DUR - 0.45, DUR) * 0.5);
+};
+
+window.TEXTS = function (t) {
+  if (Math.abs((Number(t) || 0) - lastT) > 0.01) window.render(t);
+  return ep.getTexts();
+};
+
+SCEE.loadImages(SPRITES).then((images) => {
+  IMGS = images;
+  d = SCEE.create(canvas, { images });
+  ep = EP2.create(canvas, d, images);
+  props = EP3Props.create(canvas, d);
+  mapKit = EditorialMapKit.create(canvas);
+  [0.8, 12, 35, 65, 98, 140].forEach((ts) => window.render(ts));
+  window.render(0);
+  window.READY = true;
+  document.body.dataset.ready = "1";
+});
+</script>
+</body>
+</html>

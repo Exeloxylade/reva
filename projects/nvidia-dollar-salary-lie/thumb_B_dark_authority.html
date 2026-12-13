@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>EP2 Thumb B — Upgraded Dark Navy Authority</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #0A0F1E;
+    font-family: "Segoe UI", "Inter", "Arial Black", sans-serif;
+  }
+  .stage {
+    position: relative; width: 1920px; height: 1080px;
+    background:
+      radial-gradient(circle at 18% 42%, rgba(239, 68, 68, 0.28) 0%, rgba(10,15,30,0) 44%),
+      radial-gradient(circle at 82% 44%, rgba(250, 204, 21, 0.34) 0%, rgba(10,15,30,0) 46%),
+      radial-gradient(circle at 50% 34%, rgba(56, 189, 248, 0.24) 0%, rgba(10,15,30,0) 40%),
+      linear-gradient(180deg, #0b1224 0%, #070b16 100%);
+  }
+  .grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(148,163,184,0.07) 2px, transparent 2px),
+      linear-gradient(to bottom, rgba(148,163,184,0.07) 2px, transparent 2px);
+    background-size: 96px 96px;
+  }
+  .charts-svg {
+    position: absolute; inset: 0; width: 1920px; height: 1080px;
+  }
+  /* Tighter, BIGGER, dramatic studio-lit Jensen Huang center */
+  .ceo-wrap {
+    position: absolute; left: 50%; bottom: -255px; width: 1240px; height: 1340px;
+    transform: translateX(-48%);
+    pointer-events: none;
+  }
+  .ceo-img {
+    width: 100%; height: 100%; object-fit: contain; object-position: bottom center;
+    filter: contrast(1.22) saturate(1.12) brightness(1.04)
+            drop-shadow(-14px 0px 26px rgba(56, 189, 248, 0.40))
+            drop-shadow(16px 0px 30px rgba(250, 204, 21, 0.42));
+  }
+  .vignette {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(7,11,22,0) 56%, rgba(7,11,22,0.86) 86%, rgba(7,11,22,0.97) 100%);
+  }
+  /* Left giant white $1 */
+  .left-block {
+    position: absolute; left: 40px; top: 185px; width: 540px; text-align: center;
+  }
+  .big-one {
+    position: relative; display: inline-block;
+    font-family: "Arial Black", "Impact", sans-serif;
+    font-size: 350px; font-weight: 900; line-height: 0.90; letter-spacing: -12px;
+    color: #ffffff;
+    -webkit-text-stroke: 14px #020617;
+    paint-order: stroke fill;
+    text-shadow: 0 18px 40px rgba(0,0,0,0.85);
+  }
+  .slash-left {
+    position: absolute; left: -24px; top: 38px; width: 470px; height: 260px; overflow: visible;
+  }
+  .sub-left {
+    margin-top: 12px;
+    font-size: 52px; font-weight: 900; letter-spacing: 5px;
+    color: #e2e8f0; text-transform: uppercase;
+    text-shadow: 0 4px 18px rgba(0,0,0,0.9);
+  }
+  /* Right giant metallic gold $109B — raised well above bottom-right 12:30 badge, zero clipping! */
+  .right-block {
+    position: absolute; right: 32px; top: 248px; width: 670px; text-align: center;
+  }
+  .big-gold {
+    display: inline-block;
+    padding: 0 18px;
+    font-family: "Arial Black", "Impact", sans-serif;
+    font-size: 174px; font-weight: 900; line-height: 0.98; letter-spacing: -6px;
+    background: linear-gradient(180deg, #fef9c3 0%, #facc15 44%, #ca8a04 82%, #fef08a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 12px 0 #020617) drop-shadow(0 0 38px rgba(250, 204, 21, 0.45));
+  }
+  .sub-right {
+    margin-top: 18px;
+    font-size: 48px; font-weight: 900; letter-spacing: 4.5px;
+    color: #fde047; text-transform: uppercase;
+    text-shadow: 0 4px 18px rgba(0,0,0,0.95);
+  }
+  /* Cinema-grade bottom-center punch ribbon (zero cheesy boxy look, safe from 12:30 badge) */
+  .ribbon-wrap {
+    position: absolute; left: 50%; bottom: 48px; transform: translateX(-50%) rotate(-1.5deg);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ribbon {
+    background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+    color: #ffffff;
+    padding: 16px 66px;
+    font-family: "Arial Black", "Impact", sans-serif;
+    font-size: 118px; font-weight: 900; letter-spacing: 3px; line-height: 1.0;
+    text-transform: uppercase;
+    box-shadow: 0 16px 46px rgba(0, 0, 0, 0.85), 0 0 0 6px #ffffff;
+    border-radius: 10px;
+    text-shadow: 0 6px 14px rgba(0,0,0,0.55);
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="grid-bg"></div>
+  <svg class="charts-svg" viewBox="0 0 1920 1080">
+    <!-- Left crash cliff area -->
+    <defs>
+      <linearGradient id="redFade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ef4444" stop-opacity="0.34"/>
+        <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="goldFade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#facc15" stop-opacity="0.32"/>
+        <stop offset="100%" stop-color="#facc15" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path d="M 0 360 L 210 380 L 380 340 L 580 760 L 720 820 L 720 1080 L 0 1080 Z" fill="url(#redFade)" />
+    <path d="M 0 360 L 210 380 L 380 340 L 580 760 L 720 820" fill="none" stroke="#ef4444" stroke-width="7" opacity="0.7" />
+    <!-- Right soaring gold wealth curve -->
+    <path d="M 1180 860 L 1380 720 L 1560 510 L 1740 310 L 1920 165 L 1920 1080 L 1180 1080 Z" fill="url(#goldFade)" />
+    <path d="M 1180 860 L 1380 720 L 1560 510 L 1740 310 L 1920 165" fill="none" stroke="#facc15" stroke-width="7" opacity="0.75" />
+  </svg>
+
+  <div class="ceo-wrap">
+    <img class="ceo-img" src="assets/photos/jensen_huang_cutout.png" alt="Jensen Huang" />
+  </div>
+
+  <div class="vignette"></div>
+
+  <div class="left-block">
+    <div class="big-one">
+      $1
+      <svg class="slash-left" viewBox="0 0 470 260">
+        <path d="M 24 235 Q 230 120 430 22" fill="none" stroke="#ef4444" stroke-width="28" stroke-linecap="round" opacity="0.92" />
+      </svg>
+    </div>
+    <div class="sub-left">SALARY</div>
+  </div>
+
+  <div class="right-block">
+    <div class="big-gold">$109B</div>
+    <div class="sub-right">NET WORTH</div>
+  </div>
+
+  <div class="ribbon-wrap">
+    <div class="ribbon">THE LIE.</div>
+  </div>
+</div>
+<script>
+window.DUR = 1.0;
+window.EV = [];
+window.render = function(){};
+window.setTime = window.render;
+window.TEXTS = () => [{ id: "t", text: "$1 SALARY $109B NET WORTH THE LIE.", opacity: 1 }];
+window.addEventListener("load", () => {
+  window.READY = true;
+  document.body.dataset.ready = "1";
+});
+</script>
+</body>
+</html>

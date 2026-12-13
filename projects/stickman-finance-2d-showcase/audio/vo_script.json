@@ -1,0 +1,50 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "speakers": [
+    { "speaker": "Narrator", "voice": "voice_ku4zdthyaei6" },
+    { "speaker": "Boss", "voice": "Algenib" },
+    { "speaker": "Nick", "voice": "Puck" }
+  ],
+  "turns": [
+    {
+      "speaker": "Narrator",
+      "style": "warm, crisp, articulate British YouTube explainer hook, engaging steady pace, sharp investigative wit",
+      "text": "One twenty-eight-year-old trader hid a BILLION-dollar loss inside a single secret error account... and destroyed a two-hundred-thirty-three-year-old British bank in a single weekend."
+    },
+    {
+      "speaker": "Narrator",
+      "style": "warm, crisp British documentary explainer, clear enunciation, comfortable engaging pace",
+      "text": "<short pause> From two million pounds to eight hundred twenty-seven million... every bad trade went straight into Account Triple-Eight-Eight-Eight. Off the books. Completely invisible to London."
+    },
+    {
+      "speaker": "Boss",
+      "style": "older posh British executive, bewildered and suspicious",
+      "text": "<throat-clearing> Wait a second... how is ONE guy in Singapore making ALL of our profits?"
+    },
+    {
+      "speaker": "Nick",
+      "style": "breezy, overly confident young male, quick grin",
+      "text": "Pure skill."
+    },
+    {
+      "speaker": "Nick",
+      "style": "quiet wry deadpan confession, tiny pause before speaking",
+      "text": "<short pause> Mostly."
+    },
+    {
+      "speaker": "Narrator",
+      "style": "sharp, tense British investigative storytelling, building momentum, clear enunciation",
+      "text": "<short pause> Then, on January seventeenth, nineteen ninety-five, an earthquake struck Kobe, Japan. The Nikkei plunged seven percent... and Nick's secret bet exploded."
+    },
+    {
+      "speaker": "Narrator",
+      "style": "punchy, rhythmic British explainer escalation, crisp dramatic weight",
+      "text": "Eight hundred twenty-seven MILLION pounds vanished. Barings collapsed overnight... and was sold for ONE single pound."
+    },
+    {
+      "speaker": "Narrator",
+      "style": "quiet, reflective, dryly poignant British documentary finale, warm resonant clarity",
+      "text": "<long pause> Two hundred thirty-three years to build... <short pause> and one pound to buy."
+    }
+  ]
+}

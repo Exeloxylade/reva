@@ -1,0 +1,30 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "voice": "voice_ku4zdthyaei6",
+  "turns": [
+    {
+      "style": "energetic, punchy, witty British explainer hook, fast crisp delivery",
+      "text": "Nvidia cut its CEO salary to ONE DOLLAR. Facebook is laughing: 'Bro went from one hundred ninety-two billion to one hundred ninety-one point nine nine nine billion — how will he eat?' <chuckle> They're right. One dollar is pure theatrics."
+    },
+    {
+      "style": "amused dry British wit, lively crisp pacing",
+      "text": "<short pause> Sure, Jensen Huang slashed base pay ninety-nine point nine nine nine nine percent and forfeited one hundred eighty-nine million. Sounds noble... until a normal stock bounce makes it back in eleven days."
+    },
+    {
+      "style": "sharp energetic explainer, clear playful emphasis",
+      "text": "<short pause> Here's the real trick. Cash salaries get shredded by top income taxes — over fifty percent in California. Real pay is stock. Last year Huang still made thirty-six point three million — twenty-four point eight million stock, six million bonus, four million other. Need spending cash? Like Steve Jobs and Mark Zuckerberg, borrow against your shares. Loans aren't income — ZERO tax."
+    },
+    {
+      "style": "curious investigative British tone, brisk punchy rhythm",
+      "text": "<short pause> So why announce one dollar NOW? Pull up Nvidia's real SEC Form NT 10-Q: delayed filing, controls 'not effective,' DOJ and SEC probes, plus twenty point two five million for the interim CFO. The headline hides the rest."
+    },
+    {
+      "style": "urgent crisp economic analysis, tight energetic cadence",
+      "text": "<short pause> Meanwhile, the Fed hiked back to four point two five percent while AI debt hit six hundred eighty billion. Cheap funding is dying — and Nvidia's forty-two percent crash is the market pricing real risk."
+    },
+    {
+      "style": "wry authoritative closing punch, crisp memorable ending",
+      "text": "<short pause> The CEO pays one dollar and keeps one hundred nine billion. You pay higher rates and rent, while zero-revenue AI wrappers face a Pets-dot-com cliff. A one-dollar salary isn't a sacrifice — it's a SYSTEM."
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "format": "long",
+  "style": "stickman-finance-2d-multi-mood-cc0",
+  "tracks": [
+    {
+      "file": "audio/music/bed_01_investigation.mp3",
+      "title": "Ongoing investigation - Orchestra music",
+      "author": "Darkash28",
+      "license": "CC0 1.0 Public Domain",
+      "url": "https://freesound.org/s/725393/"
+    },
+    {
+      "file": "audio/music/bed_02_pizzicato_caper.mp3",
+      "title": "Pizzicato Intrigue",
+      "author": "younoise",
+      "license": "CC0 1.0 Public Domain",
+      "url": "https://freesound.org/s/569642/"
+    },
+    {
+      "file": "audio/music/bed_03_hard_choice.mp3",
+      "title": "Hard Choice (String Pizzicato)",
+      "author": "younoise",
+      "license": "CC0 1.0 Public Domain",
+      "url": "https://freesound.org/s/607233/"
+    },
+    {
+      "file": "audio/music/bed_04_dark_stakes.mp3",
+      "title": "23. Something's Not Right (dark cinematic drone)",
+      "author": "secondbody",
+      "license": "CC0 1.0 Public Domain",
+      "url": "https://freesound.org/s/614485/"
+    },
+    {
+      "file": "audio/music/bed_05_reflective_piano.mp3",
+      "title": "Piano improvisation 2",
+      "author": "unfa",
+      "license": "CC0 1.0 Public Domain",
+      "url": "https://freesound.org/s/213242/"
+    }
+  ],
+  "cues": [
+    {
+      "label": "Ch1_Surface_CoreWeave_Investigation",
+      "file": "audio/music/bed_01_investigation.mp3",
+      "start": 0.0,
+      "end": 113.5,
+      "db": -31.0,
+      "fade_in": 0.5,
+      "fade_out": 0.8
+    },
+    {
+      "label": "Ch1_Skit1_Loan_Desk_Caper",
+      "file": "audio/music/bed_02_pizzicato_caper.mp3",
+      "start": 113.7,
+      "end": 146.5,
+      "db": -32.0,
+      "fade_in": 0.5,
+      "fade_out": 0.8
+    },
+    {
+      "label": "Ch1_Bonds_And_CDS_Tension",
+      "file": "audio/music/bed_01_investigation.mp3",
+      "start": 146.8,
+      "end": 192.8,
+      "db": -31.0,
+      "fade_in": 0.8,
+      "fade_out": 1.2,
+      "offset": 40.0
+    },
+    {
+      "label": "Ch2_Dig_Beneath_Nvidia_Note10",
+      "file": "audio/music/bed_01_investigation.mp3",
+      "start": 193.4,
+      "end": 390.0,
+      "db": -31.5,
+      "fade_in": 1.0,
+      "fade_out": 1.2,
+      "offset": 18.0
+    },
+    {
+      "label": "Ch3_Cardboard_VIE_Pizzicato",
+      "file": "audio/music/bed_02_pizzicato_caper.mp3",
+      "start": 390.5,
+      "end": 562.5,
+      "db": -31.5,
+      "fade_in": 0.9,
+      "fade_out": 1.0
+    },
+    {
+      "label": "Ch3_Credit_Squeeze_Dark_Shift",
+      "file": "audio/music/bed_04_dark_stakes.mp3",
+      "start": 563.0,
+      "end": 614.6,
+      "db": -31.0,
+      "fade_in": 1.0,
+      "fade_out": 1.2
+    },
+    {
+      "label": "Ch4_Neocloud_32B_Conveyor_Caper",
+      "file": "audio/music/bed_03_hard_choice.mp3",
+      "start": 615.2,
+      "end": 733.8,
+      "db": -31.5,
+      "fade_in": 0.9,
+      "fade_out": 1.0
+    },
+    {
+      "label": "Ch4_518B_Jenga_Central_Bank",
+      "file": "audio/music/bed_01_investigation.mp3",
+      "start": 734.2,
+      "end": 804.2,
+      "db": -31.0,
+      "fade_in": 1.0,
+      "fade_out": 1.2,
+      "offset": 38.0
+    },
+    {
+      "label": "Ch5_Cash_Castle_Reflective_Piano",
+      "file": "audio/music/bed_05_reflective_piano.mp3",
+      "start": 804.8,
+      "end": 838.4,
+      "db": -30.5,
+      "fade_in": 1.0,
+      "fade_out": 1.0
+    },
+    {
+      "label": "Ch5_Page48_Subordinated_Dark_Stakes",
+      "file": "audio/music/bed_04_dark_stakes.mp3",
+      "start": 838.8,
+      "end": 908.5,
+      "db": -31.0,
+      "fade_in": 1.0,
+      "fade_out": 0.9
+    },
+    {
+      "label": "Ch5_Bankruptcy_Garage_Sale_Caper",
+      "file": "audio/music/bed_02_pizzicato_caper.mp3",
+      "start": 908.8,
+      "end": 930.5,
+      "db": -32.0,
+      "fade_in": 0.5,
+      "fade_out": 0.8,
+      "offset": 22.0
+    },
+    {
+      "label": "Ch5_Dominoes_Dark_Stakes",
+      "file": "audio/music/bed_04_dark_stakes.mp3",
+      "start": 930.8,
+      "end": 975.4,
+      "db": -31.0,
+      "fade_in": 0.9,
+      "fade_out": 1.2,
+      "offset": 28.0
+    },
+    {
+      "label": "Ch6_Oracle_Catalyst_Tension",
+      "file": "audio/music/bed_04_dark_stakes.mp3",
+      "start": 976.0,
+      "end": 1069.5,
+      "db": -30.5,
+      "fade_in": 0.9,
+      "fade_out": 1.2,
+      "offset": 12.0
+    },
+    {
+      "label": "Ch6_Final_Synthesis_Reflective_Piano",
+      "file": "audio/music/bed_05_reflective_piano.mp3",
+      "start": 1070.0,
+      "end": 1107.63,
+      "db": -29.0,
+      "fade_in": 1.2,
+      "fade_out": 1.6,
+      "offset": 24.0
+    }
+  ],
+  "silence_drops": [
+    { "start": 11.55, "end": 13.95, "reason": "Hard silence drop on 'Nobody is looking beneath it.' before $118B hook reveal" },
+    { "start": 144.80, "end": 146.85, "reason": "Hard dead silence drop on Skit #1 'Do you validate parking?' + crisp crickets" },
+    { "start": 250.20, "end": 252.00, "reason": "Hard silence drop right before Note 10 $118B bombshell reveal" },
+    { "start": 270.00, "end": 272.20, "reason": "Hard silence drop on 'Zero. Not a penny.'" },
+    { "start": 351.80, "end": 353.80, "reason": "Hard silence drop on '$712 million. Twenty cents on the dollar.'" },
+    { "start": 482.70, "end": 485.20, "reason": "Hard silence drop on 'Not significant! +$450M ASSET!'" },
+    { "start": 558.10, "end": 561.20, "reason": "Hard silence drop on Skit #2 CFO 'math is whatever Excel says!'" },
+    { "start": 731.00, "end": 734.10, "reason": "Hard silence drop on Skit #3 CFO 'revenue today!' punchline" },
+    { "start": 878.80, "end": 880.60, "reason": "Hard silence drop on 'Subordinated to other creditors!'" },
+    { "start": 923.60, "end": 925.80, "reason": "Hard silence drop on Skit #4 'Good luck on eBay.'" },
+    { "start": 928.80, "end": 930.80, "reason": "Hard silence drop on Skit #4 CFO 'made these obsolete?'" },
+    { "start": 1058.50, "end": 1061.00, "reason": "Hard silence drop on 'ONE single tenant holding up the entire floor'" },
+    { "start": 1091.35, "end": 1093.00, "reason": "Hard silence drop right before 'Tomorrow Oracle reports.' closing hook" }
+  ],
+  "outro_bloom": {
+    "start": 1104.2,
+    "end": 1107.63,
+    "mult": 1.68,
+    "fade_out": 1.3
+  }
+}

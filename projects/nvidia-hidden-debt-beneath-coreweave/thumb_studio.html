@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>REVA Viral Thumbnail Studio — Nvidia $118B Hidden Debt</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 720px; overflow: hidden; background: #000; }
+  .thumb {
+    position: absolute; inset: 0; width: 1280px; height: 720px; display: none;
+    overflow: hidden; font-family: 'Segoe UI Black', 'Arial Black', Impact, sans-serif;
+  }
+  .thumb.active { display: block; }
+  .bg-img {
+    position: absolute; inset: 0; width: 1280px; height: 720px; object-fit: cover;
+  }
+  /* Subtle left contrast scrim so typography pops at tiny 160px YouTube mobile size */
+  .scrim-left {
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(4,7,11,0.86) 0%, rgba(4,7,11,0.58) 44%, rgba(4,7,11,0.06) 72%, rgba(4,7,11,0.0) 100%);
+  }
+  .vignette {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 65% 48%, rgba(0,0,0,0) 42%, rgba(0,0,0,0.52) 100%);
+  }
+
+  /* ---- CONCEPT A: SPLIT-OCEAN ICEBERG MONOLITH ---- */
+  .cw-surface-group {
+    position: absolute; left: 56px; top: 38px;
+    display: flex; align-items: center; gap: 16px;
+    transform: rotate(-2.5deg);
+    z-index: 6;
+  }
+  .cw-pill {
+    background: #ffffff;
+    border: 4px solid #ef4444;
+    border-radius: 14px;
+    padding: 12px 22px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.75), 0 0 24px rgba(239,68,68,0.45);
+    display: flex; align-items: center;
+  }
+  .cw-pill img { height: 42px; display: block; }
+  .drop-tag {
+    background: #dc2626;
+    color: #ffffff;
+    font-family: 'Anton', Impact, 'Arial Black', sans-serif;
+    font-size: 46px;
+    letter-spacing: 1px;
+    padding: 4px 18px 2px;
+    border-radius: 10px;
+    border: 3px solid #fef08a;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.75), 0 0 22px rgba(220,38,38,0.65);
+    line-height: 1.05;
+  }
+
+  .nv-abyss-stack {
+    position: absolute; left: 56px; top: 274px;
+    display: flex; flex-direction: column; align-items: flex-start;
+    z-index: 6;
+  }
+  .nv-brand-row {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: -6px;
+  }
+  .nv-brand-row img {
+    height: 112px;
+    filter: drop-shadow(0 6px 18px rgba(0,0,0,0.95)) drop-shadow(0 0 22px rgba(119,185,0,0.55));
+  }
+  .mega-num {
+    font-family: 'Anton', Impact, 'Arial Black', sans-serif;
+    font-size: 196px;
+    line-height: 0.90;
+    letter-spacing: 2px;
+    color: #ffffff;
+    -webkit-text-stroke: 3px #090d12;
+    text-shadow:
+      0 10px 28px rgba(0,0,0,0.95),
+      0 0 42px rgba(220,38,38,0.68),
+      0 4px 0 #7f1d1d;
+    margin-top: 6px;
+  }
+  .mega-sub {
+    font-family: 'Anton', Impact, 'Arial Black', sans-serif;
+    font-size: 76px;
+    line-height: 1.0;
+    letter-spacing: 3px;
+    color: #ff4242;
+    text-transform: uppercase;
+    -webkit-text-stroke: 2.5px #090d12;
+    text-shadow:
+      0 6px 20px rgba(0,0,0,0.98),
+      0 0 34px rgba(255,56,56,0.85);
+    margin-top: 8px;
+  }
+  .mega-sub-gold {
+    color: #facc15;
+    text-shadow:
+      0 6px 18px rgba(0,0,0,0.98),
+      0 0 26px rgba(250,204,21,0.55);
+  }
+
+  /* ---- CONCEPT B: COLLAPSING CONCRETE -> BURNING DEBT VAULT ---- */
+  .b-cw-top {
+    position: absolute; left: 585px; top: 52px;
+    display: flex; align-items: center; gap: 14px;
+    transform: rotate(7.5deg);
+    z-index: 6;
+  }
+  .b-stack {
+    position: absolute; left: 54px; top: 130px;
+    display: flex; flex-direction: column; align-items: flex-start;
+    z-index: 6;
+  }
+  .b-pill-kicker {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(15, 23, 42, 0.88);
+    border: 2.5px solid #facc15;
+    border-radius: 999px;
+    padding: 6px 18px;
+    color: #facc15;
+    font-family: 'JetBrains Mono', Consolas, monospace;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.8);
+  }
+  .svg-overlay {
+    position: absolute; inset: 0; width: 1280px; height: 720px; z-index: 5; pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+  <!-- CONCEPT A (t = 0): SPLIT-OCEAN ICEBERG MONOLITH (PURE COLDFUSION x MAGNATESMEDIA DRAMA!) -->
+  <div class="thumb active" id="thumbA">
+    <img class="bg-img" src="assets/photos/thumb_plate_iceberg_v2.png" />
+    <div class="scrim-left"></div>
+    <div class="vignette"></div>
+
+    <svg class="svg-overlay" viewBox="0 0 1280 720">
+      <defs>
+        <filter id="glowRed" x="-30%" y="-30%" width="160%" height="160%">
+          <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#ef4444" flood-opacity="0.9" />
+        </filter>
+        <filter id="glowGreen" x="-30%" y="-30%" width="160%" height="160%">
+          <feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#77B900" flood-opacity="0.7" />
+        </filter>
+      </defs>
+      <!-- Sleek glowing red curved arrow linking CoreWeave crash on top-left to the cracking cube on iceberg tip -->
+      <path d="M 552 84 Q 685 52 818 118" fill="none" stroke="#ff3b3b" stroke-width="8" stroke-linecap="round" filter="url(#glowRed)" />
+      <polygon points="828,124 795,127 808,97" fill="#ff3b3b" filter="url(#glowRed)" />
+
+      <!-- Crisp glowing gold arrow pointing straight from $118B into the volcanic cracked GPU monolith -->
+      <path d="M 548 485 Q 645 462 742 505" fill="none" stroke="#facc15" stroke-width="8" stroke-linecap="round" />
+      <polygon points="758,512 722,516 736,486" fill="#facc15" />
+    </svg>
+
+    <!-- ABOVE WATERLINE: CoreWeave -20% -->
+    <div class="cw-surface-group">
+      <div class="cw-pill">
+        <img src="assets/logos/coreweave_logo.svg" alt="CoreWeave" />
+      </div>
+      <div class="drop-tag">-20%</div>
+    </div>
+
+    <!-- BELOW WATERLINE: Official Native Dark-Mode NVIDIA Logo + COLOSSAL $118B HIDDEN DEBT -->
+    <div class="nv-abyss-stack">
+      <div class="nv-brand-row">
+        <img src="assets/logos/nvidia_white.svg" alt="NVIDIA" />
+      </div>
+      <div class="mega-num">$118B</div>
+      <div class="mega-sub">HIDDEN DEBT</div>
+    </div>
+  </div>
+
+  <!-- CONCEPT B (t = 1): COLLAPSING FLOOR -> BURNING DEBT LEDGERS & NVIDIA GPU VAULT -->
+  <div class="thumb" id="thumbB">
+    <img class="bg-img" src="assets/photos/thumb_plate_beneath_v2.png" />
+    <div class="scrim-left"></div>
+    <div class="vignette"></div>
+
+    <svg class="svg-overlay" viewBox="0 0 1280 720">
+      <defs>
+        <filter id="glowRedB" x="-30%" y="-30%" width="160%" height="160%">
+          <feDropShadow dx="0" dy="0" stdDeviation="7" flood-color="#ef4444" flood-opacity="0.95" />
+        </filter>
+      </defs>
+      <!-- Plunging crimson crash arrow diving straight through the collapsing floor crack! -->
+      <path d="M 760 156 Q 785 245 732 340" fill="none" stroke="#ff3b3b" stroke-width="10" stroke-linecap="round" filter="url(#glowRedB)" />
+      <polygon points="722,356 716,320 750,336" fill="#ff3b3b" filter="url(#glowRedB)" />
+    </svg>
+
+    <!-- Collapsing CoreWeave crashing through the top concrete floor -->
+    <div class="b-cw-top">
+      <div class="cw-pill" style="padding:10px 18px;border-width:3.5px;">
+        <img src="assets/logos/coreweave_logo.svg" style="height:36px;" alt="CoreWeave" />
+      </div>
+      <div class="drop-tag" style="font-size:40px;">-20%</div>
+    </div>
+
+    <!-- Left Bold Clean High-CTR Stack (Zero tiny mobile-unreadable text!) -->
+    <div class="b-stack">
+      <div class="nv-brand-row" style="margin-bottom:4px;">
+        <img src="assets/logos/nvidia_white.svg" style="height:142px;" alt="NVIDIA" />
+      </div>
+      <div class="mega-num" style="font-size:212px;">$118B</div>
+      <div class="mega-sub mega-sub-gold" style="font-size:78px;">HIDDEN DEBT</div>
+    </div>
+  </div>
+
+<script>
+  window.DUR = 2.0;
+  window.render = function(t) {
+    document.getElementById("thumbA").classList.toggle("active", t < 0.5);
+    document.getElementById("thumbB").classList.toggle("active", t >= 0.5);
+  };
+  window.render(0);
+  window.addEventListener("load", () => {
+    window.READY = true;
+    document.documentElement.dataset.ready = "1";
+  });
+</script>
+</body>
+</html>

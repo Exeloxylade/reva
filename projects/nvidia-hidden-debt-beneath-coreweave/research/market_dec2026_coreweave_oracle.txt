@@ -1,0 +1,38 @@
+Market & Credit Data Dossier — CoreWeave, OpenAI, NVIDIA & Oracle (December 2026)
+Compiled: December 13, 2026
+
+1. CoreWeave Stock & Credit Stress (December 3–9, 2026)
+- Dec 3, 2026: Press reports indicated OpenAI's annualized revenue growth stalled near a $50 billion run rate, trailing internal targets.
+- Dec 4, 2026: CoreWeave (NASDAQ: CRWV) fell roughly 11–12% in one session to ~$48.55 (close ~$47.94–$48.55), down ~20% over the week and ~32% year-to-date.
+- High-Yield Bonds & CDS: CoreWeave unsecured senior notes (including 2031–2032 tranches) slid into distressed territory near 75 cents on the dollar, pushing yields-to-maturity to ~16.7% (16.7%–16.9%). CoreWeave 5-year CDS blew out past 1,200–1,500 bps, implying roughly a 64% cumulative 5-year probability of default under standard credit-pricing recovery assumptions.
+- Dec 7–9, 2026: CoreWeave announced a $3.0 billion equity and warrant transaction with Jane Street to shore up liquidity runway ahead of its $11.0 billion 2027 debt maturity wall.
+- Sources:
+  - CoreWeave Q3 2026 Form 10-Q (SEC EDGAR, filed Nov 12, 2026): https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm
+  - CoreWeave FY 2025 Form 10-K (SEC EDGAR): https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm
+  - Market & Credit Coverage: Trefis / Investing.com / Morningstar / TradingView / CoreWeave Investor Relations (Dec 4–9, 2026).
+
+2. NVIDIA Q3 FY27 Form 10-Q (Filed December 9, 2026, Period Ended October 25, 2026)
+- SEC EDGAR URL: https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm
+- Key Disclosed Numbers:
+  - Revenue Q3 FY27: $115,844M; Operating Income: $77,520M; Net Income: $65,253M ($183,060M 9M FY27).
+  - Cash + Marketable Debt Securities: $53,512M ($29,089M cash + $24,423M marketable debt).
+  - Accounts Receivable, net: $81,033M (up from $38,466M on Jan 25, 2026).
+  - Long-Term Debt (Balance Sheet): $32,371M (up from $7,469M on Jan 25, 2026). Total Liabilities: $105,522M.
+  - Note 8 (Page 17) Credit Derivatives: Guarantees classified as Level 3 credit derivatives, recognized as a $450 million ASSET; credit derivative liability "not significant".
+  - Note 10 (Page 19) Off-Balance-Sheet Guarantees: $118.0B total maximum gross exposure:
+    * $105.0B SB Energy Corp. credit support guarantees (VIEs for OpenAI Group PBC affiliate, 4.25 GW IT load, 9 phases, 20-yr leases starting FY29, PORTS Technology Campus, Pike County, Ohio; plus Nvidia option for additional 3.8 GW).
+    * $9.5B Power and systems credit support guarantees (two SPV VIEs building power or buying GPU systems leased to a third party; 5–20 yr terms; steps up 2032–2037).
+    * $3.5B Land, power, and shell guarantees for neoclouds (partners placed $712M in escrow).
+  - Note 10 (Pages 18–19) Additional Off-Balance-Sheet / Forward Commitments:
+    * $32.0B Neocloud cloud service agreements ($6B FY28, $7B FY29, $6B FY30, $5B FY31, $8B FY32+); asymmetric clause lets neoclouds unilaterally sell capacity to third parties at higher rates.
+    * $518.0B Standard Commitments Table: $390B supply/capacity, $74B uncommenced data center leases (up to 20-yr terms), $28B R&D cloud services, $20B equity investments (+$11B Oct 25–Dec 7), $6B capex.
+  - Item 1A Risk Factors (Page 48): Neocloud partner capital-raising/land/power delays; OpenAI insolvency triggers lease assumption where reimbursement may not be prompt or full; recovery/collateral rights "may be subordinated to the rights of other creditors" while rapid GPU obsolescence shrinks collateral value.
+
+3. Oracle Q2 FY27 Earnings Catalyst (Monday, December 14, 2026 After Close)
+- Oracle Q1 FY27 Form 10-Q (SEC EDGAR, period ended Aug 31, 2026): https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm
+- Q1 FY27 Filing Numbers:
+  - Remaining Performance Obligations (RPO): $664 billion (up from $455B YoY; ~$300B / roughly half linked to OpenAI contracts).
+  - Borrowings + Operating Leases: $155.9B ($7,625M current + $117,712M non-current borrowings + $30,594M operating leases), plus late-2026 $20B financing ($10B equity + $10B senior notes up to 8.65% coupon).
+  - Q1 FY27 Operating Cash Flow: $23,103M vs Capital Expenditures: $28,499M -> -$5.4B single-quarter free cash flow; $19.9B ATM equity issued.
+  - Credit Rating & CDS: S&P BBB- (one notch above junk); 5-year CDS widened past 384 bps (Dec 4, 2026).
+  - Catalyst: Oracle reports Q2 FY27 results Monday, December 14, 2026 after market close (consensus ~$21.3B revenue, ~$1.89 EPS).

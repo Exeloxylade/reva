@@ -1,0 +1,26 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "voice": "voice_ku4zdthyaei6",
+  "turns": [
+    {
+      "style": "sharp, energetic, scroll-stopping British explainer hook, rapid crisp delivery, zero dragging",
+      "text": "Nvidia's CEO cut his salary to ONE DOLLAR — and still pays a lower tax rate than you. The internet joked he'd be eating instant noodles by Tuesday — especially after forfeiting one hundred eighty-nine million in stock awards. Sounds noble... except he owns one hundred nine billion in Nvidia stock. One normal eleven-day bounce puts every cent right back."
+    },
+    {
+      "style": "crisp rapid-fire finance explainer, bright punchy rhythm, clear emphasis on numbers",
+      "text": "So why take one dollar? Because paychecks are a tax trap. Earn a million in California, and the IRS plus state taxes eat half your pizza. But his one hundred nine billion in stock? Zero tax until he sells. Need fifty million? Like Steve Jobs and Mark Zuckerberg, pledge shares to a bank and borrow it. Loans aren't income. ZERO tax."
+    },
+    {
+      "style": "witty dry British deadpan comedy, brisk lively pace",
+      "text": "And salary was always pocket change. Last year Jensen pulled thirty-six point three million — mostly stock, a six million bonus, and four million literally labeled 'other.' Either elite security... <chuckle> or two thousand leather jackets."
+    },
+    {
+      "style": "sharp investigative twist energy, mischievous urgent punch, fast conversational pace",
+      "text": "Okay, that's the tax loophole. Now here's the twist nobody caught. If billionaires have used this since Steve Jobs, why announce one dollar right now? Because a magician waves a one-dollar bill in his left hand so you never read Nvidia's real late-filing notice — Form NT 10-Q — in his right. Inside: a delayed quarterly report, a board investigation, internal controls flagged 'not effective,' and reports of DOJ and SEC circling. Oh, and in the same week's SEC filings while the CEO went on a one-dollar diet? Nvidia's interim CFO quietly got twenty point two five million. The boss takes one dollar for the cameras, and the substitute teacher walks out with twenty million."
+    },
+    {
+      "style": "wry authoritative closer flowing seamlessly without pausing on the final sentence",
+      "text": "Headlines laughed at the meme, ignored the filings, and Jensen kept one hundred nine billion untouched. A one-dollar salary isn't a sacrifice — it's a tax shield wearing a PR costume. And that's why Nvidia's CEO cut his salary to one dollar."
+    }
+  ]
+}

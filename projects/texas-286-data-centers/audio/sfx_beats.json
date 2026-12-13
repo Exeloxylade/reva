@@ -1,0 +1,32 @@
+{
+  "dur": 957.801,
+  "beats": [
+    {"t": 0.4, "role": "silence", "note": "Let locked opening hook land cleanly"},
+    {"t": 17.7, "role": "document", "note": "ERCOT Dec 10 report lands on cutting mat"},
+    {"t": 46.2, "role": "impact", "note": "286 of 429 zero customer reveal"},
+    {"t": 63.5, "role": "transition", "note": "Sweep into full Texas 429-site Data Center Map"},
+    {"t": 86.8, "role": "reveal", "note": "177.4 GW tower shoots past 91.1 GW Texas peak"},
+    {"t": 121.7, "role": "transition", "note": "Zoom onto Region C Dallas-Fort Worth water stress"},
+    {"t": 153.0, "role": "transition", "note": "Chapter 2 divider: How Do You Build With No Customer"},
+    {"t": 209.6, "role": "reveal", "note": "Golden ERCOT Queue Ticket waved at bank vault"},
+    {"t": 244.0, "role": "transition", "note": "54% Flipping Hands gold arcs across Texas map"},
+    {"t": 278.0, "role": "document", "note": "$214B tax breaks vs shredded studies"},
+    {"t": 309.6, "role": "transition", "note": "Chapter 3 divider: Who Paid"},
+    {"t": 330.0, "role": "counting", "note": "$4.0 trillion projected capex odometer"},
+    {"t": 376.0, "role": "writing", "note": "15% junk debt arithmetic $12.5M/month"},
+    {"t": 428.5, "role": "document", "note": "Same-day Dec 10 Batch Zero Audit report"},
+    {"t": 449.6, "role": "impact", "note": "18 disqualified projects red X strikes on Texas map"},
+    {"t": 497.6, "role": "transition", "note": "Chapter 4 divider: The Loop Same As CoreWeave"},
+    {"t": 519.5, "role": "document", "note": "CoreWeave Q3 2026 SEC Form 10-Q balance sheet"},
+    {"t": 567.2, "role": "impact", "note": "$14M operating profit vs $2.02B net interest expense"},
+    {"t": 633.5, "role": "document", "note": "CoreWeave Dec 9 2026 Form 8-K warrant raise"},
+    {"t": 685.6, "role": "impact", "note": "OpenAI $50B funnel jams and dominoes topple"},
+    {"t": 713.3, "role": "transition", "note": "Chapter 5 divider: Pets.com 2000 vs Texas 2026"},
+    {"t": 735.7, "role": "document", "note": "Pets.com Q3 2000 SEC 10-Q operations"},
+    {"t": 782.0, "role": "document", "note": "Pets.com Nov 7 2000 liquidation Form 8-K"},
+    {"t": 808.5, "role": "silence", "note": "Let $0 long-term bank debt reveal land"},
+    {"t": 872.0, "role": "transition", "note": "Chapter 6 divider: Who Survives & Final Verdict"},
+    {"t": 891.9, "role": "transition", "note": "Final Texas Data Center Map split 24% emerald vs shells"},
+    {"t": 922.0, "role": "tension", "note": "Three checkpoints & Obsidian pull-quote finale"}
+  ]
+}

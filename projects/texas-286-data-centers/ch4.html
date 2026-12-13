@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Weird Protocol — Ch4: The Loop (Same Machine As CoreWeave)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0b0e17; }
+  #fx { display: block; width: 1920px; height: 1080px; background: #0b0e17; }
+</style>
+</head>
+<body>
+<canvas id="fx" width="1920" height="1080"></canvas>
+<script src="shared/scee_draw.js"></script>
+<script src="shared/ep3_anim.js"></script>
+<script src="shared/ep3_props.js"></script>
+<script>
+"use strict";
+
+// Global offset: 497.540s -> 713.260s (DUR = 215.720s)
+const DUR = 215.720;
+const OFF = 497.540;
+window.DUR = DUR;
+
+// 38 curated SFX cues (~10.6/min)
+window.EV = [
+  { t: 0.15,  sample: "whoosh_deep",     gain: 0.54, pan:  0.00, role: "transition", anchor: OFF + 0.15,   note: "Chapter 4 divider" },
+  { t: 3.15,  sample: "whoosh_light",    gain: 0.48, pan:  0.00, role: "transition", anchor: OFF + 3.15,   note: "Into CoreWeave circular loop" },
+  { t: 8.20,  sample: "pop_clean",       gain: 0.46, pan: -0.20, role: "reveal",     anchor: OFF + 8.20,   note: "Node 1 Bank lends" },
+  { t: 11.40, sample: "pop_clean",       gain: 0.46, pan:  0.10, role: "reveal",     anchor: OFF + 11.40,  note: "Node 2-3 Nvidia GPUs" },
+  { t: 16.50, sample: "pop_clean",       gain: 0.46, pan: -0.15, role: "reveal",     anchor: OFF + 16.50,  note: "Node 4-5 Hope OpenAI rents" },
+  { t: 21.75, sample: "whoosh_sweep",    gain: 0.52, pan:  0.00, role: "transition", anchor: OFF + 21.75,  note: "CoreWeave Q3 2026 10-Q hits cutting mat" },
+  { t: 22.35, sample: "paper_rustle",    gain: 0.54, pan:  0.00, role: "document",   anchor: OFF + 22.35,  note: "Balance sheet landing" },
+  { t: 31.80, sample: "anvil_drop",      gain: 0.52, pan:  0.10, role: "impact",     anchor: OFF + 31.80,  note: "$87.5B total liabilities vs $4.0B equity" },
+  { t: 41.50, sample: "swish",           gain: 0.48, pan: -0.12, role: "transition", anchor: OFF + 41.50,  note: "$46.9B carrying debt + $18.7B leases" },
+  { t: 54.60, sample: "whoosh_light",    gain: 0.48, pan:  0.00, role: "transition", anchor: OFF + 54.60,  note: "SEC 2026-2030 Debt Maturity Wall" },
+  { t: 59.80, sample: "vine_boom",       gain: 0.56, pan:  0.05, role: "impact",     anchor: OFF + 59.80,  note: "$11.0B maturing in 2027 alone!" },
+  { t: 69.55, sample: "whoosh_deep",     gain: 0.52, pan:  0.00, role: "transition", anchor: OFF + 69.55,  note: "Income Statement shock reveal" },
+  { t: 70.10, sample: "paper_swipe",     gain: 0.50, pan:  0.00, role: "document",   anchor: OFF + 70.10,  note: "Q3 2026 Operations plate" },
+  { t: 75.80, sample: "bruh",            gain: 0.50, pan:  0.22, role: "reaction",   anchor: OFF + 75.80,  note: "$14M operating income on $8.31B sales!" },
+  { t: 84.50, sample: "vine_boom",       gain: 0.58, pan:  0.00, role: "impact",     anchor: OFF + 84.50,  note: "$2.02 BILLION net interest expense!" },
+  { t: 98.80, sample: "whoosh_light",    gain: 0.48, pan:  0.00, role: "transition", anchor: OFF + 98.80,  note: "GPU Depreciation Collateral Trap" },
+  { t: 103.50,sample: "windows_error",   gain: 0.44, pan: -0.15, role: "reaction",   anchor: OFF + 103.50, note: "Fast-aging GPU collateral vs fixed debt" },
+  { t: 112.20,sample: "whoosh_sweep",    gain: 0.52, pan:  0.00, role: "transition", anchor: OFF + 112.20, note: "SEC Note 8 Debt Rate Table" },
+  { t: 115.60,sample: "marker_scribble", gain: 0.48, pan:  0.00, role: "writing",    anchor: OFF + 115.60, note: "15% DDTL 1.0 / 12% Magnetar / 11% DDTL 2.0" },
+  { t: 127.80,sample: "tension_riser",   gain: 0.52, pan:  0.10, role: "tension",    anchor: OFF + 127.80, note: "2031-2032 notes hit 15-16% distressed yields" },
+  { t: 135.80,sample: "paper_rustle",    gain: 0.54, pan:  0.00, role: "document",   anchor: OFF + 135.80, note: "Dec 9, 2026 Form 8-K warrant raise" },
+  { t: 141.50,sample: "pop_clean",       gain: 0.48, pan:  0.15, role: "reveal",     anchor: OFF + 141.50, note: "7M shares + 43M + 50M warrants" },
+  { t: 151.60,sample: "whoosh_deep",     gain: 0.52, pan:  0.00, role: "transition", anchor: OFF + 151.60, note: "Drop OpenAI into the loop" },
+  { t: 156.50,sample: "cash_chime",      gain: 0.48, pan: -0.15, role: "payment",    anchor: OFF + 156.50, note: "$22B+ CoreWeave-OpenAI contracts" },
+  { t: 173.80,sample: "anvil_drop",      gain: 0.54, pan:  0.12, role: "impact",     anchor: OFF + 173.80, note: "OpenAI revenue stalled near $50B" },
+  { t: 188.00,sample: "whoosh_sweep",    gain: 0.52, pan:  0.00, role: "transition", anchor: OFF + 188.00, note: "OpenAI $50B funnel vs 286 shells + dominoes" },
+  { t: 196.20,sample: "glass_crack",     gain: 0.52, pan:  0.00, role: "impact",     anchor: OFF + 196.20, note: "Cannot rent 286 empty shells — loop snaps!" },
+  { t: 202.40,sample: "ui_click",        gain: 0.50, pan: -0.24, role: "click",      anchor: OFF + 202.40, note: "Domino 1 falls" },
+  { t: 204.20,sample: "ui_click",        gain: 0.50, pan: -0.06, role: "click",      anchor: OFF + 204.20, note: "Domino 2-3 fall" },
+  { t: 206.50,sample: "vine_boom",       gain: 0.56, pan:  0.18, role: "impact",     anchor: OFF + 206.50, note: "Entire corridor freezes cold" },
+  { t: 215.20,sample: "whoosh_deep",     gain: 0.54, pan:  0.00, role: "transition", anchor: OFF + 215.20, note: "Exit slash into Chapter 5" }
+];
+
+const canvas = document.getElementById("fx");
+const ctx = canvas.getContext("2d");
+
+const SPRITES = {
+  crwv_bs:             "assets/docs/crwv_10q_balance_plate.png",
+  crwv_ops:            "assets/docs/crwv_10q_ops_plate.png",
+  crwv_debt:           "assets/docs/crwv_10q_debt_plate.png",
+  crwv_8k:             "assets/docs/crwv_8k_dec9_plate.png",
+  weirdo_pointer_talk: "shared/sprites/weirdo_pointer_talk.png",
+  weirdo_pointer_blink:"shared/sprites/weirdo_pointer_blink.png",
+  weirdo_deadpan_pointer:"shared/sprites/weirdo_deadpan_pointer.png",
+  weirdo_shock_head_grab:"shared/sprites/weirdo_shock_head_grab.png",
+  weirdo_trader_wrecked:"shared/sprites/weirdo_trader_wrecked.png",
+  weirdo_lawyer_sweat: "shared/sprites/weirdo_lawyer_sweat.png",
+  robot_ai:            "shared/sprites/robot_ai.png",
+  cat_scream:          "shared/sprites/cat_scream.png",
+  frog_panic:          "shared/sprites/frog_panic.png",
+};
+
+let d, ep, props, IMGS = {};
+let lastT = -1;
+
+// SCENE 4A (3.1 -> 21.8s): 5-Node Animated Circular Leverage Loop
+function renderLoopIntro(t) {
+  document.body.dataset.role = "";
+  ep.withCamera(t, 3.1, 21.8, { z0: 1.00, z1: 1.035 }, () => {
+    ep.drawEditorialCanvas(t, "CHAPTER 04 · THE COREWEAVE LEVERAGE LOOP", "5-STEP CREDIT TREADMILL");
+    ep.drawHeadline("THE EXACT SAME LOOP — RUNNING LIVE", 118, { size: 56, col: "#0f172a", underline: "#dc2626" });
+
+    const step = t < 8.0 ? 0 : (t < 11.2 ? 1 : (t < 14.0 ? 2 : (t < 16.5 ? 3 : 4)));
+    props.drawCircularLoop(960, 575, 455, 255, t, step, false);
+    ep.drawActor("weirdo_pointer_talk", 205, 845, 230, t, { talking: true, enterAt: 3.3 });
+    ep.trackText("loop_4a", "BANK DEVELOPER NVIDIA GPUS EMPTY SHELL HOPE OPENAI RENTS", 300, 100, 1320, 820);
+  });
+}
+
+// SCENE 4B (21.8 -> 69.6s): Cutting Mat Real CoreWeave Q3 2026 10-Q Balance Sheet + 2027 Maturity Wall
+function renderCrwvBalanceSheet(t) {
+  if (t < 54.5) {
+    document.body.dataset.role = "evidence-doc";
+    ep.withCamera(t, 21.8, 54.5, { z0: 1.00, z1: 1.03, shakeAt: 31.8, shakeAmp: 9, shakeDur: 0.3 }, () => {
+      ep.drawCuttingMat(t, "REAL SEC FILING · COREWEAVE FORM 10-Q (NOV 12, 2026)");
+
+      const scrollF = d.easeInOut(d.inv(t, 30.0, 44.0)) * 0.45;
+      const hls = [
+        { x: 0.03, y: 0.415, w: 0.94, h: 0.032, col: "#fef08a", prog: d.inv(t, 27.5, 29.2) }, // Total assets $91,481
+        { x: 0.03, y: 0.785, w: 0.94, h: 0.036, col: "#fecaca", prog: d.inv(t, 31.6, 33.4) }, // Total liabilities $87,456
+      ];
+      ep.drawDocumentPlate("crwv_bs", 96, 134, 1120, 865, "sec.gov/Archives/edgar/data/1769628/.../crwv-20260930.htm", scrollF, hls, {
+        rot: -0.01, scale: d.easeBack(d.inv(t, 22.0, 22.7))
+      });
+
+      const rx = 1565;
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#facc15"; ctx.font = `900 28px ${ep.FONT_MONO}`;
+      ctx.fillText("SEPT 30, 2026 BALANCE SHEET", rx, 205);
+      ctx.fillStyle = "#ffffff"; ctx.font = `900 94px ${ep.FONT_BOLD}`;
+      ctx.fillText("$87.5B", rx, 325);
+      ctx.fillStyle = "#fca5a5"; ctx.font = `900 30px ${ep.FONT_BOLD}`;
+      ctx.fillText("TOTAL LIABILITIES", rx, 405);
+
+      ctx.fillStyle = "#cbd5e1"; ctx.font = `800 24px ${ep.FONT_MONO}`;
+      ctx.fillText("VS ONLY $4.0B EQUITY!", rx, 465);
+
+      if (t > 40.5) {
+        ctx.fillStyle = "#0f172a"; ctx.fillRect(1285, 515, 560, 128);
+        ctx.strokeStyle = "#facc15"; ctx.lineWidth = 3; ctx.strokeRect(1285, 515, 560, 128);
+        ctx.fillStyle = "#facc15"; ctx.font = `900 32px ${ep.FONT_MONO}`;
+        ctx.fillText("$46.9B CARRYING DEBT", rx, 562);
+        ctx.fillStyle = "#ffffff"; ctx.font = `800 26px ${ep.FONT_MONO}`;
+        ctx.fillText("+ $18.7B LEASE LIABILITIES", rx, 612);
+      }
+      ep.drawActor("weirdo_lawyer_sweat", rx, 835, 245, t, { enterAt: 24.0, mood: "sweat" });
+      ep.trackText("crwv_bs_stat", "$87.5B LIABILITIES $4.0B EQUITY $46.9B DEBT", 1280, 180, 580, 480);
+    });
+  } else {
+    // 54.5 -> 69.6s: CoreWeave SEC 2026-2030 Debt Maturity Wall ($11.0B cliff in 2027!)
+    document.body.dataset.role = "";
+    ep.withCamera(t, 54.5, 69.6, { z0: 1.00, z1: 1.03, shakeAt: 59.8, shakeAmp: 10, shakeDur: 0.3 }, () => {
+      ep.drawEditorialCanvas(t, "CHAPTER 04 · COREWEAVE DEBT MATURITY WALL", "SOURCE: Q3 2026 FORM 10-Q");
+      ep.drawHeadline("$11.0 BILLION MATURING IN 2027 ALONE", 132, { size: 58, col: "#dc2626", underline: "#111827" });
+      props.drawMaturityWall(220, 210, 1180, 770, d.inv(t, 55.2, 65.5));
+      ep.drawActor("frog_panic", 1630, 745, 290, t, { enterAt: 59.5, mood: "shock" });
+      ep.trackText("mat_wall", "COREWEAVE MATURITY WALL $11.0B IN 2027", 220, 110, 1460, 800);
+    });
+  }
+}
+
+// SCENE 4C (69.6 -> 112.2s): CoreWeave Q3 2026 Income Statement Shock ($14M vs $2.02B Interest!) + GPU Depreciation
+function renderCrwvOperations(t) {
+  if (t < 98.8) {
+    document.body.dataset.role = "evidence-doc";
+    ep.withCamera(t, 69.6, 98.8, { z0: 1.00, z1: 1.035, shakeAt: 84.5, shakeAmp: 11, shakeDur: 0.35 }, () => {
+      ep.drawCuttingMat(t, "COREWEAVE FORM 10-Q · 9 MONTHS ENDED SEPT 30, 2026");
+
+      const hls = [
+        { x: 0.03, y: 0.205, w: 0.94, h: 0.028, col: "#fef08a", prog: d.inv(t, 72.0, 73.5) }, // Revenue $8,314
+        { x: 0.03, y: 0.384, w: 0.94, h: 0.028, col: "#bbf7d0", prog: d.inv(t, 75.6, 77.2) }, // Operating income $14
+        { x: 0.03, y: 0.434, w: 0.94, h: 0.028, col: "#fecaca", prog: d.inv(t, 84.4, 86.2) }, // Interest expense ($2,022)
+        { x: 0.03, y: 0.536, w: 0.94, h: 0.028, col: "#fecaca", prog: d.inv(t, 94.5, 96.8) }, // Net loss ($2,075)
+      ];
+      ep.drawDocumentPlate("crwv_ops", 94, 145, 1110, 835, "sec.gov/Archives/edgar/data/1769628/.../crwv-20260930.htm", 0, hls, {
+        rot: 0.01, scale: d.easeBack(d.inv(t, 69.8, 70.5))
+      });
+
+      const rx = 1560;
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#cbd5e1"; ctx.font = `800 24px ${ep.FONT_MONO}`;
+      ctx.fillText("9M 2026 REVENUE: $8.31B", rx, 205);
+
+      ctx.fillStyle = "#4ade80"; ctx.font = `900 84px ${ep.FONT_BOLD}`;
+      ctx.fillText("$14M", rx, 315);
+      ctx.fillStyle = "#ffffff"; ctx.font = `800 24px ${ep.FONT_MONO}`;
+      ctx.fillText("OPERATING PROFIT", rx, 382);
+
+      if (t > 84.2) {
+        const su = d.easeBack(d.inv(t, 84.4, 85.0));
+        ctx.save();
+        ctx.translate(rx, 545); ctx.scale(su, su);
+        ctx.fillStyle = "#dc2626"; ctx.fillRect(-255, -102, 510, 204);
+        ctx.strokeStyle = "#facc15"; ctx.lineWidth = 5; ctx.strokeRect(-255, -102, 510, 204);
+        ctx.fillStyle = "#ffffff"; ctx.font = `900 94px ${ep.FONT_BOLD}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("-$2.02B", 0, -24);
+        ctx.fillStyle = "#fef08a"; ctx.font = `900 24px ${ep.FONT_MONO}`;
+        ctx.fillText("NET INTEREST EXPENSE (9M)", 0, 48);
+        ctx.fillStyle = "#ffffff"; ctx.font = `800 20px ${ep.FONT_MONO}`;
+        ctx.fillText("$846M IN Q3 ALONE (4x OP PROFIT)", 0, 82);
+        ctx.restore();
+      }
+      ep.drawActor("cat_scream", rx, 855, 235, t, { enterAt: 84.6 });
+      ep.trackText("ops_shock", "$8.31B REVENUE $14M PROFIT -$2.02B INTEREST", 1280, 180, 560, 490);
+    });
+  } else {
+    // 98.8 -> 112.2s: Naked-White GPU Depreciation Collateral Trap
+    document.body.dataset.role = "";
+    ep.withCamera(t, 98.8, 112.2, { z0: 1.00, z1: 1.03 }, () => {
+      ep.drawNakedWhite(t);
+      ep.drawHeadline("THE HARDWARE COLLATERAL TRAP", 126, { size: 58, col: "#0f172a", underline: "#dc2626" });
+
+      // Animated conveyor belt moving GPU chips from shiny new ($40K) -> aging collateral while FIXED DEBT wall stays flat!
+      ep.drawConveyorBelt(200, 620, 1080, 92, t, 145);
+      for (let i = 0; i < 4; i++) {
+        const u = ((t - 96.0) * 0.24 + i * 0.25) % 1;
+        const gx = d.lerp(270, 1210, u);
+        const fade = d.lerp(1.0, 0.42, u);
+        ctx.save(); ctx.globalAlpha = fade;
+        d.drawGpuChip(gx, 558, u * 0.4, d.lerp(1.15, 0.72, u));
+        ctx.restore();
+      }
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#15803d"; ctx.font = `900 28px ${ep.FONT_MONO}`;
+      ctx.fillText("NEW NVIDIA CHIP (YR 1)", 360, 445);
+      ctx.fillStyle = "#dc2626";
+      ctx.fillText("AGING COLLATERAL (YR 3–5)", 1100, 445);
+
+      // Right: Unforgiving FIXED DEBT tower
+      d.sketchRect(1375, 290, 420, 425, "#0f172a", "#dc2626", 5, 91);
+      ctx.fillStyle = "#facc15"; ctx.font = `900 32px ${ep.FONT_MONO}`;
+      ctx.fillText("SPV DEBT PAYMENTS", 1585, 405);
+      ctx.fillStyle = "#ffffff"; ctx.font = `900 68px ${ep.FONT_BOLD}`;
+      ctx.fillText("100% FIXED", 1585, 515);
+      ctx.fillStyle = "#fca5a5"; ctx.font = `800 22px ${ep.FONT_MONO}`;
+      ctx.fillText("EVEN AS GPUS DEPRECIATE", 1585, 605);
+      ep.drawActor("robot_ai", 740, 865, 210, t, { enterAt: 97.0 });
+      ep.trackText("gpu_trap", "GPU COLLATERAL AGES FAST WHILE SPV DEBT STAYS FIXED", 200, 100, 1600, 740);
+    });
+  }
+}
+
+// SCENE 4D (112.2 -> 151.6s): CoreWeave SEC Note 8 Debt Schedule + Dec 9 Form 8-K Warrant Raise
+function renderDebtAndWarrants(t) {
+  document.body.dataset.role = "evidence-doc";
+  ep.withCamera(t, 112.2, 151.6, { z0: 1.00, z1: 1.03 }, () => {
+    if (t < 135.5) {
+      ep.drawCuttingMat(t, "SEC NOTE 8 · COREWEAVE EFFECTIVE INTEREST RATES");
+      const hls = [
+        { x: 0.03, y: 0.166, w: 0.94, h: 0.020, col: "#fecaca", prog: d.inv(t, 114.8, 116.4) }, // DDTL 1.0 15%
+        { x: 0.03, y: 0.187, w: 0.94, h: 0.020, col: "#fef08a", prog: d.inv(t, 119.8, 121.2) }, // DDTL 2.0 11%
+        { x: 0.03, y: 0.514, w: 0.94, h: 0.020, col: "#fecaca", prog: d.inv(t, 117.6, 119.0) }, // Magnetar 12%
+      ];
+      ep.drawDocumentPlate("crwv_debt", 92, 134, 1120, 865, "sec.gov · CoreWeave Q3 2026 Form 10-Q Note 8 Debt", 0.08, hls, {
+        rot: -0.01, scale: d.easeBack(d.inv(t, 112.4, 113.1))
+      });
+
+      const rx = 1565;
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#ef4444"; ctx.font = `900 108px ${ep.FONT_BOLD}`;
+      ctx.fillText(t > 125.0 ? "15–16%" : "15%", rx, 320);
+      ctx.fillStyle = "#ffffff"; ctx.font = `900 32px ${ep.FONT_BOLD}`;
+      ctx.fillText(t > 125.0 ? "DISTRESSED BOND YIELDS" : "DDTL 1.0 FACILITY RATE", rx, 412);
+      ctx.fillStyle = "#facc15"; ctx.font = `800 24px ${ep.FONT_MONO}`;
+      ctx.fillText(t > 125.0 ? "2031–2032 NOTES AT 70–80¢" : "MAGNETAR 12% · DDTL 2.0/5.5 11%", rx, 468);
+      ep.drawActor("weirdo_trader_wrecked", rx, 790, 270, t, { enterAt: 115.0 });
+      ep.trackText("sec_rates", "15% DDTL 1.0 12% MAGNETAR 15 TO 16% DISTRESSED YIELDS", 1280, 200, 560, 320);
+    } else {
+      ep.drawCuttingMat(t, "BREAKING FILING · COREWEAVE FORM 8-K (DEC 9, 2026)");
+      const hls = [
+        { x: 0.03, y: 0.34, w: 0.94, h: 0.16, col: "#fef08a", prog: d.inv(t, 139.5, 142.5) },
+      ];
+      ep.drawDocumentPlate("crwv_8k", 92, 140, 1120, 845, "sec.gov/Archives/edgar/data/1769628/.../crwv-20261207.htm", 0, hls, {
+        rot: 0.012, scale: d.easeBack(d.inv(t, 135.7, 136.4))
+      });
+
+      const rx = 1565;
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#facc15"; ctx.font = `900 28px ${ep.FONT_MONO}`;
+      ctx.fillText("DEC 7–9, 2026 · J.P. MORGAN", rx, 230);
+      ctx.fillStyle = "#ffffff"; ctx.font = `900 44px ${ep.FONT_BOLD}`;
+      ctx.fillText("7M SHARES", rx, 325);
+      ctx.fillText("+ 43M PRE-FUNDED", rx, 390);
+      ctx.fillStyle = "#fca5a5";
+      ctx.fillText("+ 50M WARRANTS", rx, 455);
+      ctx.fillStyle = "#f8fafc"; ctx.font = `800 24px ${ep.FONT_MONO}`;
+      ctx.fillText("\"RAISE EQUITY — WE'RE FULL.\"", rx, 540);
+      ep.drawActor("weirdo_lawyer_sweat", rx, 825, 250, t, { enterAt: 136.5, mood: "sweat" });
+      ep.trackText("crwv_8k_stat", "DEC 9 2026 8-K 7M SHARES 43M PRE-FUNDED 50M WARRANTS", 1280, 200, 560, 380);
+    }
+  });
+}
+
+// SCENE 4E (151.6 -> 188.0s): OpenAI $50B Revenue Stall vs $22B+ Contracts
+function renderOpenAiBottleneck(t) {
+  document.body.dataset.role = "";
+  ep.withCamera(t, 151.6, 188.0, { z0: 1.00, z1: 1.03, shakeAt: 173.8, shakeAmp: 9, shakeDur: 0.3 }, () => {
+    ep.drawEditorialCanvas(t, "CHAPTER 04 · THE ANCHOR TENANT BOTTLENECK", "SEC FILINGS + FT / REUTERS");
+    ep.drawHeadline("EVERY SPREADSHEET DEPENDS ON OPENAI", 126, { size: 56, col: "#0f172a", underline: "#1d4ed8" });
+
+    // Left: CoreWeave-OpenAI $22B+ Contract Pillar
+    d.sketchRect(150, 250, 680, 540, "#ffffff", "#111827", 5, 61);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#1d4ed8"; ctx.font = `900 26px ${ep.FONT_MONO}`;
+    ctx.fillText("COREWEAVE SEC CONTRACTS", 490, 320);
+    ctx.fillStyle = "#0f172a"; ctx.font = `900 108px ${ep.FONT_BOLD}`;
+    ctx.fillText("$22B+", 490, 455);
+    ctx.fillStyle = "#334155"; ctx.font = `800 24px ${ep.FONT_MONO}`;
+    ctx.fillText("$11.9B FRAMEWORK + $6.5B ORDER", 490, 555);
+    ctx.fillText("BACKED BY $2.6B DDTL 3.0 SPV", 490, 602);
+    ctx.fillStyle = "#64748b"; ctx.font = `700 20px ${ep.FONT_MONO}`;
+    ctx.fillText("MORGAN STANLEY · MUFG · GOLDMAN", 490, 685);
+
+    // Right: OpenAI Revenue Stall ($68–70B Hype vs $50B Reality!)
+    const rightU = d.easeBack(d.inv(t, 171.0, 172.0));
+    if (rightU > 0.02) {
+      ctx.save();
+      ctx.translate(1410, 520); ctx.scale(rightU, rightU);
+      d.sketchRect(-340, -270, 680, 540, "#fef2f2", "#dc2626", 5, 62);
+      ctx.fillStyle = "#94a3b8"; ctx.font = `800 32px ${ep.FONT_MONO}`;
+      ctx.fillText("HYPED: $68B–$70B", 0, -175);
+      // Red strikethrough across hype figure
+      d.sketchLine(-200, -175, 200, -175, "#dc2626", 6, 63);
+
+      ctx.fillStyle = "#dc2626"; ctx.font = `900 124px ${ep.FONT_BOLD}`;
+      ctx.fillText("$50B", 0, -20);
+      ctx.fillStyle = "#0f172a"; ctx.font = `900 30px ${ep.FONT_BOLD}`;
+      ctx.fillText("STALLED REVENUE RUN RATE", 0, 88);
+      ctx.fillStyle = "#b91c1c"; ctx.font = `800 22px ${ep.FONT_MONO}`;
+      ctx.fillText("FT & REUTERS · $18B–$20B BELOW HYPE", 0, 152);
+      ctx.restore();
+    }
+    ep.drawActor("robot_ai", 950, 745, 235, t, { enterAt: 152.5 });
+    ep.trackText("oai_50b", "COREWEAVE $22B CONTRACTS VS OPENAI $50B STALLED REVENUE", 150, 110, 1600, 700);
+  });
+}
+
+// SCENE 4F (188.0 -> 215.72s): Loop Snaps + 6-Piece Falling Domino Cascade!
+function renderDominoCollapse(t) {
+  document.body.dataset.role = "";
+  ep.withCamera(t, 188.0, 215.72, { z0: 1.00, z1: 1.035, shakeAt: 196.2, shakeAmp: 12, shakeDur: 0.35 }, () => {
+    if (t < 201.0) {
+      ep.drawEditorialCanvas(t, "CHAPTER 04 · THE MATH BREAKS THE LOOP", "$50B CANNOT RENT 286 EMPTY SHELLS");
+      ep.drawHeadline("$50B CANNOT RENT 286 EXTRA TEXAS SHELLS", 118, { size: 54, col: "#dc2626" });
+      props.drawCircularLoop(960, 580, 455, 255, t, 4, t > 195.8);
+      ep.drawActor("weirdo_shock_head_grab", 1715, 835, 240, t, { enterAt: 196.0, mood: "shock" });
+      ep.trackText("loop_snap", "$50B CANNOT RENT 286 EMPTY TEXAS SHELLS LOOP SNAPS", 260, 100, 1400, 820);
+    } else {
+      ep.drawObsidianStage(t, "#ef4444");
+      ep.drawHeadline("ONE MISSED COUPON = CORRIDOR DOMINO", 125, { size: 56, col: "#ffffff", underline: "#ef4444" });
+
+      const dominoes = [
+        { label: "EMPTY SHELL",  col: "#334155" },
+        { label: "15% DEFAULT",  col: "#b91c1c" },
+        { label: "BANK FREEZE",  col: "#dc2626" },
+        { label: "NO REFI LOAN", col: "#991b1b" },
+        { label: "GPU SELL-OFF", col: "#7f1d1d" },
+        { label: "GRID CONTAGION", col: "#450a0a" },
+      ];
+      ep.drawDominoCascade(420, 810, dominoes, t, 202.2, 230);
+      ep.drawActor("weirdo_trader_wrecked", 175, 815, 225, t, { enterAt: 204.0 });
+      ep.trackText("domino_4f", "EMPTY SHELL 15% DEFAULT BANK FREEZE CORRIDOR DOMINO", 240, 100, 1480, 760);
+    }
+  });
+}
+
+window.render = function (t) {
+  const sec = Math.max(0, Math.min(DUR, Number(t) || 0));
+  lastT = sec;
+  window._revaLastT = sec;
+  d.setTime(sec);
+  ep.resetTexts();
+
+  if (ep.drawChapterCard(sec, 0.0, 3.1, "04", "THE LOOP", "Same Leverage Machine As CoreWeave")) return;
+
+  if (sec < 21.8) {
+    renderLoopIntro(sec);
+  } else if (sec < 69.6) {
+    renderCrwvBalanceSheet(sec);
+  } else if (sec < 112.2) {
+    renderCrwvOperations(sec);
+  } else if (sec < 151.6) {
+    renderDebtAndWarrants(sec);
+  } else if (sec < 188.0) {
+    renderOpenAiBottleneck(sec);
+  } else {
+    renderDominoCollapse(sec);
+  }
+
+  if (sec >= 21.5 && sec <= 22.1) ep.drawCrimsonSlashWipe(d.inv(sec, 21.5, 22.1));
+  if (sec >= 151.3 && sec <= 151.9) ep.drawCrimsonSlashWipe(d.inv(sec, 151.3, 151.9));
+  if (sec >= DUR - 0.45) ep.drawCrimsonSlashWipe(d.inv(sec, DUR - 0.45, DUR) * 0.5);
+};
+
+window.TEXTS = function (t) {
+  if (Math.abs((Number(t) || 0) - lastT) > 0.01) window.render(t);
+  return ep.getTexts();
+};
+
+SCEE.loadImages(SPRITES).then((images) => {
+  IMGS = images;
+  d = SCEE.create(canvas, { images });
+  ep = EP2.create(canvas, d, images);
+  props = EP3Props.create(canvas, d);
+  [0.8, 14, 36, 62, 86, 125, 142, 176, 206].forEach((ts) => window.render(ts));
+  window.render(0);
+  window.READY = true;
+  document.body.dataset.ready = "1";
+});
+</script>
+</body>
+</html>

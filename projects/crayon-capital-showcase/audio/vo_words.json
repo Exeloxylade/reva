@@ -1,0 +1,1310 @@
+{
+  "source_wav": "C:\\Users\\Ahmad\\OneDrive\\Documents\\A AGENTIC AI WORKS\\Agentic AI\\REVA\\projects\\crayon-capital-showcase\\audio\\vo_tight.wav",
+  "dur": 55.73,
+  "word_count": 130,
+  "segment_count": 130,
+  "words": [
+    {
+      "word": "One",
+      "start": 0.06,
+      "end": 0.27
+    },
+    {
+      "word": "28",
+      "start": 0.27,
+      "end": 0.81
+    },
+    {
+      "word": "-",
+      "start": 0.81,
+      "end": 0.9
+    },
+    {
+      "word": "year",
+      "start": 0.9,
+      "end": 1.26
+    },
+    {
+      "word": "-",
+      "start": 1.26,
+      "end": 1.35
+    },
+    {
+      "word": "old",
+      "start": 1.35,
+      "end": 1.62
+    },
+    {
+      "word": "trader",
+      "start": 1.62,
+      "end": 2.16
+    },
+    {
+      "word": "hid",
+      "start": 2.16,
+      "end": 2.43
+    },
+    {
+      "word": "a",
+      "start": 2.43,
+      "end": 2.52
+    },
+    {
+      "word": "billion",
+      "start": 2.76,
+      "end": 3.15
+    },
+    {
+      "word": "-",
+      "start": 3.15,
+      "end": 3.24
+    },
+    {
+      "word": "dollar",
+      "start": 3.24,
+      "end": 3.78
+    },
+    {
+      "word": "loss",
+      "start": 3.78,
+      "end": 4.04
+    },
+    {
+      "word": "inside",
+      "start": 4.17,
+      "end": 4.7
+    },
+    {
+      "word": "a",
+      "start": 4.8,
+      "end": 4.88
+    },
+    {
+      "word": "single",
+      "start": 4.88,
+      "end": 5.37
+    },
+    {
+      "word": "secret",
+      "start": 5.49,
+      "end": 6.01
+    },
+    {
+      "word": "error",
+      "start": 6.2,
+      "end": 6.4
+    },
+    {
+      "word": "account",
+      "start": 6.4,
+      "end": 6.83
+    },
+    {
+      "word": "and",
+      "start": 7.26,
+      "end": 7.46
+    },
+    {
+      "word": "destroyed",
+      "start": 7.46,
+      "end": 8.21
+    },
+    {
+      "word": "a",
+      "start": 8.3,
+      "end": 8.35
+    },
+    {
+      "word": "23",
+      "start": 8.35,
+      "end": 8.87
+    },
+    {
+      "word": "3",
+      "start": 8.87,
+      "end": 9.07
+    },
+    {
+      "word": "-",
+      "start": 9.21,
+      "end": 9.21
+    },
+    {
+      "word": "year",
+      "start": 9.24,
+      "end": 9.48
+    },
+    {
+      "word": "-",
+      "start": 9.57,
+      "end": 9.65
+    },
+    {
+      "word": "old",
+      "start": 9.65,
+      "end": 9.77
+    },
+    {
+      "word": "British",
+      "start": 9.96,
+      "end": 10.53
+    },
+    {
+      "word": "bank",
+      "start": 10.53,
+      "end": 10.96
+    },
+    {
+      "word": "in",
+      "start": 10.96,
+      "end": 11.17
+    },
+    {
+      "word": "a",
+      "start": 11.17,
+      "end": 11.25
+    },
+    {
+      "word": "single",
+      "start": 11.37,
+      "end": 11.55
+    },
+    {
+      "word": "weekend",
+      "start": 11.55,
+      "end": 11.85
+    },
+    {
+      "word": ".",
+      "start": 11.85,
+      "end": 11.91
+    },
+    {
+      "word": "Every",
+      "start": 12.0,
+      "end": 13.04
+    },
+    {
+      "word": "bad",
+      "start": 13.04,
+      "end": 13.68
+    },
+    {
+      "word": "trade",
+      "start": 13.68,
+      "end": 14.03
+    },
+    {
+      "word": "went",
+      "start": 14.1,
+      "end": 14.36
+    },
+    {
+      "word": "straight",
+      "start": 14.53,
+      "end": 14.8
+    },
+    {
+      "word": "into",
+      "start": 14.86,
+      "end": 15.04
+    },
+    {
+      "word": "account",
+      "start": 15.04,
+      "end": 15.46
+    },
+    {
+      "word": "triple",
+      "start": 15.46,
+      "end": 15.81
+    },
+    {
+      "word": "eight",
+      "start": 15.9,
+      "end": 16.12
+    },
+    {
+      "word": ",",
+      "start": 16.12,
+      "end": 16.2
+    },
+    {
+      "word": "triple",
+      "start": 16.28,
+      "end": 16.6
+    },
+    {
+      "word": "eight",
+      "start": 16.6,
+      "end": 16.9
+    },
+    {
+      "word": ".",
+      "start": 16.9,
+      "end": 17.08
+    },
+    {
+      "word": "Off",
+      "start": 17.08,
+      "end": 17.26
+    },
+    {
+      "word": "the",
+      "start": 17.26,
+      "end": 17.4
+    },
+    {
+      "word": "books",
+      "start": 17.56,
+      "end": 17.74
+    },
+    {
+      "word": ",",
+      "start": 17.74,
+      "end": 17.85
+    },
+    {
+      "word": "completely",
+      "start": 17.86,
+      "end": 18.46
+    },
+    {
+      "word": "invisible",
+      "start": 18.46,
+      "end": 19.02
+    },
+    {
+      "word": "to",
+      "start": 19.02,
+      "end": 19.13
+    },
+    {
+      "word": "London",
+      "start": 19.14,
+      "end": 19.5
+    },
+    {
+      "word": ".",
+      "start": 19.5,
+      "end": 19.76
+    },
+    {
+      "word": "Wait",
+      "start": 21.36,
+      "end": 21.36
+    },
+    {
+      "word": "a",
+      "start": 21.36,
+      "end": 21.36
+    },
+    {
+      "word": "second",
+      "start": 21.4,
+      "end": 21.87
+    },
+    {
+      "word": ".",
+      "start": 21.97,
+      "end": 22.48
+    },
+    {
+      "word": "How",
+      "start": 22.48,
+      "end": 22.73
+    },
+    {
+      "word": "is",
+      "start": 22.73,
+      "end": 22.88
+    },
+    {
+      "word": "one",
+      "start": 22.88,
+      "end": 23.14
+    },
+    {
+      "word": "guy",
+      "start": 23.14,
+      "end": 23.37
+    },
+    {
+      "word": "in",
+      "start": 23.4,
+      "end": 23.55
+    },
+    {
+      "word": "Singapore",
+      "start": 23.55,
+      "end": 24.3
+    },
+    {
+      "word": "making",
+      "start": 24.3,
+      "end": 24.79
+    },
+    {
+      "word": "all",
+      "start": 24.79,
+      "end": 25.04
+    },
+    {
+      "word": "of",
+      "start": 25.05,
+      "end": 25.21
+    },
+    {
+      "word": "our",
+      "start": 25.21,
+      "end": 25.4
+    },
+    {
+      "word": "profits",
+      "start": 25.53,
+      "end": 26.06
+    },
+    {
+      "word": "?",
+      "start": 26.08,
+      "end": 26.08
+    },
+    {
+      "word": "Pure",
+      "start": 26.14,
+      "end": 26.34
+    },
+    {
+      "word": "skill",
+      "start": 26.34,
+      "end": 26.59
+    },
+    {
+      "word": ".",
+      "start": 26.69,
+      "end": 26.88
+    },
+    {
+      "word": "Mostly",
+      "start": 26.88,
+      "end": 28.48
+    },
+    {
+      "word": ".",
+      "start": 28.48,
+      "end": 28.48
+    },
+    {
+      "word": "Then",
+      "start": 29.26,
+      "end": 29.49
+    },
+    {
+      "word": ",",
+      "start": 29.49,
+      "end": 29.58
+    },
+    {
+      "word": "in",
+      "start": 29.67,
+      "end": 29.72
+    },
+    {
+      "word": "January",
+      "start": 29.81,
+      "end": 30.21
+    },
+    {
+      "word": "1995",
+      "start": 30.3,
+      "end": 31.05
+    },
+    {
+      "word": ",",
+      "start": 31.24,
+      "end": 31.33
+    },
+    {
+      "word": "an",
+      "start": 31.33,
+      "end": 31.48
+    },
+    {
+      "word": "earthquake",
+      "start": 31.48,
+      "end": 32.22
+    },
+    {
+      "word": "struck",
+      "start": 32.22,
+      "end": 32.66
+    },
+    {
+      "word": "Kobe",
+      "start": 32.66,
+      "end": 32.95
+    },
+    {
+      "word": ",",
+      "start": 32.95,
+      "end": 33.07
+    },
+    {
+      "word": "Japan",
+      "start": 33.08,
+      "end": 33.46
+    },
+    {
+      "word": ".",
+      "start": 33.46,
+      "end": 33.76
+    },
+    {
+      "word": "The",
+      "start": 33.82,
+      "end": 34.01
+    },
+    {
+      "word": "Tokyo",
+      "start": 34.01,
+      "end": 34.43
+    },
+    {
+      "word": "market",
+      "start": 34.43,
+      "end": 34.93
+    },
+    {
+      "word": "plung",
+      "start": 34.93,
+      "end": 35.35
+    },
+    {
+      "word": "ed",
+      "start": 35.35,
+      "end": 35.48
+    },
+    {
+      "word": "and",
+      "start": 35.51,
+      "end": 35.63
+    },
+    {
+      "word": "next",
+      "start": 35.8,
+      "end": 36.04
+    },
+    {
+      "word": "secret",
+      "start": 36.13,
+      "end": 36.6
+    },
+    {
+      "word": "bet",
+      "start": 36.6,
+      "end": 36.85
+    },
+    {
+      "word": "exploded",
+      "start": 36.85,
+      "end": 37.52
+    },
+    {
+      "word": ".",
+      "start": 37.52,
+      "end": 37.8
+    },
+    {
+      "word": "8",
+      "start": 37.93,
+      "end": 38.46
+    },
+    {
+      "word": "27",
+      "start": 38.56,
+      "end": 40.0
+    },
+    {
+      "word": "million",
+      "start": 40.0,
+      "end": 40.51
+    },
+    {
+      "word": "pounds",
+      "start": 40.58,
+      "end": 41.2
+    },
+    {
+      "word": "vanished",
+      "start": 41.2,
+      "end": 41.96
+    },
+    {
+      "word": ",",
+      "start": 42.0,
+      "end": 42.0
+    },
+    {
+      "word": "bearings",
+      "start": 42.05,
+      "end": 42.62
+    },
+    {
+      "word": "collapsed",
+      "start": 42.62,
+      "end": 43.32
+    },
+    {
+      "word": "overnight",
+      "start": 43.32,
+      "end": 43.85
+    },
+    {
+      "word": "and",
+      "start": 44.04,
+      "end": 44.25
+    },
+    {
+      "word": "was",
+      "start": 44.25,
+      "end": 44.48
+    },
+    {
+      "word": "sold",
+      "start": 44.48,
+      "end": 44.79
+    },
+    {
+      "word": "for",
+      "start": 44.79,
+      "end": 45.02
+    },
+    {
+      "word": "one",
+      "start": 45.02,
+      "end": 45.25
+    },
+    {
+      "word": "single",
+      "start": 45.25,
+      "end": 45.72
+    },
+    {
+      "word": "pound",
+      "start": 45.72,
+      "end": 46.04
+    },
+    {
+      "word": ".",
+      "start": 46.17,
+      "end": 46.4
+    },
+    {
+      "word": "23",
+      "start": 47.34,
+      "end": 47.56
+    },
+    {
+      "word": "3",
+      "start": 47.56,
+      "end": 48.14
+    },
+    {
+      "word": "years",
+      "start": 48.14,
+      "end": 49.11
+    },
+    {
+      "word": "to",
+      "start": 49.11,
+      "end": 49.48
+    },
+    {
+      "word": "build",
+      "start": 49.52,
+      "end": 50.48
+    },
+    {
+      "word": "and",
+      "start": 50.48,
+      "end": 51.12
+    },
+    {
+      "word": "one",
+      "start": 51.12,
+      "end": 51.76
+    },
+    {
+      "word": "pound",
+      "start": 51.76,
+      "end": 52.83
+    },
+    {
+      "word": "to",
+      "start": 52.83,
+      "end": 53.25
+    },
+    {
+      "word": "buy",
+      "start": 53.29,
+      "end": 53.9
+    },
+    {
+      "word": ".",
+      "start": 53.91,
+      "end": 54.0
+    }
+  ],
+  "segments": [
+    {
+      "start": 0.06,
+      "end": 0.27,
+      "text": "One"
+    },
+    {
+      "start": 0.27,
+      "end": 0.81,
+      "text": "28"
+    },
+    {
+      "start": 0.81,
+      "end": 0.9,
+      "text": "-"
+    },
+    {
+      "start": 0.9,
+      "end": 1.26,
+      "text": "year"
+    },
+    {
+      "start": 1.26,
+      "end": 1.35,
+      "text": "-"
+    },
+    {
+      "start": 1.35,
+      "end": 1.62,
+      "text": "old"
+    },
+    {
+      "start": 1.62,
+      "end": 2.16,
+      "text": "trader"
+    },
+    {
+      "start": 2.16,
+      "end": 2.43,
+      "text": "hid"
+    },
+    {
+      "start": 2.43,
+      "end": 2.76,
+      "text": "a"
+    },
+    {
+      "start": 2.76,
+      "end": 3.15,
+      "text": "billion"
+    },
+    {
+      "start": 3.15,
+      "end": 3.24,
+      "text": "-"
+    },
+    {
+      "start": 3.24,
+      "end": 3.78,
+      "text": "dollar"
+    },
+    {
+      "start": 3.78,
+      "end": 4.17,
+      "text": "loss"
+    },
+    {
+      "start": 4.17,
+      "end": 4.8,
+      "text": "inside"
+    },
+    {
+      "start": 4.8,
+      "end": 4.88,
+      "text": "a"
+    },
+    {
+      "start": 4.88,
+      "end": 5.49,
+      "text": "single"
+    },
+    {
+      "start": 5.49,
+      "end": 6.2,
+      "text": "secret"
+    },
+    {
+      "start": 6.2,
+      "end": 6.4,
+      "text": "error"
+    },
+    {
+      "start": 6.4,
+      "end": 7.2,
+      "text": "account"
+    },
+    {
+      "start": 7.2,
+      "end": 7.46,
+      "text": "and"
+    },
+    {
+      "start": 7.46,
+      "end": 8.3,
+      "text": "destroyed"
+    },
+    {
+      "start": 8.3,
+      "end": 8.35,
+      "text": "a"
+    },
+    {
+      "start": 8.35,
+      "end": 8.87,
+      "text": "23"
+    },
+    {
+      "start": 8.87,
+      "end": 9.21,
+      "text": "3"
+    },
+    {
+      "start": 9.21,
+      "end": 9.24,
+      "text": "-"
+    },
+    {
+      "start": 9.24,
+      "end": 9.57,
+      "text": "year"
+    },
+    {
+      "start": 9.57,
+      "end": 9.65,
+      "text": "-"
+    },
+    {
+      "start": 9.65,
+      "end": 9.96,
+      "text": "old"
+    },
+    {
+      "start": 9.96,
+      "end": 10.53,
+      "text": "British"
+    },
+    {
+      "start": 10.53,
+      "end": 10.96,
+      "text": "bank"
+    },
+    {
+      "start": 10.96,
+      "end": 11.17,
+      "text": "in"
+    },
+    {
+      "start": 11.17,
+      "end": 11.37,
+      "text": "a"
+    },
+    {
+      "start": 11.37,
+      "end": 11.55,
+      "text": "single"
+    },
+    {
+      "start": 11.55,
+      "end": 11.85,
+      "text": "weekend"
+    },
+    {
+      "start": 11.85,
+      "end": 12.0,
+      "text": "."
+    },
+    {
+      "start": 12.0,
+      "end": 13.04,
+      "text": "Every"
+    },
+    {
+      "start": 13.04,
+      "end": 13.68,
+      "text": "bad"
+    },
+    {
+      "start": 13.68,
+      "end": 14.1,
+      "text": "trade"
+    },
+    {
+      "start": 14.1,
+      "end": 14.53,
+      "text": "went"
+    },
+    {
+      "start": 14.53,
+      "end": 14.8,
+      "text": "straight"
+    },
+    {
+      "start": 14.8,
+      "end": 15.04,
+      "text": "into"
+    },
+    {
+      "start": 15.04,
+      "end": 15.46,
+      "text": "account"
+    },
+    {
+      "start": 15.46,
+      "end": 15.9,
+      "text": "triple"
+    },
+    {
+      "start": 15.9,
+      "end": 16.12,
+      "text": "eight"
+    },
+    {
+      "start": 16.12,
+      "end": 16.28,
+      "text": ","
+    },
+    {
+      "start": 16.28,
+      "end": 16.6,
+      "text": "triple"
+    },
+    {
+      "start": 16.6,
+      "end": 16.9,
+      "text": "eight"
+    },
+    {
+      "start": 16.9,
+      "end": 17.08,
+      "text": "."
+    },
+    {
+      "start": 17.08,
+      "end": 17.26,
+      "text": "Off"
+    },
+    {
+      "start": 17.26,
+      "end": 17.56,
+      "text": "the"
+    },
+    {
+      "start": 17.56,
+      "end": 17.74,
+      "text": "books"
+    },
+    {
+      "start": 17.74,
+      "end": 17.86,
+      "text": ","
+    },
+    {
+      "start": 17.86,
+      "end": 18.46,
+      "text": "completely"
+    },
+    {
+      "start": 18.46,
+      "end": 19.02,
+      "text": "invisible"
+    },
+    {
+      "start": 19.02,
+      "end": 19.14,
+      "text": "to"
+    },
+    {
+      "start": 19.14,
+      "end": 19.5,
+      "text": "London"
+    },
+    {
+      "start": 19.5,
+      "end": 19.76,
+      "text": "."
+    },
+    {
+      "start": 21.36,
+      "end": 21.36,
+      "text": "Wait"
+    },
+    {
+      "start": 21.36,
+      "end": 21.4,
+      "text": "a"
+    },
+    {
+      "start": 21.4,
+      "end": 21.97,
+      "text": "second"
+    },
+    {
+      "start": 21.97,
+      "end": 22.48,
+      "text": "."
+    },
+    {
+      "start": 22.48,
+      "end": 22.73,
+      "text": "How"
+    },
+    {
+      "start": 22.73,
+      "end": 22.88,
+      "text": "is"
+    },
+    {
+      "start": 22.88,
+      "end": 23.14,
+      "text": "one"
+    },
+    {
+      "start": 23.14,
+      "end": 23.4,
+      "text": "guy"
+    },
+    {
+      "start": 23.4,
+      "end": 23.55,
+      "text": "in"
+    },
+    {
+      "start": 23.55,
+      "end": 24.3,
+      "text": "Singapore"
+    },
+    {
+      "start": 24.3,
+      "end": 24.79,
+      "text": "making"
+    },
+    {
+      "start": 24.79,
+      "end": 25.05,
+      "text": "all"
+    },
+    {
+      "start": 25.05,
+      "end": 25.21,
+      "text": "of"
+    },
+    {
+      "start": 25.21,
+      "end": 25.53,
+      "text": "our"
+    },
+    {
+      "start": 25.53,
+      "end": 26.08,
+      "text": "profits"
+    },
+    {
+      "start": 26.08,
+      "end": 26.08,
+      "text": "?"
+    },
+    {
+      "start": 26.08,
+      "end": 26.34,
+      "text": "Pure"
+    },
+    {
+      "start": 26.34,
+      "end": 26.69,
+      "text": "skill"
+    },
+    {
+      "start": 26.69,
+      "end": 26.88,
+      "text": "."
+    },
+    {
+      "start": 26.88,
+      "end": 28.48,
+      "text": "Mostly"
+    },
+    {
+      "start": 28.48,
+      "end": 28.48,
+      "text": "."
+    },
+    {
+      "start": 29.26,
+      "end": 29.49,
+      "text": "Then"
+    },
+    {
+      "start": 29.49,
+      "end": 29.67,
+      "text": ","
+    },
+    {
+      "start": 29.67,
+      "end": 29.81,
+      "text": "in"
+    },
+    {
+      "start": 29.81,
+      "end": 30.3,
+      "text": "January"
+    },
+    {
+      "start": 30.3,
+      "end": 31.24,
+      "text": "1995"
+    },
+    {
+      "start": 31.24,
+      "end": 31.33,
+      "text": ","
+    },
+    {
+      "start": 31.33,
+      "end": 31.48,
+      "text": "an"
+    },
+    {
+      "start": 31.48,
+      "end": 32.22,
+      "text": "earthquake"
+    },
+    {
+      "start": 32.22,
+      "end": 32.66,
+      "text": "struck"
+    },
+    {
+      "start": 32.66,
+      "end": 32.95,
+      "text": "Kobe"
+    },
+    {
+      "start": 32.95,
+      "end": 33.08,
+      "text": ","
+    },
+    {
+      "start": 33.08,
+      "end": 33.46,
+      "text": "Japan"
+    },
+    {
+      "start": 33.46,
+      "end": 33.76,
+      "text": "."
+    },
+    {
+      "start": 33.76,
+      "end": 34.01,
+      "text": "The"
+    },
+    {
+      "start": 34.01,
+      "end": 34.43,
+      "text": "Tokyo"
+    },
+    {
+      "start": 34.43,
+      "end": 34.93,
+      "text": "market"
+    },
+    {
+      "start": 34.93,
+      "end": 35.35,
+      "text": "plung"
+    },
+    {
+      "start": 35.35,
+      "end": 35.51,
+      "text": "ed"
+    },
+    {
+      "start": 35.51,
+      "end": 35.8,
+      "text": "and"
+    },
+    {
+      "start": 35.8,
+      "end": 36.13,
+      "text": "next"
+    },
+    {
+      "start": 36.13,
+      "end": 36.6,
+      "text": "secret"
+    },
+    {
+      "start": 36.6,
+      "end": 36.85,
+      "text": "bet"
+    },
+    {
+      "start": 36.85,
+      "end": 37.52,
+      "text": "exploded"
+    },
+    {
+      "start": 37.52,
+      "end": 37.93,
+      "text": "."
+    },
+    {
+      "start": 37.93,
+      "end": 38.56,
+      "text": "8"
+    },
+    {
+      "start": 38.56,
+      "end": 40.0,
+      "text": "27"
+    },
+    {
+      "start": 40.0,
+      "end": 40.58,
+      "text": "million"
+    },
+    {
+      "start": 40.58,
+      "end": 41.2,
+      "text": "pounds"
+    },
+    {
+      "start": 41.2,
+      "end": 42.0,
+      "text": "vanished"
+    },
+    {
+      "start": 42.0,
+      "end": 42.0,
+      "text": ","
+    },
+    {
+      "start": 42.0,
+      "end": 42.62,
+      "text": "bearings"
+    },
+    {
+      "start": 42.62,
+      "end": 43.32,
+      "text": "collapsed"
+    },
+    {
+      "start": 43.32,
+      "end": 44.04,
+      "text": "overnight"
+    },
+    {
+      "start": 44.04,
+      "end": 44.25,
+      "text": "and"
+    },
+    {
+      "start": 44.25,
+      "end": 44.48,
+      "text": "was"
+    },
+    {
+      "start": 44.48,
+      "end": 44.79,
+      "text": "sold"
+    },
+    {
+      "start": 44.79,
+      "end": 45.02,
+      "text": "for"
+    },
+    {
+      "start": 45.02,
+      "end": 45.25,
+      "text": "one"
+    },
+    {
+      "start": 45.25,
+      "end": 45.72,
+      "text": "single"
+    },
+    {
+      "start": 45.72,
+      "end": 46.17,
+      "text": "pound"
+    },
+    {
+      "start": 46.17,
+      "end": 46.4,
+      "text": "."
+    },
+    {
+      "start": 47.28,
+      "end": 47.56,
+      "text": "23"
+    },
+    {
+      "start": 47.56,
+      "end": 48.14,
+      "text": "3"
+    },
+    {
+      "start": 48.14,
+      "end": 49.11,
+      "text": "years"
+    },
+    {
+      "start": 49.11,
+      "end": 49.52,
+      "text": "to"
+    },
+    {
+      "start": 49.52,
+      "end": 50.48,
+      "text": "build"
+    },
+    {
+      "start": 50.48,
+      "end": 51.12,
+      "text": "and"
+    },
+    {
+      "start": 51.12,
+      "end": 51.76,
+      "text": "one"
+    },
+    {
+      "start": 51.76,
+      "end": 52.83,
+      "text": "pound"
+    },
+    {
+      "start": 52.83,
+      "end": 53.29,
+      "text": "to"
+    },
+    {
+      "start": 53.29,
+      "end": 53.91,
+      "text": "buy"
+    },
+    {
+      "start": 53.91,
+      "end": 54.0,
+      "text": "."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "endpoint": "v1beta/interactions",
+  "requests_used": 1,
+  "used_key_index": 1,
+  "turns_count": 8,
+  "speakers": [
+    {
+      "speaker": "Narrator",
+      "voice": "Sadaltager"
+    },
+    {
+      "speaker": "Boss",
+      "voice": "Algenib"
+    },
+    {
+      "speaker": "Nick",
+      "voice": "Puck"
+    }
+  ],
+  "wav_bytes": 2839280,
+  "sample_rate": 24000,
+  "out_wav": "C:\\Users\\Ahmad\\OneDrive\\Documents\\A AGENTIC AI WORKS\\Agentic AI\\REVA\\projects\\crayon-capital-showcase\\audio\\vo_raw.wav"
+}

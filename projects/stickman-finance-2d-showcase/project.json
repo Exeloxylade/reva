@@ -1,0 +1,14 @@
+{
+  "schema": "reva-project-lock",
+  "version": 1,
+  "slug": "stickman-finance-2d-showcase",
+  "style_id": "stickman-finance-2d",
+  "style_version": "1.0.0",
+  "style_sha256": "1645377aabf6a3631aafcfad15b6754d433ce43ebcbab680a161c8ad57888262",
+  "dimension": "2d",
+  "format": "documentary",
+  "status": "finished",
+  "overrides": {},
+  "created_at": "2026-12-13",
+  "updated_at": "2026-12-13"
+}

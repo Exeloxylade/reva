@@ -1,0 +1,62 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "voice": "voice_ku4zdthyaei6",
+  "turns": [
+    {
+      "style": "sharp forensic explainer, brisk structured energy",
+      "text": "<short pause> To see how empty Texas shells turn into a financial domino, watch the exact same leverage loop already spinning live inside CoreWeave. <breath> Draw the circle on the board: Bank lends money to developer or neocloud, developer buys Nvidia chips and leases data center shells, chips sit inside waiting for paying workloads, everyone hopes OpenAI rents enough compute, and rental cash pays back the bank."
+    },
+    {
+      "style": "skeptical forensic auditor, crisp deliberate clarity",
+      "text": "Put CoreWeave's real Q3 2026 Form 10-Q \u2014 filed with the SEC on November 12, 2026 \u2014 straight onto the cutting mat. <short pause> As of September 30, 2026, CoreWeave reported 91.5 billion dollars in total assets against 87.5 billion dollars in total liabilities, leaving just 4.0 billion dollars in stockholders' equity. Carrying debt hit 46.9 billion dollars \u2014 41.6 billion recourse plus 5.3 billion in non-recourse SPVs \u2014 on top of 18.7 billion dollars in operating lease liabilities. Even scarier? Look at its SEC maturity wall: 2.4 billion due in the rest of 2026, then a massive 11.0 billion maturing in 2027 alone, followed by 5.5 billion in 2028, 4.7 billion in 2029, and 4.2 billion in 2030."
+    },
+    {
+      "style": "shocked dry British delivery, sharp emphasis on contrast",
+      "text": "<short pause> Now check the income statement. In the first nine months of 2026, CoreWeave booked 8.31 billion dollars in revenue \u2014 and just 14 million dollars in operating income! <pff> Fourteen million on over eight billion in sales. Now look one line lower at net interest expense. <breath> Two point zero two BILLION dollars in nine months \u2014 846 million dollars in Q3 ALONE, over four times its 207 million third-quarter operating profit \u2014 driving a 2.08 billion dollar net loss. And remember the hardware trap underneath those SPVs: Nvidia releases faster GPU generations every year or two, so the chips pledged as collateral lose value rapidly while the fixed debt payments march straight ahead."
+    },
+    {
+      "style": "tight urgent market analyst, crisp authoritative tone",
+      "text": "Look at CoreWeave's own SEC debt table: its DDTL 1.0 facility pays a 15% effective interest rate, its Magnetar loan 12%, and its DDTL 2.0 and 5.5 lines 11%. By late 2026, bond traders marked its unsecured 2031 and 2032 senior notes down into the high seventies and low eighties cents on the dollar, shoving market yields into that 15% to 16% distressed zone. <short pause> And on December 7 through December 9, 2026, CoreWeave filed a Form 8-K tapping J.P. Morgan to sell 7 million shares, 43 million pre-funded warrants, and 50 million detachable warrants. When credit markets demand 15% to 16%, lenders are shouting: go raise equity, we're full."
+    },
+    {
+      "style": "clear incisive strategist, crisp steady pacing",
+      "text": "<short pause> Now drop OpenAI into the loop. CoreWeave's SEC filings show over 22 billion dollars in OpenAI compute agreements \u2014 including an 11.9 billion framework and a 6.5 billion order form financed via SPV loans like its 2.6 billion dollar DDTL 3.0 line syndicated by Morgan Stanley, MUFG, and Goldman Sachs. <breath> Yet the Financial Times and Reuters reported OpenAI's annualized revenue run rate stalled near 50 billion dollars \u2014 roughly 18 to 20 billion below earlier 68 to 70 billion investor chatter once partner accounting was stripped out."
+    },
+    {
+      "style": "blunt deadpan math explainer, snappy punchy delivery",
+      "text": "Do the math on 50 billion dollars. If OpenAI's revenue stalls at 50 billion, it can barely shoulder the giant compute builds it ALREADY signed \u2014 like the 1.2 gigawatt Stargate flagship rising in Abilene, Texas. It CANNOT rent 286 more empty Texas buildings! <short pause> And here's the domino: if ONE speculative developer misses a 15% coupon on an empty shell, banks freeze lending to the NEXT developer trying to refinance. One default stops the whole corridor cold."
+    },
+    {
+      "style": "storytelling historical pivot, warm engaging British tone",
+      "text": "<short pause> Now test the headline directly against federal filings from twenty-six years ago: is Texas 2026 really the next Pets.com? <breath> Forget the Super Bowl meme for a minute and drop Pets.com's actual Q3 2000 Form 10-Q and November 7, 2000 Form 8-K onto the desk right next to CoreWeave."
+    },
+    {
+      "style": "wry lively historical narrator, brisk amused rhythm",
+      "text": "In February 2000, Pets.com went public on NASDAQ under ticker IPET, raising 82.5 million dollars at eleven dollars a share, running a 1.2 million Super Bowl sock puppet ad, and leasing fulfillment warehouses \u2014 like its distribution hub on Dowe Avenue in Union City, California. <chuckle> Look at its unit economics in the SEC filings: pet retail runs on razor-thin 2% to 4% margins, yet Pets.com shipped bulky forty-pound kibble bags roughly 27% below cost! Nine months of 1999 brought 619,000 dollars in sales against 11.8 million in marketing. Nine months of 2000 hit 25.8 million in sales against 32.7 million in cost of goods \u2014 losing 6.9 million BEFORE spending 60.7 million on ads, racking up an 84.9 million dollar net loss."
+    },
+    {
+      "style": "crisp solemn documentary storyteller, clear rhythmic pauses",
+      "text": "<short pause> Merrill Lynch pitched more than 50 potential buyers. Nobody bit. Item 5 of Pets.com's November 7, 2000 Form 8-K states that by nine a.m., with zero viable offers, the board shut down operations, laid off 255 of 320 workers, and auctioned its warehouse gear and Sock Puppet brand. By December 29, 2000, the stock closed at nine cents \u2014 dead 268 days after its IPO."
+    },
+    {
+      "style": "sharp electric reveal, firm authoritative clarity",
+      "text": "<short pause> NOW look at Pets.com's September 30, 2000 balance sheet \u2014 five weeks before liquidation \u2014 because THIS column changes everything. <breath> How much long-term bank debt did Pets.com owe? ZERO. It held 78.0 million dollars in assets, 23.1 million still in cash, 9.0 million in routine payables, and just 719,000 dollars in capital leases. Pets.com burned IPO EQUITY money. When Pets.com died, stock investors took the hit \u2014 and NOT A SINGLE BANK failed."
+    },
+    {
+      "style": "intense sober macro warning, crisp articulate weight",
+      "text": "Compare Pets.com's 719,000 dollars of leases to Texas 2026: bank loans, 15% to 16% junk bonds, GPU-collateralized SPVs, and private credit funds \u2014 with CoreWeave alone carrying 46.9 billion in debt and 87.5 billion in liabilities! <short pause> Equity dies quietly because stockholders can't trigger a bank run. Leverage doesn't die quietly. When Pets.com died, investors lost. When leveraged Texas builds die, banks take writedowns, private credit funds lock withdrawals, and credit tightens across the economy."
+    },
+    {
+      "style": "balanced incisive analyst, calm confident British voice",
+      "text": "<short pause> Let's keep our heads straight. Does ERCOT's December 10 report mean AI vanishes and every Texas data center goes dark? <breath> Nope. After Pets.com collapsed in 2000, online pet food STILL happened \u2014 Amazon and Chewy built profitable giants on top of cheap fiber and discounted warehouses left behind. The tech was real; the leveraged overbuilding was what broke."
+    },
+    {
+      "style": "clear crisp wrap-up analyst, engaging steady cadence",
+      "text": "Look at our Texas map one final time. Roughly 24% of those 429 sites already have confirmed, creditworthy customers backed by cash-rich giants like Microsoft, Amazon, Google, and Meta paying out of real operating profit \u2014 zero 16% junk loans required. Those emerald dots keep humming, and if speculative flippers default on empty West Texas shells, cash-rich hyperscalers will stroll into bankruptcy auctions and buy ready substations for pennies on the dollar. <chuckle> Just like 2001 survivors scooped up dark fiber."
+    },
+    {
+      "style": "memorable grounded closing reflection, warm crisp British authority",
+      "text": "<short pause> Watch three checkpoints next: the December 17, 2026 Public Utility Commission meeting on those 18 Batch Zero disqualifications, January 2027 when Batch Zero audits resume, and high-yield data center bond yields stuck near 15% to 16% while OpenAI hovers near 50 billion in revenue. <breath> In 2000, Pets.com built empty warehouses on IPO equity and burned stockholders. In 2026, ERCOT's own government report proved 286 Texas data centers are chasing double the state's grid with zero customers, wrapped in bank debt and junk bonds. Put leverage on top of empty concrete, and nobody gets to laugh at a sock puppet when the lender knocks."
+    }
+  ]
+}

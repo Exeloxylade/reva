@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Weird Protocol — Ch6: Who Survives The Shakeout &amp; Final Verdict</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0b0e17; }
+  #fx { display: block; width: 1920px; height: 1080px; background: #0b0e17; }
+</style>
+</head>
+<body>
+<canvas id="fx" width="1920" height="1080"></canvas>
+<script src="shared/scee_draw.js"></script>
+<script src="shared/ep3_anim.js"></script>
+<script src="shared/ep3_props.js"></script>
+<script src="shared/editorial_map_kit.js"></script>
+<script>
+"use strict";
+
+// Global offset: 871.930s -> 957.801s (DUR = 85.871s)
+const DUR = 85.871;
+const OFF = 871.930;
+window.DUR = DUR;
+
+// 16 curated SFX cues (~11.2/min)
+window.EV = [
+  { t: 0.15,  sample: "whoosh_deep",     gain: 0.54, pan:  0.00, role: "transition", anchor: OFF + 0.15,   note: "Chapter 6 divider" },
+  { t: 3.05,  sample: "whoosh_light",    gain: 0.48, pan:  0.00, role: "transition", anchor: OFF + 3.05,   note: "Honest counter-case 2001 dark fiber" },
+  { t: 10.20, sample: "pop_clean",       gain: 0.48, pan:  0.12, role: "reveal",     anchor: OFF + 10.20,  note: "Amazon & Chewy survived on cheap leftovers" },
+  { t: 19.90, sample: "whoosh_sweep",    gain: 0.52, pan:  0.00, role: "transition", anchor: OFF + 19.90,  note: "Final Texas Data Center Map split" },
+  { t: 24.50, sample: "pop_clean",       gain: 0.48, pan: -0.15, role: "reveal",     anchor: OFF + 24.50,  note: "24% emerald cash-backed Big Tech dots" },
+  { t: 37.80, sample: "cash_chime",      gain: 0.48, pan:  0.18, role: "payment",    anchor: OFF + 37.80,  note: "Hyperscalers buy shells at bankruptcy discounts" },
+  { t: 50.00, sample: "whoosh_deep",     gain: 0.52, pan:  0.00, role: "transition", anchor: OFF + 50.00,  note: "Three concrete checkpoints" },
+  { t: 52.80, sample: "ui_click",        gain: 0.46, pan: -0.20, role: "click",      anchor: OFF + 52.80,  note: "Checkpoint 1: Dec 17 PUCT meeting" },
+  { t: 58.20, sample: "ui_click",        gain: 0.46, pan:  0.00, role: "click",      anchor: OFF + 58.20,  note: "Checkpoint 2: Jan 2027 Batch Zero restart" },
+  { t: 62.80, sample: "ui_click",        gain: 0.46, pan:  0.20, role: "click",      anchor: OFF + 62.80,  note: "Checkpoint 3: 15-16% yields vs $50B OpenAI" },
+  { t: 67.50, sample: "tension_riser",   gain: 0.50, pan:  0.00, role: "tension",    anchor: OFF + 67.50,  note: "Into Obsidian Goosebump Finale" },
+  { t: 79.40, sample: "vine_boom",       gain: 0.54, pan:  0.00, role: "impact",     anchor: OFF + 79.40,  note: "Final verdict: leverage on empty concrete" }
+];
+
+const canvas = document.getElementById("fx");
+const ctx = canvas.getContext("2d");
+
+const SPRITES = {
+  weirdo_idle_talk:    "shared/sprites/weirdo_idle_talk.png",
+  weirdo_idle_blink:   "shared/sprites/weirdo_idle_blink.png",
+  weirdo_deadpan_idle: "shared/sprites/weirdo_deadpan_idle.png",
+  weirdo_smug_shades:  "shared/sprites/weirdo_smug_shades.png",
+  weirdo_pointer_talk: "shared/sprites/weirdo_pointer_talk.png",
+  weirdo_pointer_blink:"shared/sprites/weirdo_pointer_blink.png",
+  weirdo_deadpan_pointer:"shared/sprites/weirdo_deadpan_pointer.png",
+  capy_money:          "shared/sprites/capy_money.png",
+  weirdo_wave_hi:      "shared/sprites/weirdo_wave_hi.png",
+};
+
+let d, ep, props, mapKit, IMGS = {};
+let lastT = -1;
+
+// SCENE 6A (3.0 -> 19.9s): Honest Counter-Case — Real Tech Survives Speculative Overbuilding
+function renderCounterCase(t) {
+  document.body.dataset.role = "";
+  ep.withCamera(t, 3.0, 19.9, { z0: 1.00, z1: 1.03 }, () => {
+    ep.drawNakedWhite(t);
+    ep.drawHeadline("THE TECH IS REAL. THE OVERBUILDING BREAKS.", 126, { size: 54, col: "#0f172a", underline: "#0f766e" });
+
+    // Left: Dead 2000 speculator
+    props.drawServerShell(470, 540, 500, 300, { t, occupied: false, cracked: true, label: "2000 SPECULATORS DIED" });
+    props.drawSockPuppet(210, 685, 0.72, t, true);
+
+    // Arrow across bridge -> Right: Occupied profitable survivor!
+    d.sketchLine(760, 540, 1080, 540, "#0f766e", 8, 12);
+    ctx.fillStyle = "#0f766e"; ctx.font = `900 24px ${ep.FONT_MONO}`; ctx.textAlign = "center";
+    ctx.fillText("CHEAP DARK FIBER & SHELLS", 920, 505);
+
+    const rU = d.easeBack(d.inv(t, 9.8, 10.6));
+    if (rU > 0.02) {
+      ctx.save();
+      ctx.translate(1430, 540); ctx.scale(rU, rU);
+      props.drawServerShell(0, 0, 520, 300, { t, occupied: true });
+      ctx.fillStyle = "#047857"; ctx.font = `900 32px ${ep.FONT_BOLD}`; ctx.textAlign = "center";
+      ctx.fillText("AMAZON · CHEWY · REAL PROFIT", 0, 210);
+      ctx.restore();
+    }
+    ep.drawActor("weirdo_idle_talk", 920, 815, 220, t, { talking: true, enterAt: 3.3 });
+    ep.trackText("counter_6a", "THE TECH IS REAL SPECULATIVE OVERBUILDING BREAKS", 200, 100, 1520, 740);
+  });
+}
+
+// SCENE 6B (19.9 -> 50.0s): Final Texas Data Center Map Split (24% Emerald Cash-Backed vs Speculative Shells)
+function renderFinalMapSplit(t) {
+  document.body.dataset.role = "";
+  ep.drawEditorialCanvas(t, "CHAPTER 06 · THE GREAT TEXAS SHAKEOUT", "FINAL ERCOT MAP SPLIT");
+
+  mapKit.drawTexasMap({
+    x: 84, y: 108, w: 1180, h: 900, t,
+    theme: "editorial",
+    revealU: 1.0,
+    emptyHighlightU: 0.0,
+    survivorModeU: d.easeInOut(d.inv(t, 20.5, 24.5)),
+    batchZeroU: d.inv(t, 36.5, 40.5),
+    cam: { focusLon: -99.85, focusLat: 31.25, zoom: 1.02 }
+  });
+
+  const rx = 1580;
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#0f766e"; ctx.font = `900 128px ${ep.FONT_BOLD}`;
+  ctx.fillText("24%", rx, 275);
+  ctx.fillStyle = "#0f172a"; ctx.font = `900 32px ${ep.FONT_BOLD}`;
+  ctx.fillText("CONFIRMED CUSTOMERS", rx, 365);
+  ctx.fillStyle = "#047857"; ctx.font = `800 22px ${ep.FONT_MONO}`;
+  ctx.fillText("MICROSOFT · AMAZON · GOOGLE · META", rx, 418);
+  ctx.fillStyle = "#475569"; ctx.font = `700 22px ${ep.FONT_MONO}`;
+  ctx.fillText("FUNDED FROM OPERATING PROFIT", rx, 456);
+
+  if (t > 36.5) {
+    d.sketchRect(1305, 515, 550, 155, "#fef2f2", "#dc2626", 5, 72);
+    ctx.fillStyle = "#dc2626"; ctx.font = `900 36px ${ep.FONT_BOLD}`;
+    ctx.fillText("SPECULATIVE SHELLS:", rx, 568);
+    ctx.fillStyle = "#0f172a"; ctx.font = `900 30px ${ep.FONT_MONO}`;
+    ctx.fillText("PENNIES ON THE DOLLAR", rx, 625);
+  }
+  ep.drawActor("capy_money", rx, 855, 225, t, { enterAt: 24.5 });
+  ep.trackText("final_map", "24% CONFIRMED HYPERSCALERS SURVIVE SPECULATIVE SHELLS DISCOUNTED", 1300, 160, 560, 520);
+}
+
+// SCENE 6C (50.0 -> 67.5s): 3 Concrete Watch Checkpoints (Clean Vertical Timeline)
+function renderCheckpoints(t) {
+  document.body.dataset.role = "";
+  ep.withCamera(t, 50.0, 67.5, { z0: 1.00, z1: 1.03 }, () => {
+    ep.drawEditorialCanvas(t, "CHAPTER 06 · WHAT TO WATCH NEXT", "THREE CONCRETE CHECKPOINTS");
+    ep.drawHeadline("WATCH THESE 3 SIGNALS", 132, { size: 62, col: "#0f172a", underline: "#dc2626" });
+
+    const items = [
+      { n: "01", date: "DEC 17, 2026", desc: "PUCT Open Meeting on 18 Batch Zero Disqualifications", at: 52.5, col: "#dc2626" },
+      { n: "02", date: "JANUARY 2027", desc: "Batch Zero Audits Restart — Real Financial Security Checks", at: 57.8, col: "#d97706" },
+      { n: "03", date: "15–16% vs $50B", desc: "Junk Data-Center Yields vs OpenAI Revenue Run Rate", at: 62.5, col: "#0f172a" },
+    ];
+    items.forEach((it, i) => {
+      const u = d.easeBack(d.inv(t, it.at, it.at + 0.5));
+      if (u <= 0.02) return;
+      const y = 315 + i * 215;
+      ctx.save();
+      ctx.translate(960, y); ctx.scale(u, u);
+      d.sketchRect(-680, -78, 1360, 156, "#ffffff", "#111827", 5, 81 + i);
+      ctx.fillStyle = it.col;
+      ctx.fillRect(-680, -78, 180, 156);
+      ctx.fillStyle = "#ffffff"; ctx.font = `900 58px ${ep.FONT_BOLD}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(it.n, -590, 2);
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = it.col; ctx.font = `900 32px ${ep.FONT_MONO}`;
+      ctx.fillText(it.date, -460, -24);
+      ctx.fillStyle = "#0f172a"; ctx.font = `800 30px ${ep.FONT_SANS}`;
+      ctx.fillText(it.desc, -460, 28);
+      ctx.restore();
+    });
+    ep.trackText("chk_3", "DEC 17 PUCT JAN 2027 BATCH ZERO 15 TO 16% VS $50B", 260, 110, 1400, 760);
+  });
+}
+
+// SCENE 6D (67.5 -> 85.871s): ColdFusion Obsidian Goosebump Pull-Quote Finale
+function renderFinale(t) {
+  document.body.dataset.role = "";
+  ep.withCamera(t, 67.5, 85.871, { z0: 1.00, z1: 1.04 }, () => {
+    ep.drawObsidianStage(t, "#ef4444");
+
+    // Subtle red top hairline
+    const barU = d.easeOut(d.inv(t, 68.0, 71.0));
+    ctx.fillStyle = "#dc2626";
+    ctx.fillRect(960 - 380 * barU, 230, 760 * barU, 6);
+
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    if (t < 78.8) {
+      ctx.fillStyle = "#94a3b8"; ctx.font = `800 30px ${ep.FONT_MONO}`;
+      ctx.fillText("2000: PETS.COM BUILT ON IPO EQUITY -> STOCKHOLDERS LOST", 960, 340);
+
+      const qU = d.easeOut(d.inv(t, 72.0, 74.0));
+      ctx.globalAlpha = qU;
+      ctx.fillStyle = "#ffffff"; ctx.font = `900 62px ${ep.FONT_BOLD}`;
+      ctx.fillText("2026: 286 EMPTY TEXAS SHELLS", 960, 480);
+      ctx.fillStyle = "#facc15"; ctx.font = `900 44px ${ep.FONT_MONO}`;
+      ctx.fillText("DOUBLE THE GRID · ZERO CUSTOMERS · BANK DEBT", 960, 575);
+      ctx.globalAlpha = 1;
+    } else {
+      const fU = d.easeOut(d.inv(t, 79.0, 80.5));
+      ctx.globalAlpha = fU;
+      ctx.fillStyle = "#ffffff"; ctx.font = `italic 900 58px ${ep.FONT_SERIF}`;
+      ctx.fillText("\"Put leverage on empty concrete,", 960, 425);
+      ctx.fillStyle = "#facc15";
+      ctx.fillText("and nobody laughs at a sock puppet", 960, 515);
+      ctx.fillStyle = "#ef4444";
+      ctx.fillText("when the lender knocks.\"", 960, 605);
+      ctx.globalAlpha = 1;
+    }
+
+    ctx.fillStyle = "#94a3b8"; ctx.font = `800 24px ${ep.FONT_MONO}`;
+    ctx.fillText("WEIRD PROTOCOL FINANCE CHANNEL · SOURCES: ERCOT DEC 10, 2026 & SEC EDGAR", 960, 825);
+    ep.drawActor("weirdo_smug_shades", 960, 955, 165, t, { enterAt: 79.2 });
+    ep.trackText("finale_6d", "286 EMPTY TEXAS SHELLS BANK DEBT WHEN THE LENDER KNOCKS", 260, 240, 1400, 620);
+  });
+}
+
+window.render = function (t) {
+  const sec = Math.max(0, Math.min(DUR, Number(t) || 0));
+  lastT = sec;
+  window._revaLastT = sec;
+  d.setTime(sec);
+  ep.resetTexts();
+
+  if (ep.drawChapterCard(sec, 0.0, 3.0, "06", "WHO SURVIVES?", "The Shakeout & The Final Verdict")) return;
+
+  if (sec < 19.9) {
+    renderCounterCase(sec);
+  } else if (sec < 50.0) {
+    renderFinalMapSplit(sec);
+  } else if (sec < 67.5) {
+    renderCheckpoints(sec);
+  } else {
+    renderFinale(sec);
+  }
+
+  if (sec >= 49.7 && sec <= 50.3) ep.drawCrimsonSlashWipe(d.inv(sec, 49.7, 50.3));
+  if (sec >= 67.2 && sec <= 67.8) ep.drawCrimsonSlashWipe(d.inv(sec, 67.2, 67.8));
+};
+
+window.TEXTS = function (t) {
+  if (Math.abs((Number(t) || 0) - lastT) > 0.01) window.render(t);
+  return ep.getTexts();
+};
+
+SCEE.loadImages(SPRITES).then((images) => {
+  IMGS = images;
+  d = SCEE.create(canvas, { images });
+  ep = EP2.create(canvas, d, images);
+  props = EP3Props.create(canvas, d);
+  mapKit = EditorialMapKit.create(canvas);
+  [0.8, 12, 32, 58, 74, 82].forEach((ts) => window.render(ts));
+  window.render(0);
+  window.READY = true;
+  document.body.dataset.ready = "1";
+});
+</script>
+</body>
+</html>

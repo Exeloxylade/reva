@@ -1,0 +1,5663 @@
+{
+  "source_wav": "C:\\Users\\Ahmad\\OneDrive\\Documents\\A AGENTIC AI WORKS\\Agentic AI\\REVA\\projects\\short-nvidia-1dollar-lie\\audio\\master_vo_v3_90s.wav",
+  "source_script": "C:\\Users\\Ahmad\\OneDrive\\Documents\\A AGENTIC AI WORKS\\Agentic AI\\REVA\\projects\\short-nvidia-1dollar-lie\\audio\\script_align_v3.txt",
+  "dur": 90.0,
+  "word_count": 288,
+  "segment_count": 392,
+  "aligned_to_script": true,
+  "match_ratio": 0.9549,
+  "words": [
+    {
+      "word": "Nvidia's",
+      "start": 0.0,
+      "end": 0.7,
+      "src": "match"
+    },
+    {
+      "word": "CEO",
+      "start": 0.7,
+      "end": 0.95,
+      "src": "match"
+    },
+    {
+      "word": "cut",
+      "start": 0.95,
+      "end": 1.22,
+      "src": "match"
+    },
+    {
+      "word": "his",
+      "start": 1.22,
+      "end": 1.48,
+      "src": "match"
+    },
+    {
+      "word": "salary",
+      "start": 1.48,
+      "end": 2.01,
+      "src": "match"
+    },
+    {
+      "word": "to",
+      "start": 2.01,
+      "end": 2.26,
+      "src": "match"
+    },
+    {
+      "word": "$1",
+      "start": 2.26,
+      "end": 2.5,
+      "src": "match"
+    },
+    {
+      "word": "\u2014",
+      "start": 2.5,
+      "end": 2.63,
+      "src": "interp"
+    },
+    {
+      "word": "and",
+      "start": 2.63,
+      "end": 2.76,
+      "src": "match"
+    },
+    {
+      "word": "still",
+      "start": 2.76,
+      "end": 3.06,
+      "src": "match"
+    },
+    {
+      "word": "pays",
+      "start": 3.06,
+      "end": 3.3,
+      "src": "match"
+    },
+    {
+      "word": "a",
+      "start": 3.3,
+      "end": 3.36,
+      "src": "match"
+    },
+    {
+      "word": "lower",
+      "start": 3.36,
+      "end": 3.64,
+      "src": "match"
+    },
+    {
+      "word": "tax",
+      "start": 3.68,
+      "end": 3.84,
+      "src": "match"
+    },
+    {
+      "word": "rate",
+      "start": 3.84,
+      "end": 4.08,
+      "src": "match"
+    },
+    {
+      "word": "than",
+      "start": 4.08,
+      "end": 4.32,
+      "src": "match"
+    },
+    {
+      "word": "you.",
+      "start": 4.32,
+      "end": 4.76,
+      "src": "match"
+    },
+    {
+      "word": "The",
+      "start": 4.76,
+      "end": 4.87,
+      "src": "match"
+    },
+    {
+      "word": "internet",
+      "start": 4.92,
+      "end": 5.3,
+      "src": "match"
+    },
+    {
+      "word": "joked",
+      "start": 5.3,
+      "end": 5.56,
+      "src": "match"
+    },
+    {
+      "word": "he'd",
+      "start": 5.56,
+      "end": 5.76,
+      "src": "match"
+    },
+    {
+      "word": "be",
+      "start": 5.76,
+      "end": 5.84,
+      "src": "match"
+    },
+    {
+      "word": "eating",
+      "start": 5.89,
+      "end": 6.16,
+      "src": "match"
+    },
+    {
+      "word": "instant",
+      "start": 6.16,
+      "end": 6.51,
+      "src": "match"
+    },
+    {
+      "word": "noodles",
+      "start": 6.51,
+      "end": 6.86,
+      "src": "match"
+    },
+    {
+      "word": "by",
+      "start": 6.86,
+      "end": 6.94,
+      "src": "match"
+    },
+    {
+      "word": "Tuesday",
+      "start": 7.0,
+      "end": 7.44,
+      "src": "match"
+    },
+    {
+      "word": "\u2014",
+      "start": 7.44,
+      "end": 7.44,
+      "src": "interp"
+    },
+    {
+      "word": "especially",
+      "start": 7.44,
+      "end": 7.94,
+      "src": "match"
+    },
+    {
+      "word": "after",
+      "start": 7.94,
+      "end": 8.19,
+      "src": "match"
+    },
+    {
+      "word": "forfeiting",
+      "start": 8.19,
+      "end": 8.77,
+      "src": "match"
+    },
+    {
+      "word": "$189",
+      "start": 8.77,
+      "end": 9.46,
+      "src": "match"
+    },
+    {
+      "word": "million",
+      "start": 9.46,
+      "end": 9.97,
+      "src": "match"
+    },
+    {
+      "word": "in",
+      "start": 10.0,
+      "end": 10.15,
+      "src": "match"
+    },
+    {
+      "word": "stock",
+      "start": 10.15,
+      "end": 10.53,
+      "src": "match"
+    },
+    {
+      "word": "awards.",
+      "start": 10.53,
+      "end": 11.2,
+      "src": "match"
+    },
+    {
+      "word": "Sounds",
+      "start": 11.26,
+      "end": 11.68,
+      "src": "match"
+    },
+    {
+      "word": "noble,",
+      "start": 11.68,
+      "end": 12.26,
+      "src": "match"
+    },
+    {
+      "word": "except",
+      "start": 12.26,
+      "end": 12.57,
+      "src": "match"
+    },
+    {
+      "word": "he",
+      "start": 12.57,
+      "end": 12.67,
+      "src": "match"
+    },
+    {
+      "word": "owns",
+      "start": 12.67,
+      "end": 12.93,
+      "src": "match"
+    },
+    {
+      "word": "$109",
+      "start": 12.93,
+      "end": 13.36,
+      "src": "match"
+    },
+    {
+      "word": "billion",
+      "start": 13.39,
+      "end": 13.74,
+      "src": "match"
+    },
+    {
+      "word": "in",
+      "start": 13.75,
+      "end": 13.77,
+      "src": "match"
+    },
+    {
+      "word": "Nvidia",
+      "start": 13.86,
+      "end": 13.86,
+      "src": "match"
+    },
+    {
+      "word": "stock.",
+      "start": 13.86,
+      "end": 14.73,
+      "src": "match"
+    },
+    {
+      "word": "One",
+      "start": 14.74,
+      "end": 14.91,
+      "src": "match"
+    },
+    {
+      "word": "normal",
+      "start": 14.91,
+      "end": 15.26,
+      "src": "match"
+    },
+    {
+      "word": "11-day",
+      "start": 15.26,
+      "end": 15.82,
+      "src": "match"
+    },
+    {
+      "word": "bounce",
+      "start": 15.87,
+      "end": 16.18,
+      "src": "match"
+    },
+    {
+      "word": "puts",
+      "start": 16.18,
+      "end": 16.41,
+      "src": "match"
+    },
+    {
+      "word": "every",
+      "start": 16.41,
+      "end": 16.7,
+      "src": "match"
+    },
+    {
+      "word": "cent",
+      "start": 16.7,
+      "end": 16.92,
+      "src": "match"
+    },
+    {
+      "word": "right",
+      "start": 16.93,
+      "end": 17.21,
+      "src": "match"
+    },
+    {
+      "word": "back.",
+      "start": 17.22,
+      "end": 17.66,
+      "src": "match"
+    },
+    {
+      "word": "So",
+      "start": 17.66,
+      "end": 17.83,
+      "src": "match"
+    },
+    {
+      "word": "why",
+      "start": 17.83,
+      "end": 18.08,
+      "src": "match"
+    },
+    {
+      "word": "take",
+      "start": 18.08,
+      "end": 18.5,
+      "src": "match"
+    },
+    {
+      "word": "$1?",
+      "start": 18.5,
+      "end": 19.02,
+      "src": "match"
+    },
+    {
+      "word": "Because",
+      "start": 19.02,
+      "end": 19.36,
+      "src": "match"
+    },
+    {
+      "word": "paychecks",
+      "start": 19.36,
+      "end": 19.78,
+      "src": "match"
+    },
+    {
+      "word": "are",
+      "start": 19.78,
+      "end": 19.88,
+      "src": "match"
+    },
+    {
+      "word": "a",
+      "start": 19.96,
+      "end": 19.96,
+      "src": "match"
+    },
+    {
+      "word": "tax",
+      "start": 19.96,
+      "end": 20.1,
+      "src": "match"
+    },
+    {
+      "word": "trap.",
+      "start": 20.1,
+      "end": 20.5,
+      "src": "match"
+    },
+    {
+      "word": "Earn",
+      "start": 20.5,
+      "end": 20.71,
+      "src": "match"
+    },
+    {
+      "word": "a",
+      "start": 20.71,
+      "end": 20.76,
+      "src": "match"
+    },
+    {
+      "word": "million",
+      "start": 20.76,
+      "end": 21.14,
+      "src": "match"
+    },
+    {
+      "word": "in",
+      "start": 21.14,
+      "end": 21.25,
+      "src": "match"
+    },
+    {
+      "word": "California,",
+      "start": 21.25,
+      "end": 21.77,
+      "src": "match"
+    },
+    {
+      "word": "and",
+      "start": 21.8,
+      "end": 21.95,
+      "src": "match"
+    },
+    {
+      "word": "the",
+      "start": 21.95,
+      "end": 22.11,
+      "src": "match"
+    },
+    {
+      "word": "IRS",
+      "start": 22.11,
+      "end": 22.36,
+      "src": "match"
+    },
+    {
+      "word": "plus",
+      "start": 22.37,
+      "end": 22.58,
+      "src": "match"
+    },
+    {
+      "word": "state",
+      "start": 22.58,
+      "end": 22.85,
+      "src": "match"
+    },
+    {
+      "word": "taxes",
+      "start": 22.85,
+      "end": 23.22,
+      "src": "match"
+    },
+    {
+      "word": "eat",
+      "start": 23.22,
+      "end": 23.33,
+      "src": "match"
+    },
+    {
+      "word": "half",
+      "start": 23.38,
+      "end": 23.57,
+      "src": "match"
+    },
+    {
+      "word": "your",
+      "start": 23.6,
+      "end": 23.8,
+      "src": "match"
+    },
+    {
+      "word": "pizza.",
+      "start": 23.8,
+      "end": 24.34,
+      "src": "match"
+    },
+    {
+      "word": "But",
+      "start": 24.34,
+      "end": 24.52,
+      "src": "match"
+    },
+    {
+      "word": "his",
+      "start": 24.52,
+      "end": 24.76,
+      "src": "match"
+    },
+    {
+      "word": "$109",
+      "start": 24.76,
+      "end": 25.3,
+      "src": "match"
+    },
+    {
+      "word": "billion",
+      "start": 25.3,
+      "end": 25.74,
+      "src": "match"
+    },
+    {
+      "word": "in",
+      "start": 25.74,
+      "end": 25.85,
+      "src": "match"
+    },
+    {
+      "word": "stock?",
+      "start": 25.93,
+      "end": 26.29,
+      "src": "match"
+    },
+    {
+      "word": "Zero",
+      "start": 26.29,
+      "end": 26.52,
+      "src": "match"
+    },
+    {
+      "word": "tax",
+      "start": 26.53,
+      "end": 26.71,
+      "src": "match"
+    },
+    {
+      "word": "until",
+      "start": 26.71,
+      "end": 27.02,
+      "src": "match"
+    },
+    {
+      "word": "he",
+      "start": 27.02,
+      "end": 27.14,
+      "src": "match"
+    },
+    {
+      "word": "sells.",
+      "start": 27.14,
+      "end": 27.7,
+      "src": "match"
+    },
+    {
+      "word": "Need",
+      "start": 27.7,
+      "end": 27.91,
+      "src": "interp"
+    },
+    {
+      "word": "$50",
+      "start": 27.91,
+      "end": 28.16,
+      "src": "match"
+    },
+    {
+      "word": "million?",
+      "start": 28.16,
+      "end": 28.54,
+      "src": "match"
+    },
+    {
+      "word": "Like",
+      "start": 28.54,
+      "end": 28.71,
+      "src": "match"
+    },
+    {
+      "word": "Steve",
+      "start": 28.71,
+      "end": 28.92,
+      "src": "match"
+    },
+    {
+      "word": "Jobs",
+      "start": 28.92,
+      "end": 29.09,
+      "src": "match"
+    },
+    {
+      "word": "and",
+      "start": 29.09,
+      "end": 29.2,
+      "src": "match"
+    },
+    {
+      "word": "Mark",
+      "start": 29.21,
+      "end": 29.38,
+      "src": "match"
+    },
+    {
+      "word": "Zuckerberg,",
+      "start": 29.38,
+      "end": 29.88,
+      "src": "match"
+    },
+    {
+      "word": "pledge",
+      "start": 29.88,
+      "end": 30.13,
+      "src": "match"
+    },
+    {
+      "word": "shares",
+      "start": 30.13,
+      "end": 30.38,
+      "src": "match"
+    },
+    {
+      "word": "to",
+      "start": 30.38,
+      "end": 30.46,
+      "src": "match"
+    },
+    {
+      "word": "a",
+      "start": 30.46,
+      "end": 30.49,
+      "src": "match"
+    },
+    {
+      "word": "bank",
+      "start": 30.49,
+      "end": 30.67,
+      "src": "match"
+    },
+    {
+      "word": "and",
+      "start": 30.67,
+      "end": 30.77,
+      "src": "match"
+    },
+    {
+      "word": "borrow",
+      "start": 30.8,
+      "end": 31.14,
+      "src": "match"
+    },
+    {
+      "word": "it.",
+      "start": 31.14,
+      "end": 32.14,
+      "src": "match"
+    },
+    {
+      "word": "Loans",
+      "start": 32.14,
+      "end": 32.33,
+      "src": "match"
+    },
+    {
+      "word": "aren't",
+      "start": 32.33,
+      "end": 32.56,
+      "src": "match"
+    },
+    {
+      "word": "income.",
+      "start": 32.56,
+      "end": 32.86,
+      "src": "match"
+    },
+    {
+      "word": "Zero",
+      "start": 32.86,
+      "end": 33.0,
+      "src": "match"
+    },
+    {
+      "word": "tax.",
+      "start": 33.08,
+      "end": 33.3,
+      "src": "match"
+    },
+    {
+      "word": "And",
+      "start": 33.3,
+      "end": 33.41,
+      "src": "match"
+    },
+    {
+      "word": "salary",
+      "start": 33.46,
+      "end": 33.76,
+      "src": "match"
+    },
+    {
+      "word": "was",
+      "start": 33.76,
+      "end": 33.93,
+      "src": "match"
+    },
+    {
+      "word": "always",
+      "start": 33.93,
+      "end": 34.16,
+      "src": "match"
+    },
+    {
+      "word": "pocket",
+      "start": 34.24,
+      "end": 34.55,
+      "src": "match"
+    },
+    {
+      "word": "change.",
+      "start": 34.55,
+      "end": 35.06,
+      "src": "match"
+    },
+    {
+      "word": "Last",
+      "start": 35.06,
+      "end": 35.27,
+      "src": "match"
+    },
+    {
+      "word": "year",
+      "start": 35.27,
+      "end": 35.58,
+      "src": "match"
+    },
+    {
+      "word": "Jensen",
+      "start": 35.58,
+      "end": 35.89,
+      "src": "match"
+    },
+    {
+      "word": "pulled",
+      "start": 35.89,
+      "end": 36.25,
+      "src": "match"
+    },
+    {
+      "word": "$36.3",
+      "start": 36.25,
+      "end": 36.86,
+      "src": "match"
+    },
+    {
+      "word": "million",
+      "start": 36.86,
+      "end": 37.32,
+      "src": "match"
+    },
+    {
+      "word": "\u2014",
+      "start": 37.32,
+      "end": 37.32,
+      "src": "interp"
+    },
+    {
+      "word": "mostly",
+      "start": 37.32,
+      "end": 37.56,
+      "src": "match"
+    },
+    {
+      "word": "stock,",
+      "start": 37.69,
+      "end": 37.99,
+      "src": "match"
+    },
+    {
+      "word": "a",
+      "start": 37.99,
+      "end": 38.04,
+      "src": "match"
+    },
+    {
+      "word": "$6",
+      "start": 38.1,
+      "end": 38.24,
+      "src": "match"
+    },
+    {
+      "word": "million",
+      "start": 38.24,
+      "end": 38.6,
+      "src": "match"
+    },
+    {
+      "word": "bonus,",
+      "start": 38.6,
+      "end": 38.84,
+      "src": "match"
+    },
+    {
+      "word": "and",
+      "start": 38.89,
+      "end": 39.06,
+      "src": "match"
+    },
+    {
+      "word": "$4",
+      "start": 39.06,
+      "end": 39.21,
+      "src": "match"
+    },
+    {
+      "word": "million",
+      "start": 39.21,
+      "end": 39.63,
+      "src": "match"
+    },
+    {
+      "word": "literally",
+      "start": 39.77,
+      "end": 40.11,
+      "src": "match"
+    },
+    {
+      "word": "labeled",
+      "start": 40.14,
+      "end": 40.61,
+      "src": "match"
+    },
+    {
+      "word": "\"other.\"",
+      "start": 40.62,
+      "end": 41.14,
+      "src": "match"
+    },
+    {
+      "word": "Either",
+      "start": 41.14,
+      "end": 41.43,
+      "src": "match"
+    },
+    {
+      "word": "elite",
+      "start": 41.43,
+      "end": 41.67,
+      "src": "match"
+    },
+    {
+      "word": "security,",
+      "start": 41.67,
+      "end": 42.15,
+      "src": "match"
+    },
+    {
+      "word": "or",
+      "start": 42.15,
+      "end": 42.22,
+      "src": "match"
+    },
+    {
+      "word": "two",
+      "start": 42.22,
+      "end": 42.408,
+      "src": "interp"
+    },
+    {
+      "word": "thousand",
+      "start": 42.408,
+      "end": 42.91,
+      "src": "interp"
+    },
+    {
+      "word": "leather",
+      "start": 42.91,
+      "end": 43.25,
+      "src": "match"
+    },
+    {
+      "word": "jackets.",
+      "start": 43.25,
+      "end": 43.82,
+      "src": "match"
+    },
+    {
+      "word": "Okay,",
+      "start": 43.82,
+      "end": 44.1,
+      "src": "match"
+    },
+    {
+      "word": "that's",
+      "start": 44.1,
+      "end": 44.38,
+      "src": "match"
+    },
+    {
+      "word": "the",
+      "start": 44.38,
+      "end": 44.52,
+      "src": "match"
+    },
+    {
+      "word": "tax",
+      "start": 44.52,
+      "end": 44.66,
+      "src": "match"
+    },
+    {
+      "word": "loophole.",
+      "start": 44.66,
+      "end": 45.22,
+      "src": "match"
+    },
+    {
+      "word": "Now",
+      "start": 45.22,
+      "end": 45.52,
+      "src": "match"
+    },
+    {
+      "word": "here's",
+      "start": 45.52,
+      "end": 45.88,
+      "src": "match"
+    },
+    {
+      "word": "the",
+      "start": 45.88,
+      "end": 46.06,
+      "src": "match"
+    },
+    {
+      "word": "twist",
+      "start": 46.06,
+      "end": 46.36,
+      "src": "match"
+    },
+    {
+      "word": "nobody",
+      "start": 46.36,
+      "end": 46.72,
+      "src": "match"
+    },
+    {
+      "word": "caught.",
+      "start": 46.72,
+      "end": 47.3,
+      "src": "match"
+    },
+    {
+      "word": "If",
+      "start": 47.3,
+      "end": 47.41,
+      "src": "match"
+    },
+    {
+      "word": "billionaires",
+      "start": 47.41,
+      "end": 48.11,
+      "src": "match"
+    },
+    {
+      "word": "have",
+      "start": 48.11,
+      "end": 48.34,
+      "src": "match"
+    },
+    {
+      "word": "used",
+      "start": 48.34,
+      "end": 48.57,
+      "src": "match"
+    },
+    {
+      "word": "this",
+      "start": 48.57,
+      "end": 48.8,
+      "src": "match"
+    },
+    {
+      "word": "since",
+      "start": 48.8,
+      "end": 49.09,
+      "src": "match"
+    },
+    {
+      "word": "Steve",
+      "start": 49.09,
+      "end": 49.38,
+      "src": "match"
+    },
+    {
+      "word": "Jobs,",
+      "start": 49.38,
+      "end": 49.72,
+      "src": "match"
+    },
+    {
+      "word": "why",
+      "start": 49.72,
+      "end": 49.8,
+      "src": "match"
+    },
+    {
+      "word": "announce",
+      "start": 49.93,
+      "end": 50.41,
+      "src": "match"
+    },
+    {
+      "word": "$1",
+      "start": 50.41,
+      "end": 50.58,
+      "src": "match"
+    },
+    {
+      "word": "right",
+      "start": 50.58,
+      "end": 50.87,
+      "src": "match"
+    },
+    {
+      "word": "now?",
+      "start": 50.87,
+      "end": 51.32,
+      "src": "match"
+    },
+    {
+      "word": "Because",
+      "start": 51.34,
+      "end": 51.73,
+      "src": "match"
+    },
+    {
+      "word": "a",
+      "start": 51.73,
+      "end": 51.78,
+      "src": "match"
+    },
+    {
+      "word": "magician",
+      "start": 51.78,
+      "end": 52.2,
+      "src": "match"
+    },
+    {
+      "word": "waves",
+      "start": 52.27,
+      "end": 52.52,
+      "src": "match"
+    },
+    {
+      "word": "a",
+      "start": 52.52,
+      "end": 52.61,
+      "src": "match"
+    },
+    {
+      "word": "$1",
+      "start": 52.62,
+      "end": 52.79,
+      "src": "match"
+    },
+    {
+      "word": "bill",
+      "start": 52.79,
+      "end": 53.01,
+      "src": "match"
+    },
+    {
+      "word": "in",
+      "start": 53.01,
+      "end": 53.12,
+      "src": "match"
+    },
+    {
+      "word": "his",
+      "start": 53.12,
+      "end": 53.29,
+      "src": "match"
+    },
+    {
+      "word": "left",
+      "start": 53.29,
+      "end": 53.51,
+      "src": "match"
+    },
+    {
+      "word": "hand",
+      "start": 53.51,
+      "end": 53.83,
+      "src": "match"
+    },
+    {
+      "word": "so",
+      "start": 53.84,
+      "end": 53.84,
+      "src": "match"
+    },
+    {
+      "word": "you",
+      "start": 53.97,
+      "end": 54.12,
+      "src": "match"
+    },
+    {
+      "word": "never",
+      "start": 54.12,
+      "end": 54.4,
+      "src": "match"
+    },
+    {
+      "word": "read",
+      "start": 54.4,
+      "end": 54.62,
+      "src": "match"
+    },
+    {
+      "word": "Nvidia's",
+      "start": 54.62,
+      "end": 55.07,
+      "src": "match"
+    },
+    {
+      "word": "real",
+      "start": 55.07,
+      "end": 55.42,
+      "src": "match"
+    },
+    {
+      "word": "late-filing",
+      "start": 55.42,
+      "end": 56.15,
+      "src": "match"
+    },
+    {
+      "word": "notice",
+      "start": 56.15,
+      "end": 56.73,
+      "src": "match"
+    },
+    {
+      "word": "\u2014",
+      "start": 56.73,
+      "end": 56.73,
+      "src": "interp"
+    },
+    {
+      "word": "Form",
+      "start": 56.73,
+      "end": 57.01,
+      "src": "match"
+    },
+    {
+      "word": "NT",
+      "start": 57.02,
+      "end": 57.17,
+      "src": "match"
+    },
+    {
+      "word": "10-Q",
+      "start": 57.17,
+      "end": 57.82,
+      "src": "match"
+    },
+    {
+      "word": "\u2014",
+      "start": 57.82,
+      "end": 57.82,
+      "src": "interp"
+    },
+    {
+      "word": "in",
+      "start": 57.82,
+      "end": 57.92,
+      "src": "match"
+    },
+    {
+      "word": "his",
+      "start": 58.05,
+      "end": 58.18,
+      "src": "match"
+    },
+    {
+      "word": "right.",
+      "start": 58.19,
+      "end": 58.86,
+      "src": "match"
+    },
+    {
+      "word": "Inside:",
+      "start": 58.86,
+      "end": 59.3,
+      "src": "match"
+    },
+    {
+      "word": "a",
+      "start": 59.3,
+      "end": 59.35,
+      "src": "match"
+    },
+    {
+      "word": "delayed",
+      "start": 59.35,
+      "end": 59.72,
+      "src": "match"
+    },
+    {
+      "word": "quarterly",
+      "start": 59.8,
+      "end": 60.24,
+      "src": "match"
+    },
+    {
+      "word": "report,",
+      "start": 60.24,
+      "end": 60.68,
+      "src": "match"
+    },
+    {
+      "word": "a",
+      "start": 60.68,
+      "end": 60.72,
+      "src": "match"
+    },
+    {
+      "word": "board",
+      "start": 60.73,
+      "end": 61.01,
+      "src": "match"
+    },
+    {
+      "word": "investigation,",
+      "start": 61.01,
+      "end": 61.85,
+      "src": "match"
+    },
+    {
+      "word": "internal",
+      "start": 61.91,
+      "end": 62.3,
+      "src": "match"
+    },
+    {
+      "word": "controls",
+      "start": 62.3,
+      "end": 62.71,
+      "src": "match"
+    },
+    {
+      "word": "flagged",
+      "start": 62.77,
+      "end": 63.22,
+      "src": "match"
+    },
+    {
+      "word": "\"not",
+      "start": 63.22,
+      "end": 63.42,
+      "src": "match"
+    },
+    {
+      "word": "effective,\"",
+      "start": 63.54,
+      "end": 64.29,
+      "src": "match"
+    },
+    {
+      "word": "and",
+      "start": 64.29,
+      "end": 64.49,
+      "src": "match"
+    },
+    {
+      "word": "reports",
+      "start": 64.49,
+      "end": 64.97,
+      "src": "match"
+    },
+    {
+      "word": "of",
+      "start": 64.97,
+      "end": 65.05,
+      "src": "match"
+    },
+    {
+      "word": "DOJ",
+      "start": 65.12,
+      "end": 65.29,
+      "src": "match"
+    },
+    {
+      "word": "and",
+      "start": 65.29,
+      "end": 65.49,
+      "src": "match"
+    },
+    {
+      "word": "SEC",
+      "start": 65.49,
+      "end": 65.69,
+      "src": "match"
+    },
+    {
+      "word": "circling.",
+      "start": 65.69,
+      "end": 66.53,
+      "src": "match"
+    },
+    {
+      "word": "Oh,",
+      "start": 66.54,
+      "end": 66.76,
+      "src": "match"
+    },
+    {
+      "word": "and",
+      "start": 66.78,
+      "end": 66.96,
+      "src": "match"
+    },
+    {
+      "word": "in",
+      "start": 66.97,
+      "end": 67.09,
+      "src": "match"
+    },
+    {
+      "word": "the",
+      "start": 67.09,
+      "end": 67.28,
+      "src": "match"
+    },
+    {
+      "word": "same",
+      "start": 67.28,
+      "end": 67.53,
+      "src": "match"
+    },
+    {
+      "word": "week's",
+      "start": 67.53,
+      "end": 67.9,
+      "src": "match"
+    },
+    {
+      "word": "SEC",
+      "start": 67.9,
+      "end": 68.05,
+      "src": "match"
+    },
+    {
+      "word": "filings",
+      "start": 68.12,
+      "end": 68.65,
+      "src": "match"
+    },
+    {
+      "word": "while",
+      "start": 68.65,
+      "end": 68.96,
+      "src": "match"
+    },
+    {
+      "word": "the",
+      "start": 68.96,
+      "end": 69.04,
+      "src": "match"
+    },
+    {
+      "word": "CEO",
+      "start": 69.17,
+      "end": 69.34,
+      "src": "match"
+    },
+    {
+      "word": "went",
+      "start": 69.34,
+      "end": 69.59,
+      "src": "match"
+    },
+    {
+      "word": "on",
+      "start": 69.59,
+      "end": 69.71,
+      "src": "match"
+    },
+    {
+      "word": "a",
+      "start": 69.71,
+      "end": 69.83,
+      "src": "match"
+    },
+    {
+      "word": "$1",
+      "start": 69.83,
+      "end": 70.02,
+      "src": "match"
+    },
+    {
+      "word": "diet?",
+      "start": 70.02,
+      "end": 70.39,
+      "src": "match"
+    },
+    {
+      "word": "Nvidia's",
+      "start": 70.39,
+      "end": 70.93,
+      "src": "match"
+    },
+    {
+      "word": "interim",
+      "start": 71.25,
+      "end": 71.4,
+      "src": "match"
+    },
+    {
+      "word": "CFO",
+      "start": 71.42,
+      "end": 71.67,
+      "src": "match"
+    },
+    {
+      "word": "quietly",
+      "start": 71.67,
+      "end": 72.27,
+      "src": "match"
+    },
+    {
+      "word": "got",
+      "start": 72.27,
+      "end": 72.6,
+      "src": "match"
+    },
+    {
+      "word": "$20.25",
+      "start": 72.6,
+      "end": 73.87,
+      "src": "match"
+    },
+    {
+      "word": "million.",
+      "start": 73.87,
+      "end": 74.78,
+      "src": "match"
+    },
+    {
+      "word": "The",
+      "start": 74.78,
+      "end": 74.89,
+      "src": "match"
+    },
+    {
+      "word": "boss",
+      "start": 74.94,
+      "end": 75.15,
+      "src": "match"
+    },
+    {
+      "word": "takes",
+      "start": 75.15,
+      "end": 75.47,
+      "src": "match"
+    },
+    {
+      "word": "$1",
+      "start": 75.47,
+      "end": 75.63,
+      "src": "match"
+    },
+    {
+      "word": "for",
+      "start": 75.63,
+      "end": 75.79,
+      "src": "match"
+    },
+    {
+      "word": "the",
+      "start": 75.79,
+      "end": 75.95,
+      "src": "match"
+    },
+    {
+      "word": "cameras,",
+      "start": 75.95,
+      "end": 76.41,
+      "src": "match"
+    },
+    {
+      "word": "and",
+      "start": 76.43,
+      "end": 76.59,
+      "src": "match"
+    },
+    {
+      "word": "the",
+      "start": 76.59,
+      "end": 76.75,
+      "src": "match"
+    },
+    {
+      "word": "substitute",
+      "start": 76.75,
+      "end": 77.28,
+      "src": "match"
+    },
+    {
+      "word": "teacher",
+      "start": 77.29,
+      "end": 77.67,
+      "src": "match"
+    },
+    {
+      "word": "walks",
+      "start": 77.67,
+      "end": 77.94,
+      "src": "match"
+    },
+    {
+      "word": "out",
+      "start": 77.94,
+      "end": 78.1,
+      "src": "match"
+    },
+    {
+      "word": "with",
+      "start": 78.1,
+      "end": 78.36,
+      "src": "match"
+    },
+    {
+      "word": "$20",
+      "start": 78.36,
+      "end": 78.63,
+      "src": "match"
+    },
+    {
+      "word": "million.",
+      "start": 78.69,
+      "end": 79.17,
+      "src": "match"
+    },
+    {
+      "word": "Headlines",
+      "start": 79.32,
+      "end": 79.9,
+      "src": "match"
+    },
+    {
+      "word": "laughed",
+      "start": 79.9,
+      "end": 80.35,
+      "src": "match"
+    },
+    {
+      "word": "at",
+      "start": 80.35,
+      "end": 80.48,
+      "src": "match"
+    },
+    {
+      "word": "the",
+      "start": 80.48,
+      "end": 80.67,
+      "src": "match"
+    },
+    {
+      "word": "meme,",
+      "start": 80.67,
+      "end": 81.05,
+      "src": "match"
+    },
+    {
+      "word": "ignored",
+      "start": 81.05,
+      "end": 81.5,
+      "src": "match"
+    },
+    {
+      "word": "the",
+      "start": 81.5,
+      "end": 81.69,
+      "src": "match"
+    },
+    {
+      "word": "filings,",
+      "start": 81.69,
+      "end": 82.25,
+      "src": "match"
+    },
+    {
+      "word": "and",
+      "start": 82.25,
+      "end": 82.44,
+      "src": "match"
+    },
+    {
+      "word": "Jensen",
+      "start": 82.44,
+      "end": 82.82,
+      "src": "match"
+    },
+    {
+      "word": "kept",
+      "start": 82.82,
+      "end": 83.11,
+      "src": "match"
+    },
+    {
+      "word": "$109",
+      "start": 83.15,
+      "end": 83.7,
+      "src": "match"
+    },
+    {
+      "word": "billion",
+      "start": 84.03,
+      "end": 84.16,
+      "src": "match"
+    },
+    {
+      "word": "untouched.",
+      "start": 84.16,
+      "end": 85.04,
+      "src": "match"
+    },
+    {
+      "word": "A",
+      "start": 85.04,
+      "end": 85.09,
+      "src": "match"
+    },
+    {
+      "word": "$1",
+      "start": 85.09,
+      "end": 85.61,
+      "src": "interp"
+    },
+    {
+      "word": "salary",
+      "start": 85.61,
+      "end": 85.9,
+      "src": "match"
+    },
+    {
+      "word": "isn't",
+      "start": 85.97,
+      "end": 86.24,
+      "src": "match"
+    },
+    {
+      "word": "a",
+      "start": 86.24,
+      "end": 86.29,
+      "src": "match"
+    },
+    {
+      "word": "sacrifice",
+      "start": 86.29,
+      "end": 86.96,
+      "src": "match"
+    },
+    {
+      "word": "\u2014",
+      "start": 86.96,
+      "end": 86.96,
+      "src": "interp"
+    },
+    {
+      "word": "it's",
+      "start": 86.96,
+      "end": 87.22,
+      "src": "match"
+    },
+    {
+      "word": "a",
+      "start": 87.22,
+      "end": 87.22,
+      "src": "match"
+    },
+    {
+      "word": "tax",
+      "start": 87.28,
+      "end": 87.48,
+      "src": "match"
+    },
+    {
+      "word": "shield",
+      "start": 87.48,
+      "end": 87.87,
+      "src": "match"
+    },
+    {
+      "word": "wearing",
+      "start": 87.92,
+      "end": 88.39,
+      "src": "match"
+    },
+    {
+      "word": "a",
+      "start": 88.39,
+      "end": 88.45,
+      "src": "match"
+    },
+    {
+      "word": "PR",
+      "start": 88.45,
+      "end": 88.58,
+      "src": "match"
+    },
+    {
+      "word": "costume.",
+      "start": 88.58,
+      "end": 90.0,
+      "src": "match"
+    },
+    {
+      "word": "And",
+      "start": 90.0,
+      "end": 90.0,
+      "src": "interp"
+    },
+    {
+      "word": "that's",
+      "start": 90.0,
+      "end": 90.0,
+      "src": "interp"
+    },
+    {
+      "word": "why",
+      "start": 90.0,
+      "end": 90.0,
+      "src": "interp"
+    }
+  ],
+  "raw_words": [
+    {
+      "word": "Nvidia",
+      "start": 0.0,
+      "end": 0.53
+    },
+    {
+      "word": "'s",
+      "start": 0.53,
+      "end": 0.7
+    },
+    {
+      "word": "CEO",
+      "start": 0.7,
+      "end": 0.95
+    },
+    {
+      "word": "cut",
+      "start": 0.95,
+      "end": 1.22
+    },
+    {
+      "word": "his",
+      "start": 1.22,
+      "end": 1.48
+    },
+    {
+      "word": "salary",
+      "start": 1.48,
+      "end": 2.01
+    },
+    {
+      "word": "to",
+      "start": 2.01,
+      "end": 2.18
+    },
+    {
+      "word": "$",
+      "start": 2.18,
+      "end": 2.26
+    },
+    {
+      "word": "1",
+      "start": 2.26,
+      "end": 2.5
+    },
+    {
+      "word": "and",
+      "start": 2.63,
+      "end": 2.76
+    },
+    {
+      "word": "still",
+      "start": 2.76,
+      "end": 3.06
+    },
+    {
+      "word": "pays",
+      "start": 3.06,
+      "end": 3.3
+    },
+    {
+      "word": "a",
+      "start": 3.3,
+      "end": 3.36
+    },
+    {
+      "word": "lower",
+      "start": 3.36,
+      "end": 3.64
+    },
+    {
+      "word": "tax",
+      "start": 3.68,
+      "end": 3.84
+    },
+    {
+      "word": "rate",
+      "start": 3.84,
+      "end": 4.08
+    },
+    {
+      "word": "than",
+      "start": 4.08,
+      "end": 4.32
+    },
+    {
+      "word": "you",
+      "start": 4.32,
+      "end": 4.56
+    },
+    {
+      "word": ".",
+      "start": 4.56,
+      "end": 4.76
+    },
+    {
+      "word": "The",
+      "start": 4.76,
+      "end": 4.87
+    },
+    {
+      "word": "internet",
+      "start": 4.92,
+      "end": 5.3
+    },
+    {
+      "word": "j",
+      "start": 5.3,
+      "end": 5.36
+    },
+    {
+      "word": "oked",
+      "start": 5.36,
+      "end": 5.56
+    },
+    {
+      "word": "he",
+      "start": 5.56,
+      "end": 5.62
+    },
+    {
+      "word": "'d",
+      "start": 5.69,
+      "end": 5.76
+    },
+    {
+      "word": "be",
+      "start": 5.76,
+      "end": 5.84
+    },
+    {
+      "word": "eating",
+      "start": 5.89,
+      "end": 6.16
+    },
+    {
+      "word": "instant",
+      "start": 6.16,
+      "end": 6.51
+    },
+    {
+      "word": "noodles",
+      "start": 6.51,
+      "end": 6.86
+    },
+    {
+      "word": "by",
+      "start": 6.86,
+      "end": 6.94
+    },
+    {
+      "word": "Tuesday",
+      "start": 7.0,
+      "end": 7.26
+    },
+    {
+      "word": ",",
+      "start": 7.39,
+      "end": 7.44
+    },
+    {
+      "word": "especially",
+      "start": 7.44,
+      "end": 7.94
+    },
+    {
+      "word": "after",
+      "start": 7.94,
+      "end": 8.19
+    },
+    {
+      "word": "for",
+      "start": 8.19,
+      "end": 8.34
+    },
+    {
+      "word": "fe",
+      "start": 8.34,
+      "end": 8.41
+    },
+    {
+      "word": "iting",
+      "start": 8.43,
+      "end": 8.7
+    },
+    {
+      "word": "$",
+      "start": 8.7,
+      "end": 8.77
+    },
+    {
+      "word": "18",
+      "start": 8.77,
+      "end": 9.23
+    },
+    {
+      "word": "9",
+      "start": 9.23,
+      "end": 9.46
+    },
+    {
+      "word": "million",
+      "start": 9.46,
+      "end": 9.97
+    },
+    {
+      "word": "in",
+      "start": 10.0,
+      "end": 10.15
+    },
+    {
+      "word": "stock",
+      "start": 10.15,
+      "end": 10.53
+    },
+    {
+      "word": "awards",
+      "start": 10.53,
+      "end": 10.99
+    },
+    {
+      "word": ".",
+      "start": 10.99,
+      "end": 11.2
+    },
+    {
+      "word": "Sounds",
+      "start": 11.26,
+      "end": 11.68
+    },
+    {
+      "word": "noble",
+      "start": 11.68,
+      "end": 12.03
+    },
+    {
+      "word": ".",
+      "start": 12.03,
+      "end": 12.26
+    },
+    {
+      "word": "Except",
+      "start": 12.26,
+      "end": 12.57
+    },
+    {
+      "word": "he",
+      "start": 12.57,
+      "end": 12.67
+    },
+    {
+      "word": "owns",
+      "start": 12.67,
+      "end": 12.88
+    },
+    {
+      "word": "$",
+      "start": 12.88,
+      "end": 12.93
+    },
+    {
+      "word": "10",
+      "start": 12.93,
+      "end": 13.24
+    },
+    {
+      "word": "9",
+      "start": 13.24,
+      "end": 13.36
+    },
+    {
+      "word": "billion",
+      "start": 13.39,
+      "end": 13.74
+    },
+    {
+      "word": "in",
+      "start": 13.75,
+      "end": 13.77
+    },
+    {
+      "word": "Nvidia",
+      "start": 13.86,
+      "end": 14.16
+    },
+    {
+      "word": "'s",
+      "start": 14.16,
+      "end": 14.26
+    },
+    {
+      "word": "stock",
+      "start": 14.26,
+      "end": 14.51
+    },
+    {
+      "word": ".",
+      "start": 14.51,
+      "end": 14.73
+    },
+    {
+      "word": "One",
+      "start": 14.74,
+      "end": 14.91
+    },
+    {
+      "word": "normal",
+      "start": 14.91,
+      "end": 15.26
+    },
+    {
+      "word": "11",
+      "start": 15.26,
+      "end": 15.6
+    },
+    {
+      "word": "-",
+      "start": 15.66,
+      "end": 15.66
+    },
+    {
+      "word": "day",
+      "start": 15.67,
+      "end": 15.82
+    },
+    {
+      "word": "bounce",
+      "start": 15.87,
+      "end": 16.18
+    },
+    {
+      "word": "puts",
+      "start": 16.18,
+      "end": 16.41
+    },
+    {
+      "word": "every",
+      "start": 16.41,
+      "end": 16.7
+    },
+    {
+      "word": "cent",
+      "start": 16.7,
+      "end": 16.92
+    },
+    {
+      "word": "right",
+      "start": 16.93,
+      "end": 17.21
+    },
+    {
+      "word": "back",
+      "start": 17.22,
+      "end": 17.45
+    },
+    {
+      "word": ".",
+      "start": 17.45,
+      "end": 17.66
+    },
+    {
+      "word": "So",
+      "start": 17.66,
+      "end": 17.83
+    },
+    {
+      "word": "why",
+      "start": 17.83,
+      "end": 18.08
+    },
+    {
+      "word": "take",
+      "start": 18.08,
+      "end": 18.42
+    },
+    {
+      "word": "$",
+      "start": 18.42,
+      "end": 18.5
+    },
+    {
+      "word": "1",
+      "start": 18.5,
+      "end": 18.74
+    },
+    {
+      "word": "?",
+      "start": 18.79,
+      "end": 19.02
+    },
+    {
+      "word": "Because",
+      "start": 19.02,
+      "end": 19.36
+    },
+    {
+      "word": "pay",
+      "start": 19.36,
+      "end": 19.49
+    },
+    {
+      "word": "che",
+      "start": 19.5,
+      "end": 19.64
+    },
+    {
+      "word": "cks",
+      "start": 19.64,
+      "end": 19.78
+    },
+    {
+      "word": "are",
+      "start": 19.78,
+      "end": 19.88
+    },
+    {
+      "word": "a",
+      "start": 19.96,
+      "end": 19.96
+    },
+    {
+      "word": "tax",
+      "start": 19.96,
+      "end": 20.1
+    },
+    {
+      "word": "trap",
+      "start": 20.1,
+      "end": 20.29
+    },
+    {
+      "word": ".",
+      "start": 20.29,
+      "end": 20.5
+    },
+    {
+      "word": "Earn",
+      "start": 20.5,
+      "end": 20.71
+    },
+    {
+      "word": "a",
+      "start": 20.71,
+      "end": 20.76
+    },
+    {
+      "word": "million",
+      "start": 20.76,
+      "end": 21.14
+    },
+    {
+      "word": "in",
+      "start": 21.14,
+      "end": 21.25
+    },
+    {
+      "word": "California",
+      "start": 21.25,
+      "end": 21.77
+    },
+    {
+      "word": "and",
+      "start": 21.8,
+      "end": 21.95
+    },
+    {
+      "word": "the",
+      "start": 21.95,
+      "end": 22.11
+    },
+    {
+      "word": "IRS",
+      "start": 22.11,
+      "end": 22.27
+    },
+    {
+      "word": ",",
+      "start": 22.27,
+      "end": 22.36
+    },
+    {
+      "word": "plus",
+      "start": 22.37,
+      "end": 22.58
+    },
+    {
+      "word": "state",
+      "start": 22.58,
+      "end": 22.85
+    },
+    {
+      "word": "taxes",
+      "start": 22.85,
+      "end": 23.0
+    },
+    {
+      "word": ",",
+      "start": 23.13,
+      "end": 23.22
+    },
+    {
+      "word": "eat",
+      "start": 23.22,
+      "end": 23.33
+    },
+    {
+      "word": "half",
+      "start": 23.38,
+      "end": 23.57
+    },
+    {
+      "word": "your",
+      "start": 23.6,
+      "end": 23.8
+    },
+    {
+      "word": "pizza",
+      "start": 23.8,
+      "end": 24.07
+    },
+    {
+      "word": ".",
+      "start": 24.07,
+      "end": 24.34
+    },
+    {
+      "word": "But",
+      "start": 24.34,
+      "end": 24.52
+    },
+    {
+      "word": "his",
+      "start": 24.52,
+      "end": 24.7
+    },
+    {
+      "word": "$",
+      "start": 24.7,
+      "end": 24.76
+    },
+    {
+      "word": "10",
+      "start": 24.76,
+      "end": 25.13
+    },
+    {
+      "word": "9",
+      "start": 25.13,
+      "end": 25.3
+    },
+    {
+      "word": "billion",
+      "start": 25.3,
+      "end": 25.74
+    },
+    {
+      "word": "in",
+      "start": 25.74,
+      "end": 25.85
+    },
+    {
+      "word": "stock",
+      "start": 25.93,
+      "end": 26.17
+    },
+    {
+      "word": ",",
+      "start": 26.17,
+      "end": 26.29
+    },
+    {
+      "word": "zero",
+      "start": 26.29,
+      "end": 26.52
+    },
+    {
+      "word": "tax",
+      "start": 26.53,
+      "end": 26.71
+    },
+    {
+      "word": "until",
+      "start": 26.71,
+      "end": 27.02
+    },
+    {
+      "word": "he",
+      "start": 27.02,
+      "end": 27.14
+    },
+    {
+      "word": "sells",
+      "start": 27.14,
+      "end": 27.45
+    },
+    {
+      "word": ".",
+      "start": 27.45,
+      "end": 27.7
+    },
+    {
+      "word": "With",
+      "start": 27.7,
+      "end": 27.87
+    },
+    {
+      "word": "$",
+      "start": 27.87,
+      "end": 27.91
+    },
+    {
+      "word": "50",
+      "start": 27.91,
+      "end": 28.16
+    },
+    {
+      "word": "million",
+      "start": 28.16,
+      "end": 28.46
+    },
+    {
+      "word": ",",
+      "start": 28.46,
+      "end": 28.54
+    },
+    {
+      "word": "like",
+      "start": 28.54,
+      "end": 28.71
+    },
+    {
+      "word": "Steve",
+      "start": 28.71,
+      "end": 28.92
+    },
+    {
+      "word": "Jobs",
+      "start": 28.92,
+      "end": 29.09
+    },
+    {
+      "word": "and",
+      "start": 29.09,
+      "end": 29.2
+    },
+    {
+      "word": "Mark",
+      "start": 29.21,
+      "end": 29.38
+    },
+    {
+      "word": "Zucker",
+      "start": 29.38,
+      "end": 29.63
+    },
+    {
+      "word": "berg",
+      "start": 29.63,
+      "end": 29.8
+    },
+    {
+      "word": ",",
+      "start": 29.8,
+      "end": 29.88
+    },
+    {
+      "word": "pledge",
+      "start": 29.88,
+      "end": 30.13
+    },
+    {
+      "word": "shares",
+      "start": 30.13,
+      "end": 30.38
+    },
+    {
+      "word": "to",
+      "start": 30.38,
+      "end": 30.46
+    },
+    {
+      "word": "a",
+      "start": 30.46,
+      "end": 30.49
+    },
+    {
+      "word": "bank",
+      "start": 30.49,
+      "end": 30.67
+    },
+    {
+      "word": "and",
+      "start": 30.67,
+      "end": 30.77
+    },
+    {
+      "word": "borrow",
+      "start": 30.8,
+      "end": 31.14
+    },
+    {
+      "word": "it",
+      "start": 31.14,
+      "end": 31.53
+    },
+    {
+      "word": ".",
+      "start": 31.53,
+      "end": 32.14
+    },
+    {
+      "word": "Lo",
+      "start": 32.14,
+      "end": 32.22
+    },
+    {
+      "word": "ans",
+      "start": 32.22,
+      "end": 32.33
+    },
+    {
+      "word": "aren",
+      "start": 32.33,
+      "end": 32.49
+    },
+    {
+      "word": "'t",
+      "start": 32.49,
+      "end": 32.56
+    },
+    {
+      "word": "income",
+      "start": 32.56,
+      "end": 32.79
+    },
+    {
+      "word": ",",
+      "start": 32.79,
+      "end": 32.86
+    },
+    {
+      "word": "zero",
+      "start": 32.86,
+      "end": 33.0
+    },
+    {
+      "word": "tax",
+      "start": 33.08,
+      "end": 33.14
+    },
+    {
+      "word": ".",
+      "start": 33.14,
+      "end": 33.3
+    },
+    {
+      "word": "And",
+      "start": 33.3,
+      "end": 33.41
+    },
+    {
+      "word": "salary",
+      "start": 33.46,
+      "end": 33.76
+    },
+    {
+      "word": "was",
+      "start": 33.76,
+      "end": 33.93
+    },
+    {
+      "word": "always",
+      "start": 33.93,
+      "end": 34.16
+    },
+    {
+      "word": "pocket",
+      "start": 34.24,
+      "end": 34.55
+    },
+    {
+      "word": "change",
+      "start": 34.55,
+      "end": 34.81
+    },
+    {
+      "word": ".",
+      "start": 34.88,
+      "end": 35.06
+    },
+    {
+      "word": "Last",
+      "start": 35.06,
+      "end": 35.27
+    },
+    {
+      "word": "year",
+      "start": 35.27,
+      "end": 35.48
+    },
+    {
+      "word": ",",
+      "start": 35.48,
+      "end": 35.58
+    },
+    {
+      "word": "J",
+      "start": 35.58,
+      "end": 35.63
+    },
+    {
+      "word": "ensen",
+      "start": 35.63,
+      "end": 35.89
+    },
+    {
+      "word": "pulled",
+      "start": 35.89,
+      "end": 36.2
+    },
+    {
+      "word": "$",
+      "start": 36.2,
+      "end": 36.25
+    },
+    {
+      "word": "36",
+      "start": 36.25,
+      "end": 36.56
+    },
+    {
+      "word": ".",
+      "start": 36.56,
+      "end": 36.69
+    },
+    {
+      "word": "3",
+      "start": 36.71,
+      "end": 36.86
+    },
+    {
+      "word": "million",
+      "start": 36.86,
+      "end": 37.22
+    },
+    {
+      "word": ",",
+      "start": 37.22,
+      "end": 37.32
+    },
+    {
+      "word": "mostly",
+      "start": 37.32,
+      "end": 37.56
+    },
+    {
+      "word": "stock",
+      "start": 37.69,
+      "end": 37.89
+    },
+    {
+      "word": ",",
+      "start": 37.89,
+      "end": 37.99
+    },
+    {
+      "word": "a",
+      "start": 37.99,
+      "end": 38.04
+    },
+    {
+      "word": "$",
+      "start": 38.04,
+      "end": 38.04
+    },
+    {
+      "word": "6",
+      "start": 38.1,
+      "end": 38.24
+    },
+    {
+      "word": "million",
+      "start": 38.24,
+      "end": 38.6
+    },
+    {
+      "word": "bonus",
+      "start": 38.6,
+      "end": 38.84
+    },
+    {
+      "word": "and",
+      "start": 38.89,
+      "end": 39.01
+    },
+    {
+      "word": "$",
+      "start": 39.01,
+      "end": 39.06
+    },
+    {
+      "word": "4",
+      "start": 39.06,
+      "end": 39.21
+    },
+    {
+      "word": "million",
+      "start": 39.21,
+      "end": 39.63
+    },
+    {
+      "word": "literally",
+      "start": 39.77,
+      "end": 40.11
+    },
+    {
+      "word": "lab",
+      "start": 40.14,
+      "end": 40.25
+    },
+    {
+      "word": "elled",
+      "start": 40.3,
+      "end": 40.56
+    },
+    {
+      "word": "\"",
+      "start": 40.57,
+      "end": 40.61
+    },
+    {
+      "word": "other",
+      "start": 40.62,
+      "end": 40.89
+    },
+    {
+      "word": ".\"",
+      "start": 40.89,
+      "end": 41.14
+    },
+    {
+      "word": "Either",
+      "start": 41.14,
+      "end": 41.43
+    },
+    {
+      "word": "elite",
+      "start": 41.43,
+      "end": 41.67
+    },
+    {
+      "word": "security",
+      "start": 41.67,
+      "end": 42.0
+    },
+    {
+      "word": ",",
+      "start": 42.07,
+      "end": 42.15
+    },
+    {
+      "word": "or",
+      "start": 42.15,
+      "end": 42.22
+    },
+    {
+      "word": "2",
+      "start": 42.27,
+      "end": 42.38
+    },
+    {
+      "word": ",",
+      "start": 42.38,
+      "end": 42.47
+    },
+    {
+      "word": "000",
+      "start": 42.47,
+      "end": 42.91
+    },
+    {
+      "word": "leather",
+      "start": 42.91,
+      "end": 43.25
+    },
+    {
+      "word": "jackets",
+      "start": 43.25,
+      "end": 43.59
+    },
+    {
+      "word": ".",
+      "start": 43.59,
+      "end": 43.82
+    },
+    {
+      "word": "Okay",
+      "start": 43.82,
+      "end": 44.01
+    },
+    {
+      "word": ",",
+      "start": 44.01,
+      "end": 44.1
+    },
+    {
+      "word": "that",
+      "start": 44.1,
+      "end": 44.28
+    },
+    {
+      "word": "'s",
+      "start": 44.28,
+      "end": 44.38
+    },
+    {
+      "word": "the",
+      "start": 44.38,
+      "end": 44.52
+    },
+    {
+      "word": "tax",
+      "start": 44.52,
+      "end": 44.66
+    },
+    {
+      "word": "loop",
+      "start": 44.66,
+      "end": 44.85
+    },
+    {
+      "word": "hole",
+      "start": 44.85,
+      "end": 45.04
+    },
+    {
+      "word": ".",
+      "start": 45.04,
+      "end": 45.22
+    },
+    {
+      "word": "Now",
+      "start": 45.22,
+      "end": 45.4
+    },
+    {
+      "word": ",",
+      "start": 45.4,
+      "end": 45.52
+    },
+    {
+      "word": "here",
+      "start": 45.52,
+      "end": 45.76
+    },
+    {
+      "word": "'s",
+      "start": 45.76,
+      "end": 45.88
+    },
+    {
+      "word": "the",
+      "start": 45.88,
+      "end": 46.06
+    },
+    {
+      "word": "twist",
+      "start": 46.06,
+      "end": 46.36
+    },
+    {
+      "word": "nobody",
+      "start": 46.36,
+      "end": 46.72
+    },
+    {
+      "word": "caught",
+      "start": 46.72,
+      "end": 47.07
+    },
+    {
+      "word": ".",
+      "start": 47.08,
+      "end": 47.3
+    },
+    {
+      "word": "If",
+      "start": 47.3,
+      "end": 47.41
+    },
+    {
+      "word": "billion",
+      "start": 47.41,
+      "end": 47.82
+    },
+    {
+      "word": "aires",
+      "start": 47.82,
+      "end": 48.11
+    },
+    {
+      "word": "have",
+      "start": 48.11,
+      "end": 48.34
+    },
+    {
+      "word": "used",
+      "start": 48.34,
+      "end": 48.57
+    },
+    {
+      "word": "this",
+      "start": 48.57,
+      "end": 48.8
+    },
+    {
+      "word": "since",
+      "start": 48.8,
+      "end": 49.09
+    },
+    {
+      "word": "Steve",
+      "start": 49.09,
+      "end": 49.38
+    },
+    {
+      "word": "Jobs",
+      "start": 49.38,
+      "end": 49.61
+    },
+    {
+      "word": ",",
+      "start": 49.61,
+      "end": 49.72
+    },
+    {
+      "word": "why",
+      "start": 49.72,
+      "end": 49.8
+    },
+    {
+      "word": "announce",
+      "start": 49.93,
+      "end": 50.36
+    },
+    {
+      "word": "$",
+      "start": 50.36,
+      "end": 50.41
+    },
+    {
+      "word": "1",
+      "start": 50.41,
+      "end": 50.58
+    },
+    {
+      "word": "right",
+      "start": 50.58,
+      "end": 50.87
+    },
+    {
+      "word": "now",
+      "start": 50.87,
+      "end": 51.04
+    },
+    {
+      "word": "?",
+      "start": 51.04,
+      "end": 51.32
+    },
+    {
+      "word": "Because",
+      "start": 51.34,
+      "end": 51.73
+    },
+    {
+      "word": "a",
+      "start": 51.73,
+      "end": 51.78
+    },
+    {
+      "word": "magician",
+      "start": 51.78,
+      "end": 52.2
+    },
+    {
+      "word": "waves",
+      "start": 52.27,
+      "end": 52.52
+    },
+    {
+      "word": "a",
+      "start": 52.52,
+      "end": 52.57
+    },
+    {
+      "word": "$",
+      "start": 52.57,
+      "end": 52.61
+    },
+    {
+      "word": "1",
+      "start": 52.62,
+      "end": 52.79
+    },
+    {
+      "word": "bill",
+      "start": 52.79,
+      "end": 53.01
+    },
+    {
+      "word": "in",
+      "start": 53.01,
+      "end": 53.12
+    },
+    {
+      "word": "his",
+      "start": 53.12,
+      "end": 53.29
+    },
+    {
+      "word": "left",
+      "start": 53.29,
+      "end": 53.51
+    },
+    {
+      "word": "hand",
+      "start": 53.51,
+      "end": 53.72
+    },
+    {
+      "word": ",",
+      "start": 53.73,
+      "end": 53.83
+    },
+    {
+      "word": "so",
+      "start": 53.84,
+      "end": 53.84
+    },
+    {
+      "word": "you",
+      "start": 53.97,
+      "end": 54.12
+    },
+    {
+      "word": "never",
+      "start": 54.12,
+      "end": 54.4
+    },
+    {
+      "word": "read",
+      "start": 54.4,
+      "end": 54.62
+    },
+    {
+      "word": "Nvidia",
+      "start": 54.62,
+      "end": 54.93
+    },
+    {
+      "word": "'s",
+      "start": 54.97,
+      "end": 55.07
+    },
+    {
+      "word": "real",
+      "start": 55.07,
+      "end": 55.42
+    },
+    {
+      "word": "late",
+      "start": 55.42,
+      "end": 55.71
+    },
+    {
+      "word": "filing",
+      "start": 55.71,
+      "end": 56.15
+    },
+    {
+      "word": "notice",
+      "start": 56.15,
+      "end": 56.59
+    },
+    {
+      "word": ",",
+      "start": 56.59,
+      "end": 56.73
+    },
+    {
+      "word": "form",
+      "start": 56.73,
+      "end": 57.01
+    },
+    {
+      "word": "NT",
+      "start": 57.02,
+      "end": 57.17
+    },
+    {
+      "word": "10",
+      "start": 57.17,
+      "end": 57.6
+    },
+    {
+      "word": "Q",
+      "start": 57.66,
+      "end": 57.68
+    },
+    {
+      "word": ",",
+      "start": 57.68,
+      "end": 57.82
+    },
+    {
+      "word": "in",
+      "start": 57.82,
+      "end": 57.92
+    },
+    {
+      "word": "his",
+      "start": 58.05,
+      "end": 58.18
+    },
+    {
+      "word": "right",
+      "start": 58.19,
+      "end": 58.56
+    },
+    {
+      "word": ".",
+      "start": 58.56,
+      "end": 58.86
+    },
+    {
+      "word": "Inside",
+      "start": 58.86,
+      "end": 59.19
+    },
+    {
+      "word": ",",
+      "start": 59.19,
+      "end": 59.3
+    },
+    {
+      "word": "a",
+      "start": 59.3,
+      "end": 59.35
+    },
+    {
+      "word": "delayed",
+      "start": 59.35,
+      "end": 59.72
+    },
+    {
+      "word": "quarterly",
+      "start": 59.8,
+      "end": 60.24
+    },
+    {
+      "word": "report",
+      "start": 60.24,
+      "end": 60.57
+    },
+    {
+      "word": ",",
+      "start": 60.57,
+      "end": 60.68
+    },
+    {
+      "word": "a",
+      "start": 60.68,
+      "end": 60.72
+    },
+    {
+      "word": "board",
+      "start": 60.73,
+      "end": 61.01
+    },
+    {
+      "word": "investigation",
+      "start": 61.01,
+      "end": 61.69
+    },
+    {
+      "word": ",",
+      "start": 61.74,
+      "end": 61.85
+    },
+    {
+      "word": "internal",
+      "start": 61.91,
+      "end": 62.3
+    },
+    {
+      "word": "controls",
+      "start": 62.3,
+      "end": 62.71
+    },
+    {
+      "word": "flag",
+      "start": 62.77,
+      "end": 62.97
+    },
+    {
+      "word": "ged",
+      "start": 62.97,
+      "end": 63.22
+    },
+    {
+      "word": "not",
+      "start": 63.22,
+      "end": 63.42
+    },
+    {
+      "word": "effective",
+      "start": 63.54,
+      "end": 64.15
+    },
+    {
+      "word": ",",
+      "start": 64.16,
+      "end": 64.29
+    },
+    {
+      "word": "and",
+      "start": 64.29,
+      "end": 64.49
+    },
+    {
+      "word": "reports",
+      "start": 64.49,
+      "end": 64.97
+    },
+    {
+      "word": "of",
+      "start": 64.97,
+      "end": 65.05
+    },
+    {
+      "word": "DO",
+      "start": 65.12,
+      "end": 65.23
+    },
+    {
+      "word": "J",
+      "start": 65.23,
+      "end": 65.29
+    },
+    {
+      "word": "and",
+      "start": 65.29,
+      "end": 65.49
+    },
+    {
+      "word": "SEC",
+      "start": 65.49,
+      "end": 65.69
+    },
+    {
+      "word": "circ",
+      "start": 65.69,
+      "end": 65.96
+    },
+    {
+      "word": "ling",
+      "start": 65.96,
+      "end": 66.23
+    },
+    {
+      "word": ".",
+      "start": 66.23,
+      "end": 66.53
+    },
+    {
+      "word": "Oh",
+      "start": 66.54,
+      "end": 66.65
+    },
+    {
+      "word": ",",
+      "start": 66.7,
+      "end": 66.76
+    },
+    {
+      "word": "and",
+      "start": 66.78,
+      "end": 66.96
+    },
+    {
+      "word": "in",
+      "start": 66.97,
+      "end": 67.09
+    },
+    {
+      "word": "the",
+      "start": 67.09,
+      "end": 67.28
+    },
+    {
+      "word": "same",
+      "start": 67.28,
+      "end": 67.53
+    },
+    {
+      "word": "week",
+      "start": 67.53,
+      "end": 67.78
+    },
+    {
+      "word": "'s",
+      "start": 67.78,
+      "end": 67.9
+    },
+    {
+      "word": "SEC",
+      "start": 67.9,
+      "end": 68.05
+    },
+    {
+      "word": "fil",
+      "start": 68.12,
+      "end": 68.28
+    },
+    {
+      "word": "ings",
+      "start": 68.28,
+      "end": 68.53
+    },
+    {
+      "word": ",",
+      "start": 68.53,
+      "end": 68.65
+    },
+    {
+      "word": "while",
+      "start": 68.65,
+      "end": 68.96
+    },
+    {
+      "word": "the",
+      "start": 68.96,
+      "end": 69.04
+    },
+    {
+      "word": "CEO",
+      "start": 69.17,
+      "end": 69.34
+    },
+    {
+      "word": "went",
+      "start": 69.34,
+      "end": 69.59
+    },
+    {
+      "word": "on",
+      "start": 69.59,
+      "end": 69.71
+    },
+    {
+      "word": "a",
+      "start": 69.71,
+      "end": 69.77
+    },
+    {
+      "word": "$",
+      "start": 69.8,
+      "end": 69.83
+    },
+    {
+      "word": "1",
+      "start": 69.83,
+      "end": 70.02
+    },
+    {
+      "word": "diet",
+      "start": 70.02,
+      "end": 70.27
+    },
+    {
+      "word": ",",
+      "start": 70.27,
+      "end": 70.39
+    },
+    {
+      "word": "Nvidia",
+      "start": 70.39,
+      "end": 70.77
+    },
+    {
+      "word": "'s",
+      "start": 70.77,
+      "end": 70.93
+    },
+    {
+      "word": "interim",
+      "start": 71.25,
+      "end": 71.4
+    },
+    {
+      "word": "C",
+      "start": 71.42,
+      "end": 71.5
+    },
+    {
+      "word": "FO",
+      "start": 71.5,
+      "end": 71.67
+    },
+    {
+      "word": "quietly",
+      "start": 71.67,
+      "end": 72.27
+    },
+    {
+      "word": "got",
+      "start": 72.27,
+      "end": 72.5
+    },
+    {
+      "word": "$",
+      "start": 72.55,
+      "end": 72.6
+    },
+    {
+      "word": "20",
+      "start": 72.6,
+      "end": 73.11
+    },
+    {
+      "word": ".",
+      "start": 73.11,
+      "end": 73.36
+    },
+    {
+      "word": "25",
+      "start": 73.36,
+      "end": 73.87
+    },
+    {
+      "word": "million",
+      "start": 73.87,
+      "end": 74.47
+    },
+    {
+      "word": ".",
+      "start": 74.47,
+      "end": 74.78
+    },
+    {
+      "word": "The",
+      "start": 74.78,
+      "end": 74.89
+    },
+    {
+      "word": "boss",
+      "start": 74.94,
+      "end": 75.15
+    },
+    {
+      "word": "takes",
+      "start": 75.15,
+      "end": 75.42
+    },
+    {
+      "word": "$",
+      "start": 75.42,
+      "end": 75.47
+    },
+    {
+      "word": "1",
+      "start": 75.47,
+      "end": 75.63
+    },
+    {
+      "word": "for",
+      "start": 75.63,
+      "end": 75.79
+    },
+    {
+      "word": "the",
+      "start": 75.79,
+      "end": 75.95
+    },
+    {
+      "word": "cameras",
+      "start": 75.95,
+      "end": 76.29
+    },
+    {
+      "word": ",",
+      "start": 76.37,
+      "end": 76.41
+    },
+    {
+      "word": "and",
+      "start": 76.43,
+      "end": 76.59
+    },
+    {
+      "word": "the",
+      "start": 76.59,
+      "end": 76.75
+    },
+    {
+      "word": "substitute",
+      "start": 76.75,
+      "end": 77.28
+    },
+    {
+      "word": "teacher",
+      "start": 77.29,
+      "end": 77.67
+    },
+    {
+      "word": "walks",
+      "start": 77.67,
+      "end": 77.94
+    },
+    {
+      "word": "out",
+      "start": 77.94,
+      "end": 78.1
+    },
+    {
+      "word": "with",
+      "start": 78.1,
+      "end": 78.31
+    },
+    {
+      "word": "$",
+      "start": 78.31,
+      "end": 78.36
+    },
+    {
+      "word": "20",
+      "start": 78.36,
+      "end": 78.63
+    },
+    {
+      "word": "million",
+      "start": 78.69,
+      "end": 79.06
+    },
+    {
+      "word": ".",
+      "start": 79.06,
+      "end": 79.17
+    },
+    {
+      "word": "Head",
+      "start": 79.32,
+      "end": 79.58
+    },
+    {
+      "word": "lines",
+      "start": 79.58,
+      "end": 79.9
+    },
+    {
+      "word": "laughed",
+      "start": 79.9,
+      "end": 80.35
+    },
+    {
+      "word": "at",
+      "start": 80.35,
+      "end": 80.48
+    },
+    {
+      "word": "the",
+      "start": 80.48,
+      "end": 80.67
+    },
+    {
+      "word": "meme",
+      "start": 80.67,
+      "end": 80.93
+    },
+    {
+      "word": ",",
+      "start": 80.93,
+      "end": 81.05
+    },
+    {
+      "word": "ignored",
+      "start": 81.05,
+      "end": 81.5
+    },
+    {
+      "word": "the",
+      "start": 81.5,
+      "end": 81.69
+    },
+    {
+      "word": "fil",
+      "start": 81.69,
+      "end": 81.82
+    },
+    {
+      "word": "ings",
+      "start": 81.95,
+      "end": 82.13
+    },
+    {
+      "word": ",",
+      "start": 82.13,
+      "end": 82.25
+    },
+    {
+      "word": "and",
+      "start": 82.25,
+      "end": 82.44
+    },
+    {
+      "word": "J",
+      "start": 82.44,
+      "end": 82.5
+    },
+    {
+      "word": "ensen",
+      "start": 82.5,
+      "end": 82.82
+    },
+    {
+      "word": "kept",
+      "start": 82.82,
+      "end": 83.07
+    },
+    {
+      "word": "$",
+      "start": 83.07,
+      "end": 83.11
+    },
+    {
+      "word": "10",
+      "start": 83.15,
+      "end": 83.51
+    },
+    {
+      "word": "9",
+      "start": 83.51,
+      "end": 83.7
+    },
+    {
+      "word": "billion",
+      "start": 84.03,
+      "end": 84.16
+    },
+    {
+      "word": "unt",
+      "start": 84.16,
+      "end": 84.35
+    },
+    {
+      "word": "ouched",
+      "start": 84.35,
+      "end": 84.73
+    },
+    {
+      "word": ".",
+      "start": 84.73,
+      "end": 85.04
+    },
+    {
+      "word": "A",
+      "start": 85.04,
+      "end": 85.09
+    },
+    {
+      "word": "one",
+      "start": 85.09,
+      "end": 85.26
+    },
+    {
+      "word": "dollar",
+      "start": 85.26,
+      "end": 85.61
+    },
+    {
+      "word": "salary",
+      "start": 85.61,
+      "end": 85.9
+    },
+    {
+      "word": "isn",
+      "start": 85.97,
+      "end": 86.12
+    },
+    {
+      "word": "'t",
+      "start": 86.17,
+      "end": 86.24
+    },
+    {
+      "word": "a",
+      "start": 86.24,
+      "end": 86.29
+    },
+    {
+      "word": "sacrifice",
+      "start": 86.29,
+      "end": 86.87
+    },
+    {
+      "word": ",",
+      "start": 86.88,
+      "end": 86.96
+    },
+    {
+      "word": "it",
+      "start": 86.96,
+      "end": 87.09
+    },
+    {
+      "word": "'s",
+      "start": 87.09,
+      "end": 87.22
+    },
+    {
+      "word": "a",
+      "start": 87.22,
+      "end": 87.22
+    },
+    {
+      "word": "tax",
+      "start": 87.28,
+      "end": 87.48
+    },
+    {
+      "word": "shield",
+      "start": 87.48,
+      "end": 87.87
+    },
+    {
+      "word": "wearing",
+      "start": 87.92,
+      "end": 88.39
+    },
+    {
+      "word": "a",
+      "start": 88.39,
+      "end": 88.45
+    },
+    {
+      "word": "PR",
+      "start": 88.45,
+      "end": 88.58
+    },
+    {
+      "word": "costume",
+      "start": 88.58,
+      "end": 89.05
+    },
+    {
+      "word": ".",
+      "start": 89.11,
+      "end": 90.0
+    }
+  ],
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 0.53,
+      "text": "Nvidia"
+    },
+    {
+      "start": 0.53,
+      "end": 0.7,
+      "text": "'s"
+    },
+    {
+      "start": 0.7,
+      "end": 0.95,
+      "text": "CEO"
+    },
+    {
+      "start": 0.95,
+      "end": 1.22,
+      "text": "cut"
+    },
+    {
+      "start": 1.22,
+      "end": 1.48,
+      "text": "his"
+    },
+    {
+      "start": 1.48,
+      "end": 2.01,
+      "text": "salary"
+    },
+    {
+      "start": 2.01,
+      "end": 2.18,
+      "text": "to"
+    },
+    {
+      "start": 2.18,
+      "end": 2.26,
+      "text": "$"
+    },
+    {
+      "start": 2.26,
+      "end": 2.63,
+      "text": "1"
+    },
+    {
+      "start": 2.63,
+      "end": 2.76,
+      "text": "and"
+    },
+    {
+      "start": 2.76,
+      "end": 3.06,
+      "text": "still"
+    },
+    {
+      "start": 3.06,
+      "end": 3.3,
+      "text": "pays"
+    },
+    {
+      "start": 3.3,
+      "end": 3.36,
+      "text": "a"
+    },
+    {
+      "start": 3.36,
+      "end": 3.68,
+      "text": "lower"
+    },
+    {
+      "start": 3.68,
+      "end": 3.84,
+      "text": "tax"
+    },
+    {
+      "start": 3.84,
+      "end": 4.08,
+      "text": "rate"
+    },
+    {
+      "start": 4.08,
+      "end": 4.32,
+      "text": "than"
+    },
+    {
+      "start": 4.32,
+      "end": 4.56,
+      "text": "you"
+    },
+    {
+      "start": 4.56,
+      "end": 4.76,
+      "text": "."
+    },
+    {
+      "start": 4.76,
+      "end": 4.92,
+      "text": "The"
+    },
+    {
+      "start": 4.92,
+      "end": 5.3,
+      "text": "internet"
+    },
+    {
+      "start": 5.3,
+      "end": 5.36,
+      "text": "j"
+    },
+    {
+      "start": 5.36,
+      "end": 5.56,
+      "text": "oked"
+    },
+    {
+      "start": 5.56,
+      "end": 5.69,
+      "text": "he"
+    },
+    {
+      "start": 5.69,
+      "end": 5.76,
+      "text": "'d"
+    },
+    {
+      "start": 5.76,
+      "end": 5.89,
+      "text": "be"
+    },
+    {
+      "start": 5.89,
+      "end": 6.16,
+      "text": "eating"
+    },
+    {
+      "start": 6.16,
+      "end": 6.51,
+      "text": "instant"
+    },
+    {
+      "start": 6.51,
+      "end": 6.86,
+      "text": "noodles"
+    },
+    {
+      "start": 6.86,
+      "end": 7.0,
+      "text": "by"
+    },
+    {
+      "start": 7.0,
+      "end": 7.39,
+      "text": "Tuesday"
+    },
+    {
+      "start": 7.39,
+      "end": 7.44,
+      "text": ","
+    },
+    {
+      "start": 7.44,
+      "end": 7.94,
+      "text": "especially"
+    },
+    {
+      "start": 7.94,
+      "end": 8.19,
+      "text": "after"
+    },
+    {
+      "start": 8.19,
+      "end": 8.34,
+      "text": "for"
+    },
+    {
+      "start": 8.34,
+      "end": 8.43,
+      "text": "fe"
+    },
+    {
+      "start": 8.43,
+      "end": 8.7,
+      "text": "iting"
+    },
+    {
+      "start": 8.7,
+      "end": 8.77,
+      "text": "$"
+    },
+    {
+      "start": 8.77,
+      "end": 9.23,
+      "text": "18"
+    },
+    {
+      "start": 9.23,
+      "end": 9.46,
+      "text": "9"
+    },
+    {
+      "start": 9.46,
+      "end": 10.0,
+      "text": "million"
+    },
+    {
+      "start": 10.0,
+      "end": 10.15,
+      "text": "in"
+    },
+    {
+      "start": 10.15,
+      "end": 10.53,
+      "text": "stock"
+    },
+    {
+      "start": 10.53,
+      "end": 10.99,
+      "text": "awards"
+    },
+    {
+      "start": 10.99,
+      "end": 11.26,
+      "text": "."
+    },
+    {
+      "start": 11.26,
+      "end": 11.68,
+      "text": "Sounds"
+    },
+    {
+      "start": 11.68,
+      "end": 12.03,
+      "text": "noble"
+    },
+    {
+      "start": 12.03,
+      "end": 12.26,
+      "text": "."
+    },
+    {
+      "start": 12.26,
+      "end": 12.57,
+      "text": "Except"
+    },
+    {
+      "start": 12.57,
+      "end": 12.67,
+      "text": "he"
+    },
+    {
+      "start": 12.67,
+      "end": 12.88,
+      "text": "owns"
+    },
+    {
+      "start": 12.88,
+      "end": 12.93,
+      "text": "$"
+    },
+    {
+      "start": 12.93,
+      "end": 13.24,
+      "text": "10"
+    },
+    {
+      "start": 13.24,
+      "end": 13.39,
+      "text": "9"
+    },
+    {
+      "start": 13.39,
+      "end": 13.75,
+      "text": "billion"
+    },
+    {
+      "start": 13.75,
+      "end": 13.86,
+      "text": "in"
+    },
+    {
+      "start": 13.86,
+      "end": 14.16,
+      "text": "Nvidia"
+    },
+    {
+      "start": 14.16,
+      "end": 14.26,
+      "text": "'s"
+    },
+    {
+      "start": 14.26,
+      "end": 14.51,
+      "text": "stock"
+    },
+    {
+      "start": 14.51,
+      "end": 14.74,
+      "text": "."
+    },
+    {
+      "start": 14.74,
+      "end": 14.91,
+      "text": "One"
+    },
+    {
+      "start": 14.91,
+      "end": 15.26,
+      "text": "normal"
+    },
+    {
+      "start": 15.26,
+      "end": 15.66,
+      "text": "11"
+    },
+    {
+      "start": 15.66,
+      "end": 15.67,
+      "text": "-"
+    },
+    {
+      "start": 15.67,
+      "end": 15.87,
+      "text": "day"
+    },
+    {
+      "start": 15.87,
+      "end": 16.18,
+      "text": "bounce"
+    },
+    {
+      "start": 16.18,
+      "end": 16.41,
+      "text": "puts"
+    },
+    {
+      "start": 16.41,
+      "end": 16.7,
+      "text": "every"
+    },
+    {
+      "start": 16.7,
+      "end": 16.93,
+      "text": "cent"
+    },
+    {
+      "start": 16.93,
+      "end": 17.22,
+      "text": "right"
+    },
+    {
+      "start": 17.22,
+      "end": 17.45,
+      "text": "back"
+    },
+    {
+      "start": 17.45,
+      "end": 17.66,
+      "text": "."
+    },
+    {
+      "start": 17.66,
+      "end": 17.83,
+      "text": "So"
+    },
+    {
+      "start": 17.83,
+      "end": 18.08,
+      "text": "why"
+    },
+    {
+      "start": 18.08,
+      "end": 18.42,
+      "text": "take"
+    },
+    {
+      "start": 18.42,
+      "end": 18.5,
+      "text": "$"
+    },
+    {
+      "start": 18.5,
+      "end": 18.79,
+      "text": "1"
+    },
+    {
+      "start": 18.79,
+      "end": 19.02,
+      "text": "?"
+    },
+    {
+      "start": 19.02,
+      "end": 19.36,
+      "text": "Because"
+    },
+    {
+      "start": 19.36,
+      "end": 19.5,
+      "text": "pay"
+    },
+    {
+      "start": 19.5,
+      "end": 19.64,
+      "text": "che"
+    },
+    {
+      "start": 19.64,
+      "end": 19.78,
+      "text": "cks"
+    },
+    {
+      "start": 19.78,
+      "end": 19.96,
+      "text": "are"
+    },
+    {
+      "start": 19.96,
+      "end": 19.96,
+      "text": "a"
+    },
+    {
+      "start": 19.96,
+      "end": 20.1,
+      "text": "tax"
+    },
+    {
+      "start": 20.1,
+      "end": 20.29,
+      "text": "trap"
+    },
+    {
+      "start": 20.29,
+      "end": 20.5,
+      "text": "."
+    },
+    {
+      "start": 20.5,
+      "end": 20.71,
+      "text": "Earn"
+    },
+    {
+      "start": 20.71,
+      "end": 20.76,
+      "text": "a"
+    },
+    {
+      "start": 20.76,
+      "end": 21.14,
+      "text": "million"
+    },
+    {
+      "start": 21.14,
+      "end": 21.25,
+      "text": "in"
+    },
+    {
+      "start": 21.25,
+      "end": 21.8,
+      "text": "California"
+    },
+    {
+      "start": 21.8,
+      "end": 21.95,
+      "text": "and"
+    },
+    {
+      "start": 21.95,
+      "end": 22.11,
+      "text": "the"
+    },
+    {
+      "start": 22.11,
+      "end": 22.27,
+      "text": "IRS"
+    },
+    {
+      "start": 22.27,
+      "end": 22.37,
+      "text": ","
+    },
+    {
+      "start": 22.37,
+      "end": 22.58,
+      "text": "plus"
+    },
+    {
+      "start": 22.58,
+      "end": 22.85,
+      "text": "state"
+    },
+    {
+      "start": 22.85,
+      "end": 23.13,
+      "text": "taxes"
+    },
+    {
+      "start": 23.13,
+      "end": 23.22,
+      "text": ","
+    },
+    {
+      "start": 23.22,
+      "end": 23.38,
+      "text": "eat"
+    },
+    {
+      "start": 23.38,
+      "end": 23.6,
+      "text": "half"
+    },
+    {
+      "start": 23.6,
+      "end": 23.8,
+      "text": "your"
+    },
+    {
+      "start": 23.8,
+      "end": 24.07,
+      "text": "pizza"
+    },
+    {
+      "start": 24.07,
+      "end": 24.34,
+      "text": "."
+    },
+    {
+      "start": 24.34,
+      "end": 24.52,
+      "text": "But"
+    },
+    {
+      "start": 24.52,
+      "end": 24.7,
+      "text": "his"
+    },
+    {
+      "start": 24.7,
+      "end": 24.76,
+      "text": "$"
+    },
+    {
+      "start": 24.76,
+      "end": 25.13,
+      "text": "10"
+    },
+    {
+      "start": 25.13,
+      "end": 25.3,
+      "text": "9"
+    },
+    {
+      "start": 25.3,
+      "end": 25.74,
+      "text": "billion"
+    },
+    {
+      "start": 25.74,
+      "end": 25.93,
+      "text": "in"
+    },
+    {
+      "start": 25.93,
+      "end": 26.17,
+      "text": "stock"
+    },
+    {
+      "start": 26.17,
+      "end": 26.29,
+      "text": ","
+    },
+    {
+      "start": 26.29,
+      "end": 26.53,
+      "text": "zero"
+    },
+    {
+      "start": 26.53,
+      "end": 26.71,
+      "text": "tax"
+    },
+    {
+      "start": 26.71,
+      "end": 27.02,
+      "text": "until"
+    },
+    {
+      "start": 27.02,
+      "end": 27.14,
+      "text": "he"
+    },
+    {
+      "start": 27.14,
+      "end": 27.45,
+      "text": "sells"
+    },
+    {
+      "start": 27.45,
+      "end": 27.7,
+      "text": "."
+    },
+    {
+      "start": 27.7,
+      "end": 27.87,
+      "text": "With"
+    },
+    {
+      "start": 27.87,
+      "end": 27.91,
+      "text": "$"
+    },
+    {
+      "start": 27.91,
+      "end": 28.16,
+      "text": "50"
+    },
+    {
+      "start": 28.16,
+      "end": 28.46,
+      "text": "million"
+    },
+    {
+      "start": 28.46,
+      "end": 28.54,
+      "text": ","
+    },
+    {
+      "start": 28.54,
+      "end": 28.71,
+      "text": "like"
+    },
+    {
+      "start": 28.71,
+      "end": 28.92,
+      "text": "Steve"
+    },
+    {
+      "start": 28.92,
+      "end": 29.09,
+      "text": "Jobs"
+    },
+    {
+      "start": 29.09,
+      "end": 29.21,
+      "text": "and"
+    },
+    {
+      "start": 29.21,
+      "end": 29.38,
+      "text": "Mark"
+    },
+    {
+      "start": 29.38,
+      "end": 29.63,
+      "text": "Zucker"
+    },
+    {
+      "start": 29.63,
+      "end": 29.8,
+      "text": "berg"
+    },
+    {
+      "start": 29.8,
+      "end": 29.88,
+      "text": ","
+    },
+    {
+      "start": 29.88,
+      "end": 30.13,
+      "text": "pledge"
+    },
+    {
+      "start": 30.13,
+      "end": 30.38,
+      "text": "shares"
+    },
+    {
+      "start": 30.38,
+      "end": 30.46,
+      "text": "to"
+    },
+    {
+      "start": 30.46,
+      "end": 30.49,
+      "text": "a"
+    },
+    {
+      "start": 30.49,
+      "end": 30.67,
+      "text": "bank"
+    },
+    {
+      "start": 30.67,
+      "end": 30.8,
+      "text": "and"
+    },
+    {
+      "start": 30.8,
+      "end": 31.14,
+      "text": "borrow"
+    },
+    {
+      "start": 31.14,
+      "end": 31.53,
+      "text": "it"
+    },
+    {
+      "start": 31.53,
+      "end": 32.14,
+      "text": "."
+    },
+    {
+      "start": 32.14,
+      "end": 32.22,
+      "text": "Lo"
+    },
+    {
+      "start": 32.22,
+      "end": 32.33,
+      "text": "ans"
+    },
+    {
+      "start": 32.33,
+      "end": 32.49,
+      "text": "aren"
+    },
+    {
+      "start": 32.49,
+      "end": 32.56,
+      "text": "'t"
+    },
+    {
+      "start": 32.56,
+      "end": 32.79,
+      "text": "income"
+    },
+    {
+      "start": 32.79,
+      "end": 32.86,
+      "text": ","
+    },
+    {
+      "start": 32.86,
+      "end": 33.08,
+      "text": "zero"
+    },
+    {
+      "start": 33.08,
+      "end": 33.14,
+      "text": "tax"
+    },
+    {
+      "start": 33.14,
+      "end": 33.3,
+      "text": "."
+    },
+    {
+      "start": 33.3,
+      "end": 33.46,
+      "text": "And"
+    },
+    {
+      "start": 33.46,
+      "end": 33.76,
+      "text": "salary"
+    },
+    {
+      "start": 33.76,
+      "end": 33.93,
+      "text": "was"
+    },
+    {
+      "start": 33.93,
+      "end": 34.24,
+      "text": "always"
+    },
+    {
+      "start": 34.24,
+      "end": 34.55,
+      "text": "pocket"
+    },
+    {
+      "start": 34.55,
+      "end": 34.88,
+      "text": "change"
+    },
+    {
+      "start": 34.88,
+      "end": 35.06,
+      "text": "."
+    },
+    {
+      "start": 35.06,
+      "end": 35.27,
+      "text": "Last"
+    },
+    {
+      "start": 35.27,
+      "end": 35.48,
+      "text": "year"
+    },
+    {
+      "start": 35.48,
+      "end": 35.58,
+      "text": ","
+    },
+    {
+      "start": 35.58,
+      "end": 35.63,
+      "text": "J"
+    },
+    {
+      "start": 35.63,
+      "end": 35.89,
+      "text": "ensen"
+    },
+    {
+      "start": 35.89,
+      "end": 36.2,
+      "text": "pulled"
+    },
+    {
+      "start": 36.2,
+      "end": 36.25,
+      "text": "$"
+    },
+    {
+      "start": 36.25,
+      "end": 36.56,
+      "text": "36"
+    },
+    {
+      "start": 36.56,
+      "end": 36.71,
+      "text": "."
+    },
+    {
+      "start": 36.71,
+      "end": 36.86,
+      "text": "3"
+    },
+    {
+      "start": 36.86,
+      "end": 37.22,
+      "text": "million"
+    },
+    {
+      "start": 37.22,
+      "end": 37.32,
+      "text": ","
+    },
+    {
+      "start": 37.32,
+      "end": 37.69,
+      "text": "mostly"
+    },
+    {
+      "start": 37.69,
+      "end": 37.89,
+      "text": "stock"
+    },
+    {
+      "start": 37.89,
+      "end": 37.99,
+      "text": ","
+    },
+    {
+      "start": 37.99,
+      "end": 38.04,
+      "text": "a"
+    },
+    {
+      "start": 38.04,
+      "end": 38.1,
+      "text": "$"
+    },
+    {
+      "start": 38.1,
+      "end": 38.24,
+      "text": "6"
+    },
+    {
+      "start": 38.24,
+      "end": 38.6,
+      "text": "million"
+    },
+    {
+      "start": 38.6,
+      "end": 38.89,
+      "text": "bonus"
+    },
+    {
+      "start": 38.89,
+      "end": 39.01,
+      "text": "and"
+    },
+    {
+      "start": 39.01,
+      "end": 39.06,
+      "text": "$"
+    },
+    {
+      "start": 39.06,
+      "end": 39.21,
+      "text": "4"
+    },
+    {
+      "start": 39.21,
+      "end": 39.77,
+      "text": "million"
+    },
+    {
+      "start": 39.77,
+      "end": 40.14,
+      "text": "literally"
+    },
+    {
+      "start": 40.14,
+      "end": 40.3,
+      "text": "lab"
+    },
+    {
+      "start": 40.3,
+      "end": 40.57,
+      "text": "elled"
+    },
+    {
+      "start": 40.57,
+      "end": 40.62,
+      "text": "\""
+    },
+    {
+      "start": 40.62,
+      "end": 40.89,
+      "text": "other"
+    },
+    {
+      "start": 40.89,
+      "end": 41.14,
+      "text": ".\""
+    },
+    {
+      "start": 41.14,
+      "end": 41.43,
+      "text": "Either"
+    },
+    {
+      "start": 41.43,
+      "end": 41.67,
+      "text": "elite"
+    },
+    {
+      "start": 41.67,
+      "end": 42.07,
+      "text": "security"
+    },
+    {
+      "start": 42.07,
+      "end": 42.15,
+      "text": ","
+    },
+    {
+      "start": 42.15,
+      "end": 42.27,
+      "text": "or"
+    },
+    {
+      "start": 42.27,
+      "end": 42.38,
+      "text": "2"
+    },
+    {
+      "start": 42.38,
+      "end": 42.47,
+      "text": ","
+    },
+    {
+      "start": 42.47,
+      "end": 42.91,
+      "text": "000"
+    },
+    {
+      "start": 42.91,
+      "end": 43.25,
+      "text": "leather"
+    },
+    {
+      "start": 43.25,
+      "end": 43.59,
+      "text": "jackets"
+    },
+    {
+      "start": 43.59,
+      "end": 43.82,
+      "text": "."
+    },
+    {
+      "start": 43.82,
+      "end": 44.01,
+      "text": "Okay"
+    },
+    {
+      "start": 44.01,
+      "end": 44.1,
+      "text": ","
+    },
+    {
+      "start": 44.1,
+      "end": 44.28,
+      "text": "that"
+    },
+    {
+      "start": 44.28,
+      "end": 44.38,
+      "text": "'s"
+    },
+    {
+      "start": 44.38,
+      "end": 44.52,
+      "text": "the"
+    },
+    {
+      "start": 44.52,
+      "end": 44.66,
+      "text": "tax"
+    },
+    {
+      "start": 44.66,
+      "end": 44.85,
+      "text": "loop"
+    },
+    {
+      "start": 44.85,
+      "end": 45.04,
+      "text": "hole"
+    },
+    {
+      "start": 45.04,
+      "end": 45.22,
+      "text": "."
+    },
+    {
+      "start": 45.22,
+      "end": 45.4,
+      "text": "Now"
+    },
+    {
+      "start": 45.4,
+      "end": 45.52,
+      "text": ","
+    },
+    {
+      "start": 45.52,
+      "end": 45.76,
+      "text": "here"
+    },
+    {
+      "start": 45.76,
+      "end": 45.88,
+      "text": "'s"
+    },
+    {
+      "start": 45.88,
+      "end": 46.06,
+      "text": "the"
+    },
+    {
+      "start": 46.06,
+      "end": 46.36,
+      "text": "twist"
+    },
+    {
+      "start": 46.36,
+      "end": 46.72,
+      "text": "nobody"
+    },
+    {
+      "start": 46.72,
+      "end": 47.08,
+      "text": "caught"
+    },
+    {
+      "start": 47.08,
+      "end": 47.3,
+      "text": "."
+    },
+    {
+      "start": 47.3,
+      "end": 47.41,
+      "text": "If"
+    },
+    {
+      "start": 47.41,
+      "end": 47.82,
+      "text": "billion"
+    },
+    {
+      "start": 47.82,
+      "end": 48.11,
+      "text": "aires"
+    },
+    {
+      "start": 48.11,
+      "end": 48.34,
+      "text": "have"
+    },
+    {
+      "start": 48.34,
+      "end": 48.57,
+      "text": "used"
+    },
+    {
+      "start": 48.57,
+      "end": 48.8,
+      "text": "this"
+    },
+    {
+      "start": 48.8,
+      "end": 49.09,
+      "text": "since"
+    },
+    {
+      "start": 49.09,
+      "end": 49.38,
+      "text": "Steve"
+    },
+    {
+      "start": 49.38,
+      "end": 49.61,
+      "text": "Jobs"
+    },
+    {
+      "start": 49.61,
+      "end": 49.72,
+      "text": ","
+    },
+    {
+      "start": 49.72,
+      "end": 49.93,
+      "text": "why"
+    },
+    {
+      "start": 49.93,
+      "end": 50.36,
+      "text": "announce"
+    },
+    {
+      "start": 50.36,
+      "end": 50.41,
+      "text": "$"
+    },
+    {
+      "start": 50.41,
+      "end": 50.58,
+      "text": "1"
+    },
+    {
+      "start": 50.58,
+      "end": 50.87,
+      "text": "right"
+    },
+    {
+      "start": 50.87,
+      "end": 51.04,
+      "text": "now"
+    },
+    {
+      "start": 51.04,
+      "end": 51.34,
+      "text": "?"
+    },
+    {
+      "start": 51.34,
+      "end": 51.73,
+      "text": "Because"
+    },
+    {
+      "start": 51.73,
+      "end": 51.78,
+      "text": "a"
+    },
+    {
+      "start": 51.78,
+      "end": 52.27,
+      "text": "magician"
+    },
+    {
+      "start": 52.27,
+      "end": 52.52,
+      "text": "waves"
+    },
+    {
+      "start": 52.52,
+      "end": 52.57,
+      "text": "a"
+    },
+    {
+      "start": 52.57,
+      "end": 52.62,
+      "text": "$"
+    },
+    {
+      "start": 52.62,
+      "end": 52.79,
+      "text": "1"
+    },
+    {
+      "start": 52.79,
+      "end": 53.01,
+      "text": "bill"
+    },
+    {
+      "start": 53.01,
+      "end": 53.12,
+      "text": "in"
+    },
+    {
+      "start": 53.12,
+      "end": 53.29,
+      "text": "his"
+    },
+    {
+      "start": 53.29,
+      "end": 53.51,
+      "text": "left"
+    },
+    {
+      "start": 53.51,
+      "end": 53.73,
+      "text": "hand"
+    },
+    {
+      "start": 53.73,
+      "end": 53.84,
+      "text": ","
+    },
+    {
+      "start": 53.84,
+      "end": 53.97,
+      "text": "so"
+    },
+    {
+      "start": 53.97,
+      "end": 54.12,
+      "text": "you"
+    },
+    {
+      "start": 54.12,
+      "end": 54.4,
+      "text": "never"
+    },
+    {
+      "start": 54.4,
+      "end": 54.62,
+      "text": "read"
+    },
+    {
+      "start": 54.62,
+      "end": 54.97,
+      "text": "Nvidia"
+    },
+    {
+      "start": 54.97,
+      "end": 55.07,
+      "text": "'s"
+    },
+    {
+      "start": 55.07,
+      "end": 55.42,
+      "text": "real"
+    },
+    {
+      "start": 55.42,
+      "end": 55.71,
+      "text": "late"
+    },
+    {
+      "start": 55.71,
+      "end": 56.15,
+      "text": "filing"
+    },
+    {
+      "start": 56.15,
+      "end": 56.59,
+      "text": "notice"
+    },
+    {
+      "start": 56.59,
+      "end": 56.73,
+      "text": ","
+    },
+    {
+      "start": 56.73,
+      "end": 57.02,
+      "text": "form"
+    },
+    {
+      "start": 57.02,
+      "end": 57.17,
+      "text": "NT"
+    },
+    {
+      "start": 57.17,
+      "end": 57.66,
+      "text": "10"
+    },
+    {
+      "start": 57.66,
+      "end": 57.68,
+      "text": "Q"
+    },
+    {
+      "start": 57.68,
+      "end": 57.82,
+      "text": ","
+    },
+    {
+      "start": 57.82,
+      "end": 58.05,
+      "text": "in"
+    },
+    {
+      "start": 58.05,
+      "end": 58.19,
+      "text": "his"
+    },
+    {
+      "start": 58.19,
+      "end": 58.56,
+      "text": "right"
+    },
+    {
+      "start": 58.56,
+      "end": 58.86,
+      "text": "."
+    },
+    {
+      "start": 58.86,
+      "end": 59.19,
+      "text": "Inside"
+    },
+    {
+      "start": 59.19,
+      "end": 59.3,
+      "text": ","
+    },
+    {
+      "start": 59.3,
+      "end": 59.35,
+      "text": "a"
+    },
+    {
+      "start": 59.35,
+      "end": 59.8,
+      "text": "delayed"
+    },
+    {
+      "start": 59.8,
+      "end": 60.24,
+      "text": "quarterly"
+    },
+    {
+      "start": 60.24,
+      "end": 60.57,
+      "text": "report"
+    },
+    {
+      "start": 60.57,
+      "end": 60.68,
+      "text": ","
+    },
+    {
+      "start": 60.68,
+      "end": 60.73,
+      "text": "a"
+    },
+    {
+      "start": 60.73,
+      "end": 61.01,
+      "text": "board"
+    },
+    {
+      "start": 61.01,
+      "end": 61.74,
+      "text": "investigation"
+    },
+    {
+      "start": 61.74,
+      "end": 61.91,
+      "text": ","
+    },
+    {
+      "start": 61.91,
+      "end": 62.3,
+      "text": "internal"
+    },
+    {
+      "start": 62.3,
+      "end": 62.77,
+      "text": "controls"
+    },
+    {
+      "start": 62.77,
+      "end": 62.97,
+      "text": "flag"
+    },
+    {
+      "start": 62.97,
+      "end": 63.22,
+      "text": "ged"
+    },
+    {
+      "start": 63.22,
+      "end": 63.54,
+      "text": "not"
+    },
+    {
+      "start": 63.54,
+      "end": 64.16,
+      "text": "effective"
+    },
+    {
+      "start": 64.16,
+      "end": 64.29,
+      "text": ","
+    },
+    {
+      "start": 64.29,
+      "end": 64.49,
+      "text": "and"
+    },
+    {
+      "start": 64.49,
+      "end": 64.97,
+      "text": "reports"
+    },
+    {
+      "start": 64.97,
+      "end": 65.12,
+      "text": "of"
+    },
+    {
+      "start": 65.12,
+      "end": 65.23,
+      "text": "DO"
+    },
+    {
+      "start": 65.23,
+      "end": 65.29,
+      "text": "J"
+    },
+    {
+      "start": 65.29,
+      "end": 65.49,
+      "text": "and"
+    },
+    {
+      "start": 65.49,
+      "end": 65.69,
+      "text": "SEC"
+    },
+    {
+      "start": 65.69,
+      "end": 65.96,
+      "text": "circ"
+    },
+    {
+      "start": 65.96,
+      "end": 66.23,
+      "text": "ling"
+    },
+    {
+      "start": 66.23,
+      "end": 66.54,
+      "text": "."
+    },
+    {
+      "start": 66.54,
+      "end": 66.7,
+      "text": "Oh"
+    },
+    {
+      "start": 66.7,
+      "end": 66.78,
+      "text": ","
+    },
+    {
+      "start": 66.78,
+      "end": 66.97,
+      "text": "and"
+    },
+    {
+      "start": 66.97,
+      "end": 67.09,
+      "text": "in"
+    },
+    {
+      "start": 67.09,
+      "end": 67.28,
+      "text": "the"
+    },
+    {
+      "start": 67.28,
+      "end": 67.53,
+      "text": "same"
+    },
+    {
+      "start": 67.53,
+      "end": 67.78,
+      "text": "week"
+    },
+    {
+      "start": 67.78,
+      "end": 67.9,
+      "text": "'s"
+    },
+    {
+      "start": 67.9,
+      "end": 68.12,
+      "text": "SEC"
+    },
+    {
+      "start": 68.12,
+      "end": 68.28,
+      "text": "fil"
+    },
+    {
+      "start": 68.28,
+      "end": 68.53,
+      "text": "ings"
+    },
+    {
+      "start": 68.53,
+      "end": 68.65,
+      "text": ","
+    },
+    {
+      "start": 68.65,
+      "end": 68.96,
+      "text": "while"
+    },
+    {
+      "start": 68.96,
+      "end": 69.17,
+      "text": "the"
+    },
+    {
+      "start": 69.17,
+      "end": 69.34,
+      "text": "CEO"
+    },
+    {
+      "start": 69.34,
+      "end": 69.59,
+      "text": "went"
+    },
+    {
+      "start": 69.59,
+      "end": 69.71,
+      "text": "on"
+    },
+    {
+      "start": 69.71,
+      "end": 69.8,
+      "text": "a"
+    },
+    {
+      "start": 69.8,
+      "end": 69.83,
+      "text": "$"
+    },
+    {
+      "start": 69.83,
+      "end": 70.02,
+      "text": "1"
+    },
+    {
+      "start": 70.02,
+      "end": 70.27,
+      "text": "diet"
+    },
+    {
+      "start": 70.27,
+      "end": 70.39,
+      "text": ","
+    },
+    {
+      "start": 70.39,
+      "end": 70.77,
+      "text": "Nvidia"
+    },
+    {
+      "start": 70.77,
+      "end": 71.25,
+      "text": "'s"
+    },
+    {
+      "start": 71.25,
+      "end": 71.42,
+      "text": "interim"
+    },
+    {
+      "start": 71.42,
+      "end": 71.5,
+      "text": "C"
+    },
+    {
+      "start": 71.5,
+      "end": 71.67,
+      "text": "FO"
+    },
+    {
+      "start": 71.67,
+      "end": 72.27,
+      "text": "quietly"
+    },
+    {
+      "start": 72.27,
+      "end": 72.55,
+      "text": "got"
+    },
+    {
+      "start": 72.55,
+      "end": 72.6,
+      "text": "$"
+    },
+    {
+      "start": 72.6,
+      "end": 73.11,
+      "text": "20"
+    },
+    {
+      "start": 73.11,
+      "end": 73.36,
+      "text": "."
+    },
+    {
+      "start": 73.36,
+      "end": 73.87,
+      "text": "25"
+    },
+    {
+      "start": 73.87,
+      "end": 74.47,
+      "text": "million"
+    },
+    {
+      "start": 74.47,
+      "end": 74.78,
+      "text": "."
+    },
+    {
+      "start": 74.78,
+      "end": 74.94,
+      "text": "The"
+    },
+    {
+      "start": 74.94,
+      "end": 75.15,
+      "text": "boss"
+    },
+    {
+      "start": 75.15,
+      "end": 75.42,
+      "text": "takes"
+    },
+    {
+      "start": 75.42,
+      "end": 75.47,
+      "text": "$"
+    },
+    {
+      "start": 75.47,
+      "end": 75.63,
+      "text": "1"
+    },
+    {
+      "start": 75.63,
+      "end": 75.79,
+      "text": "for"
+    },
+    {
+      "start": 75.79,
+      "end": 75.95,
+      "text": "the"
+    },
+    {
+      "start": 75.95,
+      "end": 76.37,
+      "text": "cameras"
+    },
+    {
+      "start": 76.37,
+      "end": 76.43,
+      "text": ","
+    },
+    {
+      "start": 76.43,
+      "end": 76.59,
+      "text": "and"
+    },
+    {
+      "start": 76.59,
+      "end": 76.75,
+      "text": "the"
+    },
+    {
+      "start": 76.75,
+      "end": 77.29,
+      "text": "substitute"
+    },
+    {
+      "start": 77.29,
+      "end": 77.67,
+      "text": "teacher"
+    },
+    {
+      "start": 77.67,
+      "end": 77.94,
+      "text": "walks"
+    },
+    {
+      "start": 77.94,
+      "end": 78.1,
+      "text": "out"
+    },
+    {
+      "start": 78.1,
+      "end": 78.31,
+      "text": "with"
+    },
+    {
+      "start": 78.31,
+      "end": 78.36,
+      "text": "$"
+    },
+    {
+      "start": 78.36,
+      "end": 78.69,
+      "text": "20"
+    },
+    {
+      "start": 78.69,
+      "end": 79.06,
+      "text": "million"
+    },
+    {
+      "start": 79.06,
+      "end": 79.32,
+      "text": "."
+    },
+    {
+      "start": 79.32,
+      "end": 79.58,
+      "text": "Head"
+    },
+    {
+      "start": 79.58,
+      "end": 79.9,
+      "text": "lines"
+    },
+    {
+      "start": 79.9,
+      "end": 80.35,
+      "text": "laughed"
+    },
+    {
+      "start": 80.35,
+      "end": 80.48,
+      "text": "at"
+    },
+    {
+      "start": 80.48,
+      "end": 80.67,
+      "text": "the"
+    },
+    {
+      "start": 80.67,
+      "end": 80.93,
+      "text": "meme"
+    },
+    {
+      "start": 80.93,
+      "end": 81.05,
+      "text": ","
+    },
+    {
+      "start": 81.05,
+      "end": 81.5,
+      "text": "ignored"
+    },
+    {
+      "start": 81.5,
+      "end": 81.69,
+      "text": "the"
+    },
+    {
+      "start": 81.69,
+      "end": 81.95,
+      "text": "fil"
+    },
+    {
+      "start": 81.95,
+      "end": 82.13,
+      "text": "ings"
+    },
+    {
+      "start": 82.13,
+      "end": 82.25,
+      "text": ","
+    },
+    {
+      "start": 82.25,
+      "end": 82.44,
+      "text": "and"
+    },
+    {
+      "start": 82.44,
+      "end": 82.5,
+      "text": "J"
+    },
+    {
+      "start": 82.5,
+      "end": 82.82,
+      "text": "ensen"
+    },
+    {
+      "start": 82.82,
+      "end": 83.07,
+      "text": "kept"
+    },
+    {
+      "start": 83.07,
+      "end": 83.15,
+      "text": "$"
+    },
+    {
+      "start": 83.15,
+      "end": 83.51,
+      "text": "10"
+    },
+    {
+      "start": 83.51,
+      "end": 84.03,
+      "text": "9"
+    },
+    {
+      "start": 84.03,
+      "end": 84.16,
+      "text": "billion"
+    },
+    {
+      "start": 84.16,
+      "end": 84.35,
+      "text": "unt"
+    },
+    {
+      "start": 84.35,
+      "end": 84.73,
+      "text": "ouched"
+    },
+    {
+      "start": 84.73,
+      "end": 85.04,
+      "text": "."
+    },
+    {
+      "start": 85.04,
+      "end": 85.09,
+      "text": "A"
+    },
+    {
+      "start": 85.09,
+      "end": 85.26,
+      "text": "one"
+    },
+    {
+      "start": 85.26,
+      "end": 85.61,
+      "text": "dollar"
+    },
+    {
+      "start": 85.61,
+      "end": 85.97,
+      "text": "salary"
+    },
+    {
+      "start": 85.97,
+      "end": 86.17,
+      "text": "isn"
+    },
+    {
+      "start": 86.17,
+      "end": 86.24,
+      "text": "'t"
+    },
+    {
+      "start": 86.24,
+      "end": 86.29,
+      "text": "a"
+    },
+    {
+      "start": 86.29,
+      "end": 86.88,
+      "text": "sacrifice"
+    },
+    {
+      "start": 86.88,
+      "end": 86.96,
+      "text": ","
+    },
+    {
+      "start": 86.96,
+      "end": 87.09,
+      "text": "it"
+    },
+    {
+      "start": 87.09,
+      "end": 87.22,
+      "text": "'s"
+    },
+    {
+      "start": 87.22,
+      "end": 87.28,
+      "text": "a"
+    },
+    {
+      "start": 87.28,
+      "end": 87.48,
+      "text": "tax"
+    },
+    {
+      "start": 87.48,
+      "end": 87.92,
+      "text": "shield"
+    },
+    {
+      "start": 87.92,
+      "end": 88.39,
+      "text": "wearing"
+    },
+    {
+      "start": 88.39,
+      "end": 88.45,
+      "text": "a"
+    },
+    {
+      "start": 88.45,
+      "end": 88.58,
+      "text": "PR"
+    },
+    {
+      "start": 88.58,
+      "end": 89.11,
+      "text": "costume"
+    },
+    {
+      "start": 89.11,
+      "end": 90.0,
+      "text": "."
+    }
+  ]
+}

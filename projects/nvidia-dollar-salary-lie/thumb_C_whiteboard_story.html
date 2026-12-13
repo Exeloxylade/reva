@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>EP2 Thumb C — Whiteboard Giant Bar Chart × Mascot Curiosity Gap</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; }
+  #fx { display: block; width: 1920px; height: 1080px; background: #ffffff; }
+</style>
+</head>
+<body>
+<canvas id="fx" width="1920" height="1080"></canvas>
+<script>
+window.DUR = 1.0;
+window.EV = [];
+const canvas = document.getElementById("fx");
+const ctx = canvas.getContext("2d");
+
+const IMGS = {};
+function loadAll(map) {
+  return Promise.all(Object.entries(map).map(([k, src]) => new Promise((res) => {
+    const im = new Image();
+    im.onload = () => { IMGS[k] = im; res(); };
+    im.onerror = () => res();
+    im.src = src;
+  })));
+}
+
+function drawSketchRect(x, y, w, h, fill, stroke, lw) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(x + 2, y + 1);
+  ctx.quadraticCurveTo(x + w * 0.5, y - 4, x + w - 2, y + 2);
+  ctx.quadraticCurveTo(x + w + 4, y + h * 0.5, x + w - 1, y + h - 2);
+  ctx.quadraticCurveTo(x + w * 0.5, y + h + 4, x + 2, y + h - 1);
+  ctx.quadraticCurveTo(x - 4, y + h * 0.5, x + 2, y + 1);
+  ctx.closePath();
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) {
+    ctx.strokeStyle = stroke; ctx.lineWidth = lw;
+    ctx.lineJoin = "round"; ctx.lineCap = "round"; ctx.stroke();
+  }
+  ctx.restore();
+}
+
+window.render = function () {
+  // 1. Pure #FFFFFF whiteboard with super crisp subtle notebook grid
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, 1920, 1080);
+
+  ctx.strokeStyle = "rgba(148, 163, 184, 0.22)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (let x = 64; x < 1920; x += 64) { ctx.moveTo(x, 0); ctx.lineTo(x, 1080); }
+  for (let y = 64; y < 1080; y += 64) { ctx.moveTo(0, y); ctx.lineTo(1920, y); }
+  ctx.stroke();
+
+  // Subtle green radial spotlight behind skyscraper bar
+  const gg = ctx.createRadialGradient(930, 500, 40, 930, 500, 520);
+  gg.addColorStop(0, "rgba(34, 197, 94, 0.16)");
+  gg.addColorStop(1, "rgba(255, 255, 255, 0)");
+  ctx.fillStyle = gg;
+  ctx.fillRect(0, 0, 1920, 1080);
+
+  // Subtle cool-slate halo behind Jensen's hair so silver hair pops off white cleanly
+  const hg = ctx.createRadialGradient(1610, 320, 40, 1610, 320, 340);
+  hg.addColorStop(0, "rgba(15, 23, 42, 0.14)");
+  hg.addColorStop(0.6, "rgba(15, 23, 42, 0.05)");
+  hg.addColorStop(1, "rgba(255, 255, 255, 0)");
+  ctx.fillStyle = hg;
+  ctx.fillRect(1200, 0, 720, 720);
+
+  // 2. TOP-LEFT CURIOSITY PUNCH: yellow highlighter swipe + crisp crimson "HOW?!" (zero overlap with tower!)
+  ctx.save();
+  ctx.translate(82, 84);
+  ctx.rotate(-0.04);
+  ctx.fillStyle = "#fef08a";
+  ctx.fillRect(-14, 96, 515, 64);
+  ctx.font = `900 148px "Arial Black", "Impact", sans-serif`;
+  ctx.textBaseline = "top";
+  ctx.lineWidth = 12; ctx.strokeStyle = "#111827";
+  ctx.strokeText("HOW?!", 0, 0);
+  ctx.fillStyle = "#dc2626";
+  ctx.fillText("HOW?!", 0, 0);
+  ctx.restore();
+
+  // 3. Hand-drawn chart floor baseline
+  const floorY = 945;
+  ctx.save();
+  ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 10; ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(68, floorY);
+  ctx.quadraticCurveTo(640, floorY + 5, 1185, floorY - 2);
+  ctx.stroke();
+  ctx.restore();
+
+  // 4. LEFT BAR: Microscopic $1 sliver + hand-drawn red circle + huge "$1" label
+  drawSketchRect(175, floorY - 22, 220, 22, "#ef4444", "#0f172a", 7);
+
+  // Red hand-drawn circle around the tiny $1 sliver
+  ctx.save();
+  ctx.strokeStyle = "#dc2626"; ctx.lineWidth = 11; ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.ellipse(285, floorY - 12, 158, 56, -0.04, 0.15, Math.PI * 2.08);
+  ctx.stroke();
+  ctx.restore();
+
+  // "$1" giant bold black above the tiny bar + red pointer arrow down
+  ctx.save();
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.font = `900 190px "Arial Black", "Impact", sans-serif`;
+  ctx.fillStyle = "#0f172a";
+  ctx.fillText("$1", 285, 530);
+  ctx.font = `900 46px "Segoe UI", Arial, sans-serif`;
+  ctx.fillStyle = "#475569";
+  ctx.fillText("SALARY", 285, 642);
+
+  // Curved red arrow from "$1" down into tiny sliver
+  ctx.strokeStyle = "#dc2626"; ctx.lineWidth = 14; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  ctx.beginPath();
+  ctx.moveTo(285, 692);
+  ctx.quadraticCurveTo(270, 770, 285, 840);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(254, 808); ctx.lineTo(286, 846); ctx.lineTo(316, 806);
+  ctx.stroke();
+  ctx.restore();
+
+  // 5. CENTER-RIGHT BAR: GIGANTIC towering emerald-gold "$109B" skyscraper bar!
+  const barX = 768, barW = 365, barTop = 212, barH = floorY - barTop;
+  const barGrad = ctx.createLinearGradient(barX, barTop, barX, floorY);
+  barGrad.addColorStop(0, "#22c55e");
+  barGrad.addColorStop(0.55, "#16a34a");
+  barGrad.addColorStop(1, "#15803d");
+  // Hard comic offset shadow
+  drawSketchRect(barX + 16, barTop + 16, barW, barH, "rgba(15, 23, 42, 0.18)", null, 0);
+  drawSketchRect(barX, barTop, barW, barH, barGrad, "#0f172a", 11);
+
+  // Subtle upward diagonal hatch stripes inside green tower
+  ctx.save();
+  ctx.beginPath(); ctx.rect(barX + 10, barTop + 10, barW - 20, barH - 20); ctx.clip();
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.14)"; ctx.lineWidth = 22;
+  for (let sy = barTop - 300; sy < floorY + 300; sy += 74) {
+    ctx.beginPath(); ctx.moveTo(barX - 40, sy + 180); ctx.lineTo(barX + barW + 40, sy - 40); ctx.stroke();
+  }
+  ctx.restore();
+
+  // Huge "$109B" crown right on top of the green tower (huge air gap from HOW?!)
+  ctx.save();
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.font = `900 146px "Arial Black", "Impact", sans-serif`;
+  ctx.lineWidth = 16; ctx.strokeStyle = "#0f172a";
+  ctx.strokeText("$109B", barX + barW / 2, 128);
+  const gText = ctx.createLinearGradient(barX, 50, barX, 180);
+  gText.addColorStop(0, "#fef08a");
+  gText.addColorStop(0.5, "#facc15");
+  gText.addColorStop(1, "#eab308");
+  ctx.fillStyle = gText;
+  ctx.fillText("$109B", barX + barW / 2, 128);
+
+  // Crisp stacked label HIGH inside the tower — 100% clear of Little Weirdo below!
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `900 54px "Arial Black", "Segoe UI", sans-serif`;
+  ctx.fillText("STILL", barX + barW / 2, 345);
+  ctx.fillText("WORTH", barX + barW / 2, 412);
+  ctx.fillStyle = "#fef08a";
+  ctx.font = `900 64px "Arial Black", sans-serif`;
+  ctx.fillText("BILLIONS", barX + barW / 2, 492);
+  ctx.restore();
+
+  // 6. RIGHT HERO: Tightly cropped sharp Jensen Huang in black leather jacket
+  if (IMGS.ceo) {
+    ctx.save();
+    const targetH = 1230;
+    const targetW = targetH * (IMGS.ceo.width / IMGS.ceo.height);
+    const cx = 1615, cy = 1080 - targetH + 235;
+    ctx.translate(cx, cy + targetH / 2);
+    ctx.scale(-1, 1);
+    ctx.filter = "contrast(1.18) saturate(1.12) brightness(1.03) drop-shadow(-14px 12px 22px rgba(15,23,42,0.22))";
+    ctx.drawImage(IMGS.ceo, -targetW / 2, -targetH / 2, targetW, targetH);
+    ctx.restore();
+  }
+
+  // 7. FOREGROUND MASCOT: Little Weirdo head-grabbing shock cleanly in the gap between $1 and $109B!
+  if (IMGS.weirdo) {
+    ctx.save();
+    const wW = 315;
+    const wH = wW * (IMGS.weirdo.height / IMGS.weirdo.width);
+    ctx.filter = "drop-shadow(8px 10px 0px rgba(15,23,42,0.14))";
+    ctx.drawImage(IMGS.weirdo, 448, floorY - wH + 34, wW, wH);
+    ctx.restore();
+  }
+};
+
+window.setTime = window.render;
+window.TEXTS = () => [{ id: "t", text: "HOW?! $1 SALARY $109B STILL WORTH BILLIONS", opacity: 1 }];
+
+loadAll({
+  ceo: "assets/photos/jensen_huang_cutout.png",
+  weirdo: "shared/sprites/weirdo_shock_head_grab.png",
+}).then(() => {
+  window.render(0.5);
+  window.READY = true;
+  document.body.dataset.ready = "1";
+});
+</script>
+</body>
+</html>

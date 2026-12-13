@@ -1,0 +1,216 @@
+{
+  "kind": "factual",
+  "target_min": 16.0,
+  "question": "Everyone sees CoreWeave crashing under $66B of debt and 4x interest — what is hidden underneath CoreWeave inside Nvidia's Dec 9 SEC filing, and why does tomorrow's Oracle earnings call test the whole AI stack?",
+  "angle": "Story-first, comedy-driven investigation translating Nvidia's Dec 9, 2026 Form 10-Q (Note 10 $118B off-balance-sheet guarantees, Note 8 +$450M Level 3 asset, $32B one-way neocloud buyback, $518B commitments, $81B AR, Page 48 subordinated-creditor clause) plus CoreWeave's Q3 10-Q and Oracle's $664B RPO into funny everyday analogies and 4 multi-voice comedy skits.",
+  "structure": "Six fast-paced chapters (52 animated scenes, 10-18s/scene, 4 multi-voice skits, loud unducked meme SFX): Ch1 Surface CoreWeave ($66B debt, $207M vs $846M interest, $11B 2027 wall, 75c/16.7% bonds, 64% CDS + Loan Desk Skit); Ch2 Dig Beneath Nvidia Page 19 Note 10 ($118B guarantees > $105.5B total liabilities: $105B OpenAI Ohio 4.25 GW, $9.5B SPVs, $3.5B neoclouds with $712M escrow); Ch3 Accounting Magic (VIE cardboard box, Lambo co-signer analogy, Note 8 +$450M asset + Auditor/CFO Skit); Ch4 Circular GPU Pawnshop ($32B one-way buyback, circular conveyor belt + Credit Desk Skit + $518B Jenga + $81B IOUs); Ch5 Steelman & Page 48 Bankruptcy Garage Sale ($65.3B profit & $53.5B cash vs verbatim Page 48 subordinated-creditor warning + Garage Sale Skit + 12-mo GPU cycle dominoes); Ch6 Tomorrow's Oracle Catalyst ($664B RPO ~half OpenAI, $155.9B debt, -$5.4B FCF, BBB-, two doors, user-locked closing hook).",
+  "visual_proof": "Fast 4-10s SEC EDGAR filing flashes (Nvidia Note 10, Note 8, Balance Sheet, Page 48; CoreWeave Balance Sheet, Operations, Note 7; Oracle 10-Q) ripping straight into 20+ bespoke animated SVG cartoon machines & props, 4 Primate whiteboard comedy skits, Flow2API editorial plates & B-roll, and 35+ Little Weirdo & Friends reactions.",
+  "payoff": "CoreWeave's $66B debt, Oracle's $664B backlog, and Nvidia's $118B off-balance-sheet guarantees all depend on one shared tenant — OpenAI scaling from $50B revenue — facing an immediate stress test when Oracle reports tomorrow, December 14, 2026.",
+  "opening": "Everyone is watching CoreWeave falling. Stock down 20% in a week. Debt $66 billion. Interest four times profit.",
+  "ending": "Tomorrow Oracle reports. If Oracle says OpenAI is late, the surface cracks, and the hidden debt underneath comes out. Subscribe, tomorrow we dig beneath Oracle.",
+  "claims": [
+    {
+      "line": "Everyone is watching CoreWeave falling. Stock down 20% in a week. Debt $66 billion. Interest four times profit.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+      "file": "research/market_dec2026_coreweave_oracle.txt",
+      "excerpt": "Dec 4, 2026: CoreWeave (NASDAQ: CRWV) fell roughly 11–12% in one session to ~$48.55 (close ~$47.94–$48.55), down ~20% over the week and ~32% year-to-date.",
+      "calculation": "Weekly drop 20%; CoreWeave Q3 2026 debt+leases $66.2B (~$66 billion); interest $846M / operating profit $207M = 4.09x."
+    },
+    {
+      "line": "Beneath CoreWeave's downfall, there is Nvidia's $118 billion hidden debt.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+      "file": "research/sec_nvda_10q_q3_fy27.txt",
+      "excerpt": "SB Energy Corp. credit support guarantees 105.0 Power and systems credit support guarantees 9.5 Total $ 118.0",
+      "calculation": "$118.0B = $118 billion."
+    },
+    {
+      "line": "On December 4th, 2026, CoreWeave fell 11 percent in a single afternoon down to $48.55, leaving shares down 32 percent on the year.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+      "file": "research/market_dec2026_coreweave_oracle.txt",
+      "excerpt": "Dec 4, 2026: CoreWeave (NASDAQ: CRWV) fell roughly 11–12% in one session to ~$48.55 (close ~$47.94–$48.55), down ~20% over the week and ~32% year-to-date.",
+      "calculation": "Dec 4 2026; 11 percent; $48.55; 32 percent."
+    },
+    {
+      "line": "One day earlier, on December 3rd, reports broke that OpenAI's annualized revenue had stalled near $50 billion, missing internal targets.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+      "file": "research/market_dec2026_coreweave_oracle.txt",
+      "excerpt": "Dec 3, 2026: Press reports indicated OpenAI's annualized revenue growth stalled near a $50 billion run rate, trailing internal targets.",
+      "calculation": "Dec 3; $50 billion."
+    },
+    {
+      "line": "Back in 2024, it owed $10.6 billion. By September 30th, 2026, its Q3 Form 10-Q shows debt and leases exploded to $66 billion — six times bigger on just $4.0 billion of equity.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm",
+      "file": "research/sec_crwv_10k_2025.txt",
+      "excerpt": "Debt, current (a) 6,708 2,468",
+      "calculation": "2024: 2468+5458+213+2389+58+34 = $10,620M ($10.6 billion); Sept 30 2026 Q3 10-Q debt+leases = $66,219M (~$66 billion); Q3 2026 equity = $4,025M ($4.0 billion); 66.2/10.6 = 6.2x."
+    },
+    {
+      "line": "Wait till you see Page 7 of that filing. In Q3, CoreWeave earned $207 million in operating profit running AI data centers. Great! Except right below that line, it paid $846 million in interest — four times its operating profit.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+      "file": "research/sec_crwv_10q_q3_2026.txt",
+      "excerpt": "Operating income 207 52 14 44",
+      "calculation": "Page 7 Q3 2026 10-Q: Operating income $207 million vs Interest expense net $846 million (4.09x)."
+    },
+    {
+      "line": "CoreWeave really does owe $11 billion coming due in 2027, and it really did scramble for a $3.0 billion lifeline from Jane Street in early December.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+      "file": "research/market_dec2026_coreweave_oracle.txt",
+      "excerpt": "Dec 7–9, 2026: CoreWeave announced a $3.0 billion equity and warrant transaction with Jane Street to shore up liquidity runway ahead of its $11.0 billion 2027 debt maturity wall.",
+      "calculation": "$11.0B (~$11 billion) in 2027; $3.0 billion Jane Street."
+    },
+    {
+      "line": "CoreWeave's bonds sank to 75 cents on the dollar — pushing yields to 16.7 percent. Credit-card APR on corporate debt! And five-year credit default swaps blew out to price a 64 percent chance CoreWeave defaults within five years.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+      "file": "research/market_dec2026_coreweave_oracle.txt",
+      "excerpt": "CoreWeave unsecured senior notes (including 2031–2032 tranches) slid into distressed territory near 75 cents on the dollar, pushing yields-to-maturity to ~16.7% (16.7%–16.9%). CoreWeave 5-year CDS blew out past 1,200–1,500 bps, implying roughly a 64% cumulative 5-year probability of default",
+      "calculation": "75 cents; 16.7 percent (15 to 16 percent junk neocloud funding tier); 64 percent."
+    },
+    {
+      "line": "Open Nvidia's Q3 Form 10-Q from December 9th, 2026, and Page 5 looks like an angel wrote it. Quarterly net income: $65.3 billion. Liquid cash sitting in the vault: $53.5 billion.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+      "file": "research/market_dec2026_coreweave_oracle.txt",
+      "excerpt": "Revenue Q3 FY27: $115,844M; Operating Income: $77,520M; Net Income: $65,253M ($183,060M 9M FY27).",
+      "calculation": "Q3 10-Q Dec 9 2026 Page 5; Net Income $65,253M = $65.3 billion; Cash+Marketable Debt $53,512M = $53.5 billion."
+    },
+    {
+      "line": "Check the debt line on Page 5. Long-term debt sits at $32.4 billion, and total liabilities across the whole company hit $105.5 billion.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+      "file": "research/market_dec2026_coreweave_oracle.txt",
+      "excerpt": "Long-Term Debt (Balance Sheet): $32,371M (up from $7,469M on Jan 25, 2026). Total Liabilities: $105,522M.",
+      "calculation": "Page 5: $32,371M = $32.4 billion; $105,522M = $105.5 billion."
+    },
+    {
+      "line": "Look at Row Two — it's 89 percent of the whole pile. $105 billion in credit support guarantees for SB Energy Corp., an OpenAI affiliate building a giant campus in Pike County, Ohio.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+      "file": "research/market_dec2026_coreweave_oracle.txt",
+      "excerpt": "$105.0B SB Energy Corp. credit support guarantees (VIEs for OpenAI Group PBC affiliate, 4.25 GW IT load, 9 phases, 20-yr leases starting FY29, PORTS Technology Campus, Pike County, Ohio; plus Nvidia option for additional 3.8 GW).",
+      "calculation": "105.0 / 118.0 = 88.98% (~89 percent); $105 billion SB Energy Corp. Pike County Ohio."
+    },
+    {
+      "line": "We're talking 4.25 gigawatts of data centers — enough juice to power millions of American homes — locked into twenty-year leases, plus an Nvidia option for another 3.8 gigawatts next door.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+      "file": "research/market_dec2026_coreweave_oracle.txt",
+      "excerpt": "$105.0B SB Energy Corp. credit support guarantees (VIEs for OpenAI Group PBC affiliate, 4.25 GW IT load, 9 phases, 20-yr leases starting FY29, PORTS Technology Campus, Pike County, Ohio; plus Nvidia option for additional 3.8 GW).",
+      "calculation": "4.25 gigawatts; 20-yr leases; 3.8 gigawatts option."
+    },
+    {
+      "line": "Row Three adds $9.5 billion backing power and GPU financing vehicles. And Row One adds $3.5 billion guaranteeing land, power, and empty building shells for neocloud partners built just like CoreWeave.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+      "file": "research/market_dec2026_coreweave_oracle.txt",
+      "excerpt": "$9.5B Power and systems credit support guarantees (two SPV VIEs building power or buying GPU systems leased to a third party; 5–20 yr terms; steps up 2032–2037).",
+      "calculation": "$9.5 billion power/GPU; $3.5 billion neocloud shells (Note 10 Page 19)."
+    },
+    {
+      "line": "How much cash did those neoclouds park in escrow to protect Nvidia's $3.5 billion guarantee? $712 million.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+      "file": "research/market_dec2026_coreweave_oracle.txt",
+      "excerpt": "$3.5B Land, power, and shell guarantees for neoclouds (partners placed $712M in escrow).",
+      "calculation": "$3.5 billion guarantee; $712 million escrow (712 / 3500 = 20.3%)."
+    },
+    {
+      "line": "Now flip back to Note 8 on Page 17 — because whoever dreamed up this next part deserves a comedy trophy. Nvidia treats these $118 billion guarantees as credit derivatives, priced with internal Level 3 assumptions. So as of October 25th, 2026, how big was the liability Nvidia put on its balance sheet?",
+      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+      "file": "research/sec_nvda_10q_q3_fy27.txt",
+      "excerpt": "As of October 25, 2026, the credit derivative asset balance was $ 450 million. The credit derivative liability balance was not significant as of October 25, 2026",
+      "calculation": "Note 8 Page 17; $118 billion; Level 3; October 25 2026."
+    },
+    {
+      "line": "read Page 17 verbatim: the credit derivative asset balance was $450 million, and the liability balance was not significant.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+      "file": "research/sec_nvda_10q_q3_fy27.txt",
+      "excerpt": "As of October 25, 2026, the credit derivative asset balance was $ 450 million. The credit derivative liability balance was not significant as of October 25, 2026",
+      "calculation": "Note 8 Page 17 Oct 25 2026: $450 million asset, liability not significant."
+    },
+    {
+      "line": "Rip past Page 5, scroll to Page 19, and squint at Note 10.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+      "file": "research/market_dec2026_coreweave_oracle.txt",
+      "excerpt": "Note 10 (Page 19) Off-Balance-Sheet Guarantees: $118.0B total maximum gross exposure",
+      "calculation": "Page 5 to Page 19 Note 10."
+    },
+    {
+      "line": "Read the exact fine print on Page 18: neoclouds can unilaterally stop providing capacity to Nvidia and sell it to third-party customers at more advantageous rates.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+      "file": "research/market_dec2026_coreweave_oracle.txt",
+      "excerpt": "$32.0B Neocloud cloud service agreements ($6B FY28, $7B FY29, $6B FY30, $5B FY31, $8B FY32+); asymmetric clause lets neoclouds unilaterally sell capacity to third parties at higher rates.",
+      "calculation": "Note 10 Page 18 unilateral third-party clause."
+    },
+    {
+      "line": "Got it. So I'm basically underwriting Nvidia's balance sheet while charging you 16 percent.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+      "file": "research/market_dec2026_coreweave_oracle.txt",
+      "excerpt": "pushing yields-to-maturity to ~16.7% (16.7%–16.9%).",
+      "calculation": "Skit reflects distressed ~16.7% (~15-16 percent) neocloud debt cost."
+    },
+    {
+      "line": "Look, I need $5 billion at 15 percent to buy Blackwell racks and wire an empty shell.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+      "file": "research/market_dec2026_coreweave_oracle.txt",
+      "excerpt": "pushing yields-to-maturity to ~16.7% (16.7%–16.9%).",
+      "calculation": "Hypothetical $5 billion loan example at 15 percent (~16.7% neocloud market yield)."
+    },
+    {
+      "line": "Under Additional Commitments sits another $32 billion Nvidia promised to spend renting cloud servers from neoclouds",
+      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+      "file": "research/market_dec2026_coreweave_oracle.txt",
+      "excerpt": "$32.0B Neocloud cloud service agreements ($6B FY28, $7B FY29, $6B FY30, $5B FY31, $8B FY32+); asymmetric clause lets neoclouds unilaterally sell capacity to third parties at higher rates.",
+      "calculation": "Page 18: $32.0B = $32 billion."
+    },
+    {
+      "line": "Beyond the $118 billion in guarantees and $32 billion in neocloud backstops, Nvidia's standard commitments table hits $518 billion! Most of it — $390 billion — goes to factories and memory supply, plus $74 billion in twenty-year data center leases that haven't even started yet.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+      "file": "research/market_dec2026_coreweave_oracle.txt",
+      "excerpt": "$518.0B Standard Commitments Table: $390B supply/capacity, $74B uncommenced data center leases (up to 20-yr terms), $28B R&D cloud services, $20B equity investments (+$11B Oct 25–Dec 7), $6B capex.",
+      "calculation": "Page 18: $118B guarantees; $32B neocloud; $518B total commitments; $390B supply; $74B uncommenced leases."
+    },
+    {
+      "line": "In nine months, those unpaid invoices more than doubled, jumping from $38.5 billion to $81 billion.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+      "file": "research/market_dec2026_coreweave_oracle.txt",
+      "excerpt": "Accounts Receivable, net: $81,033M (up from $38,466M on Jan 25, 2026).",
+      "calculation": "Page 5: $38,466M = $38.5 billion to $81,033M = $81 billion."
+    },
+    {
+      "line": "Plus, that $105 billion Ohio guarantee doesn't even start phasing in until fiscal 2029, and it can end early if OpenAI earns an investment-grade credit rating.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+      "file": "research/market_dec2026_coreweave_oracle.txt",
+      "excerpt": "$105.0B SB Energy Corp. credit support guarantees (VIEs for OpenAI Group PBC affiliate, 4.25 GW IT load, 9 phases, 20-yr leases starting FY29, PORTS Technology Campus, Pike County, Ohio; plus Nvidia option for additional 3.8 GW).",
+      "calculation": "$105 billion starts FY29 (fiscal 2029)."
+    },
+    {
+      "line": "Read Nvidia's exact words on Page 48: 'Although we may have rights to reimbursement, collateral, or to take control of, sell or re-lease the underlying assets, these rights may be subordinated to the rights of other creditors, and recovery may be delayed or less than anticipated, including if rapid technological change reduce the value of the equipment.'",
+      "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+      "file": "research/sec_nvda_10q_q3_fy27.txt",
+      "excerpt": "these rights may be subordinated to the rights of other creditors, and recovery may be delayed or less than anticipated, including if changes in demand or pricing, limited market liquidity, or rapid technological change reduce the value of the equipment.",
+      "calculation": "Page 48 verbatim Item 1A Risk Factors."
+    },
+    {
+      "line": "First past the velvet rope are senior lenders owed $46.9 billion at a firm like CoreWeave.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+      "file": "research/sec_crwv_10q_q3_2026.txt",
+      "excerpt": "Debt, current 9,183",
+      "calculation": "CoreWeave Q3 2026 Form 10-Q debt: $9,183M current + $32,417M non-current recourse ($41.6B) + $1,389M + $3,884M non-recourse ($5.3B) = $46,873M = $46.9 billion."
+    },
+    {
+      "line": "Which brings us straight to tomorrow — Monday, December 14th, 2026 — when one earnings call tests the entire stack. After the closing bell, Oracle reports Q2 fiscal 2027 earnings.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm",
+      "file": "research/market_dec2026_coreweave_oracle.txt",
+      "excerpt": "Catalyst: Oracle reports Q2 FY27 results Monday, December 14, 2026 after market close",
+      "calculation": "Monday Dec 14 2026 Q2 FY27 (fiscal 2027)."
+    },
+    {
+      "line": "Its latest Form 10-Q shows a jaw-dropping $664 billion backlog of future cloud contracts — and analysts estimate roughly HALF of that pile comes from one single customer: OpenAI.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm",
+      "file": "research/market_dec2026_coreweave_oracle.txt",
+      "excerpt": "Remaining Performance Obligations (RPO): $664 billion (up from $455B YoY; ~$300B / roughly half linked to OpenAI contracts).",
+      "calculation": "Oracle Q1 FY27 Form 10-Q: $664 billion RPO, roughly half OpenAI."
+    },
+    {
+      "line": "To build those OpenAI data centers, Oracle racked up $155.9 billion in debt and leases, burned negative $5.4 billion in free cash flow in one quarter, and clings to a BBB-minus credit rating",
+      "source": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm",
+      "file": "research/market_dec2026_coreweave_oracle.txt",
+      "excerpt": "Borrowings + Operating Leases: $155.9B ($7,625M current + $117,712M non-current borrowings + $30,594M operating leases)",
+      "calculation": "$155.9 billion debt+leases; Q1 FY27 FCF -$5.4 billion; S&P BBB-."
+    }
+  ]
+}

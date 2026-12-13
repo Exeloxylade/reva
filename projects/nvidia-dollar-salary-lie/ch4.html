@@ -1,0 +1,1350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Weird Protocol EP2 — Ch4: Fed 4.25% + $680B Debt</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0b0e17; }
+  #fx { display: block; width: 1920px; height: 1080px; background: #0b0e17; }
+</style>
+</head>
+<body>
+<canvas id="fx" width="1920" height="1080"></canvas>
+<script src="shared/scee_draw.js"></script>
+<script src="shared/ep2_anim.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  const DUR = 141.640;
+  window.DUR = DUR;
+
+  // Exact Chapter 4 local anchors (global 487.380s -> 629.020s)
+  const A = {
+    CH4_START: 0.18,
+    DEC9_FED: 9.98,
+    AI_DEBT_680: 33.53,
+    LEASES_3T: 38.91,
+    CHEAP_MONEY: 51.86,
+    COLD_LAW: 83.90,
+    NVDA_CHART: 96.66,
+    NVDA_239: 104.38,
+    NVDA_138: 106.92,
+    NVDA_PRICE_RISK: 125.10,
+  };
+
+  // Curated Studio SFX Vault events (30 events / 141.64s = 12.7 events/min)
+  window.EV = [
+    { t: 0.06,  type: "whoosh_deep",     gain: 0.55, pan: 0.0 },
+    { t: 0.38,  type: "undertaker_bell", gain: 0.44, pan: 0.0 },
+    { t: 3.15,  type: "whoosh_sweep",    gain: 0.50, pan: 0.0 },
+    { t: 4.00,  type: "paper_swipe",     gain: 0.48, pan: -0.35 },
+    { t: 11.20, type: "marker_scribble", gain: 0.46, pan: -0.30 },
+    { t: 14.80, type: "tension_riser",   gain: 0.48, pan: 0.30 },
+    { t: 17.05, type: "anvil_drop",      gain: 0.58, pan: 0.32 },
+    { t: 18.65, type: "paper_swipe",     gain: 0.48, pan: -0.35 },
+    { t: 20.15, type: "paper_swipe",     gain: 0.48, pan: 0.25 },
+    { t: 22.90, type: "vine_boom",       gain: 0.54, pan: 0.40 },
+    { t: 32.22, type: "whoosh_deep",     gain: 0.55, pan: 0.0 },
+    { t: 33.55, type: "tension_riser",   gain: 0.50, pan: 0.25 },
+    { t: 38.95, type: "vine_boom",       gain: 0.58, pan: 0.28 },
+    { t: 48.80, type: "ui_click",        gain: 0.44, pan: -0.25 },
+    { t: 51.55, type: "whoosh_sweep",    gain: 0.52, pan: 0.0 },
+    { t: 52.50, type: "pop_clean",       gain: 0.45, pan: -0.35 },
+    { t: 68.90, type: "anvil_drop",      gain: 0.62, pan: 0.0 },
+    { t: 72.50, type: "oof",             gain: 0.46, pan: 0.35 },
+    { t: 75.45, type: "pop_clean",       gain: 0.45, pan: 0.0 },
+    { t: 77.80, type: "ui_click",        gain: 0.46, pan: 0.05 },
+    { t: 82.10, type: "whoosh_light",    gain: 0.48, pan: 0.0 },
+    { t: 84.70, type: "ui_click",        gain: 0.46, pan: -0.35 },
+    { t: 86.35, type: "pop_clean",       gain: 0.48, pan: 0.05 },
+    { t: 93.80, type: "swish",           gain: 0.46, pan: 0.20 },
+    { t: 96.32, type: "whoosh_deep",     gain: 0.55, pan: 0.0 },
+    { t: 104.40, type: "pop_clean",      gain: 0.48, pan: -0.10 },
+    { t: 108.60, type: "glass_crack",    gain: 0.58, pan: 0.10 },
+    { t: 118.80, type: "marker_scribble",gain: 0.48, pan: -0.05 },
+    { t: 127.35, type: "swish",          gain: 0.46, pan: 0.35 },
+    { t: 141.22, type: "whoosh_deep",    gain: 0.54, pan: 0.0 },
+  ];
+
+  const ASSETS = {
+    // Verified sprites in shared/sprites/
+    weirdo_banker_lever:    "shared/sprites/weirdo_banker_lever.png",
+    fed_temple:             "shared/sprites/fed_temple.png",
+    robot_ai:               "shared/sprites/robot_ai.png",
+    debt_bag:               "shared/sprites/debt_bag.png",
+    frog_panic:             "shared/sprites/frog_panic.png",
+    weirdo_pointer_talk:    "shared/sprites/weirdo_pointer_talk.png",
+    weirdo_pointer_blink:   "shared/sprites/weirdo_pointer_blink.png",
+    weirdo_deadpan_pointer: "shared/sprites/weirdo_deadpan_pointer.png",
+    weirdo_trader_wrecked:  "shared/sprites/weirdo_trader_wrecked.png",
+    // Verified primary-source document plates in assets/docs/
+    fomc_statement: "assets/docs/fomc_statement_plate.png",
+    fred_fedfunds:  "assets/docs/fred_fedfunds_plate.png",
+    fred_dgs10:     "assets/docs/fred_dgs10_plate.png",
+  };
+
+  const canvas = document.getElementById("fx");
+  const ctx = canvas.getContext("2d");
+  const W = 1920, H = 1080;
+
+  let d = null;
+  let ep = null;
+
+  function roundBox(x, y, w, h, r, fill, stroke, lw) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, r || 12);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke && lw > 0) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+    ctx.restore();
+  }
+
+  function drawPill(x, y, w, h, text, opts) {
+    const o = opts || {};
+    const bg = o.bg || "#0f172a";
+    const stroke = o.stroke || "#334155";
+    const col = o.col || "#ffffff";
+    const font = o.font || `900 ${o.size || 24}px ${ep.FONT_MONO}`;
+    const r = o.r != null ? o.r : 12;
+    ctx.save();
+    if (o.shadow) {
+      ctx.fillStyle = "rgba(15,23,42,0.22)";
+      ctx.beginPath();
+      ctx.roundRect(x + 6, y + 7, w, h, r);
+      ctx.fill();
+    }
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, r);
+    ctx.fillStyle = bg;
+    ctx.fill();
+    if (stroke) {
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = o.lw || 3;
+      ctx.stroke();
+    }
+    ctx.fillStyle = col;
+    ctx.font = font;
+    ctx.textAlign = o.align || "center";
+    ctx.textBaseline = "middle";
+    const tx = o.align === "left" ? x + (o.padL || 24) : x + w / 2;
+    ctx.fillText(text, tx, y + h / 2 + 1);
+    ctx.restore();
+    if (o.trackId) ep.trackText(o.trackId, text, x, y, w, h);
+  }
+
+  // =========================================================================
+  // SCENE 4A (3.40 -> 32.50s): Dec 9 Fed Rate Hike to 4.25% + FRED Plates
+  // =========================================================================
+  function renderScene4A(t) {
+    ep.drawEditorialCanvas(t, "ACT 4 · FEDERAL RESERVE · DEC 9", "4.25% RATE FLOOR");
+
+    const phase2 = t >= 18.60;
+    const shakeAt = phase2 ? 22.90 : 17.05;
+    const shakeAmp = phase2 ? 10 : 12;
+
+    ep.withCamera(t, 3.4, 32.5, { z0: 1.0, z1: 1.028, shakeAt, shakeDur: 0.38, shakeAmp }, () => {
+      if (!phase2) {
+        // ---- PHASE 4A-1 (3.40 -> 18.60s): FOMC Plate + Fed Thermometer & Lever ----
+        const isDec9 = t >= A.DEC9_FED;
+        const hlTxt = isDec9 ? "DEC 9: FED HIKES BACK TO 4.25%" : "THE REAL MACRO SQUEEZE";
+        ep.drawHeadline(hlTxt, 114, {
+          col: isDec9 ? "#b91c1c" : "#111827",
+          size: 56,
+          underline: "#dc2626",
+        });
+
+        // Left: Real verified FOMC statement plate scrolling cleanly
+        const docIn = d.easeOut(d.inv(t, 3.65, 4.35));
+        const scrollFrac = d.lerp(0.05, 0.58, d.easeInOut(d.inv(t, 5.2, 12.2)));
+        const hl1Prog = d.easeOut(d.inv(t, 11.15, 13.80));
+        const box1Prog = d.easeOut(d.inv(t, 14.60, 15.10));
+        const hl2Prog = d.easeOut(d.inv(t, 15.50, 16.90));
+
+        ep.drawDocumentPlate(
+          "fomc_statement",
+          88, 178, 935, 795,
+          "federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          scrollFrac,
+          [
+            { x: 0.048, y: 0.332, w: 0.145, h: 0.026, col: "#fef08a", prog: d.easeOut(d.inv(t, 9.8, 10.6)) },
+            { x: 0.048, y: 0.532, w: 0.625, h: 0.078, col: "#fef08a", prog: hl1Prog },
+            { x: 0.042, y: 0.525, w: 0.638, h: 0.090, col: "#dc2626", kind: "box", prog: box1Prog },
+            { x: 0.048, y: 0.718, w: 0.575, h: 0.054, col: "#fde047", prog: hl2Prog },
+          ],
+          { scale: docIn, rot: -0.008 }
+        );
+
+        // Source caption badge cleanly under FOMC plate (y = 988..1030)
+        drawPill(88, 988, 520, 42, "PRIMARY SOURCE: FOMC POLICY STATEMENT", {
+          bg: "#0f172a", stroke: "#334155", col: "#f8fafc", size: 17, r: 8, trackId: "s4a_src",
+        });
+
+        // Right Panel: Fed Rate Thermometer + Banker Lever + Stamp
+        const px = 1072, py = 178, pw = 760, ph = 795;
+        ctx.save();
+        ctx.fillStyle = "rgba(15,23,42,0.14)";
+        ctx.beginPath(); ctx.roundRect(px + 10, py + 12, pw, ph, 18); ctx.fill();
+        ctx.restore();
+        roundBox(px, py, pw, ph, 18, "#f8fafc", "#111827", 4.5);
+
+        // Panel Header Bar
+        ctx.save();
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath(); ctx.roundRect(px + 2, py + 2, pw - 4, 62, [15, 15, 0, 0]); ctx.fill();
+        ctx.fillStyle = "#facc15";
+        ctx.font = `900 22px ${ep.FONT_MONO}`;
+        ctx.textAlign = "left"; ctx.textBaseline = "middle";
+        ctx.fillText("FEDERAL FUNDS TARGET RATE", px + 26, py + 34);
+        ctx.restore();
+        ep.trackText("s4a_panel_hdr", "FEDERAL FUNDS TARGET RATE", px + 26, py + 14, 420, 40);
+
+        // Small Fed Temple icon top-right of card (clean margin away from readout)
+        ep.drawActor("fed_temple", px + pw - 72, py + 156, 102, t, {
+          bobAmp: 2.5, rotAmp: 0.015, enterAt: 4.1, seed: 3,
+        });
+
+        // Rate progression: 3.75% -> 4.00% -> 4.25%
+        const hikeU = d.easeInOut(d.inv(t, 14.55, 17.05));
+        const curRate = d.lerp(3.75, 4.25, hikeU);
+        const rateFrac = curRate / 5.0; // 0%..5% scale
+
+        // Thermometer column (left inside panel: cx = px + 114)
+        const tx = px + 114;
+        const tubeTop = py + 112;
+        const tubeBot = py + 650;
+        const tubeH = tubeBot - tubeTop;
+        const tubeW = 52;
+
+        // Tick marks & numeric scale (0% to 5%)
+        ctx.save();
+        ctx.font = `800 20px ${ep.FONT_MONO}`;
+        ctx.textAlign = "right"; ctx.textBaseline = "middle";
+        for (let pct = 0; pct <= 5; pct++) {
+          const ty = tubeBot - (pct / 5) * tubeH;
+          ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(tx - tubeW / 2 - 14, ty); ctx.lineTo(tx - tubeW / 2 - 2, ty); ctx.stroke();
+          ctx.fillStyle = pct >= 4 ? "#b91c1c" : "#475569";
+          ctx.fillText(pct.toFixed(1) + "%", tx - tubeW / 2 - 20, ty);
+        }
+        // Dashed 4.25% Danger Floor line across thermometer
+        const y425 = tubeBot - (4.25 / 5.0) * tubeH;
+        ctx.strokeStyle = "#dc2626"; ctx.lineWidth = 3;
+        ctx.setLineDash([8, 6]);
+        ctx.beginPath(); ctx.moveTo(tx - 16, y425); ctx.lineTo(tx + 148, y425); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#dc2626";
+        ctx.font = `900 17px ${ep.FONT_MONO}`;
+        ctx.textAlign = "left";
+        ctx.fillText("4.25% FLOOR", tx + 34, y425 - 16);
+        ctx.restore();
+
+        // Thermometer glass tube + bulb
+        roundBox(tx - tubeW / 2, tubeTop, tubeW, tubeH + 20, 26, "#e2e8f0", "#111827", 4.5);
+        const fillH = Math.max(24, tubeH * rateFrac);
+        const fillCol = hikeU > 0.45 ? "#dc2626" : "#f59e0b";
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(tx - tubeW / 2 + 6, tubeBot - fillH, tubeW - 12, fillH + 24, 20);
+        ctx.fillStyle = fillCol;
+        ctx.fill();
+        // Specular white highlight stripe on glass
+        ctx.fillStyle = "rgba(255,255,255,0.42)";
+        ctx.fillRect(tx - tubeW / 2 + 12, tubeTop + 14, 8, tubeH - 22);
+        ctx.restore();
+        // Bottom bulb
+        ctx.save();
+        ctx.beginPath(); ctx.arc(tx, tubeBot + 42, 46, 0, Math.PI * 2);
+        ctx.fillStyle = fillCol; ctx.fill();
+        ctx.strokeStyle = "#111827"; ctx.lineWidth = 5; ctx.stroke();
+        ctx.fillStyle = "rgba(255,255,255,0.35)";
+        ctx.beginPath(); ctx.arc(tx - 14, tubeBot + 28, 12, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        // Big Live Digital Rate Readout Box (clean gap from thermometer & fed_temple)
+        const rx = px + 292, ry = py + 96, rw = 318, rh = 148;
+        roundBox(rx, ry, rw, rh, 14, "#0f172a", hikeU > 0.65 ? "#dc2626" : "#334155", 4.5);
+        ctx.save();
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = `800 18px ${ep.FONT_MONO}`;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("DEC 9 TARGET RATE", rx + rw / 2, ry + 32);
+        ctx.fillStyle = hikeU > 0.65 ? "#ef4444" : "#facc15";
+        ctx.font = `900 74px ${ep.FONT_MONO}`;
+        ctx.fillText(curRate.toFixed(2) + "%", rx + rw / 2, ry + 96);
+        ctx.restore();
+        ep.trackText("s4a_rate_val", curRate.toFixed(2) + "%", rx, ry, rw, rh);
+
+        // Animated mechanical upward crank arrow cleanly left of banker & clear of stamp
+        const leverPull = hikeU;
+        const bcx = px + 518, bcy = py + 622;
+        if (t >= 13.8) {
+          d.drawCurvedArrow(px + 266, py + 628, px + 266, py + 448, {
+            progress: d.easeOut(d.inv(t, 13.8, 16.5)),
+            bend: -20, col: "#dc2626", lw: 7, head: 22, seed: 41,
+          });
+        }
+        // Banker Lever character leaning into the upward pull!
+        ep.drawActor("weirdo_banker_lever", bcx, bcy - leverPull * 16, 290, t, {
+          talking: t >= 10.0 && t <= 18.2,
+          rot: d.lerp(0.05, -0.07, leverPull),
+          bobAmp: 4,
+          enterAt: 4.3,
+          seed: 7,
+          mood: hikeU > 0.85 ? "shock" : null,
+        });
+
+        // Crimson "+25 BPS HIKE" rubber stamp slamming at t = 17.05s! (Sparks behind stamp so text stays crisp)
+        const stampU = d.inv(t, 17.05, 17.42);
+        if (stampU > 0.01) {
+          ep.drawParticleBurst(px + 485, py + 345, t, 17.05, "#facc15", 16);
+          d.drawRubberStamp(px + 485, py + 345, "+25 BPS HIKE", {
+            progress: stampU, col: "#dc2626", rot: -0.09, fontSize: 42, seed: 77,
+          });
+          ep.trackText("s4a_stamp", "+25 BPS HIKE", px + 295, py + 300, 380, 90);
+        }
+      } else {
+        // ---- PHASE 4A-2 (18.60 -> 32.50s): Real FRED FEDFUNDS + DGS10 Plates ----
+        ep.drawHeadline("BORROWING COSTS SLAM UPWARD", 114, {
+          col: "#b91c1c", size: 56, underline: "#dc2626",
+        });
+
+        // Left plate: FRED FEDFUNDS sliding cleanly from left
+        const p1In = d.easeOut(d.inv(t, 18.60, 19.35));
+        const p1X = d.lerp(-820, 88, p1In);
+        const scroll1 = d.lerp(0.06, 0.34, d.easeInOut(d.inv(t, 19.5, 27.5)));
+        ep.drawDocumentPlate(
+          "fred_fedfunds",
+          p1X, 182, 765, 675,
+          "fred.stlouisfed.org/series/FEDFUNDS",
+          scroll1,
+          [
+            { x: 0.03, y: 0.145, w: 0.42, h: 0.036, col: "#fef08a", prog: d.easeOut(d.inv(t, 19.6, 20.8)) },
+            { x: 0.018, y: 0.188, w: 0.23, h: 0.078, col: "#dc2626", kind: "box", prog: d.easeOut(d.inv(t, 20.5, 21.2)) },
+            { x: 0.84, y: 0.43, w: 0.135, h: 0.14, col: "#dc2626", kind: "box", prog: d.easeOut(d.inv(t, 22.0, 22.8)) },
+          ],
+          { rot: -0.006 }
+        );
+
+        // Right plate: FRED DGS10 sliding cleanly from right
+        const p2In = d.easeOut(d.inv(t, 20.10, 20.85));
+        const p2X = d.lerp(1980, 895, p2In);
+        const scroll2 = d.lerp(0.08, 0.38, d.easeInOut(d.inv(t, 21.0, 29.0)));
+        ep.drawDocumentPlate(
+          "fred_dgs10",
+          p2X, 182, 765, 675,
+          "fred.stlouisfed.org/series/DGS10",
+          scroll2,
+          [
+            { x: 0.03, y: 0.165, w: 0.88, h: 0.056, col: "#fef08a", prog: d.easeOut(d.inv(t, 21.1, 22.2)) },
+            { x: 0.018, y: 0.236, w: 0.23, h: 0.084, col: "#dc2626", kind: "box", prog: d.easeOut(d.inv(t, 22.2, 22.9)) },
+            { x: 0.83, y: 0.365, w: 0.145, h: 0.125, col: "#dc2626", kind: "box", prog: d.easeOut(d.inv(t, 23.4, 24.2)) },
+          ],
+          { rot: 0.006 }
+        );
+
+        // Far-right vertical Crimson Surge Arrow ("COST OF CAPITAL UP!")
+        const arrowProg = d.easeOut(d.inv(t, 21.6, 23.2));
+        const ax = 1762;
+        const ayBot = 845;
+        const ayTop = 265;
+        const curTop = d.lerp(ayBot, ayTop, arrowProg);
+        ctx.save();
+        // Rail background
+        roundBox(ax - 36, 200, 72, 660, 36, "#fee2e2", "#dc2626", 3.5);
+        // Crimson rising shaft
+        if (arrowProg > 0.04) {
+          ctx.fillStyle = "#dc2626";
+          ctx.beginPath();
+          ctx.roundRect(ax - 18, curTop + 26, 36, Math.max(10, ayBot - curTop - 26), 14);
+          ctx.fill();
+          // Bold arrowhead
+          ctx.beginPath();
+          ctx.moveTo(ax, curTop - 22);
+          ctx.lineTo(ax - 44, curTop + 38);
+          ctx.lineTo(ax + 44, curTop + 38);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = "#7f1d1d"; ctx.lineWidth = 4; ctx.stroke();
+        }
+        ctx.restore();
+
+        // Fed Temple stamping atop the rising surge arrow at t = 22.9s!
+        if (t >= 22.6) {
+          ep.drawActor("fed_temple", ax, 218, 128, t, {
+            enterAt: 22.65, bobAmp: 4, rotAmp: 0.03, seed: 12,
+          });
+          ep.drawParticleBurst(ax, 250, t, 22.90, "#dc2626", 16);
+        }
+
+        // Bottom Editorial Data Ribbon (3 clean non-overlapping metric pills)
+        const bY = 895;
+        drawPill(88, bY, 470, 102, "3.88% NOV EFF. → 4.25% DEC 9", {
+          bg: "#0f172a", stroke: "#dc2626", col: "#fecaca", size: 22, shadow: true, trackId: "s4a_p1",
+        });
+        drawPill(586, bY, 478, 102, "10-YR YIELD: 5.01% (DEC 7)", {
+          bg: "#0f172a", stroke: "#f59e0b", col: "#fde68a", size: 24, shadow: true, trackId: "s4a_p2",
+        });
+        const p3U = d.easeBack(d.inv(t, 24.4, 25.1));
+        if (p3U > 0.04) {
+          ctx.save();
+          ctx.translate(1468, bY + 51);
+          ctx.scale(p3U, p3U);
+          ctx.translate(-1468, -(bY + 51));
+          drawPill(1092, bY, 745, 102, "→ WRECKING BALL FOR AI LEVERAGE", {
+            bg: "#b91c1c", stroke: "#7f1d1d", col: "#ffffff", size: 26, shadow: true, trackId: "s4a_p3",
+          });
+          ctx.restore();
+        }
+      }
+    });
+  }
+
+  // =========================================================================
+  // SCENE 4B (32.50 -> 51.80s): $680B AI Debt + $3.0T Leases Mountain (Obsidian)
+  // =========================================================================
+  function renderScene4B(t) {
+    ep.drawObsidianStage(t, "#ef4444");
+
+    ep.withCamera(t, 32.5, 51.8, { z0: 1.0, z1: 1.03, shakeAt: 38.95, shakeDur: 0.42, shakeAmp: 12 }, () => {
+      // Top obsidian telemetry bar
+      ctx.save();
+      ctx.fillStyle = "#dc2626"; ctx.fillRect(88, 36, 12, 26);
+      ctx.fillStyle = "#f8fafc"; ctx.font = `800 20px ${ep.FONT_MONO}`;
+      ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText("ACT 4 · GLOBAL AI BUILDOUT LEVERAGE", 112, 49);
+      ctx.fillStyle = "#94a3b8"; ctx.font = `700 18px ${ep.FONT_MONO}`;
+      ctx.textAlign = "right";
+      ctx.fillText("ANALYST ESTIMATES · 2026", W - 88, 49);
+      ctx.restore();
+
+      ep.drawHeadline("THE HIDDEN AI DEBT MOUNTAIN", 116, {
+        col: "#f8fafc", size: 58, underline: "#ef4444",
+      });
+
+      // ---- LEFT HALF: Giant 3D Isometric 10x10 Leverage Cube Grid ----
+      // Row-by-row illumination: 0->68 during $680B beat, 68->100 during $3.0T beat
+      let litCount = 0;
+      if (t < A.LEASES_3T) {
+        litCount = Math.round(68 * d.easeOut(d.inv(t, 32.8, 37.6)));
+      } else {
+        litCount = 68 + Math.round(32 * d.easeOut(d.inv(t, A.LEASES_3T, 42.6)));
+      }
+
+      // Subtle glowing base stage under isometric grid
+      roundBox(88, 182, 830, 495, 20, "rgba(15, 23, 42, 0.86)", "#334155", 3);
+      ctx.save();
+      ctx.translate(503, 405);
+      ctx.scale(1.62, 1.62);
+      ep.drawIsoCubeGrid(0, -96, 10, 10, litCount, "#ef4444", "#334155");
+      ctx.restore();
+
+      // Matrix readout pill inside bottom of grid card
+      drawPill(126, 614, 754, 44, `10×10 LEVERAGE GRID · ${litCount}/100 UNITS ACTIVE`, {
+        bg: "#1e293b", stroke: litCount >= 95 ? "#ef4444" : "#475569",
+        col: litCount >= 95 ? "#fca5a5" : "#e2e8f0", size: 20, r: 10, trackId: "s4b_grid_lbl",
+      });
+
+      // Bottom-left cast: robot_ai + debt_bag wobbling under the weight!
+      const shockU = d.easeInOut(d.inv(t, 47.4, 50.8));
+      const wobble = Math.sin(t * (6.5 + shockU * 10)) * (0.04 + shockU * 0.05);
+      // Heavy red compression beam cleanly above robot & debt bag
+      const beamY = d.lerp(696, 710, shockU);
+      drawPill(88, beamY, 830, 44,
+        shockU > 0.15
+          ? `INTEREST SHOCK: 0.00%  ──▶  ${(shockU * 4.25).toFixed(2)}% FED FLOOR`
+          : "CARRIED ON CHEAP CAPITAL · HIGH SENSITIVITY TO RATES",
+        {
+          bg: shockU > 0.15 ? "#7f1d1d" : "#1e293b",
+          stroke: shockU > 0.15 ? "#ef4444" : "#475569",
+          col: shockU > 0.15 ? "#fef08a" : "#cbd5e1",
+          size: 20, r: 10, trackId: "s4b_shock_bar",
+        }
+      );
+
+      ep.drawActor("robot_ai", 315, 904 + shockU * 10, 214, t, {
+        rot: wobble, bobAmp: 5 + shockU * 5, enterAt: 33.2, seed: 4,
+        mood: shockU > 0.35 ? "sweat" : null,
+      });
+      ep.drawActor("debt_bag", 685, 906 + shockU * 8, 198, t, {
+        rot: -wobble * 0.9, bobAmp: 4 + shockU * 4, enterAt: 34.0, seed: 9,
+        mood: shockU > 0.55 ? "shock" : null,
+      });
+
+      // ---- RIGHT HALF: Stacked Liquid-Fill Hero Figures ($680B atop $3.0T) ----
+      const fill680 = d.easeOut(d.inv(t, A.AI_DEBT_680 - 0.25, A.AI_DEBT_680 + 2.65));
+      const fill3T  = d.easeOut(d.inv(t, A.LEASES_3T - 0.15, A.LEASES_3T + 2.75));
+
+      // Top Card: $680B (EST. AI DEBT)
+      const rx = 965, rw = 865;
+      roundBox(rx, 182, rw, 358, 22, "#111827", "#ef4444", 4);
+      drawPill(rx + 28, 204, 340, 38, "LAYER 1 · DIRECT BORROWING", {
+        bg: "#450a0a", stroke: "#ef4444", col: "#fecaca", size: 17, r: 8, trackId: "s4b_l1_tag",
+      });
+      ep.drawLiquidNumber(rx + rw / 2, 348, "$680B", 162, fill680, "#fecaca", "#ef4444", t);
+      ctx.save();
+      ctx.fillStyle = "#fca5a5";
+      ctx.font = `900 28px ${ep.FONT_MONO}`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("EST. AI DEBT", rx + rw / 2, 488);
+      ctx.restore();
+      ep.trackText("s4b_680_sub", "EST. AI DEBT", rx + 260, 466, 345, 44);
+
+      // Middle connector badge ("STACKED ATOP")
+      const stackU = d.easeOut(d.inv(t, 36.9, 38.4));
+      if (stackU > 0.02) {
+        ctx.save(); ctx.globalAlpha = stackU;
+        drawPill(rx + 245, 558, 375, 44, "▼  STACKED ON TOP OF  ▼", {
+          bg: "#1e293b", stroke: "#facc15", col: "#facc15", size: 20, r: 22, trackId: "s4b_stack",
+        });
+        ctx.restore();
+      }
+
+      // Bottom Card: $3.0T (DATA-CENTER & CLOUD LEASES)
+      const card2In = d.easeOut(d.inv(t, 37.8, 39.2));
+      if (card2In > 0.02) {
+        ctx.save();
+        ctx.globalAlpha = card2In;
+        const slideY = (1 - card2In) * 40;
+        roundBox(rx, 622 + slideY, rw, 385, 22, "#111827", "#f59e0b", 4);
+        drawPill(rx + 28, 644 + slideY, 395, 38, "LAYER 2 · OFF-BALANCE OBLIGATIONS", {
+          bg: "#451a03", stroke: "#f59e0b", col: "#fde68a", size: 17, r: 8, trackId: "s4b_l2_tag",
+        });
+        ep.drawLiquidNumber(rx + rw / 2, 796 + slideY, "$3.0T", 166, fill3T, "#fef08a", "#f59e0b", t);
+        ctx.fillStyle = "#fde68a";
+        ctx.font = `900 27px ${ep.FONT_MONO}`;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("DATA-CENTER & CLOUD LEASES", rx + rw / 2, 944 + slideY);
+        ctx.restore();
+        ep.trackText("s4b_3t_sub", "DATA-CENTER & CLOUD LEASES", rx + 140, 922 + slideY, 585, 44);
+        ep.drawParticleBurst(rx + rw / 2, 796, t, 38.95, "#facc15", 20);
+      }
+    });
+  }
+
+  // =========================================================================
+  // SCENE 4C (51.80 -> 96.60s): Cheap Money Oxygen Tank + 5-Piece Dominoes
+  // =========================================================================
+  function renderScene4C(t) {
+    const isDomino = t >= 82.10;
+
+    if (!isDomino) {
+      // ---- PHASE 4C-1 (51.80 -> 82.10s): Oxygen Tank Draining 100% -> 12% ----
+      ep.drawEditorialCanvas(t, "ACT 4 · LIQUIDITY SQUEEZE", "CHEAP MONEY = OXYGEN");
+
+      ep.withCamera(t, 51.8, 82.1, { z0: 1.0, z1: 1.03, shakeAt: 68.90, shakeDur: 0.42, shakeAmp: 13 }, () => {
+        const clamped = t >= 68.90;
+        ep.drawHeadline(
+          clamped ? "4.25% FED CLAMPS THE AIR HOSE" : "CHEAP MONEY KEPT AI ALIVE",
+          114,
+          { col: clamped ? "#b91c1c" : "#0f172a", size: 56, underline: clamped ? "#dc2626" : "#0284c7" }
+        );
+
+        // Oxygen level: 100% until 69.0s, then drains smoothly down to 12% by 81.2s
+        const drainU = d.easeInOut(d.inv(t, 69.0, 81.2));
+        const o2Pct = Math.round(d.lerp(100, 12, drainU));
+        const o2Col = o2Pct > 55 ? "#0ea5e9" : (o2Pct > 28 ? "#f59e0b" : "#dc2626");
+
+        // ---- LEFT: Pressurized Oxygen Tank ("CHEAP MONEY") ----
+        const tkX = 148, tkY = 290, tkW = 280, tkH = 620;
+        const tkCx = tkX + tkW / 2;
+
+        // Tank brass valve crown & top gauge
+        roundBox(tkCx - 36, tkY - 68, 72, 74, 10, "#475569", "#111827", 4.5);
+        roundBox(tkCx - 66, tkY - 82, 132, 22, 10, "#dc2626", "#111827", 4);
+        // Pressure dial to left of valve
+        const dialX = tkCx - 98, dialY = tkY - 36;
+        ctx.save();
+        ctx.fillStyle = "#ffffff"; ctx.strokeStyle = "#111827"; ctx.lineWidth = 4.5;
+        ctx.beginPath(); ctx.arc(dialX, dialY, 36, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        // Green/Red zones on dial
+        ctx.strokeStyle = "#22c55e"; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.arc(dialX, dialY, 24, -Math.PI * 0.25, Math.PI * 0.1); ctx.stroke();
+        ctx.strokeStyle = "#dc2626"; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.arc(dialX, dialY, 24, -Math.PI * 0.95, -Math.PI * 0.65); ctx.stroke();
+        // Needle rotates from right (+0.2 rad = FULL) to left (-2.4 rad = EMPTY)
+        const nAng = d.lerp(-0.15, -2.55, drainU);
+        ctx.strokeStyle = "#111827"; ctx.lineWidth = 4; ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(dialX, dialY);
+        ctx.lineTo(dialX + Math.cos(nAng) * 23, dialY + Math.sin(nAng) * 23);
+        ctx.stroke();
+        ctx.restore();
+
+        // Tank Drop Shadow & Outer Cylinder
+        ctx.save();
+        ctx.fillStyle = "rgba(15,23,42,0.18)";
+        ctx.beginPath(); ctx.roundRect(tkX + 12, tkY + 14, tkW, tkH, 58); ctx.fill();
+        ctx.restore();
+        roundBox(tkX, tkY, tkW, tkH, 58, "#e2e8f0", "#111827", 5.5);
+
+        // Clipped Inner Liquid Level + Rising Bubbles
+        const innerPad = 16;
+        const ix = tkX + innerPad, iy = tkY + innerPad, iw = tkW - innerPad * 2, ih = tkH - innerPad * 2;
+        const fillH = ih * (o2Pct / 100);
+        const surfY = iy + ih - fillH;
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(ix, iy, iw, ih, 44);
+        ctx.clip();
+        ctx.fillStyle = "#f8fafc";
+        ctx.fillRect(ix, iy, iw, ih);
+
+        // Liquid fill with live wave top
+        ctx.beginPath();
+        ctx.moveTo(ix, iy + ih);
+        ctx.lineTo(ix, surfY);
+        for (let wx = 0; wx <= iw; wx += 20) {
+          ctx.lineTo(ix + wx, surfY + Math.sin(wx * 0.045 + t * 5.5) * 6);
+        }
+        ctx.lineTo(ix + iw, iy + ih);
+        ctx.closePath();
+        ctx.fillStyle = o2Col;
+        ctx.fill();
+
+        // Rising O2 bubbles inside liquid
+        ctx.fillStyle = "rgba(255,255,255,0.48)";
+        for (let b = 0; b < 9; b++) {
+          const bx = ix + 28 + d.rand(b * 13 + 2) * (iw - 56);
+          const by = iy + ih - (((t * (55 + (b % 3) * 22) + b * 68) % Math.max(40, fillH)));
+          if (by > surfY + 12) {
+            ctx.beginPath(); ctx.arc(bx, by, 5 + (b % 4) * 2, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        // Vertical glass gloss highlight
+        ctx.fillStyle = "rgba(255,255,255,0.28)";
+        ctx.fillRect(ix + 16, iy + 22, 22, ih - 44);
+        ctx.restore();
+
+        // Tank Front Label Badge + Live Percentage
+        roundBox(tkX + 22, tkY + 200, tkW - 44, 178, 16, "rgba(15,23,42,0.92)", o2Col, 4);
+        ctx.save();
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = `800 20px ${ep.FONT_MONO}`;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("O₂ · CHEAP MONEY", tkCx, tkY + 236);
+        ctx.fillStyle = o2Pct <= 30 ? "#ef4444" : "#ffffff";
+        ctx.font = `900 72px ${ep.FONT_BOLD}`;
+        ctx.fillText(o2Pct + "%", tkCx, tkY + 312);
+        ctx.restore();
+        ep.trackText("s4c_o2", `O2 CHEAP MONEY ${o2Pct}%`, tkX + 22, tkY + 200, tkW - 44, 178);
+
+        // ---- CENTER: Rubber Air Hose + Dropping Cast-Iron "4.25% FED" Weight ----
+        const weightDropU = d.easeInOut(d.inv(t, 67.6, 68.90));
+        const pinch = d.easeOut(d.inv(t, 68.70, 69.05));
+        const hoseYMid = 640 + pinch * 26;
+
+        // Draw flexible air hose from Tank (428, 560) -> Center Clamp (770, hoseYMid) -> Ecosystem (1130, 585)
+        ctx.save();
+        ctx.lineCap = "round"; ctx.lineJoin = "round";
+        // Outer dark rubber wall
+        ctx.strokeStyle = "#111827"; ctx.lineWidth = 34;
+        ctx.beginPath();
+        ctx.moveTo(428, 565);
+        ctx.bezierCurveTo(560, 565, 635, hoseYMid, 770, hoseYMid);
+        ctx.bezierCurveTo(905, hoseYMid, 985, 585, 1132, 585);
+        ctx.stroke();
+        // Inner hose tube
+        ctx.strokeStyle = clamped ? "#334155" : "#bae6fd";
+        ctx.lineWidth = clamped ? 14 : 20;
+        ctx.beginPath();
+        ctx.moveTo(428, 565);
+        ctx.bezierCurveTo(560, 565, 635, hoseYMid, 770, hoseYMid);
+        ctx.bezierCurveTo(905, hoseYMid, 985, 585, 1132, 585);
+        ctx.stroke();
+
+        // Flowing O2 pulse beads along hose (fast before clamp, choked trickle after!)
+        const nBeads = clamped ? 3 : 8;
+        const flowSpd = clamped ? 0.14 : 0.65;
+        ctx.fillStyle = clamped ? "#ef4444" : "#0284c7";
+        for (let i = 0; i < nBeads; i++) {
+          const u = ((t * flowSpd + i / nBeads) % 1);
+          // Clamp stops beads right at the weight after 69.0s
+          if (clamped && u > 0.44) continue;
+          const px = d.lerp(435, 1120, u);
+          const py = u < 0.5
+            ? d.lerp(565, hoseYMid, u * 2)
+            : d.lerp(hoseYMid, 585, (u - 0.5) * 2);
+          ctx.beginPath(); ctx.arc(px, py, clamped ? 5 : 8, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+
+        // Before 67.6s: Floating cheerful "0% ERA" context card in center-top
+        if (t < 67.8) {
+          const cardIn = d.easeBack(d.inv(t, 56.3, 56.9));
+          const cardOut = 1 - d.inv(t, 67.1, 67.8);
+          const sc = cardIn * cardOut;
+          if (sc > 0.04) {
+            ctx.save();
+            ctx.translate(770, 340); ctx.scale(sc, sc); ctx.translate(-770, -340);
+            roundBox(515, 215, 510, 250, 18, "#f0f9ff", "#0284c7", 4);
+            ctx.fillStyle = "#0369a1"; ctx.font = `900 22px ${ep.FONT_MONO}`;
+            ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.fillText("CHEAP CAPITAL ERA", 770, 254);
+            ctx.fillStyle = "#0f172a"; ctx.font = `900 30px ${ep.FONT_BOLD}`;
+            ctx.fillText("WAIT 5–10 YEARS", 770, 314);
+            ctx.fillStyle = "#475569"; ctx.font = `700 22px ${ep.FONT_SANS}`;
+            ctx.fillText("for GPU racks to turn real net profit", 770, 358);
+            d.drawGpuChip(640, 418, Math.sin(t * 2) * 0.08, 0.72);
+            d.drawCashBill(770, 418 + Math.sin(t * 4) * 5, -0.06, 0.78, "$", "#86efac");
+            d.drawGpuChip(900, 418, -Math.sin(t * 2) * 0.08, 0.72);
+            ctx.restore();
+            ep.trackText("s4c_era", "CHEAP CAPITAL ERA WAIT 5-10 YEARS", 515, 215, 510, 250);
+          }
+        }
+
+        // Heavy Cast-Iron "4.25% FED" Weight dropping onto the hose!
+        if (t >= 67.5) {
+          const wy = d.lerp(240, 562, weightDropU);
+          const wx = 770;
+          ctx.save();
+          // Vertical drop motion streaks during fall
+          if (weightDropU > 0.05 && weightDropU < 0.98) {
+            ctx.strokeStyle = "rgba(220,38,38,0.45)"; ctx.lineWidth = 4;
+            [-70, 0, 70].forEach((ox) => {
+              ctx.beginPath(); ctx.moveTo(wx + ox, wy - 135); ctx.lineTo(wx + ox, wy - 65); ctx.stroke();
+            });
+          }
+          // Iron ring handle on top
+          ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 12;
+          ctx.beginPath(); ctx.arc(wx, wy - 62, 26, Math.PI, 0); ctx.stroke();
+          // Trapezoid cast-iron block
+          ctx.beginPath();
+          ctx.moveTo(wx - 95, wy - 56);
+          ctx.lineTo(wx + 95, wy - 56);
+          ctx.lineTo(wx + 128, wy + 86);
+          ctx.lineTo(wx - 128, wy + 86);
+          ctx.closePath();
+          ctx.fillStyle = "#1e293b"; ctx.fill();
+          ctx.strokeStyle = "#020617"; ctx.lineWidth = 6; ctx.stroke();
+          // Inner crimson danger plate
+          ctx.fillStyle = "#b91c1c";
+          ctx.fillRect(wx - 88, wy - 28, 176, 86);
+          ctx.strokeStyle = "#fca5a5"; ctx.lineWidth = 2.5;
+          ctx.strokeRect(wx - 88, wy - 28, 176, 86);
+          // Weight stencil text
+          ctx.fillStyle = "#ffffff";
+          ctx.font = `900 40px ${ep.FONT_BOLD}`;
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText("4.25%", wx, wy + 2);
+          ctx.fillStyle = "#fef08a";
+          ctx.font = `900 22px ${ep.FONT_MONO}`;
+          ctx.fillText("FED RATE", wx, wy + 38);
+          ctx.restore();
+          ep.trackText("s4c_weight", "4.25% FED RATE", wx - 128, wy - 56, 256, 142);
+
+          // Impact spark burst right on hose clamp
+          ep.drawParticleBurst(wx, 650, t, 68.90, "#dc2626", 20);
+        }
+
+        // Two crisp crimson pressure tags above the iron weight (after 75.3s & 77.7s)
+        if (t >= 75.35) {
+          const u1 = d.easeBack(d.inv(t, 75.35, 75.85));
+          ctx.save(); ctx.translate(770, 260); ctx.scale(u1, u1); ctx.translate(-770, -260);
+          drawPill(535, 224, 470, 72, "REFI COSTS SPIKE", {
+            bg: "#b91c1c", stroke: "#7f1d1d", col: "#ffffff", size: 28, shadow: true, trackId: "s4c_refi",
+          });
+          ctx.restore();
+        }
+        if (t >= 77.70) {
+          const u2 = d.easeBack(d.inv(t, 77.70, 78.20));
+          ctx.save(); ctx.translate(770, 362); ctx.scale(u2, u2); ctx.translate(-770, -362);
+          drawPill(495, 326, 550, 72, "LENDERS: CASH FLOW TODAY", {
+            bg: "#0f172a", stroke: "#dc2626", col: "#fef08a", size: 26, shadow: true, trackId: "s4c_lenders",
+          });
+          ctx.restore();
+        }
+
+        // ---- RIGHT: AI Hype Ecosystem Card with frog_panic & robot_ai Gasping! ----
+        const ex = 1132, ey = 212, ew = 700, eh = 720;
+        ctx.save();
+        ctx.fillStyle = "rgba(15,23,42,0.14)";
+        ctx.beginPath(); ctx.roundRect(ex + 10, ey + 12, ew, eh, 20); ctx.fill();
+        ctx.restore();
+        roundBox(ex, ey, ew, eh, 20, clamped ? "#fff1f2" : "#f8fafc", clamped ? "#dc2626" : "#111827", 5);
+
+        // Card Header
+        drawPill(ex + 22, ey + 20, ew - 44, 52, "AI HYPE ECOSYSTEM", {
+          bg: "#0f172a", stroke: clamped ? "#dc2626" : "#334155", col: "#ffffff", size: 24, r: 10, trackId: "s4c_eco_hdr",
+        });
+
+        // Characters inside ecosystem
+        const gaspFreq = clamped ? 12 : 4;
+        const gaspBob = clamped ? 9 : 4;
+        ep.drawActor("robot_ai", ex + 195, ey + 420, 278, t, {
+          bobAmp: gaspBob,
+          rot: clamped ? Math.sin(t * gaspFreq) * 0.06 : Math.sin(t * 2.5) * 0.02,
+          enterAt: 52.3, seed: 5,
+          mood: clamped ? "sweat" : null,
+        });
+        ep.drawActor("frog_panic", ex + 505, ey + 432, 262, t, {
+          bobAmp: gaspBob + 2,
+          rot: clamped ? -Math.sin(t * (gaspFreq + 1)) * 0.065 : Math.sin(t * 3) * 0.02,
+          enterAt: 52.8, seed: 11,
+          mood: t >= 74.5 ? "shock" : (clamped ? "sweat" : null),
+        });
+
+        // Comic speech bubbles reacting to the O2 choke!
+        if (t >= 71.8) {
+          const bu1 = d.easeBack(d.inv(t, 71.8, 72.3));
+          ctx.save(); ctx.translate(ex + 200, ey + 180); ctx.scale(bu1, bu1); ctx.translate(-(ex + 200), -(ey + 180));
+          d.drawSpeechBubble(ex + 200, ey + 180, 260, 110, ex + 205, ey + 275, `NEED O₂!\n${o2Pct}% LEFT!`, 26, "#dc2626", 31);
+          ctx.restore();
+          ep.trackText("s4c_bub1", "NEED O2!", ex + 70, ey + 125, 260, 110);
+        }
+        if (t >= 77.2) {
+          const bu2 = d.easeBack(d.inv(t, 77.2, 77.7));
+          ctx.save(); ctx.translate(ex + 515, ey + 180); ctx.scale(bu2, bu2); ctx.translate(-(ex + 515), -(ey + 180));
+          d.drawSpeechBubble(ex + 515, ey + 180, 280, 110, ex + 505, ey + 275, "CASH FLOW\nTODAY?!", 26, "#111827", 32);
+          ctx.restore();
+          ep.trackText("s4c_bub2", "CASH FLOW TODAY?!", ex + 375, ey + 125, 280, 110);
+        }
+
+        // Bottom Pipeline Status Meter inside card
+        drawPill(ex + 24, ey + eh - 78, ew - 48, 56,
+          clamped ? `FUNDING PIPELINE: STARVING (${o2Pct}% O₂)` : "FUNDING PIPELINE: WIDE OPEN (100% O₂)",
+          {
+            bg: clamped ? "#dc2626" : "#15803d",
+            stroke: clamped ? "#7f1d1d" : "#166534",
+            col: "#ffffff", size: 22, r: 12, trackId: "s4c_pipe_status",
+          }
+        );
+      });
+    } else {
+      // ---- PHASE 4C-2 (82.10 -> 96.60s): 5-Piece Physics Falling Domino Cascade ----
+      ep.drawEditorialCanvas(t, "ACT 4 · MONETARY TRANSMISSION", "THE COLD LAW OF 4.25%");
+
+      ep.withCamera(t, 82.1, 96.6, { z0: 1.0, z1: 1.03, shakeAt: 86.75, shakeDur: 0.35, shakeAmp: 9 }, () => {
+        ep.drawHeadline("THE COLD LAW OF TIGHT MONEY", 112, {
+          col: "#0f172a", size: 58, underline: "#dc2626",
+        });
+
+        // 5-Step Chain Tracker Pills across top (y = 188..272) synced to each falling domino
+        const dominoItems = [
+          { label: "4.25% FED",    col: "#991b1b", sub: "RATE FLOOR" },
+          { label: "REFI SPIKES",  col: "#b91c1c", sub: "DEBT COST UP" },
+          { label: "LENDERS CALL", col: "#dc2626", sub: "CASH TODAY" },
+          { label: "WEAK CRACK",   col: "#1e293b", sub: "OVER-LEVERED" },
+          { label: "GIANTS WIN",   col: "#15803d", sub: "BUY SCRAPS" },
+        ];
+        const tStart = 84.40;
+        const stepW = 248, stepGap = 24, stepX0 = 90;
+        dominoItems.forEach((it, i) => {
+          const hitAt = tStart + i * 0.55;
+          const lit = t >= hitAt;
+          const sx = stepX0 + i * (stepW + stepGap);
+          // Pulse spotlight on #4 ("weakest die first" 90.8s) and #5 ("giants survive" 93.6s)
+          const focusWeak = i === 3 && t >= 90.8 && t < 93.6;
+          const focusGiant = i === 4 && t >= 93.6;
+          const isHot = focusWeak || focusGiant;
+          const bg = isHot ? (i === 4 ? "#15803d" : "#dc2626") : (lit ? it.col : "#f1f5f9");
+          const txtCol = (lit || isHot) ? "#ffffff" : "#64748b";
+          const brd = isHot ? "#facc15" : (lit ? "#0f172a" : "#cbd5e1");
+
+          ctx.save();
+          if (isHot) {
+            const sc = 1 + Math.sin(t * 10) * 0.03;
+            ctx.translate(sx + stepW / 2, 232); ctx.scale(sc, sc); ctx.translate(-(sx + stepW / 2), -232);
+          }
+          drawPill(sx, 192, stepW, 80, `${i + 1}. ${it.label}`, {
+            bg, stroke: brd, lw: isHot ? 5 : 3.5, col: txtCol, size: 22, r: 14, shadow: lit,
+            trackId: "s4c_step_" + i,
+          });
+          ctx.restore();
+
+          if (i < dominoItems.length - 1) {
+            ctx.save();
+            ctx.fillStyle = lit ? "#dc2626" : "#94a3b8";
+            ctx.font = `900 22px ${ep.FONT_MONO}`;
+            ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.fillText("→", sx + stepW + stepGap / 2, 232);
+            ctx.restore();
+          }
+        });
+
+        // Main Signature 5-Piece Physics Falling Domino Cascade!
+        const dX0 = 195, dYBase = 805, dSpacing = 232;
+        ep.drawDominoCascade(dX0, dYBase, dominoItems, t, tStart, dSpacing);
+
+        // Crisp dust sparks at every domino strike & floor impact!
+        dominoItems.forEach((it, i) => {
+          const hitAt = tStart + i * 0.55;
+          const bx = dX0 + i * dSpacing;
+          ep.drawParticleBurst(bx + 70, dYBase - 110, t, hitAt + 0.32, i === 4 ? "#22c55e" : "#facc15", 12);
+          // Floor shadow label cleanly spaced underneath floor line
+          ctx.save();
+          ctx.fillStyle = t >= hitAt ? it.col : "#64748b";
+          ctx.font = `800 18px ${ep.FONT_MONO}`;
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText(it.sub, bx, dYBase + 54);
+          ctx.restore();
+        });
+
+        // Bottom narrative takeaway ribbon (y = 928..1000)
+        const lawMsg = t >= 93.6
+          ? "CASH-RICH GIANTS SURVIVE & SCOOP UP THE SCRAPS"
+          : (t >= 90.8
+            ? "WEAKEST, MOST LEVERAGED PLAYERS CRACK FIRST"
+            : "THE FED DOESN'T KILL EVERYONE AT ONCE — IT STARVES THE PIPELINE");
+        drawPill(90, 928, 1290, 72, lawMsg, {
+          bg: t >= 93.6 ? "#14532d" : "#0f172a",
+          stroke: t >= 93.6 ? "#22c55e" : "#dc2626",
+          col: "#ffffff", size: 25, r: 14, shadow: true, trackId: "s4c_law_bar",
+        });
+
+        // Right Side: weirdo_pointer_talk narrating the chain reaction!
+        ep.drawActor("weirdo_pointer_talk", 1635, 735, 325, t, {
+          talking: true, flipX: true, enterAt: 82.3, bobAmp: 6, seed: 14,
+        });
+
+        // Dynamic narration speech bubble above weirdo_pointer_talk
+        const bubTxt = t >= 93.5
+          ? "Giants survive\n& buy cheap."
+          : (t >= 90.6 ? "Weakest crack\nfirst!" : "Slow starvation,\nnot instant!");
+        const bPop = d.easeBack(d.inv(t, 82.6, 83.2));
+        if (bPop > 0.04) {
+          ctx.save();
+          ctx.translate(1625, 440); ctx.scale(bPop, bPop); ctx.translate(-1625, -440);
+          d.drawSpeechBubble(1625, 440, 395, 146, 1612, 565, bubTxt, 31, "#111827", 55);
+          ctx.restore();
+          ep.trackText("s4c_w_bub", bubTxt.replace(/\n/g, " "), 1428, 367, 395, 146);
+        }
+      });
+    }
+
+    // Smooth quick slash wipe between Oxygen Tank (4C-1) and Domino Cascade (4C-2)
+    if (t >= 81.85 && t <= 82.45) {
+      ep.drawCrimsonSlashWipe(d.inv(t, 81.85, 82.45));
+    }
+  }
+
+  // =========================================================================
+  // SCENE 4D (96.60 -> 141.64s): Nvidia -42% Crash Cliff ($239 -> $138.81)
+  // =========================================================================
+  function renderScene4D(t) {
+    ep.drawObsidianStage(t, "#dc2626");
+
+    ep.withCamera(t, 96.6, DUR, { z0: 1.0, z1: 1.03, shakeAt: 108.60, shakeDur: 0.45, shakeAmp: 14 }, () => {
+      // Top obsidian alert header bar (spoiler-free before crash starts!)
+      const crashStarted = t >= 106.8;
+      ctx.save();
+      ctx.fillStyle = "#dc2626"; ctx.fillRect(88, 36, 12, 26);
+      ctx.fillStyle = "#f8fafc"; ctx.font = `800 20px ${ep.FONT_MONO}`;
+      ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText("ACT 4 · NASDAQ: NVDA · MACRO + GOVERNANCE REPRICING", 112, 49);
+      ctx.fillStyle = crashStarted ? "#fca5a5" : "#94a3b8"; ctx.font = `800 18px ${ep.FONT_MONO}`;
+      ctx.textAlign = "right";
+      ctx.fillText(crashStarted ? "PEAK $239.00  →  $138.81 (-42%)" : "NASDAQ: NVDA · LIVE STOCK CHART", W - 88, 49);
+      ctx.restore();
+
+      const repricingPhase = t >= 122.3;
+      ep.drawHeadline(
+        repricingPhase ? "THE MARKET REPRICES REAL RISK" : (crashStarted ? "NVDA: THE -42% CRASH CLIFF" : "NVDA: BOTH FORCES ON THE TABLE"),
+        112,
+        { col: "#ffffff", size: 58, underline: "#dc2626" }
+      );
+
+      // ---- LEFT MAIN STAGE: High-Impact Dark Crimson Cliff Stock Chart ----
+      const cx = 88, cy = 176, cw = 1138, ch = 612;
+      roundBox(cx, cy, cw, ch, 20, "#111827", "#334155", 4);
+
+      // Chart Header Strip inside panel
+      ctx.save();
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath(); ctx.roundRect(cx + 2, cy + 2, cw - 4, 58, [17, 17, 0, 0]); ctx.fill();
+      ctx.fillStyle = "#f8fafc"; ctx.font = `900 24px ${ep.FONT_MONO}`;
+      ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText("NVDA · NVIDIA CORPORATION", cx + 26, cy + 32);
+      ctx.restore();
+      ep.trackText("s4d_ticker", "NVDA NVIDIA CORPORATION", cx + 26, cy + 12, 420, 40);
+
+      // Dual catalyst badges inside chart top-right header
+      const bGovIn = d.easeOut(d.inv(t, 100.1, 100.8));
+      const bFedIn = d.easeOut(d.inv(t, 101.9, 102.6));
+      if (bGovIn > 0.02) {
+        ctx.save(); ctx.globalAlpha = bGovIn;
+        drawPill(cx + 520, cy + 11, 290, 38, "GOVERNANCE CRACKS", {
+          bg: "#451a03", stroke: "#f59e0b", col: "#fde68a", size: 17, r: 8,
+        });
+        ctx.restore();
+      }
+      if (bFedIn > 0.02) {
+        ctx.save(); ctx.globalAlpha = bFedIn;
+        drawPill(cx + 826, cy + 11, 286, 38, "4.25% FED SQUEEZE", {
+          bg: "#450a0a", stroke: "#ef4444", col: "#fecaca", size: 17, r: 8,
+        });
+        ctx.restore();
+      }
+
+      // Plot area inside chart card
+      const px = cx + 98, py = cy + 92, pw = cw - 144, ph = ch - 152;
+      const baseY = py + ph;
+      const minV = 120, maxV = 255;
+      const yFor = (v) => baseY - d.clamp((v - minV) / (maxV - minV), 0, 1) * ph;
+
+      // Grid lines & Y-axis dollar ticks
+      ctx.save();
+      ctx.font = `700 18px ${ep.FONT_MONO}`;
+      ctx.textAlign = "right"; ctx.textBaseline = "middle";
+      [130, 160, 190, 220, 250].forEach((val) => {
+        const gy = yFor(val);
+        ctx.strokeStyle = "rgba(148,163,184,0.16)"; ctx.lineWidth = 1.5;
+        ctx.setLineDash([6, 8]);
+        ctx.beginPath(); ctx.moveTo(px, gy); ctx.lineTo(px + pw, gy); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#94a3b8";
+        ctx.fillText("$" + val, px - 14, gy);
+      });
+      // Axes
+      ctx.strokeStyle = "#475569"; ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(px, py); ctx.lineTo(px, baseY); ctx.lineTo(px + pw, baseY);
+      ctx.stroke();
+      ctx.restore();
+
+      // Stock trajectory points: climb to $239.00 peak (idx 6), then plunge cliff to $138.81 (idx 15)
+      const pts = [
+        { x: 0.00, v: 176.0 },
+        { x: 0.08, v: 188.5 },
+        { x: 0.16, v: 184.0 },
+        { x: 0.24, v: 204.0 },
+        { x: 0.31, v: 218.5 },
+        { x: 0.37, v: 229.0 },
+        { x: 0.42, v: 239.0 }, // PEAK: $239.00 (idx 6)
+        { x: 0.48, v: 224.5 },
+        { x: 0.54, v: 211.0 },
+        { x: 0.60, v: 216.0 }, // dead-cat bounce
+        { x: 0.67, v: 191.5 },
+        { x: 0.74, v: 179.0 },
+        { x: 0.81, v: 164.5 },
+        { x: 0.88, v: 151.0 },
+        { x: 0.94, v: 144.2 },
+        { x: 1.00, v: 138.81 }, // TROUGH: $138.81 (idx 15)
+      ];
+      const coords = pts.map((p) => [px + p.x * pw, yFor(p.v)]);
+
+      // Two-stage drawing progress synced directly to NVDA_239 (104.38s) and NVDA_138 (106.92s -> 111.2s)
+      const peakFrac = 6 / (pts.length - 1);
+      let drawFrac = 0;
+      if (t < A.NVDA_138 - 0.5) {
+        drawFrac = peakFrac * d.easeOut(d.inv(t, 97.6, 104.5));
+      } else {
+        drawFrac = peakFrac + (1 - peakFrac) * d.easeInOut(d.inv(t, 106.4, 111.0));
+      }
+
+      if (drawFrac > 0.005) {
+        const totalSegs = coords.length - 1;
+        const fIdx = drawFrac * totalSegs;
+        const full = Math.floor(fIdx);
+        const rem = fIdx - full;
+        const drawn = [];
+        for (let i = 0; i <= Math.min(full, totalSegs); i++) drawn.push(coords[i]);
+        if (full < totalSegs && rem > 0) {
+          drawn.push([
+            d.lerp(coords[full][0], coords[full + 1][0], rem),
+            d.lerp(coords[full][1], coords[full + 1][1], rem),
+          ]);
+        }
+
+        const isCrashing = drawFrac > peakFrac + 0.02;
+        const lineCol = isCrashing ? "#ef4444" : "#38bdf8";
+
+        // Rich Crimson/Blue Area Gradient Fill under curve
+        ctx.save();
+        const grad = ctx.createLinearGradient(0, py, 0, baseY);
+        if (isCrashing) {
+          grad.addColorStop(0, "rgba(239, 68, 68, 0.44)");
+          grad.addColorStop(0.65, "rgba(185, 28, 28, 0.18)");
+          grad.addColorStop(1, "rgba(185, 28, 28, 0.02)");
+        } else {
+          grad.addColorStop(0, "rgba(56, 189, 248, 0.34)");
+          grad.addColorStop(1, "rgba(56, 189, 248, 0.02)");
+        }
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(drawn[0][0], baseY);
+        drawn.forEach(([dx, dy]) => ctx.lineTo(dx, dy));
+        ctx.lineTo(drawn[drawn.length - 1][0], baseY);
+        ctx.closePath();
+        ctx.fill();
+
+        // Bold stock curve stroke
+        ctx.strokeStyle = lineCol;
+        ctx.lineWidth = 7.5;
+        ctx.lineCap = "round"; ctx.lineJoin = "round";
+        ctx.beginPath();
+        ctx.moveTo(drawn[0][0], drawn[0][1]);
+        for (let i = 1; i < drawn.length; i++) ctx.lineTo(drawn[i][0], drawn[i][1]);
+        ctx.stroke();
+
+        // Glowing active tip dot (concentric flat rings)
+        const [tx, ty] = drawn[drawn.length - 1];
+        const pulse = 1 + Math.sin(t * 9) * 0.22;
+        ctx.fillStyle = isCrashing ? "rgba(239,68,68,0.28)" : "rgba(56,189,248,0.28)";
+        ctx.beginPath(); ctx.arc(tx, ty, 20 * pulse, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.strokeStyle = lineCol; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.arc(tx, ty, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.restore();
+      }
+
+      // Dashed drop-measurement guide from Peak $239 down to Trough $138.81
+      if (t >= 107.6) {
+        const dropLineU = d.easeOut(d.inv(t, 107.6, 110.6));
+        const [pkX, pkY] = coords[6];
+        const [trX, trY] = coords[15];
+        ctx.save();
+        ctx.strokeStyle = "rgba(250,204,21,0.55)"; ctx.lineWidth = 2.5;
+        ctx.setLineDash([8, 7]);
+        ctx.beginPath(); ctx.moveTo(pkX, pkY); ctx.lineTo(d.lerp(pkX, trX, dropLineU), pkY); ctx.stroke();
+        ctx.strokeStyle = "rgba(239,68,68,0.75)";
+        ctx.beginPath(); ctx.moveTo(trX, pkY); ctx.lineTo(trX, d.lerp(pkY, trY, dropLineU)); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
+
+      // Peak Pin Badge: "PEAK: $239.00" (pops right on NVDA_239 = 104.38s)
+      if (t >= 104.1) {
+        const pkU = d.easeBack(d.inv(t, 104.1, 104.65));
+        const [pkX, pkY] = coords[6];
+        ctx.save();
+        ctx.translate(pkX, pkY - 38); ctx.scale(pkU, pkU); ctx.translate(-pkX, -(pkY - 38));
+        drawPill(pkX - 135, pkY - 62, 270, 48, "PEAK: $239.00", {
+          bg: "#1e293b", stroke: "#facc15", col: "#fef08a", size: 24, r: 10, trackId: "s4d_peak",
+        });
+        ctx.restore();
+      }
+
+      // Trough Pin Badge: "$138.81" cleanly tucked below-left of trough dot (zero curve overlap!)
+      if (t >= 110.0) {
+        const trU = d.easeBack(d.inv(t, 110.0, 110.55));
+        const [trX, trY] = coords[15];
+        const bx = trX - 208, by = trY + 8;
+        ctx.save();
+        ctx.translate(bx + 92, by + 23); ctx.scale(trU, trU); ctx.translate(-(bx + 92), -(by + 23));
+        drawPill(bx, by, 184, 46, "$138.81", {
+          bg: "#dc2626", stroke: "#fecaca", col: "#ffffff", size: 26, r: 10, trackId: "s4d_trough",
+        });
+        ctx.restore();
+      }
+
+      // Giant Stamped "-42% COLLAPSE" inside open upper-right chart zone!
+      if (t >= 108.55) {
+        const stU = d.inv(t, 108.55, 108.95);
+        d.drawRubberStamp(935, 398, "-42% COLLAPSE", {
+          progress: stU, col: "#dc2626", rot: -0.09, fontSize: 44, seed: 93,
+        });
+        ep.trackText("s4d_stamp", "-42% COLLAPSE", 720, 350, 430, 96);
+        ep.drawParticleBurst(935, 398, t, 108.60, "#ef4444", 22);
+      }
+
+      // ---- BOTTOM TRAY UNDER CHART (x = 88..1226, y = 824..996) ----
+      const bY = 824, bH = 172;
+      roundBox(88, bY, 1138, bH, 18, "#111827", "#334155", 3.5);
+
+      // Compute current live curve value so stat cards never spoil the crash before 106.8s!
+      const liveIdx = d.clamp(drawFrac * (pts.length - 1), 0, pts.length - 1);
+      const li0 = Math.floor(liveIdx), li1 = Math.min(pts.length - 1, li0 + 1);
+      const liveVal = d.lerp(pts[li0].v, pts[li1].v, liveIdx - li0);
+
+      // Left stat card: PEAK PRICE
+      roundBox(114, bY + 24, 245, 124, 14, "#0f172a", "#475569", 3);
+      ctx.save();
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillStyle = "#94a3b8"; ctx.font = `800 18px ${ep.FONT_MONO}`;
+      ctx.fillText(t >= 104.2 ? "PEAK PRICE" : "LIVE TRACK", 236, bY + 56);
+      ctx.fillStyle = "#facc15"; ctx.font = `900 40px ${ep.FONT_MONO}`;
+      ctx.fillText(t >= 104.2 ? "$239.00" : ("$" + liveVal.toFixed(2)), 236, bY + 106);
+      ctx.restore();
+      ep.trackText("s4d_stat_pk", t >= 104.2 ? "PEAK PRICE $239.00" : "LIVE TRACK", 114, bY + 24, 245, 124);
+
+      // Middle stat card: spoiler-free until crash plunge begins at 106.8s!
+      const dropPct = Math.max(0, ((239.0 - liveVal) / 239.0) * 100);
+      roundBox(382, bY + 24, 255, 124, 14, crashStarted ? "#450a0a" : "#0f172a", crashStarted ? "#ef4444" : "#334155", 3);
+      ctx.save();
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      if (crashStarted) {
+        ctx.fillStyle = "#fecaca"; ctx.font = `800 18px ${ep.FONT_MONO}`;
+        ctx.fillText(t >= 110.2 ? "TROUGH (-42%)" : `DROP (-${dropPct.toFixed(0)}%)`, 509, bY + 56);
+        ctx.fillStyle = "#ffffff"; ctx.font = `900 40px ${ep.FONT_MONO}`;
+        ctx.fillText(t >= 110.2 ? "$138.81" : ("$" + liveVal.toFixed(2)), 509, bY + 106);
+      } else {
+        ctx.fillStyle = "#94a3b8"; ctx.font = `800 18px ${ep.FONT_MONO}`;
+        ctx.fillText("MACRO STATUS", 509, bY + 56);
+        ctx.fillStyle = "#38bdf8"; ctx.font = `900 28px ${ep.FONT_MONO}`;
+        ctx.fillText("RALLY PEAK", 509, bY + 106);
+      }
+      ctx.restore();
+      ep.trackText("s4d_stat_tr", crashStarted ? "TROUGH -42% $138.81" : "MACRO STATUS", 382, bY + 24, 255, 124);
+
+      // Right half of bottom tray: Crossed-out tiny pill "NOT A $1 SALARY" (pops at 117.6s!)
+      if (t >= 117.4) {
+        const pillU = d.easeBack(d.inv(t, 117.4, 118.0));
+        const strikeU = d.easeOut(d.inv(t, 118.8, 119.35));
+        const nx = 668, ny = bY + 24, nw = 530, nh = 124;
+        ctx.save();
+        ctx.translate(nx + nw / 2, ny + nh / 2); ctx.scale(pillU, pillU); ctx.translate(-(nx + nw / 2), -(ny + nh / 2));
+        roundBox(nx, ny, nw, nh, 14, "#1e293b", "#64748b", 3);
+
+        // Tiny crossed-out pill inside top
+        const px0 = nx + 105, py0 = ny + 18, pw0 = 320, ph0 = 46;
+        roundBox(px0, py0, pw0, ph0, 23, "#334155", "#94a3b8", 2.5);
+        ctx.fillStyle = "#cbd5e1"; ctx.font = `900 22px ${ep.FONT_MONO}`;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("NOT A $1 SALARY", px0 + pw0 / 2, py0 + ph0 / 2 + 1);
+        // Animated Crimson Strike-Through across the tiny pill!
+        if (strikeU > 0.01) {
+          ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 7; ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(px0 - 12, py0 + ph0 - 4);
+          ctx.lineTo(d.lerp(px0 - 12, px0 + pw0 + 12, strikeU), d.lerp(py0 + ph0 - 4, py0 + 4, strikeU));
+          ctx.stroke();
+        }
+        ctx.fillStyle = "#fef08a"; ctx.font = `800 18px ${ep.FONT_MONO}`;
+        ctx.fillText("GLOBAL MARKET REPRICING REAL RISK", nx + nw / 2, ny + 96);
+        ctx.restore();
+        ep.trackText("s4d_not_1", "NOT A $1 SALARY", nx, ny, nw, nh);
+      } else {
+        // Before 117.4s: clean live status hint in bottom-right tray
+        roundBox(668, bY + 24, 530, 124, 14, "#0f172a", "#334155", 2.5);
+        ctx.save();
+        ctx.fillStyle = "#94a3b8"; ctx.font = `800 20px ${ep.FONT_MONO}`;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("BOTH PIECES ON THE TABLE:", 933, bY + 62);
+        ctx.fillStyle = "#f8fafc"; ctx.font = `900 24px ${ep.FONT_BOLD}`;
+        ctx.fillText("GOVERNANCE + 4.25% FED SQUEEZE", 933, bY + 104);
+        ctx.restore();
+        ep.trackText("s4d_both", "GOVERNANCE + 4.25% FED SQUEEZE", 668, bY + 24, 530, 124);
+      }
+
+      // ---- RIGHT SIDE PANEL (x = 1262..1842): 4 Crisp Risk Pills + weirdo_trader_wrecked ----
+      const rx = 1262, rw = 580;
+
+      // Panel Header (y = 176..228)
+      drawPill(rx, 176, rw, 52,
+        t >= 118.0 ? "4 REAL RISKS BEHIND -42%" : "LIVE MARKET REPRICING",
+        {
+          bg: "#450a0a", stroke: "#ef4444", col: "#fecaca", size: 23, r: 12, trackId: "s4d_rhdr",
+        }
+      );
+
+      // 4 Crisp Animated Risk Pills sliding cleanly in from right!
+      const risks = [
+        { num: "01", txt: "4.25% DISCOUNT MATH", col: "#ef4444", at: 127.1 },
+        { num: "02", txt: "DELAYED FILINGS",     col: "#f59e0b", at: 130.3 },
+        { num: "03", txt: "DOJ / SEC PROBES",    col: "#f97316", at: 132.9 },
+        { num: "04", txt: "$680B AI DEBT WALL",  col: "#dc2626", at: 135.6 },
+      ];
+
+      risks.forEach((rk, i) => {
+        const pyRow = 248 + i * 88;
+        const slideU = d.easeBack(d.inv(t, rk.at, rk.at + 0.50));
+        if (slideU > 0.02) {
+          const ox = (1 - slideU) * 420;
+          const xPos = rx + ox;
+          roundBox(xPos, pyRow, rw, 72, 14, "#111827", rk.col, 3.5);
+          // Number badge
+          roundBox(xPos + 12, pyRow + 12, 56, 48, 10, rk.col, null, 0);
+          ctx.save();
+          ctx.fillStyle = "#ffffff"; ctx.font = `900 22px ${ep.FONT_MONO}`;
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText(rk.num, xPos + 40, pyRow + 37);
+          ctx.fillStyle = "#f8fafc"; ctx.font = `900 26px ${ep.FONT_BOLD}`;
+          ctx.textAlign = "left";
+          ctx.fillText(rk.txt, xPos + 86, pyRow + 37);
+          ctx.restore();
+          if (slideU > 0.92) {
+            ep.trackText("s4d_rk_" + i, rk.num + " " + rk.txt, rx, pyRow, rw, 72);
+          }
+        } else {
+          // Subtle ghosted dark slot before pill slides in (keeps composition balanced!)
+          roundBox(rx, pyRow, rw, 72, 14, "rgba(15,23,42,0.55)", "rgba(71,85,105,0.45)", 2);
+          ctx.save();
+          ctx.fillStyle = "rgba(148,163,184,0.42)"; ctx.font = `800 20px ${ep.FONT_MONO}`;
+          ctx.textAlign = "left"; ctx.textBaseline = "middle";
+          ctx.fillText(`RISK FACTOR ${rk.num} · PENDING...`, rx + 26, pyRow + 37);
+          ctx.restore();
+        }
+      });
+
+      // Bottom-right: weirdo_trader_wrecked staring in horror at the plunging red chart!
+      // Cleanly placed at cx=1552, cy=818, w=258 -> height ~345px -> y=645..991 (zero overlap with 4 pills ending y=584!)
+      ep.drawActor("weirdo_trader_wrecked", 1552, 818, 256, t, {
+        flipX: true, // faces LEFT toward the plunging red chart!
+        bobAmp: t >= 108.5 ? 7 : 4,
+        rot: t >= 108.5 ? Math.sin(t * 7) * 0.04 : 0.01,
+        enterAt: 97.4,
+        seed: 19,
+        mood: t >= 108.6 ? "shock" : "sweat",
+      });
+    });
+  }
+
+  // =========================================================================
+  // MASTER TIMELINE ROUTER + ACT TRANSITIONS
+  // =========================================================================
+  window.render = function (rawT) {
+    if (!d || !ep) return;
+    const t = d.clamp(Number(rawT) || 0, 0, DUR);
+    d.setTime(t);
+    ep.resetTexts();
+
+    if (t < 3.40) {
+      ep.drawChapterCard(t, 0.0, 3.4, "04", "FED 4.25% + $680B DEBT", "THE REAL PRESSURE BEHIND THE CRASH");
+      return;
+    }
+
+    if (t < 32.50) {
+      renderScene4A(t);
+    } else if (t < 51.80) {
+      renderScene4B(t);
+    } else if (t < 96.60) {
+      renderScene4C(t);
+    } else {
+      renderScene4D(t);
+    }
+
+    // Crisp Diagonal Crimson Slash Wipes on major Act/World pivots
+    if (t >= 32.20 && t <= 32.80) ep.drawCrimsonSlashWipe(d.inv(t, 32.20, 32.80));
+    if (t >= 51.50 && t <= 52.10) ep.drawCrimsonSlashWipe(d.inv(t, 51.50, 52.10));
+    if (t >= 96.30 && t <= 96.90) ep.drawCrimsonSlashWipe(d.inv(t, 96.30, 96.90));
+
+    // Clean slash wipe out at end of Chapter 4 (141.20 -> 141.64s)
+    if (t >= 141.20) {
+      ep.drawCrimsonSlashWipe(d.inv(t, 141.20, DUR) * 0.52);
+    }
+  };
+  window.setTime = window.render;
+
+  // Expose tracked text bounding boxes in {x0, y0, x1, y1} format for reva_render.py qc!
+  window.TEXTS = function () {
+    if (!ep) return [];
+    return ep.getTexts().map((it) => {
+      if (it.x != null && it.y != null && it.w != null && it.h != null) {
+        return {
+          id: it.id,
+          text: it.text,
+          x: it.x, y: it.y, w: it.w, h: it.h,
+          x0: it.x, y0: it.y, x1: it.x + it.w, y1: it.y + it.h,
+          opacity: it.opacity != null ? it.opacity : 1,
+        };
+      }
+      return it;
+    });
+  };
+
+  SCEE.loadImages(ASSETS).then((images) => {
+    d = SCEE.create(canvas, { images });
+    ep = EP2.create(canvas, d, images);
+    // Pre-warm render() at 8 timestamps across all scenes + return to 0
+    for (const wt of [0.2, 12.0, 24.5, 40.0, 62.0, 86.0, 111.0, 136.5, 0.0]) {
+      window.render(wt);
+    }
+    window.READY = true;
+    document.body.dataset.ready = "1";
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,408 @@
+{
+  "chapters": [
+    {
+      "chapter": 1,
+      "start": 0,
+      "end": 177.151,
+      "dur": 177.151
+    },
+    {
+      "chapter": 2,
+      "start": 177.151,
+      "end": 403.992,
+      "dur": 226.841
+    },
+    {
+      "chapter": 3,
+      "start": 403.992,
+      "end": 577.242,
+      "dur": 173.25
+    },
+    {
+      "chapter": 4,
+      "start": 577.242,
+      "end": 756.713,
+      "dur": 179.471
+    },
+    {
+      "chapter": 5,
+      "start": 756.713,
+      "end": 920.524,
+      "dur": 163.811
+    },
+    {
+      "chapter": 6,
+      "start": 920.524,
+      "end": 1059.455,
+      "dur": 138.931
+    }
+  ],
+  "beats": {
+    "hook_start": {
+      "ch": 1,
+      "global": 0.12,
+      "local": 0.12,
+      "end_global": 2.18
+    },
+    "hook_nobody": {
+      "ch": 1,
+      "global": 9.3,
+      "local": 9.3,
+      "end_global": 11.25
+    },
+    "surface_dec4": {
+      "ch": 1,
+      "global": 28.28,
+      "local": 28.28,
+      "end_global": 29.59
+    },
+    "openai_50b": {
+      "ch": 1,
+      "global": 44.88,
+      "local": 44.88,
+      "end_global": 44.96
+    },
+    "six_times": {
+      "ch": 1,
+      "global": 83.72,
+      "local": 83.72,
+      "end_global": 84.53
+    },
+    "page7_ops": {
+      "ch": 1,
+      "global": 90.16,
+      "local": 90.16,
+      "end_global": 90.35
+    },
+    "four_times_ratio": {
+      "ch": 1,
+      "global": 108.84,
+      "local": 108.84,
+      "end_global": 109.86
+    },
+    "note7_2027": {
+      "ch": 1,
+      "global": 128.96,
+      "local": 128.96,
+      "end_global": 128.96
+    },
+    "bonds_75c": {
+      "ch": 1,
+      "global": 146.85,
+      "local": 146.85,
+      "end_global": 148.48
+    },
+    "ch1_bridge": {
+      "ch": 1,
+      "global": 163.55,
+      "local": 163.55,
+      "end_global": 164.96
+    },
+    "nvda_page5_debt": {
+      "ch": 2,
+      "global": 194.33,
+      "local": 17.18,
+      "end_global": 195.7
+    },
+    "scroll_page19": {
+      "ch": 2,
+      "global": 217.63,
+      "local": 40.48,
+      "end_global": 219.57
+    },
+    "reveal_118b": {
+      "ch": 2,
+      "global": 230.16,
+      "local": 53.01,
+      "end_global": 230.16
+    },
+    "compare_105_118": {
+      "ch": 2,
+      "global": 242.8,
+      "local": 65.65,
+      "end_global": 243.66
+    },
+    "zero_debt_line": {
+      "ch": 2,
+      "global": 266.92,
+      "local": 89.77,
+      "end_global": 268.28
+    },
+    "three_rows": {
+      "ch": 2,
+      "global": 274.39,
+      "local": 97.24,
+      "end_global": 275.75
+    },
+    "ohio_ports": {
+      "ch": 2,
+      "global": 290.3,
+      "local": 113.15,
+      "end_global": 292.28
+    },
+    "ohio_exclusivity": {
+      "ch": 2,
+      "global": 313.46,
+      "local": 136.31,
+      "end_global": 315.52
+    },
+    "power_spv_95": {
+      "ch": 2,
+      "global": 337.68,
+      "local": 160.53,
+      "end_global": 338.86
+    },
+    "neocloud_35_escrow": {
+      "ch": 2,
+      "global": 356.64,
+      "local": 179.49,
+      "end_global": 357.36
+    },
+    "ch2_bridge": {
+      "ch": 2,
+      "global": 316.07,
+      "local": 138.92,
+      "end_global": 317.09
+    },
+    "two_terms": {
+      "ch": 3,
+      "global": 403.92,
+      "local": -0.07,
+      "end_global": 404.46
+    },
+    "vie_rule": {
+      "ch": 3,
+      "global": 413.45,
+      "local": 9.46,
+      "end_global": 414.89
+    },
+    "not_primary": {
+      "ch": 3,
+      "global": 433.04,
+      "local": 29.05,
+      "end_global": 434.98
+    },
+    "note8_intro": {
+      "ch": 3,
+      "global": 453.3,
+      "local": 49.31,
+      "end_global": 454.96
+    },
+    "reveal_450m": {
+      "ch": 3,
+      "global": 472.84,
+      "local": 68.85,
+      "end_global": 474.59
+    },
+    "skit1_a1": {
+      "ch": 3,
+      "global": 485.8,
+      "local": 81.81,
+      "end_global": 486.73
+    },
+    "skit1_c1": {
+      "ch": 3,
+      "global": 494.32,
+      "local": 90.33,
+      "end_global": 495.82
+    },
+    "skit1_a2": {
+      "ch": 3,
+      "global": 502.35,
+      "local": 98.36,
+      "end_global": 504.23
+    },
+    "skit1_c2": {
+      "ch": 3,
+      "global": 506.86,
+      "local": 102.87,
+      "end_global": 509.26
+    },
+    "skit1_c3": {
+      "ch": 3,
+      "global": 526.36,
+      "local": 122.37,
+      "end_global": 527.56
+    },
+    "enron_fair": {
+      "ch": 3,
+      "global": 530.72,
+      "local": 126.73,
+      "end_global": 531.89
+    },
+    "asymmetric_cycle": {
+      "ch": 3,
+      "global": 544.48,
+      "local": 140.49,
+      "end_global": 546.8
+    },
+    "ch3_bridge": {
+      "ch": 3,
+      "global": 566.31,
+      "local": 162.32,
+      "end_global": 569.6
+    },
+    "add_comm_32b": {
+      "ch": 4,
+      "global": 577.24,
+      "local": -0.0,
+      "end_global": 579.51
+    },
+    "rd_28b_vs_32b": {
+      "ch": 4,
+      "global": 597.76,
+      "local": 20.52,
+      "end_global": 600.24
+    },
+    "unilateral_clause": {
+      "ch": 4,
+      "global": 614.32,
+      "local": 37.08,
+      "end_global": 615.59
+    },
+    "asymmetry_trans": {
+      "ch": 4,
+      "global": 622.64,
+      "local": 45.4,
+      "end_global": 623.76
+    },
+    "skit2_a1": {
+      "ch": 4,
+      "global": 646.16,
+      "local": 68.92,
+      "end_global": 648.99
+    },
+    "skit2_b1": {
+      "ch": 4,
+      "global": 652.96,
+      "local": 75.72,
+      "end_global": 655.49
+    },
+    "skit2_a2": {
+      "ch": 4,
+      "global": 658.92,
+      "local": 81.68,
+      "end_global": 660.14
+    },
+    "skit2_b2": {
+      "ch": 4,
+      "global": 666.08,
+      "local": 88.84,
+      "end_global": 667.52
+    },
+    "skit2_c1": {
+      "ch": 4,
+      "global": 672.34,
+      "local": 95.1,
+      "end_global": 674.5
+    },
+    "stack_518b": {
+      "ch": 4,
+      "global": 677.36,
+      "local": 100.12,
+      "end_global": 677.65
+    },
+    "slabs_390_74": {
+      "ch": 4,
+      "global": 691.39,
+      "local": 114.15,
+      "end_global": 693.48
+    },
+    "ar_81b_surge": {
+      "ch": 4,
+      "global": 715.8,
+      "local": 138.56,
+      "end_global": 716.96
+    },
+    "central_bank": {
+      "ch": 4,
+      "global": 732.8,
+      "local": 155.56,
+      "end_global": 734.56
+    },
+    "steelman_intro": {
+      "ch": 5,
+      "global": 756.64,
+      "local": -0.07,
+      "end_global": 758.4
+    },
+    "fortress_65b": {
+      "ch": 5,
+      "global": 766.95,
+      "local": 10.24,
+      "end_global": 768.04
+    },
+    "page48_intro": {
+      "ch": 5,
+      "global": 798.63,
+      "local": 41.92,
+      "end_global": 799.88
+    },
+    "risk1_neocloud": {
+      "ch": 5,
+      "global": 813.13,
+      "local": 56.42,
+      "end_global": 814.94
+    },
+    "risk2_openai": {
+      "ch": 5,
+      "global": 828.24,
+      "local": 71.53,
+      "end_global": 829.88
+    },
+    "risk3_subord": {
+      "ch": 5,
+      "global": 847.29,
+      "local": 90.58,
+      "end_global": 848.23
+    },
+    "subord_quote": {
+      "ch": 5,
+      "global": 860.33,
+      "local": 103.62,
+      "end_global": 862.16
+    },
+    "crwv_waterfall": {
+      "ch": 5,
+      "global": 873.08,
+      "local": 116.37,
+      "end_global": 876.07
+    },
+    "gpu_depreciation": {
+      "ch": 5,
+      "global": 892.72,
+      "local": 136.01,
+      "end_global": 892.93
+    },
+    "oracle_bridge": {
+      "ch": 6,
+      "global": 934.14,
+      "local": 13.62,
+      "end_global": 935.64
+    },
+    "oracle_burn": {
+      "ch": 6,
+      "global": 968.1,
+      "local": 47.58,
+      "end_global": 969.81
+    },
+    "oracle_bbb": {
+      "ch": 6,
+      "global": 1004.07,
+      "local": 83.55,
+      "end_global": 1005.39
+    },
+    "final_cross": {
+      "ch": 6,
+      "global": 1018.58,
+      "local": 98.06,
+      "end_global": 1020.11
+    },
+    "outro_oracle": {
+      "ch": 6,
+      "global": 1046.41,
+      "local": 125.89,
+      "end_global": 1048.93
+    }
+  }
+}

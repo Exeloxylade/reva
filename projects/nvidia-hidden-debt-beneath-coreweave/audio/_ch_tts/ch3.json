@@ -1,0 +1,116 @@
+{
+  "title": "Beneath CoreWeave's Downfall: Nvidia's $118B Hidden Debt (Fun Rebuild v2) — Ch3",
+  "model": "gemini-3.8-flash-tts",
+  "speakers": [
+    {
+      "speaker": "Narrator",
+      "voice": "en-gb-advisor-10"
+    },
+    {
+      "speaker": "Auditor",
+      "voice": "Puck"
+    },
+    {
+      "speaker": "CFO",
+      "voice": "Algenib"
+    }
+  ],
+  "turns": [
+    {
+      "chapter": 3,
+      "speaker": "Narrator",
+      "style": "Fun, cheeky British teacher translating Wall Street jargon into cartoon logic",
+      "text": "Relax, you don't need an accounting degree for this. You just need to imagine a giant cardboard box."
+    },
+    {
+      "chapter": 3,
+      "speaker": "Narrator",
+      "style": "Lively, playful visual explanation of VIEs",
+      "text": "In Wall Street jargon, these Ohio data centers and power vehicles are Variable Interest Entities — VIEs. Under U.S. accounting rules, you only put a VIE's debt on your balance sheet if you're its primary beneficiary — meaning you run daily construction."
+    },
+    {
+      "chapter": 3,
+      "speaker": "Narrator",
+      "style": "Deadpan sarcastic punchline",
+      "text": "So Nvidia writes the magic spell twice on Page 19: we are not the primary beneficiary of these VIEs. Translation? SB Energy pours the concrete, legal shells sign the leases, and we shove all $118 billion into a cardboard box stamped 'Dave's Box — Totally Not Mine.' Meanwhile, Nvidia stands right outside holding a signed blank checkbook."
+    },
+    {
+      "chapter": 3,
+      "speaker": "Narrator",
+      "style": "Amused everyday roommate analogy, building comedic momentum",
+      "text": "It's like co-signing your broke roommate's Lamborghini lease. Technically, his name's on the title! You don't drive it! You can tell your mum you're debt-free! Right up until he blows his rent money on meme coins and the dealership knocks on YOUR front door."
+    },
+    {
+      "chapter": 3,
+      "speaker": "Narrator",
+      "style": "Giddy, incredulous setup for the funniest twist in the entire SEC filing",
+      "text": "Now flip back to Note 8 on Page 17 — because whoever dreamed up this next part deserves a comedy trophy. Nvidia treats these $118 billion guarantees as credit derivatives, priced with internal Level 3 assumptions. So as of October 25th, 2026, how big was the liability Nvidia put on its balance sheet?"
+    },
+    {
+      "chapter": 3,
+      "speaker": "Narrator",
+      "style": "Explosive, laughing disbelief on the +$450M asset punchline",
+      "text": "Not significant! <long pause> Instead, Nvidia booked a positive $450 million ASSET! <chuckle> Seriously — read Page 17 verbatim: the credit derivative asset balance was $450 million, and the liability balance was not significant."
+    },
+    {
+      "chapter": 3,
+      "speaker": "Narrator",
+      "style": "Sarcastic callback to the roommate Lambo gag",
+      "text": "Imagine co-signing your broke roommate's Lamborghini, walking into the bank, and saying: 'Actually, my Excel spreadsheet says co-signing his Lambo just made me $450 million richer!'"
+    },
+    {
+      "chapter": 3,
+      "speaker": "Auditor",
+      "style": "Fast, bewildered junior auditor staring at a clipboard",
+      "text": "Hold on. Let me make sure I read Page 19 right. We co-signed $118 billion of data center leases and power plants for our own customers?"
+    },
+    {
+      "chapter": 3,
+      "speaker": "CFO",
+      "style": "Silky, unbothered, ultra-smug corporate CFO sipping espresso",
+      "text": "Technically, we provided credit support to unconsolidated Variable Interest Entities. Completely different vibe."
+    },
+    {
+      "chapter": 3,
+      "speaker": "Auditor",
+      "style": "Quick, skeptical deadpan",
+      "text": "Vibe noted. So how big is the liability we put on the balance sheet?"
+    },
+    {
+      "chapter": 3,
+      "speaker": "CFO",
+      "style": "Breezy, delighted corporate polish building to absurd pride",
+      "text": "Liability? Oh, not significant! Actually, our internal Level 3 model says those guarantees are worth positive $450 million. So we booked an asset."
+    },
+    {
+      "chapter": 3,
+      "speaker": "Auditor",
+      "style": "Flat, stunned disbelief",
+      "text": "Co-signing our customer's $105 billion rent check made us $450 million richer on paper."
+    },
+    {
+      "chapter": 3,
+      "speaker": "CFO",
+      "style": "Cheerful, oblivious corporate wrap",
+      "text": "As long as nobody misses rent, math is whatever Excel says it is!"
+    },
+    {
+      "chapter": 3,
+      "speaker": "Narrator",
+      "style": "Fair, sharp, grounded British voice separating real business from fraud",
+      "text": "Now let's be fair — this isn't Enron burning fake invoices in a basement. Nvidia builds real chips, prints real profit, and legally disclosed every single dollar in Note 10 for anyone who reads past Page 5."
+    },
+    {
+      "chapter": 3,
+      "speaker": "Narrator",
+      "style": "Crisp, ominous mechanical insight with seesaw visual punch",
+      "text": "The danger is how credit guarantees behave when music stops. In an AI boom, when tenants pay rent on time, your guarantee costs zero dollars and floats like a feather. In a credit squeeze, when one giant tenant stumbles, guarantees slam onto your balance sheet in multi-billion-dollar chunks right when Wall Street is already panicking."
+    },
+    {
+      "chapter": 3,
+      "speaker": "Narrator",
+      "style": "Playful, teasing bridge into Chapter 4",
+      "text": "And here's the wild part: $118 billion wasn't even the whole footnote. Scroll one inch up on Page 18 — because Nvidia built a second safety net right above it."
+    }
+  ]
+}

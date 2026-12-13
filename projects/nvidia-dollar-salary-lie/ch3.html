@@ -1,0 +1,1868 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Weird Protocol EP2 — Ch3: Why Now? The Hiding Part</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0b0e17; }
+  #fx { display: block; width: 1920px; height: 1080px; background: #0b0e17; }
+</style>
+</head>
+<body>
+<canvas id="fx" width="1920" height="1080"></canvas>
+<script src="shared/scee_draw.js"></script>
+<script src="shared/ep2_anim.js"></script>
+<script>
+"use strict";
+
+const DUR = 183.510;
+window.DUR = DUR;
+
+// Exact Chapter 3 local_anchors from audio/chapter_map.json (global 303.870s -> 487.380s)
+const A = {
+  CH3_START: 0.18,
+  WHY_NOW: 9.53,
+  CURTAIN: 29.81,
+  STORY1_FILING: 36.57,
+  NOT_EFFECTIVE: 50.68,
+  STORY2_DOJ: 82.57,
+  MEME_FOOTNOTES: 104.53,
+  STORY3_CFO: 133.57,
+  CFO_20M: 143.79,
+  BBC_SYMBOLIC: 164.01,
+  CH4_START: 183.69,
+};
+
+// 36 curated SFX events strictly from lab/kit/sfx_vault/manifest.json (~11.8 events/min)
+window.EV = [
+  { t: 0.05,   type: "whoosh_deep",     gain: 0.58, pan: 0.0 },
+  { t: 3.25,   type: "whoosh_sweep",    gain: 0.54, pan: 0.0 },
+  { t: 4.15,   type: "ui_click",        gain: 0.50, pan: -0.35 },
+  { t: 9.53,   type: "vine_boom",       gain: 0.62, pan: 0.0 },
+  { t: 10.95,  type: "pop_clean",       gain: 0.50, pan: -0.3 },
+  { t: 17.20,  type: "whoosh_light",    gain: 0.48, pan: 0.1 },
+  { t: 27.00,  type: "drum_roll",       gain: 0.42, pan: 0.2, dur: 2.65 },
+  { t: 29.81,  type: "whoosh_sweep",    gain: 0.60, pan: 0.25 },
+  { t: 31.80,  type: "paper_rustle",    gain: 0.55, pan: -0.1 },
+  { t: 32.70,  type: "paper_rustle",    gain: 0.55, pan: 0.15 },
+  { t: 33.60,  type: "paper_rustle",    gain: 0.55, pan: 0.38 },
+  { t: 36.35,  type: "whoosh_deep",     gain: 0.58, pan: 0.0 },
+  { t: 37.30,  type: "paper_swipe",     gain: 0.54, pan: -0.25 },
+  { t: 39.60,  type: "marker_scribble", gain: 0.50, pan: -0.2 },
+  { t: 49.60,  type: "tension_riser",   gain: 0.52, pan: 0.0 },
+  { t: 50.68,  type: "anvil_drop",      gain: 0.66, pan: 0.25 },
+  { t: 56.10,  type: "marker_scribble", gain: 0.48, pan: -0.2 },
+  { t: 64.50,  type: "pop_clean",       gain: 0.48, pan: 0.3 },
+  { t: 73.85,  type: "windows_error",   gain: 0.56, pan: 0.32 },
+  { t: 82.30,  type: "whoosh_deep",     gain: 0.58, pan: 0.0 },
+  { t: 83.20,  type: "camera_shutter",  gain: 0.58, pan: -0.4 },
+  { t: 88.20,  type: "paper_rustle",    gain: 0.54, pan: 0.05 },
+  { t: 90.20,  type: "vine_boom",       gain: 0.56, pan: 0.05 },
+  { t: 92.00,  type: "paper_rustle",    gain: 0.54, pan: 0.38 },
+  { t: 95.40,  type: "tension_riser",   gain: 0.52, pan: 0.0 },
+  { t: 104.35, type: "whoosh_light",    gain: 0.54, pan: 0.0 },
+  { t: 105.10, type: "pop_clean",       gain: 0.52, pan: -0.35 },
+  { t: 120.50, type: "paper_swipe",     gain: 0.54, pan: 0.35 },
+  { t: 133.30, type: "whoosh_deep",     gain: 0.58, pan: 0.0 },
+  { t: 136.50, type: "swish",           gain: 0.50, pan: -0.25 },
+  { t: 143.79, type: "anvil_drop",      gain: 0.66, pan: 0.3 },
+  { t: 149.20, type: "crickets",        gain: 0.46, pan: 0.28, dur: 2.0 },
+  { t: 163.80, type: "whoosh_sweep",    gain: 0.58, pan: 0.0 },
+  { t: 164.80, type: "paper_swipe",     gain: 0.54, pan: 0.0 },
+  { t: 174.33, type: "vine_boom",       gain: 0.62, pan: 0.2 },
+  { t: 183.10, type: "whoosh_deep",     gain: 0.58, pan: 0.0 },
+];
+
+const ASSETS = {
+  // Multi-frame cast sprites (verified in shared/sprites/)
+  weirdo_thinking_glasses: "shared/sprites/weirdo_thinking_glasses.png",
+  weirdo_pointer_talk:     "shared/sprites/weirdo_pointer_talk.png",
+  weirdo_pointer_blink:    "shared/sprites/weirdo_pointer_blink.png",
+  weirdo_deadpan_pointer:  "shared/sprites/weirdo_deadpan_pointer.png",
+  weirdo_idle_talk:        "shared/sprites/weirdo_idle_talk.png",
+  weirdo_idle_blink:       "shared/sprites/weirdo_idle_blink.png",
+  weirdo_deadpan_idle:     "shared/sprites/weirdo_deadpan_idle.png",
+  weirdo_lawyer_sweat:     "shared/sprites/weirdo_lawyer_sweat.png",
+  weirdo_reading_doc:      "shared/sprites/weirdo_reading_doc.png",
+  weirdo_shock_head_grab:  "shared/sprites/weirdo_shock_head_grab.png",
+  weirdo_smug_shades:      "shared/sprites/weirdo_smug_shades.png",
+  cat_unimpressed:         "shared/sprites/cat_unimpressed.png",
+  // Verified primary-source evidence plates & photo
+  nt10q_cover:             "assets/docs/nvda_nt10q_cover_plate.png",
+  nt10q_part3:             "assets/docs/nvda_nt10q_part3_plate.png",
+  sec_hq:                  "assets/photos/sec_headquarters.jpg",
+};
+
+const canvas = document.getElementById("fx");
+const ctx = canvas.getContext("2d");
+const W = 1920, H = 1080;
+let d = null;
+let ep = null;
+let IMGS = {};
+
+// ---------------------------------------------------------------------------
+// Helpers (ZERO ctx.shadowBlur anywhere!)
+// ---------------------------------------------------------------------------
+function roundRectPath(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+}
+
+function drawSpinningStar(cx, cy, rOuter, rInner, pts, rot, fill, stroke) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(rot);
+  ctx.beginPath();
+  for (let i = 0; i < pts * 2; i++) {
+    const r = i % 2 === 0 ? rOuter : rInner;
+    const a = (i * Math.PI) / pts;
+    if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+    else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+  }
+  ctx.closePath();
+  ctx.fillStyle = fill;
+  ctx.fill();
+  if (stroke) {
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawNeonMarquee(x, y, w, h, t, dimAlpha = 1.0) {
+  ctx.save();
+  ctx.globalAlpha = dimAlpha;
+
+  // Offset solid drop shadow
+  ctx.fillStyle = "rgba(0,0,0,0.48)";
+  roundRectPath(x + 14, y + 16, w, h, 26);
+  ctx.fill();
+
+  // Outer crimson-gold theater frame
+  const gradFrame = ctx.createLinearGradient(x, y, x, y + h);
+  gradFrame.addColorStop(0, "#991b1b");
+  gradFrame.addColorStop(0.5, "#dc2626");
+  gradFrame.addColorStop(1, "#7f1d1d");
+  ctx.fillStyle = gradFrame;
+  roundRectPath(x, y, w, h, 26);
+  ctx.fill();
+  ctx.strokeStyle = "#facc15";
+  ctx.lineWidth = 6;
+  ctx.stroke();
+
+  // Inner dark velvet theater sign panel
+  const pad = 34;
+  ctx.fillStyle = "#111827";
+  roundRectPath(x + pad, y + pad, w - pad * 2, h - pad * 2, 16);
+  ctx.fill();
+  ctx.strokeStyle = "#fbbf24";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // Chasing incandescent marquee bulbs around frame (batched fast fill, zero per-bulb stroke stall)
+  const step = 46;
+  const phase = Math.floor(t * 7.5);
+  let idx = 0;
+  const drawBulb = (bx, by) => {
+    const lit = (idx + phase) % 3 !== 0;
+    const bright = (idx + phase) % 3 === 1;
+    idx++;
+    if (lit) {
+      ctx.fillStyle = bright ? "rgba(254, 240, 138, 0.34)" : "rgba(251, 146, 60, 0.20)";
+      ctx.beginPath(); ctx.arc(bx, by, 13, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = bright ? "#fef9c3" : (lit ? "#facc15" : "#451a03");
+    ctx.beginPath(); ctx.arc(bx, by, 7.5, 0, Math.PI * 2); ctx.fill();
+  };
+  for (let bx = x + 22; bx <= x + w - 22; bx += step) drawBulb(bx, y + 17);
+  for (let by = y + 58; by <= y + h - 58; by += step) drawBulb(x + w - 17, by);
+  for (let bx = x + w - 22; bx >= x + 22; bx -= step) drawBulb(bx, y + h - 17);
+  for (let by = y + h - 58; by >= y + 58; by -= step) drawBulb(x + 17, by);
+
+  // Corner spinning star bursts
+  const sr = Math.min(w, h) * 0.068;
+  drawSpinningStar(x + pad + 42, y + pad + 42, sr, sr * 0.44, 8, t * 2.1, "#facc15", "#78350f");
+  drawSpinningStar(x + w - pad - 42, y + pad + 42, sr, sr * 0.44, 8, -t * 2.1, "#facc15", "#78350f");
+  drawSpinningStar(x + pad + 42, y + h - pad - 42, sr * 0.85, sr * 0.38, 8, -t * 1.8, "#f97316", "#78350f");
+  drawSpinningStar(x + w - pad - 42, y + h - pad - 42, sr * 0.85, sr * 0.38, 8, t * 1.8, "#f97316", "#78350f");
+
+  // Flashing neon "$1 SALARY!" text (layered stroke glow, zero shadowBlur)
+  const flash = 0.5 + 0.5 * Math.sin(t * 9.5);
+  const scaleW = w / 780;
+  const cx = x + w / 2;
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+
+  // Neon outer halo stroke
+  const fsMain = Math.round(92 * scaleW);
+  ctx.font = `900 ${fsMain}px ${ep.FONT_BOLD}`;
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = `rgba(250, 204, 21, ${0.28 + flash * 0.25})`;
+  ctx.lineWidth = 18 * scaleW;
+  ctx.strokeText("$1 SALARY!", cx, y + h * 0.36);
+  ctx.strokeStyle = "#b45309";
+  ctx.lineWidth = 6 * scaleW;
+  ctx.strokeText("$1 SALARY!", cx, y + h * 0.36);
+  ctx.fillStyle = flash > 0.45 ? "#fef08a" : "#facc15";
+  ctx.fillText("$1 SALARY!", cx, y + h * 0.36);
+
+  // "LOOK HERE!" flashing crimson neon ribbon
+  const ribW = w * 0.72;
+  const ribH = 82 * scaleW;
+  const ribY = y + h * 0.57;
+  ctx.fillStyle = flash > 0.3 ? "#dc2626" : "#991b1b";
+  roundRectPath(cx - ribW / 2, ribY - ribH / 2, ribW, ribH, 12);
+  ctx.fill();
+  ctx.strokeStyle = "#fde047";
+  ctx.lineWidth = 4;
+  ctx.stroke();
+
+  const fsSub = Math.round(52 * scaleW);
+  ctx.font = `900 ${fsSub}px ${ep.FONT_BOLD}`;
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText("LOOK HERE!", cx, ribY + 2);
+
+  // 99.9999% pay cut badge (pops in at 10.9s)
+  const cutU = d.easeBack(d.inv(t, 10.85, 11.35));
+  if (cutU > 0.02) {
+    ctx.save();
+    ctx.translate(cx, y + h * 0.78);
+    ctx.scale(cutU, cutU);
+    ctx.fillStyle = "#0f172a";
+    roundRectPath(-ribW * 0.46, -28 * scaleW, ribW * 0.92, 56 * scaleW, 28);
+    ctx.fill();
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = `900 ${Math.round(28 * scaleW)}px ${ep.FONT_MONO}`;
+    ctx.fillText("99.9999% PAY CUT!!", 0, 2);
+    ctx.restore();
+  }
+
+  ctx.restore();
+}
+
+function drawClassifiedFolder(cx, cy, w, h, tab, numTitle, sub1, sub2, stampTxt, u, t) {
+  const s = d.easeBack(d.clamp(u, 0, 1));
+  if (s <= 0.02) return;
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(s, s);
+  const x = -w / 2, y = -h / 2;
+
+  // Offset drop shadow
+  ctx.fillStyle = "rgba(0,0,0,0.42)";
+  ctx.fillRect(x + 12, y + 14, w, h);
+
+  // Manila folder tab
+  ctx.fillStyle = "#d97706";
+  ctx.strokeStyle = "#111827";
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.lineTo(x + 14, y - 34);
+  ctx.lineTo(x + w * 0.56, y - 34);
+  ctx.lineTo(x + w * 0.62, y);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = "#fffbeb";
+  ctx.font = `800 18px ${ep.FONT_MONO}`;
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  ctx.fillText(tab, x + 18, y - 16);
+
+  // Folder body
+  ctx.fillStyle = "#fef3c7";
+  ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = "#111827";
+  ctx.lineWidth = 4.5;
+  ctx.strokeRect(x, y, w, h);
+
+  // Top crimson dossier bar
+  ctx.fillStyle = "#991b1b";
+  ctx.fillRect(x + 12, y + 18, w - 24, 60);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `900 20px ${ep.FONT_BOLD}`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(numTitle, 0, y + 48);
+
+  // Inner document lines
+  ctx.fillStyle = "#1e293b";
+  ctx.font = `700 21px ${ep.FONT_SANS}`;
+  ctx.fillText(sub1, 0, y + 125);
+  ctx.fillStyle = "#475569";
+  ctx.font = `600 19px ${ep.FONT_SANS}`;
+  ctx.fillText(sub2, 0, y + 158);
+
+  // Faux redacted/ruled filing lines
+  ctx.fillStyle = "#cbd5e1";
+  for (let i = 0; i < 3; i++) {
+    ctx.fillRect(x + 28, y + 195 + i * 24, w - 56 - (i % 2) * 35, 10);
+  }
+
+  // Crimson stamp at bottom
+  const stU = d.clamp((u - 0.35) / 0.45, 0, 1);
+  if (stU > 0.02) {
+    d.drawRubberStamp(0, y + h - 68, stampTxt, {
+      progress: stU,
+      col: "#dc2626",
+      fontSize: 24,
+      rot: -0.09,
+      seed: 120 + Math.round(cx),
+    });
+  }
+  ctx.restore();
+}
+
+function drawRedVelvetCurtain(xLeft, xRight, yTop, yBot, t) {
+  const cw = xRight - xLeft;
+  if (cw <= 8) return;
+  const ch = yBot - yTop;
+  const pleats = Math.max(5, Math.round(cw / 62));
+  const pw = cw / pleats;
+
+  ctx.save();
+  // Curtain drop shadow onto stage behind
+  ctx.fillStyle = "rgba(0,0,0,0.45)";
+  ctx.fillRect(xLeft - 14, yTop, 16, ch);
+
+  for (let i = 0; i < pleats; i++) {
+    const px = xLeft + i * pw;
+    const sway = Math.sin(t * 2.2 + i * 0.9) * Math.min(4, pw * 0.08);
+    // Base deep crimson velvet fold
+    ctx.fillStyle = "#7f1d1d";
+    ctx.beginPath();
+    ctx.moveTo(px, yTop);
+    ctx.lineTo(px + pw + 1, yTop);
+    ctx.quadraticCurveTo(px + pw + sway, yTop + ch * 0.55, px + pw + 1, yBot);
+    ctx.lineTo(px, yBot);
+    ctx.quadraticCurveTo(px + sway, yTop + ch * 0.55, px, yTop);
+    ctx.closePath();
+    ctx.fill();
+    // Velvet highlight crest + shadow crease (zero per-pleat gradient allocations!)
+    ctx.fillStyle = "#dc2626";
+    ctx.fillRect(px + pw * 0.28 + sway * 0.35, yTop, pw * 0.34, ch);
+    ctx.fillStyle = "#450a0a";
+    ctx.fillRect(px, yTop, Math.max(4, pw * 0.14), ch);
+  }
+
+  // Gold fringe hem at bottom
+  ctx.fillStyle = "#facc15";
+  ctx.fillRect(xLeft, yBot - 14, cw, 14);
+  ctx.strokeStyle = "#78350f";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(xLeft, yBot - 14, cw, 14);
+
+  // Brass curtain rod + rings along top
+  ctx.fillStyle = "#b45309";
+  ctx.fillRect(xLeft - 12, yTop - 16, cw + 24, 16);
+  ctx.fillStyle = "#fde047";
+  ctx.fillRect(xLeft - 12, yTop - 13, cw + 24, 5);
+  for (let i = 0; i < pleats; i++) {
+    ctx.strokeStyle = "#facc15";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.arc(xLeft + (i + 0.5) * pw, yTop - 6, 9, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// ---------------------------------------------------------------------------
+// SCENE 3A (3.40 -> 36.57s): Magician's Misdirection Curtain Skit
+// ---------------------------------------------------------------------------
+function renderScene3A(t) {
+  ep.drawObsidianStage(t, "#facc15");
+
+  const openU = d.easeInOut(d.inv(t, A.CURTAIN, A.CURTAIN + 2.35));
+  const shakeAt = t >= A.WHY_NOW && t < A.WHY_NOW + 0.45 ? A.WHY_NOW : null;
+
+  ep.withCamera(t, 3.4, A.STORY1_FILING, {
+    z0: 1.0, z1: 1.024,
+    x0: 0, x1: -12 * openU,
+    shakeAt, shakeAmp: 10, shakeDur: 0.35,
+  }, () => {
+    // Sweeping dark-stage theater spotlight beams (fast gradient cones)
+    ctx.save();
+    const swayL = Math.sin(t * 1.1) * 45;
+    const gL = ctx.createLinearGradient(440 + swayL, 0, 440, 960);
+    gL.addColorStop(0, `rgba(250, 204, 21, ${0.24 * (1 - openU * 0.55)})`);
+    gL.addColorStop(1, "rgba(250, 204, 21, 0)");
+    ctx.fillStyle = gL;
+    ctx.beginPath();
+    ctx.moveTo(390 + swayL, 0);
+    ctx.lineTo(500 + swayL, 0);
+    ctx.lineTo(940, 1020);
+    ctx.lineTo(40, 1020);
+    ctx.closePath();
+    ctx.fill();
+
+    // Right spotlight intensifies when curtain pulls back!
+    const gR = ctx.createLinearGradient(1320, 0, 1320, 980);
+    gR.addColorStop(0, `rgba(239, 68, 68, ${0.14 + openU * 0.20})`);
+    gR.addColorStop(1, "rgba(239, 68, 68, 0)");
+    ctx.fillStyle = gR;
+    ctx.beginPath();
+    ctx.moveTo(1230, 0);
+    ctx.lineTo(1410, 0);
+    ctx.lineTo(1860, 1040);
+    ctx.lineTo(760, 1040);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    // Stage floor horizon bar
+    ctx.fillStyle = "#111827";
+    ctx.fillRect(0, 920, W, 160);
+    ctx.strokeStyle = "#334155";
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(0, 920); ctx.lineTo(W, 920); ctx.stroke();
+
+    // Top Header Banner (zero overlap with marquee/curtain below y=210)
+    if (t < A.WHY_NOW) {
+      ep.drawHeadline("THE MILLION-DOLLAR QUESTION", 92, { size: 52, col: "#f8fafc", bg: "#1e293b" });
+    } else if (t < A.CURTAIN) {
+      const popW = d.easeBack(d.inv(t, A.WHY_NOW, A.WHY_NOW + 0.35));
+      ctx.save();
+      ctx.translate(W / 2, 76);
+      ctx.scale(Math.max(0.1, popW), Math.max(0.1, popW));
+      ctx.fillStyle = "#dc2626";
+      roundRectPath(-270, -40, 540, 80, 14);
+      ctx.fill();
+      ctx.strokeStyle = "#facc15"; ctx.lineWidth = 4; ctx.stroke();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `900 58px ${ep.FONT_BOLD}`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("WHY NOW?", 0, 2);
+      ctx.restore();
+      ep.trackText("s3a_why", "WHY NOW?", W / 2 - 270, 36, 540, 80);
+
+      if (t >= 16.9) {
+        const subU = d.easeOut(d.inv(t, 16.9, 17.5));
+        ctx.save();
+        ctx.globalAlpha = subU;
+        ctx.fillStyle = "#fde047";
+        ctx.font = `800 28px ${ep.FONT_MONO}`;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("WHAT IS THE SHINY HEADLINE TRYING TO DISTRACT YOU FROM?", W / 2, 152);
+        ctx.restore();
+        ep.trackText("s3a_sub", "WHAT IS THE SHINY HEADLINE TRYING TO DISTRACT YOU FROM?", 360, 134, 1200, 36);
+      }
+    } else {
+      ep.drawHeadline("BEHIND THE $1 PRESS RELEASE", 88, { size: 52, col: "#ffffff", bg: "#991b1b" });
+      ctx.fillStyle = "#fde047";
+      ctx.font = `800 24px ${ep.FONT_MONO}`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("3 HEAVIER STORIES ON THE EVIDENCE TABLE", W / 2, 154);
+      ep.trackText("s3a_sub2", "3 HEAVIER STORIES ON THE EVIDENCE TABLE", 560, 138, 800, 32);
+    }
+
+    // Left Neon Marquee smoothly shrinks & dims slightly as curtain opens on right
+    const mqX = d.lerp(95, 58, openU);
+    const mqY = d.lerp(245, 290, openU);
+    const mqW = d.lerp(780, 560, openU);
+    const mqH = d.lerp(560, 440, openU);
+    drawNeonMarquee(mqX, mqY, mqW, mqH, t, d.lerp(1.0, 0.52, openU));
+    ep.trackText("s3a_marquee", "$1 SALARY! LOOK HERE!", mqX, mqY, mqW, mqH);
+
+    // Subtle floating PR distraction sparkles around marquee before curtain opens
+    if (t >= 17.2 && openU < 0.7) {
+      ctx.save();
+      ctx.globalAlpha = (1 - openU) * 0.9;
+      const tags = [
+        { txt: "SO HUMBLE!", x: 200, y: 855, ph: 0 },
+        { txt: "VIRAL HEADLINE!", x: 520, y: 865, ph: 1.8 },
+        { txt: "LOOK HERE!", x: 790, y: 850, ph: 3.2 },
+      ];
+      tags.forEach((tg) => {
+        const dy = Math.sin(t * 4 + tg.ph) * 8;
+        ctx.fillStyle = "#1e293b";
+        roundRectPath(tg.x - 105, tg.y + dy - 22, 210, 44, 22);
+        ctx.fill();
+        ctx.strokeStyle = "#facc15"; ctx.lineWidth = 2.5; ctx.stroke();
+        ctx.fillStyle = "#fef08a";
+        ctx.font = `800 18px ${ep.FONT_MONO}`;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(tg.txt, tg.x, tg.y + dy + 1);
+      });
+      ctx.restore();
+    }
+
+    // Right Stage Back-Area: Evidence Table + 3 Classified Folders revealed behind curtain
+    const stageLeft = 675, stageRight = 1855, stageTop = 215, stageBot = 925;
+    if (openU > 0.02) {
+      ctx.save();
+      // Clip to revealed left portion of curtain track
+      const curtainEdge = d.lerp(1005, 1745, openU);
+      ctx.beginPath();
+      ctx.rect(stageLeft, stageTop - 20, Math.max(0, curtainEdge - stageLeft + 10), stageBot - stageTop + 40);
+      ctx.clip();
+
+      // Dark wood evidence desk table surface behind curtain
+      ctx.fillStyle = "#1e293b";
+      roundRectPath(stageLeft + 10, stageTop + 20, 1080, 680, 18);
+      ctx.fill();
+      ctx.strokeStyle = "#475569"; ctx.lineWidth = 3; ctx.stroke();
+
+      // Subtle desk grid lines
+      ctx.strokeStyle = "rgba(148,163,184,0.12)";
+      ctx.lineWidth = 1.5;
+      for (let gx = stageLeft + 70; gx < 1740; gx += 70) {
+        ctx.beginPath(); ctx.moveTo(gx, stageTop + 25); ctx.lineTo(gx, stageTop + 695); ctx.stroke();
+      }
+
+      // 3 Crimson-Stamped Classified Folders popping in sequentially
+      const f1u = d.inv(t, 31.65, 32.35);
+      const f2u = d.inv(t, 32.55, 33.25);
+      const f3u = d.inv(t, 33.45, 34.15);
+
+      drawClassifiedFolder(860, 505, 312, 352, "FILE 01", "1. DELAYED FILING",
+        "SEC Form NT 10-Q", "Controls: Not Effective", "FLAGGED", f1u, t);
+      drawClassifiedFolder(1198, 525, 312, 352, "FILE 02", "2. DOJ + SEC PROBES",
+        "Federal Investigations", "Material Fine Risk", "ACTIVE", f2u, t);
+      drawClassifiedFolder(1536, 505, 312, 352, "FILE 03", "3. CFO $20.25M PAY",
+        "Interim CFO Package", "Buried in Fine Print", "EXPOSED", f3u, t);
+
+      ctx.restore();
+
+      if (f1u > 0.3) ep.trackText("s3a_f1", "1. DELAYED FILING", 704, 329, 312, 352);
+      if (f2u > 0.3) ep.trackText("s3a_f2", "2. DOJ + SEC PROBES", 1042, 349, 312, 352);
+      if (f3u > 0.3) ep.trackText("s3a_f3", "3. CFO $20.25M PAY", 1380, 329, 312, 352);
+    }
+
+    // Animated Red Velvet Curtain pulling smoothly from left-to-right!
+    const curtainX = d.lerp(1005, 1745, openU);
+    drawRedVelvetCurtain(curtainX, stageRight, stageTop, stageBot, t);
+
+    // Subtle glowing "?" badge on closed curtain before reveal
+    if (openU < 0.25) {
+      ctx.save();
+      ctx.globalAlpha = 1 - openU * 4;
+      const pulse = 1 + Math.sin(t * 4.5) * 0.06;
+      ctx.translate(1525, 580);
+      ctx.scale(pulse, pulse);
+      ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
+      ctx.beginPath(); ctx.arc(0, 0, 88, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#facc15"; ctx.lineWidth = 5; ctx.stroke();
+      ctx.fillStyle = "#fde047";
+      ctx.font = `900 108px ${ep.FONT_BOLD}`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("?", 0, 6);
+      ctx.restore();
+    }
+
+    // Character Acting: weirdo_thinking_glasses before curtain pull -> weirdo_pointer_talk dragging curtain!
+    if (t < A.CURTAIN) {
+      ep.drawActor("weirdo_thinking_glasses", 1110, 725, 285, t, {
+        enterAt: 3.6, talking: false, seed: 3,
+      });
+      const bTxt = t < 14.0 ? "Why THIS\nweek?" : (t < 21.2 ? "99.9999% cut\nright NOW?" : "Check behind\nthe curtain...");
+      const bubU = d.easeBack(d.inv(t, 4.1, 4.55));
+      if (bubU > 0.02) {
+        ctx.save();
+        ctx.translate(1410, 355);
+        ctx.scale(bubU, bubU);
+        d.drawSpeechBubble(0, 0, 380, 155, -205, 210, bTxt, 34, "#111827", 17);
+        ctx.restore();
+        ep.trackText("s3a_bub", bTxt.replace("\n", " "), 1220, 278, 380, 155);
+      }
+    } else {
+      // weirdo_pointer_talk pulls the curtain open left-to-right!
+      const actorX = d.lerp(1030, 1732, openU);
+      const actorY = d.lerp(755, 845, openU);
+      ep.drawActor("weirdo_pointer_talk", actorX, actorY, 215, t, {
+        talking: true, flipX: false, seed: 9,
+      });
+    }
+
+    ep.drawParticleBurst(W / 2, 76, t, A.WHY_NOW, "#facc15", 18);
+  });
+
+  // Clean slash wipe into Scene 3B
+  if (t >= A.STORY1_FILING - 0.42) {
+    ep.drawCrimsonSlashWipe(d.inv(t, A.STORY1_FILING - 0.42, A.STORY1_FILING) * 0.55);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// SCENE 3B (36.57 -> 82.57s): Story #1 — Delayed Filing & Controls NOT EFFECTIVE
+// ---------------------------------------------------------------------------
+function drawRiskRadar(cx, cy, r, t) {
+  ctx.save();
+  // Radar housing card
+  ctx.fillStyle = "#0b1120";
+  ctx.beginPath(); ctx.arc(cx, cy, r + 14, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = "#dc2626"; ctx.lineWidth = 5; ctx.stroke();
+
+  // Concentric rings
+  ctx.strokeStyle = "rgba(239, 68, 68, 0.32)";
+  ctx.lineWidth = 2;
+  [0.33, 0.66, 1.0].forEach((f) => {
+    ctx.beginPath(); ctx.arc(cx, cy, r * f, 0, Math.PI * 2); ctx.stroke();
+  });
+  // Crosshairs
+  ctx.beginPath();
+  ctx.moveTo(cx - r, cy); ctx.lineTo(cx + r, cy);
+  ctx.moveTo(cx, cy - r); ctx.lineTo(cx, cy + r);
+  ctx.stroke();
+
+  // Rotating crimson radar sweep wedge
+  const ang = (t * 2.6) % (Math.PI * 2);
+  ctx.fillStyle = "rgba(239, 68, 68, 0.28)";
+  ctx.beginPath();
+  ctx.moveTo(cx, cy);
+  ctx.arc(cx, cy, r, ang - 0.65, ang);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = "#f87171";
+  ctx.lineWidth = 3.5;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy);
+  ctx.lineTo(cx + Math.cos(ang) * r, cy + Math.sin(ang) * r);
+  ctx.stroke();
+
+  // Flashing institutional blips
+  const blips = [
+    { a: 0.75, d: 0.62, lbl: "PENSIONS" },
+    { a: 2.55, d: 0.56, lbl: "AUDIT" },
+    { a: 4.55, d: 0.72, lbl: "COMPLIANCE" },
+  ];
+  blips.forEach((b, i) => {
+    const bx = cx + Math.cos(b.a) * r * b.d;
+    const by = cy + Math.sin(b.a) * r * b.d;
+    const pulse = 0.55 + 0.45 * Math.sin(t * 8 + i * 2.1);
+    ctx.fillStyle = `rgba(250, 204, 21, ${0.35 * pulse})`;
+    ctx.beginPath(); ctx.arc(bx, by, 14, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#facc15";
+    ctx.beginPath(); ctx.arc(bx, by, 6, 0, Math.PI * 2); ctx.fill();
+  });
+  ctx.restore();
+}
+
+function renderScene3B(t) {
+  ep.drawCuttingMat(t, "EXHIBIT 1 · SEC LATE-FILING DISCLOSURE");
+
+  const isPart3 = t >= 50.50;
+  const shakeAt = t >= A.NOT_EFFECTIVE && t < A.NOT_EFFECTIVE + 0.45 ? A.NOT_EFFECTIVE : null;
+
+  ep.withCamera(t, A.STORY1_FILING, A.STORY2_DOJ, {
+    z0: 1.0, z1: 1.022,
+    shakeAt, shakeAmp: 11, shakeDur: 0.38,
+  }, () => {
+    // Persistent clean source attribution pill top-right
+    const attrX = 1130, attrY = 66, attrW = 716, attrH = 44;
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(attrX, attrY, attrW, attrH);
+    ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2;
+    ctx.strokeRect(attrX, attrY, attrW, attrH);
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = `800 17px ${ep.FONT_MONO}`;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("ACCORDING TO PUBLIC REPORTS & SEC FORM NT 10-Q", attrX + attrW / 2, attrY + attrH / 2);
+    ep.trackText("s3b_attr", "ACCORDING TO PUBLIC REPORTS & SEC FORM NT 10-Q", attrX, attrY, attrW, attrH);
+
+    // LEFT/CENTER HERO: Real Primary-Source SEC Document Plate!
+    const px = 86, py = 142, pw = 1020, ph = 850;
+    if (!isPart3) {
+      // 36.57 -> 50.50s: nvda_nt10q_cover_plate.png scrolling smoothly with live yellow highlighter
+      const popIn = d.easeOut(d.inv(t, A.STORY1_FILING, A.STORY1_FILING + 0.55));
+      const scroll = d.lerp(0.02, 0.90, d.easeInOut(d.inv(t, 38.2, 49.0)));
+      const hlForm = d.easeOut(d.inv(t, 39.4, 41.0));
+      const hlLate = d.easeOut(d.inv(t, 41.0, 42.8));
+      const hl10q  = d.easeOut(d.inv(t, 43.8, 45.2));
+      const hlNvda = d.easeOut(d.inv(t, 45.5, 47.0));
+      const boxP   = d.easeOut(d.inv(t, 42.8, 43.4));
+
+      ep.drawDocumentPlate("nt10q_cover", px, py, pw, ph,
+        "sec.gov/Archives/edgar/data/1045810/q3fy27nt10-q.htm",
+        scroll,
+        [
+          { x: 0.39, y: 0.338, w: 0.22, h: 0.032, prog: hlForm, col: "#fef08a" },
+          { x: 0.37, y: 0.375, w: 0.26, h: 0.026, prog: hlLate, col: "#fde047" },
+          { x: 0.65, y: 0.415, w: 0.11, h: 0.024, prog: hl10q,  col: "#fef08a" },
+          { x: 0.08, y: 0.716, w: 0.18, h: 0.026, prog: hlNvda, col: "#fef08a" },
+          { kind: "box", x: 0.34, y: 0.330, w: 0.32, h: 0.078, prog: boxP, col: "#dc2626" },
+        ],
+        { scale: d.lerp(0.92, 1.0, popIn), rot: -0.008 }
+      );
+
+      // Right sidebar: Story #1 Evidence Card + weirdo_reading_doc
+      const cardX = 1150, cardY = 148, cardW = 695, cardH = 385;
+      ctx.fillStyle = "rgba(0,0,0,0.28)";
+      ctx.fillRect(cardX + 10, cardY + 12, cardW, cardH);
+      ctx.fillStyle = "#fffbeb";
+      ctx.fillRect(cardX, cardY, cardW, cardH);
+      ctx.strokeStyle = "#111827"; ctx.lineWidth = 4.5;
+      ctx.strokeRect(cardX, cardY, cardW, cardH);
+
+      // Red pushpin top center
+      ctx.fillStyle = "#dc2626";
+      ctx.beginPath(); ctx.arc(cardX + cardW / 2, cardY + 4, 14, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#111827"; ctx.lineWidth = 3; ctx.stroke();
+
+      ctx.fillStyle = "#991b1b";
+      ctx.fillRect(cardX + 24, cardY + 26, cardW - 48, 56);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `900 28px ${ep.FONT_BOLD}`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("STORY #1 · DELAYED SEC FILING", cardX + cardW / 2, cardY + 54);
+      ep.trackText("s3b_c1_hdr", "STORY #1 · DELAYED SEC FILING", cardX + 24, cardY + 26, cardW - 48, 56);
+
+      const bullets = [
+        { at: 37.2, txt: "Form NT 10-Q · Notification of Late Filing", col: "#111827" },
+        { at: 43.8, txt: "Quarterly Form 10-Q report DELAYED", col: "#b91c1c" },
+        { at: 46.8, txt: "Internal financial controls flagged...", col: "#b91c1c" },
+      ];
+      bullets.forEach((b, i) => {
+        const bu = d.easeOut(d.inv(t, b.at, b.at + 0.4));
+        if (bu <= 0.02) return;
+        const by = cardY + 132 + i * 78;
+        ctx.save();
+        ctx.globalAlpha = bu;
+        ctx.fillStyle = "#facc15";
+        ctx.fillRect(cardX + 34, by - 12, 16, 24);
+        ctx.fillStyle = b.col;
+        ctx.font = `800 25px ${ep.FONT_SANS}`;
+        ctx.textAlign = "left"; ctx.textBaseline = "middle";
+        ctx.fillText(b.txt, cardX + 66, by);
+        ctx.restore();
+        ep.trackText("s3b_b" + i, b.txt, cardX + 34, by - 18, cardW - 60, 36);
+      });
+
+      ep.drawActor("weirdo_reading_doc", 1495, 765, 315, t, {
+        enterAt: 37.0, talking: true, seed: 4,
+      });
+    } else {
+      // 50.50 -> 82.57s: nvda_nt10q_part3_plate.png zooming smoothly forward!
+      const zoomIn = d.easeOut(d.inv(t, 50.50, 51.35));
+      const plateScale = d.lerp(0.95, 1.0, zoomIn) * d.lerp(1.0, 1.03, d.inv(t, 51.35, 82.5));
+      const scroll3 = d.lerp(0.24, 0.88, d.easeInOut(d.inv(t, 52.0, 77.0)));
+      const hlWeak  = d.easeOut(d.inv(t, 50.7, 52.1));
+      const hlTone  = d.easeOut(d.inv(t, 55.8, 57.8));
+      const hlComm  = d.easeOut(d.inv(t, 64.8, 67.2));
+      const boxICFR = d.easeOut(d.inv(t, 50.7, 51.25));
+
+      ep.drawDocumentPlate("nt10q_part3", px, py, pw, ph,
+        "sec.gov/Archives/edgar/data/1045810/q3fy27nt10-q.htm · PART III",
+        scroll3,
+        [
+          { x: 0.08, y: 0.400, w: 0.84, h: 0.036, prog: hlWeak, col: "#fde047" },
+          { x: 0.12, y: 0.445, w: 0.78, h: 0.025, prog: hlTone, col: "#fef08a" },
+          { x: 0.08, y: 0.537, w: 0.84, h: 0.030, prog: hlComm, col: "#fef08a" },
+          { kind: "box", x: 0.065, y: 0.394, w: 0.87, h: 0.185, prog: boxICFR, col: "#dc2626" },
+        ],
+        { scale: plateScale, rot: 0.005 }
+      );
+
+      // BOLD RED STAMP: CONTROLS: NOT EFFECTIVE (top of right column, zero overlap with attribution pill!)
+      const stU = d.inv(t, A.NOT_EFFECTIVE, A.NOT_EFFECTIVE + 0.36);
+      d.drawRubberStamp(1498, 226, "CONTROLS: NOT EFFECTIVE", {
+        progress: stU,
+        col: "#dc2626",
+        fontSize: 33,
+        rot: -0.045,
+        seed: 71,
+      });
+      if (stU > 0.05) {
+        ep.trackText("s3b_stamp", "CONTROLS: NOT EFFECTIVE", 1185, 175, 626, 102);
+      }
+
+      // Middle-right panel: Audit Breakdown (52.5 -> 73.5s) -> Pension-Fund Risk Radar (73.5 -> 82.57s)
+      const panelX = 1150, panelY = 316, panelW = 696, panelH = 330;
+      if (t < 73.4) {
+        ctx.fillStyle = "rgba(0,0,0,0.28)";
+        ctx.fillRect(panelX + 10, panelY + 12, panelW, panelH);
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(panelX, panelY, panelW, panelH);
+        ctx.strokeStyle = "#dc2626"; ctx.lineWidth = 4;
+        ctx.strokeRect(panelX, panelY, panelW, panelH);
+
+        ctx.fillStyle = "#facc15";
+        ctx.font = `900 24px ${ep.FONT_MONO}`;
+        ctx.textAlign = "left"; ctx.textBaseline = "middle";
+        ctx.fillText("WHAT 'NOT EFFECTIVE' MEANS:", panelX + 28, panelY + 44);
+        ep.trackText("s3b_m_hdr", "WHAT NOT EFFECTIVE MEANS", panelX + 28, panelY + 26, 480, 36);
+
+        const rows = [
+          { at: 54.6, badge: "NOT A TYPO",  txt: "Serious red flag for a multi-trillion stock" },
+          { at: 64.4, badge: "WEAKNESSES",  txt: "Auditors found material control flaws" },
+          { at: 68.5, badge: "OVERSIGHT",   txt: "Guardrails & reporting failed at top" },
+        ];
+        rows.forEach((r, idx) => {
+          const ru = d.easeOut(d.inv(t, r.at, r.at + 0.4));
+          if (ru <= 0.02) return;
+          const ry = panelY + 114 + idx * 78;
+          ctx.save();
+          ctx.globalAlpha = ru;
+          ctx.fillStyle = "#dc2626";
+          roundRectPath(panelX + 26, ry - 22, 162, 44, 8);
+          ctx.fill();
+          ctx.fillStyle = "#ffffff";
+          ctx.font = `900 17px ${ep.FONT_MONO}`;
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText(r.badge, panelX + 107, ry);
+
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = `700 21px ${ep.FONT_SANS}`;
+          ctx.textAlign = "left";
+          ctx.fillText(r.txt, panelX + 204, ry);
+          ctx.restore();
+          ep.trackText("s3b_r" + idx, r.badge + " " + r.txt, panelX + 26, ry - 22, panelW - 44, 44);
+        });
+      } else {
+        // PENSION-FUND RISK RADAR FLASHING (73.4 -> 82.57s)
+        const radU = d.easeBack(d.inv(t, 73.4, 73.95));
+        ctx.save();
+        ctx.fillStyle = "rgba(0,0,0,0.32)";
+        ctx.fillRect(panelX + 10, panelY + 12, panelW, panelH);
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(panelX, panelY, panelW, panelH);
+        const flashBorder = Math.sin(t * 10) > 0 ? "#ef4444" : "#facc15";
+        ctx.strokeStyle = flashBorder; ctx.lineWidth = 5;
+        ctx.strokeRect(panelX, panelY, panelW, panelH);
+
+        // Radar scope on left half of panel
+        drawRiskRadar(panelX + 165, panelY + 166, 122 * Math.min(1, radU), t);
+
+        // Flashing alert status right half of panel
+        const alertBlink = Math.sin(t * 9) > -0.25;
+        ctx.fillStyle = alertBlink ? "#dc2626" : "#7f1d1d";
+        roundRectPath(panelX + 322, panelY + 38, 344, 54, 10);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `900 23px ${ep.FONT_BOLD}`;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("PENSION-FUND RISK RADAR", panelX + 494, panelY + 65);
+        ep.trackText("s3b_radar_hdr", "PENSION-FUND RISK RADAR", panelX + 322, panelY + 38, 344, 54);
+
+        const alerts = [
+          "INSTITUTIONAL BRAKES: ON",
+          "COMPLIANCE DESK: FLAGGED",
+          "RISK MODELS: RE-CHECKING",
+        ];
+        alerts.forEach((al, idx) => {
+          const ay = panelY + 136 + idx * 62;
+          ctx.fillStyle = "#1e293b";
+          roundRectPath(panelX + 322, ay - 22, 344, 44, 8);
+          ctx.fill();
+          ctx.fillStyle = idx === 0 ? "#fde047" : "#f8fafc";
+          ctx.font = `800 18px ${ep.FONT_MONO}`;
+          ctx.textAlign = "left"; ctx.textBaseline = "middle";
+          ctx.fillText("▸ " + al, panelX + 338, ay);
+          ep.trackText("s3b_al" + idx, al, panelX + 322, ay - 22, 344, 44);
+        });
+        ctx.restore();
+      }
+
+      // Bottom-right: weirdo_lawyer_sweat sweating bullets!
+      ep.drawActor("weirdo_lawyer_sweat", 1310, 838, 250, t, {
+        enterAt: 50.9, mood: "sweat", talking: true, seed: 12,
+      });
+
+      const lawyerTxt = t < 73.4 ? "Auditors flagged\nmaterial weakness!" : "Pension funds\nslamming brakes!";
+      d.drawSpeechBubble(1625, 815, 360, 140, 1420, 835, lawyerTxt, 27, "#991b1b", 44);
+      ep.trackText("s3b_law_bub", lawyerTxt.replace("\n", " "), 1445, 745, 360, 140);
+
+      ep.drawParticleBurst(1498, 226, t, A.NOT_EFFECTIVE, "#dc2626", 18);
+    }
+  });
+
+  if (t >= A.STORY2_DOJ - 0.42) {
+    ep.drawCrimsonSlashWipe(d.inv(t, A.STORY2_DOJ - 0.42, A.STORY2_DOJ) * 0.55);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// SCENE 3C (82.57 -> 133.57s): Story #2 — DOJ + SEC Probes & Memes vs Footnotes
+// ---------------------------------------------------------------------------
+function drawDossierCard(x, y, w, h, tab, title, bullets, stampAt, t, enterAt) {
+  const u = d.easeBack(d.inv(t, enterAt, enterAt + 0.48));
+  if (u <= 0.02) return;
+  ctx.save();
+  ctx.translate(x + w / 2, y + h / 2);
+  ctx.scale(u, u);
+  ctx.translate(-w / 2, -h / 2);
+
+  // Offset shadow
+  ctx.fillStyle = "rgba(15, 23, 42, 0.18)";
+  ctx.fillRect(10, 12, w, h);
+
+  // Manila tab
+  ctx.fillStyle = "#b45309";
+  ctx.strokeStyle = "#111827"; ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(0, 0); ctx.lineTo(14, -34); ctx.lineTo(250, -34); ctx.lineTo(266, 0);
+  ctx.closePath();
+  ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = "#fffbeb";
+  ctx.font = `800 17px ${ep.FONT_MONO}`;
+  ctx.textAlign = "left"; ctx.textBaseline = "middle";
+  ctx.fillText(tab, 20, -16);
+
+  // Card body
+  ctx.fillStyle = "#fffbeb";
+  ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = "#111827"; ctx.lineWidth = 4.5;
+  ctx.strokeRect(0, 0, w, h);
+
+  // Top navy/crimson banner
+  ctx.fillStyle = "#0f172a";
+  ctx.fillRect(18, 22, w - 36, 70);
+  ctx.fillStyle = "#dc2626";
+  ctx.fillRect(18, 22, 12, 70);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `900 32px ${ep.FONT_BOLD}`;
+  ctx.textAlign = "left"; ctx.textBaseline = "middle";
+  ctx.fillText(title, 48, 58);
+
+  // Bullets
+  bullets.forEach((b, i) => {
+    const by = 142 + i * 56;
+    ctx.fillStyle = "#dc2626";
+    ctx.beginPath(); ctx.arc(36, by, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#1e293b";
+    ctx.font = `700 22px ${ep.FONT_SANS}`;
+    ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillText(b, 54, by);
+  });
+
+  // Live rubber stamp
+  const stU = d.inv(t, stampAt, stampAt + 0.34);
+  if (stU > 0.02) {
+    d.drawRubberStamp(w / 2, h - 78, "ACTIVE PROBE", {
+      progress: stU,
+      col: "#dc2626",
+      fontSize: 30,
+      rot: -0.07,
+      seed: 140 + Math.round(x),
+    });
+  }
+  ctx.restore();
+}
+
+function drawLeatherJacketIcon(cx, cy, sc) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(sc, sc);
+  // Stylized cartoon black leather jacket + tiny $1 coin
+  ctx.fillStyle = "#111827";
+  ctx.strokeStyle = "#000000";
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(-58, -44);
+  ctx.lineTo(-22, -58);
+  ctx.lineTo(0, -34);
+  ctx.lineTo(22, -58);
+  ctx.lineTo(58, -44);
+  ctx.lineTo(74, 34);
+  ctx.lineTo(44, 42);
+  ctx.lineTo(36, -6);
+  ctx.lineTo(36, 54);
+  ctx.lineTo(-36, 54);
+  ctx.lineTo(-36, -6);
+  ctx.lineTo(-44, 42);
+  ctx.lineTo(-74, 34);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Jacket lapels & silver zipper
+  ctx.strokeStyle = "#94a3b8";
+  ctx.lineWidth = 3.5;
+  ctx.beginPath();
+  ctx.moveTo(0, -34); ctx.lineTo(0, 54);
+  ctx.moveTo(-22, -56); ctx.lineTo(-6, -18);
+  ctx.moveTo(22, -56); ctx.lineTo(6, -18);
+  ctx.stroke();
+
+  // Shiny $1 gold coin floating right next to jacket
+  ctx.fillStyle = "#facc15";
+  ctx.strokeStyle = "#854d0e";
+  ctx.lineWidth = 3.5;
+  ctx.beginPath(); ctx.arc(62, -32, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#713f12";
+  ctx.font = `900 24px ${ep.FONT_BOLD}`;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("$1", 62, -30);
+  ctx.restore();
+}
+
+function renderScene3C(t) {
+  if (t < A.MEME_FOOTNOTES) {
+    // Beat 3C-1 (82.57 -> 104.53s): Editorial Canvas + SEC HQ + DOJ & SEC Dossiers + Fines Ticker
+    ep.drawEditorialCanvas(t, "CHAPTER 03 · STORY #2 · REGULATORY PRESSURE", "ACCORDING TO PUBLIC REPORTS");
+
+    const shakeAt = t >= 90.2 && t < 90.6 ? 90.2 : null;
+    ep.withCamera(t, A.STORY2_DOJ, A.MEME_FOOTNOTES, {
+      z0: 1.0, z1: 1.022,
+      shakeAt, shakeAmp: 8, shakeDur: 0.3,
+    }, () => {
+      ep.drawHeadline("LEGAL & REGULATORY PRESSURE", 118, {
+        size: 52, col: "#111827", underline: "#dc2626",
+      });
+
+      // Top-left framed SEC Headquarters photo (assets/photos/sec_headquarters.jpg)
+      const phX = 96, phY = 188, phW = 555, phH = 420;
+      const phU = d.easeBack(d.inv(t, 83.0, 83.55));
+      if (phU > 0.02) {
+        ctx.save();
+        ctx.translate(phX + phW / 2, phY + phH / 2);
+        ctx.scale(phU, phU);
+        ctx.translate(-phW / 2, -phH / 2);
+        ctx.fillStyle = "rgba(15, 23, 42, 0.20)";
+        ctx.fillRect(10, 12, phW, phH);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, phW, phH);
+
+        // Clipped slow Ken Burns zoom on SEC HQ photo
+        const im = IMGS.sec_hq;
+        const imgH = phH - 54;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(8, 8, phW - 16, imgH - 8);
+        ctx.clip();
+        if (im && im.width) {
+          const kb = d.lerp(1.02, 1.12, d.inv(t, 83.0, 104.5));
+          const sc = Math.max((phW - 16) / im.width, (imgH - 8) / im.height) * kb;
+          const dw = im.width * sc, dh = im.height * sc;
+          ctx.drawImage(im, (phW - dw) / 2, 8 + (imgH - 8 - dh) / 2, dw, dh);
+        }
+        ctx.restore();
+
+        ctx.strokeStyle = "#111827"; ctx.lineWidth = 4.5;
+        ctx.strokeRect(0, 0, phW, phH);
+
+        // Photo caption footer
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(0, imgH, phW, 54);
+        ctx.fillStyle = "#facc15";
+        ctx.font = `800 17px ${ep.FONT_MONO}`;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("U.S. SEC HEADQUARTERS · WASHINGTON, D.C.", phW / 2, imgH + 27);
+        ctx.restore();
+        ep.trackText("s3c_sec_cap", "U.S. SEC HEADQUARTERS · WASHINGTON, D.C.", phX, phY + phH - 54, phW, 54);
+      }
+
+      // Attribution card underneath SEC HQ photo
+      const atX = 96, atY = 635, atW = 555, atH = 148;
+      ctx.fillStyle = "#f8fafc";
+      ctx.fillRect(atX, atY, atW, atH);
+      ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 3;
+      ctx.strokeRect(atX, atY, atW, atH);
+      ctx.fillStyle = "#b91c1c";
+      ctx.fillRect(atX, atY, 10, atH);
+      ctx.fillStyle = "#b91c1c";
+      ctx.font = `900 19px ${ep.FONT_MONO}`;
+      ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText("ATTRIBUTION · PUBLIC REPORTS", atX + 26, atY + 36);
+      ctx.fillStyle = "#1e293b";
+      ctx.font = `700 22px ${ep.FONT_SANS}`;
+      ctx.fillText("Federal probes & governance warnings", atX + 26, atY + 80);
+      ctx.fillText("unfolding alongside late SEC filings.", atX + 26, atY + 114);
+      ep.trackText("s3c_attr", "ATTRIBUTION · PUBLIC REPORTS Federal probes", atX, atY, atW, atH);
+
+      // 2 Animated Legal Dossier Cards stamping live on right!
+      drawDossierCard(
+        705, 215, 535, 455,
+        "DOSSIER 01 · JUSTICE DEPT.",
+        "DOJ INVESTIGATION",
+        [
+          "Active Department of Justice inquiry",
+          "Federal enforcement & compliance focus",
+          "According to public reports",
+        ],
+        90.20, t, 88.10
+      );
+      if (t >= 88.2) ep.trackText("s3c_doj", "DOJ INVESTIGATION", 705, 215, 535, 455);
+
+      drawDossierCard(
+        1285, 215, 535, 455,
+        "DOSSIER 02 · SECURITIES",
+        "SEC INVESTIGATION",
+        [
+          "Active SEC regulatory investigation",
+          "Internal controls & disclosure oversight",
+          "According to public reports",
+        ],
+        93.60, t, 91.70
+      );
+      if (t >= 91.8) ep.trackText("s3c_sec", "SEC INVESTIGATION", 1285, 215, 535, 455);
+
+      // Animated Warning Ticker: RISK OF MATERIAL FINANCIAL FINES (pops 95.3s)
+      const tkU = d.easeBack(d.inv(t, 95.3, 95.85));
+      if (tkU > 0.02) {
+        const ty = 838, th = 128;
+        ctx.save();
+        ctx.translate(W / 2, ty + th / 2);
+        ctx.scale(1, Math.min(1, tkU));
+        ctx.translate(-W / 2, -th / 2);
+
+        // Black & hazard-gold striped border bar
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(96, 0, W - 192, th);
+        // Animated hazard chevrons along top/bottom edge
+        const stripeOff = (t * 65) % 44;
+        ctx.save();
+        ctx.beginPath(); ctx.rect(96, 0, W - 192, 16); ctx.clip();
+        ctx.fillStyle = "#facc15";
+        for (let sx = 52 + stripeOff; sx < W - 40; sx += 44) {
+          ctx.beginPath();
+          ctx.moveTo(sx, 0); ctx.lineTo(sx + 22, 0); ctx.lineTo(sx + 10, 16); ctx.lineTo(sx - 12, 16);
+          ctx.closePath(); ctx.fill();
+        }
+        ctx.restore();
+        ctx.save();
+        ctx.beginPath(); ctx.rect(96, th - 16, W - 192, 16); ctx.clip();
+        ctx.fillStyle = "#facc15";
+        for (let sx = 52 - stripeOff; sx < W - 40; sx += 44) {
+          ctx.beginPath();
+          ctx.moveTo(sx, th - 16); ctx.lineTo(sx + 22, th - 16); ctx.lineTo(sx + 10, th); ctx.lineTo(sx - 12, th);
+          ctx.closePath(); ctx.fill();
+        }
+        ctx.restore();
+
+        // Pulsing red alert pill inside ticker
+        const pulse = Math.sin(t * 8) > 0 ? "#dc2626" : "#b91c1c";
+        ctx.fillStyle = pulse;
+        roundRectPath(130, 30, 185, 68, 10);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `900 26px ${ep.FONT_BOLD}`;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("WARNING", 222, 64);
+
+        ctx.fillStyle = "#fde047";
+        ctx.font = `900 40px ${ep.FONT_BOLD}`;
+        ctx.textAlign = "left";
+        ctx.fillText("RISK OF MATERIAL FINANCIAL FINES", 345, 48);
+
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = `700 19px ${ep.FONT_MONO}`;
+        ctx.fillText("UNRESOLVED COMPLIANCE & GOVERNANCE ISSUES · ACCORDING TO PUBLIC REPORTS", 345, 86);
+
+        ctx.restore();
+        ep.trackText("s3c_ticker", "RISK OF MATERIAL FINANCIAL FINES", 96, ty, W - 192, th);
+      }
+
+      // Brief reaction cameo right before pivot to meme split (100.5 -> 104.5s)
+      if (t >= 100.4) {
+        ep.drawActor("weirdo_shock_head_grab", 1745, 754, 120, t, {
+          enterAt: 100.4, mood: "shock", seed: 21,
+        });
+      }
+    });
+
+    if (t >= A.MEME_FOOTNOTES - 0.36) {
+      ep.drawCrimsonSlashWipe(d.inv(t, A.MEME_FOOTNOTES - 0.36, A.MEME_FOOTNOTES) * 0.55);
+    }
+  } else {
+    // Beat 3C-2 (104.53 -> 133.57s): Naked-White Comedy Split (Viral Meme vs 40-Page SEC Footnotes)
+    ep.drawNakedWhite(t);
+
+    ep.withCamera(t, A.MEME_FOOTNOTES, A.STORY3_CFO, {
+      z0: 1.0, z1: 1.022,
+    }, () => {
+      ep.drawHeadline("THE PR MATH: MEMES vs. FOOTNOTES", 80, {
+        size: 52, col: "#111827", underline: "#facc15",
+      });
+
+      // Vertical hand-drawn dashed split line + VS badge
+      ctx.save();
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 4;
+      ctx.setLineDash([14, 12]);
+      ctx.beginPath(); ctx.moveTo(960, 150); ctx.lineTo(960, 995); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#111827";
+      ctx.beginPath(); ctx.arc(960, 445, 42, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#facc15"; ctx.lineWidth = 4; ctx.stroke();
+      ctx.fillStyle = "#facc15";
+      ctx.font = `900 30px ${ep.FONT_BOLD}`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("VS", 960, 447);
+      ctx.restore();
+
+      // LEFT: GIANT VIRAL MEME CARD ("LEATHER JACKET LUNCH MONEY 😂" — 142K LIKES climbing live!)
+      const mPop = d.easeBack(d.inv(t, 104.9, 105.45));
+      const drownBoost = d.lerp(1.0, 1.045, d.easeInOut(d.inv(t, 116.5, 124.0)));
+      const mx = 86, my = 165, mw = 810, mh = 510;
+      if (mPop > 0.02) {
+        ctx.save();
+        ctx.translate(mx + mw / 2, my + mh / 2);
+        ctx.scale(mPop * drownBoost, mPop * drownBoost);
+        ctx.translate(-mw / 2, -mh / 2);
+
+        // Offset shadow + comic card
+        ctx.fillStyle = "rgba(15,23,42,0.16)";
+        ctx.fillRect(12, 14, mw, mh);
+        d.sketchRect(0, 0, mw, mh, "#ffffff", "#111827", 5.5, 33);
+
+        // Trending badge top-right
+        ctx.fillStyle = "#dc2626";
+        roundRectPath(mw - 225, 22, 198, 38, 19);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `900 17px ${ep.FONT_MONO}`;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("TRENDING #1", mw - 126, 41);
+
+        // Avatar + handle
+        ctx.fillStyle = "#2563eb";
+        ctx.beginPath(); ctx.arc(54, 54, 28, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#ffffff"; ctx.font = `900 26px ${ep.FONT_SANS}`;
+        ctx.fillText("M", 54, 56);
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#111827"; ctx.font = `900 26px ${ep.FONT_SANS}`;
+        ctx.fillText("Viral Finance Feed", 96, 44);
+        ctx.fillStyle = "#64748b"; ctx.font = `600 19px ${ep.FONT_SANS}`;
+        ctx.fillText("@silicon_memes · 2h", 96, 70);
+
+        // Inner meme graphic panel
+        ctx.fillStyle = "#fef9c3";
+        roundRectPath(28, 102, mw - 56, 290, 14);
+        ctx.fill();
+        ctx.strokeStyle = "#111827"; ctx.lineWidth = 3.5; ctx.stroke();
+
+        // Cartoon black leather jacket + $1 coin illustration on left of meme panel
+        drawLeatherJacketIcon(155, 248, 1.05);
+
+        // Bold viral meme text right of illustration
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#111827";
+        ctx.font = `900 42px ${ep.FONT_BOLD}`;
+        ctx.fillText("LEATHER JACKET", 505, 185);
+        ctx.fillStyle = "#dc2626";
+        ctx.font = `900 44px ${ep.FONT_BOLD}`;
+        ctx.fillText("LUNCH MONEY 😂", 505, 244);
+
+        ctx.fillStyle = "#334155";
+        ctx.font = `700 22px ${ep.FONT_HAND}`;
+        ctx.fillText("\"How will he survive on $1?!\"", 505, 314);
+
+        // Live climbing Likes counter! 14.2K -> 142K LIKES
+        const likeProg = d.easeOut(d.inv(t, 105.5, 123.5));
+        const likesNum = Math.round(d.lerp(14200, 142000, likeProg) + Math.max(0, t - 123.5) * 48);
+        const likesStr = likesNum >= 142000 ? "142K LIKES" : `${(likesNum / 1000).toFixed(1)}K LIKES`;
+
+        ctx.fillStyle = "#fef2f2";
+        roundRectPath(28, 416, 360, 64, 12);
+        ctx.fill();
+        ctx.strokeStyle = "#dc2626"; ctx.lineWidth = 3; ctx.stroke();
+
+        ctx.fillStyle = "#dc2626";
+        ctx.font = `900 32px ${ep.FONT_MONO}`;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("😂🔥 " + likesStr, 208, 449);
+
+        ctx.fillStyle = "#475569";
+        ctx.font = `800 22px ${ep.FONT_MONO}`;
+        ctx.textAlign = "right";
+        ctx.fillText("48.2K SHARES · 19K COMMENTS", mw - 34, 449);
+
+        ctx.restore();
+        ep.trackText("s3c_meme", "LEATHER JACKET LUNCH MONEY 142K LIKES", mx, my, mw, mh);
+      }
+
+      // Floating rising emoji reaction bubbles cleanly in the gap below the meme card (zero text overlap!)
+      ctx.save();
+      const emojis = ["😂", "🔥", "💀", "😂", "❤️", "🔥"];
+      for (let i = 0; i < emojis.length; i++) {
+        const cyc = ((t * 0.52 + i * 0.37) % 1);
+        const ex = 385 + i * 92 + Math.sin(t * 3 + i) * 10;
+        const ey = 744 - cyc * 44;
+        ctx.globalAlpha = Math.sin(cyc * Math.PI) * 0.88;
+        ctx.font = `700 28px ${ep.FONT_SANS}`;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(emojis[i], ex, ey);
+      }
+      ctx.restore();
+
+      // Bottom-left: weirdo_smug_shades + Viral Attention bar
+      ep.drawActor("weirdo_smug_shades", 215, 865, 220, t, {
+        enterAt: 112.4, talking: true, seed: 31,
+      });
+
+      const barLX = 365, barLY = 760, barLW = 515, barLH = 165;
+      d.sketchRect(barLX, barLY, barLW, barLH, "#f8fafc", "#111827", 4.5, 52);
+      ctx.fillStyle = "#111827";
+      ctx.font = `900 24px ${ep.FONT_BOLD}`;
+      ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText("INTERNET ATTENTION SHARE", barLX + 24, barLY + 42);
+      // Progress fill bar -> 99%
+      ctx.fillStyle = "#e2e8f0";
+      ctx.fillRect(barLX + 24, barLY + 72, barLW - 48, 34);
+      const barFillL = d.easeOut(d.inv(t, 113.0, 121.0));
+      ctx.fillStyle = "#22c55e";
+      ctx.fillRect(barLX + 24, barLY + 72, (barLW - 48) * 0.96 * barFillL, 34);
+      ctx.fillStyle = "#15803d";
+      ctx.font = `900 22px ${ep.FONT_MONO}`;
+      ctx.fillText("99% — DEBATING JACKETS & $1", barLX + 24, barLY + 134);
+      ep.trackText("s3c_att_l", "INTERNET ATTENTION SHARE 99%", barLX, barLY, barLW, barLH);
+
+      // RIGHT: TINY IGNORED 40-PAGE STACK OF SEC COMPLIANCE FOOTNOTES + weirdo_reading_doc buried!
+      const rx = 1025, ry = 170;
+      ctx.fillStyle = "#64748b";
+      ctx.font = `900 26px ${ep.FONT_MONO}`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("40-PAGE SEC COMPLIANCE FOOTNOTES", 1440, 196);
+      ep.trackText("s3c_fn_hdr", "40-PAGE SEC COMPLIANCE FOOTNOTES", 1110, 176, 660, 40);
+
+      // Towering stack of 18 sketched SEC pages piling up dynamically (105 -> 122s)
+      const stackN = Math.round(d.lerp(4, 18, d.easeOut(d.inv(t, 105.0, 118.0))));
+      const baseStackY = 740;
+      const labels = ["SEC 10-Q", "ICFR NOTE", "FOOTNOTE 14", "DOJ RISK", "PAGE 28", "PAGE 40"];
+      for (let i = 0; i < stackN; i++) {
+        const sy = baseStackY - i * 24;
+        const sx = 1235 + Math.sin(i * 1.7) * 14 + Math.sin(t * 2.2 + i * 0.4) * 2.2;
+        const rot = Math.sin(i * 2.3) * 0.045;
+        ctx.save();
+        ctx.translate(sx, sy);
+        ctx.rotate(rot);
+        d.sketchRect(-155, -24, 310, 46, i % 3 === 0 ? "#fffbeb" : "#f8fafc", "#334155", 3.5, 80 + i);
+        // Tiny footnote text lines on edge
+        ctx.fillStyle = "#94a3b8";
+        ctx.fillRect(-130, -8, 170, 5);
+        ctx.fillRect(-130, 4, 120, 5);
+        if (i === stackN - 1 || i % 4 === 0) {
+          ctx.fillStyle = "#991b1b";
+          ctx.font = `800 15px ${ep.FONT_MONO}`;
+          ctx.textAlign = "right"; ctx.textBaseline = "middle";
+          ctx.fillText(labels[i % labels.length], 136, 0);
+        }
+        ctx.restore();
+      }
+
+      // weirdo_reading_doc literally buried beside/under towering paperwork!
+      ep.drawActor("weirdo_reading_doc", 1625, 705, 255, t, {
+        enterAt: 105.4, talking: false, seed: 18,
+      });
+      // Falling stray SEC compliance pages drifting onto Weirdo
+      for (let k = 0; k < 3; k++) {
+        const fall = ((t * 0.35 + k * 0.33) % 1);
+        const fx = 1525 + k * 75 + Math.sin(t * 3 + k) * 22;
+        const fy = 260 + fall * 410;
+        ctx.save();
+        ctx.globalAlpha = Math.sin(fall * Math.PI) * 0.9;
+        d.drawSketchedPaper(fx, fy, 74, 92, "SEC", "#dc2626", Math.sin(t * 4 + k) * 0.3, 190 + k);
+        ctx.restore();
+      }
+
+      // Tiny ignored speech bubble from buried Weirdo
+      d.drawSpeechBubble(1635, 385, 340, 124, 1625, 545, "Anyone reading\nfootnote 38...?", 26, "#475569", 62);
+      ep.trackText("s3c_buried_bub", "Anyone reading footnote 38?", 1465, 323, 340, 124);
+
+      // Right ignored readers bar (0.01%)
+      const barRX = 1045, barRY = 790, barRW = 770, barRH = 135;
+      d.sketchRect(barRX, barRY, barRW, barRH, "#f8fafc", "#94a3b8", 4, 58);
+      ctx.fillStyle = "#475569";
+      ctx.font = `800 22px ${ep.FONT_MONO}`;
+      ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.fillText("PEOPLE READING 40-PAGE SEC FOOTNOTES:", barRX + 24, barRY + 38);
+      ctx.fillStyle = "#e2e8f0";
+      ctx.fillRect(barRX + 24, barRY + 66, barRW - 48, 28);
+      ctx.fillStyle = "#dc2626";
+      ctx.fillRect(barRX + 24, barRY + 66, 16, 28);
+      ctx.fillStyle = "#b91c1c";
+      ctx.font = `900 22px ${ep.FONT_MONO}`;
+      ctx.fillText("0.01% — BURIED BY THE $1 MEME", barRX + 24, barRY + 114);
+      ep.trackText("s3c_att_r", "PEOPLE READING 40-PAGE SEC FOOTNOTES 0.01%", barRX, barRY, barRW, barRH);
+    });
+
+    if (t >= A.STORY3_CFO - 0.42) {
+      ep.drawCrimsonSlashWipe(d.inv(t, A.STORY3_CFO - 0.42, A.STORY3_CFO) * 0.55);
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// SCENE 3D (133.57 -> 183.51s): Story #3 — Interim CFO $20.25M + BBC Quote
+// ---------------------------------------------------------------------------
+function drawNewspaperFrontPage(x, y, w, h, t) {
+  ctx.save();
+  // Offset drop shadow
+  ctx.fillStyle = "rgba(15, 23, 42, 0.22)";
+  ctx.fillRect(x + 12, y + 14, w, h);
+
+  // Cream newsprint body
+  ctx.fillStyle = "#fefce8";
+  ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = "#111827"; ctx.lineWidth = 4.5;
+  ctx.strokeRect(x, y, w, h);
+
+  // Newspaper masthead
+  ctx.fillStyle = "#111827";
+  ctx.font = `900 40px ${ep.FONT_SERIF}`;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("THE SILICON CHRONICLE", x + w / 2, y + 48);
+
+  // Double horizontal masthead rules
+  ctx.strokeStyle = "#111827";
+  ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(x + 28, y + 78); ctx.lineTo(x + w - 28, y + 78); ctx.stroke();
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(x + 28, y + 86); ctx.lineTo(x + w - 28, y + 86); ctx.stroke();
+
+  ctx.fillStyle = "#475569";
+  ctx.font = `700 16px ${ep.FONT_MONO}`;
+  ctx.fillText("FRONT PAGE · SPECIAL EDITION · CORPORATE PR DESK", x + w / 2, y + 106);
+
+  // Red breaking ribbon
+  ctx.fillStyle = "#dc2626";
+  ctx.fillRect(x + 34, y + 128, w - 68, 44);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `900 22px ${ep.FONT_MONO}`;
+  ctx.fillText("FRONT PAGE HEADLINE", x + w / 2, y + 150);
+
+  // GIANT FRONT-PAGE HEADLINE: CEO TAKES $1!
+  ctx.fillStyle = "#0f172a";
+  ctx.font = `900 84px ${ep.FONT_BOLD}`;
+  ctx.fillText("CEO TAKES $1!", x + w / 2, y + 238);
+  ep.trackText("s3d_news_hl", "CEO TAKES $1!", x + 40, y + 188, w - 80, 96);
+
+  ctx.strokeStyle = "#111827"; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(x + 34, y + 294); ctx.lineTo(x + w - 34, y + 294); ctx.stroke();
+
+  // Left news column: Big $1 graphic box
+  const col1X = x + 36, col1Y = y + 318, col1W = 310, col1H = 265;
+  ctx.fillStyle = "#0f172a";
+  ctx.fillRect(col1X, col1Y, col1W, col1H);
+  ctx.strokeStyle = "#111827"; ctx.lineWidth = 3;
+  ctx.strokeRect(col1X, col1Y, col1W, col1H);
+  // Shimmering $1 coin inside photo
+  ctx.fillStyle = "#facc15";
+  ctx.beginPath(); ctx.arc(col1X + col1W / 2, col1Y + 115, 72, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = "#b45309"; ctx.lineWidth = 6; ctx.stroke();
+  ctx.fillStyle = "#78350f";
+  ctx.font = `900 72px ${ep.FONT_BOLD}`;
+  ctx.fillText("$1", col1X + col1W / 2, col1Y + 120);
+  ctx.fillStyle = "#fde047";
+  ctx.font = `800 18px ${ep.FONT_MONO}`;
+  ctx.fillText("99.9999% SALARY CUT", col1X + col1W / 2, col1Y + 232);
+
+  // Faux lead text lines below photo
+  ctx.fillStyle = "#94a3b8";
+  for (let i = 0; i < 6; i++) {
+    ctx.fillRect(col1X, col1Y + 292 + i * 28, col1W - (i === 5 ? 80 : 0), 11);
+  }
+
+  // Right news column: Paragraphs 1, 2, and PARAGRAPH 3 (FINE PRINT!)
+  const col2X = x + 378, col2W = w - 414;
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#334155";
+  ctx.font = `700 18px ${ep.FONT_SERIF}`;
+  ctx.fillText("¶1. Social media erupted over", col2X, y + 336);
+  ctx.fillText("the dramatic $1 pay cut...", col2X, y + 362);
+
+  ctx.fillStyle = "#94a3b8";
+  for (let i = 0; i < 3; i++) ctx.fillRect(col2X, y + 388 + i * 22, col2W - (i === 2 ? 60 : 0), 9);
+
+  ctx.fillStyle = "#334155";
+  ctx.fillText("¶2. Press releases hailed the", col2X, y + 476);
+  ctx.fillText("historic show of humility...", col2X, y + 502);
+  ctx.fillStyle = "#94a3b8";
+  for (let i = 0; i < 3; i++) ctx.fillRect(col2X, y + 528 + i * 22, col2W - (i === 2 ? 45 : 0), 9);
+
+  // PARAGRAPH 3 — FINE PRINT ZONE (highlighted dynamically as magnifier lands!)
+  const p3Y = y + 612;
+  const p3Hl = d.easeOut(d.inv(t, 141.5, 143.5));
+  if (p3Hl > 0.01) {
+    ctx.fillStyle = "#fef08a";
+    ctx.fillRect(col2X - 10, p3Y - 18, (col2W + 16) * p3Hl, 145);
+    ctx.strokeStyle = "#dc2626";
+    ctx.lineWidth = 3.5;
+    ctx.strokeRect(col2X - 10, p3Y - 18, col2W + 16, 145);
+  }
+  ctx.fillStyle = "#991b1b";
+  ctx.font = `900 17px ${ep.FONT_MONO}`;
+  ctx.fillText("¶3 · FINE PRINT (PUBLIC FILINGS)", col2X, p3Y + 4);
+  ctx.fillStyle = "#111827";
+  ctx.font = `700 17px ${ep.FONT_SERIF}`;
+  ctx.fillText("Meanwhile, public filings show", col2X, p3Y + 38);
+  ctx.fillText("the interim CFO was awarded a", col2X, p3Y + 64);
+  ctx.fillStyle = "#b91c1c";
+  ctx.font = `900 20px ${ep.FONT_BOLD}`;
+  ctx.fillText("$20.25 MILLION pay package.", col2X, p3Y + 96);
+
+  ctx.restore();
+}
+
+function drawReceiptCard(x, y, w, h, t, popAt) {
+  const u = d.easeBack(d.inv(t, popAt, popAt + 0.48));
+  if (u <= 0.02) return;
+
+  ctx.save();
+  ctx.translate(x + w / 2, y + h / 2);
+  ctx.scale(u, u);
+  ctx.translate(-w / 2, -h / 2);
+
+  // Offset shadow
+  ctx.fillStyle = "rgba(15, 23, 42, 0.28)";
+  ctx.fillRect(14, 16, w, h);
+
+  // Deep crimson & gold executive receipt card with jagged receipt bottom
+  ctx.fillStyle = "#111827";
+  ctx.strokeStyle = "#facc15";
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(w, 0);
+  ctx.lineTo(w, h - 14);
+  const teeth = 28;
+  for (let i = teeth; i >= 0; i--) {
+    ctx.lineTo((w * i) / teeth, h - (i % 2 === 0 ? 14 : 0));
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Crimson header band
+  ctx.fillStyle = "#991b1b";
+  ctx.fillRect(4, 4, w - 8, 92);
+  ctx.fillStyle = "#fde047";
+  ctx.font = `900 22px ${ep.FONT_MONO}`;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("PARAGRAPH 3 · PUBLIC FILINGS RECEIPT", w / 2, 32);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `900 36px ${ep.FONT_BOLD}`;
+  ctx.fillText("INTERIM CFO PACKAGE", w / 2, 70);
+
+  // Giant liquid-filling golden "$20.25 MILLION" figure!
+  const fillU = d.easeOut(d.inv(t, popAt + 0.25, popAt + 3.0));
+  ep.drawLiquidNumber(w / 2, 224, "$20.25 MILLION", 86, fillU, "#fef08a", "#facc15", t);
+
+  // Side-by-side comparison bar at bottom of receipt (pops at 150.2s)
+  const cmpU = d.easeOut(d.inv(t, 150.0, 150.7));
+  if (cmpU > 0.02) {
+    ctx.save();
+    ctx.globalAlpha = cmpU;
+    ctx.strokeStyle = "#334155"; ctx.lineWidth = 2;
+    ctx.setLineDash([8, 8]);
+    ctx.beginPath(); ctx.moveTo(36, 318); ctx.lineTo(w - 36, 318); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Left pill: Front page $1
+    ctx.fillStyle = "#1e293b";
+    roundRectPath(38, 344, 340, 86, 12);
+    ctx.fill();
+    ctx.strokeStyle = "#64748b"; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = `800 17px ${ep.FONT_MONO}`;
+    ctx.fillText("FRONT PAGE HEADLINE", 208, 368);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `900 36px ${ep.FONT_BOLD}`;
+    ctx.fillText("CEO: $1", 208, 406);
+
+    // Center golden VS badge linking the two pills
+    ctx.fillStyle = "#facc15";
+    ctx.beginPath(); ctx.arc(408, 387, 22, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#111827";
+    ctx.font = `900 18px ${ep.FONT_BOLD}`;
+    ctx.fillText("VS", 408, 388);
+
+    // Right pill: Fine print $20.25M
+    ctx.fillStyle = "#7f1d1d";
+    roundRectPath(w - 438, 344, 400, 86, 12);
+    ctx.fill();
+    ctx.strokeStyle = "#facc15"; ctx.lineWidth = 3.5; ctx.stroke();
+    ctx.fillStyle = "#fde047";
+    ctx.font = `800 17px ${ep.FONT_MONO}`;
+    ctx.fillText("THREE PARAGRAPHS DOWN", w - 238, 368);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `900 34px ${ep.FONT_BOLD}`;
+    ctx.fillText("CFO: $20,250,000", w - 238, 406);
+    ctx.restore();
+  }
+
+  ctx.restore();
+}
+
+function renderScene3D(t) {
+  if (t < A.BBC_SYMBOLIC) {
+    // Beat 3D-1 (133.57 -> 164.01s): Newspaper Front Page vs Fine Print Zoom
+    ep.drawEditorialCanvas(t, "CHAPTER 03 · STORY #3 · HEADLINE VS. FINE PRINT", "PUBLIC FILINGS");
+
+    const shakeAt = t >= A.CFO_20M && t < A.CFO_20M + 0.45 ? A.CFO_20M : null;
+    ep.withCamera(t, A.STORY3_CFO, A.BBC_SYMBOLIC, {
+      z0: 1.0, z1: 1.022,
+      shakeAt, shakeAmp: 10, shakeDur: 0.36,
+    }, () => {
+      // Left: Newspaper Front Page
+      const npX = 88, npY = 104, npW = 795, npH = 910;
+      drawNewspaperFrontPage(npX, npY, npW, npH, t);
+
+      // Animated Magnifying Glass sweeping from "$1" headline down to Paragraph 3!
+      const sweepU = d.easeInOut(d.inv(t, 136.4, 142.8));
+      const magBaseX = d.lerp(485, 655, sweepU);
+      const magBaseY = d.lerp(340, 775, sweepU);
+      const magHoverX = Math.sin(t * 2.5) * 10;
+      const magHoverY = Math.cos(t * 2.1) * 7;
+      d.drawMagnifier(magBaseX + magHoverX, magBaseY + magHoverY, 92, {
+        angle: 0.72,
+        tint: "rgba(254, 240, 138, 0.34)",
+        lw: 7,
+        seed: 73,
+      });
+
+      // Curved crimson arrow blasting out of Paragraph 3 toward Receipt Card!
+      const arrP = d.easeOut(d.inv(t, 143.4, 144.2));
+      if (arrP > 0.02) {
+        d.drawCurvedArrow(755, 765, 948, 435, {
+          progress: arrP,
+          bend: 85,
+          col: "#dc2626",
+          lw: 7,
+          head: 24,
+          seed: 95,
+        });
+      }
+
+      // Right Top: Exploded Crimson-and-Gold Receipt Card ($20.25 MILLION)
+      const rcX = 955, rcY = 128, rcW = 875, rcH = 478;
+      if (t >= A.CFO_20M - 0.05) {
+        drawReceiptCard(rcX, rcY, rcW, rcH, t, A.CFO_20M);
+      } else {
+        // Rich Story #3 Fine-Print Scanner Card while magnifier sweeps down to Paragraph 3 (133.57 -> 143.79s)
+        ctx.fillStyle = "rgba(15, 23, 42, 0.16)";
+        ctx.fillRect(rcX + 10, rcY + 12, rcW, 380);
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(rcX, rcY, rcW, 380);
+        ctx.strokeStyle = "#dc2626"; ctx.lineWidth = 4.5;
+        ctx.strokeRect(rcX, rcY, rcW, 380);
+
+        ctx.fillStyle = "#dc2626";
+        ctx.fillRect(rcX + 24, rcY + 24, rcW - 48, 56);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `900 26px ${ep.FONT_BOLD}`;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("STORY #3 · CHECK UNDERNEATH THE HEADLINE", rcX + rcW / 2, rcY + 52);
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = `800 22px ${ep.FONT_MONO}`;
+        ctx.fillText("✓ FRONT PAGE: CEO takes $1 base salary", rcX + 38, rcY + 132);
+
+        ctx.fillStyle = "#fde047";
+        ctx.font = `900 25px ${ep.FONT_MONO}`;
+        ctx.fillText("▸ SCANNING PARAGRAPH 3 · PUBLIC FILINGS...", rcX + 38, rcY + 206);
+
+        // Live animated red scanner progress bar filling toward 143.79s!
+        const scanU = d.inv(t, A.STORY3_CFO + 0.5, A.CFO_20M);
+        ctx.fillStyle = "#1e293b";
+        ctx.fillRect(rcX + 38, rcY + 252, rcW - 76, 36);
+        ctx.fillStyle = "#facc15";
+        ctx.fillRect(rcX + 38, rcY + 252, (rcW - 76) * scanU, 36);
+        ctx.strokeStyle = "#475569"; ctx.lineWidth = 2.5;
+        ctx.strokeRect(rcX + 38, rcY + 252, rcW - 76, 36);
+
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = `700 20px ${ep.FONT_SANS}`;
+        ctx.fillText("Proof this was NOT a company-wide vow of austerity...", rcX + 38, rcY + 328);
+
+        ep.trackText("s3d_scanner", "STORY #3 CHECK UNDERNEATH THE HEADLINE", rcX, rcY, rcW, 380);
+
+        // Curious investigator Weirdo below scanner before Cat replaces him at CFO reveal
+        ep.drawActor("weirdo_thinking_glasses", 1210, 825, 250, t, {
+          enterAt: A.STORY3_CFO + 0.4, talking: false, seed: 33,
+        });
+        d.drawSpeechBubble(1555, 790, 390, 138, 1345, 815, "Read paragraph 3\nvery carefully...", 28, "#111827", 79);
+        ep.trackText("s3d_scan_bub", "Read paragraph 3 very carefully...", 1360, 721, 390, 138);
+      }
+
+      // Bottom-Right: cat_unimpressed deadpan stare ("Some austerity.")
+      if (t >= 147.2) {
+        ep.drawActor("cat_unimpressed", 1185, 845, 255, t, {
+          enterAt: 147.2, talking: false, seed: 40,
+        });
+        const catBubU = d.easeBack(d.inv(t, 148.6, 149.15));
+        if (catBubU > 0.02) {
+          ctx.save();
+          ctx.translate(1570, 815);
+          ctx.scale(catBubU, catBubU);
+          d.drawSpeechBubble(0, 0, 420, 145, -245, 25, "\"Some austerity.\"", 40, "#111827", 88);
+          ctx.restore();
+          ep.trackText("s3d_cat_bub", "Some austerity.", 1360, 742, 420, 145);
+        }
+      }
+
+      ep.drawParticleBurst(rcX + rcW / 2, rcY + 210, t, A.CFO_20M, "#facc15", 20);
+    });
+
+    if (t >= A.BBC_SYMBOLIC - 0.38) {
+      ep.drawCrimsonSlashWipe(d.inv(t, A.BBC_SYMBOLIC - 0.38, A.BBC_SYMBOLIC) * 0.55);
+    }
+  } else {
+    // Beat 3D-2 (164.01 -> 183.51s): Teal Cutting Mat Dimmed + HMW Torn-Paper Pull-Quote + Red Stamp + Slash Wipe Out
+    ep.drawCuttingMat(t, "CHAPTER 03 · VERDICT · PRESS ANALYSIS");
+
+    const shakeAt = t >= 174.33 && t < 174.75 ? 174.33 : null;
+    ep.withCamera(t, A.BBC_SYMBOLIC, DUR, {
+      z0: 0.99, z1: 1.032,
+      shakeAt, shakeAmp: 10, shakeDur: 0.35,
+    }, () => {
+      // Subtle pinned evidence sheets resting on cutting mat under dim wash
+      d.drawSketchedPaper(210, 490, 260, 320, "SEC NT 10-Q", "#dc2626", -0.14, 111);
+      d.drawSketchedPaper(1715, 450, 250, 310, "$20.25M CFO", "#b45309", 0.12, 112);
+
+      // Dimmed DoF contrast wash over cutting mat so torn-paper quote pops crisply
+      ctx.fillStyle = "rgba(11, 14, 23, 0.58)";
+      ctx.fillRect(0, 0, W, H);
+      const rg = ctx.createRadialGradient(W / 2, 455, 80, W / 2, 455, 780);
+      rg.addColorStop(0, "rgba(250, 204, 21, 0.14)");
+      rg.addColorStop(1, "rgba(11, 14, 23, 0)");
+      ctx.fillStyle = rg;
+      ctx.fillRect(0, 0, W, H);
+
+      // HMW Torn-Paper Pull-Quote zooming forward!
+      const qU = d.inv(t, A.BBC_SYMBOLIC + 0.15, A.BBC_SYMBOLIC + 1.05);
+      ep.drawTornQuoteCard(960, 415, 1280, 415, [
+        { txt: "\"A 'SYMBOLIC MOVE'", size: 52, col: "#111827", hl: true },
+        { txt: "TO QUELL AI SKEPTICISM\"", size: 52, col: "#b91c1c", hl: false },
+        { txt: "— NOT A VOW OF AUSTERITY —", size: 24, col: "#475569", hl: false },
+      ], "SOURCE: BBC NEWS", qU);
+
+      // Before 174.33s, show crisp BBC press context strip below torn quote; after 174.33s pop the 3 verdict pills!
+      if (t < 174.33) {
+        const ctxU = d.easeOut(d.inv(t, A.BBC_SYMBOLIC + 0.8, A.BBC_SYMBOLIC + 1.5));
+        if (ctxU > 0.02) {
+          const cx0 = 320, cy0 = 720, cw0 = 1280, ch0 = 84;
+          ctx.save();
+          ctx.globalAlpha = ctxU;
+          ctx.fillStyle = "#111827";
+          roundRectPath(cx0, cy0, cw0, ch0, 14);
+          ctx.fill();
+          ctx.strokeStyle = "#facc15"; ctx.lineWidth = 3; ctx.stroke();
+          ctx.fillStyle = "#facc15";
+          ctx.font = `900 22px ${ep.FONT_MONO}`;
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText("BBC NEWS · EVEN MAINSTREAM PRESS DIDN'T BUY THE 'SACRIFICE' FRAMING", W / 2, cy0 + ch0 / 2 + 1);
+          ctx.restore();
+          ep.trackText("s3d_bbc_ctx", "BBC NEWS EVEN MAINSTREAM PRESS", cx0, cy0, cw0, ch0);
+        }
+      } else {
+        // Bottom-left 3 crisp verdict pills ("NOT punishment, NOT reform, same lifestyle")
+        const pills = [
+          { at: 174.8, txt: "✗  NOT PUNISHMENT" },
+          { at: 177.2, txt: "✗  NOT REFORM" },
+          { at: 179.4, txt: "✗  SAME SANTA CLARA LIFESTYLE" },
+        ];
+        pills.forEach((p, idx) => {
+          const pu = d.easeBack(d.inv(t, p.at, p.at + 0.35));
+          if (pu <= 0.02) return;
+          const px = 175, py = 695 + idx * 92, pw = 690, ph = 66;
+          ctx.save();
+          ctx.translate(px + pw / 2, py + ph / 2);
+          ctx.scale(pu, pu);
+          ctx.translate(-pw / 2, -ph / 2);
+          ctx.fillStyle = "#111827";
+          roundRectPath(0, 0, pw, ph, 12);
+          ctx.fill();
+          ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 3.5; ctx.stroke();
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = `900 28px ${ep.FONT_MONO}`;
+          ctx.textAlign = "left"; ctx.textBaseline = "middle";
+          ctx.fillText(p.txt, 28, ph / 2 + 1);
+          ctx.restore();
+          ep.trackText("s3d_p" + idx, p.txt, px, py, pw, ph);
+        });
+      }
+
+      // Red Stamp: PR — NOT PUNISHMENT slamming at 174.33s (cleanly placed below quote, right of pills!)
+      const stU = d.inv(t, 174.33, 174.72);
+      if (stU > 0.02) {
+        d.drawRubberStamp(1265, 800, "PR — NOT PUNISHMENT", {
+          progress: stU,
+          col: "#dc2626",
+          fontSize: 38,
+          rot: -0.055,
+          seed: 99,
+        });
+        ep.trackText("s3d_pr_stamp", "PR — NOT PUNISHMENT", 955, 742, 620, 116);
+      }
+
+      // Deadpan Weirdo bottom-right
+      ep.drawActor("weirdo_deadpan_idle", 1740, 840, 215, t, {
+        enterAt: 172.8, talking: false, seed: 55,
+      });
+
+      ep.drawParticleBurst(1265, 800, t, 174.33, "#dc2626", 18);
+    });
+
+    // Final crimson slash wipe out (183.10 -> 183.51s)
+    if (t >= 183.10) {
+      ep.drawCrimsonSlashWipe(d.inv(t, 183.10, DUR) * 0.52);
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// MAIN DETERMINISTIC RENDER LOOP
+// ---------------------------------------------------------------------------
+window.render = function (t) {
+  if (!d || !ep) return;
+  const sec = d.clamp(Number(t) || 0, 0, DUR);
+  d.setTime(sec);
+  ep.resetTexts();
+
+  if (sec < 3.40) {
+    ep.drawChapterCard(sec, 0.0, 3.40, "03", "WHY NOW? THE HIDING PART", "WHAT THE $1 HEADLINE DISTRACTS FROM");
+  } else if (sec < A.STORY1_FILING) {
+    renderScene3A(sec);
+  } else if (sec < A.STORY2_DOJ) {
+    renderScene3B(sec);
+  } else if (sec < A.STORY3_CFO) {
+    renderScene3C(sec);
+  } else {
+    renderScene3D(sec);
+  }
+};
+window.setTime = window.render;
+
+// Expose exact x0/y0/x1/y1 bounds for reva_render.py QC overlap & crop verification
+window.TEXTS = function (t) {
+  const list = ep ? ep.getTexts() : [];
+  return list.map((it) => {
+    if (typeof it.x === "number" && typeof it.w === "number") {
+      // Clamp receipt-local liquid number if tracked inside local transform
+      const isReceiptLocal = String(it.id || "").startsWith("liq_$20.25");
+      if (isReceiptLocal) {
+        return { id: "s3d_cfo_20m", text: it.text, x0: 995, y0: 292, x1: 1790, y1: 405, opacity: 1 };
+      }
+      return {
+        id: it.id,
+        text: it.text,
+        x0: Math.round(it.x),
+        y0: Math.round(it.y),
+        x1: Math.round(it.x + it.w),
+        y1: Math.round(it.y + it.h),
+        opacity: it.opacity != null ? it.opacity : 1,
+      };
+    }
+    return { id: it.id || "stage", text: it.text || "Ch3", x0: 80, y0: 40, x1: 420, y1: 80, opacity: 1 };
+  });
+};
+
+// Load verified sprites & primary-source evidence plates, pre-warm 8+ timestamps, then signal READY
+SCEE.loadImages(ASSETS).then((images) => {
+  IMGS = images;
+  d = SCEE.create(canvas, { images });
+  ep = EP2.create(canvas, d, images);
+
+  for (const wt of [0.8, 12.0, 22.0, 33.5, 42.5, 62.0, 77.5, 96.5, 101.5, 118.0, 138.0, 150.5, 168.5, 181.0, 0]) {
+    window.render(wt);
+  }
+  window.READY = true;
+  document.body.dataset.ready = "1";
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+SOURCE: https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf
+FILED: December 10, 2026 (PUCT Project No. 59142) — Electric Reliability Council of Texas (ERCOT)
+
+VERIFIED BATCH ZERO AUDIT FINDINGS (Dec 10, 2026):
+- Ordered following a directive by Texas Governor Greg Abbott to audit large-load interconnection applications (75 MW or greater) after a pause on new queue processing.
+- Total evaluated under Batch Zero framework: 344 large-load projects representing 180,072 MW (approximately 180 GW), combining 110 already-energized projects and 234 newly verified eligible projects (155,555 MW) alongside audited queue entries.
+- Disqualified / failing verification: 18 large-load projects representing 11,237 MW (approximately 11.2 GW) were disqualified and stripped from the Batch Zero queue on December 10, 2026.
+- Pathway breakdown of the 18 disqualifications (Table 1): 12 disqualified under Base Load pathway 9.2.1.1(1)(e) (7,589 MW) and 6 disqualified under Studied Load pathway 9.2.1.2(1) (3,648 MW).
+- Deficiencies cited: lack of verified site control, missing proof of long-lead equipment orders (such as high-voltage transformers), unposted financial security for grid upgrades, or unverified customer/off-taker agreements.
+- Schedule: Findings submitted to the Public Utility Commission of Texas (PUCT) Project No. 59142 for open meeting review on December 17, 2026, with active Batch Zero interconnection studies slated to resume in January 2027.

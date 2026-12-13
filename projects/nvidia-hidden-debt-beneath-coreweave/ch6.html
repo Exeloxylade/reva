@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Weird Protocol — Ch6: Tomorrow's Catalyst — Oracle Cash Furnace, 3 Giants & Iceberg Crack (Fun Rebuild v2)</title>
+<link rel="stylesheet" href="shared/fusion_style.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- S1 [0.00 - 13.36]: TOMORROW MONDAY DEC 14 — ORACLE COUNTDOWN CLOCK -->
+  <div class="scene active" id="s1" style="background:#0f1013;">
+    <img id="s1-bg" src="assets/photos/oracle_wallstreet_dusk.png" style="position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover;transform-origin:50% 50%;opacity:0.46;">
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(15,16,19,0.68) 0%, rgba(15,16,19,0.84) 100%);"></div>
+    <svg class="layer" id="s1-svg" viewBox="0 0 1920 1080"></svg>
+    <div class="credit-pill">TOMORROW · MONDAY DEC 14, 2026 AFTER CLOSE · ORCL Q2 FY27</div>
+  </div>
+
+  <!-- S2 [13.36 - 32.78]: ORACLE 10-Q RECEIPT FLASH + $664B HALF-OPENAI BACKLOG -->
+  <div class="scene" id="s2" style="background:#0f1013;">
+    <div class="doc-viewport" id="s2-doc" data-role="evidence-doc" style="left:92px;top:158px;width:960px;height:760px;">
+      <div class="doc-chrome">
+        <span class="doc-dot" style="background:#ef4444;"></span><span class="doc-dot" style="background:#f59e0b;"></span><span class="doc-dot" style="background:#22c55e;"></span>
+        <span class="doc-url">sec.gov · ORACLE Q1 FY27 FORM 10-Q · $664B BACKLOG</span>
+      </div>
+      <div class="doc-scroll-box">
+        <div class="doc-inner" id="s2-doc-in" style="transform-origin:50% 72%;">
+          <img src="assets/docs/orcl_10q_debt_rpo.png">
+          <div class="doc-hl-bar" id="s2-hl-rpo" style="left:2%;top:74%;width:95%;height:5.8%;transform:scaleX(0);background:#f5e042;"></div>
+        </div>
+      </div>
+    </div>
+    <svg class="layer" id="s2-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S3 [32.78 - 58.15]: CARTOON GAG — ORACLE CASH FURNACE (-$5.4B FCF) & BBB- JUNK CLIFF -->
+  <div class="scene" id="s3">
+    <svg class="layer" id="s3-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S4 [58.15 - 79.60]: THE 3-GIANT NEON SPIDERWEB (CRWV <-> ORCL <-> NVDA) -->
+  <div class="scene" id="s4" style="background:#0f1013;">
+    <svg class="layer" id="s4-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S5 [79.60 - 94.00]: ONE SINGLE TENANT HOLDING UP THE ENTIRE FLOOR (OPENAI $50B) -->
+  <div class="scene" id="s5" style="background:#0f1013;">
+    <svg class="layer" id="s5-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S6 [94.00 - 115.60]: TWO DOORS TOMORROW AFTERNOON -->
+  <div class="scene" id="s6">
+    <svg class="layer" id="s6-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S7 [115.60 - 131.75]: ICEBERG CRACKING WIDE OPEN + VERBATIM ORACLE CATALYST + 2.5s OUTRO BLOOM -->
+  <div class="scene" id="s7" style="background:#0f1013;">
+    <img id="s7-bg" src="assets/photos/iceberg_surface_beneath.png" style="position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover;transform-origin:50% 45%;opacity:0.86;">
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(15,16,19,0.56) 0%, rgba(15,16,19,0.36) 45%, rgba(15,16,19,0.86) 100%);"></div>
+    <svg class="layer" id="s7-svg" viewBox="0 0 1920 1080"></svg>
+    <div class="credit-pill">WEIRD PROTOCOL · TOMORROW WE DIG BENEATH ORACLE</div>
+  </div>
+
+  <svg class="layer" id="overlay-svg" viewBox="0 0 1920 1080" style="pointer-events:none;z-index:99;"></svg>
+</div>
+
+<script src="shared/weird_protocol_kit.js"></script>
+<script src="shared/cartoon_gags.js"></script>
+<script>
+(function(){
+  const { el, txt, clamp, lerp, seg, eo, springPop, shakeXY,
+          createEditorialBackdrop, createSplitFlapOdometer, createCrimsonSlashWipe,
+          buildClockBomb, createWeirdoActor, registerPage } = window.WP;
+  const { createCashFurnace } = window.GAGS;
+
+  const DUR = 131.75; // 129.25s VO + 2.50s piano outro_bloom!
+  const scenes = ["s1","s2","s3","s4","s5","s6","s7"].map(id => document.getElementById(id));
+  function showScene(idx){ scenes.forEach((s,i)=> s.classList.toggle("active", i===idx)); }
+
+  // === S1 [0.00 - 13.36]: TOMORROW DEC 14 — ORACLE EARNINGS COUNTDOWN ===
+  const s1Bg = document.getElementById("s1-bg");
+  const s1Svg = document.getElementById("s1-svg");
+  txt("THE NEXT REAL-WORLD STRESS TEST", { x: 960, y: 210, "text-anchor": "middle", "font-size": 28, "font-weight": 900, fill: "#f5e042", "letter-spacing": 3, class: "mono" }, s1Svg);
+  txt("TOMORROW · DEC 14, 2026", { x: 960, y: 345, "text-anchor": "middle", "font-size": 106, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s1Svg);
+  txt("ORACLE Q2 FY27 EARNINGS AFTER CLOSE", { x: 960, y: 425, "text-anchor": "middle", "font-size": 36, "font-weight": 900, fill: "#fca5a5", class: "mono", "data-qc": "1" }, s1Svg);
+  const s1Clock = buildClockBomb(960, 685, 1.32, "4:00 PM ET");
+  s1Svg.appendChild(s1Clock.g);
+
+  // === S2 [13.36 - 32.78]: ORACLE 10-Q RECEIPT FLASH + HALF-OPENAI PIE BOMB ===
+  const s2DocIn = document.getElementById("s2-doc-in");
+  const s2HlRpo = document.getElementById("s2-hl-rpo");
+  const s2Svg = document.getElementById("s2-svg");
+  const s2Odo = createSplitFlapOdometer(s2Svg, { cx: 1470, cy: 290, chars: 5, suffix: "ORACLE CLOUD BACKLOG (RPO)" });
+  const s2PieCard = el("g", { transform: "translate(1115, 490)", opacity: 0 }, s2Svg);
+  el("rect", { x: 0, y: 0, width: 710, height: 395, rx: 18, fill: "#b91c1c", stroke: "#f5e042", "stroke-width": 5 }, s2PieCard);
+  // Half-OpenAI Pie Graphic on left of card
+  el("circle", { cx: 155, cy: 205, r: 108, fill: "#1e293b", stroke: "#111215", "stroke-width": 6 }, s2PieCard);
+  el("path", { d: "M 155 205 L 155 97 A 108 108 0 0 1 155 313 Z", fill: "#facc15", stroke: "#111215", "stroke-width": 6 }, s2PieCard);
+  txt("~50%", { x: 205, y: 216, "text-anchor": "middle", "font-size": 34, "font-weight": 900, fill: "#111215", class: "mono", "data-qc": "1" }, s2PieCard);
+  txt("ROUGHLY HALF FROM", { x: 305, y: 120, "font-size": 24, "font-weight": 900, fill: "#fef08a", class: "mono" }, s2PieCard);
+  txt("ONE TENANT:", { x: 305, y: 185, "font-size": 46, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s2PieCard);
+  txt("OPENAI", { x: 305, y: 278, "font-size": 78, "font-weight": 900, fill: "#f5e042", class: "ui", "data-qc": "1" }, s2PieCard);
+  txt("Sitting on the exact same volcano!", { x: 305, y: 342, "font-size": 24, "font-weight": 800, fill: "#ffffff", class: "ui" }, s2PieCard);
+
+  // === S3 [32.78 - 58.15]: ORACLE CASH FURNACE + BBB- CLIFF ===
+  const s3Svg = document.getElementById("s3-svg");
+  createEditorialBackdrop(s3Svg, "ORACLE CREDIT STRAIN", "$155.9B DEBT · -$5.4B CASH BURN · BBB- CLIFF");
+  txt("Setting $5.4 Billion on Fire Every 90 Days", { x: 112, y: 175, "font-size": 52, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1" }, s3Svg);
+  // Top-right Debt pill
+  const s3Debt = el("g", { transform: "translate(1245, 220)" }, s3Svg);
+  el("rect", { x: 0, y: 0, width: 560, height: 112, rx: 14, fill: "#111215", stroke: "#dc2626", "stroke-width": 5 }, s3Debt);
+  txt("ORACLE DEBT & LEASES:", { x: 30, y: 45, "font-size": 21, "font-weight": 900, fill: "#fca5a5", class: "mono" }, s3Debt);
+  txt("$155.9 BILLION", { x: 30, y: 95, "font-size": 48, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s3Debt);
+  const s3Furn = createCashFurnace(s3Svg, { cx: 920, cy: 615 });
+  const s3Fine = createWeirdoActor(s3Svg, { pose: "this_is_fine", poses: ["this_is_fine"], height: 240, anchor: "bottom" });
+
+  // === S4 [58.15 - 79.60]: THE 3-GIANT NEON SPIDERWEB ===
+  const s4Svg = document.getElementById("s4-svg");
+  el("rect", { x: 0, y: 0, width: 1920, height: 1080, fill: "#0f1013" }, s4Svg);
+  txt("STEP BACK · ALL THREE GIANTS TOGETHER", { x: 960, y: 132, "text-anchor": "middle", "font-size": 34, "font-weight": 900, fill: "#f5e042", class: "mono", "data-qc": "1" }, s4Svg);
+  // Animated crimson connectors
+  const s4Line1 = el("line", { x1: 420, y1: 470, x2: 960, y2: 470, stroke: "#dc2626", "stroke-width": 10, "stroke-dasharray": "18 14" }, s4Svg);
+  const s4Line2 = el("line", { x1: 960, y1: 470, x2: 1500, y2: 470, stroke: "#dc2626", "stroke-width": 10, "stroke-dasharray": "18 14" }, s4Svg);
+  const s4Line3 = el("path", { d: "M 420 690 Q 960 890 1500 690", fill: "none", stroke: "#f5e042", "stroke-width": 8, "stroke-dasharray": "16 14" }, s4Svg);
+  const giants = [
+    { x: 112, tag: "ON THE SURFACE",   name: "COREWEAVE", big: "$66B",   sub: "64% 5-Yr Default Risk",  col: "#dc2626", t0: 0.5 },
+    { x: 690, tag: "ACROSS TOWN",      name: "ORACLE",    big: "$155.9B",sub: "$664B Backlog · BBB-",   col: "#f59e0b", t0: 6.5 },
+    { x: 1268,tag: "UNDERNEATH BOTH",  name: "NVIDIA",    big: "$118B",  sub: "Off-Ledger Guarantees",  col: "#16a34a", t0: 13.0 },
+  ].map(g0 => {
+    const g = el("g", { transform: `translate(${g0.x}, 255)`, opacity: 0 }, s4Svg);
+    el("rect", { x: 0, y: 0, width: 540, height: 465, rx: 18, fill: "#181920", stroke: g0.col, "stroke-width": 7 }, g);
+    el("rect", { x: 0, y: 0, width: 540, height: 68, rx: 14, fill: g0.col }, g);
+    txt(g0.tag, { x: 270, y: 45, "text-anchor": "middle", "font-size": 24, "font-weight": 900, fill: g0.col === "#f59e0b" ? "#111215" : "#ffffff", class: "mono" }, g);
+    txt(g0.name, { x: 270, y: 162, "text-anchor": "middle", "font-size": 52, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, g);
+    txt(g0.big, { x: 270, y: 312, "text-anchor": "middle", "font-size": 106, "font-weight": 900, fill: "#f5e042", class: "ui", "data-qc": "1" }, g);
+    txt(g0.sub, { x: 270, y: 400, "text-anchor": "middle", "font-size": 28, "font-weight": 800, fill: "#e2e8f0", class: "ui" }, g);
+    return { g, ...g0 };
+  });
+
+  // === S5 [79.60 - 94.00]: ONE SINGLE TENANT HOLDING UP THE ENTIRE FLOOR ===
+  const s5Svg = document.getElementById("s5-svg");
+  el("rect", { x: 0, y: 0, width: 1920, height: 1080, fill: "#0f1013" }, s5Svg);
+  txt("THREE STOCK TICKERS · THREE BALANCE SHEETS", { x: 960, y: 120, "text-anchor": "middle", "font-size": 34, "font-weight": 900, fill: "#cbd5e1", class: "mono", "data-qc": "1" }, s5Svg);
+  // Heavy 3-ticker beam pressing down from top
+  const s5TopBeam = el("g", { transform: "translate(960, 310)" }, s5Svg);
+  el("rect", { x: -740, y: -110, width: 1480, height: 215, rx: 18, fill: "#1e293b", stroke: "#ffffff", "stroke-width": 6 }, s5TopBeam);
+  txt("CRWV ($66B)   +   ORCL ($155.9B)   +   NVDA ($118B)", { x: 0, y: -12, "text-anchor": "middle", "font-size": 44, "font-weight": 900, fill: "#ffffff", class: "mono", "data-qc": "1" }, s5TopBeam);
+  txt("HUNDREDS OF BILLIONS IN LEVERAGED DATA CENTER COMMITMENTS", { x: 0, y: 58, "text-anchor": "middle", "font-size": 26, "font-weight": 800, fill: "#fca5a5", class: "mono" }, s5TopBeam);
+  // Single trembling keystone at bottom: OPENAI ($50B STALLED)
+  const s5Key = el("g", { transform: "translate(960, 710)" }, s5Svg);
+  el("polygon", { points: "-240,-180 240,-180 185,180 -185,180", fill: "#dc2626", stroke: "#f5e042", "stroke-width": 8, "stroke-linejoin": "round" }, s5Key);
+  txt("ONE TENANT", { x: 0, y: -95, "text-anchor": "middle", "font-size": 28, "font-weight": 900, fill: "#fef08a", class: "mono" }, s5Key);
+  txt("OPENAI", { x: 0, y: 8, "text-anchor": "middle", "font-size": 92, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s5Key);
+  txt("STALLED AT $50B", { x: 0, y: 92, "text-anchor": "middle", "font-size": 34, "font-weight": 900, fill: "#f5e042", class: "mono", "data-qc": "1" }, s5Key);
+
+  // === S6 [94.00 - 115.60]: TWO DOORS TOMORROW AFTERNOON ===
+  const s6Svg = document.getElementById("s6-svg");
+  createEditorialBackdrop(s6Svg, "DECISION TIME · DEC 14", "ORACLE OPENS ONE OF TWO DOORS");
+  txt("Tomorrow Afternoon: Two Possible Doors", { x: 112, y: 175, "font-size": 54, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1" }, s6Svg);
+  // Door 1 (Green - Calm Holds)
+  const s6D1 = el("g", { transform: "translate(160, 250)", opacity: 0 }, s6Svg);
+  el("rect", { x: 0, y: 0, width: 720, height: 610, rx: 20, fill: "#166534", stroke: "#111215", "stroke-width": 8 }, s6D1);
+  el("rect", { x: 36, y: 36, width: 648, height: 538, rx: 12, fill: "#f0fdf4", stroke: "#15803d", "stroke-width": 4 }, s6D1);
+  el("circle", { cx: 635, cy: 325, r: 22, fill: "#facc15", stroke: "#111215", "stroke-width": 5 }, s6D1);
+  txt("DOOR ONE", { x: 360, y: 132, "text-anchor": "middle", "font-size": 58, "font-weight": 900, fill: "#15803d", class: "ui", "data-qc": "1" }, s6D1);
+  txt("✓  OpenAI paying on schedule", { x: 80, y: 265, "font-size": 34, "font-weight": 800, fill: "#111215", class: "ui" }, s6D1);
+  txt("✓  Data centers online fast", { x: 80, y: 350, "font-size": 34, "font-weight": 800, fill: "#111215", class: "ui" }, s6D1);
+  txt("→  THE CALM SURFACE HOLDS", { x: 80, y: 470, "font-size": 34, "font-weight": 900, fill: "#15803d", class: "mono", "data-qc": "1" }, s6D1);
+  // Door 2 (Crimson Cracking Open — lightning crack placed cleanly BEHIND text!)
+  const s6D2 = el("g", { transform: "translate(1040, 250)", opacity: 0 }, s6Svg);
+  el("rect", { x: 0, y: 0, width: 720, height: 610, rx: 20, fill: "#7f1d1d", stroke: "#111215", "stroke-width": 8 }, s6D2);
+  el("rect", { x: 36, y: 36, width: 648, height: 538, rx: 12, fill: "#111215", stroke: "#dc2626", "stroke-width": 4 }, s6D2);
+  const s6Crack = el("path", { d: "M 580 36 L 545 180 L 615 280 L 535 410 L 605 574", fill: "none", stroke: "#facc15", "stroke-width": 8, opacity: 0.72, "stroke-dasharray": "800", "stroke-dashoffset": "800" }, s6D2);
+  el("circle", { cx: 85, cy: 325, r: 22, fill: "#dc2626", stroke: "#f5e042", "stroke-width": 5 }, s6D2);
+  txt("DOOR TWO", { x: 360, y: 132, "text-anchor": "middle", "font-size": 58, "font-weight": 900, fill: "#dc2626", class: "ui", "data-qc": "1" }, s6D2);
+  txt("✕  OpenAI deployments slipping", { x: 125, y: 265, "font-size": 33, "font-weight": 800, fill: "#ffffff", class: "ui" }, s6D2);
+  txt("✕  Power hookups delayed", { x: 125, y: 350, "font-size": 33, "font-weight": 800, fill: "#ffffff", class: "ui" }, s6D2);
+  txt("✕  Cash burn widening!", { x: 125, y: 435, "font-size": 36, "font-weight": 900, fill: "#f5e042", class: "ui", "data-qc": "1" }, s6D2);
+
+  // === S7 [115.60 - 131.75]: ICEBERG CRACKING WIDE OPEN + VERBATIM OUTRO + PIANO BLOOM ===
+  const s7Bg = document.getElementById("s7-bg");
+  const s7Svg = document.getElementById("s7-svg");
+  const s7Crack = el("path", { d: "M 960 110 L 915 290 L 995 440 L 895 610 L 975 790 L 940 970", fill: "none", stroke: "#dc2626", "stroke-width": 14, "stroke-linecap": "round", "stroke-dasharray": "1100", "stroke-dashoffset": "1100" }, s7Svg);
+  const s7Top = el("g", { transform: "translate(960, 215)" }, s7Svg);
+  el("rect", { x: -575, y: -70, width: 1150, height: 140, rx: 16, fill: "rgba(15,16,19,0.88)", stroke: "#dc2626", "stroke-width": 5 }, s7Top);
+  txt("TOMORROW ORACLE REPORTS", { x: 0, y: -12, "text-anchor": "middle", "font-size": 32, "font-weight": 900, fill: "#f5e042", class: "mono", "data-qc": "1" }, s7Top);
+  txt("IF OPENAI IS LATE, THE SURFACE CRACKS", { x: 0, y: 46, "text-anchor": "middle", "font-size": 44, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s7Top);
+  const s7Bot = el("g", { transform: "translate(960, 745)", opacity: 0 }, s7Svg);
+  el("rect", { x: -640, y: -115, width: 1280, height: 230, rx: 20, fill: "rgba(15,16,19,0.92)", stroke: "#f5e042", "stroke-width": 6 }, s7Bot);
+  txt("NVIDIA'S $118B HIDDEN DEBT COMES OUT", { x: 0, y: -32, "text-anchor": "middle", "font-size": 48, "font-weight": 900, fill: "#fca5a5", class: "ui", "data-qc": "1" }, s7Bot);
+  txt("SUBSCRIBE · TOMORROW WE DIG BENEATH ORACLE", { x: 0, y: 58, "text-anchor": "middle", "font-size": 40, "font-weight": 900, fill: "#f5e042", class: "mono", "data-qc": "1" }, s7Bot);
+  const s7Weirdo = createWeirdoActor(s7Svg, { pose: "deadpan_pointer", poses: ["deadpan_pointer", "wave_hi"], height: 280, anchor: "bottom" });
+
+  const slash = createCrimsonSlashWipe(document.getElementById("overlay-svg"));
+  const WIPE_MARKS = [13.16, 32.58, 57.95, 79.40, 93.80, 115.40];
+
+  // === LOUD UNDUCKED MEME & COMEDY SFX ===
+  const EV = [
+    {"t": 0.4, "sample": "undertaker_bell", "gain": 0.94},
+    {"t": 5.5, "sample": "drum_roll", "gain": 0.86},
+    {"t": 11.2, "sample": "vine_boom", "gain": 0.94},
+    {"t": 13.16, "sample": "paper_swipe", "gain": 0.84},
+    {"t": 20.5, "sample": "vine_boom", "gain": 0.96},
+    {"t": 26.8, "sample": "among_us_reveal", "gain": 0.92},
+    {"t": 32.58, "sample": "whoosh_deep", "gain": 0.80},
+    {"t": 35.5, "sample": "money_counter", "gain": 0.86},
+    {"t": 40.2, "sample": "windows_error", "gain": 0.92},
+    {"t": 45.8, "sample": "spongebob_fail", "gain": 0.94},
+    {"t": 53.0, "sample": "oof", "gain": 0.92},
+    {"t": 57.95, "sample": "whoosh_sweep", "gain": 0.80},
+    {"t": 61.2, "sample": "vine_boom", "gain": 0.92},
+    {"t": 67.5, "sample": "vine_boom", "gain": 0.94},
+    {"t": 73.8, "sample": "anvil_drop", "gain": 0.94},
+    {"t": 79.40, "sample": "whoosh_deep", "gain": 0.80},
+    {"t": 84.5, "sample": "taco_bell", "gain": 0.96},
+    {"t": 90.0, "sample": "glass_crack", "gain": 0.92},
+    {"t": 93.80, "sample": "whoosh_sweep", "gain": 0.80},
+    {"t": 97.5, "sample": "cash_chime", "gain": 0.84},
+    {"t": 105.5, "sample": "windows_error", "gain": 0.92},
+    {"t": 110.2, "sample": "glass_crack", "gain": 0.94},
+    {"t": 115.40, "sample": "whoosh_deep", "gain": 0.82},
+    {"t": 117.0, "sample": "vine_boom", "gain": 0.96},
+    {"t": 120.5, "sample": "glass_crack", "gain": 0.94},
+    {"t": 124.2, "sample": "undertaker_bell", "gain": 0.90}
+  ];
+
+  function render(t) {
+    slash.update(t, WIPE_MARKS);
+    if (t < 13.36) {
+      showScene(0);
+      const lt = t;
+      s1Bg.style.transform = `scale(${lerp(1.0, 1.07, clamp(lt / 13.36)).toFixed(4)})`;
+      s1Clock.minHand.setAttribute("transform", `rotate(${(lt * 75).toFixed(1)})`);
+      s1Clock.hourHand.setAttribute("transform", `rotate(${(lt * 12).toFixed(1)})`);
+      s1Clock.g.setAttribute("transform", `translate(960, 685) scale(${(1.32 + Math.sin(t * 16) * 0.025).toFixed(3)})`);
+    } else if (t < 32.78) {
+      showScene(1);
+      const lt = t - 13.36;
+      s2DocIn.style.transform = `scale(${lerp(1.0, 1.05, clamp(lt / 19.4)).toFixed(4)})`;
+      s2HlRpo.style.transform = `scaleX(${eo(seg(lt, 4.5, 6.8)).toFixed(3)})`;
+      const val = Math.round(lerp(455, 664, eo(seg(lt, 3.0, 7.5))));
+      s2Odo.setText(`$${val}B`);
+      s2PieCard.setAttribute("opacity", eo(seg(lt, 9.5, 11.2)).toFixed(2));
+    } else if (t < 58.15) {
+      showScene(2);
+      const lt = t - 32.78;
+      s3Furn.update(t);
+      s3Fine.update(t, { pose: "this_is_fine", x: 1690, y: 905, scale: 0.96, action: "nod", fx: "steam" });
+    } else if (t < 79.60) {
+      showScene(3);
+      const lt = t - 58.15;
+      s4Line1.setAttribute("stroke-dashoffset", (-t * 55).toFixed(1));
+      s4Line2.setAttribute("stroke-dashoffset", (-t * 55).toFixed(1));
+      s4Line3.setAttribute("stroke-dashoffset", (t * 45).toFixed(1));
+      giants.forEach(g0 => {
+        const u = eo(seg(lt, g0.t0, g0.t0 + 1.4));
+        g0.g.setAttribute("opacity", u.toFixed(2));
+        g0.g.setAttribute("transform", `translate(${g0.x}, ${lerp(310, 255, u).toFixed(1)})`);
+      });
+    } else if (t < 94.00) {
+      showScene(4);
+      const lt = t - 79.60;
+      const vib = Math.sin(t * 42) * lerp(1.5, 7.5, clamp(lt / 12.0));
+      s5Key.setAttribute("transform", `translate(${(960 + vib).toFixed(1)}, 710)`);
+      s5TopBeam.setAttribute("transform", `translate(960, ${(310 + lerp(0, 38, eo(seg(lt, 2.0, 10.0)))).toFixed(1)})`);
+    } else if (t < 115.60) {
+      showScene(5);
+      const lt = t - 94.00;
+      s6D1.setAttribute("opacity", lerp(0.35, 1.0, eo(seg(lt, 0.2, 2.2))).toFixed(2));
+      s6D2.setAttribute("opacity", lerp(0.35, 1.0, eo(seg(lt, 8.8, 10.6))).toFixed(2));
+      s6Crack.setAttribute("stroke-dashoffset", lerp(800, 0, eo(seg(lt, 12.5, 17.0))).toFixed(1));
+    } else {
+      showScene(6);
+      const lt = t - 115.60;
+      const [sx, sy] = shakeXY(lt, 5.0, 11, 8);
+      s7Svg.setAttribute("transform", `translate(${sx.toFixed(1)},${sy.toFixed(1)})`);
+      s7Bg.style.transform = `scale(${lerp(1.0, 1.07, clamp(lt / 16.15)).toFixed(4)})`;
+      s7Crack.setAttribute("stroke-dashoffset", lerp(1100, 0, eo(seg(lt, 4.0, 7.8))).toFixed(1));
+      s7Bot.setAttribute("opacity", eo(seg(lt, 5.2, 7.0)).toFixed(2));
+      s7Weirdo.update(t, { pose: lt > 12.5 ? "wave_hi" : "deadpan_pointer", x: 1755, y: 960, flipX: true, scale: 0.94, action: lt > 12.5 ? "wave" : "pointTap", fx: "none" });
+    }
+  }
+  registerPage(DUR, EV, render);
+})();
+</script>
+</body>
+</html>

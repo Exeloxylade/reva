@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Barings Bank 1995 — Crayon Capital Hybrid Showcase</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #000;
+    font-family: 'Segoe Print', 'Bradley Hand ITC', 'Ink Free', cursive;
+  }
+  #stage {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background: #141210;
+  }
+  svg#scene {
+    position: absolute; inset: 0; width: 1920px; height: 1080px; display: block;
+  }
+</style>
+<script src="vo_words.js"></script>
+</head>
+<body>
+<div id="stage">
+  <svg id="scene" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+      <!-- Directional Motion Blur Filters for 3-Panel Escalation (cinematic-motion-engine law: 0 blur when settled!) -->
+      <filter id="mblur1" x="-20%" y="-10%" width="140%" height="120%"><feGaussianBlur id="mblur1_b" stdDeviation="0 0" /></filter>
+      <filter id="mblur2" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur id="mblur2_b" stdDeviation="0 0" /></filter>
+      <filter id="mblur3" x="-20%" y="-10%" width="140%" height="120%"><feGaussianBlur id="mblur3_b" stdDeviation="0 0" /></filter>
+
+      <!-- Warm Matte Paper Grain Texture -->
+      <filter id="paperGrain" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" seed="17" result="noise" />
+        <feColorMatrix type="saturate" values="0" in="noise" result="gray" />
+        <feComponentTransfer in="gray">
+          <feFuncA type="linear" slope="0.065" />
+        </feComponentTransfer>
+      </filter>
+
+      <!-- Soft Grounded Drop Shadow for Desk Props & Panels -->
+      <filter id="softDrop" x="-15%" y="-15%" width="135%" height="135%">
+        <feDropShadow dx="8" dy="14" stdDeviation="10" flood-color="#1A130C" flood-opacity="0.42" />
+      </filter>
+      <filter id="tightDrop" x="-10%" y="-10%" width="125%" height="125%">
+        <feDropShadow dx="4" dy="6" stdDeviation="4" flood-color="#1A130C" flood-opacity="0.35" />
+      </filter>
+
+      <!-- Clip Paths -->
+      <clipPath id="clipLeftDiag"><polygon points="0,0 1070,0 850,1080 0,1080" /></clipPath>
+      <clipPath id="clipRightDiag"><polygon points="1070,0 1920,0 1920,1080 850,1080" /></clipPath>
+      <clipPath id="clipCrestL"><path d="M 960 150 L 580 150 L 580 940 L 960 940 L 950 720 L 972 560 L 946 410 L 966 280 Z" /></clipPath>
+      <clipPath id="clipCrestR"><path d="M 960 150 L 1340 150 L 1340 940 L 960 940 L 950 720 L 972 560 L 946 410 L 966 280 Z" /></clipPath>
+      <clipPath id="clipLedgerRows"><rect x="495" y="290" width="930" height="630" /></clipPath>
+      <clipPath id="clipP1"><rect x="48" y="68" width="576" height="944" rx="18" /></clipPath>
+      <clipPath id="clipP2"><rect x="672" y="68" width="576" height="944" rx="18" /></clipPath>
+      <clipPath id="clipP3"><rect x="1296" y="68" width="576" height="944" rx="18" /></clipPath>
+      <clipPath id="clipNikkei"><rect x="1158" y="558" width="664" height="394" rx="10" /></clipPath>
+
+      <!-- Warm Sunbeam & Vignette Gradients -->
+      <linearGradient id="sunBeamGrad" x1="0%" y1="0%" x2="85%" y2="100%">
+        <stop offset="0%" stop-color="#FFF2CC" stop-opacity="0.22" />
+        <stop offset="55%" stop-color="#FFE6A8" stop-opacity="0.06" />
+        <stop offset="100%" stop-color="#FFE6A8" stop-opacity="0" />
+      </linearGradient>
+      <radialGradient id="warmVignette" cx="50%" cy="48%" r="65%">
+        <stop offset="55%" stop-color="#000000" stop-opacity="0" />
+        <stop offset="100%" stop-color="#1C140B" stop-opacity="0.44" />
+      </radialGradient>
+      <linearGradient id="goldCoinGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+        <stop offset="0%" stop-color="#FCE79B" />
+        <stop offset="48%" stop-color="#D9A73B" />
+        <stop offset="100%" stop-color="#9A6D1C" />
+      </linearGradient>
+      <linearGradient id="brassPlaqueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#DFC178" />
+        <stop offset="50%" stop-color="#B58E43" />
+        <stop offset="100%" stop-color="#7B5B23" />
+      </linearGradient>
+      <radialGradient id="mapSeaGrad" cx="45%" cy="45%" r="70%">
+        <stop offset="0%" stop-color="#A5C3BD" />
+        <stop offset="100%" stop-color="#83A39E" />
+      </radialGradient>
+    </defs>
+
+    <!-- ================================================================== -->
+    <!-- SHOT 1 (0.00 - 7.20s): SUNLIT SIMEX FLOOR + NICK + SECRET 88888 SAFE -->
+    <!-- ================================================================== -->
+    <g id="shot1" display="none">
+      <g id="s1_cam">
+        <image href="assets/plate_floor.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="xMidYMid slice" />
+        <!-- Background chalk-white cheering clerks grounded on floor with contact shadows -->
+        <g id="s1_clerks">
+          <ellipse cx="305" cy="878" rx="95" ry="22" fill="rgba(22,16,10,0.34)" />
+          <ellipse cx="535" cy="842" rx="85" ry="20" fill="rgba(22,16,10,0.34)" />
+          <ellipse cx="1075" cy="1028" rx="145" ry="30" fill="rgba(22,16,10,0.36)" />
+        </g>
+        <!-- Heavy Dark-Steel Secret Error Safe 88888 grounded solidly on right desk -->
+        <g id="s1_safe" transform="translate(1430, 425)" filter="url(#softDrop)">
+          <ellipse cx="160" cy="396" rx="175" ry="26" fill="rgba(20,14,8,0.40)" />
+          <rect x="0" y="0" width="320" height="390" rx="18" fill="#464A4B" stroke="#1E1B18" stroke-width="6" />
+          <path d="M 296 12 Q 318 200 296 378 L 314 378 L 314 12 Z" fill="rgba(18,15,12,0.24)" />
+          <rect x="24" y="24" width="272" height="342" rx="10" fill="#5A5F60" stroke="#1E1B18" stroke-width="5" />
+          <!-- Crimson label plate on safe -->
+          <rect x="46" y="48" width="228" height="74" rx="8" fill="#903627" stroke="#1E1B18" stroke-width="4" />
+          <text x="160" y="77" text-anchor="middle" fill="#F3EDE1" font-family="Bahnschrift, sans-serif" font-size="20" font-weight="700" letter-spacing="2">ERROR ACCOUNT</text>
+          <text x="160" y="110" text-anchor="middle" fill="#F3E2A4" font-family="Georgia, serif" font-size="34" font-weight="700" letter-spacing="3">88888</text>
+          <!-- Safe dial -->
+          <g id="s1_dial" transform="translate(160, 232)">
+            <circle r="68" fill="#3C4042" stroke="#1E1B18" stroke-width="5" />
+            <circle r="48" fill="#6F7474" stroke="#1E1B18" stroke-width="4" />
+            <line x1="-44" y1="0" x2="44" y2="0" stroke="#1E1B18" stroke-width="7" stroke-linecap="round" />
+            <line x1="0" y1="-44" x2="0" y2="44" stroke="#1E1B18" stroke-width="7" stroke-linecap="round" />
+            <circle r="14" fill="#D4AC4E" stroke="#1E1B18" stroke-width="4" />
+          </g>
+          <!-- Secret dark slot gap when Nick stuffs loss tickets inside -->
+          <rect id="s1_slot" x="26" y="138" width="268" height="18" rx="4" fill="#181614" stroke="#1E1B18" stroke-width="3" />
+        </g>
+
+        <!-- Flying red LOSS tickets arcing from Nick into safe 88888 -->
+        <g id="s1_slips"></g>
+
+        <!-- Lead Protagonist: Nick Leeson (warm peach skin #E8C69B + yellow SIMEX trading jacket #E3B63B) -->
+        <g id="s1_nick"></g>
+
+        <!-- Handwritten Name Tag Callout ("Nick Leeson, 28") -->
+        <g id="s1_nametag" opacity="0">
+          <path d="M 675 268 Q 770 245 848 332" fill="none" stroke="#1E1B18" stroke-width="11" stroke-linecap="round" />
+          <path d="M 675 268 Q 770 245 848 332" fill="none" stroke="#FFFDF5" stroke-width="5.5" stroke-linecap="round" />
+          <polygon points="856,342 828,332 848,312" fill="#FFFDF5" stroke="#1E1B18" stroke-width="3.5" />
+          <rect x="240" y="210" width="445" height="122" rx="16" fill="#231C15" fill-opacity="0.86" stroke="#1E1B18" stroke-width="5" />
+          <text x="462" y="268" text-anchor="middle" fill="#FFFFFF" font-size="44" font-weight="700" font-style="italic">Nick Leeson, 28</text>
+          <text x="462" y="312" text-anchor="middle" fill="#F3E2A4" font-size="26" font-weight="700" font-style="italic">Singapore Trading Floor</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- ================================================================== -->
+    <!-- SHOT 2 (7.20 - 12.90s): BARINGS 1762 CREST CRACKING -> BOOM FLASH  -->
+    <!-- ================================================================== -->
+    <g id="shot2" display="none">
+      <g id="s2_cam">
+        <image href="assets/plate_boardroom.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="xMidYMid slice" />
+        <rect x="0" y="0" width="1920" height="1080" fill="rgba(22, 16, 10, 0.34)" />
+
+        <!-- Ornate Historic Barings Bank Crest (unified typography clipped along real fracture line!) -->
+        <g id="s2_crest_left" filter="url(#softDrop)">
+          <g clip-path="url(#clipCrestL)">
+            <path d="M 960 190 L 635 235 L 655 615 Q 705 795 960 895 Q 1215 795 1265 615 L 1285 235 Z"
+                  fill="#5A3722" stroke="#1E1B18" stroke-width="7" stroke-linejoin="round" />
+            <path d="M 960 218 L 664 258 L 682 602 Q 726 765 960 862 Q 1194 765 1238 602 L 1256 258 Z"
+                  fill="url(#brassPlaqueGrad)" stroke="#1E1B18" stroke-width="4" />
+            <text x="960" y="458" text-anchor="middle" fill="#2A1A0E" font-family="Georgia, serif" font-size="78" font-weight="700" letter-spacing="6">BARINGS</text>
+            <line x1="735" y1="490" x2="1185" y2="490" stroke="#462814" stroke-width="4" />
+            <text x="960" y="556" text-anchor="middle" fill="#462814" font-family="Georgia, serif" font-size="44" font-weight="700" letter-spacing="10">BANK</text>
+            <text x="960" y="646" text-anchor="middle" fill="#2A1A0E" font-family="Georgia, serif" font-size="30" font-weight="700" letter-spacing="4">LONDON · EST.</text>
+            <text x="960" y="712" text-anchor="middle" fill="#903627" font-family="Georgia, serif" font-size="56" font-weight="700" letter-spacing="4">1762</text>
+          </g>
+        </g>
+
+        <g id="s2_crest_right" filter="url(#softDrop)">
+          <g clip-path="url(#clipCrestR)">
+            <path d="M 960 190 L 635 235 L 655 615 Q 705 795 960 895 Q 1215 795 1265 615 L 1285 235 Z"
+                  fill="#5A3722" stroke="#1E1B18" stroke-width="7" stroke-linejoin="round" />
+            <path d="M 960 218 L 664 258 L 682 602 Q 726 765 960 862 Q 1194 765 1238 602 L 1256 258 Z"
+                  fill="url(#brassPlaqueGrad)" stroke="#1E1B18" stroke-width="4" />
+            <text x="960" y="458" text-anchor="middle" fill="#2A1A0E" font-family="Georgia, serif" font-size="78" font-weight="700" letter-spacing="6">BARINGS</text>
+            <line x1="735" y1="490" x2="1185" y2="490" stroke="#462814" stroke-width="4" />
+            <text x="960" y="556" text-anchor="middle" fill="#462814" font-family="Georgia, serif" font-size="44" font-weight="700" letter-spacing="10">BANK</text>
+            <text x="960" y="646" text-anchor="middle" fill="#2A1A0E" font-family="Georgia, serif" font-size="30" font-weight="700" letter-spacing="4">LONDON · EST.</text>
+            <text x="960" y="712" text-anchor="middle" fill="#903627" font-family="Georgia, serif" font-size="56" font-weight="700" letter-spacing="4">1762</text>
+          </g>
+        </g>
+
+        <!-- Jagged animated crack overlay drawing down center -->
+        <g id="s2_crack" opacity="0">
+          <path id="s2_crack_path" d="M 960 188 L 966 280 L 946 410 L 972 560 L 950 720 L 960 895"
+                fill="none" stroke="#15100B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 948 410 L 855 462 L 818 446" fill="none" stroke="#15100B" stroke-width="6" stroke-linecap="round" />
+          <path d="M 970 560 L 1068 602 L 1112 586" fill="none" stroke="#15100B" stroke-width="6" stroke-linecap="round" />
+        </g>
+
+        <!-- Subtitle date banner ("233 Years of British Banking" — generous padding inside gold frame) -->
+        <g id="s2_banner" opacity="0">
+          <rect x="490" y="925" width="940" height="72" rx="12" fill="#211A14" fill-opacity="0.92" stroke="#D9A73B" stroke-width="4" />
+          <text x="960" y="972" text-anchor="middle" fill="#F3EDE1" font-family="Georgia, serif" font-size="31" font-weight="700" letter-spacing="2">233 YEARS · COLLAPSED IN 48 HOURS</text>
+        </g>
+      </g>
+      <!-- Black boom flash blackout -->
+      <rect id="s2_blackout" x="0" y="0" width="1920" height="1080" fill="#000000" opacity="0" />
+    </g>
+
+    <!-- ================================================================== -->
+    <!-- SHOT 3 (12.90 - 20.15s): OVERHEAD WALNUT DESK + SCROLLING 88888    -->
+    <!-- ================================================================== -->
+    <g id="shot3" display="none">
+      <g id="s3_cam">
+        <image href="assets/plate_desk.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="xMidYMid slice" />
+
+        <!-- Tactile Cream Paper Error Ledger (Forbes-inspired scrolling list + dual highlighter!) -->
+        <g id="s3_ledger" transform="translate(960, 540) rotate(-1.5) translate(-960, -540)" filter="url(#softDrop)">
+          <rect x="465" y="70" width="990" height="940" rx="10" fill="#F3EDE1" stroke="#1E1B18" stroke-width="6" />
+          <!-- Top Crimson Masthead -->
+          <path d="M 465 80 Q 465 70 475 70 L 1445 70 Q 1455 70 1455 80 L 1455 215 L 465 215 Z" fill="#903627" stroke="#1E1B18" stroke-width="6" />
+          <text x="960" y="138" text-anchor="middle" fill="#F3EDE1" font-size="44" font-weight="700" letter-spacing="1">BARINGS SINGAPORE</text>
+          <text x="960" y="188" text-anchor="middle" fill="#F3E2A4" font-family="Georgia, serif" font-size="28" font-weight="700" letter-spacing="4">INTERNAL ERROR ACCOUNTS · 1995</text>
+
+          <!-- Column Headers -->
+          <rect x="495" y="232" width="930" height="48" fill="#E2D8C4" stroke="#1E1B18" stroke-width="3" />
+          <text x="560" y="265" fill="#3F3330" font-family="Bahnschrift, sans-serif" font-size="24" font-weight="700">ACCT #</text>
+          <text x="745" y="265" fill="#3F3330" font-family="Bahnschrift, sans-serif" font-size="24" font-weight="700">DESCRIPTION</text>
+          <text x="1295" y="265" text-anchor="middle" fill="#3F3330" font-family="Bahnschrift, sans-serif" font-size="24" font-weight="700">BALANCE</text>
+
+          <!-- Clipped Scrolling Ledger Rows -->
+          <g clip-path="url(#clipLedgerRows)">
+            <g id="s3_rows">
+              <!-- Rows 88883 .. 88890 generated cleanly via JS -->
+            </g>
+          </g>
+
+          <!-- Crimson Rubber Stamp: INVISIBLE TO LONDON (generous border padding, zero clipping!) -->
+          <g id="s3_stamp" transform="translate(1105, 815) rotate(-10)" opacity="0">
+            <rect x="-285" y="-56" width="570" height="112" rx="10" fill="rgba(168, 34, 26, 0.12)" stroke="#A8221A" stroke-width="8" stroke-dasharray="14,4" />
+            <rect x="-272" y="-44" width="544" height="88" rx="6" fill="none" stroke="#A8221A" stroke-width="4" />
+            <text x="0" y="13" text-anchor="middle" fill="#A8221A" font-family="Bahnschrift, Impact, sans-serif" font-size="38" font-weight="900" letter-spacing="3">INVISIBLE TO LONDON</text>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- ================================================================== -->
+    <!-- SHOT 4 (20.15 - 29.15s): DIAGONAL SPLIT PHONE SKIT + SILENCE GAG   -->
+    <!-- ================================================================== -->
+    <g id="shot4" display="none">
+      <!-- LEFT HALF: London Boardroom (Chalk-white Executives) -->
+      <g clip-path="url(#clipLeftDiag)">
+        <g id="s4_left_cam">
+          <image href="assets/plate_boardroom.jpg" x="-180" y="0" width="1600" height="1080" preserveAspectRatio="xMidYMid slice" />
+          <g id="s4_execs"></g>
+        </g>
+      </g>
+
+      <!-- RIGHT HALF: Singapore Trading Floor (Warm-skin Nick on phone!) -->
+      <g clip-path="url(#clipRightDiag)">
+        <g id="s4_right_cam">
+          <image href="assets/plate_floor.jpg" x="500" y="0" width="1600" height="1080" preserveAspectRatio="xMidYMid slice" />
+          <g id="s4_nick"></g>
+        </g>
+      </g>
+
+      <!-- Sharp Comic Diagonal Divider -->
+      <line x1="1070" y1="-10" x2="850" y2="1090" stroke="#1E1B18" stroke-width="14" />
+      <line x1="1070" y1="-10" x2="850" y2="1090" stroke="#F3EDE1" stroke-width="3" />
+
+      <!-- Location Pills (top corners) -->
+      <g filter="url(#tightDrop)">
+        <rect x="44" y="38" width="246" height="52" rx="10" fill="#2A231C" stroke="#1E1B18" stroke-width="4" />
+        <text x="167" y="73" text-anchor="middle" fill="#F3EDE1" font-family="Georgia, serif" font-size="24" font-weight="700" letter-spacing="2">LONDON HQ</text>
+      </g>
+      <g filter="url(#tightDrop)">
+        <rect x="1590" y="38" width="286" height="52" rx="10" fill="#903627" stroke="#1E1B18" stroke-width="4" />
+        <text x="1733" y="73" text-anchor="middle" fill="#F3E2A4" font-family="Georgia, serif" font-size="24" font-weight="700" letter-spacing="2">SINGAPORE</text>
+      </g>
+
+      <!-- Speech Bubbles (Pop in over 0.20s!) -->
+      <g id="s4_bub_boss" transform="translate(465, 225)" opacity="0" filter="url(#tightDrop)">
+        <rect x="-365" y="-82" width="730" height="156" rx="28" fill="#FFFDF7" stroke="#1E1B18" stroke-width="6" />
+        <polygon points="10,74 -30,118 55,74" fill="#FFFDF7" stroke="#1E1B18" stroke-width="6" stroke-linejoin="round" />
+        <rect x="-25" y="64" width="84" height="16" fill="#FFFDF7" />
+        <text x="0" y="-12" text-anchor="middle" fill="#1E1B18" font-size="36" font-weight="700">"How is ONE guy in Singapore</text>
+        <text x="0" y="42" text-anchor="middle" fill="#903627" font-size="38" font-weight="700">making ALL of our profits?"</text>
+      </g>
+
+      <g id="s4_bub_skill" transform="translate(1435, 235)" opacity="0" filter="url(#tightDrop)">
+        <rect x="-195" y="-58" width="390" height="114" rx="26" fill="#FFFDF7" stroke="#1E1B18" stroke-width="6" />
+        <polygon points="-15,56 -55,102 32,56" fill="#FFFDF7" stroke="#1E1B18" stroke-width="6" stroke-linejoin="round" />
+        <rect x="-45" y="46" width="80" height="16" fill="#FFFDF7" />
+        <text x="0" y="14" text-anchor="middle" fill="#1E1B18" font-size="46" font-weight="700">"Pure skill."</text>
+      </g>
+
+      <g id="s4_bub_mostly" transform="translate(1475, 255)" opacity="0" filter="url(#tightDrop)">
+        <rect x="-175" y="-52" width="350" height="102" rx="24" fill="#FFFDF7" stroke="#1E1B18" stroke-width="5" />
+        <polygon points="-25,50 -62,92 20,50" fill="#FFFDF7" stroke="#1E1B18" stroke-width="5" stroke-linejoin="round" />
+        <rect x="-52" y="42" width="76" height="14" fill="#FFFDF7" />
+        <text x="0" y="12" text-anchor="middle" fill="#614635" font-size="40" font-weight="700" font-style="italic">"...Mostly."</text>
+      </g>
+    </g>
+
+    <!-- ================================================================== -->
+    <!-- SHOT 5 (29.15 - 38.30s): VINTAGE PARCHMENT MAP + KOBE SHOCKWAVE    -->
+    <!-- ================================================================== -->
+    <g id="shot5" display="none">
+      <g id="s5_cam">
+        <!-- Muted Slate-Teal Vintage Sea -->
+        <rect x="-120" y="-80" width="2160" height="1240" fill="url(#mapSeaGrad)" />
+        <!-- Faint Nautical Latitude/Longitude Grid -->
+        <g stroke="#5E7B76" stroke-width="1.5" stroke-opacity="0.35">
+          <line x1="0" y1="220" x2="1920" y2="220" /><line x1="0" y1="440" x2="1920" y2="440" />
+          <line x1="0" y1="660" x2="1920" y2="660" /><line x1="0" y1="880" x2="1920" y2="880" />
+          <line x1="320" y1="0" x2="320" y2="1080" /><line x1="640" y1="0" x2="640" y2="1080" />
+          <line x1="960" y1="0" x2="960" y2="1080" /><line x1="1280" y1="0" x2="1280" y2="1080" />
+          <line x1="1600" y1="0" x2="1600" y2="1080" />
+        </g>
+
+        <!-- Stylized Hand-Inked Parchment Landmasses (Recognizable UK/Europe, India, SE Asia/Malay/Singapore, China, Korea, Japan!) -->
+        <g fill="#D8CCA9" stroke="#3F3330" stroke-width="4.5" stroke-linejoin="round">
+          <!-- Great Britain & Ireland -->
+          <path d="M 155 170 L 185 155 L 208 205 L 222 268 L 178 292 L 152 265 L 166 220 Z" />
+          <path d="M 118 220 L 146 214 L 148 258 L 116 262 Z" />
+          <!-- Continental Europe -> Eurasia -> India -> SE Asia -> China -> Korea -->
+          <path d="M 248 282 L 355 245 L 485 190 L 665 110 L 985 95 L 1225 145 L 1315 245 L 1265 305 L 1298 355 L 1268 388 L 1230 338 L 1195 395 L 1165 485 L 1065 555 L 995 570 L 962 632 L 912 695 L 918 785 L 882 818 L 856 765 L 860 662 L 818 595 L 740 535 L 665 655 L 615 620 L 585 510 L 478 462 L 385 415 L 280 398 L 232 342 Z" />
+          <!-- Sumatra, Borneo, Java stylized islands -->
+          <path d="M 758 835 Q 815 868 878 932 L 842 962 Q 775 908 738 860 Z" />
+          <path d="M 962 848 Q 1035 812 1085 872 L 1045 935 Q 982 940 956 892 Z" />
+          <!-- Japan Archipelago (Hokkaido, Honshu, Shikoku, Kyushu — Hero Target!) -->
+          <path d="M 1510 175 L 1578 158 L 1612 206 L 1555 246 L 1502 222 Z" fill="#E3D29F" stroke="#1E1B18" stroke-width="5" />
+          <path d="M 1496 262 L 1546 276 L 1564 358 L 1505 426 L 1418 456 L 1358 454 L 1368 418 L 1435 392 L 1482 338 Z" fill="#E3D29F" stroke="#1E1B18" stroke-width="5.5" />
+          <path d="M 1345 468 L 1385 466 L 1392 508 L 1342 528 L 1326 492 Z" fill="#E3D29F" stroke="#1E1B18" stroke-width="5" />
+        </g>
+
+        <!-- Ocean & Region Typography -->
+        <text x="985" y="345" fill="#614635" font-family="Georgia, serif" font-size="30" font-style="italic" opacity="0.72" letter-spacing="7">ASIA</text>
+        <text x="1635" y="455" fill="#465D59" font-family="Georgia, serif" font-size="25" font-style="italic" opacity="0.82">Pacific Ocean</text>
+
+        <!-- Animated Dashed Red Contagion Route (Kobe -> Singapore -> London) -->
+        <path id="s5_route1" d="M 1425 438 Q 1155 570 895 825" fill="none" stroke="#B93829" stroke-width="7" stroke-dasharray="18,12" stroke-linecap="round" />
+        <path id="s5_route2" d="M 895 825 Q 515 620 192 252" fill="none" stroke="#B93829" stroke-width="6" stroke-dasharray="16,12" stroke-linecap="round" />
+
+        <!-- Pulsing Seismic Shockwaves around Kobe, Japan (1425, 438) -->
+        <g id="s5_quake_rings" transform="translate(1425, 438)"></g>
+
+        <!-- City Pin Markers -->
+        <g transform="translate(192, 252)">
+          <circle r="13" fill="#2B241E" stroke="#F3EDE1" stroke-width="4" />
+          <rect x="-82" y="24" width="164" height="42" rx="8" fill="#F3EDE1" stroke="#1E1B18" stroke-width="3.5" />
+          <text x="0" y="52" text-anchor="middle" fill="#1E1B18" font-family="Georgia, serif" font-size="22" font-weight="700">LONDON</text>
+        </g>
+        <g transform="translate(895, 825)">
+          <circle r="14" fill="#903627" stroke="#F3EDE1" stroke-width="4" />
+          <rect x="-105" y="24" width="210" height="46" rx="8" fill="#F3EDE1" stroke="#1E1B18" stroke-width="3.5" />
+          <text x="0" y="54" text-anchor="middle" fill="#903627" font-family="Georgia, serif" font-size="23" font-weight="700">SINGAPORE</text>
+          <!-- Secret 88888 Vault Explosion Burst (36.85s!) -->
+          <g id="s5_boom_badge" opacity="0">
+            <polygon points="0,-78 18,-36 64,-52 38,-12 78,12 34,26 48,68 8,40 -26,74 -24,28 -72,22 -34,-8 -58,-48 -14,-34"
+                     fill="#D94528" stroke="#1E1B18" stroke-width="4" />
+            <text x="0" y="8" text-anchor="middle" fill="#FFF7D6" font-family="Bahnschrift, sans-serif" font-size="28" font-weight="900">88888!</text>
+          </g>
+        </g>
+        <g transform="translate(1425, 438)">
+          <circle r="16" fill="#C82824" stroke="#FFFDF7" stroke-width="4" />
+          <rect x="-125" y="-110" width="250" height="48" rx="10" fill="#903627" stroke="#1E1B18" stroke-width="4" />
+          <text x="0" y="-78" text-anchor="middle" fill="#FFFDF7" font-family="Georgia, serif" font-size="25" font-weight="700">KOBE, JAPAN</text>
+        </g>
+
+        <!-- Ornate Vintage Compass Rose Bottom-Left -->
+        <g transform="translate(135, 935)" opacity="0.85">
+          <circle r="66" fill="#F3EDE1" fill-opacity="0.55" stroke="#3F3330" stroke-width="3.5" />
+          <circle r="54" fill="none" stroke="#3F3330" stroke-width="1.5" stroke-dasharray="4,4" />
+          <polygon points="0,-52 12,-12 0,0 -12,-12" fill="#903627" stroke="#1E1B18" stroke-width="2" />
+          <polygon points="0,52 12,12 0,0 -12,12" fill="#3F3330" stroke="#1E1B18" stroke-width="2" />
+          <polygon points="52,0 12,12 0,0 12,-12" fill="#614635" stroke="#1E1B18" stroke-width="2" />
+          <polygon points="-52,0 -12,12 0,0 -12,-12" fill="#D8CCA9" stroke="#1E1B18" stroke-width="2" />
+          <text x="0" y="-56" text-anchor="middle" fill="#3F3330" font-family="Georgia, serif" font-size="18" font-weight="700">N</text>
+        </g>
+      </g>
+
+      <!-- Fixed HUD elements over Map (never clipped by camera zoom!) -->
+      <g id="s5_date" transform="translate(56, 46)" filter="url(#tightDrop)">
+        <rect x="0" y="0" width="380" height="72" rx="10" fill="#F3EDE1" stroke="#1E1B18" stroke-width="5" />
+        <text x="190" y="47" text-anchor="middle" fill="#903627" font-size="34" font-weight="700">January 17, 1995</text>
+      </g>
+
+      <!-- Nikkei Crash Chart Card Inset positioned cleanly in open Pacific bottom-right (zero overlap!) -->
+      <g id="s5_nikkei" opacity="0" filter="url(#softDrop)">
+        <rect x="1220" y="610" width="640" height="395" rx="14" fill="#F3EDE1" stroke="#1E1B18" stroke-width="6" />
+        <rect x="1220" y="610" width="640" height="64" rx="14" fill="#2A241E" stroke="#1E1B18" stroke-width="5" />
+        <text x="1252" y="652" fill="#F3EDE1" font-family="Bahnschrift, sans-serif" font-size="27" font-weight="700" letter-spacing="1">TOKYO NIKKEI 225</text>
+        <text x="1828" y="652" text-anchor="end" fill="#F26B5B" font-family="Bahnschrift, sans-serif" font-size="28" font-weight="900">PLUNGE</text>
+        <g stroke="#C7B99D" stroke-width="2">
+          <line x1="1255" y1="730" x2="1825" y2="730" />
+          <line x1="1255" y1="810" x2="1825" y2="810" />
+          <line x1="1255" y1="890" x2="1825" y2="890" />
+          <line x1="1255" y1="965" x2="1825" y2="965" />
+        </g>
+        <path id="s5_nikkei_line" d="M 1262 720 L 1345 726 L 1418 712 L 1480 732 L 1542 842 L 1608 812 L 1682 935 L 1802 960"
+              fill="none" stroke="#C82824" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+        <text id="s5_nikkei_pct" x="1728" y="878" text-anchor="middle" fill="#C82824" font-size="50" font-weight="700" opacity="0">-7.0%!</text>
+      </g>
+    </g>
+
+    <!-- ================================================================== -->
+    <!-- SHOT 6 (38.30 - 46.90s): 3-PANEL MOTION-BLURRED ESCALATION         -->
+    <!-- ================================================================== -->
+    <g id="shot6" display="none">
+      <rect x="0" y="0" width="1920" height="1080" fill="#0B0A09" />
+
+      <!-- PANEL 1 (38.30s): £827 MILLION VANISHED -->
+      <g id="s6_p1" filter="url(#mblur1)" opacity="0">
+        <g clip-path="url(#clipP1)">
+          <rect x="48" y="68" width="576" height="944" fill="#3B231E" />
+          <!-- Warm glow behind flames -->
+          <circle cx="336" cy="540" r="240" fill="#903627" fill-opacity="0.35" />
+          <!-- Burning Ledger Stack (flames rising cleanly BEHIND/ABOVE label!) -->
+          <g transform="translate(156, 485)">
+            <g id="s6_flames">
+              <path d="M 60 22 Q 20 -95 110 -165 Q 100 -65 170 -215 Q 225 -100 275 -150 Q 320 -65 295 22 Z"
+                    fill="#D94528" stroke="#1E1B18" stroke-width="6" stroke-linejoin="round" />
+              <path d="M 105 22 Q 95 -55 168 -128 Q 205 -48 255 -85 Q 275 -20 250 22 Z"
+                    fill="#F2A93B" stroke="#1E1B18" stroke-width="4.5" stroke-linejoin="round" />
+            </g>
+            <rect x="20" y="135" width="320" height="90" rx="8" fill="#E2D8C4" stroke="#1E1B18" stroke-width="5" />
+            <rect x="5" y="75" width="320" height="72" rx="8" fill="#F3EDE1" stroke="#1E1B18" stroke-width="5" />
+            <rect x="30" y="18" width="320" height="68" rx="8" fill="#F3EDE1" stroke="#1E1B18" stroke-width="5" />
+            <text x="190" y="62" text-anchor="middle" fill="#903627" font-family="Georgia, serif" font-size="30" font-weight="700">ACCT #88888</text>
+          </g>
+          <!-- Top & Bottom Typography -->
+          <text x="336" y="188" text-anchor="middle" fill="#F3E2A4" stroke="#1E1B18" stroke-width="10" paint-order="stroke" font-family="Bahnschrift, sans-serif" font-size="82" font-weight="900">£827M</text>
+          <text x="336" y="882" text-anchor="middle" fill="#FFFDF7" stroke="#1E1B18" stroke-width="9" paint-order="stroke" font-size="52" font-weight="700">VANISHED</text>
+        </g>
+        <rect x="48" y="68" width="576" height="944" rx="18" fill="none" stroke="#F3EDE1" stroke-width="6" />
+      </g>
+
+      <!-- PANEL 2 (42.00s): BARINGS COLLAPSED OVERNIGHT -->
+      <g id="s6_p2" filter="url(#mblur2)" opacity="0">
+        <g clip-path="url(#clipP2)">
+          <rect x="672" y="68" width="576" height="944" fill="#23282B" />
+          <!-- Neoclassical Bank Facade in Dark Storm -->
+          <g transform="translate(722, 340)">
+            <polygon points="0,120 238,10 476,120" fill="#A59C8C" stroke="#1E1B18" stroke-width="6" stroke-linejoin="round" />
+            <rect x="20" y="120" width="436" height="270" fill="#8C8373" stroke="#1E1B18" stroke-width="6" />
+            <!-- Columns -->
+            <rect x="52" y="138" width="44" height="234" fill="#CFC6B5" stroke="#1E1B18" stroke-width="4.5" />
+            <rect x="148" y="138" width="44" height="234" fill="#CFC6B5" stroke="#1E1B18" stroke-width="4.5" />
+            <rect x="284" y="138" width="44" height="234" fill="#CFC6B5" stroke="#1E1B18" stroke-width="4.5" />
+            <rect x="380" y="138" width="44" height="234" fill="#CFC6B5" stroke="#1E1B18" stroke-width="4.5" />
+            <rect x="204" y="210" width="68" height="175" fill="#2A241E" stroke="#1E1B18" stroke-width="4.5" />
+            <text x="238" y="96" text-anchor="middle" fill="#1E1B18" font-family="Georgia, serif" font-size="30" font-weight="700" letter-spacing="3">BARINGS</text>
+            <!-- Crossed Steel Chains & Padlock -->
+            <line x1="15" y1="155" x2="460" y2="365" stroke="#1E1B18" stroke-width="18" stroke-dasharray="22,12" stroke-linecap="round" />
+            <line x1="15" y1="155" x2="460" y2="365" stroke="#7A8084" stroke-width="9" stroke-dasharray="22,12" stroke-linecap="round" />
+            <line x1="460" y1="155" x2="15" y2="365" stroke="#1E1B18" stroke-width="18" stroke-dasharray="22,12" stroke-linecap="round" />
+            <line x1="460" y1="155" x2="15" y2="365" stroke="#7A8084" stroke-width="9" stroke-dasharray="22,12" stroke-linecap="round" />
+            <!-- Red Padlock -->
+            <g transform="translate(238, 260)">
+              <path d="M -28 -18 L -28 -48 A 28 28 0 0 1 28 -48 L 28 -18" fill="none" stroke="#C5C9CC" stroke-width="12" stroke-linecap="round" />
+              <rect x="-46" y="-20" width="92" height="78" rx="10" fill="#903627" stroke="#1E1B18" stroke-width="5" />
+              <circle cx="0" cy="14" r="10" fill="#1E1B18" />
+              <rect x="-5" y="18" width="10" height="20" fill="#1E1B18" />
+            </g>
+          </g>
+          <text x="960" y="188" text-anchor="middle" fill="#F26B5B" stroke="#1E1B18" stroke-width="10" paint-order="stroke" font-family="Bahnschrift, sans-serif" font-size="68" font-weight="900">COLLAPSED</text>
+          <text x="960" y="882" text-anchor="middle" fill="#FFFDF7" stroke="#1E1B18" stroke-width="9" paint-order="stroke" font-size="50" font-weight="700">OVERNIGHT</text>
+        </g>
+        <rect x="672" y="68" width="576" height="944" rx="18" fill="none" stroke="#F3EDE1" stroke-width="6" />
+      </g>
+
+      <!-- PANEL 3 (44.45s): SOLD FOR ONE SINGLE POUND (£1) -->
+      <g id="s6_p3" filter="url(#mblur3)" opacity="0">
+        <g clip-path="url(#clipP3)">
+          <rect x="1296" y="68" width="576" height="944" fill="#2A2218" />
+          <circle cx="1584" cy="520" r="240" fill="#D9A73B" fill-opacity="0.22" />
+          <!-- Receipt paper underneath coin (clean vertical breathing room!) -->
+          <g transform="translate(1584, 535) rotate(-3.5)">
+            <rect x="-198" y="-235" width="396" height="470" rx="10" fill="#F3EDE1" stroke="#1E1B18" stroke-width="5.5" />
+            <text x="0" y="-176" text-anchor="middle" fill="#614635" font-family="Georgia, serif" font-size="28" font-weight="700">BILL OF SALE</text>
+            <line x1="-145" y1="-152" x2="145" y2="-152" stroke="#9D927B" stroke-width="3" />
+            <text x="0" y="146" text-anchor="middle" fill="#3F3330" font-family="Bahnschrift, sans-serif" font-size="26" font-weight="700">BUYER: ING BANK</text>
+            <text x="0" y="190" text-anchor="middle" fill="#903627" font-family="Georgia, serif" font-size="30" font-weight="700">PRICE: £1.00</text>
+          </g>
+          <!-- Gleaming Gold £1 Coin -->
+          <g transform="translate(1584, 515)" filter="url(#tightDrop)">
+            <circle r="102" fill="url(#goldCoinGrad)" stroke="#1E1B18" stroke-width="6.5" />
+            <circle r="83" fill="none" stroke="#7B5B23" stroke-width="3.5" stroke-dasharray="10,6" />
+            <text x="0" y="30" text-anchor="middle" fill="#3D290A" font-family="Georgia, serif" font-size="94" font-weight="700">£1</text>
+          </g>
+          <text x="1584" y="188" text-anchor="middle" fill="#FCE79B" stroke="#1E1B18" stroke-width="10" paint-order="stroke" font-family="Bahnschrift, sans-serif" font-size="76" font-weight="900">SOLD FOR £1</text>
+          <text x="1584" y="882" text-anchor="middle" fill="#FFFDF7" stroke="#1E1B18" stroke-width="9" paint-order="stroke" font-size="48" font-weight="700">ONE POUND</text>
+        </g>
+        <rect x="1296" y="68" width="576" height="944" rx="18" fill="none" stroke="#F3EDE1" stroke-width="6" />
+      </g>
+    </g>
+
+    <!-- ================================================================== -->
+    <!-- SHOT 7 (46.90 - 55.73s): BLACK INTERTITLE -> SUNLIT DESK £1 PAYOFF -->
+    <!-- ================================================================== -->
+    <g id="shot7" display="none">
+      <!-- Part A (46.90 - 50.90s): Pure Black Handwritten Italic Intertitle -->
+      <g id="s7_intertitle">
+        <rect x="0" y="0" width="1920" height="1080" fill="#000000" />
+        <text id="s7_type" x="960" y="560" text-anchor="middle" fill="#FFFFFF" font-size="72" font-weight="700" font-style="italic"></text>
+      </g>
+
+      <!-- Part B (50.90 - 55.73s): Sunlit Walnut Desk + Cracked Barings Plaque + Gleaming £1 Coin -->
+      <g id="s7_payoff" display="none">
+        <g id="s7_cam">
+          <image href="assets/plate_desk.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="xMidYMid slice" />
+          <rect x="0" y="0" width="1920" height="1080" fill="rgba(20, 14, 8, 0.24)" />
+
+          <!-- Vintage Brass Barings Nameplate on Walnut Desk -->
+          <g transform="translate(960, 410) rotate(-1.5)" filter="url(#softDrop)">
+            <rect x="-350" y="-115" width="700" height="230" rx="14" fill="#472D1C" stroke="#1E1B18" stroke-width="6" />
+            <rect x="-324" y="-92" width="648" height="184" rx="8" fill="url(#brassPlaqueGrad)" stroke="#1E1B18" stroke-width="4" />
+            <!-- Corner brass rivets -->
+            <circle cx="-298" cy="-66" r="9" fill="#5A3E15" stroke="#1E1B18" stroke-width="3" />
+            <circle cx="298" cy="-66" r="9" fill="#5A3E15" stroke="#1E1B18" stroke-width="3" />
+            <circle cx="-298" cy="66" r="9" fill="#5A3E15" stroke="#1E1B18" stroke-width="3" />
+            <circle cx="298" cy="66" r="9" fill="#5A3E15" stroke="#1E1B18" stroke-width="3" />
+            <text x="0" y="-10" text-anchor="middle" fill="#2A1A0E" font-family="Georgia, serif" font-size="58" font-weight="700" letter-spacing="6">BARINGS BANK</text>
+            <text x="0" y="54" text-anchor="middle" fill="#63301D" font-family="Georgia, serif" font-size="34" font-weight="700" letter-spacing="5">1762  —  1995</text>
+            <!-- Hairline crack across brass -->
+            <path d="M 65 -92 L 42 -20 L 78 36 L 54 92" fill="none" stroke="#24180D" stroke-width="4.5" stroke-linecap="round" />
+          </g>
+
+          <!-- Single Gleaming £1 Gold Coin Dropping Onto Desk (51.65s — zero narration subtitles per STYLE.md §4!) -->
+          <g id="s7_coin" transform="translate(960, 725)" opacity="0" filter="url(#softDrop)">
+            <ellipse cx="8" cy="18" rx="102" ry="96" fill="rgba(15,10,5,0.34)" />
+            <circle r="100" fill="url(#goldCoinGrad)" stroke="#1E1B18" stroke-width="6" />
+            <circle r="80" fill="none" stroke="#7B5B23" stroke-width="3" stroke-dasharray="8,5" />
+            <text x="0" y="30" text-anchor="middle" fill="#3D290A" font-family="Georgia, serif" font-size="94" font-weight="700">£1</text>
+            <!-- Animated specular gleam glint -->
+            <path id="s7_glint" d="M -55 -55 L -25 -68 L 55 55 L 25 68 Z" fill="#FFFDF5" opacity="0" />
+          </g>
+        </g>
+        <!-- Gentle dark fade out on final 0.7s -->
+        <rect id="s7_fade" x="0" y="0" width="1920" height="1080" fill="#000000" opacity="0" />
+      </g>
+    </g>
+
+    <!-- ================================================================== -->
+    <!-- GLOBAL ERA-4 STORYBOOK ATMOSPHERE (Warm Sunbeam + Vignette + Grain) -->
+    <!-- ================================================================== -->
+    <g id="global_atmo" pointer-events="none">
+      <polygon points="0,0 1050,0 1650,1080 350,1080" fill="url(#sunBeamGrad)" />
+      <rect x="0" y="0" width="1920" height="1080" fill="url(#warmVignette)" />
+      <rect x="0" y="0" width="1920" height="1080" filter="url(#paperGrain)" opacity="0.65" />
+    </g>
+  </svg>
+</div>
+
+<script>
+(() => {
+  const NS = "http://www.w3.org/2000/svg";
+  const DUR = 55.73;
+  window.DUR = DUR;
+
+  // Deterministic math helpers
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * clamp(t, 0, 1);
+  const easeOutCubic = t => { const u = clamp(t, 0, 1); return 1 - Math.pow(1 - u, 3); };
+  const easeOutBack = t => {
+    const u = clamp(t, 0, 1);
+    const c1 = 1.70158, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2);
+  };
+  const shake = (t, t0, dur, amp) => {
+    if (t < t0 || t > t0 + dur) return { x: 0, y: 0 };
+    const p = (t - t0) / dur;
+    const decay = Math.pow(1 - p, 2.2);
+    return {
+      x: Math.sin(p * 42) * amp * decay,
+      y: Math.cos(p * 57) * amp * 0.7 * decay
+    };
+  };
+
+  function el(tag, attrs = {}, parent = null) {
+    const node = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  // ------------------------------------------------------------------
+  // WHISPER -> 6-VISEME SYLLABLE LIP-SYNC ENGINE (cinematic-motion-engine)
+  // ------------------------------------------------------------------
+  const WORDS = Array.isArray(window.VO_WORDS) ? window.VO_WORDS : [];
+  function getVisemeAt(t, tMin, tMax) {
+    if (t < tMin || t > tMax) return "closed";
+    for (let i = 0; i < WORDS.length; i++) {
+      const [s, e, raw] = WORDS[i];
+      if (t >= s && t <= e + 0.04) {
+        const w = raw.toLowerCase().replace(/[^a-z0-9]/g, "");
+        if (!w) return "closed";
+        const span = Math.max(0.08, e - s);
+        const idx = Math.min(w.length - 1, Math.floor(((t - s) / span) * w.length));
+        const ch = w[idx];
+        if ("mbp".includes(ch)) return "mbp";
+        if ("ou0w".includes(ch)) return "oh";
+        if ("aei".includes(ch)) return idx % 2 === 0 ? "ah" : "ee";
+        return "mid";
+      }
+    }
+    return "closed";
+  }
+
+  // ------------------------------------------------------------------
+  // ERA-4 CRAYON CAPITAL EGG-CAPSULE ARTICULATED SVG PUPPET FACTORY
+  // Features: 5px #1E1B18 outline, inner 2-tone crescent rim-shadow,
+  // zero-neck egg torso, noodle stick arms, blinks, 6-viseme mouth!
+  // ------------------------------------------------------------------
+  let charUid = 0;
+  function createCharacter(parent, cfg) {
+    const id = "ch_" + (++charUid);
+    const g = el("g", { id }, parent);
+    const skin = cfg.skin || "#F5F3EE"; // #E8C69B lead vs #F5F3EE chalk-white extra
+    const suit = cfg.suit || "#33363B";
+    const tie = cfg.tie || "#903627";
+    const shirt = cfg.shirt || "#F6F3EC";
+
+    // Torso clip + crescent shadow
+    const defs = document.querySelector("svg#scene defs");
+    const cpBody = el("clipPath", { id: id + "_bclip" }, defs);
+    el("rect", { x: -86, y: 12, width: 172, height: 220, rx: 86 }, cpBody);
+    const cpHead = el("clipPath", { id: id + "_hclip" }, defs);
+    el("ellipse", { cx: 0, cy: -86, rx: 102, ry: 96 }, cpHead);
+
+    // Legs (if visible)
+    if (cfg.legs !== false) {
+      el("line", { x1: -34, y1: 215, x2: -38, y2: 335, stroke: "#1E1B18", "stroke-width": 11, "stroke-linecap": "round" }, g);
+      el("line", { x1: -38, y1: 335, x2: -62, y2: 338, stroke: "#1E1B18", "stroke-width": 11, "stroke-linecap": "round" }, g);
+      el("line", { x1: 34, y1: 215, x2: 38, y2: 335, stroke: "#1E1B18", "stroke-width": 11, "stroke-linecap": "round" }, g);
+      el("line", { x1: 38, y1: 335, x2: 64, y2: 338, stroke: "#1E1B18", "stroke-width": 11, "stroke-linecap": "round" }, g);
+    }
+
+    // Back Arm (animated path)
+    const armL = el("path", { d: "M -80 65 Q -135 125 -105 185", fill: "none", stroke: "#1E1B18", "stroke-width": 12, "stroke-linecap": "round" }, g);
+
+    // Egg-capsule Torso
+    const bodyG = el("g", {}, g);
+    el("rect", { x: -86, y: 12, width: 172, height: 220, rx: 86, fill: suit, stroke: "#1E1B18", "stroke-width": 6 }, bodyG);
+    // Collar + Tie V-cut
+    el("polygon", { points: "-36,14 36,14 0,92", fill: shirt, stroke: "#1E1B18", "stroke-width": 4, "stroke-linejoin": "round" }, bodyG);
+    el("polygon", { points: "-12,24 12,24 16,105 0,128 -16,105", fill: tie, stroke: "#1E1B18", "stroke-width": 3.5, "stroke-linejoin": "round" }, bodyG);
+    if (cfg.jacketLapels) {
+      el("polygon", { points: "-36,16 -58,72 -26,95 -4,68", fill: suit, stroke: "#1E1B18", "stroke-width": 3.5 }, bodyG);
+      el("polygon", { points: "36,16 58,72 26,95 4,68", fill: suit, stroke: "#1E1B18", "stroke-width": 3.5 }, bodyG);
+    }
+    // 2-tone inner crescent rim-shadow on torso
+    el("path", { d: "M 54 10 Q 98 115 44 235 L 98 235 L 98 10 Z", fill: "rgba(26,18,12,0.20)", "clip-path": `url(#${id}_bclip)` }, bodyG);
+
+    // Front Arm (animated path)
+    const armR = el("path", { d: "M 80 65 Q 135 125 105 185", fill: "none", stroke: "#1E1B18", "stroke-width": 12, "stroke-linecap": "round" }, g);
+
+    // Head Group (rotates for head tilt / acting!)
+    const headG = el("g", { transform: "translate(0, 0)" }, g);
+    el("ellipse", { cx: 0, cy: -86, rx: 102, ry: 96, fill: skin, stroke: "#1E1B18", "stroke-width": 6 }, headG);
+    // 2-tone inner crescent rim-shadow on head
+    el("path", { d: "M 66 -185 Q 112 -86 58 14 L 118 14 L 118 -185 Z", fill: "rgba(26,18,12,0.18)", "clip-path": `url(#${id}_hclip)` }, headG);
+
+    // Hair presets
+    if (cfg.hair === "nick") {
+      el("path", {
+        d: "M -100 -106 Q -95 -186 -8 -188 Q 86 -188 102 -114 Q 82 -142 38 -144 Q -12 -146 -42 -128 Q -65 -148 -84 -116 Z",
+        fill: "#2C221B", stroke: "#1E1B18", "stroke-width": 5, "stroke-linejoin": "round"
+      }, headG);
+    } else if (cfg.hair === "boss") {
+      el("path", {
+        d: "M -96 -112 Q -88 -184 0 -184 Q 88 -184 96 -112 Q 68 -142 0 -140 Q -68 -142 -96 -112 Z",
+        fill: "#B8B5AE", stroke: "#1E1B18", "stroke-width": 5
+      }, headG);
+    } else if (cfg.hair === "director") {
+      el("path", {
+        d: "M -94 -120 Q -76 -182 10 -182 Q 86 -182 95 -118 Q 52 -152 -25 -146 Q -65 -144 -94 -120 Z",
+        fill: "#5E5247", stroke: "#1E1B18", "stroke-width": 4.5
+      }, headG);
+    }
+
+    // Face layer (shifts slightly for facing direction)
+    const dir = cfg.faceDir || 0; // -14 left, +14 right, 0 front
+    const faceG = el("g", { transform: `translate(${dir}, 0)` }, headG);
+
+    // Eyes (normal + blink + smug closed curves)
+    const eyeOpen = el("g", {}, faceG);
+    el("ellipse", { cx: -28, cy: -92, rx: 9, ry: 12, fill: "#1E1B18" }, eyeOpen);
+    el("ellipse", { cx: 28, cy: -92, rx: 9, ry: 12, fill: "#1E1B18" }, eyeOpen);
+
+    const eyeSide = el("g", { display: "none" }, faceG);
+    el("circle", { cx: -28, cy: -92, r: 15, fill: "#FFFDF7", stroke: "#1E1B18", "stroke-width": 4 }, eyeSide);
+    el("circle", { cx: 28, cy: -92, r: 15, fill: "#FFFDF7", stroke: "#1E1B18", "stroke-width": 4 }, eyeSide);
+    el("circle", { cx: -33, cy: -92, r: 6.5, fill: "#1E1B18" }, eyeSide);
+    el("circle", { cx: 23, cy: -92, r: 6.5, fill: "#1E1B18" }, eyeSide);
+
+    const eyeClosed = el("g", { display: "none" }, faceG);
+    el("path", { d: "M -40 -90 Q -28 -102 -16 -90", fill: "none", stroke: "#1E1B18", "stroke-width": 5, "stroke-linecap": "round" }, eyeClosed);
+    el("path", { d: "M 16 -90 Q 28 -102 40 -90", fill: "none", stroke: "#1E1B18", "stroke-width": 5, "stroke-linecap": "round" }, eyeClosed);
+
+    // Eyebrows
+    const browL = el("path", { d: "M -42 -114 Q -28 -122 -14 -114", fill: "none", stroke: "#1E1B18", "stroke-width": 4.5, "stroke-linecap": "round" }, faceG);
+    const browR = el("path", { d: "M 14 -114 Q 28 -122 42 -114", fill: "none", stroke: "#1E1B18", "stroke-width": 4.5, "stroke-linecap": "round" }, faceG);
+
+    // Accessories (monocle / glasses / mustache / sweat drop)
+    if (cfg.monocle) {
+      el("circle", { cx: 28, cy: -92, r: 22, fill: "rgba(200,225,235,0.22)", stroke: "#B58E43", "stroke-width": 4 }, faceG);
+      el("path", { d: "M 50 -90 Q 62 -45 55 -5", fill: "none", stroke: "#B58E43", "stroke-width": 2.5 }, faceG);
+    }
+    if (cfg.glasses) {
+      el("rect", { x: -48, y: -108, width: 38, height: 28, rx: 7, fill: "rgba(220,235,240,0.18)", stroke: "#1E1B18", "stroke-width": 3.5 }, faceG);
+      el("rect", { x: 10, y: -108, width: 38, height: 28, rx: 7, fill: "rgba(220,235,240,0.18)", stroke: "#1E1B18", "stroke-width": 3.5 }, faceG);
+      el("line", { x1: -10, y1: -94, x2: 10, y2: -94, stroke: "#1E1B18", "stroke-width": 3.5 }, faceG);
+    }
+    if (cfg.mustache) {
+      el("path", { d: "M -34 -56 Q 0 -72 34 -56 Q 16 -46 0 -52 Q -16 -46 -34 -56 Z", fill: "#A4A099", stroke: "#1E1B18", "stroke-width": 3.5 }, faceG);
+    }
+
+    const sweat = el("path", { d: "M 64 -118 Q 74 -96 64 -86 Q 54 -96 64 -118 Z", fill: "#8AC4D0", stroke: "#1E1B18", "stroke-width": 3, opacity: 0 }, faceG);
+
+    // 6-Viseme Mouth Layer
+    const mouthG = el("g", { transform: "translate(0, -44)" }, faceG);
+    const mShapes = {
+      closed: el("path", { d: "M -18 0 Q 0 10 18 0", fill: "none", stroke: "#1E1B18", "stroke-width": 4.5, "stroke-linecap": "round" }, mouthG),
+      flat:   el("line", { x1: -16, y1: 2, x2: 16, y2: 2, stroke: "#1E1B18", "stroke-width": 4.5, "stroke-linecap": "round", display: "none" }, mouthG),
+      mbp:    el("line", { x1: -14, y1: 1, x2: 14, y2: 1, stroke: "#1E1B18", "stroke-width": 6, "stroke-linecap": "round", display: "none" }, mouthG),
+      ah:     el("ellipse", { cx: 0, cy: 4, rx: 16, ry: 13, fill: "#6D2B27", stroke: "#1E1B18", "stroke-width": 4, display: "none" }, mouthG),
+      oh:     el("ellipse", { cx: 0, cy: 4, rx: 11, ry: 12, fill: "#6D2B27", stroke: "#1E1B18", "stroke-width": 4, display: "none" }, mouthG),
+      ee:     el("rect", { x: -18, y: -4, width: 36, height: 14, rx: 6, fill: "#FFFDF7", stroke: "#1E1B18", "stroke-width": 4, display: "none" }, mouthG),
+      mid:    el("ellipse", { cx: 0, cy: 3, rx: 13, ry: 8, fill: "#6D2B27", stroke: "#1E1B18", "stroke-width": 4, display: "none" }, mouthG),
+    };
+
+    // Optional Telephone Handset attached to right hand
+    let phone = null;
+    if (cfg.phone) {
+      phone = el("g", { transform: "translate(-98, -74) rotate(-18)" }, headG);
+      el("path", { d: "M -14 -45 L 14 -45 Q 20 -45 20 -35 L 16 40 Q 16 50 4 50 L -14 50 Q -24 50 -22 35 L -22 -35 Q -22 -45 -14 -45 Z",
+                   fill: "#2A2B2E", stroke: "#1E1B18", "stroke-width": 4.5 }, phone);
+      el("path", { d: "M -4 50 Q -35 95 -10 130 Q 15 165 -20 205", fill: "none", stroke: "#1E1B18", "stroke-width": 4.5 }, phone);
+    }
+
+    return {
+      g, headG, armL, armR, eyeOpen, eyeSide, eyeClosed, browL, browR, sweat, mShapes,
+      setMouth(k) {
+        for (const [name, node] of Object.entries(mShapes)) {
+          node.setAttribute("display", name === k ? "inline" : "none");
+        }
+      },
+      setEyes(mode) {
+        eyeOpen.setAttribute("display", mode === "open" ? "inline" : "none");
+        eyeSide.setAttribute("display", mode === "side" ? "inline" : "none");
+        eyeClosed.setAttribute("display", mode === "closed" ? "inline" : "none");
+      },
+      setBrows(mood) {
+        if (mood === "angry") {
+          browL.setAttribute("d", "M -44 -120 L -12 -106");
+          browR.setAttribute("d", "M 44 -120 L 12 -106");
+        } else if (mood === "worried") {
+          browL.setAttribute("d", "M -44 -108 L -14 -120");
+          browR.setAttribute("d", "M 44 -108 L 14 -120");
+        } else {
+          browL.setAttribute("d", "M -42 -114 Q -28 -122 -14 -114");
+          browR.setAttribute("d", "M 14 -114 Q 28 -122 42 -114");
+        }
+      }
+    };
+  }
+
+  // ------------------------------------------------------------------
+  // BUILD SHOT 1 CAST & PROPS
+  // ------------------------------------------------------------------
+  const s1ClerksG = document.getElementById("s1_clerks");
+  const clerk1 = createCharacter(s1ClerksG, { skin: "#F5F3EE", suit: "#4E575E", tie: "#5B7A67", hair: "director", glasses: true, legs: true });
+  const clerk2 = createCharacter(s1ClerksG, { skin: "#F5F3EE", suit: "#5A4D43", tie: "#B58E43", legs: true });
+  clerk1.g.setAttribute("transform", "translate(305, 625) scale(0.75)");
+  clerk2.g.setAttribute("transform", "translate(535, 608) scale(0.69)");
+
+  const s1Nick = createCharacter(document.getElementById("s1_nick"), {
+    skin: "#E8C69B", suit: "#E3B63B", tie: "#903627", hair: "nick", jacketLapels: true, faceDir: 10
+  });
+
+  // 3 Red LOSS Slips for Shot 1
+  const s1SlipsG = document.getElementById("s1_slips");
+  const slips = [3.25, 4.50, 5.65].map((t0, idx) => {
+    const sg = el("g", { opacity: 0 }, s1SlipsG);
+    el("rect", { x: -64, y: -34, width: 128, height: 68, rx: 6, fill: "#F6D5CE", stroke: "#903627", "stroke-width": 4.5 }, sg);
+    const tx = el("text", { x: 0, y: 10, "text-anchor": "middle", fill: "#903627", "font-family": "Bahnschrift, sans-serif", "font-size": 24, "font-weight": 900 }, sg);
+    tx.textContent = idx === 0 ? "-£120M" : idx === 1 ? "-£340M" : "LOSS";
+    return { t0, g: sg };
+  });
+
+  // ------------------------------------------------------------------
+  // BUILD SHOT 3 LEDGER ROWS (88882 .. 88890)
+  // ------------------------------------------------------------------
+  const s3RowsG = document.getElementById("s3_rows");
+  const ledgerRows = [
+    { acct: "88882", desc: "Client Clearing Adjustment", bal: "£0.00", muted: true },
+    { acct: "88883", desc: "SIMEX Margin Offset", bal: "£0.00", muted: true },
+    { acct: "88884", desc: "Nikkei Futures Rounding", bal: "£0.00", muted: true },
+    { acct: "88885", desc: "Osaka Settlement Buffer", bal: "£0.00", muted: true },
+    { acct: "88886", desc: "Desk Error Reconciliation", bal: "£0.00", muted: true },
+    { acct: "88887", desc: "FX Fee Adjustment", bal: "£0.00", muted: true },
+    { acct: "88888", desc: "Hidden Trading Losses", bal: "-£827,000,000", hero: true },
+    { acct: "88889", desc: "Reserve Fee Suspense", bal: "£0.00", muted: true },
+    { acct: "88890", desc: "Brokerage Rebate Check", bal: "£0.00", muted: true },
+  ];
+  let s3HiYellow = null, s3HiRed = null, s3Ring = null;
+  ledgerRows.forEach((r, i) => {
+    const y = 310 + i * 102;
+    const rg = el("g", { transform: `translate(0, ${y})` }, s3RowsG);
+    el("line", { x1: 505, y1: 88, x2: 1415, y2: 88, stroke: "#CFC3AA", "stroke-width": 2.5 }, rg);
+    if (r.hero) {
+      // Highlighter bars behind text (multiply look via translucent fill)
+      s3HiYellow = el("rect", { x: 725, y: 12, width: 0, height: 58, rx: 6, fill: "#F3E2A4", "fill-opacity": 0.88 }, rg);
+      s3HiRed = el("rect", { x: 1170, y: 12, width: 0, height: 58, rx: 6, fill: "#F2A096", "fill-opacity": 0.78 }, rg);
+      // Hand-drawn golden-red ring around 88888
+      s3Ring = el("ellipse", {
+        cx: 590, cy: 42, rx: 86, ry: 36, fill: "none", stroke: "#C82824", "stroke-width": 6,
+        "stroke-dasharray": 420, "stroke-dashoffset": 420
+      }, rg);
+    }
+    const op = r.muted ? 0.34 : 1.0;
+    const t1 = el("text", { x: 590, y: 52, "text-anchor": "middle", fill: r.hero ? "#903627" : "#4A433B", opacity: op, "font-family": "Georgia, serif", "font-size": r.hero ? 34 : 26, "font-weight": 700 }, rg);
+    t1.textContent = r.acct;
+    const t2 = el("text", { x: 736, y: 52, fill: r.hero ? "#1E1B18" : "#4A433B", opacity: op, "font-size": r.hero ? 25 : 22, "font-weight": r.hero ? 700 : 400 }, rg);
+    t2.textContent = r.desc;
+    const t3 = el("text", { x: 1398, y: 52, "text-anchor": "end", fill: r.hero ? "#A8221A" : "#4A433B", opacity: op, "font-family": "Bahnschrift, sans-serif", "font-size": r.hero ? 32 : 24, "font-weight": 700 }, rg);
+    t3.textContent = r.bal;
+  });
+
+  // ------------------------------------------------------------------
+  // BUILD SHOT 4 DIAGONAL SPLIT CAST (Boss + Director left, Nick right)
+  // ------------------------------------------------------------------
+  const s4ExecsG = document.getElementById("s4_execs");
+  const s4Dir = createCharacter(s4ExecsG, { skin: "#F5F3EE", suit: "#42464D", tie: "#3C5C4E", hair: "director", glasses: true, faceDir: 10, legs: false });
+  const s4Boss = createCharacter(s4ExecsG, { skin: "#F5F3EE", suit: "#2A2E35", tie: "#903627", hair: "boss", monocle: true, mustache: true, faceDir: 14, legs: false });
+  s4Dir.g.setAttribute("transform", "translate(230, 745) scale(1.18)");
+  s4Boss.g.setAttribute("transform", "translate(575, 725) scale(1.42)");
+
+  const s4Nick = createCharacter(document.getElementById("s4_nick"), {
+    skin: "#E8C69B", suit: "#E3B63B", tie: "#903627", hair: "nick", jacketLapels: true, faceDir: -14, phone: true, legs: false
+  });
+  s4Nick.g.setAttribute("transform", "translate(1435, 735) scale(1.52)");
+
+  // ------------------------------------------------------------------
+  // BUILD SHOT 5 KOBE SEISMIC RINGS
+  // ------------------------------------------------------------------
+  const s5RingsG = document.getElementById("s5_quake_rings");
+  const qRings = [0, 1, 2, 3].map(() => el("circle", { r: 10, fill: "none", stroke: "#C82824", "stroke-width": 6, opacity: 0 }, s5RingsG));
+
+  // ------------------------------------------------------------------
+  // ACTIVE TEXT TRACKER FOR reva_render.py readcheck / qc
+  // ------------------------------------------------------------------
+  let currentTexts = [];
+  window.TEXTS = () => currentTexts;
+
+  // ------------------------------------------------------------------
+  // MASTER DETERMINISTIC FRAME RENDERER: window.render(t)
+  // ------------------------------------------------------------------
+  function showOnly(id) {
+    ["shot1", "shot2", "shot3", "shot4", "shot5", "shot6", "shot7"].forEach(s => {
+      document.getElementById(s).setAttribute("display", s === id ? "inline" : "none");
+    });
+  }
+
+  window.render = function(t) {
+    t = clamp(Number(t) || 0, 0, DUR);
+    currentTexts = [];
+    const atmo = document.getElementById("global_atmo");
+    const blinkCycle = (t % 2.55) > 2.43;
+
+    // =================== SHOT 1 (0.00 - 7.20s) ===================
+    if (t < 7.20) {
+      showOnly("shot1");
+      atmo.setAttribute("display", "inline");
+      const cam = document.getElementById("s1_cam");
+      let sc, tx, ty;
+      if (t < 3.20) {
+        const u = t / 3.20;
+        sc = lerp(1.00, 1.07, u);
+        tx = lerp(0, -55, u);
+        ty = lerp(0, -25, u);
+      } else {
+        const u = (t - 3.20) / 4.00;
+        sc = lerp(1.13, 1.22, u);
+        tx = lerp(-245, -330, u);
+        ty = lerp(-55, -80, u);
+      }
+      cam.setAttribute("transform", `translate(${tx.toFixed(1)}, ${ty.toFixed(1)}) scale(${sc.toFixed(4)})`);
+
+      // Background chalk-white clerks cheering gently
+      const cheer = Math.sin(t * 7.5) * 16;
+      clerk1.armL.setAttribute("d", `M -80 65 Q -120 ${-15 + cheer} -105 ${-80 + cheer}`);
+      clerk1.armR.setAttribute("d", `M 80 65 Q 120 ${-15 - cheer} 105 ${-80 - cheer}`);
+      clerk2.armL.setAttribute("d", `M -80 65 Q -120 ${-10 - cheer} -95 ${-75 - cheer}`);
+      clerk2.armR.setAttribute("d", `M 80 65 Q 120 ${-10 + cheer} 95 ${-75 + cheer}`);
+      clerk1.setMouth("closed"); clerk2.setMouth("closed");
+
+      // Nick staging & tossing loss slips behind back into 88888 safe
+      const bob = Math.sin(t * 3.8) * 5;
+      s1Nick.g.setAttribute("transform", `translate(1075, ${(685 + bob).toFixed(1)}) scale(1.36)`);
+      s1Nick.headG.setAttribute("transform", `rotate(${(Math.sin(t * 2.1) * 3.5).toFixed(2)}, 0, -20)`);
+      s1Nick.setEyes(blinkCycle ? "closed" : (t > 3.2 ? "open" : "closed"));
+      s1Nick.setMouth(t > 6.3 ? "oh" : "closed");
+
+      // Arm toss animation synced to 3.25s, 4.50s, 5.65s
+      let tossPhase = 0;
+      slips.forEach(s => {
+        const dt = t - s.t0;
+        if (dt >= 0 && dt <= 0.85) {
+          const p = easeOutCubic(dt / 0.85);
+          const sx = lerp(1185, 1525, p);
+          const sy = lerp(655, 515, p) - Math.sin(p * Math.PI) * 135;
+          const rot = lerp(-18, 22, p);
+          s.g.setAttribute("opacity", p > 0.88 ? (1 - p) / 0.12 : 1);
+          s.g.setAttribute("transform", `translate(${sx.toFixed(1)}, ${sy.toFixed(1)}) rotate(${rot.toFixed(1)})`);
+          tossPhase = Math.max(tossPhase, Math.sin(clamp(dt / 0.55, 0, 1) * Math.PI));
+        } else {
+          s.g.setAttribute("opacity", 0);
+        }
+      });
+      s1Nick.armR.setAttribute("d", `M 80 65 Q ${145 + tossPhase * 45} ${55 - tossPhase * 65} ${165 + tossPhase * 55} ${25 - tossPhase * 95}`);
+      s1Nick.armL.setAttribute("d", "M -80 65 Q -128 118 -82 162");
+      // Safe dial spinning slightly at lock (6.35s)
+      const dialRot = t > 6.30 ? easeOutCubic((t - 6.30) / 0.6) * 145 : 0;
+      document.getElementById("s1_dial").setAttribute("transform", `translate(160, 232) rotate(${dialRot.toFixed(1)})`);
+      document.getElementById("s1_slot").setAttribute("opacity", t > 6.35 ? 0.15 : 1);
+
+      // Name tag pop at 0.60s -> fades before zoom at 3.15s
+      const tagEl = document.getElementById("s1_nametag");
+      const tagOp = t < 0.60 ? 0 : t < 0.85 ? easeOutCubic((t - 0.60) / 0.25) : t < 3.00 ? 1 : clamp(1 - (t - 3.00) / 0.20, 0, 1);
+      tagEl.setAttribute("opacity", tagOp.toFixed(3));
+      if (tagOp > 0.5) currentTexts.push({ id: "nick_tag", text: "Nick Leeson, 28", x0: 270, y0: 230, x1: 680, y1: 335 });
+      return;
+    }
+
+    // =================== SHOT 2 (7.20 - 12.90s) ===================
+    if (t < 12.90) {
+      showOnly("shot2");
+      const lt = t - 7.20;
+      const black = t >= 12.02;
+      atmo.setAttribute("display", black ? "none" : "inline");
+      document.getElementById("s2_blackout").setAttribute("opacity", black ? 1 : 0);
+
+      if (!black) {
+        const sh = shake(t, 7.46, 0.50, 16);
+        const sh2 = shake(t, 11.45, 0.45, 22);
+        const sc = lerp(1.00, 1.09, lt / 4.82);
+        const cx = 960 * (1 - sc) + sh.x + sh2.x;
+        const cy = 540 * (1 - sc) + sh.y + sh2.y;
+        document.getElementById("s2_cam").setAttribute("transform", `translate(${cx.toFixed(1)}, ${cy.toFixed(1)}) scale(${sc.toFixed(4)})`);
+
+        // Crack draws at 7.46s ("destroyed")
+        const cp = clamp((t - 7.46) / 0.55, 0, 1);
+        document.getElementById("s2_crack").setAttribute("opacity", cp > 0 ? 1 : 0);
+        const cPath = document.getElementById("s2_crack_path");
+        cPath.setAttribute("stroke-dasharray", 800);
+        cPath.setAttribute("stroke-dashoffset", (800 * (1 - easeOutCubic(cp))).toFixed(1));
+
+        // Split crest apart on "single weekend" (11.20 - 12.02s)
+        const sp = easeOutCubic((t - 11.20) / 0.78);
+        document.getElementById("s2_crest_left").setAttribute("transform", `translate(${(-sp * 110).toFixed(1)}, ${(sp * 42).toFixed(1)}) rotate(${(-sp * 11).toFixed(1)}, 960, 540)`);
+        document.getElementById("s2_crest_right").setAttribute("transform", `translate(${(sp * 110).toFixed(1)}, ${(sp * 48).toFixed(1)}) rotate(${(sp * 12).toFixed(1)}, 960, 540)`);
+
+        const bOp = clamp((t - 8.35) / 0.35, 0, 1);
+        document.getElementById("s2_banner").setAttribute("opacity", bOp.toFixed(3));
+        if (bOp > 0.5) currentTexts.push({ id: "barings_banner", text: "233 YEARS · COLLAPSED IN 48 HOURS", x0: 490, y0: 925, x1: 1430, y1: 997 });
+      }
+      return;
+    }
+
+    // =================== SHOT 3 (12.90 - 20.15s) ===================
+    if (t < 20.15) {
+      showOnly("shot3");
+      atmo.setAttribute("display", "inline");
+      const lt = t - 12.90;
+      const sc = lerp(1.00, 1.05, lt / 7.25);
+      const stSh = shake(t, 18.46, 0.32, 11);
+      document.getElementById("s3_cam").setAttribute("transform",
+        `translate(${(960 * (1 - sc) + stSh.x).toFixed(1)}, ${(540 * (1 - sc) + stSh.y).toFixed(1)}) scale(${sc.toFixed(4)})`);
+
+      // Smooth 1.85s ease-out vertical scroll bringing Account 88888 dead-center at y=500!
+      const scrollP = easeOutCubic((t - 13.05) / 1.95);
+      const scrollY = lerp(0, -408, scrollP);
+      s3RowsG.setAttribute("transform", `translate(0, ${scrollY.toFixed(1)})`);
+
+      // Hand-drawn crimson circle around 88888 (15.35 - 16.15s)
+      const ringP = easeOutCubic((t - 15.35) / 0.72);
+      s3Ring.setAttribute("stroke-dashoffset", (420 * (1 - ringP)).toFixed(1));
+
+      // Warm yellow highlighter sweep (16.45 - 17.55s)
+      const hyP = easeOutCubic((t - 16.45) / 0.95);
+      s3HiYellow.setAttribute("width", (345 * hyP).toFixed(1));
+
+      // Crimson balance highlighter sweep (17.85 - 18.40s)
+      const hrP = easeOutCubic((t - 17.85) / 0.55);
+      s3HiRed.setAttribute("width", (245 * hrP).toFixed(1));
+
+      // Rubber stamp slam ("INVISIBLE TO LONDON") at 18.46s
+      const stEl = document.getElementById("s3_stamp");
+      if (t >= 18.46) {
+        const sp = easeOutCubic((t - 18.46) / 0.16);
+        const ssc = lerp(1.75, 1.0, sp);
+        stEl.setAttribute("opacity", clamp(sp * 1.4, 0, 1).toFixed(3));
+        stEl.setAttribute("transform", `translate(1105, 815) rotate(-10) scale(${ssc.toFixed(3)})`);
+        currentTexts.push({ id: "stamp", text: "INVISIBLE TO LONDON", x0: 820, y0: 750, x1: 1390, y1: 880 });
+      } else {
+        stEl.setAttribute("opacity", 0);
+      }
+      currentTexts.push({ id: "ledger_title", text: "BARINGS SINGAPORE · 88888", x0: 500, y0: 95, x1: 1420, y1: 205 });
+      return;
+    }
+
+    // =================== SHOT 4 (20.15 - 29.15s) ===================
+    if (t < 29.15) {
+      showOnly("shot4");
+      atmo.setAttribute("display", "inline");
+      const lt = t - 20.15;
+
+      // Subtle active-speaker camera emphasis
+      const leftZoom = t < 26.05 ? lerp(1.00, 1.06, clamp(lt / 5.9, 0, 1)) : 1.02;
+      const rightZoom = t >= 26.05 ? lerp(1.02, 1.09, clamp((t - 26.05) / 2.8, 0, 1)) : lerp(1.00, 1.02, clamp(lt / 5.9, 0, 1));
+      document.getElementById("s4_left_cam").setAttribute("transform", `translate(${(450 * (1 - leftZoom)).toFixed(1)}, ${(540 * (1 - leftZoom)).toFixed(1)}) scale(${leftZoom.toFixed(4)})`);
+      document.getElementById("s4_right_cam").setAttribute("transform", `translate(${(1450 * (1 - rightZoom)).toFixed(1)}, ${(540 * (1 - rightZoom)).toFixed(1)}) scale(${rightZoom.toFixed(4)})`);
+
+      // Boss 6-viseme lip-sync (20.20 - 26.05s) + bewildered acting -> happy oblivious nod after 27.90s
+      const bossVis = getVisemeAt(t, 20.5, 26.08);
+      s4Boss.setMouth(t > 27.90 ? "closed" : bossVis);
+      s4Boss.setBrows(t < 26.60 ? "angry" : "normal");
+      s4Boss.setEyes(blinkCycle ? "closed" : (t > 27.90 ? "closed" : "open"));
+      const bossNod = t > 27.90 ? Math.sin((t - 27.90) * 8) * 6 : Math.sin(t * 5) * (bossVis !== "closed" ? 4.5 : 1.2);
+      s4Boss.headG.setAttribute("transform", `rotate(${bossNod.toFixed(2)}, 0, -20)`);
+      const bossGesture = bossVis !== "closed" ? Math.sin(t * 11) * 26 : 0;
+      s4Boss.armR.setAttribute("d", `M 80 65 Q 135 ${85 - bossGesture} 125 ${15 - bossGesture}`);
+      s4Dir.setEyes(blinkCycle ? "closed" : "open");
+      s4Dir.setBrows(t < 26.60 ? "worried" : "normal");
+
+      // Nick 6-viseme lip-sync ("Pure skill." 26.08-26.90s; HARD SILENCE-DROP "...Mostly." 27.05-28.60s)
+      const isSilenceGag = t >= 27.05;
+      const nickVis = getVisemeAt(t, 26.08, 28.55);
+      s4Nick.setMouth(nickVis !== "closed" ? nickVis : (isSilenceGag ? "flat" : "closed"));
+      s4Nick.setEyes(isSilenceGag ? ((t > 27.58 && t < 27.72) ? "closed" : "side") : "closed");
+      s4Nick.setBrows(isSilenceGag ? "worried" : "normal");
+      s4Nick.sweat.setAttribute("opacity", isSilenceGag ? 1 : 0);
+      if (isSilenceGag) {
+        const dropY = clamp((t - 27.05) * 18, 0, 26);
+        s4Nick.sweat.setAttribute("transform", `translate(0, ${dropY.toFixed(1)})`);
+      }
+      s4Nick.armL.setAttribute("d", "M -80 65 Q -138 18 -96 -58"); // holding phone handset cleanly!
+      s4Nick.armR.setAttribute("d", isSilenceGag ? "M 80 65 Q 112 128 72 178" : "M 80 65 Q 135 110 112 168");
+
+      // Speech bubbles (0.20s snappy ease-out-back pop!)
+      const bBoss = document.getElementById("s4_bub_boss");
+      if (t >= 22.35 && t < 26.20) {
+        const scB = easeOutBack((t - 22.35) / 0.22);
+        bBoss.setAttribute("opacity", 1);
+        bBoss.setAttribute("transform", `translate(465, 225) scale(${scB.toFixed(3)})`);
+        currentTexts.push({ id: "boss_bub", text: "How is ONE guy in Singapore making ALL of our profits?", x0: 100, y0: 143, x1: 830, y1: 300 });
+      } else { bBoss.setAttribute("opacity", 0); }
+
+      const bSkill = document.getElementById("s4_bub_skill");
+      if (t >= 26.10 && t < 27.25) {
+        const scS = easeOutBack((t - 26.10) / 0.20);
+        bSkill.setAttribute("opacity", 1);
+        bSkill.setAttribute("transform", `translate(1435, 235) scale(${scS.toFixed(3)})`);
+        currentTexts.push({ id: "nick_skill", text: "Pure skill.", x0: 1240, y0: 177, x1: 1630, y1: 291 });
+      } else { bSkill.setAttribute("opacity", 0); }
+
+      const bMostly = document.getElementById("s4_bub_mostly");
+      if (t >= 27.68) {
+        const scM = easeOutBack((t - 27.68) / 0.20);
+        bMostly.setAttribute("opacity", 1);
+        bMostly.setAttribute("transform", `translate(1475, 255) scale(${scM.toFixed(3)})`);
+        currentTexts.push({ id: "nick_mostly", text: "...Mostly.", x0: 1300, y0: 203, x1: 1650, y1: 305 });
+      } else { bMostly.setAttribute("opacity", 0); }
+      return;
+    }
+
+    // =================== SHOT 5 (29.15 - 38.30s) ===================
+    if (t < 38.30) {
+      showOnly("shot5");
+      atmo.setAttribute("display", "inline");
+      const lt = t - 29.15;
+      const qSh = shake(t, 31.48, 0.95, 18);
+      const bSh = shake(t, 36.85, 0.50, 14);
+      const sc = lerp(1.00, 1.07, lt / 9.15);
+      const cx = 1050 * (1 - sc) + qSh.x + bSh.x;
+      const cy = 520 * (1 - sc) + qSh.y + bSh.y;
+      document.getElementById("s5_cam").setAttribute("transform", `translate(${cx.toFixed(1)}, ${cy.toFixed(1)}) scale(${sc.toFixed(4)})`);
+
+      // Route 1 (Kobe -> Singapore) draws 32.8 - 35.8s; Route 2 (Singapore -> London) draws 35.5 - 37.8s
+      const r1 = document.getElementById("s5_route1");
+      const r2 = document.getElementById("s5_route2");
+      r1.setAttribute("stroke-dashoffset", (780 * (1 - easeOutCubic((t - 32.80) / 2.20))).toFixed(1));
+      r2.setAttribute("stroke-dashoffset", (1020 * (1 - easeOutCubic((t - 35.40) / 2.10))).toFixed(1));
+
+      // Pulsing Kobe seismic rings starting at 31.48s
+      qRings.forEach((ring, idx) => {
+        const dt = t - 31.48 - idx * 0.45;
+        if (dt > 0) {
+          const cyc = (dt % 1.8) / 1.8;
+          ring.setAttribute("r", (22 + cyc * 245).toFixed(1));
+          ring.setAttribute("opacity", ((1 - cyc) * 0.85).toFixed(3));
+        } else {
+          ring.setAttribute("opacity", 0);
+        }
+      });
+
+      // Nikkei plunge chart inset pops at 33.90s
+      const nk = document.getElementById("s5_nikkei");
+      if (t >= 33.90) {
+        const np = easeOutCubic((t - 33.90) / 0.35);
+        nk.setAttribute("opacity", np.toFixed(3));
+        const lp = easeOutCubic((t - 34.25) / 1.45);
+        const line = document.getElementById("s5_nikkei_line");
+        line.setAttribute("stroke-dasharray", 900);
+        line.setAttribute("stroke-dashoffset", (900 * (1 - lp)).toFixed(1));
+        document.getElementById("s5_nikkei_pct").setAttribute("opacity", clamp((t - 35.30) / 0.30, 0, 1).toFixed(3));
+      } else {
+        nk.setAttribute("opacity", 0);
+      }
+
+      // 88888 secret bet explosion badge at 36.85s
+      const bb = document.getElementById("s5_boom_badge");
+      if (t >= 36.85) {
+        const bp = easeOutBack((t - 36.85) / 0.25);
+        bb.setAttribute("opacity", 1);
+        bb.setAttribute("transform", `scale(${bp.toFixed(3)})`);
+      } else {
+        bb.setAttribute("opacity", 0);
+      }
+
+      currentTexts.push({ id: "map_date", text: "January 17, 1995", x0: 65, y0: 52, x1: 445, y1: 124 });
+      return;
+    }
+
+    // =================== SHOT 6 (38.30 - 46.90s) ===================
+    if (t < 46.90) {
+      showOnly("shot6");
+      atmo.setAttribute("display", "none");
+
+      // Panel 1 slides in from left (38.30 - 38.78s) with directional horizontal feGaussianBlur (0 when settled!)
+      const p1 = document.getElementById("s6_p1");
+      if (t >= 38.30) {
+        const u1 = clamp((t - 38.30) / 0.46, 0, 1);
+        const x1 = lerp(-720, 0, easeOutCubic(u1));
+        const vel1 = u1 < 1 ? Math.pow(1 - u1, 2) * 26 : 0; // GUARANTEED 0 blur on settled frames!
+        document.getElementById("mblur1_b").setAttribute("stdDeviation", `${vel1.toFixed(2)} 0`);
+        p1.setAttribute("opacity", 1);
+        p1.setAttribute("transform", `translate(${x1.toFixed(1)}, 0)`);
+        // Subtle animated flicker on ledger flames
+        const fl = 1 + Math.sin(t * 14) * 0.04;
+        document.getElementById("s6_flames").setAttribute("transform", `translate(180, 35) scale(1, ${fl.toFixed(3)}) translate(-180, -35)`);
+        if (u1 >= 1) currentTexts.push({ id: "p1_txt", text: "£827M VANISHED", x0: 90, y0: 115, x1: 580, y1: 900 });
+      } else { p1.setAttribute("opacity", 0); }
+
+      // Panel 2 slides down from top (42.00 - 42.46s) with directional vertical feGaussianBlur
+      const p2 = document.getElementById("s6_p2");
+      if (t >= 42.00) {
+        const u2 = clamp((t - 42.00) / 0.46, 0, 1);
+        const y2 = lerp(-1120, 0, easeOutCubic(u2));
+        const vel2 = u2 < 1 ? Math.pow(1 - u2, 2) * 28 : 0;
+        document.getElementById("mblur2_b").setAttribute("stdDeviation", `0 ${vel2.toFixed(2)}`);
+        p2.setAttribute("opacity", 1);
+        p2.setAttribute("transform", `translate(0, ${y2.toFixed(1)})`);
+        if (u2 >= 1) currentTexts.push({ id: "p2_txt", text: "COLLAPSED OVERNIGHT", x0: 710, y0: 115, x1: 1210, y1: 900 });
+      } else { p2.setAttribute("opacity", 0); }
+
+      // Panel 3 slides in from right (44.45 - 44.91s) with directional horizontal feGaussianBlur
+      const p3 = document.getElementById("s6_p3");
+      if (t >= 44.45) {
+        const u3 = clamp((t - 44.45) / 0.46, 0, 1);
+        const x3 = lerp(720, 0, easeOutCubic(u3));
+        const vel3 = u3 < 1 ? Math.pow(1 - u3, 2) * 26 : 0;
+        document.getElementById("mblur3_b").setAttribute("stdDeviation", `${vel3.toFixed(2)} 0`);
+        p3.setAttribute("opacity", 1);
+        p3.setAttribute("transform", `translate(${x3.toFixed(1)}, 0)`);
+        if (u3 >= 1) currentTexts.push({ id: "p3_txt", text: "SOLD FOR £1 ONE POUND", x0: 1330, y0: 115, x1: 1840, y1: 900 });
+      } else { p3.setAttribute("opacity", 0); }
+      return;
+    }
+
+    // =================== SHOT 7 (46.90 - 55.73s) ===================
+    showOnly("shot7");
+    if (t < 50.85) {
+      atmo.setAttribute("display", "none");
+      document.getElementById("s7_intertitle").setAttribute("display", "inline");
+      document.getElementById("s7_payoff").setAttribute("display", "none");
+      const fullStr = "233 years to build...";
+      const p = clamp((t - 47.25) / 2.40, 0, 1);
+      const count = Math.max(1, Math.round(p * fullStr.length));
+      document.getElementById("s7_type").textContent = fullStr.slice(0, count);
+      currentTexts.push({ id: "intertitle", text: fullStr, x0: 540, y0: 490, x1: 1380, y1: 585 });
+    } else {
+      atmo.setAttribute("display", "inline");
+      document.getElementById("s7_intertitle").setAttribute("display", "none");
+      document.getElementById("s7_payoff").setAttribute("display", "inline");
+      const lt = t - 50.85;
+      const sc = lerp(1.00, 1.055, lt / 4.88);
+      document.getElementById("s7_cam").setAttribute("transform",
+        `translate(${(960 * (1 - sc)).toFixed(1)}, ${(540 * (1 - sc)).toFixed(1)}) scale(${sc.toFixed(4)})`);
+
+      // Coin drops softly onto walnut desk right on "one pound" (51.60s)
+      const coinEl = document.getElementById("s7_coin");
+      if (t >= 51.45) {
+        const cp = clamp((t - 51.45) / 0.35, 0, 1);
+        const cy = lerp(635, 725, easeOutBack(cp));
+        const csc = lerp(1.22, 1.0, easeOutCubic(cp));
+        coinEl.setAttribute("opacity", clamp(cp * 2, 0, 1).toFixed(3));
+        coinEl.setAttribute("transform", `translate(960, ${cy.toFixed(1)}) scale(${csc.toFixed(3)})`);
+        // Soft specular glint sweep (52.3 - 53.5s)
+        const gp = clamp((t - 52.30) / 0.90, 0, 1);
+        const glint = document.getElementById("s7_glint");
+        glint.setAttribute("opacity", (Math.sin(gp * Math.PI) * 0.45).toFixed(3));
+        glint.setAttribute("transform", `translate(${lerp(-60, 60, gp).toFixed(1)}, 0)`);
+      } else {
+        coinEl.setAttribute("opacity", 0);
+      }
+
+      const fadeOp = clamp((t - 54.90) / 0.80, 0, 1);
+      document.getElementById("s7_fade").setAttribute("opacity", fadeOp.toFixed(3));
+    }
+  };
+
+  window.renderAt = window.render;
+
+  // Preload all 3 Nano Banana plates before marking window.READY = true
+  const urls = ["assets/plate_floor.jpg", "assets/plate_boardroom.jpg", "assets/plate_desk.jpg"];
+  Promise.all(urls.map(u => new Promise(res => {
+    const img = new Image();
+    img.onload = () => res(true);
+    img.onerror = () => res(false);
+    img.src = u;
+  }))).then(() => {
+    window.render(0);
+    window.READY = true;
+    document.body.dataset.ready = "1";
+  });
+})();
+</script>
+</body>
+</html>

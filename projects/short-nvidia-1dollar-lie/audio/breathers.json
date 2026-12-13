@@ -1,0 +1,35 @@
+{
+  "dur": 90.0,
+  "breathers": [
+    {
+      "name": "Act 1->2 (theatrics -> Sure)",
+      "start": 13.325,
+      "end": 14.175,
+      "dur": 0.85
+    },
+    {
+      "name": "Act 2->3 (days -> Here's)",
+      "start": 25.375,
+      "end": 26.225,
+      "dur": 0.85
+    },
+    {
+      "name": "Act 3->4 (tax -> So)",
+      "start": 47.745,
+      "end": 48.595,
+      "dur": 0.85
+    },
+    {
+      "name": "Act 4->5 (rest -> Meanwhile)",
+      "start": 63.995,
+      "end": 64.845,
+      "dur": 0.85
+    },
+    {
+      "name": "Act 5->6 (risk -> The CEO)",
+      "start": 76.395,
+      "end": 77.245,
+      "dur": 0.85
+    }
+  ]
+}

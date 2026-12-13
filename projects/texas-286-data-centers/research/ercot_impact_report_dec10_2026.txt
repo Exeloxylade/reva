@@ -1,0 +1,15 @@
+SOURCE: https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf
+FILED: December 10, 2026 (PUCT Project No. 59142) — Electric Reliability Council of Texas (ERCOT), Public Utility Commission of Texas (PUCT), and Texas Water Development Board (TWDB)
+
+VERIFIED REPORT FINDINGS SUMMARY (Dec 10, 2026):
+- ERCOT surveyed medium and large-scale data center and crypto-mining facilities (25 MW or more), collecting nearly 56,000 data points from 433 responding facilities out of 465 sent mandatory RFIs, with 429 data center projects meeting criteria for detailed analysis.
+- Those 429 surveyed facilities requested 177.4 gigawatts (GW) of grid capacity (with projected gross peak demand reaching 184.3 GW by 2032 including expansions and on-site generation).
+- ERCOT's all-time historical peak electricity demand record across the entire Texas grid is 91.1 GW, meaning the 429 projects requested nearly double the entire state's record peak load (177.4 GW vs 91.1 GW).
+- Out of the 429 analyzed facilities, 286 facilities (67%, roughly two-thirds) self-reported having NO end-use customer under contract for their computing capacity. Only 24% reported confirmed customers for all planned capacity.
+- Those 286 uncontracted speculative facilities account for 61% of all requested grid power demand.
+- Ownership churn: 54% of data center facilities (representing 64% of requested grid demand) reported either a change in ownership within the past 24 months or a pending/anticipated change in ownership. 24% reported at least one entity in their ownership chain headquartered outside the United States.
+- Capital expenditure: Developers projected approximately $4.0 trillion in total gross capital investment at full buildout across Texas.
+- Public tax assistance: Developers anticipated roughly $214 billion in combined state, local, and federal tax breaks over project lifespans (~$167 billion Texas state sales and use tax exemptions + ~$42 billion local property tax abatements), yet only 16% cited tax incentives as the primary driver for choosing Texas.
+- Water and regional concentration: Region C (Dallas-Fort Worth) accounts for 57% of total requested water withdrawal while representing only 12% of requested grid demand (6 of the 9 largest planned water-withdrawing data centers sit in DFW, adding ~3% to the region's drought-of-record shortfall). 89% of reporting heat-rejection facilities plan closed-loop non-evaporative cooling, reducing water use while increasing peak summer electricity demand.
+- Backup power: About 118 large loads (66 GW) reported enough on-site backup generation (primarily diesel) to cover at least 50% of gross peak demand under Senate Bill 6 curtailment rules.
+- Community studies: Only 22% completed a noise impact study (median 55 dBA), 21% completed a traffic impact study, and 6% completed a lighting impact assessment.

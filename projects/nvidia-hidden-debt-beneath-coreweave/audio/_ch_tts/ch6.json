@@ -1,0 +1,49 @@
+{
+  "title": "Beneath CoreWeave's Downfall: Nvidia's $118B Hidden Debt (Fun Rebuild v2) — Ch6",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "en-gb-advisor-10",
+  "turns": [
+    {
+      "chapter": 6,
+      "speaker": "Narrator",
+      "style": "Urgent, cinematic countdown energy opening the final act",
+      "text": "Which brings us straight to tomorrow — Monday, December 14th, 2026 — when one earnings call tests the entire stack. After the closing bell, Oracle reports Q2 fiscal 2027 earnings."
+    },
+    {
+      "chapter": 6,
+      "speaker": "Narrator",
+      "style": "Playful, sharp eyebrow-raise at Oracle's giant backlog pie",
+      "text": "Why does Oracle matter to Nvidia's hidden debt? Because Oracle's sitting on the exact same volcano. Its latest Form 10-Q shows a jaw-dropping $664 billion backlog of future cloud contracts — and analysts estimate roughly HALF of that pile comes from one single customer: OpenAI."
+    },
+    {
+      "chapter": 6,
+      "speaker": "Narrator",
+      "style": "Dry, vivid British sarcasm describing Oracle's cash furnace",
+      "text": "To build those OpenAI data centers, Oracle racked up $155.9 billion in debt and leases, burned negative $5.4 billion in free cash flow in one quarter, and clings to a BBB-minus credit rating — one tiny notch above junk. Imagine balancing a $664 billion promise on a tightrope while setting five billion bucks on fire every ninety days."
+    },
+    {
+      "chapter": 6,
+      "speaker": "Narrator",
+      "style": "Clear, compelling visual synthesis connecting all three companies to one base",
+      "text": "Step back and look at all three giants together. On the surface, CoreWeave owes $66 billion and trades like it's heading for default. Across town, Oracle borrowed $155.9 billion chasing a $664 billion backlog. And underneath both sits Nvidia's $118 billion in off-balance-sheet guarantees."
+    },
+    {
+      "chapter": 6,
+      "speaker": "Narrator",
+      "style": "Quiet, sharp focus on the single shared foundation",
+      "text": "Three stock tickers. Three balance sheets. <long pause> ONE single tenant holding up the entire floor: OpenAI — whose revenue just stalled at $50 billion."
+    },
+    {
+      "chapter": 6,
+      "speaker": "Narrator",
+      "style": "Crisp, suspenseful two-door setup for tomorrow afternoon",
+      "text": "Tomorrow afternoon, Oracle opens one of two doors. Door One: OpenAI is paying on schedule, data centers are coming online fast, and the calm surface holds. Door Two: Oracle admits OpenAI deployments are slipping, power hookups are late, or cash burn is widening."
+    },
+    {
+      "chapter": 6,
+      "speaker": "Narrator",
+      "style": "Low, powerful, iconic closing delivery locking the user's exact catalyst",
+      "text": "Tomorrow Oracle reports. If Oracle says OpenAI is late, the surface cracks, and the hidden debt underneath comes out. Subscribe, tomorrow we dig beneath Oracle."
+    }
+  ]
+}

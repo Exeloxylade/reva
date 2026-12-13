@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Weird Protocol — Ch5: Cash Castle, Page 48, VIP Bankruptcy Club, Skit #4 & GPU Tunnel (Fun Rebuild v2)</title>
+<link rel="stylesheet" href="shared/fusion_style.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- S1 [0.00 - 10.48]: RECORD-SCRATCH FREEZE — NVIDIA IS NOT COREWEAVE! -->
+  <div class="scene active" id="s1">
+    <svg class="layer" id="s1-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S2 [10.48 - 33.88]: THE $53.5B EMERALD CASH CASTLE + FY29 FUSE -->
+  <div class="scene" id="s2">
+    <svg class="layer" id="s2-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S3 [33.88 - 51.60]: WHY CREDIT DESKS SWEATED — OPENING PAGE 48 RISK FACTORS -->
+  <div class="scene" id="s3" style="background:#0f1013;">
+    <svg class="layer" id="s3-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S4 [51.60 - 74.24]: HERO CUTTING MAT RECEIPT #2 — PAGE 48 VERBATIM ADMISSION -->
+  <div class="scene" id="s4">
+    <div class="desk-stage"><div class="desk-grid"></div></div>
+    <div class="paper-clip" id="s4-paper" data-role="evidence-doc" style="left:108px;top:148px;width:1070px;height:755px;padding:18px;border-radius:4px;overflow:hidden;">
+      <img src="assets/docs/nvda_10q_risk_neocloud.png" style="width:100%;height:auto;display:block;">
+      <div class="doc-hl-bar" id="s4-hl-p1" style="left:2%;top:30.8%;width:95%;height:6.8%;transform:scaleX(0);background:#fef08a;"></div>
+      <div class="doc-hl-bar" id="s4-hl-sub" style="left:2%;top:49.5%;width:95%;height:6.6%;transform:scaleX(0);background:#f5e042;"></div>
+      <div class="doc-hl-bar" id="s4-hl-tech" style="left:16%;top:56.0%;width:52%;height:3.8%;transform:scaleX(0);background:#fca5a5;"></div>
+      <div class="doc-callout-box" id="s4-box" style="left:1.5%;top:48.8%;width:96.5%;height:11.6%;opacity:0;"></div>
+    </div>
+    <svg class="layer" id="s4-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S5 [74.24 - 104.22]: CARTOON GAG — VIP VELVET-ROPE BANKRUPTCY CLUB -->
+  <div class="scene" id="s5">
+    <svg class="layer" id="s5-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S6 [104.22 - 125.98]: PRIMATE NAKED-WHITE SKIT #4 — BANKRUPTCY GARAGE SALE! -->
+  <div class="scene" id="s6" style="background:#ffffff;">
+    <svg class="layer" id="s6-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S7 [125.98 - 145.36]: CARTOON GAG — 12-MONTH GPU AGING TUNNEL (CRACKED iPHONE BOOMERANG) -->
+  <div class="scene" id="s7">
+    <svg class="layer" id="s7-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- S8 [145.36 - 171.22]: FALLING DOMINOES CASCADE — SOFTWARE KING -> INFRASTRUCTURE BANK -->
+  <div class="scene" id="s8">
+    <svg class="layer" id="s8-svg" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <svg class="layer" id="overlay-svg" viewBox="0 0 1920 1080" style="pointer-events:none;z-index:99;"></svg>
+</div>
+
+<script src="shared/weird_protocol_kit.js"></script>
+<script src="shared/cartoon_gags.js"></script>
+<script>
+(function(){
+  const { el, txt, clamp, lerp, seg, eo, springPop, shakeXY,
+          createEditorialBackdrop, addDeskProps, createFallingDominoes,
+          createCrimsonSlashWipe, buildSecFolderCharacter, createWeirdoActor, registerPage } = window.WP;
+  const { createGpuAgingTunnel } = window.GAGS;
+
+  const DUR = 171.22;
+  const scenes = ["s1","s2","s3","s4","s5","s6","s7","s8"].map(id => document.getElementById(id));
+  function showScene(idx){ scenes.forEach((s,i)=> s.classList.toggle("active", i===idx)); }
+
+  // === S1 [0.00 - 10.48]: RECORD-SCRATCH FREEZE — NVIDIA IS NOT COREWEAVE! ===
+  const s1Svg = document.getElementById("s1-svg");
+  createEditorialBackdrop(s1Svg, "ACT V · HONEST STEELMAN", "HAND NVIDIA'S DEFENDERS THE MIC", { accent: "#15803d" });
+  const s1Stop = el("g", { transform: "translate(520, 540)" }, s1Svg);
+  el("polygon", { points: "-115,-215 115,-215 215,-115 215,115 115,215 -115,215 -215,115 -215,-115", fill: "#dc2626", stroke: "#111215", "stroke-width": 10 }, s1Stop);
+  el("polygon", { points: "-100,-195 100,-195 195,-100 195,100 100,195 -100,195 -195,100 -195,-100", fill: "none", stroke: "#ffffff", "stroke-width": 6 }, s1Stop);
+  txt("HOLD", { x: 0, y: -15, "text-anchor": "middle", "font-size": 86, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s1Stop);
+  txt("ON!", { x: 0, y: 86, "text-anchor": "middle", "font-size": 92, "font-weight": 900, fill: "#f5e042", class: "ui", "data-qc": "1" }, s1Stop);
+  const s1Msg = el("g", { transform: "translate(840, 325)" }, s1Svg);
+  txt("BEFORE YOU SCREAM APOCALYPSE...", { x: 0, y: 0, "font-size": 28, "font-weight": 900, fill: "#15803d", class: "mono" }, s1Msg);
+  txt("NVIDIA IS NOT", { x: 0, y: 120, "font-size": 96, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1" }, s1Msg);
+  txt("COREWEAVE!", { x: 0, y: 230, "font-size": 108, "font-weight": 900, fill: "#15803d", class: "ui", "data-qc": "1" }, s1Msg);
+  const s1Weirdo = createWeirdoActor(s1Svg, { pose: "deadpan_pointer", poses: ["deadpan_pointer"], height: 300, anchor: "bottom" });
+
+  // === S2 [10.48 - 33.88]: THE $53.5B EMERALD CASH CASTLE ===
+  const s2Svg = document.getElementById("s2-svg");
+  createEditorialBackdrop(s2Svg, "NVIDIA'S FINANCIAL FORTRESS", "NOT GOING BROKE NEXT TUESDAY", { accent: "#15803d" });
+  txt("Inside Nvidia's Emerald Cash Castle", { x: 112, y: 175, "font-size": 56, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1" }, s2Svg);
+  // Upgraded Illustrated Emerald Cash Fortress Castle (battlements, moat, flags, portcullis!)
+  const s2Castle = el("g", { transform: "translate(520, 560)" }, s2Svg);
+  // Shimmering blue moat around base
+  el("ellipse", { cx: 0, cy: 205, rx: 385, ry: 44, fill: "#38bdf8", stroke: "#111215", "stroke-width": 6 }, s2Castle);
+  // Main stone keep + masonry lines
+  el("rect", { x: -310, y: -110, width: 620, height: 300, rx: 8, fill: "#15803d", stroke: "#111215", "stroke-width": 8 }, s2Castle);
+  for (let my = -50; my <= 120; my += 55) el("line", { x1: -305, y1: my, x2: 305, y2: my, stroke: "rgba(15,23,42,0.22)", "stroke-width": 4 }, s2Castle);
+  // Notched castle battlements across top wall
+  for (let bx = -295; bx <= 255; bx += 78) el("rect", { x: bx, y: -145, width: 46, height: 38, rx: 4, fill: "#16a34a", stroke: "#111215", "stroke-width": 6 }, s2Castle);
+  // Left & Right tall turret towers + gold pennants
+  [-320, 200].forEach((tx) => {
+    el("rect", { x: tx, y: -245, width: 120, height: 435, rx: 6, fill: "#166534", stroke: "#111215", "stroke-width": 7 }, s2Castle);
+    el("polygon", { points: `${tx-14},-245 ${tx+60},-335 ${tx+134},-245`, fill: "#facc15", stroke: "#111215", "stroke-width": 6, "stroke-linejoin": "round" }, s2Castle);
+    el("line", { x1: tx + 60, y1: -335, x2: tx + 60, y2: -380, stroke: "#111215", "stroke-width": 5 }, s2Castle);
+    el("polygon", { points: `${tx+60},-380 ${tx+115},-362 ${tx+60},-345`, fill: "#dc2626", stroke: "#111215", "stroke-width": 3 }, s2Castle);
+    el("rect", { x: tx + 42, y: -175, width: 36, height: 64, rx: 18, fill: "#0f172a", stroke: "#111215", "stroke-width": 4 }, s2Castle);
+  });
+  // Arched iron portcullis vault door
+  el("path", { d: "M -112 190 L -112 20 A 112 112 0 0 1 112 20 L 112 190 Z", fill: "#0f172a", stroke: "#facc15", "stroke-width": 7 }, s2Castle);
+  for (let px = -70; px <= 70; px += 35) el("line", { x1: px, y1: -45, x2: px, y2: 188, stroke: "rgba(250,204,21,0.35)", "stroke-width": 4 }, s2Castle);
+  txt("$53.5B", { x: 0, y: 78, "text-anchor": "middle", "font-size": 52, "font-weight": 900, fill: "#4ade80", class: "ui", "data-qc": "1" }, s2Castle);
+  txt("CASH VAULT", { x: 0, y: 124, "text-anchor": "middle", "font-size": 24, "font-weight": 900, fill: "#facc15", class: "mono" }, s2Castle);
+  txt("NVIDIA FORTRESS", { x: 0, y: -62, "text-anchor": "middle", "font-size": 30, "font-weight": 900, fill: "#ffffff", class: "mono", "data-qc": "1" }, s2Castle);
+  // Right 2 crisp timing-fuse cards
+  const s2Cards = [
+    { y: 270, big: "$65.3B", sub: "NET INCOME IN ONE QUARTER", note: "+ $53.5B liquid cash sitting in vault", col: "#15803d", t0: 0.0 },
+    { y: 555, big: "FY 2029", sub: "OHIO $105B PHASE-IN START", note: "Can end early if OpenAI hits Investment Grade!", col: "#111215", t0: 9.0 },
+  ].map(c => {
+    const g = el("g", { transform: `translate(960, ${c.y})`, opacity: 0 }, s2Svg);
+    el("rect", { x: 0, y: 0, width: 845, height: 245, rx: 16, fill: "#f0fdf4", stroke: c.col, "stroke-width": 6 }, g);
+    txt(c.big, { x: 40, y: 112, "font-size": 86, "font-weight": 900, fill: c.col, class: "ui", "data-qc": "1" }, g);
+    txt(c.sub, { x: 425, y: 88, "font-size": 24, "font-weight": 900, fill: "#111215", class: "mono" }, g);
+    txt(c.note, { x: 40, y: 196, "font-size": 28, "font-weight": 800, fill: "#334155", class: "ui" }, g);
+    return { g, ...c };
+  });
+  const s2King = createWeirdoActor(s2Svg, { pose: "rich_lounger", poses: ["rich_lounger"], height: 225, anchor: "bottom" });
+
+  // === S3 [33.88 - 51.60]: WHY CREDIT DESKS SWEATED -> FLIP TO PAGE 48! ===
+  const s3Svg = document.getElementById("s3-svg");
+  el("rect", { x: 0, y: 0, width: 1920, height: 1080, fill: "#0f1013" }, s3Svg);
+  txt("SO WHY DID CREDIT DESKS SWEAT THE HOUR COREWEAVE CRACKED?", { x: 960, y: 205, "text-anchor": "middle", "font-size": 34, "font-weight": 900, fill: "#f5e042", class: "mono", "data-qc": "1" }, s3Svg);
+  const s3Folder = buildSecFolderCharacter(960, 565, 1.85, "PAGE 48 · 1A");
+  s3Svg.appendChild(s3Folder.g);
+  txt("ITEM 1A RISK FACTORS · NVIDIA'S OWN LAWYERS", { x: 960, y: 885, "text-anchor": "middle", "font-size": 38, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s3Svg);
+  const s3Law = createWeirdoActor(s3Svg, { pose: "lawyer_sweat", poses: ["lawyer_sweat"], height: 295, anchor: "bottom" });
+
+  // === S4 [51.60 - 74.24]: HERO CUTTING MAT RECEIPT #2 — PAGE 48 VERBATIM ADMISSION ===
+  const s4Svg = document.getElementById("s4-svg");
+  addDeskProps(s4Svg, { pencil: true, mug: false });
+  const s4Paper = document.getElementById("s4-paper");
+  const s4HlP1 = document.getElementById("s4-hl-p1");
+  const s4HlSub = document.getElementById("s4-hl-sub");
+  const s4HlTech = document.getElementById("s4-hl-tech");
+  const s4Box = document.getElementById("s4-box");
+  const s4Hdr = el("g", { transform: "translate(1235, 148)" }, s4Svg);
+  el("rect", { x: 0, y: 0, width: 585, height: 68, rx: 8, fill: "#dc2626" }, s4Hdr);
+  txt("PAGE 48 · VERBATIM ADMISSION", { x: 292, y: 44, "text-anchor": "middle", "font-size": 25, "font-weight": 900, fill: "#ffffff", class: "mono", "data-qc": "1" }, s4Hdr);
+  const s4C1 = el("g", { transform: "translate(1235, 255)", opacity: 0 }, s4Svg);
+  el("rect", { x: 0, y: 0, width: 585, height: 265, rx: 14, fill: "#111215", stroke: "#f5e042", "stroke-width": 5 }, s4C1);
+  txt("ADMISSION #1", { x: 32, y: 52, "font-size": 24, "font-weight": 900, fill: "#f5e042", class: "mono" }, s4C1);
+  txt("SUBORDINATED", { x: 32, y: 128, "font-size": 52, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s4C1);
+  txt("to the rights of other creditors!", { x: 32, y: 188, "font-size": 29, "font-weight": 800, fill: "#fca5a5", class: "ui" }, s4C1);
+  const s4C2 = el("g", { transform: "translate(1235, 560)", opacity: 0 }, s4Svg);
+  el("rect", { x: 0, y: 0, width: 585, height: 270, rx: 14, fill: "#b91c1c", stroke: "#ffffff", "stroke-width": 4 }, s4C2);
+  txt("ADMISSION #2", { x: 32, y: 52, "font-size": 24, "font-weight": 900, fill: "#fef08a", class: "mono" }, s4C2);
+  txt("RAPID TECH CHANGE", { x: 32, y: 128, "font-size": 44, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s4C2);
+  txt("slashes resale value of seized GPUs!", { x: 32, y: 192, "font-size": 28, "font-weight": 800, fill: "#fef08a", class: "ui" }, s4C2);
+
+  // === S5 [74.24 - 104.22]: VIP VELVET-ROPE BANKRUPTCY CLUB ===
+  const s5Svg = document.getElementById("s5-svg");
+  createEditorialBackdrop(s5Svg, "PLAIN ENGLISH TRANSLATION", "THE VIP VELVET-ROPE BANKRUPTCY DOOR");
+  txt("Who Eats First When a Neocloud Blows Up", { x: 112, y: 175, "font-size": 54, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1" }, s5Svg);
+  // Left VIP Lounge (Senior Lenders $46.9B)
+  const s5Vip = el("g", { transform: "translate(112, 240)" }, s5Svg);
+  el("rect", { x: 0, y: 0, width: 840, height: 615, rx: 18, fill: "#111215", stroke: "#facc15", "stroke-width": 7 }, s5Vip);
+  el("rect", { x: 0, y: 0, width: 840, height: 78, rx: 14, fill: "#facc15" }, s5Vip);
+  txt("★  VIP SENIOR LENDERS · FIRST IN LINE", { x: 420, y: 51, "text-anchor": "middle", "font-size": 30, "font-weight": 900, fill: "#111215", class: "mono", "data-qc": "1" }, s5Vip);
+  txt("$46.9B", { x: 420, y: 205, "text-anchor": "middle", "font-size": 122, "font-weight": 900, fill: "#4ade80", class: "ui", "data-qc": "1" }, s5Vip);
+  txt("($41.6B Recourse + $5.3B GPU Facilities)", { x: 420, y: 262, "text-anchor": "middle", "font-size": 25, "font-weight": 800, fill: "#cbd5e1", class: "mono" }, s5Vip);
+  txt("THEY WALK OUT WITH:", { x: 60, y: 342, "font-size": 24, "font-weight": 900, fill: "#f5e042", class: "mono" }, s5Vip);
+  txt("1.  THE CASH", { x: 60, y: 408, "font-size": 36, "font-weight": 900, fill: "#ffffff", class: "ui" }, s5Vip);
+  txt("2.  THE DATA CENTER BUILDING", { x: 60, y: 472, "font-size": 36, "font-weight": 900, fill: "#ffffff", class: "ui" }, s5Vip);
+  txt("3.  THE POWER CONTRACTS", { x: 60, y: 536, "font-size": 36, "font-weight": 900, fill: "#ffffff", class: "ui" }, s5Vip);
+  // Animated Crimson Velvet Rope Stanchions between Left & Right!
+  const s5Rope = el("g", { transform: "translate(1030, 560)" }, s5Svg);
+  el("rect", { x: -12, y: -130, width: 24, height: 280, rx: 8, fill: "#facc15", stroke: "#111215", "stroke-width": 5 }, s5Rope);
+  el("circle", { cx: 0, cy: -145, r: 22, fill: "#facc15", stroke: "#111215", "stroke-width": 5 }, s5Rope);
+  el("path", { d: "M 0 -105 Q 90 -30 180 -105", fill: "none", stroke: "#dc2626", "stroke-width": 20, "stroke-linecap": "round" }, s5Rope);
+  // Right Outside the Rope (Nvidia Frog at Back of Line)
+  const s5Back = el("g", { transform: "translate(1150, 240)" }, s5Svg);
+  el("rect", { x: 0, y: 0, width: 655, height: 615, rx: 18, fill: "#fef2f2", stroke: "#dc2626", "stroke-width": 7 }, s5Back);
+  el("rect", { x: 0, y: 0, width: 655, height: 78, rx: 14, fill: "#dc2626" }, s5Back);
+  txt("BACK OF THE LINE · SUBORDINATED", { x: 327, y: 51, "text-anchor": "middle", "font-size": 27, "font-weight": 900, fill: "#ffffff", class: "mono", "data-qc": "1" }, s5Back);
+  txt("NVIDIA", { x: 327, y: 158, "text-anchor": "middle", "font-size": 68, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1" }, s5Back);
+  txt("Gets invited inside ONLY AFTER", { x: 327, y: 218, "text-anchor": "middle", "font-size": 27, "font-weight": 800, fill: "#475569", class: "ui" }, s5Back);
+  txt("the senior banks finish eating!", { x: 327, y: 256, "text-anchor": "middle", "font-size": 27, "font-weight": 900, fill: "#dc2626", class: "ui" }, s5Back);
+  const s5Frog = createWeirdoActor(s5Svg, { pose: "frog_panic", poses: ["frog_suit", "frog_panic"], height: 265, anchor: "bottom" });
+
+  // === S6 [104.22 - 125.98]: SKIT #4 — BANKRUPTCY LIQUIDATION DESK ===
+  const s6Svg = document.getElementById("s6-svg");
+  el("rect", { x: 0, y: 0, width: 1920, height: 1080, fill: "#faf8f4" }, s6Svg);
+  el("rect", { x: 0, y: 740, width: 1920, height: 340, fill: "#efe9dc" }, s6Svg);
+  el("line", { x1: 0, y1: 740, x2: 1920, y2: 740, stroke: "#d6cdbc", "stroke-width": 5 }, s6Svg);
+  txt("BANKRUPTCY LIQUIDATION DESK", { x: 960, y: 104, "text-anchor": "middle", "font-size": 46, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1" }, s6Svg);
+  // Auction Counter Desk in Center
+  const s6Desk = el("g", { transform: "translate(960, 755)" }, s6Svg);
+  el("rect", { x: -290, y: -42, width: 580, height: 152, rx: 10, fill: "#7f1d1d", stroke: "#111215", "stroke-width": 6 }, s6Desk);
+  el("rect", { x: -310, y: -58, width: 620, height: 28, rx: 6, fill: "#991b1b", stroke: "#111215", "stroke-width": 5 }, s6Desk);
+  el("rect", { x: -165, y: 6, width: 330, height: 50, rx: 6, fill: "#facc15", stroke: "#111215", "stroke-width": 4 }, s6Desk);
+  txt("LIQUIDATION DESK", { x: 0, y: 39, "text-anchor": "middle", "font-size": 24, "font-weight": 900, fill: "#111215", class: "mono" }, s6Desk);
+  el("line", { x1: 140, y1: 865, x2: 1780, y2: 865, stroke: "#111215", "stroke-width": 6, "stroke-linecap": "round" }, s6Svg);
+  // Dusty cardboard crate of 3,000 Used GPUs that drops on top of the counter!
+  const s6Crate = el("g", { transform: "translate(960, 515) scale(0)" }, s6Svg);
+  el("rect", { x: -205, y: -130, width: 410, height: 250, rx: 12, fill: "#d6b892", stroke: "#111215", "stroke-width": 7 }, s6Crate);
+  txt("3,000 USED GPUs", { x: 0, y: -32, "text-anchor": "middle", "font-size": 36, "font-weight": 900, fill: "#111215", class: "mono", "data-qc": "1" }, s6Crate);
+  txt("2 YEARS OLD · AS-IS", { x: 0, y: 22, "text-anchor": "middle", "font-size": 26, "font-weight": 900, fill: "#dc2626", class: "mono" }, s6Crate);
+  txt("GOOD LUCK ON eBay!", { x: 0, y: 80, "text-anchor": "middle", "font-size": 28, "font-weight": 900, fill: "#15803d", class: "ui", "data-qc": "1" }, s6Crate);
+  const s6Bank = createWeirdoActor(s6Svg, { pose: "cat_unimpressed", poses: ["cat_unimpressed", "cat_thinking"], height: 370, anchor: "bottom" });
+  const s6Cfo = createWeirdoActor(s6Svg, { pose: "lawyer_sweat", poses: ["lawyer_sweat", "shock_head_grab"], height: 375, anchor: "bottom" });
+  txt("SENIOR LENDER", { x: 410, y: 912, "text-anchor": "middle", "font-size": 24, "font-weight": 900, fill: "#111215", class: "mono" }, s6Svg);
+  txt("NVIDIA COUNSEL", { x: 1510, y: 912, "text-anchor": "middle", "font-size": 24, "font-weight": 900, fill: "#15803d", class: "mono" }, s6Svg);
+  el("rect", { x: 140, y: 944, width: 1640, height: 84, rx: 16, fill: "#111215" }, s6Svg);
+  const s6Cap = txt("", { x: 960, y: 998, "text-anchor": "middle", "font-size": 36, "font-weight": 900, fill: "#ffffff", class: "ui", "data-qc": "1" }, s6Svg);
+
+  // === S7 [125.98 - 145.36]: CARTOON GAG — 12-MONTH GPU AGING TUNNEL + CRACKED iPHONE PROP! ===
+  const s7Svg = document.getElementById("s7-svg");
+  createEditorialBackdrop(s7Svg, "THE INNOVATION BOOMERANG", "ANNUAL CHIP UPGRADES DESTROY COLLATERAL VALUE");
+  txt("Paying Off a Mortgage With Last Year's Cracked iPhones", { x: 112, y: 176, "font-size": 48, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1" }, s7Svg);
+  const s7Tunnel = createGpuAgingTunnel(s7Svg, { cx: 880, cy: 565 });
+  // Illustrated Cracked Smartphone Prop beside obsolete GPU!
+  const s7Phone = el("g", { transform: "translate(1685, 515) rotate(8)" }, s7Svg);
+  el("rect", { x: -78, y: -145, width: 156, height: 290, rx: 24, fill: "#1e293b", stroke: "#111215", "stroke-width": 8 }, s7Phone);
+  el("rect", { x: -64, y: -115, width: 128, height: 225, rx: 10, fill: "#334155" }, s7Phone);
+  el("rect", { x: -24, y: -132, width: 48, height: 9, rx: 4, fill: "#0f172a" }, s7Phone);
+  // Jagged white glass spiderweb shatter crack across phone screen!
+  el("path", { d: "M -58 -72 L -4 -22 L 54 -60 M -4 -22 L 42 46 L -38 88 M -4 -22 L -48 24", fill: "none", stroke: "#f8fafc", "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" }, s7Phone);
+  el("rect", { x: -95, y: 158, width: 190, height: 42, rx: 8, fill: "#dc2626" }, s7Phone);
+  txt("CRACKED iPHONE", { x: 0, y: 186, "text-anchor": "middle", "font-size": 19, "font-weight": 900, fill: "#ffffff", class: "mono" }, s7Phone);
+  const s7Weirdo = createWeirdoActor(s7Svg, { pose: "shock_head_grab", poses: ["shock_head_grab"], height: 210, anchor: "bottom" });
+
+  // === S8 [145.36 - 171.22]: FALLING DOMINOES CASCADE ===
+  const s8Svg = document.getElementById("s8-svg");
+  createEditorialBackdrop(s8Svg, "NO BANKRUPTCY REQUIRED", "HOW ONE DOMINO FLIPS NVIDIA'S VALUATION MULTIPLE");
+  txt("From Debt-Free Software King → Leveraged Infrastructure Bank", { x: 112, y: 175, "font-size": 46, "font-weight": 900, fill: "#111215", class: "ui", "data-qc": "1" }, s8Svg);
+  const s8Dom = createFallingDominoes(s8Svg, [
+    { label: "OPENAI STALLS",   sub: "$50B Revenue Miss", tHit: 1.8 },
+    { label: "NEOCLOUD FREEZE", sub: "16.7% Junk Yields", tHit: 4.8 },
+    { label: "OLD GPUs",        sub: "12-Mo Gen Cycle",   tHit: 7.8 },
+    { label: "LEASE HIT",       sub: "$118B Snaps On",    tHit: 10.8 },
+    { label: "MULTIPLE DROP",   sub: "Bank Valuation!",   tHit: 13.8 }
+  ], { startX: 340, gap: 315, baseY: 660 });
+  const s8Bot = el("g", { transform: "translate(960, 865)", opacity: 0 }, s8Svg);
+  el("rect", { x: -720, y: -56, width: 1440, height: 112, rx: 16, fill: "#111215", stroke: "#dc2626", "stroke-width": 5 }, s8Bot);
+  txt("ONE DOMINO FLIPS THE MULTIPLE — WITHOUT BANKRUPTCY!", { x: 0, y: 12, "text-anchor": "middle", "font-size": 34, "font-weight": 900, fill: "#f5e042", class: "ui", "data-qc": "1" }, s8Bot);
+
+  const slash = createCrimsonSlashWipe(document.getElementById("overlay-svg"));
+  const WIPE_MARKS = [10.28, 33.68, 51.40, 74.04, 104.02, 125.78, 145.16];
+
+  // === LOUD UNDUCKED MEME & COMEDY SFX ===
+  const EV = [
+    {"t": 0.25, "sample": "comic_boing", "gain": 0.90},
+    {"t": 4.2, "sample": "pop_clean", "gain": 0.80},
+    {"t": 10.28, "sample": "whoosh_deep", "gain": 0.80},
+    {"t": 11.4, "sample": "heavenly_music", "gain": 0.88},
+    {"t": 18.2, "sample": "cash_chime", "gain": 0.88},
+    {"t": 26.5, "sample": "pop_clean", "gain": 0.78},
+    {"t": 33.68, "sample": "whoosh_deep", "gain": 0.80},
+    {"t": 35.8, "sample": "undertaker_bell", "gain": 0.94},
+    {"t": 45.2, "sample": "paper_rustle", "gain": 0.82},
+    {"t": 51.40, "sample": "paper_swipe", "gain": 0.84},
+    {"t": 58.2, "sample": "marker_scribble", "gain": 0.80},
+    {"t": 62.5, "sample": "vine_boom", "gain": 0.96},
+    {"t": 69.0, "sample": "windows_error", "gain": 0.90},
+    {"t": 74.04, "sample": "whoosh_sweep", "gain": 0.80},
+    {"t": 75.5, "sample": "vine_boom", "gain": 0.94},
+    {"t": 81.5, "sample": "rubber_duck", "gain": 0.88},
+    {"t": 90.0, "sample": "money_counter", "gain": 0.86},
+    {"t": 97.5, "sample": "spongebob_fail", "gain": 0.92},
+    {"t": 104.02, "sample": "whoosh_deep", "gain": 0.80},
+    {"t": 105.5, "sample": "cash_chime", "gain": 0.86},
+    {"t": 111.6, "sample": "pop_clean", "gain": 0.78},
+    {"t": 116.3, "sample": "anvil_drop", "gain": 0.90},
+    {"t": 120.75, "sample": "bruh", "gain": 0.94},
+    {"t": 125.15, "sample": "oof", "gain": 0.92},
+    {"t": 125.60, "sample": "crickets", "gain": 0.92},
+    {"t": 125.78, "sample": "whoosh_sweep", "gain": 0.80},
+    {"t": 127.0, "sample": "comic_boing", "gain": 0.88},
+    {"t": 133.5, "sample": "glass_crack", "gain": 0.92},
+    {"t": 139.0, "sample": "spongebob_fail", "gain": 0.92},
+    {"t": 145.16, "sample": "whoosh_deep", "gain": 0.80},
+    {"t": 148.0, "sample": "vine_boom", "gain": 0.92},
+    {"t": 152.5, "sample": "anvil_drop", "gain": 0.90},
+    {"t": 157.5, "sample": "glass_crack", "gain": 0.90},
+    {"t": 162.8, "sample": "mission_failed", "gain": 0.90}
+  ];
+
+  function render(t) {
+    slash.update(t, WIPE_MARKS);
+    if (t < 10.48) {
+      showScene(0);
+      const lt = t;
+      const sc = springPop(lt, 0.1, 0.45);
+      s1Stop.setAttribute("transform", `translate(520, 540) scale(${sc.toFixed(3)}) rotate(${(Math.sin(t * 6) * 2.5).toFixed(1)})`);
+      s1Weirdo.update(t, { pose: "deadpan_pointer", x: 1645, y: 925, flipX: true, scale: 1.0, action: "pointTap", fx: "exclaim" });
+    } else if (t < 33.88) {
+      showScene(1);
+      const lt = t - 10.48;
+      s2Castle.setAttribute("transform", `translate(520, ${(560 + Math.sin(t * 2.2) * 5).toFixed(1)})`);
+      s2Cards.forEach(c => {
+        const u = eo(seg(lt, c.t0, c.t0 + 1.4));
+        c.g.setAttribute("opacity", u.toFixed(2));
+        c.g.setAttribute("transform", `translate(${lerp(1030, 960, u).toFixed(1)}, ${c.y})`);
+      });
+      s2King.update(t, { pose: "rich_lounger", x: 185, y: 925, scale: 0.95, action: "idle", fx: "sparkles" });
+    } else if (t < 51.60) {
+      showScene(2);
+      const lt = t - 33.88;
+      s3Folder.stamp.setAttribute("opacity", eo(seg(lt, 6.0, 7.2)).toFixed(2));
+      s3Folder.pupL.setAttribute("cx", (-22 + Math.sin(t * 3.0) * 5).toFixed(1));
+      s3Folder.pupR.setAttribute("cx", (26 + Math.sin(t * 3.0) * 5).toFixed(1));
+      s3Law.update(t, { pose: "lawyer_sweat", x: 1525, y: 895, scale: 1.0, action: "panic", fx: "sweat" });
+    } else if (t < 74.24) {
+      showScene(3);
+      const lt = t - 51.60;
+      const [sx, sy] = shakeXY(lt, 10.9, 10, 7);
+      s4Svg.setAttribute("transform", `translate(${sx.toFixed(1)},${sy.toFixed(1)})`);
+      s4Paper.style.transform = `rotate(${lerp(-1.2, -0.35, clamp(lt / 18)).toFixed(2)}deg) scale(${lerp(1.0, 1.04, clamp(lt / 22)).toFixed(4)})`;
+      s4HlP1.style.transform = `scaleX(${eo(seg(lt, 1.0, 4.0)).toFixed(3)})`;
+      s4HlSub.style.transform = `scaleX(${eo(seg(lt, 9.5, 11.8)).toFixed(3)})`;
+      s4HlTech.style.transform = `scaleX(${eo(seg(lt, 15.8, 18.2)).toFixed(3)})`;
+      s4Box.style.opacity = eo(seg(lt, 10.5, 12.0)).toFixed(2);
+      s4C1.setAttribute("opacity", eo(seg(lt, 9.5, 11.2)).toFixed(2));
+      s4C2.setAttribute("opacity", eo(seg(lt, 15.8, 17.5)).toFixed(2));
+    } else if (t < 104.22) {
+      showScene(4);
+      const lt = t - 74.24;
+      s5Rope.setAttribute("transform", `translate(1030, ${(560 + Math.sin(t * 3.2) * 3).toFixed(1)})`);
+      s5Frog.update(t, { pose: lt > 12 ? "frog_panic" : "frog_suit", x: 1475, y: 842, scale: 1.0, action: lt > 12 ? "panic" : "idle", fx: lt > 12 ? "sweat" : "question" });
+    } else if (t < 125.98) {
+      showScene(5);
+      const lt = t - 104.22;
+      // Exact v2 timings: Bank 0-7.22 | CFO 7.22-11.76 | Bank 11.76-16.70 | CFO 16.74-21.75
+      const bankTalk = (lt < 7.22) || (lt >= 11.76 && lt < 16.72);
+      const cfoTalk = !bankTalk;
+      s6Crate.setAttribute("transform", `translate(960, 515) scale(${springPop(lt, 11.9, 0.42).toFixed(3)})`);
+      s6Bank.update(t, { pose: "cat_unimpressed", x: 410, y: 860, scale: bankTalk ? 1.08 : 0.94, action: bankTalk ? "pointTap" : "idle", fx: "none" });
+      s6Cfo.update(t, { pose: lt > 16.7 ? "shock_head_grab" : "lawyer_sweat", x: 1510, y: 860, flipX: true, scale: cfoTalk ? 1.08 : 0.94, action: lt > 16.7 ? "panic" : (cfoTalk ? "hop" : "idle"), fx: lt > 16.7 ? "exclaim" : "none" });
+      let cap = "";
+      if (lt < 7.22) cap = '"Senior lenders take the cash, building & substation. Thanks for playing!"';
+      else if (lt < 11.76) cap = '"Awesome! Now it\'s Nvidia\'s turn! What\'s left for us?"';
+      else if (lt < 16.72) cap = '"Here you go. 3,000 used GPUs from two years ago. Good luck on eBay."';
+      else cap = '"Wait... didn\'t WE just launch a faster chip last month?!"';
+      s6Cap.textContent = cap;
+    } else if (t < 145.36) {
+      showScene(6);
+      const lt = t - 125.98;
+      s7Tunnel.update(seg(lt, 0.3, 9.5), t);
+      s7Phone.setAttribute("transform", `translate(1685, ${(515 + Math.sin(t * 4) * 8).toFixed(1)}) rotate(${(8 + Math.sin(t * 6) * 2).toFixed(1)})`);
+      s7Weirdo.update(t, { pose: "shock_head_grab", x: 1685, y: 945, scale: 0.92, action: "panic", fx: "exclaim" });
+    } else {
+      showScene(7);
+      const lt = t - 145.36;
+      s8Dom.update(lt);
+      s8Bot.setAttribute("opacity", eo(seg(lt, 13.5, 15.2)).toFixed(2));
+    }
+  }
+  registerPage(DUR, EV, render);
+})();
+</script>
+</body>
+</html>

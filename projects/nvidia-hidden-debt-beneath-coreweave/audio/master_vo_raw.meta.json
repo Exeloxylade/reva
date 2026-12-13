@@ -1,0 +1,50 @@
+{
+  "duration_sec": 1105.134,
+  "sample_rate": 24000,
+  "voice": "en-gb-advisor-10",
+  "speed_lock": "1.00x",
+  "chunks": [
+    {
+      "label": "ch1",
+      "start": 0.0,
+      "end": 193.221,
+      "speech_end": 191.421,
+      "dur": 193.221
+    },
+    {
+      "label": "ch2",
+      "start": 193.221,
+      "end": 390.291,
+      "speech_end": 388.491,
+      "dur": 197.071
+    },
+    {
+      "label": "ch3",
+      "start": 390.292,
+      "end": 615.092,
+      "speech_end": 613.292,
+      "dur": 224.801
+    },
+    {
+      "label": "ch4",
+      "start": 615.092,
+      "end": 804.663,
+      "speech_end": 802.863,
+      "dur": 189.571
+    },
+    {
+      "label": "ch5",
+      "start": 804.663,
+      "end": 975.884,
+      "speech_end": 974.084,
+      "dur": 171.221
+    },
+    {
+      "label": "ch6",
+      "start": 975.884,
+      "end": 1105.134,
+      "speech_end": 1105.134,
+      "dur": 129.251
+    }
+  ]
+}

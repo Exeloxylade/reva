@@ -1,0 +1,61 @@
+{
+  "title": "Beneath CoreWeave's Downfall: Nvidia's $118B Hidden Debt (Fun Rebuild v2) — Ch2",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "en-gb-advisor-10",
+  "turns": [
+    {
+      "chapter": 2,
+      "speaker": "Narrator",
+      "style": "Bright, playfully impressed tone admiring Nvidia's glossy front page",
+      "text": "Open Nvidia's Q3 Form 10-Q from December 9th, 2026, and Page 5 looks like an angel wrote it. Quarterly net income: $65.3 billion. Liquid cash sitting in the vault: $53.5 billion. You practically hear a choir singing when you open this spreadsheet."
+    },
+    {
+      "chapter": 2,
+      "speaker": "Narrator",
+      "style": "Casual, breezy setup right before ripping the page open",
+      "text": "Check the debt line on Page 5. Long-term debt sits at $32.4 billion, and total liabilities across the whole company hit $105.5 billion. Next to $65.3 billion of quarterly profit, that looks spotless. Most investors closed the tab right here and went to lunch."
+    },
+    {
+      "chapter": 2,
+      "speaker": "Narrator",
+      "style": "Mischievous, leaning-in British detective reveal",
+      "text": "Big mistake. Rip past Page 5, scroll to Page 19, and squint at Note 10. Sitting in a tiny four-row table is a number Wall Street's balance-sheet scanners completely skipped: <long pause> $118 billion in off-balance-sheet guarantees!"
+    },
+    {
+      "chapter": 2,
+      "speaker": "Narrator",
+      "style": "Dry, amused amazement comparing Note 10 to the entire balance sheet",
+      "text": "One buried footnote table is bigger than EVERY single liability Nvidia reports on its actual balance sheet — $118 billion hiding outside the ledger versus $105.5 billion inside it. How much of that $118 billion sits on Nvidia's debt line today? <pff> Zero. Not a penny. Not debt... until somebody misses rent."
+    },
+    {
+      "chapter": 2,
+      "speaker": "Narrator",
+      "style": "Vivid, playful storytelling zooming into Pike County, Ohio",
+      "text": "So who did Nvidia co-sign $118 billion for? Look at Row Two — it's 89 percent of the whole pile. $105 billion in credit support guarantees for SB Energy Corp., an OpenAI affiliate building a giant campus in Pike County, Ohio."
+    },
+    {
+      "chapter": 2,
+      "speaker": "Narrator",
+      "style": "Punchy, awestruck scale comparison with dry wit",
+      "text": "We're talking 4.25 gigawatts of data centers — enough juice to power millions of American homes — locked into twenty-year leases, plus an Nvidia option for another 3.8 gigawatts next door. Why co-sign OpenAI's rent for twenty years? Because those halls must run exclusively on Nvidia chips. You buy my silicon, I co-sign your skyscraper."
+    },
+    {
+      "chapter": 2,
+      "speaker": "Narrator",
+      "style": "Crisp, witty breakdown of the other two rows and the tiny escrow umbrella",
+      "text": "The remaining slices pack their own punch. Row Three adds $9.5 billion backing power and GPU financing vehicles. And Row One adds $3.5 billion guaranteeing land, power, and empty building shells for neocloud partners built just like CoreWeave."
+    },
+    {
+      "chapter": 2,
+      "speaker": "Narrator",
+      "style": "Dry, laughing British disbelief at the tiny escrow deposit",
+      "text": "Wait — it gets funnier. How much cash did those neoclouds park in escrow to protect Nvidia's $3.5 billion guarantee? <long pause> $712 million. Twenty cents on the dollar. That's walking into a hurricane holding a cocktail umbrella."
+    },
+    {
+      "chapter": 2,
+      "speaker": "Narrator",
+      "style": "Curious, playful cliffhanger bridging into accounting magic",
+      "text": "$105 billion for OpenAI's Ohio campus, $9.5 billion for power vehicles, $3.5 billion for neocloud shells — $118 billion total. Which leaves every normal human asking one obvious question: how on earth do you co-sign $118 billion of leases and put ZERO of it on your balance sheet?"
+    }
+  ]
+}

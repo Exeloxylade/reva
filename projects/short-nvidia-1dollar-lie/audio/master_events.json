@@ -1,0 +1,119 @@
+{
+  "dur": 90.0,
+  "ev": [
+    {
+      "t": 2.26,
+      "sfx": "pop_clean",
+      "note": "$1 hook pop",
+      "sample": "pop_clean"
+    },
+    {
+      "t": 3.68,
+      "sfx": "vine_boom",
+      "note": "Lower tax rate than YOU",
+      "sample": "vine_boom"
+    },
+    {
+      "t": 6.51,
+      "sfx": "rubber_duck",
+      "note": "Instant noodles by Tuesday",
+      "sample": "rubber_duck"
+    },
+    {
+      "t": 8.77,
+      "sfx": "paper_swipe",
+      "note": "Forfeiting $189M stamp",
+      "sample": "paper_swipe"
+    },
+    {
+      "t": 12.93,
+      "sfx": "cash_chime",
+      "note": "$109B stock stack erupts",
+      "sample": "cash_chime"
+    },
+    {
+      "t": 15.87,
+      "sfx": "comic_boing",
+      "note": "11-day bounce boomerang",
+      "sample": "comic_boing"
+    },
+    {
+      "t": 19.96,
+      "sfx": "oof",
+      "note": "Paychecks are a tax trap",
+      "sample": "oof"
+    },
+    {
+      "t": 23.38,
+      "sfx": "marker_scribble",
+      "note": "IRS + state eat half your pizza",
+      "sample": "marker_scribble"
+    },
+    {
+      "t": 26.29,
+      "sfx": "pop_clean",
+      "note": "Stock zero tax until he sells",
+      "sample": "pop_clean"
+    },
+    {
+      "t": 27.91,
+      "sfx": "cash_chime",
+      "note": "Borrow $50M bank loan",
+      "sample": "cash_chime"
+    },
+    {
+      "t": 32.86,
+      "sfx": "vine_boom",
+      "note": "Loans aren't income \u2014 ZERO tax",
+      "sample": "vine_boom"
+    },
+    {
+      "t": 36.25,
+      "sfx": "cash_chime",
+      "note": "$36.3M real pay stub",
+      "sample": "cash_chime"
+    },
+    {
+      "t": 42.22,
+      "sfx": "bruh",
+      "note": "Two thousand leather jackets",
+      "sample": "bruh"
+    },
+    {
+      "t": 46.06,
+      "sfx": "swish",
+      "note": "Mid-short re-hook: twist nobody caught",
+      "sample": "swish"
+    },
+    {
+      "t": 57.02,
+      "sfx": "paper_rustle",
+      "note": "Real Form NT 10-Q revealed",
+      "sample": "paper_rustle"
+    },
+    {
+      "t": 63.22,
+      "sfx": "vine_boom",
+      "note": "Controls flagged NOT EFFECTIVE",
+      "sample": "vine_boom"
+    },
+    {
+      "t": 72.6,
+      "sfx": "cash_chime",
+      "note": "Interim CFO quietly got $20.25M",
+      "sample": "cash_chime"
+    },
+    {
+      "t": 78.36,
+      "sfx": "bruh",
+      "note": "Substitute teacher walks out with $20M",
+      "sample": "bruh"
+    },
+    {
+      "t": 86.29,
+      "sfx": "paper_swipe",
+      "note": "SACRIFICE red slash",
+      "sample": "paper_swipe"
+    }
+  ]
+}

@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Weird Protocol — Ch3: Who Paid? ($4T, 15-16% Junk Debt &amp; Batch Zero)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0b0e17; }
+  #fx { display: block; width: 1920px; height: 1080px; background: #0b0e17; }
+</style>
+</head>
+<body>
+<canvas id="fx" width="1920" height="1080"></canvas>
+<script src="shared/scee_draw.js"></script>
+<script src="shared/ep3_anim.js"></script>
+<script src="shared/ep3_props.js"></script>
+<script src="shared/editorial_map_kit.js"></script>
+<script>
+"use strict";
+
+// Global offset: 309.560s -> 497.540s (DUR = 187.980s)
+const DUR = 187.980;
+const OFF = 309.560;
+window.DUR = DUR;
+
+// 34 curated SFX cues (~10.8/min)
+window.EV = [
+  { t: 0.15,  sample: "whoosh_deep",     gain: 0.54, pan:  0.00, role: "transition", anchor: OFF + 0.15,   note: "Chapter 3 divider" },
+  { t: 3.15,  sample: "whoosh_light",    gain: 0.48, pan:  0.00, role: "transition", anchor: OFF + 3.15,   note: "Into Sponsor Equity vs Borrowed Mountain" },
+  { t: 8.80,  sample: "pop_clean",       gain: 0.48, pan: -0.15, role: "reveal",     anchor: OFF + 8.80,   note: "Thin sponsor equity slice" },
+  { t: 13.60, sample: "anvil_drop",      gain: 0.52, pan:  0.15, role: "impact",     anchor: OFF + 13.60,  note: "Towering borrowed debt stack drops" },
+  { t: 19.90, sample: "whoosh_sweep",    gain: 0.52, pan:  0.00, role: "transition", anchor: OFF + 19.90,  note: "$4.0 Trillion split-flap & junk bond split" },
+  { t: 21.60, sample: "money_counter",   gain: 0.50, pan:  0.00, role: "counting",   anchor: OFF + 21.60,  note: "$4.0 trillion counter spinning" },
+  { t: 44.60, sample: "vine_boom",       gain: 0.54, pan:  0.12, role: "impact",     anchor: OFF + 44.60,  note: "$37B of $80B rated JUNK" },
+  { t: 49.60, sample: "whoosh_light",    gain: 0.48, pan:  0.00, role: "transition", anchor: OFF + 49.60,  note: "7% Big Tech vs 15-16% Junk Debt" },
+  { t: 54.40, sample: "pop_clean",       gain: 0.48, pan: -0.20, role: "reveal",     anchor: OFF + 54.40,  note: "7% AA-rated halo" },
+  { t: 59.50, sample: "tension_riser",   gain: 0.52, pan:  0.15, role: "tension",    anchor: OFF + 59.50,  note: "15%-16% junk yield jump" },
+  { t: 66.35, sample: "marker_scribble", gain: 0.50, pan:  0.00, role: "writing",    anchor: OFF + 66.35,  note: "Ghosted math $1B x 15% = $150M/yr" },
+  { t: 72.10, sample: "cash_chime",      gain: 0.48, pan:  0.18, role: "payment",    anchor: OFF + 72.10,  note: "$12.5M every single month" },
+  { t: 76.20, sample: "crickets",        gain: 0.44, pan: -0.15, role: "reaction",   anchor: OFF + 76.20,  note: "Echoing with crickets" },
+  { t: 80.10, sample: "whoosh_sweep",    gain: 0.52, pan:  0.00, role: "transition", anchor: OFF + 80.10,  note: "Wall Street to 401k plumbing diagram" },
+  { t: 84.50, sample: "ui_click",        gain: 0.44, pan: -0.22, role: "click",      anchor: OFF + 84.50,  note: "Global banks syndicate lines" },
+  { t: 92.20, sample: "ui_click",        gain: 0.44, pan:  0.00, role: "click",      anchor: OFF + 92.20,  note: "Private credit giants pack BDCs" },
+  { t: 100.80,sample: "anvil_drop",      gain: 0.50, pan:  0.22, role: "impact",     anchor: OFF + 100.80, note: "401k-adjacent retirement plumbing" },
+  { t: 118.80,sample: "whoosh_deep",     gain: 0.55, pan:  0.00, role: "transition", anchor: OFF + 118.80, note: "Slash into Same-Day Dec 10 Batch Zero Audit" },
+  { t: 120.20,sample: "paper_rustle",    gain: 0.54, pan:  0.00, role: "document",   anchor: OFF + 120.20, note: "Batch Zero Audit Table 1 hits cutting mat" },
+  { t: 140.00,sample: "vine_boom",       gain: 0.58, pan:  0.00, role: "impact",     anchor: OFF + 140.00, note: "18 PROJECTS DISQUALIFIED (11,237 MW!)" },
+  { t: 150.40,sample: "swish",           gain: 0.46, pan:  0.12, role: "transition", anchor: OFF + 150.40, note: "12 Base Load + 6 Studied Load highlights" },
+  { t: 158.50,sample: "whoosh_sweep",    gain: 0.52, pan:  0.00, role: "transition", anchor: OFF + 158.50, note: "Into Obsidian Texas Map Batch Zero Red-X strikes" },
+  { t: 168.40,sample: "glass_crack",     gain: 0.50, pan: -0.15, role: "impact",     anchor: OFF + 168.40, note: "First red-X strikes slam across Texas" },
+  { t: 171.20,sample: "pop_clean",       gain: 0.46, pan:  0.15, role: "reveal",     anchor: OFF + 171.20, note: "Remaining Batch Zero disqualifications" },
+  { t: 179.50,sample: "ui_click",        gain: 0.46, pan:  0.00, role: "click",      anchor: OFF + 179.50, note: "Dec 17 PUCT / Jan 2027 checkpoints" },
+  { t: 187.45,sample: "whoosh_deep",     gain: 0.54, pan:  0.00, role: "transition", anchor: OFF + 187.45, note: "Exit slash into Chapter 4" }
+];
+
+const canvas = document.getElementById("fx");
+const ctx = canvas.getContext("2d");
+
+const SPRITES = {
+  ercot_batch_zero:    "assets/docs/ercot_batch_zero_plate.png",
+  weirdo_idle_talk:    "shared/sprites/weirdo_idle_talk.png",
+  weirdo_idle_blink:   "shared/sprites/weirdo_idle_blink.png",
+  weirdo_deadpan_idle: "shared/sprites/weirdo_deadpan_idle.png",
+  weirdo_pointer_talk: "shared/sprites/weirdo_pointer_talk.png",
+  weirdo_pointer_blink:"shared/sprites/weirdo_pointer_blink.png",
+  weirdo_deadpan_pointer:"shared/sprites/weirdo_deadpan_pointer.png",
+  weirdo_shock_head_grab:"shared/sprites/weirdo_shock_head_grab.png",
+  weirdo_crowd_panic:  "shared/sprites/weirdo_crowd_panic.png",
+  weirdo_banker_lever: "shared/sprites/weirdo_banker_lever.png",
+  debt_bag:            "shared/sprites/debt_bag.png",
+  fed_temple:          "shared/sprites/fed_temple.png",
+  frog_suit:           "shared/sprites/frog_suit.png",
+};
+
+let d, ep, props, mapKit, IMGS = {};
+let lastT = -1;
+
+// SCENE 3A (3.1 -> 19.9s): Thin Sponsor Equity vs Towering Borrowed Debt Stack
+function renderWhoPaidIntro(t) {
+  document.body.dataset.role = "";
+  ep.withCamera(t, 3.1, 19.9, { z0: 1.00, z1: 1.03, shakeAt: 13.6, shakeAmp: 9, shakeDur: 0.3 }, () => {
+    ep.drawEditorialCanvas(t, "CHAPTER 03 · WHO ACTUALLY PAID?", "EQUITY SLICE VS LEVERAGED DEBT");
+    ep.drawHeadline("NOT THE DEVELOPERS — BORROWED MONEY", 132, { size: 58, col: "#0f172a", underline: "#dc2626" });
+
+    // Giant stacked funding tower on center-left
+    const eqU = d.easeOut(d.inv(t, 7.5, 9.5));
+    const debtU = d.easeOut(d.inv(t, 12.2, 14.5));
+    const bx = 540, bw = 500, baseY = 910;
+    const eqH = 95 * eqU;
+    const debtH = 540 * debtU;
+
+    d.sketchRect(bx, baseY - eqH, bw, eqH, "#0f766e", "#111827", 5, 11);
+    if (eqH > 35) {
+      ctx.fillStyle = "#ffffff"; ctx.font = `900 26px ${ep.FONT_MONO}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("THIN SPONSOR EQUITY", bx + bw / 2, baseY - eqH / 2);
+    }
+
+    if (debtH > 10) {
+      d.sketchRect(bx, baseY - eqH - debtH, bw, debtH, "#dc2626", "#111827", 5, 12);
+      ctx.fillStyle = "#ffffff"; ctx.font = `900 44px ${ep.FONT_BOLD}`; ctx.textAlign = "center";
+      ctx.fillText("BORROWED DEBT", bx + bw / 2, baseY - eqH - debtH * 0.64);
+      ctx.fillStyle = "#fef08a"; ctx.font = `800 24px ${ep.FONT_MONO}`;
+      ctx.fillText("BANKS · JUNK BONDS", bx + bw / 2, baseY - eqH - debtH * 0.45);
+      ctx.fillText("PRIVATE CREDIT · 401(k)s", bx + bw / 2, baseY - eqH - debtH * 0.34);
+    }
+
+    ep.drawActor("frog_suit", 320, 745, 250, t, { enterAt: 5.0 });
+    ep.drawActor("debt_bag", 1390, 560, 320, t, { enterAt: 13.5 });
+    ep.drawActor("weirdo_crowd_panic", 1420, 845, 290, t, { enterAt: 15.2 });
+    ep.trackText("who_paid", "THIN SPONSOR EQUITY VS BORROWED DEBT BANKS BONDS 401K", 460, 100, 1020, 820);
+  });
+}
+
+// SCENE 3B (19.9 -> 49.6s): $4.0 Trillion Split-Flap + 3D Isometric Junk Bond Cube Grid ($37B / $80B!)
+function renderFourTrillionAndJunk(t) {
+  document.body.dataset.role = "";
+  ep.withCamera(t, 19.9, 49.6, { z0: 1.00, z1: 1.035, shakeAt: 44.6, shakeAmp: 9, shakeDur: 0.3 }, () => {
+    ep.drawEditorialCanvas(t, "CHAPTER 03 · $4.0 TRILLION CAPEX & JUNK BONDS", "ERCOT DEC 10 + CREDIT ANALYSTS");
+
+    if (t < 39.0) {
+      ep.drawHeadline("PROJECTED TEXAS DATA CENTER CAPEX", 145, { size: 54, col: "#0f172a" });
+      const val = (4.0 * d.easeOut(d.inv(t, 21.0, 24.5))).toFixed(1);
+      ep.drawSplitFlap(960, 440, `$${val} TRILLION`, 96, 134, 12, "#facc15");
+      ctx.fillStyle = "#b91c1c"; ctx.font = `900 32px ${ep.FONT_MONO}`; ctx.textAlign = "center";
+      ctx.fillText("REPORTED TO ERCOT · FULL BUILDOUT ESTIMATE", 960, 610);
+      ep.drawActor("weirdo_shock_head_grab", 960, 835, 260, t, { enterAt: 22.0, mood: "shock" });
+      ep.trackText("capex_4t", "$4.0 TRILLION PROJECTED TEXAS CAPEX", 340, 120, 1240, 540);
+    } else {
+      ep.drawHeadline("NEARLY HALF OF DATA CENTER BONDS ARE JUNK", 132, { size: 54, col: "#0f172a", underline: "#dc2626" });
+      // 3D Isometric 10x10 cube grid lighting up 46/100 ($37B of $80B!) synced to spoken 40.5-45.5s
+      const lit = Math.round(46 * d.easeOut(d.inv(t, 40.5, 45.5)));
+      ep.drawIsoCubeGrid(620, 440, 10, 10, lit, "#dc2626", "#cbd5e1");
+
+      // Right single focal readout
+      const rx = 1440;
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#dc2626"; ctx.font = `900 128px ${ep.FONT_BOLD}`;
+      ctx.fillText("$37B", rx, 360);
+      ctx.fillStyle = "#0f172a"; ctx.font = `900 34px ${ep.FONT_BOLD}`;
+      ctx.fillText("JUNK-RATED (BELOW BBB)", rx, 455);
+      ctx.fillStyle = "#64748b"; ctx.font = `800 26px ${ep.FONT_MONO}`;
+      ctx.fillText("OUT OF ~$80 BILLION ISSUED", rx, 515);
+      ep.drawActor("weirdo_pointer_talk", rx, 795, 265, t, { talking: true, flipX: true, enterAt: 39.2 });
+      ep.trackText("junk_37b", "$37B OF $80B DATA CENTER BONDS RATED JUNK", 240, 110, 1480, 680);
+    }
+  });
+}
+
+// SCENE 3C (49.6 -> 80.1s): 7% Big Tech Halo vs 15-16% Junk + Ghosted Math ($12.5M/month!)
+function renderJunkInterestMath(t) {
+  document.body.dataset.role = "";
+  ep.withCamera(t, 49.6, 80.1, { z0: 1.00, z1: 1.03 }, () => {
+    ep.drawNakedWhite(t);
+
+    if (t < 65.5) {
+      ep.drawHeadline("DOUBLE THE BORROWING COST", 125, { size: 60, col: "#0f172a", underline: "#dc2626" });
+      const u1 = d.easeOut(d.inv(t, 52.8, 55.2));
+      const u2 = d.easeOut(d.inv(t, 58.2, 61.2));
+      const baseY = 840, maxH = 520;
+
+      // Left Bar: 7% AA Big Tech Backed
+      const h1 = maxH * (7 / 18) * u1;
+      d.sketchRect(440, baseY - h1, 320, h1, "#0f766e", "#111827", 5, 21);
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#0f766e"; ctx.font = `900 72px ${ep.FONT_BOLD}`;
+      ctx.fillText("~7%", 600, baseY - h1 - 22);
+      ctx.fillStyle = "#0f172a"; ctx.font = `800 26px ${ep.FONT_MONO}`;
+      ctx.fillText("AA BIG TECH BACKED", 600, baseY + 42);
+
+      // Right Bar: 15-16% Junk Standalone
+      const h2 = maxH * (16 / 18) * u2;
+      if (h2 > 4) {
+        d.sketchRect(1140, baseY - h2, 320, h2, "#dc2626", "#111827", 5, 22);
+        ctx.fillStyle = "#dc2626"; ctx.font = `900 72px ${ep.FONT_BOLD}`;
+        ctx.fillText("15–16%", 1300, baseY - h2 - 22);
+      }
+      ctx.fillStyle = "#b91c1c"; ctx.font = `800 26px ${ep.FONT_MONO}`;
+      ctx.fillText("STANDALONE JUNK DEBT", 1300, baseY + 42);
+
+      ep.drawActor("weirdo_idle_talk", 950, 745, 240, t, { talking: true, enterAt: 50.0 });
+      ep.trackText("yield_cmp", "7% BIG TECH VS 15 TO 16% JUNK DEBT", 420, 100, 1100, 800);
+    } else {
+      // Casual Finance Stark White Handwritten Ghosted Math + Debt Clock + Empty Shell
+      ep.drawHeadline("THE EMPTY-BUILDING INTEREST CLOCK", 118, { size: 56, col: "#dc2626" });
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#0f172a"; ctx.font = `900 58px ${ep.FONT_MONO}`;
+      ctx.fillText("$1,000,000,000  ×  15%", 150, 290);
+
+      if (t > 69.0) {
+        d.sketchLine(150, 338, 980, 338, "#111827", 6, 33);
+        ctx.fillStyle = "#dc2626"; ctx.font = `900 68px ${ep.FONT_BOLD}`;
+        ctx.fillText("= $150,000,000 / YEAR", 150, 425);
+      }
+      if (t > 71.8) {
+        ctx.fillStyle = "#fef08a";
+        ctx.fillRect(142, 488, 860, 104);
+        ctx.fillStyle = "#b91c1c"; ctx.font = `900 72px ${ep.FONT_BOLD}`;
+        ctx.fillText("= $12.5 MILLION / MONTH", 160, 560);
+      }
+      // Empty shell underneath right corner + spinning red interest clock
+      props.drawServerShell(540, 805, 580, 270, { t, occupied: false, label: "ZERO TENANTS · CRICKETS" });
+      props.drawInterestClock(1490, 470, 175, t, "15–16% APR", "DUE EVERY SINGLE MONTH");
+      ep.trackText("math_15", "$1B X 15% = $150M YEAR = $12.5M EVERY MONTH", 140, 100, 1540, 800);
+    }
+  });
+}
+
+// SCENE 3D (80.1 -> 118.8s): Wall Street -> Private Credit BDCs -> 401(k) Plumbing Pipeline
+function renderCreditPlumbing(t) {
+  document.body.dataset.role = "";
+  ep.withCamera(t, 80.1, 118.8, { z0: 1.00, z1: 1.03 }, () => {
+    ep.drawEditorialCanvas(t, "CHAPTER 03 · WHERE THE DEBT ACTUALLY SITS", "BANKS -> PRIVATE CREDIT -> RETIREMENT");
+    ep.drawHeadline("HOW TEXAS DEBT REACHES YOUR 401(k)", 132, { size: 58, col: "#0f172a", underline: "#dc2626" });
+
+    // Clean 3-stage horizontal pipeline (ONLY 3 clean focal blocks, zero dashboard spam!)
+    const stages = [
+      { x: 350, title: "WALL ST BANKS", sub: "Morgan Stanley · Goldman\nJPMorgan · MUFG", col: "#0f172a", at: 83.0 },
+      { x: 960, title: "PRIVATE CREDIT", sub: "Blackstone · Blue Owl\nApollo · Carlyle (BDCs)", col: "#b45309", at: 91.0 },
+      { x: 1570, title: "YOUR SAVINGS", sub: "Pensions · Wealth Funds\n401(k)-Adjacent Menus", col: "#dc2626", at: 99.5 },
+    ];
+
+    // Animated connecting pipes
+    ctx.strokeStyle = "#111827"; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.moveTo(550, 470); ctx.lineTo(760, 470); ctx.moveTo(1160, 470); ctx.lineTo(1370, 470); ctx.stroke();
+    // Moving risk packets along pipes
+    for (let i = 0; i < 4; i++) {
+      const u = (t * 0.65 + i * 0.25) % 1;
+      const px = u < 0.5 ? d.lerp(560, 750, u * 2) : d.lerp(1170, 1360, (u - 0.5) * 2);
+      ctx.fillStyle = "#dc2626";
+      ctx.beginPath(); ctx.arc(px, 470, 12, 0, Math.PI * 2); ctx.fill();
+    }
+
+    stages.forEach((st, i) => {
+      const u = d.easeBack(d.inv(t, st.at, st.at + 0.6));
+      if (u <= 0.02) return;
+      ctx.save();
+      ctx.translate(st.x, 470); ctx.scale(u, u);
+      d.sketchRect(-205, -130, 410, 260, st.col, "#111827", 5, 41 + i * 5);
+      ctx.fillStyle = "#ffffff"; ctx.font = `900 32px ${ep.FONT_BOLD}`; ctx.textAlign = "center";
+      ctx.fillText(st.title, 0, -52);
+      ctx.fillStyle = "#fef08a"; ctx.font = `700 22px ${ep.FONT_MONO}`;
+      st.sub.split("\n").forEach((ln, k) => ctx.fillText(ln, 0, 18 + k * 34));
+      ctx.restore();
+    });
+
+    // Bottom contrast strip: 2000 vs 2026
+    if (t > 109.0) {
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(260, 745, 1400, 120);
+      ctx.fillStyle = "#facc15"; ctx.font = `900 28px ${ep.FONT_MONO}`; ctx.textAlign = "center";
+      ctx.fillText("2000: SKIP PETS.COM STOCK = ZERO DAMAGE TO YOUR BANK", 960, 790);
+      ctx.fillStyle = "#fca5a5";
+      ctx.fillText("2026: DATA CENTER CREDIT IS WOVEN INTO BANKING & RETIREMENT PLUMBING", 960, 836);
+    } else {
+      ep.drawActor("weirdo_banker_lever", 960, 835, 250, t, { enterAt: 82.0 });
+    }
+    ep.trackText("plumb", "WALL ST BANKS PRIVATE CREDIT BDCS 401K RETIREMENT PLUMBING", 140, 110, 1640, 760);
+  });
+}
+
+// SCENE 3E (118.8 -> 158.5s): Cutting Mat — Same-Day Dec 10 BATCH ZERO AUDIT REPORT
+function renderBatchZeroDoc(t) {
+  document.body.dataset.role = "evidence-doc";
+  ep.withCamera(t, 118.8, 158.5, { z0: 1.00, z1: 1.035, shakeAt: 140.0, shakeAmp: 11, shakeDur: 0.35 }, () => {
+    ep.drawCuttingMat(t, "SAME DAY · DEC 10, 2026 · ERCOT BATCH ZERO AUDIT");
+
+    const hls = [
+      { x: 0.03, y: 0.56, w: 0.94, h: 0.056, col: "#fecaca", prog: d.inv(t, 149.8, 151.4) }, // 12 Base Load 7,589 MW
+      { x: 0.03, y: 0.62, w: 0.94, h: 0.056, col: "#fecaca", prog: d.inv(t, 153.5, 155.0) }, // 6 Studied Load 3,648 MW
+      { x: 0.03, y: 0.68, w: 0.94, h: 0.064, col: "#fef08a", prog: d.inv(t, 140.0, 141.6) }, // TOTAL 18 / 11,237 MW
+    ];
+    ep.drawDocumentPlate("ercot_batch_zero", 94, 155, 1140, 760, "ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf", 0, hls, {
+      rot: -0.012, scale: d.easeBack(d.inv(t, 119.2, 119.9))
+    });
+
+    const rx = 1565;
+    if (t < 139.8) {
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#facc15"; ctx.font = `900 112px ${ep.FONT_BOLD}`;
+      ctx.fillText("344", rx, 315);
+      ctx.fillStyle = "#ffffff"; ctx.font = `900 30px ${ep.FONT_BOLD}`;
+      ctx.fillText("PROJECTS AUDITED (75 MW+)", rx, 400);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = `800 24px ${ep.FONT_MONO}`;
+      ctx.fillText("180,072 MW (~180 GW)", rx, 455);
+      ep.drawActor("weirdo_pointer_talk", rx, 775, 270, t, { talking: true, flipX: true, enterAt: 120.5 });
+      ep.trackText("bz_344", "344 PROJECTS AUDITED 180 GW", 1280, 220, 560, 300);
+    } else {
+      const su = d.easeBack(d.inv(t, 140.0, 140.6));
+      ctx.save();
+      ctx.translate(rx, 360); ctx.scale(su, su);
+      ctx.fillStyle = "#dc2626"; ctx.fillRect(-255, -145, 510, 290);
+      ctx.strokeStyle = "#facc15"; ctx.lineWidth = 5; ctx.strokeRect(-255, -145, 510, 290);
+      ctx.fillStyle = "#ffffff"; ctx.font = `900 132px ${ep.FONT_BOLD}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("18", 0, -40);
+      ctx.fillStyle = "#fef08a"; ctx.font = `900 32px ${ep.FONT_MONO}`;
+      ctx.fillText("DISQUALIFIED ON THE SPOT", 0, 48);
+      ctx.fillStyle = "#ffffff"; ctx.font = `800 26px ${ep.FONT_MONO}`;
+      ctx.fillText("11,237 MW (11.2 GW) PULLED", 0, 102);
+      ctx.restore();
+      ep.drawActor("weirdo_shock_head_grab", rx, 795, 260, t, { enterAt: 140.2, mood: "shock" });
+      ep.trackText("bz_18", "18 PROJECTS DISQUALIFIED 11.2 GW PULLED", 1280, 210, 560, 320);
+    }
+  });
+}
+
+// SCENE 3F (158.5 -> 187.98s): Obsidian Texas Map — 18 BATCH ZERO RED-X STRIKES!
+function renderBatchZeroMap(t) {
+  document.body.dataset.role = "";
+  ep.drawObsidianStage(t, "#ef4444");
+
+  ctx.fillStyle = "#dc2626"; ctx.fillRect(84, 38, 12, 26);
+  ctx.fillStyle = "#f8fafc"; ctx.font = `800 20px ${ep.FONT_MONO}`; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+  ctx.fillText("CHAPTER 03 · BATCH ZERO DISQUALIFICATIONS (DEC 10, 2026)", 110, 51);
+
+  mapKit.drawTexasMap({
+    x: 80, y: 100, w: 1180, h: 910, t,
+    theme: "obsidian",
+    revealU: 1.0,
+    emptyHighlightU: 0.75,
+    batchZeroU: d.inv(t, 167.8, 175.5),
+    cam: { focusLon: -99.85, focusLat: 31.25, zoom: 1.03 }
+  });
+
+  const rx = 1580;
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#ef4444"; ctx.font = `900 120px ${ep.FONT_BOLD}`;
+  ctx.fillText("18 X", rx, 270);
+  ctx.fillStyle = "#ffffff"; ctx.font = `900 32px ${ep.FONT_BOLD}`;
+  ctx.fillText("FIRST CRACKS IN THE QUEUE", rx, 355);
+
+  ctx.fillStyle = "#cbd5e1"; ctx.font = `800 22px ${ep.FONT_MONO}`;
+  ctx.fillText("NO SITE CONTROL · NO TRANSFORMERS", rx, 425);
+  ctx.fillText("NO SECURITY · UNVERIFIED CUSTOMERS", rx, 462);
+
+  if (t > 175.0) {
+    ctx.fillStyle = "rgba(250,204,21,0.16)";
+    ctx.fillRect(1310, 520, 540, 145);
+    ctx.strokeStyle = "#facc15"; ctx.lineWidth = 3;
+    ctx.strokeRect(1310, 520, 540, 145);
+    ctx.fillStyle = "#facc15"; ctx.font = `900 26px ${ep.FONT_MONO}`;
+    ctx.fillText("DEC 17, 2026 · PUCT REVIEW", rx, 568);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText("JAN 2027 · BATCH ZERO RESUMES", rx, 622);
+  }
+  ep.drawActor("weirdo_deadpan_pointer", rx, 855, 240, t, { enterAt: 159.5 });
+  ep.trackText("bz_map", "18 DISQUALIFIED FIRST CRACKS DEC 17 PUCT JAN 2027", 1300, 180, 560, 500);
+}
+
+window.render = function (t) {
+  const sec = Math.max(0, Math.min(DUR, Number(t) || 0));
+  lastT = sec;
+  window._revaLastT = sec;
+  d.setTime(sec);
+  ep.resetTexts();
+
+  if (ep.drawChapterCard(sec, 0.0, 3.1, "03", "WHO PAID?", "$4 Trillion, 15% Junk Debt & First Cracks")) return;
+
+  if (sec < 19.9) {
+    renderWhoPaidIntro(sec);
+  } else if (sec < 49.6) {
+    renderFourTrillionAndJunk(sec);
+  } else if (sec < 80.1) {
+    renderJunkInterestMath(sec);
+  } else if (sec < 118.8) {
+    renderCreditPlumbing(sec);
+  } else if (sec < 158.5) {
+    renderBatchZeroDoc(sec);
+  } else {
+    renderBatchZeroMap(sec);
+  }
+
+  if (sec >= 118.5 && sec <= 119.1) ep.drawCrimsonSlashWipe(d.inv(sec, 118.5, 119.1));
+  if (sec >= 158.2 && sec <= 158.8) ep.drawCrimsonSlashWipe(d.inv(sec, 158.2, 158.8));
+  if (sec >= DUR - 0.45) ep.drawCrimsonSlashWipe(d.inv(sec, DUR - 0.45, DUR) * 0.5);
+};
+
+window.TEXTS = function (t) {
+  if (Math.abs((Number(t) || 0) - lastT) > 0.01) window.render(t);
+  return ep.getTexts();
+};
+
+SCEE.loadImages(SPRITES).then((images) => {
+  IMGS = images;
+  d = SCEE.create(canvas, { images });
+  ep = EP2.create(canvas, d, images);
+  props = EP3Props.create(canvas, d);
+  mapKit = EditorialMapKit.create(canvas);
+  [0.8, 12, 36, 70, 96, 145, 174].forEach((ts) => window.render(ts));
+  window.render(0);
+  window.READY = true;
+  document.body.dataset.ready = "1";
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "endpoint": "v1beta/interactions",
+  "mode": "1-shot",
+  "requests_used": 1,
+  "used_key_index": 1,
+  "turns_count": 16,
+  "spoken_words_approx": 492,
+  "speakers": [
+    {
+      "speaker": "Narrator",
+      "voice": "en-gb-advisor-10"
+    },
+    {
+      "speaker": "Auditor",
+      "voice": "Puck"
+    },
+    {
+      "speaker": "CFO",
+      "voice": "Algenib"
+    }
+  ],
+  "wav_bytes": 10704080,
+  "sample_rate": 24000,
+  "duration_sec": 223.001,
+  "tempo_policy": "natural_1.00x_no_timestretch",
+  "out_wav": "C:\\Users\\Ahmad\\OneDrive\\Documents\\A AGENTIC AI WORKS\\Agentic AI\\REVA\\projects\\nvidia-hidden-debt-beneath-coreweave\\audio\\_ch_tts\\ch3.wav"
+}

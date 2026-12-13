@@ -1,0 +1,143 @@
+Everyone is watching CoreWeave falling. Stock down 20% in a week. Debt $66 billion. Interest four times profit.
+
+Nobody is looking beneath it.
+
+Beneath CoreWeave's downfall, there is Nvidia's $118 billion hidden debt. If CoreWeave falls, Nvidia pays. This video is not about CoreWeave falling. It's about what's underneath it.
+
+Alright, start on the surface — because the surface is already a glorious dumpster fire. On December 4th, 2026, CoreWeave fell 11 percent in a single afternoon down to $48.55, leaving shares down 32 percent on the year.
+
+What lit the fuse? One day earlier, on December 3rd, reports broke that OpenAI's annualized revenue had stalled near $50 billion, missing internal targets. Fifty billion sounds huge — unless Wall Street just built a casino assuming you'd double it every Tuesday.
+
+Nobody bet bigger on that casino than CoreWeave. Back in 2024, it owed $10.6 billion. By September 30th, 2026, its Q3 Form 10-Q shows debt and leases exploded to $66 billion — six times bigger on just $4.0 billion of equity. That's like balancing a cruise ship on a folding camping chair.
+
+Wait till you see Page 7 of that filing. In Q3, CoreWeave earned $207 million in operating profit running AI data centers. Great! Except right below that line, it paid $846 million in interest — four times its operating profit.
+
+Picture earning two thousand bucks at your job while your car payment is eight thousand four hundred. You don't have a budget issue. You have a math emergency.
+
+Good news! Our AI server farms made $207 million in profit last quarter! We're basically printing the future!
+
+Fantastic. And how much did you pay us in interest?
+
+Just a tiny $846 million. Totally normal growth-stage vibes.
+
+You paid four dollars of interest for every dollar of profit. And you owe us $11 billion in 2027.
+
+Right! Which is why I'm here to borrow another $3 billion. Do you validate parking?
+
+That joke isn't even exaggerated. CoreWeave really does owe $11 billion coming due in 2027, and it really did scramble for a $3.0 billion lifeline from Jane Street in early December. Bond traders weren't charmed.
+
+CoreWeave's bonds sank to 75 cents on the dollar — pushing yields to 16.7 percent. Credit-card APR on corporate debt! And five-year credit default swaps blew out to price a 64 percent chance CoreWeave defaults within five years. Flip a coin, rig it against yourself, and call it AI infrastructure.
+
+Everyone's staring at CoreWeave burning on the surface. Almost nobody scrolled down to Page 19 of Nvidia's December 9th filing. Grab a flashlight — we're going underneath.
+
+Open Nvidia's Q3 Form 10-Q from December 9th, 2026, and Page 5 looks like an angel wrote it. Quarterly net income: $65.3 billion. Liquid cash sitting in the vault: $53.5 billion. You practically hear a choir singing when you open this spreadsheet.
+
+Check the debt line on Page 5. Long-term debt sits at $32.4 billion, and total liabilities across the whole company hit $105.5 billion. Next to $65.3 billion of quarterly profit, that looks spotless. Most investors closed the tab right here and went to lunch.
+
+Big mistake. Rip past Page 5, scroll to Page 19, and squint at Note 10. Sitting in a tiny four-row table is a number Wall Street's balance-sheet scanners completely skipped: $118 billion in off-balance-sheet guarantees!
+
+One buried footnote table is bigger than EVERY single liability Nvidia reports on its actual balance sheet — $118 billion hiding outside the ledger versus $105.5 billion inside it. How much of that $118 billion sits on Nvidia's debt line today? Zero. Not a penny. Not debt... until somebody misses rent.
+
+So who did Nvidia co-sign $118 billion for? Look at Row Two — it's 89 percent of the whole pile. $105 billion in credit support guarantees for SB Energy Corp., an OpenAI affiliate building a giant campus in Pike County, Ohio.
+
+We're talking 4.25 gigawatts of data centers — enough juice to power millions of American homes — locked into twenty-year leases, plus an Nvidia option for another 3.8 gigawatts next door. Why co-sign OpenAI's rent for twenty years? Because those halls must run exclusively on Nvidia chips. You buy my silicon, I co-sign your skyscraper.
+
+The remaining slices pack their own punch. Row Three adds $9.5 billion backing power and GPU financing vehicles. And Row One adds $3.5 billion guaranteeing land, power, and empty building shells for neocloud partners built just like CoreWeave.
+
+Wait — it gets funnier. How much cash did those neoclouds park in escrow to protect Nvidia's $3.5 billion guarantee? $712 million. Twenty cents on the dollar. That's walking into a hurricane holding a cocktail umbrella.
+
+$105 billion for OpenAI's Ohio campus, $9.5 billion for power vehicles, $3.5 billion for neocloud shells — $118 billion total. Which leaves every normal human asking one obvious question: how on earth do you co-sign $118 billion of leases and put ZERO of it on your balance sheet?
+
+Relax, you don't need an accounting degree for this. You just need to imagine a giant cardboard box.
+
+In Wall Street jargon, these Ohio data centers and power vehicles are Variable Interest Entities — VIEs. Under U.S. accounting rules, you only put a VIE's debt on your balance sheet if you're its primary beneficiary — meaning you run daily construction.
+
+So Nvidia writes the magic spell twice on Page 19: we are not the primary beneficiary of these VIEs. Translation? SB Energy pours the concrete, legal shells sign the leases, and we shove all $118 billion into a cardboard box stamped 'Dave's Box — Totally Not Mine.' Meanwhile, Nvidia stands right outside holding a signed blank checkbook.
+
+It's like co-signing your broke roommate's Lamborghini lease. Technically, his name's on the title! You don't drive it! You can tell your mum you're debt-free! Right up until he blows his rent money on meme coins and the dealership knocks on YOUR front door.
+
+Now flip back to Note 8 on Page 17 — because whoever dreamed up this next part deserves a comedy trophy. Nvidia treats these $118 billion guarantees as credit derivatives, priced with internal Level 3 assumptions. So as of October 25th, 2026, how big was the liability Nvidia put on its balance sheet?
+
+Not significant! Instead, Nvidia booked a positive $450 million ASSET! Seriously — read Page 17 verbatim: the credit derivative asset balance was $450 million, and the liability balance was not significant.
+
+Imagine co-signing your broke roommate's Lamborghini, walking into the bank, and saying: 'Actually, my Excel spreadsheet says co-signing his Lambo just made me $450 million richer!'
+
+Hold on. Let me make sure I read Page 19 right. We co-signed $118 billion of data center leases and power plants for our own customers?
+
+Technically, we provided credit support to unconsolidated Variable Interest Entities. Completely different vibe.
+
+Vibe noted. So how big is the liability we put on the balance sheet?
+
+Liability? Oh, not significant! Actually, our internal Level 3 model says those guarantees are worth positive $450 million. So we booked an asset.
+
+Co-signing our customer's $105 billion rent check made us $450 million richer on paper.
+
+As long as nobody misses rent, math is whatever Excel says it is!
+
+Now let's be fair — this isn't Enron burning fake invoices in a basement. Nvidia builds real chips, prints real profit, and legally disclosed every single dollar in Note 10 for anyone who reads past Page 5.
+
+The danger is how credit guarantees behave when music stops. In an AI boom, when tenants pay rent on time, your guarantee costs zero dollars and floats like a feather. In a credit squeeze, when one giant tenant stumbles, guarantees slam onto your balance sheet in multi-billion-dollar chunks right when Wall Street is already panicking.
+
+And here's the wild part: $118 billion wasn't even the whole footnote. Scroll one inch up on Page 18 — because Nvidia built a second safety net right above it.
+
+Under Additional Commitments sits another $32 billion Nvidia promised to spend renting cloud servers from neoclouds — separate from its regular R&D cloud budget. Why on earth does the world's biggest chipmaker need to rent $32 billion of its own chips back?
+
+Read the exact fine print on Page 18: neoclouds can unilaterally stop providing capacity to Nvidia and sell it to third-party customers at more advantageous rates.
+
+Sure, Nvidia can share some upside if outside sales hit certain targets, and most of these deals haven't kicked in yet. Still, look at the coin flip! Heads — AI demand stays red hot, so the neocloud ditches Nvidia and rents those racks elsewhere for top dollar. Tails — AI demand cools off, servers sit idle, and Nvidia stands there as the $32 billion buyer of last resort for compute running on its own chips!
+
+Put all four pieces on one conveyor belt and watch the magic loop spin. Step one: a bank lends $5 billion at high interest to a neocloud. Step two: the neocloud hands that cash to Nvidia for shiny Blackwell racks. Step three: Nvidia books the chip sale as revenue TODAY! Step four: if nobody rents the empty warehouse, Nvidia promised up to $32 billion to rent the racks back — AND co-signed the lease too! It's a financial perpetual-motion machine.
+
+Look, I need $5 billion at 15 percent to buy Blackwell racks and wire an empty shell.
+
+And what happens if OpenAI slows down and nobody rents your shell?
+
+Easy! The guy selling me the chips promised to rent my unsold capacity back! And if I still default on the building, he co-signed the lease too!
+
+Got it. So I'm basically underwriting Nvidia's balance sheet while charging you 16 percent.
+
+And we recognize the chip sale as revenue today!
+
+Now stack the rest of Page 18 on top, because the Jenga tower keeps climbing. Beyond the $118 billion in guarantees and $32 billion in neocloud backstops, Nvidia's standard commitments table hits $518 billion! Most of it — $390 billion — goes to factories and memory supply, plus $74 billion in twenty-year data center leases that haven't even started yet.
+
+And peek back at Page 5 for one last pulse check: Accounts Receivable — basically IOUs from customers who bought chips and haven't paid cash yet. In nine months, those unpaid invoices more than doubled, jumping from $38.5 billion to $81 billion.
+
+$81 billion in unpaid IOUs, $518 billion in factory and lease commitments, $32 billion in neocloud backstops, and $118 billion in off-balance-sheet guarantees. Nvidia didn't just sell picks and shovels in the AI gold rush. It quietly became the central bank financing the miners' mortgages.
+
+Hold on! Before you sprint to your trading app screaming apocalypse, let's hand Nvidia's defenders the mic — because Nvidia is NOT CoreWeave.
+
+Nvidia earned $65.3 billion in net income in ONE quarter and sits on $53.5 billion in liquid cash. Plus, that $105 billion Ohio guarantee doesn't even start phasing in until fiscal 2029, and it can end early if OpenAI earns an investment-grade credit rating. Nvidia isn't going broke next Tuesday.
+
+So if Nvidia lives inside a $53.5 billion cash castle, why did credit desks sweat the hour CoreWeave cracked? Flip all the way to Page 48 — Risk Factors — where Nvidia's own lawyers quietly wrote down the worst-case scenario.
+
+Read Nvidia's exact words on Page 48: 'Although we may have rights to reimbursement, collateral, or to take control of, sell or re-lease the underlying assets, these rights may be subordinated to the rights of other creditors, and recovery may be delayed or less than anticipated, including if rapid technological change reduce the value of the equipment.'
+
+Subordinated to other creditors! In plain English, when a leveraged neocloud blows up, there's a VIP velvet rope at the bankruptcy door — and Nvidia's standing at the very back of the line.
+
+First past the velvet rope are senior lenders owed $46.9 billion at a firm like CoreWeave. They walk out with the cash, the building, and the power contracts. Only AFTER the banks finish eating does Nvidia get invited inside to repossess its collateral.
+
+Alright, liquidation complete! Senior lenders are taking the cash, the building, and the power substation. Thanks for playing!
+
+Awesome! Now it's Nvidia's turn to recover our guarantee money! What's left for us?
+
+Here you go. Three thousand used GPUs from two years ago. Good luck on eBay.
+
+Wait... didn't WE just launch a faster chip last month that made these obsolete?
+
+Bingo! Nvidia's greatest superpower — releasing faster AI chips every twelve months — turns into a boomerang the second it has to repossess old servers! Repossessing last year's GPUs in a downturn is like paying off a mortgage by reselling last year's cracked iPhones.
+
+And Nvidia doesn't need bankruptcy to hurt shareholders. If OpenAI stalls, neoclouds freeze, seized GPUs sell for pennies, and even a slice of those lease guarantees snaps onto Nvidia's balance sheet, Wall Street stops pricing Nvidia like a magical debt-free software king — and starts pricing it like a leveraged infrastructure bank. One domino flips the multiple.
+
+Which brings us straight to tomorrow — Monday, December 14th, 2026 — when one earnings call tests the entire stack. After the closing bell, Oracle reports Q2 fiscal 2027 earnings.
+
+Why does Oracle matter to Nvidia's hidden debt? Because Oracle's sitting on the exact same volcano. Its latest Form 10-Q shows a jaw-dropping $664 billion backlog of future cloud contracts — and analysts estimate roughly HALF of that pile comes from one single customer: OpenAI.
+
+To build those OpenAI data centers, Oracle racked up $155.9 billion in debt and leases, burned negative $5.4 billion in free cash flow in one quarter, and clings to a BBB-minus credit rating — one tiny notch above junk. Imagine balancing a $664 billion promise on a tightrope while setting five billion bucks on fire every ninety days.
+
+Step back and look at all three giants together. On the surface, CoreWeave owes $66 billion and trades like it's heading for default. Across town, Oracle borrowed $155.9 billion chasing a $664 billion backlog. And underneath both sits Nvidia's $118 billion in off-balance-sheet guarantees.
+
+Three stock tickers. Three balance sheets. ONE single tenant holding up the entire floor: OpenAI — whose revenue just stalled at $50 billion.
+
+Tomorrow afternoon, Oracle opens one of two doors. Door One: OpenAI is paying on schedule, data centers are coming online fast, and the calm surface holds. Door Two: Oracle admits OpenAI deployments are slipping, power hookups are late, or cash burn is widening.
+
+Tomorrow Oracle reports. If Oracle says OpenAI is late, the surface cracks, and the hidden debt underneath comes out. Subscribe, tomorrow we dig beneath Oracle.

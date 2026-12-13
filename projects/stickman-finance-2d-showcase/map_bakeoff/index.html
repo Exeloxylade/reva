@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>REVA Map Style Bake-Off — 5 Real d3-geo Cartographic Styles</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #111; }
+  svg#map { width: 1920px; height: 1080px; display: block; }
+</style>
+<script src="lib/d3.min.js"></script>
+<script src="lib/topojson-client.min.js"></script>
+</head>
+<body>
+<svg id="map" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+(() => {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = d3.select("#map");
+  window.DUR = 5.0;
+
+  // Real city coordinates [lon, lat]
+  const LONDON    = [-0.1276, 51.5072];
+  const SINGAPORE = [103.8198, 1.3521];
+  const KOBE      = [135.1955, 34.6901];
+
+  // Focus country ISO numeric IDs in Natural Earth countries-50m.json
+  const FOCUS_JAPAN = "392";
+  const FOCUS_UK    = "826";
+  const FOCUS_SG    = "702";
+  const FOCUS_MY    = "458";
+
+  // 5 Distinct Cartographic Style Specifications (all real d3-geo + countries-50m.json)
+  const STYLES = [
+    {
+      id: "A",
+      name: "STYLE A · CRAYON ERA-4 VINTAGE PARCHMENT",
+      tag: "Warm Storybook · Direct Match to Plates",
+      seaBg0: "#A8C6C0", seaBg1: "#7F9F9A",
+      gratCol: "#5B7873", gratOp: 0.34,
+      ripple1: "#BFD6D0", ripple2: "#D4E3DD",
+      landFill: () => "#D8CCA9",
+      focusJapan: "#E6C77E", focusUK: "#E3D29F",
+      borderCol: "#7A6A53", borderW: 1.0,
+      coastCol: "#3A2F26", coastW: 2.3,
+      landShadow: true, landShadowCol: "rgba(38,28,18,0.22)", landShadowDx: 2, landShadowDy: 3,
+      routeCol: "#B93829", routeGlow: null, routeDash: "14,9", routeW: 5.5,
+      quakeCol: "#C82824",
+      pinBg: "#F3EDE1", pinStroke: "#1E1B18", pinText: "#1E1B18",
+      kobeBg: "#903627", kobeText: "#FFFDF7",
+      oceanLabelCol: "#48635E", regionLabelCol: "#6D563F",
+      cardBg: "#F3EDE1", cardHdr: "#2A241E", cardHdrTxt: "#F3EDE1", cardBorder: "#1E1B18",
+      cardGrid: "#CFC3AA", cardAxis: "#1E1B18", cardTick: "#5B4D3F",
+      cardCurve: "#C82824", cardArea0: "#C82824", cardAreaOp: 0.30,
+      badgeBg: "#F3EDE1", badgeTxt: "#903627", badgeStroke: "#1E1B18",
+      grainOp: 0.06, vigCol: "#1C140B", vigOp: 0.34, compass: true,
+      bannerBg: "#231C15", bannerTxt: "#F3E2A4", bannerSub: "#E2D8C4"
+    },
+    {
+      id: "B",
+      name: "STYLE B · EDITORIAL ATLAS (JOHNNY HARRIS / BLOOMBERG)",
+      tag: "High-Contrast Slate Ocean · Prestige Doc",
+      seaBg0: "#3B596D", seaBg1: "#233847",
+      gratCol: "#8AB0C6", gratOp: 0.16,
+      ripple1: "#4B6D84", ripple2: null,
+      landFill: () => "#E8E2D4",
+      focusJapan: "#C83E32", focusUK: "#D9A73B",
+      borderCol: "#B0A794", borderW: 0.9,
+      coastCol: "#1E2D38", coastW: 1.6,
+      landShadow: true, landShadowCol: "rgba(10,18,26,0.42)", landShadowDx: 0, landShadowDy: 4,
+      routeCol: "#F4B942", routeGlow: "rgba(244,185,66,0.45)", routeDash: "12,8", routeW: 5.0,
+      quakeCol: "#FF5A4E",
+      pinBg: "#18242E", pinStroke: "#E8E2D4", pinText: "#F8F6F0",
+      kobeBg: "#C83E32", kobeText: "#FFFFFF",
+      oceanLabelCol: "#89ACC2", regionLabelCol: "#857A67",
+      cardBg: "#F7F4EC", cardHdr: "#18242E", cardHdrTxt: "#F7F4EC", cardBorder: "#18242E",
+      cardGrid: "#D6CFC0", cardAxis: "#18242E", cardTick: "#4A5560",
+      cardCurve: "#C83E32", cardArea0: "#C83E32", cardAreaOp: 0.24,
+      badgeBg: "#18242E", badgeTxt: "#F4B942", badgeStroke: "#F4B942",
+      grainOp: 0.035, vigCol: "#0B151D", vigOp: 0.38, compass: false,
+      bannerBg: "#121C24", bannerTxt: "#F4B942", bannerSub: "#CBD5E1"
+    },
+    {
+      id: "C",
+      name: "STYLE C · FINANCIAL TIMES SALMON PRINT",
+      tag: "British Finance Press · Pairs w/ Clear 2 VO",
+      seaBg0: "#FFF1E5", seaBg1: "#F4DFCD",
+      gratCol: "#C7AA92", gratOp: 0.28,
+      ripple1: null, ripple2: null,
+      landFill: () => "#E5CDB8",
+      focusJapan: "#990F3D", focusUK: "#0D7680",
+      borderCol: "#B3967E", borderW: 0.9,
+      coastCol: "#5E4838", coastW: 1.5,
+      landShadow: false,
+      routeCol: "#990F3D", routeGlow: null, routeDash: "8,6", routeW: 4.8,
+      quakeCol: "#990F3D",
+      pinBg: "#FFF7F0", pinStroke: "#33302E", pinText: "#33302E",
+      kobeBg: "#990F3D", kobeText: "#FFF7F0",
+      oceanLabelCol: "#9E7F68", regionLabelCol: "#8B6E58",
+      cardBg: "#FFF7F0", cardHdr: "#33302E", cardHdrTxt: "#FFF1E5", cardBorder: "#33302E",
+      cardGrid: "#DFC8B4", cardAxis: "#33302E", cardTick: "#66574C",
+      cardCurve: "#990F3D", cardArea0: "#990F3D", cardAreaOp: 0.22,
+      badgeBg: "#FFF7F0", badgeTxt: "#990F3D", badgeStroke: "#33302E",
+      grainOp: 0.045, vigCol: "#5A3D28", vigOp: 0.16, compass: true,
+      bannerBg: "#33302E", bannerTxt: "#FFF1E5", bannerSub: "#E5CDB8",
+      ftRule: true
+    },
+    {
+      id: "D",
+      name: "STYLE D · OBSIDIAN TERMINAL (COLDFUSION / MARKET SHOCK)",
+      tag: "Dark Tactical Finance · Maximum Shock Contrast",
+      seaBg0: "#101922", seaBg1: "#090F15",
+      gratCol: "#38BDF8", gratOp: 0.11,
+      ripple1: "#1A2C3B", ripple2: null,
+      landFill: () => "#1E2D3B",
+      focusJapan: "#6E1D24", focusUK: "#4E3F1C",
+      borderCol: "#354B5E", borderW: 0.9,
+      coastCol: "#4F6D85", coastW: 1.5,
+      landShadow: true, landShadowCol: "rgba(0,0,0,0.65)", landShadowDx: 0, landShadowDy: 4,
+      routeCol: "#FF4D4D", routeGlow: "rgba(255,77,77,0.60)", routeDash: "12,7", routeW: 4.8,
+      quakeCol: "#FF4D4D",
+      pinBg: "#131F2A", pinStroke: "#38BDF8", pinText: "#F1F5F9",
+      kobeBg: "#DC2626", kobeText: "#FFFFFF",
+      oceanLabelCol: "#44627A", regionLabelCol: "#4D6980",
+      cardBg: "#111A23", cardHdr: "#1E293B", cardHdrTxt: "#F8FAFC", cardBorder: "#475569",
+      cardGrid: "#263544", cardAxis: "#94A3B8", cardTick: "#94A3B8",
+      cardCurve: "#FF4D4D", cardArea0: "#FF4D4D", cardAreaOp: 0.34,
+      badgeBg: "#111A23", badgeTxt: "#38BDF8", badgeStroke: "#38BDF8",
+      grainOp: 0.025, vigCol: "#000000", vigOp: 0.45, compass: false,
+      bannerBg: "#0B1117", bannerTxt: "#38BDF8", bannerSub: "#94A3B8",
+      darkCard: true
+    },
+    {
+      id: "E",
+      name: "STYLE E · ILLUSTRATED STORYBOOK PAPER-CUT RELIEF",
+      tag: "Crayon × Vox Hybrid · Multi-Tint Atlas + 3D Paper Depth",
+      seaBg0: "#BDD4CE", seaBg1: "#90B0AA",
+      gratCol: "#607E79", gratOp: 0.25,
+      ripple1: "#CFE1DC", ripple2: "#DFECE8",
+      landFill: (f) => {
+        const pal = ["#E4D6B2", "#D8CA9E", "#CEBE93", "#DDD0AA", "#D2C49B"];
+        const n = parseInt(f.id || "0", 10) || 0;
+        return pal[n % pal.length];
+      },
+      focusJapan: "#D65D45", focusUK: "#E1B654",
+      borderCol: "#6B5A45", borderW: 1.15,
+      coastCol: "#231D17", coastW: 2.5,
+      landShadow: true, landShadowCol: "rgba(30,22,14,0.34)", landShadowDx: 5, landShadowDy: 7,
+      paperExtrude: true,
+      routeCol: "#B93829", routeGlow: null, routeDash: "14,9", routeW: 5.5,
+      quakeCol: "#C82824",
+      pinBg: "#FFFDF7", pinStroke: "#1E1B18", pinText: "#1E1B18",
+      kobeBg: "#903627", kobeText: "#FFFDF7",
+      oceanLabelCol: "#4B6863", regionLabelCol: "#69543D",
+      cardBg: "#F3EDE1", cardHdr: "#2A241E", cardHdrTxt: "#F3EDE1", cardBorder: "#1E1B18",
+      cardGrid: "#CFC3AA", cardAxis: "#1E1B18", cardTick: "#5B4D3F",
+      cardCurve: "#C82824", cardArea0: "#C82824", cardAreaOp: 0.30,
+      badgeBg: "#F3EDE1", badgeTxt: "#903627", badgeStroke: "#1E1B18",
+      grainOp: 0.065, vigCol: "#1C140B", vigOp: 0.30, compass: true,
+      bannerBg: "#231C15", bannerTxt: "#F3E2A4", bannerSub: "#E2D8C4"
+    }
+  ];
+
+  // Projection centered at 88E cleanly framing UK -> Europe -> Asia -> Singapore -> Japan + open Pacific!
+  const proj = d3.geoNaturalEarth1()
+    .rotate([-88, 0])
+    .fitExtent(
+      [[45, 70], [1875, 1015]],
+      {
+        type: "MultiPoint",
+        coordinates: [[-10, 60], [192, 60], [-10, -14], [192, -14]]
+      }
+    );
+  const pathGen = d3.geoPath(proj);
+  const grat = d3.geoGraticule().step([15, 15])();
+
+  // Build real geodesic great-circle path between two [lon, lat] points
+  function greatCircleD(a, b, steps = 48) {
+    const interp = d3.geoInterpolate(a, b);
+    const pts = [];
+    for (let i = 0; i <= steps; i++) pts.push(proj(interp(i / steps)));
+    return "M " + pts.map(p => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" L ");
+  }
+
+  let worldData = null;
+
+  function renderStyle(idx) {
+    const st = STYLES[Math.max(0, Math.min(STYLES.length - 1, Math.floor(idx)))];
+    svg.selectAll("*").remove();
+
+    const defs = svg.append("defs");
+
+    // Ocean radial gradient
+    const seaG = defs.append("radialGradient").attr("id", "seaG").attr("cx", "48%").attr("cy", "46%").attr("r", "68%");
+    seaG.append("stop").attr("offset", "0%").attr("stop-color", st.seaBg0);
+    seaG.append("stop").attr("offset", "100%").attr("stop-color", st.seaBg1);
+
+    // Vignette
+    const vigG = defs.append("radialGradient").attr("id", "vigG").attr("cx", "50%").attr("cy", "48%").attr("r", "68%");
+    vigG.append("stop").attr("offset", "55%").attr("stop-color", "#000").attr("stop-opacity", 0);
+    vigG.append("stop").attr("offset", "100%").attr("stop-color", st.vigCol).attr("stop-opacity", st.vigOp);
+
+    // Nikkei area gradient
+    const areaG = defs.append("linearGradient").attr("id", "nkAreaG").attr("x1", "0%").attr("y1", "0%").attr("x2", "0%").attr("y2", "100%");
+    areaG.append("stop").attr("offset", "0%").attr("stop-color", st.cardArea0).attr("stop-opacity", st.cardAreaOp);
+    areaG.append("stop").attr("offset", "100%").attr("stop-color", st.cardArea0).attr("stop-opacity", 0.03);
+
+    // Paper grain
+    const gr = defs.append("filter").attr("id", "grain").attr("x", "0%").attr("y", "0%").attr("width", "100%").attr("height", "100%");
+    gr.append("feTurbulence").attr("type", "fractalNoise").attr("baseFrequency", "0.75").attr("numOctaves", "3").attr("seed", "19").attr("result", "n");
+    gr.append("feColorMatrix").attr("type", "saturate").attr("values", "0").attr("in", "n").attr("result", "g");
+    gr.append("feComponentTransfer").attr("in", "g").append("feFuncA").attr("type", "linear").attr("slope", st.grainOp);
+
+    // Drop shadows
+    const cardDrop = defs.append("filter").attr("id", "cardDrop").attr("x", "-15%").attr("y", "-15%").attr("width", "135%").attr("height", "135%");
+    cardDrop.append("feDropShadow").attr("dx", "6").attr("dy", "12").attr("stdDeviation", "9").attr("flood-color", "#0D0A07").attr("flood-opacity", "0.42");
+
+    if (st.routeGlow) {
+      const rg = defs.append("filter").attr("id", "routeGlow").attr("x", "-20%").attr("y", "-20%").attr("width", "140%").attr("height", "140%");
+      rg.append("feGaussianBlur").attr("stdDeviation", "5").attr("result", "b");
+      const fm = rg.append("feMerge");
+      fm.append("feMergeNode").attr("in", "b");
+      fm.append("feMergeNode").attr("in", "SourceGraphic");
+    }
+
+    // 1. Ocean backdrop
+    svg.append("rect").attr("x", 0).attr("y", 0).attr("width", 1920).attr("height", 1080).attr("fill", "url(#seaG)");
+
+    // 2. Real curved lat/lon graticule
+    svg.append("path").datum(grat).attr("d", pathGen)
+      .attr("fill", "none").attr("stroke", st.gratCol).attr("stroke-width", 1.1).attr("stroke-opacity", st.gratOp);
+
+    // Extract real Natural Earth features
+    const countries = topojson.feature(worldData, worldData.objects.countries).features;
+    const land = topojson.merge(worldData, worldData.objects.countries.geometries);
+    const borders = topojson.mesh(worldData, worldData.objects.countries, (a, b) => a !== b);
+
+    // 3. Subtle concentric coastal shoreline ripples (Crayon Capital / Illustrated Atlas signature!)
+    if (st.ripple2) {
+      svg.append("path").datum(land).attr("d", pathGen)
+        .attr("fill", "none").attr("stroke", st.ripple2).attr("stroke-width", 22).attr("stroke-linejoin", "round").attr("opacity", 0.35);
+    }
+    if (st.ripple1) {
+      svg.append("path").datum(land).attr("d", pathGen)
+        .attr("fill", "none").attr("stroke", st.ripple1).attr("stroke-width", 10).attr("stroke-linejoin", "round").attr("opacity", 0.55);
+    }
+
+    // 4. Optional 3D paper-cut relief extruded landmass shadow
+    if (st.landShadow) {
+      svg.append("path").datum(land).attr("d", pathGen)
+        .attr("transform", `translate(${st.landShadowDx}, ${st.landShadowDy})`)
+        .attr("fill", st.landShadowCol);
+    }
+    if (st.paperExtrude) {
+      svg.append("path").datum(land).attr("d", pathGen)
+        .attr("transform", "translate(2.5, 3.5)")
+        .attr("fill", "#8A7659");
+    }
+
+    // 5. Individual real country polygons
+    svg.append("g").selectAll("path").data(countries).enter().append("path")
+      .attr("d", pathGen)
+      .attr("fill", f => {
+        if (f.id === FOCUS_JAPAN) return st.focusJapan;
+        if (f.id === FOCUS_UK || f.id === FOCUS_SG) return st.focusUK;
+        return st.landFill(f);
+      })
+      .attr("stroke", "none");
+
+    // 6. Real country borders + bold coastlines
+    svg.append("path").datum(borders).attr("d", pathGen)
+      .attr("fill", "none").attr("stroke", st.borderCol).attr("stroke-width", st.borderW).attr("stroke-linejoin", "round");
+    svg.append("path").datum(land).attr("d", pathGen)
+      .attr("fill", "none").attr("stroke", st.coastCol).attr("stroke-width", st.coastW).attr("stroke-linejoin", "round");
+
+    // 7. Geographic Region Labels (placed by real lon/lat!)
+    const lblPacific = proj([154, 24]);
+    const lblIndian  = proj([76, -3]);
+    const lblAsia    = proj([92, 46]);
+    svg.append("text").attr("x", lblAsia[0]).attr("y", lblAsia[1]).attr("text-anchor", "middle")
+      .attr("fill", st.regionLabelCol).attr("font-family", "Georgia, serif").attr("font-size", 28).attr("font-style", "italic")
+      .attr("letter-spacing", 10).attr("opacity", 0.72).text("ASIA");
+    svg.append("text").attr("x", lblPacific[0]).attr("y", lblPacific[1]).attr("text-anchor", "middle")
+      .attr("fill", st.oceanLabelCol).attr("font-family", "Georgia, serif").attr("font-size", 22).attr("font-style", "italic")
+      .attr("opacity", 0.85).text("Pacific Ocean");
+    svg.append("text").attr("x", lblIndian[0]).attr("y", lblIndian[1]).attr("text-anchor", "middle")
+      .attr("fill", st.oceanLabelCol).attr("font-family", "Georgia, serif").attr("font-size", 22).attr("font-style", "italic")
+      .attr("opacity", 0.80).text("Indian Ocean");
+
+    // 8. Real Geodesic Contagion Routes (Kobe -> Singapore -> London)
+    const r1 = greatCircleD(KOBE, SINGAPORE);
+    const r2 = greatCircleD(SINGAPORE, LONDON);
+    [r1, r2].forEach(d => {
+      const p = svg.append("path").attr("d", d).attr("fill", "none")
+        .attr("stroke", st.routeCol).attr("stroke-width", st.routeW)
+        .attr("stroke-dasharray", st.routeDash).attr("stroke-linecap", "round");
+      if (st.routeGlow) p.attr("filter", "url(#routeGlow)");
+    });
+
+    // 9. Kobe Seismic Shockwaves centered on REAL Kobe coordinates!
+    const pLon = proj(LONDON), pSg = proj(SINGAPORE), pKb = proj(KOBE);
+    [34, 68, 108, 152].forEach((r, i) => {
+      svg.append("circle").attr("cx", pKb[0]).attr("cy", pKb[1]).attr("r", r)
+        .attr("fill", "none").attr("stroke", st.quakeCol).attr("stroke-width", 4.5 - i * 0.7)
+        .attr("opacity", (0.85 - i * 0.19).toFixed(2));
+    });
+
+    // 10. Crisp City Pins at exact projected coordinates
+    function drawPin(pt, label, dx, dy, w, bg, stroke, txtCol, dotCol) {
+      const g = svg.append("g").attr("transform", `translate(${pt[0].toFixed(1)}, ${pt[1].toFixed(1)})`);
+      g.append("circle").attr("r", 11).attr("fill", dotCol).attr("stroke", "#FFFDF7").attr("stroke-width", 3.5);
+      const pill = g.append("g").attr("transform", `translate(${dx}, ${dy})`).attr("filter", "url(#cardDrop)");
+      pill.append("rect").attr("x", -w/2).attr("y", -21).attr("width", w).attr("height", 42).attr("rx", 8)
+        .attr("fill", bg).attr("stroke", stroke).attr("stroke-width", 3);
+      pill.append("text").attr("x", 0).attr("y", 7).attr("text-anchor", "middle").attr("fill", txtCol)
+        .attr("font-family", "Georgia, serif").attr("font-size", 21).attr("font-weight", 700).text(label);
+    }
+    drawPin(pLon, "LONDON", 0, -46, 152, st.pinBg, st.pinStroke, st.pinText, st.focusUK);
+    drawPin(pSg, "SINGAPORE", -10, 48, 186, st.pinBg, st.pinStroke, st.pinText, st.quakeCol);
+    drawPin(pKb, "KOBE, JAPAN", 12, -52, 214, st.kobeBg, st.pinStroke, st.kobeText, st.quakeCol);
+
+    // 11. Vintage Compass Rose (bottom-left when style uses one)
+    if (st.compass) {
+      const cg = svg.append("g").attr("transform", "translate(120, 945)").attr("opacity", 0.85);
+      cg.append("circle").attr("r", 54).attr("fill", st.pinBg).attr("fill-opacity", 0.60).attr("stroke", st.coastCol).attr("stroke-width", 3);
+      cg.append("circle").attr("r", 44).attr("fill", "none").attr("stroke", st.coastCol).attr("stroke-width", 1.3).attr("stroke-dasharray", "4,4");
+      cg.append("polygon").attr("points", "0,-42 10,-10 0,0 -10,-10").attr("fill", st.quakeCol).attr("stroke", st.coastCol).attr("stroke-width", 1.8);
+      cg.append("polygon").attr("points", "0,42 10,10 0,0 -10,10").attr("fill", st.coastCol);
+      cg.append("polygon").attr("points", "42,0 10,10 0,0 10,-10").attr("fill", st.borderCol);
+      cg.append("polygon").attr("points", "-42,0 -10,10 0,0 -10,-10").attr("fill", st.pinBg).attr("stroke", st.coastCol).attr("stroke-width", 1.5);
+      cg.append("text").attr("x", 0).attr("y", -47).attr("text-anchor", "middle").attr("fill", st.coastCol).attr("font-family", "Georgia, serif").attr("font-size", 16).attr("font-weight", 700).text("N");
+    }
+
+    // 12. Matching Styled Pro Nikkei 225 Area-Fill Inset (positioned cleanly bottom-right Pacific: x=1220..1872, y=585..1028!)
+    const nk = svg.append("g").attr("filter", "url(#cardDrop)");
+    nk.append("rect").attr("x", 1220).attr("y", 585).attr("width", 652).attr("height", 443).attr("rx", 12)
+      .attr("fill", st.cardBg).attr("stroke", st.cardBorder).attr("stroke-width", 5);
+    nk.append("path").attr("d", "M 1220 597 Q 1220 585 1232 585 L 1860 585 Q 1872 585 1872 597 L 1872 643 L 1220 643 Z")
+      .attr("fill", st.cardHdr).attr("stroke", st.cardBorder).attr("stroke-width", 4);
+    nk.append("text").attr("x", 1244).attr("y", 623).attr("fill", st.cardHdrTxt)
+      .attr("font-family", "Bahnschrift, sans-serif").attr("font-size", 24).attr("font-weight", 700).text("TOKYO NIKKEI 225 · JAN 1995");
+    nk.append("rect").attr("x", 1712).attr("y", 598).attr("width", 140).attr("height", 32).attr("rx", 6).attr("fill", st.cardCurve);
+    nk.append("text").attr("x", 1782).attr("y", 621).attr("text-anchor", "middle").attr("fill", "#FFFFFF")
+      .attr("font-family", "Bahnschrift, sans-serif").attr("font-size", 20).attr("font-weight", 900).text("-7.0% CRASH");
+
+    // Plot box: x=1318..1840, y=676..956
+    const yTicks = [19500, 19000, 18500, 18000, 17500];
+    const nkY = v => 956 - ((v - 17400) / 2200) * 280;
+    yTicks.forEach(v => {
+      const yy = nkY(v);
+      nk.append("line").attr("x1", 1318).attr("y1", yy).attr("x2", 1840).attr("y2", yy)
+        .attr("stroke", st.cardGrid).attr("stroke-width", 1.8).attr("stroke-dasharray", "6,6");
+      nk.append("text").attr("x", 1308).attr("y", yy + 6).attr("text-anchor", "end").attr("fill", st.cardTick)
+        .attr("font-family", "Bahnschrift, sans-serif").attr("font-size", 17).attr("font-weight", 700).text(v.toLocaleString());
+    });
+    nk.append("line").attr("x1", 1318).attr("y1", 670).attr("x2", 1318).attr("y2", 960).attr("stroke", st.cardAxis).attr("stroke-width", 4);
+    nk.append("line").attr("x1", 1314).attr("y1", 956).attr("x2", 1844).attr("y2", 956).attr("stroke", st.cardAxis).attr("stroke-width", 4);
+
+    const pts = [
+      [1332, nkY(19350)], [1394, nkY(19390)], [1456, nkY(19280)],
+      [1532, nkY(19241)], [1586, nkY(18940)], [1638, nkY(18840)],
+      [1690, nkY(18610)], [1758, nkY(18140)], [1824, nkY(17785)]
+    ];
+    // Vertical Kobe Quake marker
+    nk.append("line").attr("x1", 1532).attr("y1", 676).attr("x2", 1532).attr("y2", 956)
+      .attr("stroke", st.cardCurve).attr("stroke-width", 3).attr("stroke-dasharray", "8,6");
+    nk.append("rect").attr("x", 1466).attr("y", 654).attr("width", 132).attr("height", 28).attr("rx", 5).attr("fill", st.cardCurve);
+    nk.append("text").attr("x", 1532).attr("y", 674).attr("text-anchor", "middle").attr("fill", "#FFF")
+      .attr("font-family", "Bahnschrift, sans-serif").attr("font-size", 16).attr("font-weight", 900).text("KOBE QUAKE");
+
+    const lineD = "M " + pts.map(p => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" L ");
+    const areaD = `${lineD} L 1824 956 L 1332 956 Z`;
+    nk.append("path").attr("d", areaD).attr("fill", "url(#nkAreaG)");
+    nk.append("path").attr("d", lineD).attr("fill", "none").attr("stroke", st.cardCurve).attr("stroke-width", 7).attr("stroke-linecap", "round").attr("stroke-linejoin", "round");
+    nk.append("circle").attr("cx", 1824).attr("cy", nkY(17785)).attr("r", 8.5).attr("fill", st.darkCard ? "#111A23" : "#FFFDF7").attr("stroke", st.cardCurve).attr("stroke-width", 4.5);
+
+    // X date ticks
+    [["Jan 12", 1332], ["Jan 16", 1456], ["Jan 17", 1532], ["Jan 20", 1690], ["Jan 23", 1824]].forEach(([lbl, x]) => {
+      nk.append("text").attr("x", x).attr("y", 988).attr("text-anchor", "middle")
+        .attr("fill", lbl === "Jan 17" ? st.cardCurve : st.cardTick)
+        .attr("font-family", "Bahnschrift, sans-serif").attr("font-size", 17).attr("font-weight", lbl === "Jan 17" ? 900 : 700).text(lbl);
+    });
+    // Callout pin
+    const cpin = nk.append("g").attr("transform", "translate(1726, 742)");
+    cpin.append("rect").attr("x", -108).attr("y", -36).attr("width", 216).attr("height", 68).attr("rx", 8)
+      .attr("fill", st.darkCard ? "#1E293B" : "#FFFDF7").attr("stroke", st.cardCurve).attr("stroke-width", 3.5);
+    cpin.append("text").attr("x", 0).attr("y", -3).attr("text-anchor", "middle").attr("fill", st.cardCurve)
+      .attr("font-family", "Bahnschrift, sans-serif").attr("font-size", 28).attr("font-weight", 900).text("-7.0% DROP");
+    cpin.append("text").attr("x", 0).attr("y", 22).attr("text-anchor", "middle").attr("fill", st.cardTick)
+      .attr("font-family", "Bahnschrift, sans-serif").attr("font-size", 16).attr("font-weight", 700).text("-1,460 INDEX PTS");
+
+    // 13. Atmosphere overlays
+    svg.append("rect").attr("x", 0).attr("y", 0).attr("width", 1920).attr("height", 1080).attr("fill", "url(#vigG)").attr("pointer-events", "none");
+    svg.append("rect").attr("x", 0).attr("y", 0).attr("width", 1920).attr("height", 1080).attr("filter", "url(#grain)").attr("pointer-events", "none");
+
+    // 14. Top-Left Style Identification Banner (for clear bake-off comparison!)
+    const bn = svg.append("g").attr("transform", "translate(36, 28)").attr("filter", "url(#cardDrop)");
+    bn.append("rect").attr("x", 0).attr("y", 0).attr("width", 880).attr("height", 84).attr("rx", 12)
+      .attr("fill", st.bannerBg).attr("fill-opacity", 0.94).attr("stroke", st.bannerTxt).attr("stroke-width", 3);
+    bn.append("text").attr("x", 24).attr("y", 38).attr("fill", st.bannerTxt)
+      .attr("font-family", "Bahnschrift, sans-serif").attr("font-size", 28).attr("font-weight", 900).attr("letter-spacing", 1).text(st.name);
+    bn.append("text").attr("x", 24).attr("y", 68).attr("fill", st.bannerSub)
+      .attr("font-family", "Georgia, serif").attr("font-size", 21).attr("font-style", "italic").text(st.tag);
+  }
+
+  window.render = function(t) {
+    if (!worldData) return;
+    renderStyle(Math.round(Number(t) || 0));
+  };
+  window.renderAt = window.render;
+
+  fetch("lib/countries-50m.json")
+    .then(r => r.json())
+    .then(data => {
+      worldData = data;
+      window.render(0);
+      window.READY = true;
+      document.body.dataset.ready = "1";
+    });
+})();
+</script>
+</body>
+</html>

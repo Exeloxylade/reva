@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>EP2 Thumbnail — The $1 Salary Lie ($1 vs $109B)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0A0F1E; }
+  #fx { display: block; width: 1920px; height: 1080px; background: #0A0F1E; }
+</style>
+</head>
+<body>
+<canvas id="fx" width="1920" height="1080"></canvas>
+<script>
+window.DUR = 1.0;
+window.EV = [];
+const canvas = document.getElementById("fx");
+const ctx = canvas.getContext("2d");
+const FONT_BOLD = `"Arial Black", "Impact", "Segoe UI", sans-serif`;
+const FONT_SANS = `"Segoe UI", "Inter", Arial, sans-serif`;
+let ceoImg = null;
+
+function drawBackground() {
+  // Exact Dark Navy #0A0F1E background
+  ctx.fillStyle = "#0A0F1E";
+  ctx.fillRect(0, 0, 1920, 1080);
+
+  // Left cool-white studio spotlight behind "$1"
+  const gL = ctx.createRadialGradient(320, 480, 30, 320, 480, 620);
+  gL.addColorStop(0, "rgba(226, 232, 240, 0.22)");
+  gL.addColorStop(1, "rgba(10, 15, 30, 0)");
+  ctx.fillStyle = gL;
+  ctx.fillRect(0, 0, 1920, 1080);
+
+  // Right rich golden spotlight behind "$109B"
+  const gR = ctx.createRadialGradient(1570, 480, 40, 1570, 480, 690);
+  gR.addColorStop(0, "rgba(250, 204, 21, 0.32)");
+  gR.addColorStop(0.55, "rgba(217, 119, 6, 0.12)");
+  gR.addColorStop(1, "rgba(10, 15, 30, 0)");
+  ctx.fillStyle = gR;
+  ctx.fillRect(0, 0, 1920, 1080);
+
+  // Center dramatic rim aura behind CEO leather jacket
+  const gC = ctx.createRadialGradient(960, 420, 50, 960, 480, 500);
+  gC.addColorStop(0, "rgba(56, 189, 248, 0.22)");
+  gC.addColorStop(0.65, "rgba(239, 68, 68, 0.08)");
+  gC.addColorStop(1, "rgba(10, 15, 30, 0)");
+  ctx.fillStyle = gC;
+  ctx.fillRect(0, 0, 1920, 1080);
+
+  // Subtle dark financial grid
+  ctx.strokeStyle = "rgba(148, 163, 184, 0.065)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (let x = 80; x < 1920; x += 96) { ctx.moveTo(x, 0); ctx.lineTo(x, 1080); }
+  for (let y = 80; y < 1080; y += 96) { ctx.moveTo(0, y); ctx.lineTo(1920, y); }
+  ctx.stroke();
+
+  // Faint crimson crash line left -> surging gold wealth line right
+  ctx.save();
+  ctx.strokeStyle = "rgba(239, 68, 68, 0.28)";
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.moveTo(40, 240); ctx.lineTo(240, 290); ctx.lineTo(440, 270); ctx.lineTo(640, 660); ctx.lineTo(790, 720);
+  ctx.stroke();
+
+  ctx.strokeStyle = "rgba(250, 204, 21, 0.34)";
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.moveTo(1140, 790); ctx.lineTo(1350, 650); ctx.lineTo(1540, 460); ctx.lineTo(1720, 280); ctx.lineTo(1890, 160);
+  ctx.stroke();
+  ctx.restore();
+}
+
+window.render = function () {
+  drawBackground();
+
+  // --- CENTER HERO: REAL CEO IN BLACK LEATHER JACKET ---
+  if (ceoImg && ceoImg.width) {
+    const targetH = 1040;
+    const targetW = targetH * (ceoImg.width / ceoImg.height);
+    const dx = 960 - targetW / 2 + 20;
+    const dy = 1080 - targetH + 40;
+    ctx.save();
+    ctx.drawImage(ceoImg, dx, dy, targetW, targetH);
+    ctx.restore();
+  }
+
+  // Deep bottom vignette for ultra-crisp "THE LIE?" contrast
+  const vg = ctx.createLinearGradient(0, 720, 0, 1080);
+  vg.addColorStop(0, "rgba(10, 15, 30, 0)");
+  vg.addColorStop(0.65, "rgba(10, 15, 30, 0.72)");
+  vg.addColorStop(1, "rgba(10, 15, 30, 0.94)");
+  ctx.fillStyle = vg;
+  ctx.fillRect(0, 720, 1920, 360);
+
+  // --- LEFT: GIANT CRISP WHITE "$1" ---
+  ctx.save();
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.font = `900 320px ${FONT_BOLD}`;
+  ctx.fillStyle = "rgba(2, 6, 23, 0.88)";
+  ctx.fillText("$1", 318, 456);
+  ctx.lineWidth = 16; ctx.strokeStyle = "#020617";
+  ctx.strokeText("$1", 306, 444);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText("$1", 306, 444);
+  ctx.fillStyle = "#cbd5e1";
+  ctx.font = `900 44px ${FONT_SANS}`;
+  ctx.fillText("SALARY", 306, 632);
+  ctx.restore();
+
+  // --- RIGHT: GIANT METALLIC GOLD "$109B" (clean 75px right margin!) ---
+  ctx.save();
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.font = `900 184px ${FONT_BOLD}`;
+  ctx.fillStyle = "rgba(2, 6, 23, 0.90)";
+  ctx.fillText("$109B", 1568, 466);
+  ctx.lineWidth = 14; ctx.strokeStyle = "#020617";
+  ctx.strokeText("$109B", 1558, 454);
+  const goldG = ctx.createLinearGradient(1320, 340, 1800, 560);
+  goldG.addColorStop(0, "#fef08a");
+  goldG.addColorStop(0.35, "#facc15");
+  goldG.addColorStop(0.70, "#eab308");
+  goldG.addColorStop(1, "#fef08a");
+  ctx.fillStyle = goldG;
+  ctx.fillText("$109B", 1558, 454);
+  ctx.fillStyle = "#fde047";
+  ctx.font = `900 44px ${FONT_SANS}`;
+  ctx.fillText("NET WORTH", 1558, 608);
+  ctx.restore();
+
+  // --- CENTER-BOTTOM PUNCH BANNER: "THE LIE?" ---
+  ctx.save();
+  ctx.translate(960, 916);
+  ctx.rotate(-0.018);
+  ctx.fillStyle = "rgba(2, 6, 23, 0.92)";
+  ctx.fillRect(-348, -72, 716, 162);
+  ctx.fillStyle = "#dc2626";
+  ctx.fillRect(-358, -82, 716, 162);
+  ctx.strokeStyle = "#facc15";
+  ctx.lineWidth = 8;
+  ctx.strokeRect(-358, -82, 716, 162);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `900 124px ${FONT_BOLD}`;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("THE LIE?", 0, 4);
+  ctx.restore();
+};
+
+window.setTime = window.render;
+window.TEXTS = () => [{ id: "thumb", text: "$1 $109B THE LIE?", opacity: 1 }];
+
+const im = new Image();
+im.onload = () => {
+  ceoImg = im;
+  window.render(0.5);
+  window.READY = true;
+  document.body.dataset.ready = "1";
+};
+im.onerror = () => {
+  window.render(0.5);
+  window.READY = true;
+  document.body.dataset.ready = "1";
+};
+im.src = "assets/photos/jensen_huang_cutout.png";
+</script>
+</body>
+</html>

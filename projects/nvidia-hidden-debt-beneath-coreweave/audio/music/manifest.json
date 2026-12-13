@@ -1,0 +1,44 @@
+{
+  "tracks": {
+    "bed_01_investigation": {
+      "file": "audio/music/bed_01_investigation.mp3",
+      "title": "Ongoing investigation - Orchestra music",
+      "creator": "Darkash28",
+      "license": "CC0 1.0",
+      "source": "https://freesound.org/s/725393/",
+      "verified_by_ear": true
+    },
+    "bed_02_pizzicato_caper": {
+      "file": "audio/music/bed_02_pizzicato_caper.mp3",
+      "title": "Pizzicato Intrigue",
+      "creator": "younoise",
+      "license": "CC0 1.0",
+      "source": "https://freesound.org/s/569642/",
+      "verified_by_ear": true
+    },
+    "bed_03_hard_choice": {
+      "file": "audio/music/bed_03_hard_choice.mp3",
+      "title": "Hard Choice (String Pizzicato)",
+      "creator": "younoise",
+      "license": "CC0 1.0",
+      "source": "https://freesound.org/s/607233/",
+      "verified_by_ear": true
+    },
+    "bed_04_dark_stakes": {
+      "file": "audio/music/bed_04_dark_stakes.mp3",
+      "title": "23. Something's Not Right (dark cinematic drone)",
+      "creator": "secondbody",
+      "license": "CC0 1.0",
+      "source": "https://freesound.org/s/614485/",
+      "verified_by_ear": true
+    },
+    "bed_05_reflective_piano": {
+      "file": "audio/music/bed_05_reflective_piano.mp3",
+      "title": "Piano improvisation 2",
+      "creator": "unfa",
+      "license": "CC0 1.0",
+      "source": "https://freesound.org/s/213242/",
+      "verified_by_ear": true
+    }
+  }
+}

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Weird Protocol — Ch5: Pets.com 2000 vs. Texas 2026 (The Balance-Sheet Proof)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0b0e17; }
+  #fx { display: block; width: 1920px; height: 1080px; background: #0b0e17; }
+</style>
+</head>
+<body>
+<canvas id="fx" width="1920" height="1080"></canvas>
+<script src="shared/scee_draw.js"></script>
+<script src="shared/ep3_anim.js"></script>
+<script src="shared/ep3_props.js"></script>
+<script>
+"use strict";
+
+// Global offset: 713.260s -> 871.930s (DUR = 158.670s)
+const DUR = 158.670;
+const OFF = 713.260;
+window.DUR = DUR;
+
+// 28 curated SFX cues (~10.6/min)
+window.EV = [
+  { t: 0.15,  sample: "whoosh_deep",     gain: 0.54, pan:  0.00, role: "transition", anchor: OFF + 0.15,   note: "Chapter 5 divider" },
+  { t: 3.15,  sample: "whoosh_light",    gain: 0.48, pan:  0.00, role: "transition", anchor: OFF + 3.15,   note: "2000 vs 2026 filing test intro" },
+  { t: 10.60, sample: "paper_rustle",    gain: 0.52, pan: -0.10, role: "document",   anchor: OFF + 10.60,  note: "Pets.com Q3 2000 filings drop on desk" },
+  { t: 17.00, sample: "whoosh_sweep",    gain: 0.50, pan:  0.00, role: "transition", anchor: OFF + 17.00,  note: "Feb 2000 IPO & Sock Puppet comedy" },
+  { t: 22.40, sample: "cash_chime",      gain: 0.48, pan: -0.15, role: "payment",    anchor: OFF + 22.40,  note: "$82.5M IPO raised" },
+  { t: 37.50, sample: "pop_clean",       gain: 0.48, pan:  0.10, role: "reveal",     anchor: OFF + 37.50,  note: "27% below cost kibble shipping" },
+  { t: 46.80, sample: "paper_swipe",     gain: 0.50, pan:  0.00, role: "document",   anchor: OFF + 46.80,  note: "Pets.com Q3 2000 Operations plate" },
+  { t: 54.40, sample: "spongebob_fail",  gain: 0.46, pan:  0.20, role: "reaction",   anchor: OFF + 54.40,  note: "-$6.9M gross loss + $60.7M ads -> -$84.9M loss" },
+  { t: 68.60, sample: "whoosh_deep",     gain: 0.52, pan:  0.00, role: "transition", anchor: OFF + 68.60,  note: "Pets.com Nov 7 2000 Form 8-K liquidation" },
+  { t: 69.20, sample: "paper_rustle",    gain: 0.54, pan:  0.00, role: "document",   anchor: OFF + 69.20,  note: "Form 8-K lands on desk" },
+  { t: 77.80, sample: "anvil_drop",      gain: 0.52, pan:  0.00, role: "impact",     anchor: OFF + 77.80,  note: "9:00 AM zero offers — 255 of 320 laid off" },
+  { t: 88.50, sample: "undertaker_bell", gain: 0.46, pan:  0.00, role: "impact",     anchor: OFF + 88.50,  note: "Closed at 9 cents — dead 268 days after IPO" },
+  { t: 95.00, sample: "whoosh_sweep",    gain: 0.54, pan:  0.00, role: "transition", anchor: OFF + 95.00,  note: "THE KNOCKOUT: Sept 30 2000 Balance Sheet" },
+  { t: 95.60, sample: "paper_rustle",    gain: 0.52, pan:  0.00, role: "document",   anchor: OFF + 95.60,  note: "Balance sheet lands" },
+  { t: 105.50,sample: "pop_clean",       gain: 0.48, pan:  0.10, role: "reveal",     anchor: OFF + 105.50, note: "ZERO long-term bank debt!" },
+  { t: 113.80,sample: "marker_scribble", gain: 0.48, pan:  0.00, role: "writing",    anchor: OFF + 113.80, note: "Only $719,000 in capital leases" },
+  { t: 126.90,sample: "whoosh_deep",     gain: 0.55, pan:  0.00, role: "transition", anchor: OFF + 126.90, note: "Obsidian Side-by-Side Knockout: Equity vs Debt" },
+  { t: 132.50,sample: "vine_boom",       gain: 0.56, pan:  0.15, role: "impact",     anchor: OFF + 132.50, note: "$719K leases vs $46.9B CoreWeave debt!" },
+  { t: 145.20,sample: "glass_crack",     gain: 0.50, pan:  0.15, role: "impact",     anchor: OFF + 145.20, note: "Leverage transmits losses straight into banks" },
+  { t: 158.15,sample: "whoosh_deep",     gain: 0.54, pan:  0.00, role: "transition", anchor: OFF + 158.15, note: "Exit slash into Chapter 6" }
+];
+
+const canvas = document.getElementById("fx");
+const ctx = canvas.getContext("2d");
+
+const SPRITES = {
+  pets_ops:            "assets/docs/pets_10q_ops_plate.png",
+  pets_8k:             "assets/docs/pets_8k_nov7_plate.png",
+  pets_bs:             "assets/docs/pets_10q_balance_plate.png",
+  weirdo_pointer_talk: "shared/sprites/weirdo_pointer_talk.png",
+  weirdo_pointer_blink:"shared/sprites/weirdo_pointer_blink.png",
+  weirdo_deadpan_pointer:"shared/sprites/weirdo_deadpan_pointer.png",
+  weirdo_reading_doc:  "shared/sprites/weirdo_reading_doc.png",
+  weirdo_shock_head_grab:"shared/sprites/weirdo_shock_head_grab.png",
+  capy_chill:          "shared/sprites/capy_chill.png",
+  cat_unimpressed:     "shared/sprites/cat_unimpressed.png",
+  debt_bag:            "shared/sprites/debt_bag.png",
+  fed_temple:          "shared/sprites/fed_temple.png",
+};
+
+let d, ep, props, IMGS = {};
+let lastT = -1;
+
+// SCENE 5A (3.1 -> 17.0s): Historical Test Intro — Real 2000 SEC Filings vs 2026
+function renderPetsIntro(t) {
+  document.body.dataset.role = "";
+  ep.withCamera(t, 3.1, 17.0, { z0: 1.00, z1: 1.03 }, () => {
+    ep.drawEditorialCanvas(t, "CHAPTER 05 · HISTORICAL AUTOPSY", "2000 SEC FILINGS VS 2026");
+    ep.drawHeadline("IS TEXAS 2026 REALLY THE NEXT PETS.COM?", 132, { size: 56, col: "#0f172a", underline: "#dc2626" });
+
+    props.drawSockPuppet(540, 560, 1.35, t, false);
+    ctx.fillStyle = "#475569"; ctx.font = `900 32px ${ep.FONT_MONO}`; ctx.textAlign = "center";
+    ctx.fillText("FORGET THE MEME.", 540, 815);
+    ctx.fillStyle = "#b91c1c";
+    ctx.fillText("CHECK THE SEC FILINGS.", 540, 865);
+
+    ep.drawActor("weirdo_reading_doc", 1320, 620, 380, t, { enterAt: 6.5 });
+    ep.trackText("ch5_intro", "IS TEXAS 2026 THE NEXT PETS.COM CHECK THE SEC FILINGS", 280, 110, 1340, 780);
+  });
+}
+
+// SCENE 5B (17.0 -> 68.6s): Pets.com Feb 2000 IPO + Broken Unit Economics -> Real Q3 2000 10-Q Operations
+function renderPetsIpoAndOps(t) {
+  if (t < 46.5) {
+    document.body.dataset.role = "";
+    ep.withCamera(t, 17.0, 46.5, { z0: 1.00, z1: 1.03 }, () => {
+      ep.drawNakedWhite(t);
+      ep.drawHeadline("FEB 2000: PETS.COM IPO ($82.5M) & WAREHOUSES", 118, { size: 50, col: "#0f172a", underline: "#1d4ed8" });
+
+      // Left: Union City Warehouse + Sock Puppet
+      props.drawServerShell(540, 520, 620, 340, { t, occupied: false, label: "UNION CITY, CA WAREHOUSE" });
+      props.drawSockPuppet(215, 675, 0.85, t, false);
+
+      // Right: Clean unit economics gag (2-4% retail margin vs -27% below cost!)
+      const rx = 1400;
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#1d4ed8"; ctx.font = `900 84px ${ep.FONT_BOLD}`;
+      ctx.fillText("$82.5M", rx, 310);
+      ctx.fillStyle = "#0f172a"; ctx.font = `800 26px ${ep.FONT_MONO}`;
+      ctx.fillText("NASDAQ: IPET · $11/SHARE · $1.2M SUPER BOWL", rx, 378);
+
+      if (t > 35.0) {
+        d.sketchRect(1040, 455, 720, 295, "#fef2f2", "#dc2626", 5, 31);
+        ctx.fillStyle = "#dc2626"; ctx.font = `900 96px ${ep.FONT_BOLD}`;
+        ctx.fillText("-27%", rx, 565);
+        ctx.fillStyle = "#0f172a"; ctx.font = `900 28px ${ep.FONT_BOLD}`;
+        ctx.fillText("SOLD HEAVY KIBBLE BELOW COST", rx, 650);
+        ctx.fillStyle = "#64748b"; ctx.font = `800 22px ${ep.FONT_MONO}`;
+        ctx.fillText("IN A 2%–4% MARGIN RETAIL INDUSTRY", rx, 702);
+      }
+      ep.trackText("pets_ipo", "$82.5M IPO UNION CITY WAREHOUSE SOLD 27% BELOW COST", 180, 100, 1580, 700);
+    });
+  } else {
+    document.body.dataset.role = "evidence-doc";
+    ep.withCamera(t, 46.5, 68.6, { z0: 1.00, z1: 1.03 }, () => {
+      ep.drawCuttingMat(t, "REAL SEC ARCHIVE · PETS.COM FORM 10-Q OPERATIONS (2000)");
+      const hls = [
+        { x: 0.04, y: 0.328, w: 0.90, h: 0.028, col: "#fef08a", prog: d.inv(t, 48.0, 50.0) }, // Net sales $25,780 / $619
+        { x: 0.04, y: 0.397, w: 0.90, h: 0.028, col: "#fecaca", prog: d.inv(t, 54.0, 56.0) }, // Gross margin ($6,890)
+        { x: 0.04, y: 0.446, w: 0.90, h: 0.028, col: "#fecaca", prog: d.inv(t, 60.0, 62.0) }, // Marketing $60,654 / $11,815
+      ];
+      ep.drawDocumentPlate("pets_ops", 94, 145, 1110, 835, "sec.gov/Archives/edgar/data/1100683/.../f67369e10-q.txt", 0, hls, {
+        rot: -0.01, scale: d.easeBack(d.inv(t, 46.7, 47.4))
+      });
+
+      const rx = 1560;
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#facc15"; ctx.font = `800 24px ${ep.FONT_MONO}`;
+      ctx.fillText("9M 1999: $619K SALES vs $11.8M ADS", rx, 225);
+      ctx.fillStyle = "#ef4444"; ctx.font = `900 92px ${ep.FONT_BOLD}`;
+      ctx.fillText("-$84.9M", rx, 365);
+      ctx.fillStyle = "#ffffff"; ctx.font = `900 30px ${ep.FONT_BOLD}`;
+      ctx.fillText("9-MONTH NET LOSS (2000)", rx, 445);
+      ctx.fillStyle = "#fca5a5"; ctx.font = `800 24px ${ep.FONT_MONO}`;
+      ctx.fillText("-$6.9M GROSS · $60.7M MARKETING", rx, 505);
+      ep.drawActor("cat_unimpressed", rx, 800, 260, t, { enterAt: 54.5 });
+      ep.trackText("pets_ops_stat", "PETS.COM -$84.9M 9-MONTH LOSS $60.7M MARKETING", 1280, 200, 560, 360);
+    });
+  }
+}
+
+// SCENE 5C (68.6 -> 95.0s): Real Pets.com Nov 7, 2000 Form 8-K Liquidation Filing
+function renderPets8K(t) {
+  document.body.dataset.role = "evidence-doc";
+  ep.withCamera(t, 68.6, 95.0, { z0: 1.00, z1: 1.03, shakeAt: 77.8, shakeAmp: 9, shakeDur: 0.3 }, () => {
+    ep.drawCuttingMat(t, "REAL SEC ARCHIVE · PETS.COM FORM 8-K (NOV 7, 2000)");
+    const hls = [
+      { x: 0.04, y: 0.72, w: 0.90, h: 0.14, col: "#fecaca", prog: d.inv(t, 76.5, 80.5) },
+    ];
+    ep.drawDocumentPlate("pets_8k", 94, 134, 1110, 860, "sec.gov/Archives/edgar/data/1100683/.../f66158e8-k.txt", 0.55, hls, {
+      rot: 0.01, scale: d.easeBack(d.inv(t, 68.8, 69.5))
+    });
+
+    const rx = 1560;
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#facc15"; ctx.font = `800 24px ${ep.FONT_MONO}`;
+    ctx.fillText("MERRILL LYNCH: 50+ BUYERS · 0 BIDS", rx, 225);
+    ctx.fillStyle = "#ef4444"; ctx.font = `900 104px ${ep.FONT_BOLD}`;
+    ctx.fillText("268 DAYS", rx, 355);
+    ctx.fillStyle = "#ffffff"; ctx.font = `900 32px ${ep.FONT_BOLD}`;
+    ctx.fillText("IPO TO LIQUIDATION", rx, 440);
+    ctx.fillStyle = "#fca5a5"; ctx.font = `800 24px ${ep.FONT_MONO}`;
+    ctx.fillText("255 OF 320 LAID OFF · CLOSED AT $0.09", rx, 500);
+    props.drawSockPuppet(rx, 775, 1.0, t, true);
+    ep.trackText("pets_8k_stat", "NOV 7 2000 8-K 268 DAYS 255 OF 320 LAID OFF $0.09", 1280, 200, 560, 360);
+  });
+}
+
+// SCENE 5D (95.0 -> 126.9s): THE KNOCKOUT — Pets.com Sept 30, 2000 Balance Sheet ($0 Long-Term Bank Debt!)
+function renderPetsBalanceSheet(t) {
+  document.body.dataset.role = "evidence-doc";
+  ep.withCamera(t, 95.0, 126.9, { z0: 1.00, z1: 1.03 }, () => {
+    ep.drawCuttingMat(t, "THE COLUMN THAT CHANGES EVERYTHING · SEPT 30, 2000 10-Q");
+    const hls = [
+      { x: 0.04, y: 0.286, w: 0.90, h: 0.026, col: "#bbf7d0", prog: d.inv(t, 108.5, 110.2) }, // Cash $23,065
+      { x: 0.04, y: 0.510, w: 0.90, h: 0.026, col: "#fef08a", prog: d.inv(t, 106.5, 108.2) }, // Total assets $78,046
+      { x: 0.04, y: 0.713, w: 0.90, h: 0.028, col: "#fef08a", prog: d.inv(t, 113.0, 115.2) }, // Capital leases $719
+    ];
+    ep.drawDocumentPlate("pets_bs", 94, 134, 1110, 860, "sec.gov/Archives/edgar/data/1100683/.../f67369e10-q.txt", 0.25, hls, {
+      rot: -0.01, scale: d.easeBack(d.inv(t, 95.2, 95.9))
+    });
+
+    const rx = 1560;
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#4ade80"; ctx.font = `900 144px ${ep.FONT_BOLD}`;
+    ctx.fillText("$0", rx, 315);
+    ctx.fillStyle = "#ffffff"; ctx.font = `900 34px ${ep.FONT_BOLD}`;
+    ctx.fillText("LONG-TERM BANK DEBT", rx, 425);
+    ctx.fillStyle = "#facc15"; ctx.font = `800 24px ${ep.FONT_MONO}`;
+    ctx.fillText("ONLY $719K LEASES · $23.1M CASH", rx, 485);
+
+    if (t > 118.0) {
+      ctx.fillStyle = "#047857"; ctx.fillRect(1285, 540, 550, 96);
+      ctx.fillStyle = "#ffffff"; ctx.font = `900 30px ${ep.FONT_BOLD}`;
+      ctx.fillText("0 BANKS FAILED IN 2000", rx, 592);
+    }
+    ep.drawActor("capy_chill", rx, 835, 250, t, { enterAt: 118.5 });
+    ep.trackText("pets_zero_debt", "PETS.COM $0 BANK DEBT $719K LEASES 0 BANKS FAILED", 1280, 180, 560, 480);
+  });
+}
+
+// SCENE 5E (126.9 -> 158.67s): ColdFusion Obsidian Knockout — Equity Dies Quietly vs Leverage Transmits Losses!
+function renderEquityVsLeverage(t) {
+  document.body.dataset.role = "";
+  ep.withCamera(t, 126.9, 158.67, { z0: 1.00, z1: 1.035, shakeAt: 132.5, shakeAmp: 10, shakeDur: 0.3 }, () => {
+    ep.drawObsidianStage(t, "#ef4444");
+    ep.drawHeadline("EQUITY ABSORBS LOSSES. LEVERAGE TRANSMITS THEM.", 118, { size: 48, col: "#ffffff", underline: "#ef4444" });
+
+    // Left: 2000 PETS.COM (Contained Equity Cushion)
+    ctx.fillStyle = "rgba(15,118,110,0.22)";
+    ctx.fillRect(130, 230, 760, 680);
+    ctx.strokeStyle = "#10b981"; ctx.lineWidth = 4;
+    ctx.strokeRect(130, 230, 760, 680);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#34d399"; ctx.font = `900 30px ${ep.FONT_MONO}`;
+    ctx.fillText("2000 · PETS.COM (IPO EQUITY)", 510, 305);
+    ctx.fillStyle = "#ffffff"; ctx.font = `900 96px ${ep.FONT_BOLD}`;
+    ctx.fillText("$719K", 510, 445);
+    ctx.fillStyle = "#a7f3d0"; ctx.font = `800 26px ${ep.FONT_MONO}`;
+    ctx.fillText("TOTAL LONG-TERM LEASES · $0 BANK DEBT", 510, 525);
+    ctx.fillStyle = "#e2e8f0"; ctx.font = `900 34px ${ep.FONT_BOLD}`;
+    ctx.fillText("STOCKHOLDERS LOST.", 510, 665);
+    ctx.fillStyle = "#34d399";
+    ctx.fillText("BANKS DIDN'T FLINCH.", 510, 725);
+    props.drawSockPuppet(510, 835, 0.55, t, true);
+
+    // Right: 2026 TEXAS / COREWEAVE (Leveraged Debt Shockwave!)
+    ctx.fillStyle = "rgba(220,38,38,0.22)";
+    ctx.fillRect(1030, 230, 760, 680);
+    ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 4;
+    ctx.strokeRect(1030, 230, 760, 680);
+
+    ctx.fillStyle = "#fca5a5"; ctx.font = `900 30px ${ep.FONT_MONO}`;
+    ctx.fillText("2026 · TEXAS & COREWEAVE (DEBT)", 1410, 305);
+    ctx.fillStyle = "#ef4444"; ctx.font = `900 96px ${ep.FONT_BOLD}`;
+    ctx.fillText("$46.9B+", 1410, 445);
+    ctx.fillStyle = "#fef08a"; ctx.font = `800 26px ${ep.FONT_MONO}`;
+    ctx.fillText("COREWEAVE DEBT · $87.5B LIABILITIES · 15–16%", 1410, 525);
+    ctx.fillStyle = "#ffffff"; ctx.font = `900 34px ${ep.FONT_BOLD}`;
+    ctx.fillText("BANKS TAKE WRITEDOWNS.", 1410, 665);
+    ctx.fillStyle = "#fca5a5";
+    ctx.fillText("CREDIT FUNDS GATE WITHDRAWALS.", 1410, 725);
+    ep.drawActor("debt_bag", 1410, 835, 140, t, { enterAt: 132.5 });
+
+    // Live animated contagion pulse ring on right leveraged card (keeps closing hold visually alive!)
+    if (t > 142.0) {
+      const pu = ((t - 142.0) * 0.7) % 1;
+      ctx.save();
+      ctx.strokeStyle = `rgba(239,68,68,${(0.75 * (1 - pu)).toFixed(2)})`;
+      ctx.lineWidth = 5;
+      ctx.strokeRect(1030 - pu * 26, 230 - pu * 26, 760 + pu * 52, 680 + pu * 52);
+      ctx.restore();
+    }
+
+    ep.trackText("eq_vs_debt", "2000 PETS.COM $719K LEASES VS 2026 $46.9B DEBT BANKS LOSE", 130, 100, 1660, 820);
+  });
+}
+
+window.render = function (t) {
+  const sec = Math.max(0, Math.min(DUR, Number(t) || 0));
+  lastT = sec;
+  window._revaLastT = sec;
+  d.setTime(sec);
+  ep.resetTexts();
+
+  if (ep.drawChapterCard(sec, 0.0, 3.1, "05", "PETS.COM 2000", "Equity Burn vs. Leveraged Bank Debt")) return;
+
+  if (sec < 17.0) {
+    renderPetsIntro(sec);
+  } else if (sec < 68.6) {
+    renderPetsIpoAndOps(sec);
+  } else if (sec < 95.0) {
+    renderPets8K(sec);
+  } else if (sec < 126.9) {
+    renderPetsBalanceSheet(sec);
+  } else {
+    renderEquityVsLeverage(sec);
+  }
+
+  if (sec >= 68.3 && sec <= 68.9) ep.drawCrimsonSlashWipe(d.inv(sec, 68.3, 68.9));
+  if (sec >= 126.6 && sec <= 127.2) ep.drawCrimsonSlashWipe(d.inv(sec, 126.6, 127.2));
+  if (sec >= DUR - 0.45) ep.drawCrimsonSlashWipe(d.inv(sec, DUR - 0.45, DUR) * 0.5);
+};
+
+window.TEXTS = function (t) {
+  if (Math.abs((Number(t) || 0) - lastT) > 0.01) window.render(t);
+  return ep.getTexts();
+};
+
+SCEE.loadImages(SPRITES).then((images) => {
+  IMGS = images;
+  d = SCEE.create(canvas, { images });
+  ep = EP2.create(canvas, d, images);
+  props = EP3Props.create(canvas, d);
+  [0.8, 10, 30, 56, 80, 110, 142].forEach((ts) => window.render(ts));
+  window.render(0);
+  window.READY = true;
+  document.body.dataset.ready = "1";
+});
+</script>
+</body>
+</html>

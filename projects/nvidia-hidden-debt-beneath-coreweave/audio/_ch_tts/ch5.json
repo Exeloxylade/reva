@@ -1,0 +1,92 @@
+{
+  "title": "Beneath CoreWeave's Downfall: Nvidia's $118B Hidden Debt (Fun Rebuild v2) — Ch5",
+  "model": "gemini-3.8-flash-tts",
+  "speakers": [
+    {
+      "speaker": "Narrator",
+      "voice": "en-gb-advisor-10"
+    },
+    {
+      "speaker": "Banker",
+      "voice": "Kore"
+    },
+    {
+      "speaker": "CFO",
+      "voice": "Algenib"
+    }
+  ],
+  "turns": [
+    {
+      "chapter": 5,
+      "speaker": "Narrator",
+      "style": "Upbeat, fair, playful record-scratch pausing the doom narrative",
+      "text": "Hold on! Before you sprint to your trading app screaming apocalypse, let's hand Nvidia's defenders the mic — because Nvidia is NOT CoreWeave."
+    },
+    {
+      "chapter": 5,
+      "speaker": "Narrator",
+      "style": "Crisp, impressed appreciation of Nvidia's giant cash castle",
+      "text": "Nvidia earned $65.3 billion in net income in ONE quarter and sits on $53.5 billion in liquid cash. Plus, that $105 billion Ohio guarantee doesn't even start phasing in until fiscal 2029, and it can end early if OpenAI earns an investment-grade credit rating. Nvidia isn't going broke next Tuesday."
+    },
+    {
+      "chapter": 5,
+      "speaker": "Narrator",
+      "style": "Leaning-in investigative shift dropping into Page 48",
+      "text": "So if Nvidia lives inside a $53.5 billion cash castle, why did credit desks sweat the hour CoreWeave cracked? Flip all the way to Page 48 — Risk Factors — where Nvidia's own lawyers quietly wrote down the worst-case scenario."
+    },
+    {
+      "chapter": 5,
+      "speaker": "Narrator",
+      "style": "Slow, crystal-clear dramatic read of the verbatim legal admission",
+      "text": "Read Nvidia's exact words on Page 48: 'Although we may have rights to reimbursement, collateral, or to take control of, sell or re-lease the underlying assets, these rights may be subordinated to the rights of other creditors, and recovery may be delayed or less than anticipated, including if rapid technological change reduce the value of the equipment.'"
+    },
+    {
+      "chapter": 5,
+      "speaker": "Narrator",
+      "style": "Playful, sharp British translation of 'subordinated' into a VIP velvet rope",
+      "text": "Subordinated to other creditors! <long pause> In plain English, when a leveraged neocloud blows up, there's a VIP velvet rope at the bankruptcy door — and Nvidia's standing at the very back of the line."
+    },
+    {
+      "chapter": 5,
+      "speaker": "Narrator",
+      "style": "Crisp, darkly funny breakdown of who grabs what first",
+      "text": "First past the velvet rope are senior lenders owed $46.9 billion at a firm like CoreWeave. They walk out with the cash, the building, and the power contracts. Only AFTER the banks finish eating does Nvidia get invited inside to repossess its collateral."
+    },
+    {
+      "chapter": 5,
+      "speaker": "Banker",
+      "style": "Brisk, triumphant senior banker wheeling away bags of cash and building deeds",
+      "text": "Alright, liquidation complete! Senior lenders are taking the cash, the building, and the power substation. Thanks for playing!"
+    },
+    {
+      "chapter": 5,
+      "speaker": "CFO",
+      "style": "Eager, hopeful corporate exec stepping up behind the velvet rope",
+      "text": "Awesome! Now it's Nvidia's turn to recover our guarantee money! What's left for us?"
+    },
+    {
+      "chapter": 5,
+      "speaker": "Banker",
+      "style": "Dry, deadpan toss of a dusty cardboard box",
+      "text": "Here you go. Three thousand used GPUs from two years ago. Good luck on eBay."
+    },
+    {
+      "chapter": 5,
+      "speaker": "CFO",
+      "style": "Dismayed, hilarious realization",
+      "text": "Wait... didn't WE just launch a faster chip last month that made these obsolete?"
+    },
+    {
+      "chapter": 5,
+      "speaker": "Narrator",
+      "style": "Amused, punchy British irony on the 12-month GPU obsolescence cycle",
+      "text": "<chuckle> Bingo! Nvidia's greatest superpower — releasing faster AI chips every twelve months — turns into a boomerang the second it has to repossess old servers! Repossessing last year's GPUs in a downturn is like paying off a mortgage by reselling last year's cracked iPhones."
+    },
+    {
+      "chapter": 5,
+      "speaker": "Narrator",
+      "style": "Focused, tense crescendo as the dominoes fall",
+      "text": "And Nvidia doesn't need bankruptcy to hurt shareholders. If OpenAI stalls, neoclouds freeze, seized GPUs sell for pennies, and even a slice of those lease guarantees snaps onto Nvidia's balance sheet, Wall Street stops pricing Nvidia like a magical debt-free software king — and starts pricing it like a leveraged infrastructure bank. One domino flips the multiple."
+    }
+  ]
+}

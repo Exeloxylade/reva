@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Weird Protocol Short — The $1 Salary Lie (88.0s · Approved v5 Casual Finance × Monkey Explains)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px; height: 1920px; overflow: hidden;
+    background: #ffffff;
+  }
+  #fx {
+    display: block; width: 1080px; height: 1920px; background: #ffffff;
+  }
+</style>
+</head>
+<body>
+<canvas id="fx" width="1080" height="1920"></canvas>
+<script src="shared/scee_draw.js"></script>
+<script>
+window.DUR = 88.0;
+
+// 17 sparse, warm, ear-approved SFX + surgical meme punchlines (11.6/min, 100% whitelisted from lab/kit/sfx_vault/)
+window.EV = [
+  { t: 2.46,  sfx: "pop_clean",       note: "$1 giant salary pop" },
+  { t: 4.45,  sfx: "pop_clean",       note: "Facebook smartphone joke pops in" },
+  { t: 10.82, sfx: "bruh",            note: "Giant Deadpan Cat jump-cut 'pure theatrics'" },
+  { t: 13.25, sfx: "paper_swipe",     note: "Breather wipe Act 1->2" },
+  { t: 19.37, sfx: "paper_rustle",    note: "$189M forfeited paper into trash" },
+  { t: 24.30, sfx: "cash_chime",      note: "11-day stock bounce cash boomerang" },
+  { t: 25.00, sfx: "swish",           note: "Breather wipe Act 2->3" },
+  { t: 27.71, sfx: "marker_scribble", note: "IRS + CA 50% cash-salary shredder" },
+  { t: 35.14, sfx: "cash_chime",      note: "$36.3M towering stacked pay chart" },
+  { t: 46.45, sfx: "vine_boom",       note: "Loans aren't income — 0% TAX stamp" },
+  { t: 46.95, sfx: "paper_rustle",    note: "Breather wipe Act 3->4 (Why Now?)" },
+  { t: 57.58, sfx: "comic_boing",     note: "Top-right peeking Weirdo reveals $20.25M CFO" },
+  { t: 62.55, sfx: "paper_swipe",     note: "Breather wipe Act 4->5 (Fed 4.25%)" },
+  { t: 67.48, sfx: "anvil_drop",      note: "$680B AI debt boulder smash" },
+  { t: 71.27, sfx: "oof",             note: "-42% crayon crash bonk on Trader Weirdo" },
+  { t: 74.82, sfx: "swish",           note: "Breather wipe Act 5->6 (Who Really Pays?)" },
+  { t: 86.10, sfx: "vine_boom",       note: "IT'S A SYSTEM final punchline" }
+];
+
+const SPRITES = {
+  weirdo_talk:    "shared/sprites/weirdo_idle_talk.png",
+  weirdo_blink:   "shared/sprites/weirdo_idle_blink.png",
+  weirdo_pointer: "shared/sprites/weirdo_deadpan_pointer.png",
+  weirdo_peek:    "shared/sprites/weirdo_upside_down_peek.png",
+  weirdo_wrecked: "shared/sprites/weirdo_trader_wrecked.png",
+  weirdo_lawyer:  "shared/sprites/weirdo_lawyer_sweat.png",
+  weirdo_panic_a: "shared/sprites/weirdo_panic_fire.png",
+  weirdo_panic_b: "shared/sprites/weirdo_panic_fire_b.png",
+  weirdo_shock:   "shared/sprites/weirdo_shock_head_grab.png",
+  weirdo_reading: "shared/sprites/weirdo_reading_doc.png",
+  weirdo_banker:  "shared/sprites/weirdo_banker_lever.png",
+  weirdo_thinking:"shared/sprites/weirdo_thinking_glasses.png",
+  weirdo_smug:    "shared/sprites/weirdo_smug_shades.png",
+  weirdo_lounger: "shared/sprites/weirdo_rich_lounger.png",
+  cat_deadpan:    "shared/sprites/cat_unimpressed.png",
+  cat_scream:     "shared/sprites/cat_scream.png",
+  capy_chill:     "shared/sprites/capy_chill.png",
+  capy_coffee:    "shared/sprites/capy_coffee.png",
+  capy_money:     "shared/sprites/capy_money.png",
+  capy_shock:     "shared/sprites/capy_shock.png",
+  frog_greedy:    "shared/sprites/frog_greedy.png",
+  frog_panic:     "shared/sprites/frog_panic.png",
+  frog_suit:      "shared/sprites/frog_suit.png",
+  robot_ai:       "shared/sprites/robot_ai.png",
+  fed_temple:     "shared/sprites/fed_temple.png",
+  // Verified real Dec 2026 primary-source filings
+  nt10q_cover:    "assets/docs/nvda_nt10q_cover_plate.png",
+  nt10q_part3:    "assets/docs/nvda_nt10q_part3_plate.png",
+  fomc_plate:     "assets/docs/fomc_statement_plate.png",
+  fred_nasdaq:    "assets/docs/fred_nasdaq_plate.png"
+};
+
+const canvas = document.getElementById("fx");
+const ctx = canvas.getContext("2d");
+const W = 1080, H = 1920;
+const INK = "#111827";
+const HAND_FONT = `"Segoe Print", "Comic Sans MS", cursive`;
+const MARKER_FONT = `"Comic Sans MS", "Segoe Print", cursive`;
+
+let d = null;
+let IMGS = {};
+
+// =========================================================================
+// HAND-DRAWN WHITEBOARD BREATHER TRANSITION HELPER (Pure #FFFFFF!)
+// Gives dense sections a clean, breathable 0.6s-0.8s visual reset using
+// a chunky cartoon whiteboard eraser / hand-marker swoosh (zero dark cards!)
+// =========================================================================
+function drawWhiteboardBreather(t, t0, t1, prevFn, nextFn, tagText, tagCol = "#dc2626") {
+  const u = d.clamp((t - t0) / Math.max(0.01, t1 - t0), 0, 1);
+  if (u < 0.48) {
+    // Wipe previous whiteboard cleanly to pure #FFFFFF with cartoon eraser!
+    const wu = d.easeInOut(u / 0.48);
+    prevFn(t0);
+    const wipeX = d.lerp(-180, W + 180, wu);
+    // Erased clean white wake left of eraser
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, Math.max(0, wipeX), H);
+    // Chunky hand-drawn wooden whiteboard eraser sweeping across!
+    ctx.save();
+    ctx.translate(wipeX, 920 + Math.sin(wu * Math.PI * 3) * 45);
+    ctx.rotate(-0.14);
+    d.sketchRect(-70, -180, 140, 360, "#f59e0b", INK, 7, 301);
+    d.sketchRect(-70, -180, 44, 360, "#334155", INK, 6, 302);
+    ctx.restore();
+  } else {
+    // Clean breathing pause on pure white + cheeky hand-marker chapter doodle, then fade-pop next skit!
+    const su = d.inv(u, 0.48, 0.88);
+    const outU = d.inv(u, 0.82, 1.0);
+    d.clearWhite();
+    if (outU > 0.05) {
+      ctx.save();
+      ctx.globalAlpha = d.easeOut(outU);
+      nextFn(t1);
+      ctx.restore();
+    }
+    const alpha = 1 - d.easeOut(outU);
+    if (alpha > 0.02 && tagText) {
+      const pop = d.easeBack(d.clamp(su * 2.2, 0, 1));
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(W / 2, 890);
+      ctx.rotate(-0.03);
+      ctx.scale(pop, pop);
+      // Dynamically sized yellow highlighter stroke behind cheeky transition doodle
+      ctx.font = `900 72px ${MARKER_FONT}`;
+      const bw = Math.min(980, ctx.measureText(tagText).width + 88);
+      ctx.fillStyle = "rgba(254, 240, 138, 0.85)";
+      ctx.fillRect(-bw / 2, -48, bw, 96);
+      ctx.fillStyle = tagCol;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(tagText, 0, 0);
+      ctx.restore();
+    }
+  }
+}
+
+// =========================================================================
+// SKIT 1 (0.00 - 10.95s): $1 Salary Hook + Facebook Smartphone Joke!
+// =========================================================================
+function renderSkit1(t) {
+  d.clearWhite();
+  if (t < 3.00) {
+    // Opening 3-second visual hook: Giant $1 vs Towering Stack of Bills
+    d.drawHandStory(t, [
+      [{ txt: "Nvidia cut its", at: 0.01 }, { txt: "CEO salary", at: 1.20, bold: true }],
+      [{ txt: "to", at: 2.12, size: 58 }, { txt: "$1.", at: 2.40, size: 142, col: "#dc2626", bold: true, tilt: -0.04 }]
+    ], 240, 118);
+
+    // Left: Huge Expressive Little Weirdo holding tiny $1 bill
+    const pop = d.easeBack(d.inv(t, 0.0, 0.35));
+    d.drawTalkingWeirdo(315, 1140, 445 * pop, t);
+    if (t >= 1.65) {
+      const bPop = d.easeBack(d.inv(t, 1.65, 2.05));
+      d.drawCashBill(525, 1020 + Math.sin(t * 6) * 8, -0.18, 1.15 * bPop, "$1", "#fecaca");
+    }
+
+    // Right: Towering stack of hand-drawn green billionaire stacks hinting "$109B"
+    const stackU = d.easeOut(d.inv(t, 0.45, 1.55));
+    const nBills = Math.floor(stackU * 11);
+    for (let i = 0; i < nBills; i++) {
+      d.drawCashBill(785 + Math.sin(i * 1.9) * 14, 1320 - i * 44, (i % 2 ? 0.06 : -0.06), 1.35, "$", "#86efac");
+    }
+    if (t >= 2.25) {
+      d.drawSpeechBubble(780, 690, 320, 120, 740, 825, "wait... $1?!", 36, "#dc2626", 11);
+    }
+  } else {
+    // 3.00 - 10.95s: Viral Facebook Comment Smartphone + Laughing Cast!
+    d.drawHandStory(t, [
+      [{ txt: "Facebook", at: 3.00, col: "#2563eb", bold: true }, { txt: "is", at: 3.50 }, { txt: "laughing:", at: 3.60, bold: true }]
+    ], 205, 80);
+
+    // Chunky hand-drawn cartoon smartphone centered cleanly on pure white (bottom y=1105, clear of bubbles!)
+    const phPop = d.easeBack(d.inv(t, 3.02, 3.45));
+    ctx.save();
+    ctx.translate(W / 2, 735);
+    ctx.scale(phPop, phPop);
+    d.sketchRect(-385, -370, 770, 740, "#1e293b", INK, 7, 14);
+    d.sketchRect(-355, -315, 710, 630, "#f8fafc", INK, 5, 15);
+    // Blue Facebook top bar inside sketched phone
+    d.sketchRect(-355, -315, 710, 78, "#2563eb", INK, 4.5, 16);
+    ctx.fillStyle = "#ffffff"; ctx.font = `900 38px ${MARKER_FONT}`; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillText("facebook · viral comment", -320, -276);
+
+    // Comment bubble typing live with exact Whisper timing!
+    if (t >= 4.35) {
+      d.sketchRect(-318, -200, 636, 455, "#ffffff", INK, 5, 17);
+      ctx.fillStyle = "#64748b"; ctx.font = `700 28px ${HAND_FONT}`;
+      ctx.fillText("Top Comment · 48.2K 😂", -286, -158);
+      ctx.textAlign = "center";
+      if (t >= 4.42) {
+        ctx.fillStyle = INK; ctx.font = `700 44px ${HAND_FONT}`;
+        ctx.fillText("\"Bro went from", 0, -90);
+      }
+      if (t >= 5.05) {
+        ctx.fillStyle = "#15803d"; ctx.font = `900 56px ${MARKER_FONT}`;
+        ctx.fillText("$192 BILLION", 0, -18);
+      }
+      if (t >= 6.32) {
+        ctx.fillStyle = INK; ctx.font = `700 38px ${HAND_FONT}`;
+        ctx.fillText("to", 0, 40);
+      }
+      if (t >= 6.65) {
+        ctx.fillStyle = "#dc2626"; ctx.font = `900 50px ${MARKER_FONT}`;
+        ctx.fillText("$191.999 BILLION", 0, 102);
+      }
+      if (t >= 9.55) {
+        ctx.fillStyle = INK; ctx.font = `900 46px ${MARKER_FONT}`;
+        ctx.fillText("— how will he eat?!\"", 0, 180);
+      }
+    }
+    ctx.restore();
+
+    // Cheeky reacting Capybara & Greedy Frog below the smartphone (zero overlap with phone bezel!)
+    const bounce = Math.sin(t * 11) * 10;
+    d.drawSprite("capy_shock", 285, 1445 + bounce, 340, -0.05);
+    d.drawSprite("frog_greedy", 795, 1445 - bounce, 345, 0.05);
+    if (t >= 9.70) {
+      d.drawSpeechBubble(785, 1228, 320, 108, 775, 1325, "thoughts &\nprayers 😂", 27, "#dc2626", 19);
+    }
+  }
+}
+
+// =========================================================================
+// SKIT 2 (10.95 - 13.15s): Hard Jump-Cut Giant Deadpan Cat ("pure theatrics.")
+// =========================================================================
+function renderSkit2(t) {
+  d.clearWhite();
+  d.drawHandStory(t, [
+    [{ txt: "They're right.", at: 10.98, bold: true, size: 64 }],
+    [{ txt: "$1", at: 11.88, size: 84, col: "#dc2626", bold: true }, { txt: "is", at: 12.10 }, { txt: "pure theatrics.", at: 12.24, size: 66, col: "#dc2626", bold: true, tilt: -0.02 }]
+  ], 235, 96);
+
+  const sc = d.lerp(1.14, 1.0, d.easeOut(d.inv(t, 10.95, 11.28)));
+  ctx.save();
+  ctx.translate(W / 2, 995);
+  ctx.scale(sc, sc);
+  d.drawSprite("cat_deadpan", 0, 0, 770, -0.015);
+  ctx.restore();
+
+  const bu = d.easeBack(d.inv(t, 11.45, 11.82));
+  if (bu > 0.01) {
+    ctx.save();
+    ctx.translate(810, 585);
+    ctx.scale(bu, bu);
+    d.drawSpeechBubble(0, 0, 290, 120, -78, 115, "pure theater.", 36, INK, 22);
+    ctx.restore();
+  }
+}
+
+// =========================================================================
+// SKIT 3 (13.95 - 21.25s): 99.9999% Cut + $189M Tossed in Cartoon Trash Bin!
+// =========================================================================
+function renderSkit3(t) {
+  d.clearWhite();
+  d.drawHandStory(t, [
+    [{ txt: "Sure, Jensen Huang", at: 13.95, size: 50 }, { txt: "slashed pay", at: 14.95, bold: true, size: 54 }],
+    [{ txt: "99.9999%", at: 16.40, size: 96, col: "#dc2626", bold: true, tilt: -0.025 }],
+    [{ txt: "and forfeited", at: 18.15, size: 50 }, { txt: "$189 MILLION.", at: 19.32, size: 70, col: "#dc2626", bold: true }]
+  ], 215, 96);
+
+  // Cheeky micro-math scribble
+  if (t >= 16.95) {
+    const mu = d.easeOut(d.inv(t, 16.95, 17.35));
+    ctx.save(); ctx.globalAlpha = mu;
+    ctx.fillStyle = "#64748b"; ctx.font = `700 34px ${HAND_FONT}`; ctx.textAlign = "center";
+    ctx.fillText("($1.5M base salary → $1.00!!)", W / 2, 535);
+    ctx.restore();
+  }
+
+  // Left: Sweating theatrical Weirdo tossing sketched $189M award paper
+  d.drawSprite("weirdo_lawyer", 285, 1180 + Math.sin(t * 6) * 7, 420, -0.04);
+
+  // Right: Chunky hand-drawn cartoon trash bin ("UNVESTED")
+  const binX = 760, binY = 1210;
+  d.sketchRect(binX - 135, binY - 140, 270, 290, "#cbd5e1", INK, 6, 31);
+  d.sketchRect(binX - 158, binY - 172, 316, 44, "#94a3b8", INK, 6, 32);
+  d.sketchLine(binX - 65, binY - 95, binX - 55, binY + 115, "#64748b", 5, 33);
+  d.sketchLine(binX,      binY - 95, binX,      binY + 115, "#64748b", 5, 34);
+  d.sketchLine(binX + 65, binY - 95, binX + 55, binY + 115, "#64748b", 5, 35);
+  ctx.fillStyle = "#dc2626"; ctx.font = `900 34px ${MARKER_FONT}`; ctx.textAlign = "center";
+  ctx.fillText("FORFEITED", binX, binY + 205);
+
+  // Flying $189M sketched paper arcing into trash bin at 18.8s -> 20.6s!
+  if (t >= 18.40) {
+    const fly = d.easeInOut(d.inv(t, 18.40, 20.30));
+    const px = d.lerp(425, binX, fly);
+    const py = d.lerp(1030, binY - 150, fly) - Math.sin(fly * Math.PI) * 260;
+    d.drawSketchedPaper(px, py, 200, 225, "$189M", "#dc2626", fly * 1.15 - 0.3, 36);
+  }
+}
+
+// =========================================================================
+// SKIT 4 (21.25 - 24.90s): "Sounds noble..." (struck out!) -> 11-Day Calendar Bounce!
+// =========================================================================
+function renderSkit4(t) {
+  d.clearWhite();
+  d.drawHandStory(t, [
+    [{ txt: "Sounds", at: 21.25 }, { txt: "noble...", at: 21.62, col: "#64748b", bold: true, strikeAt: 22.12 }],
+    [{ txt: "until a normal", at: 22.05, size: 48 }, { txt: "stock bounce", at: 22.72, col: "#15803d", bold: true, size: 58 }],
+    [{ txt: "makes it back in", at: 23.45, size: 48 }, { txt: "11 DAYS.", at: 24.28, size: 80, col: "#15803d", bold: true, tilt: -0.03 }]
+  ], 215, 92);
+
+  // Ripping 11-Day Wall Calendar on left (signature Monkey Explains comedy!)
+  const rip = d.inv(t, 22.10, 24.45);
+  const dayNum = Math.min(11, 1 + Math.floor(rip * 11));
+  d.sketchRect(125, 625, 310, 345, "#ffffff", INK, 6, 40);
+  d.sketchRect(125, 625, 310, 86, "#15803d", INK, 6, 41);
+  for (let r = 0; r < 4; r++) d.sketchRect(166 + r * 68, 602, 20, 44, "#64748b", INK, 4, 42 + r);
+  ctx.save();
+  ctx.fillStyle = "#ffffff"; ctx.font = `900 36px ${MARKER_FONT}`;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("DAY", 280, 678);
+  ctx.fillStyle = INK; ctx.font = `900 132px ${MARKER_FONT}`;
+  ctx.fillText(String(dayNum), 280, 845);
+  ctx.restore();
+
+  // Ripping pages fluttering off right!
+  for (let i = 0; i < 4; i++) {
+    const p = ((rip * 4.5 + i * 0.25) % 1);
+    if (rip < 0.05) continue;
+    ctx.save(); ctx.globalAlpha = 1 - p * 0.85;
+    ctx.translate(450 + p * 230, 745 - Math.sin(p * Math.PI) * 115 + p * 165);
+    ctx.rotate(p * (i % 2 ? 1.2 : -1.0));
+    d.sketchRect(-44, -52, 88, 104, "#fffbeb", INK, 3.5, 47 + i);
+    ctx.restore();
+  }
+
+  // Big sweeping green stock-bounce boomerang arrow shooting cash straight back to Smug Weirdo!
+  const arrU = d.easeOut(d.inv(t, 22.75, 24.30));
+  if (arrU > 0.02) {
+    d.drawCurvedArrow(460, 960, 780, 750, { progress: arrU, col: "#16a34a", lw: 14, bend: -120, head: 28, seed: 52 });
+    for (let i = 0; i < 5; i++) {
+      const f = d.clamp(arrU - i * 0.08, 0, 1);
+      if (f <= 0) continue;
+      d.drawCashBill(d.lerp(470, 785, f), d.lerp(960, 740, f) - Math.sin(f * Math.PI) * 130, f * 2.1 + i, 1.05, "$", "#86efac");
+    }
+  }
+
+  d.drawSprite("weirdo_smug", 765, 1185 + Math.sin(t * 7) * 8, 430, 0.03);
+  if (t >= 23.85) {
+    d.drawSpeechBubble(315, 1175, 360, 125, 555, 1145, "back in\n11 days! 😎", 34, "#15803d", 55);
+  }
+}
+
+// =========================================================================
+// SKIT 5 (25.60 - 32.10s): THE REAL TRICK — Cartoon IRS+CA 50% Tax Shredder!
+// =========================================================================
+function renderSkit5(t) {
+  d.clearWhite();
+  d.drawHandStory(t, [
+    [{ txt: "Here's the", at: 25.55 }, { txt: "real trick.", at: 25.88, col: "#dc2626", bold: true, size: 64 }],
+    [{ txt: "Cash salaries get", at: 26.68, size: 48 }, { txt: "SHREDDED", at: 27.68, size: 66, col: "#dc2626", bold: true, tilt: -0.03 }],
+    [{ txt: "— over", at: 29.70, size: 52 }, { txt: "50% TAX", at: 30.10, size: 76, col: "#dc2626", bold: true }, { txt: "in CA.", at: 30.92, size: 54 }]
+  ], 200, 90);
+
+  // Chunky cartoon Tax Shredder chewing a W-2 paycheck!
+  const shX = 720 + Math.sin(t * 32) * (t >= 27.65 ? 4 : 0);
+  const shY = 855;
+  // W-2 Paycheck sliding down into top slot
+  const feed = d.easeInOut(d.inv(t, 26.75, 29.85));
+  if (feed < 0.96) {
+    ctx.save();
+    ctx.beginPath(); ctx.rect(shX - 200, 480, 400, shY - 125 - 480); ctx.clip();
+    d.drawSketchedPaper(shX, d.lerp(565, shY - 40, feed), 220, 210, "W-2 PAY", "#15803d", 0.03, 60);
+    ctx.restore();
+  }
+  // Shredder body
+  d.sketchRect(shX - 185, shY - 125, 370, 240, "#e2e8f0", INK, 6, 61);
+  d.sketchRect(shX - 150, shY - 125, 300, 24, "#111827", INK, 4, 62);
+  ctx.fillStyle = "#dc2626"; ctx.font = `900 44px ${MARKER_FONT}`; ctx.textAlign = "center";
+  ctx.fillText("IRS + CA", shX, shY - 22);
+  ctx.fillStyle = "#991b1b"; ctx.font = `900 54px ${MARKER_FONT}`;
+  ctx.fillText("50.3% TAX", shX, shY + 48);
+
+  // Shredded red/white paper strips falling out the bottom!
+  if (t >= 27.65) {
+    for (let i = 0; i < 8; i++) {
+      const p = ((t * 1.9 + i * 0.16) % 1);
+      const sx = shX - 115 + i * 33;
+      const sy = shY + 120 + p * 230;
+      ctx.save(); ctx.globalAlpha = 1 - p * 0.7;
+      d.sketchRect(sx, sy, 18, 62, i % 2 ? "#fecaca" : "#fffbeb", INK, 3, 64 + i);
+      ctx.restore();
+    }
+  }
+
+  // Foreground Casual Finance wooden desk + sweating Weirdo holding TAX! paper
+  d.drawCasualDesk(1410);
+  d.drawSprite("weirdo_lawyer", 405, 1315 + Math.sin(t * 8) * 6, 390, -0.02);
+  const pPop = d.easeBack(d.inv(t, 29.85, 30.25));
+  if (pPop > 0.02) {
+    ctx.save(); ctx.translate(150, 1300); ctx.scale(pPop, pPop);
+    d.drawSketchedPaper(0, 0, 178, 215, "TAX!!", "#dc2626", -0.10, 75);
+    ctx.restore();
+  }
+}
+
+// =========================================================================
+// SKIT 6 (32.10 - 40.30s): Real Pay Is Stock — $1 Sliver vs Towering $36.3M Stack!
+// =========================================================================
+function renderSkit6(t) {
+  d.clearWhite();
+  d.drawHandStory(t, [
+    [{ txt: "Real pay is", at: 32.10 }, { txt: "STOCK.", at: 32.92, size: 76, col: "#15803d", bold: true, tilt: -0.02 }],
+    [{ txt: "Last year Huang made", at: 33.76, size: 46 }, { txt: "$36.3M", at: 35.10, size: 80, col: "#15803d", bold: true }]
+  ], 205, 92);
+
+  // Hand-drawn baseline (raised cleanly to 1195 so Weirdo below has generous air!)
+  const baseY = 1195;
+  d.sketchLine(85, baseY, 995, baseY, INK, 7, 80);
+
+  // Left: Microscopic red $1 sliver + hand-drawn red circle + bold red pointer arrow!
+  d.sketchRect(150, baseY - 18, 175, 18, "#ef4444", INK, 5, 81);
+  ctx.save(); ctx.strokeStyle = "#dc2626"; ctx.lineWidth = 8;
+  ctx.beginPath(); ctx.ellipse(238, baseY - 10, 118, 42, -0.04, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle = "#dc2626"; ctx.font = `900 68px ${MARKER_FONT}`; ctx.textAlign = "center";
+  ctx.fillText("$1", 238, 975);
+  ctx.fillStyle = "#475569"; ctx.font = `700 30px ${HAND_FONT}`;
+  ctx.fillText("base salary", 238, 1028);
+  d.drawCurvedArrow(238, 1052, 238, 1134, { progress: 1, col: "#dc2626", lw: 9, bend: 12, head: 22, seed: 82 });
+
+  // Right-center: Towering 3-tier stacked bar building word-by-word!
+  const bx = 545, bw = 340;
+  // Tier 1: $24.8M STOCK (at 36.50s — or rising gently from 35.10s!)
+  const h1 = 420 * d.easeOut(d.inv(t, 35.15, 37.35));
+  if (h1 > 4) {
+    d.sketchRect(bx, baseY - h1, bw, h1, "#4ade80", INK, 6, 83);
+    if (h1 > 120) {
+      ctx.fillStyle = "#052e16"; ctx.font = `900 44px ${MARKER_FONT}`; ctx.textAlign = "center";
+      ctx.fillText("$24.8M", bx + bw / 2, baseY - h1 / 2 - 14);
+      ctx.font = `700 32px ${HAND_FONT}`;
+      ctx.fillText("STOCK AWARDS", bx + bw / 2, baseY - h1 / 2 + 32);
+    }
+  }
+  // Tier 2: $6M BONUS (38.05s)
+  const h2 = 135 * d.easeOut(d.inv(t, 38.05, 38.65));
+  if (h2 > 4) {
+    d.sketchRect(bx, baseY - h1 - h2, bw, h2, "#fde047", INK, 6, 84);
+    if (h2 > 70) {
+      ctx.fillStyle = INK; ctx.font = `900 36px ${MARKER_FONT}`; ctx.textAlign = "center";
+      ctx.fillText("$6M BONUS", bx + bw / 2, baseY - h1 - h2 / 2 + 4);
+    }
+  }
+  // Tier 3: $4M OTHER (38.95s)
+  const h3 = 100 * d.easeOut(d.inv(t, 38.95, 39.55));
+  if (h3 > 4) {
+    d.sketchRect(bx, baseY - h1 - h2 - h3, bw, h3, "#93c5fd", INK, 6, 85);
+    if (h3 > 55) {
+      ctx.fillStyle = INK; ctx.font = `900 34px ${MARKER_FONT}`; ctx.textAlign = "center";
+      ctx.fillText("$4M OTHER", bx + bw / 2, baseY - h1 - h2 - h3 / 2 + 4);
+    }
+  }
+  // Crown total "= $36.3M!"
+  if (t >= 35.40) {
+    const topY = baseY - h1 - h2 - h3 - 52;
+    ctx.fillStyle = "#15803d"; ctx.font = `900 62px ${MARKER_FONT}`; ctx.textAlign = "center";
+    ctx.fillText("= $36.3M!!", bx + bw / 2, topY);
+  }
+
+  // Little Weirdo pointing right up at the towering pay stack (clean gap below red ellipse!)
+  d.drawSprite("weirdo_pointer", 245, 1500, 365, Math.sin(t * 4) * 0.025);
+  d.drawSpeechBubble(695, 1500, 420, 120, 445, 1490, "nice \"$1\" paycut!!", 36, "#15803d", 88);
+}
+
+// =========================================================================
+// SKIT 7 (40.30 - 46.75s): BUY, BORROW, DIE + Jobs/Zuck $1 Club -> 0% TAX!
+// =========================================================================
+function renderSkit7(t) {
+  d.clearWhite();
+  if (t < 44.95) {
+    d.drawHandStory(t, [
+      [{ txt: "Need", at: 40.30 }, { txt: "spending cash?", at: 40.50, col: "#15803d", bold: true }],
+      [{ txt: "Like", at: 41.40, size: 46 }, { txt: "Steve Jobs", at: 41.45, bold: true, size: 50 }, { txt: "&", at: 41.90 }, { txt: "Zuckerberg,", at: 42.20, bold: true, size: 50 }],
+      [{ txt: "BORROW", at: 42.86, size: 76, col: "#15803d", bold: true, tilt: -0.02 }, { txt: "against your shares.", at: 43.15, size: 48 }]
+    ], 195, 86);
+
+    // Top-left "$1 CLUB" hand-drawn whiteboard member tags!
+    if (t >= 41.45) {
+      const cPop = d.easeBack(d.inv(t, 41.45, 41.95));
+      ctx.save(); ctx.translate(540, 540); ctx.scale(cPop, cPop);
+      d.sketchRect(-430, -56, 260, 112, "#fef9c3", INK, 5, 90);
+      d.sketchRect(-130, -56, 260, 112, "#dbeafe", INK, 5, 91);
+      d.sketchRect(170,  -56, 260, 112, "#dcfce7", INK, 5, 92);
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillStyle = INK; ctx.font = `900 32px ${MARKER_FONT}`;
+      ctx.fillText("JOBS · $1", -300, 0);
+      ctx.fillText("ZUCK · $1", 0, 0);
+      ctx.fillText("HUANG · $1", 300, 0);
+      ctx.restore();
+    }
+
+    // Left: Untouched Stock Certificate Stack -> Curved Arrow -> Right: Banker Frog handing TAX-FREE LOAN bag!
+    d.drawSketchedPaper(230, 955, 250, 290, "STOCKS", "#15803d", -0.06, 94);
+    ctx.fillStyle = "#64748b"; ctx.font = `700 30px ${HAND_FONT}`; ctx.textAlign = "center";
+    ctx.fillText("(never sold!)", 230, 1140);
+
+    const aU = d.easeOut(d.inv(t, 42.88, 43.95));
+    d.drawCurvedArrow(380, 915, 650, 915, { progress: aU, col: "#15803d", lw: 12, bend: -75, head: 24, seed: 95 });
+    if (aU > 0.35) {
+      ctx.fillStyle = "#15803d"; ctx.font = `900 32px ${MARKER_FONT}`; ctx.textAlign = "center";
+      ctx.fillText("COLLATERAL", 515, 815);
+    }
+
+    d.drawSprite("frog_suit", 815, 965 + Math.sin(t * 6) * 6, 360, 0.03);
+    d.drawCashBill(685, 1140, -0.10, 1.45, "LOAN", "#86efac");
+    d.drawSprite("weirdo_lounger", 525, 1465, 455, 0);
+  } else {
+    // 44.95 - 46.75s: HUGE PUNCHLINE — "Loans aren't income — ZERO TAX!"
+    d.drawHandStory(t, [
+      [{ txt: "Loans aren't", at: 44.95, size: 60 }, { txt: "income", at: 45.95, size: 68, col: "#dc2626", bold: true, strikeAt: 46.22 }],
+      [{ txt: "ZERO TAX.", at: 46.45, size: 112, col: "#15803d", bold: true, tilt: -0.03 }]
+    ], 235, 118);
+
+    // Giant cartoon Loan Cash Bag + Slamming "0% TAX" rubber stamp!
+    d.sketchRect(210, 640, 660, 395, "#dcfce7", INK, 7, 97);
+    ctx.fillStyle = "#15803d"; ctx.font = `900 52px ${MARKER_FONT}`; ctx.textAlign = "center";
+    ctx.fillText("BANK LOAN CASH", W / 2, 725);
+    d.drawCashBill(395, 895, -0.14, 1.35, "$", "#86efac");
+    d.drawCashBill(540, 885, 0.04, 1.45, "$", "#86efac");
+    d.drawCashBill(685, 895, 0.14, 1.35, "$", "#86efac");
+
+    const stU = d.inv(t, 46.42, 46.65);
+    if (stU > 0.01) {
+      d.drawRubberStamp(W / 2, 845, "0% INCOME TAX", { progress: stU, col: "#dc2626", rot: -0.11, fontSize: 54, seed: 98 });
+    }
+
+    d.drawSprite("capy_coffee", 345, 1355, 360, -0.03);
+    d.drawSprite("weirdo_smug", 735, 1345, 395, 0.04);
+  }
+}
+
+// =========================================================================
+// SKIT 8 (47.45 - 54.15s): WHY NOW? Detective Magnifier -> RAW Real SEC NT 10-Q + Pointer Stick!
+// =========================================================================
+function renderSkit8(t) {
+  d.clearWhite();
+  if (t < 50.05) {
+    d.drawHandStory(t, [
+      [{ txt: "So why announce", at: 47.45, size: 56 }],
+      [{ txt: "$1", at: 48.92, size: 108, col: "#dc2626", bold: true }, { txt: "NOW?", at: 49.24, size: 108, col: "#dc2626", bold: true, tilt: -0.03 }]
+    ], 245, 118);
+
+    const u = d.easeBack(d.inv(t, 47.48, 47.92));
+    d.drawSprite("weirdo_thinking", 350, 1080, 455 * u, -0.03);
+    d.drawMagnifier(725, 925, 115, { lw: 9, tint: "rgba(186, 230, 253, 0.36)", seed: 102 });
+    ctx.save();
+    ctx.fillStyle = "#dc2626"; ctx.font = `900 124px ${MARKER_FONT}`;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("?", 725, 928);
+    ctx.restore();
+  } else {
+    // PURE CASUAL FINANCE: RAW FULL-WIDTH REAL SEC NT 10-Q COVER + POINTER STICK!
+    const zoom = d.lerp(1.02, 1.12, d.inv(t, 50.05, 54.15));
+    const panY = d.lerp(15, -35, d.inv(t, 50.05, 54.15));
+    d.drawRawFiling("nt10q_cover", 36, 145, 1008, 785, zoom, panY, [
+      { rx: 0.08, ry: 0.24, rw: 0.84, rh: 0.08, u: d.inv(t, 51.45, 52.35), col: "rgba(110, 231, 183, 0.55)" },
+      { rx: 0.08, ry: 0.36, rw: 0.74, rh: 0.08, u: d.inv(t, 52.50, 53.55), col: "rgba(250, 204, 21, 0.55)" }
+    ]);
+
+    // Draw pointer stick BEFORE text so it NEVER cuts across letters!
+    const pPop = d.easeBack(d.inv(t, 50.15, 50.55));
+    if (pPop > 0.5) {
+      d.sketchLine(340, 1345, 525, 560, "#92400e", 8.5, 105);
+    }
+    d.drawSprite("weirdo_pointer", 225, 1455, 410 * pPop, Math.sin(t * 3.5) * 0.025);
+
+    d.drawHandStory(t, [
+      [{ txt: "Pull up", at: 49.96 }, { txt: "Nvidia's real", at: 50.55, bold: true }],
+      [{ txt: "SEC Form NT 10-Q:", at: 51.50, size: 62, col: "#dc2626", bold: true }],
+      [{ txt: "DELAYED FILING", at: 53.25, size: 68, col: "#dc2626", bold: true, tilt: -0.02 }]
+    ], 995, 86, true);
+  }
+}
+
+// =========================================================================
+// SKIT 9 (54.15 - 62.40s): RAW Part III ("NOT EFFECTIVE") + Desk Acting + Upside-Down Peek $20.25M CFO!
+// =========================================================================
+function renderSkit9(t) {
+  d.clearWhite();
+  const panY = d.lerp(20, -90, d.inv(t, 54.15, 62.40));
+  d.drawRawFiling("nt10q_part3", 30, 135, 1020, 960, 1.08, panY, [
+    { rx: 0.08, ry: 0.30, rw: 0.84, rh: 0.09, u: d.inv(t, 54.35, 55.35), col: "rgba(250, 204, 21, 0.58)" },
+    { rx: 0.08, ry: 0.43, rw: 0.78, rh: 0.08, u: d.inv(t, 55.55, 56.65), col: "rgba(248, 113, 113, 0.48)" }
+  ]);
+
+  if (t < 57.45) {
+    // 54.15 - 57.45s: Controls "NOT EFFECTIVE" + DOJ & SEC Probes at wooden desk!
+    d.drawHandStory(t, [
+      [{ txt: "controls", at: 54.18, size: 52 }, { txt: "\"NOT EFFECTIVE,\"", at: 54.36, size: 66, col: "#dc2626", bold: true, tilt: -0.02 }],
+      [{ txt: "DOJ & SEC", at: 55.45, size: 66, col: "#dc2626", bold: true }, { txt: "probes,", at: 56.20, size: 56, bold: true }]
+    ], 865, 86, true);
+
+    d.drawCasualDesk(1405);
+    d.drawSprite("weirdo_lawyer", 520, 1320, 395, Math.sin(t * 9) * 0.03);
+    const papU = d.easeBack(d.inv(t, 55.45, 55.85));
+    if (papU > 0.02) {
+      ctx.save(); ctx.translate(205, 1295); ctx.scale(papU, papU);
+      d.drawSketchedPaper(0, 0, 205, 245, "DOJ/SEC", "#dc2626", -0.09, 112);
+      ctx.restore();
+    }
+  } else {
+    // 57.45 - 62.40s: Upside-Down Top-Right Peeking Weirdo + $20.25M Interim CFO Reveal!
+    d.drawPeekWeirdo(915, 76, 250, d.inv(t, 57.48, 57.92), { edge: "top", rot: -0.06 });
+
+    d.drawHandStory(t, [
+      [{ txt: "plus", at: 56.90, size: 50 }, { txt: "$20.25 MILLION", at: 57.55, size: 78, col: "#15803d", bold: true, tilt: -0.02 }],
+      [{ txt: "for the", at: 59.10, size: 48 }, { txt: "interim CFO.", at: 59.60, size: 60, bold: true }],
+      [{ txt: "The headline", at: 60.85, size: 50 }, { txt: "hides the rest.", at: 61.38, size: 58, col: "#dc2626", bold: true }]
+    ], 830, 84, true);
+
+    // Big red-circled sketched $20.25M fine-print card sitting cleanly left of the gray laptop!
+    d.drawCasualDesk(1435);
+    const cPop = d.easeBack(d.inv(t, 57.55, 57.98));
+    ctx.save(); ctx.translate(400, 1295); ctx.scale(cPop, cPop);
+    d.sketchRect(-315, -104, 630, 208, "#fffbeb", "#dc2626", 8, 115);
+    ctx.fillStyle = "#64748b"; ctx.font = `700 28px ${HAND_FONT}`; ctx.textAlign = "center";
+    ctx.fillText("BURIED IN THE FINE PRINT:", 0, -52);
+    ctx.fillStyle = "#15803d"; ctx.font = `900 66px ${MARKER_FONT}`;
+    ctx.fillText("$20.25M CFO PAY", 0, 28);
+    ctx.restore();
+  }
+}
+
+// =========================================================================
+// SKIT 10 (63.15 - 69.00s): RAW Dec 9 FOMC 4.25% Brake Lever -> $680B AI Debt Boulder!
+// =========================================================================
+function renderSkit10(t) {
+  d.clearWhite();
+  if (t < 66.50) {
+    // Soft RAW real Dec 9, 2026 FOMC press release behind top half
+    ctx.save(); ctx.globalAlpha = 0.28;
+    d.drawRawFiling("fomc_plate", 50, 145, 980, 520, 1.05, -20, [
+      { rx: 0.06, ry: 0.36, rw: 0.88, rh: 0.14, u: d.inv(t, 64.35, 65.50), col: "rgba(250, 204, 21, 0.85)" }
+    ]);
+    ctx.restore();
+
+    d.drawHandStory(t, [
+      [{ txt: "Meanwhile, the", at: 63.15, size: 48 }, { txt: "Fed hiked", at: 64.10, bold: true, size: 58 }],
+      [{ txt: "back to", at: 64.75, size: 52 }, { txt: "4.25%", at: 65.20, size: 96, col: "#dc2626", bold: true, tilt: -0.03 }]
+    ], 225, 98, true);
+
+    const shake = (t >= 64.65 && t <= 65.30) ? Math.sin(t * 70) * 10 : 0;
+    d.drawSprite("fed_temple", 320, 775, 420, -0.02);
+    d.drawSprite("weirdo_banker", 720 + shake, 1145, 455, 0);
+    if (t >= 64.80) {
+      d.drawSpeechBubble(765, 795, 315, 112, 735, 925, "SCREEECH!!", 38, "#dc2626", 122);
+    }
+    ctx.save(); ctx.translate(300, 1165); ctx.rotate(-0.06);
+    ctx.fillStyle = "#dc2626"; ctx.font = `900 108px ${MARKER_FONT}`; ctx.textAlign = "center";
+    ctx.fillText("4.25%", 0, 0);
+    ctx.fillStyle = "#475569"; ctx.font = `700 30px ${HAND_FONT}`;
+    ctx.fillText("Dec 9 FOMC rate", 0, 68);
+    ctx.restore();
+  } else {
+    // 66.50 - 69.00s: Massive $680B AI Debt Iron Boulder smashing onto AI Robot!
+    d.drawHandStory(t, [
+      [{ txt: "while", at: 66.28 }, { txt: "AI debt hit", at: 66.65, bold: true }],
+      [{ txt: "$680 BILLION.", at: 67.42, size: 98, col: "#dc2626", bold: true, tilt: -0.025 }]
+    ], 230, 108);
+
+    const drop = d.easeOut(d.inv(t, 67.35, 67.80));
+    const impactShake = (t >= 67.75 && t <= 68.15) ? Math.sin(t * 75) * 11 : 0;
+    const by = d.lerp(420, 975, drop) + impactShake;
+
+    // Ground line
+    d.sketchLine(85, 1340, 995, 1340, INK, 7, 126);
+
+    // Squished AI Robot physically underneath the resting $680B boulder (zero floating gap!)
+    const sqY = drop > 0.7 ? d.lerp(1.0, 0.62, (drop - 0.7) / 0.3) : 1.0;
+    d.drawSprite("robot_ai", W / 2, 1210 + (1 - sqY) * 65, 360, 0, false, sqY);
+
+    // Massive hand-drawn $680B iron boulder
+    ctx.save(); ctx.translate(W / 2 + impactShake, by);
+    ctx.fillStyle = "#475569"; ctx.strokeStyle = INK; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.arc(0, 0, 205, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#fef08a"; ctx.font = `900 76px ${MARKER_FONT}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("$680B", 0, -28);
+    ctx.fillStyle = "#ffffff"; ctx.font = `900 44px ${MARKER_FONT}`;
+    ctx.fillText("AI DEBT", 0, 46);
+    ctx.restore();
+
+    // Comic impact dust puffs!
+    if (t >= 67.72) {
+      const pu = d.inv(t, 67.72, 68.55);
+      ctx.save(); ctx.globalAlpha = 1 - pu * 0.75;
+      ctx.fillStyle = "#cbd5e1"; ctx.strokeStyle = INK; ctx.lineWidth = 4;
+      for (const dir of [-1, 1]) {
+        ctx.beginPath();
+        ctx.arc(W / 2 + dir * (175 + pu * 145), 1300 - pu * 45, 28 + pu * 22, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+}
+
+// =========================================================================
+// SKIT 11 (69.00 - 74.75s): Cheap Funding Dying + Jagged Red Crayon -42% Crash Bonk!
+// =========================================================================
+function renderSkit11(t) {
+  d.clearWhite();
+  d.drawHandStory(t, [
+    [{ txt: "Cheap funding", at: 69.02, col: "#15803d", bold: true }, { txt: "is dying —", at: 69.56, col: "#dc2626", bold: true }],
+    [{ txt: "Nvidia's", at: 70.48, size: 54 }, { txt: "-42% CRASH", at: 71.22, size: 84, col: "#dc2626", bold: true, tilt: -0.03 }],
+    [{ txt: "is pricing", at: 72.70, size: 48 }, { txt: "real risk.", at: 74.15, size: 60, bold: true }]
+  ], 205, 92);
+
+  // Hand-drawn jagged red crayon cliff plunging from $239 -> $138.81 onto Wrecked Weirdo!
+  const u = d.easeOut(d.inv(t, 69.65, 71.75));
+  const pts = [
+    [110, 645], [275, 595], [405, 680], [525, 625], [625, 815], [690, 775], [765, 1020]
+  ];
+  const segF = u * (pts.length - 1);
+  const lastI = Math.floor(segF), fr = segF - lastI;
+  ctx.save();
+  ctx.strokeStyle = "#dc2626"; ctx.lineWidth = 14; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i <= lastI; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+  if (lastI < pts.length - 1) {
+    ctx.lineTo(d.lerp(pts[lastI][0], pts[lastI + 1][0], fr), d.lerp(pts[lastI][1], pts[lastI + 1][1], fr));
+  }
+  ctx.stroke();
+  if (u > 0.85) {
+    ctx.beginPath(); ctx.moveTo(722, 992); ctx.lineTo(768, 1025); ctx.lineTo(786, 972); ctx.stroke();
+  }
+  ctx.restore();
+
+  // Price pills ($239 -> $138.81) with crisp air above cap
+  ctx.fillStyle = "#15803d"; ctx.font = `900 42px ${MARKER_FONT}`; ctx.textAlign = "center";
+  ctx.fillText("$239", 185, 565);
+  if (u > 0.8) {
+    ctx.fillStyle = "#dc2626"; ctx.font = `900 46px ${MARKER_FONT}`;
+    ctx.fillText("$138.81", 905, 920);
+  }
+
+  // Squish bonk + spinning stars on Wrecked Trader Weirdo!
+  const bonk = d.inv(t, 71.27, 71.65);
+  const sqY = bonk > 0 ? d.lerp(0.82, 1.0, d.easeBack(bonk)) : 1.0;
+  d.drawSprite("weirdo_wrecked", 740, 1245 + (1 - sqY) * 85, 425, Math.sin(t * 14) * 0.05, false, sqY);
+  if (t >= 71.27) {
+    for (let i = 0; i < 3; i++) {
+      const a = t * 5.2 + i * 2.1;
+      ctx.fillStyle = "#facc15"; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+      ctx.font = "900 40px Arial, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("★", 735 + Math.cos(a) * 115, 1035 + Math.sin(a) * 28);
+    }
+  }
+  // Pinched cheap-money hose doodle on bottom-left
+  d.sketchRect(110, 1140, 315, 165, "#fef2f2", "#dc2626", 6, 134);
+  ctx.fillStyle = "#dc2626"; ctx.font = `900 34px ${MARKER_FONT}`; ctx.textAlign = "center";
+  ctx.fillText("CHEAP MONEY", 268, 1205);
+  ctx.fillText("CUT OFF ✂", 268, 1262);
+}
+
+// =========================================================================
+// SKIT 12 (75.30 - 83.65s): WHO REALLY PAYS? Crooked Split -> RAW 1998-2003 Pets.com Cliff!
+// =========================================================================
+function renderSkit12(t) {
+  d.clearWhite();
+  if (t < 80.15) {
+    // Top Half: CEO pays $1, keeps $109B!
+    d.drawHandStory(t, [
+      [{ txt: "The CEO pays", at: 75.35, size: 48 }, { txt: "$1", at: 76.12, size: 68, col: "#dc2626", bold: true }],
+      [{ txt: "and keeps", at: 76.34, size: 48 }, { txt: "$109 BILLION.", at: 76.92, size: 74, col: "#15803d", bold: true }]
+    ], 195, 84);
+
+    d.drawSprite("weirdo_lounger", 375, 565, 425, 0);
+    d.drawSprite("capy_money", 775, 585, 345, 0.04);
+
+    // Crooked horizontal whiteboard marker divider
+    const divU = d.easeOut(d.inv(t, 78.25, 78.60));
+    if (divU > 0) d.sketchLine(65, 805, d.lerp(65, 1015, divU), 820, INK, 6.5, 140);
+
+    // Bottom Half: YOU pay higher rates & rent!
+    if (t >= 78.30) {
+      d.drawHandStory(t, [
+        [{ txt: "YOU pay", at: 78.35, size: 60, col: "#dc2626", bold: true }, { txt: "higher rates", at: 78.65, size: 54, bold: true }],
+        [{ txt: "and", at: 79.35 }, { txt: "higher RENT.", at: 79.75, size: 68, col: "#dc2626", bold: true }]
+      ], 915, 84);
+
+      const fk = (Math.floor(t * 7) % 2 === 0) ? "weirdo_panic_a" : "weirdo_panic_b";
+      d.drawSprite(fk, 540, 1295 + Math.sin(t * 16) * 8, 375, Math.sin(t * 12) * 0.05);
+      d.drawSketchedPaper(215, 1275, 195, 225, "RATES ↑", "#dc2626", -0.10, 144);
+      d.drawSketchedPaper(865, 1275, 195, 225, "RENT ↑", "#dc2626", 0.10, 145);
+    }
+  } else {
+    // 80.15 - 83.65s: RAW Real 1998-2003 FRED NASDAQ Dot-Com Cliff (Pets.com -> $0!)
+    d.drawRawFiling("fred_nasdaq", 36, 175, 1008, 680, 1.03, 0, [
+      { rx: 0.44, ry: 0.18, rw: 0.45, rh: 0.62, u: d.inv(t, 81.80, 83.00), col: "rgba(248, 113, 113, 0.32)" }
+    ]);
+
+    d.drawHandStory(t, [
+      [{ txt: "while", at: 79.88, size: 46 }, { txt: "zero-revenue AI", at: 80.22, col: "#dc2626", bold: true, size: 54 }],
+      [{ txt: "faces a", at: 81.85, size: 48 }, { txt: "PETS.COM CLIFF.", at: 82.22, size: 68, col: "#dc2626", bold: true, tilt: -0.025 }]
+    ], 915, 84, true);
+
+    // Hand-drawn cartoon cliff with screaming AI-Wrapper Frog tumbling off toward $0!
+    d.sketchRect(65, 1140, 440, 290, "#e2e8f0", INK, 6, 148);
+    ctx.fillStyle = INK; ctx.font = `900 38px ${MARKER_FONT}`; ctx.textAlign = "center";
+    ctx.fillText("2000 DOT-COM", 285, 1265);
+    ctx.fillText("EXTINCTION", 285, 1320);
+
+    const fall = d.easeInOut(d.inv(t, 81.85, 83.55));
+    d.drawSprite("frog_panic", d.lerp(565, 795, fall), d.lerp(1165, 1445, fall), 285, fall * 1.25);
+    if (t >= 81.85) {
+      d.drawSpeechBubble(845, 1142, 330, 102, 745, 1255, "Pets.com -> $0!!", 27, "#dc2626", 149);
+    }
+  }
+}
+
+// =========================================================================
+// SKIT 13 (83.65 - 88.00s): PAYOFF — "A $1 salary isn't a SACRIFICE — IT'S A SYSTEM."
+// =========================================================================
+function renderSkit13(t) {
+  d.clearWhite();
+  d.drawHandStory(t, [
+    [{ txt: "A $1 salary", at: 83.65, size: 56, bold: true }, { txt: "isn't a", at: 84.45, size: 54 }],
+    [{ txt: "SACRIFICE", at: 84.90, size: 84, col: "#64748b", bold: true, strikeAt: 85.65, strikeCol: "#dc2626" }],
+    [{ txt: "IT'S A SYSTEM.", at: 85.85, size: 96, col: "#dc2626", bold: true, tilt: -0.025 }]
+  ], 225, 108);
+
+  // Left: Real SEC Filing + Calm Reading Weirdo + Green ✓!
+  const lPop = d.easeBack(d.inv(t, 83.75, 84.20));
+  ctx.save(); ctx.translate(290, 955); ctx.scale(lPop, lPop);
+  if (IMGS.nt10q_cover) {
+    ctx.save(); ctx.rotate(-0.06);
+    d.sketchRect(-165, -205, 330, 410, "#ffffff", INK, 5, 154);
+    ctx.drawImage(IMGS.nt10q_cover, -155, -195, 310, 390);
+    ctx.restore();
+  }
+  ctx.fillStyle = "#15803d"; ctx.font = `900 104px ${MARKER_FONT}`; ctx.textAlign = "center";
+  ctx.fillText("✓", 145, -175);
+  d.drawSprite("weirdo_reading", -10, 305, 330, 0);
+  ctx.restore();
+
+  // Right: Crossed-out "$1 PR HEADLINE!" smartphone!
+  const rPop = d.easeBack(d.inv(t, 84.65, 85.10));
+  if (rPop > 0.02) {
+    ctx.save(); ctx.translate(790, 995); ctx.scale(rPop, rPop);
+    d.sketchRect(-160, -250, 320, 500, "#1e293b", INK, 7, 156);
+    d.sketchRect(-140, -205, 280, 405, "#fef2f2", INK, 4, 157);
+    ctx.fillStyle = "#dc2626"; ctx.font = `900 54px ${MARKER_FONT}`; ctx.textAlign = "center";
+    ctx.fillText("\"$1\"", 0, -135);
+    ctx.fillStyle = INK; ctx.font = `900 32px ${MARKER_FONT}`;
+    ctx.fillText("PR HEADLINE", 0, -78);
+    d.drawSprite("cat_scream", 0, 95, 210, -0.05);
+    d.drawRedMarkerX(0, 0, 305, 400, d.inv(t, 85.60, 86.20), "#dc2626", 18);
+    ctx.restore();
+  }
+
+  // Subtle Weird Protocol closing watermark bottom-center (clean handwritten ink, zero bar!)
+  if (t >= 86.10) {
+    const wu = d.easeOut(d.inv(t, 86.10, 86.65));
+    ctx.save(); ctx.globalAlpha = wu;
+    ctx.fillStyle = "#475569"; ctx.font = `700 36px ${HAND_FONT}`; ctx.textAlign = "center";
+    ctx.fillText("Weird Protocol · sacrifice or trick?", W / 2, 1515);
+    ctx.restore();
+  }
+}
+
+// =========================================================================
+// MASTER TIMELINE ROUTER (88.00s with 5 Clean Whiteboard Breather Wipes!)
+// =========================================================================
+window.render = function(t) {
+  if (!d) return;
+  const sec = d.clamp(Number(t) || 0, 0, window.DUR);
+  d.setTime(sec);
+
+  if      (sec < 10.95) renderSkit1(sec);
+  else if (sec < 13.15) renderSkit2(sec);
+  else if (sec < 13.95) drawWhiteboardBreather(sec, 13.15, 13.95, renderSkit2, renderSkit3, "WAIT FOR IT...", "#dc2626");
+  else if (sec < 21.25) renderSkit3(sec);
+  else if (sec < 24.90) renderSkit4(sec);
+  else if (sec < 25.60) drawWhiteboardBreather(sec, 24.90, 25.60, renderSkit4, renderSkit5, "THE REAL TRICK →", "#15803d");
+  else if (sec < 32.10) renderSkit5(sec);
+  else if (sec < 40.30) renderSkit6(sec);
+  else if (sec < 46.75) renderSkit7(sec);
+  else if (sec < 47.45) drawWhiteboardBreather(sec, 46.75, 47.45, renderSkit7, renderSkit8, "SO WHY NOW?", "#dc2626");
+  else if (sec < 54.15) renderSkit8(sec);
+  else if (sec < 62.40) renderSkit9(sec);
+  else if (sec < 63.15) drawWhiteboardBreather(sec, 62.40, 63.15, renderSkit9, renderSkit10, "THE REAL PRESSURE", "#dc2626");
+  else if (sec < 69.00) renderSkit10(sec);
+  else if (sec < 74.75) renderSkit11(sec);
+  else if (sec < 75.30) drawWhiteboardBreather(sec, 74.75, 75.30, renderSkit11, renderSkit12, "WHO REALLY PAYS?", "#111827");
+  else if (sec < 83.65) renderSkit12(sec);
+  else                  renderSkit13(sec);
+};
+window.setTime = window.render;
+
+window.TEXTS = function() {
+  return [{ id: "story", text: (d && d.lastText()) || "Weird Protocol — The $1 Salary Lie", opacity: 1 }];
+};
+
+SCEE.loadImages(SPRITES).then((images) => {
+  IMGS = images;
+  d = SCEE.create(canvas, { images });
+  for (const wt of [0, 2.6, 8.2, 12.2, 13.6, 19.6, 24.4, 25.3, 30.2, 39.2, 46.5, 53.0, 61.5, 65.5, 68.2, 72.5, 79.5, 82.8, 86.8, 0]) {
+    window.render(wt);
+  }
+  window.READY = true;
+  document.body.dataset.ready = "1";
+});
+</script>
+</body>
+</html>

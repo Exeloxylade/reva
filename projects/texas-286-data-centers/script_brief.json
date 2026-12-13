@@ -1,0 +1,153 @@
+{
+  "kind": "factual",
+  "question": "Why are 286 proposed Texas data centers applying for massive ERCOT grid power with zero customers, and why could bank-funded speculative builds hit lenders harder than Pets.com's 2000 IPO bust?",
+  "angle": "Cross-examine ERCOT's December 10, 2026 Data Center State and Community Impact Report and same-day Batch Zero Eligibility Verification and Audit Report (PUCT Project 59142) side by side with live SEC EDGAR balance sheets from CoreWeave (Q3 2026 10-Q and Dec 9, 2026 8-K) and Pets.com (Q3 2000 10-Q and Nov 7, 2000 liquidation 8-K), mapping all 429 Texas sites geographically.",
+  "structure": "1. Hook + ERCOT Dec 10 numbers & full Texas 429-site map (177.4 GW vs 91.1 GW peak, 286 empty / 67%, 61% power, DFW 57% water vs 12% load). 2. Speculative queue-flipping playbook & 54% ownership-churn transfer arcs + $214B tax breaks. 3. Who paid ($4.0T capex, $37B/$80B junk bonds, 15-16% yields vs 7% AA halo, private credit/401k plumbing) + same-day Batch Zero 18 disqualified projects (11,237 MW). 4. The CoreWeave leverage loop ($46.9B debt, $87.5B liabilities, $14M operating income vs $2.02B interest, 2027 $11B maturity wall, Dec 9 warrant raise) vs OpenAI $50B revenue bottleneck. 5. Pets.com 2000 SEC autopsy ($82.5M IPO, $0 long-term bank debt, $719K leases) vs Texas leveraged credit contagion. 6. Honest shakeout verdict separating the 24% cash-backed hyperscalers from speculative empty shells.",
+  "visual_proof": "Animated 2D Texas Data Center Map (EditorialMapKit: 429 sites, 286 crimson empty shells, 54% gold transfer arcs, 18 Batch Zero red-X strikes, Region C DFW water spotlight), ERCOT Dec 10 Impact & Batch Zero tables, CoreWeave Q3 2026 SEC 10-Q debt/income plates, Pets.com Q3 2000 SEC 10-Q balance sheet & Nov 7 2000 8-K, 6-piece domino cascade, and 15% monthly debt clock arithmetic.",
+  "payoff": "Pets.com burned IPO equity with zero long-term bank debt, so stockholders absorbed the 2000 loss without breaking banks; in 2026, ERCOT's filings show 286 uncontracted Texas data center projects chasing double the grid inside a 15-16% junk-debt and private-credit loop, so defaults transmit losses into banks and retirement credit funds while cash-rich hyperscalers survive to buy distressed shells.",
+  "opening": "In 2000, Pets.com built warehouses with no customers and died. In 2026, Texas built 286 data centers with no customers, using bank money.",
+  "ending": "In 2026, ERCOT's own government report proved 286 Texas data centers are chasing double the state's grid with zero customers, wrapped in bank debt and junk bonds.",
+  "claims": [
+    {
+      "line": "On December 10, 2026, ERCOT — the Electric Reliability Council of Texas — filed its Data Center State and Community Impact Report under Public Utility Commission Project 59142. This didn't come from some short-seller on Twitter. It came straight from a mandatory state survey of nearly 56,000 data points submitted by the developers themselves.",
+      "source": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf",
+      "file": "research/ercot_impact_report_dec10_2026.txt",
+      "excerpt": "FILED: December 10, 2026 (PUCT Project No. 59142) — Electric Reliability Council of Texas (ERCOT), Public Utility Commission of Texas (PUCT), and Texas Water Development Board (TWDB)",
+      "calculation": "Survey collected nearly 56,000 data points from 433 responding facilities out of 465 sent mandatory RFIs."
+    },
+    {
+      "line": "ERCOT analyzed 429 data center and crypto-mining projects asking for grid power. Look at the customer column. Out of those 429 facilities, 286 of them — 67% — reported having NO end-use customer under contract. Zero. Only 24% had confirmed customers covering their full planned capacity. Those 286 uncontracted projects make up 61% of ALL the electricity requested across Texas.",
+      "source": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf",
+      "file": "research/ercot_impact_report_dec10_2026.txt",
+      "excerpt": "Out of the 429 analyzed facilities, 286 facilities (67%, roughly two-thirds) self-reported having NO end-use customer under contract for their computing capacity. Only 24% reported confirmed customers for all planned capacity.",
+      "calculation": "286 / 429 = 66.7% (~67%), accounting for 61% of all requested grid power demand."
+    },
+    {
+      "line": "Now pull up the Texas map and look at where those 429 sites cluster — from frontier natural-gas bids in the Permian Basin and West Texas, to Abilene's 1.2 gigawatt Stargate hub and Vantage's 1.4 gigawatt Frontier campus, to nearly 90 projects packed around Dallas-Fort Worth, over 50 along Austin and San Antonio, and heavy industrial lines around Houston. Together they asked for 177.4 gigawatts of grid capacity, climbing to 184.3 gigawatts by 2032. Texas's all-time peak electricity record — every home, AC unit, factory, and refinery combined — is only 91.1 gigawatts.",
+      "source": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf",
+      "file": "research/ercot_impact_report_dec10_2026.txt",
+      "excerpt": "Those 429 surveyed facilities requested 177.4 gigawatts (GW) of grid capacity (with projected gross peak demand reaching 184.3 GW by 2032 including expansions and on-site generation).",
+      "calculation": "ERCOT record peak is 91.1 GW (177.4 / 91.1 = 1.95x). Regional hubs from coreweave_openai_debt_2026.txt: Abilene 1.2 GW Stargate, Shackelford 1.4 GW Vantage Frontier, DFW nearly 90 sites, Austin-San Antonio over 50 sites."
+    },
+    {
+      "line": "Look at Region C — Dallas-Fort Worth — right on the map. DFW is just 12% of requested grid power, yet it demands 57% of ALL requested water withdrawal, adding an estimated 3% to the region's drought-of-record shortfall. Meanwhile, 89% of heat-rejection facilities plan closed-loop cooling to save water — pulling EVEN MORE peak summer electricity right when the Texas grid sweats hardest — while 118 large loads totaling 66 gigawatts plan massive on-site backup diesel generators covering at least 50% of their peak load under Texas Senate Bill 6.",
+      "source": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf",
+      "file": "research/ercot_impact_report_dec10_2026.txt",
+      "excerpt": "Region C (Dallas-Fort Worth) accounts for 57% of total requested water withdrawal while representing only 12% of requested grid demand (6 of the 9 largest planned water-withdrawing data centers sit in DFW, adding ~3% to the region's drought-of-record shortfall). 89% of reporting heat-rejection facilities plan closed-loop non-evaporative cooling",
+      "calculation": "Backup power: 118 large loads totaling 66 GW reported on-site backup generation covering at least 50% of gross peak demand under Senate Bill 6."
+    },
+    {
+      "line": "Step one: option cheap flat scrubland out in West Texas — Pecos County, Reeves County, or near Abilene, where single frontier sites pitch up to 5 gigawatts.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+      "file": "research/coreweave_openai_debt_2026.txt",
+      "excerpt": "West Texas / Permian Basin (Pecos and Reeves counties) hosts massive 5+ GW frontier proposals relying on co-located natural gas turbines; Dallas-Fort Worth hosts nearly 90 planned/active facilities; Austin-San Antonio hosts over 50 projects."
+    },
+    {
+      "line": "Fully 54% of Texas data center facilities — representing 64% of all requested grid power — reported either an ownership change in the past 24 months or a pending sale right now. Watch those gold arcs jump across the Texas map. Over half of these projects are already flipping hands — option the dirt, lock the queue spot, mark up the paper, and flip the ticket to the next speculator at a higher valuation before a single GPU rack boots up! Plus 24% reported at least one entity in their ownership chain headquartered outside the United States.",
+      "source": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf",
+      "file": "research/ercot_impact_report_dec10_2026.txt",
+      "excerpt": "Ownership churn: 54% of data center facilities (representing 64% of requested grid demand) reported either a change in ownership within the past 24 months or a pending/anticipated change in ownership. 24% reported at least one entity in their ownership chain headquartered outside the United States."
+    },
+    {
+      "line": "Developers told ERCOT they expect 214 billion dollars in combined state, local, and federal tax breaks — roughly 167 billion in Texas sales tax exemptions and 42 billion in local property abatements. Yet only 16% admitted tax breaks were the primary reason they picked Texas! Meanwhile, basic local community checks lagged miles behind: only 22% finished a noise study, 21% did a traffic study, and just 6% completed a lighting assessment.",
+      "source": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf",
+      "file": "research/ercot_impact_report_dec10_2026.txt",
+      "excerpt": "Developers anticipated roughly $214 billion in combined state, local, and federal tax breaks over project lifespans (~$167 billion Texas state sales and use tax exemptions + ~$42 billion local property tax abatements), yet only 16% cited tax incentives as the primary driver for choosing Texas.",
+      "calculation": "Community studies in same ERCOT report: 22% completed noise study, 21% traffic study, 6% lighting assessment."
+    },
+    {
+      "line": "ERCOT's December 10 report tallies roughly 4.0 trillion dollars in developer-projected capex at full buildout across Texas.",
+      "source": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf",
+      "file": "research/ercot_impact_report_dec10_2026.txt",
+      "excerpt": "Capital expenditure: Developers projected approximately $4.0 trillion in total gross capital investment at full buildout across Texas.",
+      "calculation": "Report dated December 10, 2026."
+    },
+    {
+      "line": "Out of roughly 80 billion dollars in recent data center bonds tracked by credit analysts, nearly half — around 37 billion dollars — carries junk ratings below investment grade.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+      "file": "research/coreweave_openai_debt_2026.txt",
+      "excerpt": "Across roughly $80 billion in recent data center bonds, nearly half (~$37 billion) carry junk (below-BBB) ratings."
+    },
+    {
+      "line": "While bank loans directly backed by AA-rated Big Tech contracts price closer to 7%, yields on standalone speculative AI infrastructure bonds jumped into the 15% to 16% range — more than DOUBLE the borrowing cost. Run the simple math on screen. Borrow one billion dollars at 15% interest and you owe 150 million dollars a year — twelve and a half million dollars EVERY SINGLE MONTH.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+      "file": "research/coreweave_openai_debt_2026.txt",
+      "excerpt": "driving yields to maturity into the 15% to 16% range (crossing distressed thresholds). By contrast, bank-backed facilities tied to AA-rated investment-grade Big Tech contracts priced closer to 7%.",
+      "calculation": "$1,000 million principal * 15% annual interest = $150 million per year; $150M / 12 months = $12.5M per month."
+    },
+    {
+      "line": "Following Governor Greg Abbott's directive, ERCOT published its Batch Zero Eligibility Verification and Audit Report auditing large loads of 75 megawatts or more. Out of 344 evaluated projects totaling 180,072 megawatts — roughly 180 gigawatts — ERCOT DISQUALIFIED 18 projects on the spot. Eleven thousand two hundred thirty-seven megawatts — 11.2 gigawatts — yanked straight out of the Batch Zero queue. Twelve failed under Base Load pathway 9.2.1.1(e) for 7,589 megawatts, and six failed under Studied Load for 3,648 megawatts.",
+      "source": "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf",
+      "file": "research/ercot_batch_zero_dec10_2026.txt",
+      "excerpt": "Total evaluated under Batch Zero framework: 344 large-load projects representing 180,072 MW (approximately 180 GW)",
+      "calculation": "75 MW threshold; 18 disqualified = 11,237 MW (~11.2 GW): 12 Base Load 9.2.1.1(1)(e) (7,589 MW) + 6 Studied Load 9.2.1.2(1) (3,648 MW) = 11,237 MW; PUCT review Dec 17, 2026; Batch Zero studies resume Jan 2027."
+    },
+    {
+      "line": "Regulators review those disqualifications at the Public Utility Commission's December 17, 2026 open meeting before Batch Zero studies resume in January 2027.",
+      "source": "https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf",
+      "file": "research/ercot_batch_zero_dec10_2026.txt",
+      "excerpt": "Findings submitted to the Public Utility Commission of Texas (PUCT) Project No. 59142 for open meeting review on December 17, 2026, with active Batch Zero interconnection studies slated to resume in January 2027."
+    },
+    {
+      "line": "Put CoreWeave's real Q3 2026 Form 10-Q — filed with the SEC on November 12, 2026 — straight onto the cutting mat. As of September 30, 2026, CoreWeave reported 91.5 billion dollars in total assets against 87.5 billion dollars in total liabilities, leaving just 4.0 billion dollars in stockholders' equity. Carrying debt hit 46.9 billion dollars — 41.6 billion recourse plus 5.3 billion in non-recourse SPVs — on top of 18.7 billion dollars in operating lease liabilities. Even scarier? Look at its SEC maturity wall: 2.4 billion due in the rest of 2026, then a massive 11.0 billion maturing in 2027 alone, followed by 5.5 billion in 2028, 4.7 billion in 2029, and 4.2 billion in 2030.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+      "file": "research/coreweave_openai_debt_2026.txt",
+      "excerpt": "CoreWeave Q3 2026 Form 10-Q (period ended September 30, 2026, filed November 12, 2026): Total assets $91,481 million ($91.5 billion); Total liabilities $87,456 million ($87.5 billion); Stockholders' equity roughly $4.0 billion.",
+      "calculation": "Recourse $41.6B + non-recourse $5.3B = $46.9B carrying debt; operating leases $18.7B; maturities 2026 $2.4B, 2027 $11.0B, 2028 $5.5B, 2029 $4.7B, 2030 $4.2B."
+    },
+    {
+      "line": "In the first nine months of 2026, CoreWeave booked 8.31 billion dollars in revenue — and just 14 million dollars in operating income! Fourteen million on over eight billion in sales. Now look one line lower at net interest expense. Two point zero two BILLION dollars in nine months — 846 million dollars in Q3 ALONE, over four times its 207 million third-quarter operating profit — driving a 2.08 billion dollar net loss.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+      "file": "research/coreweave_openai_debt_2026.txt",
+      "excerpt": "Nine months ended September 30, 2026: Revenue $8,314 million ($8.31 billion); Operating income $14 million; Interest expense, net $2,022 million ($2.02 billion; $846 million in Q3 2026 alone vs $207 million Q3 operating income); Net loss $2,075 million ($2.08 billion)."
+    },
+    {
+      "line": "Look at CoreWeave's own SEC debt table: its DDTL 1.0 facility pays a 15% effective interest rate, its Magnetar loan 12%, and its DDTL 2.0 and 5.5 lines 11%. By late 2026, bond traders marked its unsecured 2031 and 2032 senior notes down into the high seventies and low eighties cents on the dollar, shoving market yields into that 15% to 16% distressed zone. And on December 7 through December 9, 2026, CoreWeave filed a Form 8-K tapping J.P. Morgan to sell 7 million shares, 43 million pre-funded warrants, and 50 million detachable warrants.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+      "file": "research/coreweave_openai_debt_2026.txt",
+      "excerpt": "Effective interest rates in CoreWeave 10-Q debt table: DDTL 1.0 Facility 15% ($1,139M), Magnetar Loan 12% ($195M), DDTL 2.0 11% ($2,796M), DDTL 5.5 11% ($1,555M)",
+      "calculation": "Dec 7-9, 2026 Form 8-K: 7 million shares, 43 million pre-funded warrants, 50 million detachable warrants; 2031 and 2032 notes trading at 15%-16% yields."
+    },
+    {
+      "line": "CoreWeave's SEC filings show over 22 billion dollars in OpenAI compute agreements — including an 11.9 billion framework and a 6.5 billion order form financed via SPV loans like its 2.6 billion dollar DDTL 3.0 line syndicated by Morgan Stanley, MUFG, and Goldman Sachs. Yet the Financial Times and Reuters reported OpenAI's annualized revenue run rate stalled near 50 billion dollars — roughly 18 to 20 billion below earlier 68 to 70 billion investor chatter once partner accounting was stripped out.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+      "file": "research/coreweave_openai_debt_2026.txt",
+      "excerpt": "Financial Times and Reuters reported OpenAI's annualized revenue run rate tracked around $50 billion (roughly $18 billion to $20 billion below earlier $68B-$70B projections circulated among investors due to gross vs net partner accounting), while CoreWeave holds over $22 billion in multi-year OpenAI compute contracts (including $11.9 billion framework through Oct 2030 and $6.5 billion Sept 2025 order form through May 2031) funded through GPU-backed SPV debt facilities (such as the $2.6 billion DDTL 3.0 facility"
+    },
+    {
+      "line": "In February 2000, Pets.com went public on NASDAQ under ticker IPET, raising 82.5 million dollars at eleven dollars a share, running a 1.2 million Super Bowl sock puppet ad, and leasing fulfillment warehouses — like its distribution hub on Dowe Avenue in Union City, California. Look at its unit economics in the SEC filings: pet retail runs on razor-thin 2% to 4% margins, yet Pets.com shipped bulky forty-pound kibble bags roughly 27% below cost! Nine months of 1999 brought 619,000 dollars in sales against 11.8 million in marketing. Nine months of 2000 hit 25.8 million in sales against 32.7 million in cost of goods — losing 6.9 million BEFORE spending 60.7 million on ads, racking up an 84.9 million dollar net loss.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+      "file": "research/coreweave_openai_debt_2026.txt",
+      "excerpt": "February 11, 2000 IPO (NASDAQ: IPET) sold 7,500,000 shares at $11.00 per share raising $82.5 million (peaked at $14.00, closed Dec 29, 2000 at $0.09375, roughly 9 cents). Aired a $1.2 million Super Bowl sock puppet commercial in January 2000, sold heavy pet supplies roughly 27% below cost in a 2%-4% margin retail industry",
+      "calculation": "9M 1999: $619,000 sales vs $11.8M marketing; 9M 2000: $25.8M sales - $32.7M COGS = -$6.9M gross loss, $60.7M marketing, $84.9M net loss (verified in research/sec_pets_10q_q3_2000.txt)."
+    },
+    {
+      "line": "Merrill Lynch pitched more than 50 potential buyers. Nobody bit. Item 5 of Pets.com's November 7, 2000 Form 8-K states that by nine a.m., with zero viable offers, the board shut down operations, laid off 255 of 320 workers, and auctioned its warehouse gear and Sock Puppet brand. By December 29, 2000, the stock closed at nine cents — dead 268 days after its IPO.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1100683/000109581100004383/f66158e8-k.txt",
+      "file": "research/sec_pets_8k_2000_11_07.txt",
+      "excerpt": "ITEM 5. OTHER EVENTS On November 4, 2000, the Board of Directors of the Company decided, if no viable offers to acquire or fund capital into the Company are received by 9.00 a.m. on November 7, 2000, to begin the orderly wind down of its operations, layoff of approximately 255 of its 320 employees",
+      "calculation": "Form 8-K filed Nov 7, 2000; Merrill Lynch contacted 50+ prospects (sec_pets_10k_2000.txt); closed Dec 29, 2000 at $0.09375; Feb 11 to Nov 6, 2000 = 268 days."
+    },
+    {
+      "line": "NOW look at Pets.com's September 30, 2000 balance sheet — five weeks before liquidation — because THIS column changes everything. How much long-term bank debt did Pets.com owe? ZERO. It held 78.0 million dollars in assets, 23.1 million still in cash, 9.0 million in routine payables, and just 719,000 dollars in capital leases.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1100683/000089161800005138/f67369e10-q.txt",
+      "file": "research/sec_pets_10q_q3_2000.txt",
+      "excerpt": "Total assets ............................................ $ 78,046",
+      "calculation": "Sept 30, 2000 (in thousands): Cash $23,065 ($23.1M), Total assets $78,046 ($78.0M), Total current liabilities $9,034 ($9.0M), Capital lease obligations long term $719 ($719,000), long-term bank debt $0."
+    },
+    {
+      "line": "Global banks like Morgan Stanley, Goldman Sachs, JPMorgan, and MUFG syndicate multi-billion-dollar credit lines, while private credit titans — Blackstone, Blue Owl, Apollo, and Carlyle — pack GPU and data center loans into Business Development Companies and semi-liquid credit funds distributed across wealth platforms and 401k-adjacent retirement menus.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+      "file": "research/coreweave_openai_debt_2026.txt",
+      "excerpt": "Major banks (Morgan Stanley, Goldman Sachs, JPMorgan, MUFG) and private credit giants (Blackstone, Blue Owl, Apollo, Carlyle) fund leveraged data-center debt and semi-liquid Business Development Companies (BDCs) increasingly distributed into retirement, wealth, and 401(k)-adjacent credit funds.",
+      "calculation": "401k refers to 401(k) retirement accounts."
+    },
+    {
+      "line": "Just like 2001 survivors scooped up dark fiber.",
+      "source": "https://www.sec.gov/Archives/edgar/data/1100683/000109581101002065/f71096e10-k.txt",
+      "file": "research/sec_pets_10k_2000.txt",
+      "excerpt": "approximately $2,018,060 as of March 26, 2001, based upon the closing sale price",
+      "calculation": "Post-2000 dot-com liquidation period in 2001 as Pets.com wound down assets."
+    }
+  ]
+}

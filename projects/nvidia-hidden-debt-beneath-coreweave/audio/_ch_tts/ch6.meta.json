@@ -1,0 +1,20 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "endpoint": "v1beta/interactions",
+  "mode": "1-shot",
+  "requests_used": 1,
+  "used_key_index": 1,
+  "turns_count": 7,
+  "spoken_words_approx": 266,
+  "speakers": [
+    {
+      "speaker": "Narrator",
+      "voice": "en-gb-advisor-10"
+    }
+  ],
+  "wav_bytes": 6204080,
+  "sample_rate": 24000,
+  "duration_sec": 129.251,
+  "tempo_policy": "natural_1.00x_no_timestretch",
+  "out_wav": "C:\\Users\\Ahmad\\OneDrive\\Documents\\A AGENTIC AI WORKS\\Agentic AI\\REVA\\projects\\nvidia-hidden-debt-beneath-coreweave\\audio\\_ch_tts\\ch6.wav"
+}

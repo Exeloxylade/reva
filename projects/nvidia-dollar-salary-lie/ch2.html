@@ -1,0 +1,1948 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Weird Protocol EP2 — Ch2: The $1 Salary Trick</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0b0e17; }
+  #fx { display: block; width: 1920px; height: 1080px; background: #0b0e17; }
+</style>
+</head>
+<body>
+<canvas id="fx" width="1920" height="1080"></canvas>
+<script src="shared/scee_draw.js"></script>
+<script src="shared/ep2_anim.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  const DUR = 222.490;
+  window.DUR = DUR;
+
+  // Exact local_anchors from audio/chapter_map.json (Ch2: 81.380s -> 303.870s)
+  const A = {
+    CH2_START: 0.18,
+    TAX_CODE: 8.94,
+    TAX_37: 16.81,
+    TAX_CA: 24.26,
+    TAX_ONE_DOLLAR: 34.34,
+    COMP_MATH: 48.18,
+    COMP_24M: 58.17,
+    COMP_36M: 72.29,
+    COMP_STEAK: 80.95,
+    BBD_INTRO: 91.38,
+    BBD_NAME: 110.38,
+    BBD_STEP1: 114.62,
+    BBD_STEP2: 128.54,
+    BBD_STEP3: 166.70,
+    JOBS: 193.90,
+    ZUCK: 202.90,
+    COVER_ENGINE: 217.16,
+  };
+
+  // 43 frame-exact SFX cues (~11.6 events/min, strict vault whitelist)
+  const EV = [
+    // Chapter 2 Divider (0.00 -> 3.40)
+    { t: 0.08, type: "whoosh_deep", gain: 0.65, pan: 0.00 },
+    { t: 3.15, type: "whoosh_sweep", gain: 0.62, pan: 0.00 },
+
+    // Scene 2A: The Tax Code & IRS Woodchipper (3.40 -> 48.00)
+    { t: 4.10, type: "pop_clean", gain: 0.58, pan: 0.00 },
+    { t: 8.94, type: "paper_rustle", gain: 0.72, pan: -0.35 },
+    { t: 16.81, type: "anvil_drop", gain: 0.78, pan: -0.35 },
+    { t: 20.42, type: "paper_swipe", gain: 0.74, pan: -0.30 },
+    { t: 24.26, type: "anvil_drop", gain: 0.80, pan: -0.35 },
+    { t: 28.58, type: "vine_boom", gain: 0.72, pan: -0.25 },
+    { t: 34.34, type: "whoosh_light", gain: 0.62, pan: 0.35 },
+    { t: 37.42, type: "cash_chime", gain: 0.74, pan: 0.35 },
+    { t: 41.14, type: "pop_clean", gain: 0.56, pan: 0.30 },
+    { t: 43.54, type: "pop_clean", gain: 0.56, pan: 0.30 },
+    { t: 47.68, type: "whoosh_deep", gain: 0.65, pan: 0.00 },
+
+    // Scene 2B-1: $36.3M SEC Proxy Breakdown on Cutting Mat (48.00 -> 80.50)
+    { t: 48.20, type: "paper_rustle", gain: 0.78, pan: -0.20 },
+    { t: 54.14, type: "swish", gain: 0.62, pan: -0.15 },
+    { t: 59.35, type: "money_counter", gain: 0.58, pan: 0.15 },
+    { t: 63.76, type: "cash_chime", gain: 0.72, pan: 0.25 },
+    { t: 67.40, type: "coin_clink", gain: 0.68, pan: 0.25 },
+    { t: 72.29, type: "vine_boom", gain: 0.76, pan: 0.00 },
+    { t: 75.80, type: "ui_click", gain: 0.70, pan: -0.10 },
+    { t: 80.22, type: "whoosh_light", gain: 0.60, pan: 0.00 },
+
+    // Scene 2B-2: Luxury Steakhouse Comedy Skit (80.50 -> 91.38)
+    { t: 81.00, type: "pop_clean", gain: 0.60, pan: 0.00 },
+    { t: 82.25, type: "marker_scribble", gain: 0.74, pan: -0.35 },
+    { t: 84.50, type: "cash_chime", gain: 0.72, pan: 0.30 },
+    { t: 89.20, type: "bruh", gain: 0.76, pan: -0.40 },
+
+    // Scene 2C-1: Whiteboard Interlude (91.38 -> 110.38)
+    { t: 91.42, type: "whoosh_sweep", gain: 0.60, pan: 0.00 },
+    { t: 95.30, type: "marker_scribble", gain: 0.68, pan: 0.00 },
+    { t: 102.30, type: "pop_clean", gain: 0.58, pan: 0.35 },
+    { t: 106.30, type: "anvil_drop", gain: 0.84, pan: 0.00 },
+    { t: 107.60, type: "comic_boing", gain: 0.62, pan: 0.00 },
+
+    // Scene 2C-2: BUY, BORROW, DIE Animated Conveyor Belt (110.38 -> 193.90)
+    { t: 110.38, type: "whoosh_deep", gain: 0.66, pan: 0.00 },
+    { t: 114.62, type: "ui_click", gain: 0.74, pan: -0.40 },
+    { t: 124.63, type: "apple_pay", gain: 0.72, pan: -0.35 },
+    { t: 128.54, type: "ui_click", gain: 0.74, pan: 0.00 },
+    { t: 138.20, type: "money_counter", gain: 0.58, pan: 0.05 },
+    { t: 146.20, type: "cash_chime", gain: 0.76, pan: 0.10 },
+    { t: 166.70, type: "ui_click", gain: 0.76, pan: 0.40 },
+    { t: 178.10, type: "swish", gain: 0.72, pan: 0.40 },
+    { t: 187.40, type: "apple_pay", gain: 0.74, pan: 0.35 },
+
+    // Scene 2D: Hall of Fame $1 Club Gallery (193.90 -> 222.49)
+    { t: 193.62, type: "whoosh_deep", gain: 0.68, pan: 0.00 },
+    { t: 194.05, type: "pop_clean", gain: 0.64, pan: -0.40 },
+    { t: 202.95, type: "pop_clean", gain: 0.64, pan: 0.00 },
+    { t: 210.45, type: "cash_chime", gain: 0.74, pan: 0.40 },
+    { t: 217.16, type: "vine_boom", gain: 0.78, pan: 0.00 },
+    { t: 222.10, type: "whoosh_deep", gain: 0.68, pan: 0.00 },
+  ];
+  window.EV = EV;
+
+  const canvas = document.getElementById("fx");
+  const ctx = canvas.getContext("2d");
+
+  const SPRITES = {
+    weirdo_idle_talk: "shared/sprites/weirdo_idle_talk.png",
+    weirdo_idle_blink: "shared/sprites/weirdo_idle_blink.png",
+    weirdo_deadpan_idle: "shared/sprites/weirdo_deadpan_idle.png",
+    weirdo_pointer_talk: "shared/sprites/weirdo_pointer_talk.png",
+    weirdo_pointer_blink: "shared/sprites/weirdo_pointer_blink.png",
+    weirdo_deadpan_pointer: "shared/sprites/weirdo_deadpan_pointer.png",
+    weirdo_walk_a: "shared/sprites/weirdo_walk_a.png",
+    weirdo_walk_b: "shared/sprites/weirdo_walk_b.png",
+    weirdo_panic_fire: "shared/sprites/weirdo_panic_fire.png",
+    weirdo_panic_fire_b: "shared/sprites/weirdo_panic_fire_b.png",
+    weirdo_smug_shades: "shared/sprites/weirdo_smug_shades.png",
+    weirdo_rich_lounger: "shared/sprites/weirdo_rich_lounger.png",
+    weirdo_thinking_glasses: "shared/sprites/weirdo_thinking_glasses.png",
+    frog_greedy: "shared/sprites/frog_greedy.png",
+    cat_unimpressed: "shared/sprites/cat_unimpressed.png",
+    cat_thinking: "shared/sprites/cat_thinking.png",
+    cat_sleeping: "shared/sprites/cat_sleeping.png",
+    debt_bag: "shared/sprites/debt_bag.png",
+  };
+
+  let d = null;
+  let ep = null;
+
+  // =========================================================================
+  // HELPER DRAWING PRIMITIVES (ZERO ctx.shadowBlur!)
+  // =========================================================================
+  function fillRoundRect(x, y, w, h, r, fill, stroke, lw) {
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, r);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke && lw) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+  }
+
+  function drawGear(cx, cy, r, teeth, rot, fill, stroke) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rot);
+    ctx.fillStyle = fill;
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    const step = (Math.PI * 2) / (teeth * 2);
+    for (let i = 0; i < teeth * 2; i++) {
+      const a = i * step;
+      const rad = i % 2 === 0 ? r : r * 0.76;
+      const px = Math.cos(a) * rad;
+      const py = Math.sin(a) * rad;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "#1e293b";
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.30, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawPaycheck(cx, cy, w, h, amountTxt, tint, rot) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rot || 0);
+    // Offset shadow
+    ctx.fillStyle = "rgba(15,23,42,0.16)";
+    ctx.fillRect(-w / 2 + 6, -h / 2 + 8, w, h);
+    d.sketchRect(-w / 2, -h / 2, w, h, tint || "#ecfdf5", "#111827", 4, 21);
+    // Inner decorative border
+    ctx.strokeStyle = "#059669";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(-w / 2 + 10, -h / 2 + 10, w - 20, h - 20);
+    // Top micro label
+    ctx.fillStyle = "#065f46";
+    ctx.font = `800 15px ${ep.FONT_MONO}`;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText("PAY TO THE ORDER OF", -w / 2 + 20, -h / 2 + 26);
+    // Amount pill
+    ctx.fillStyle = "#ffffff";
+    ctx.strokeStyle = "#065f46";
+    ctx.lineWidth = 2.5;
+    ctx.fillRect(-w / 2 + 18, -10, w - 36, 46);
+    ctx.strokeRect(-w / 2 + 18, -10, w - 36, 46);
+    ctx.fillStyle = "#0f172a";
+    ctx.font = `900 30px ${ep.FONT_BOLD}`;
+    ctx.textAlign = "center";
+    ctx.fillText(amountTxt, 0, 14);
+    // Signature squiggle
+    ctx.strokeStyle = "#475569";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(w * 0.08, h * 0.36);
+    ctx.quadraticCurveTo(w * 0.22, h * 0.26, w * 0.36, h * 0.36);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // SCENE 2A (3.40 -> 48.00): THE TAX CODE & IRS WOODCHIPPER
+  // =========================================================================
+  function renderScene2A(t) {
+    const shakeAt = t >= A.TAX_CA ? A.TAX_CA : (t >= A.TAX_37 ? A.TAX_37 : null);
+    ep.withCamera(t, 3.4, 48.0, {
+      z0: 1.0, z1: 1.024, x0: 0, x1: 0, y0: 4, y1: -4,
+      shakeAt, shakeDur: 0.32, shakeAmp: 9,
+    }, () => {
+      ep.drawEditorialCanvas(t, "CHAPTER 02 · THE TAX CODE", "ORDINARY INCOME VS. $1 SALARY");
+      ep.drawHeadline("THE TAX CODE LOOPHOLE", 104, { size: 52, col: "#111827", underline: "#dc2626" });
+
+      // ---- LEFT PANEL: REGULAR PAYCHECK vs IRS SHREDDER ----
+      const lIn = d.easeBack(d.inv(t, 3.6, 4.2));
+      const lx = 96, ly = 160, lw = 810, lh = 835;
+      ctx.save();
+      ctx.translate(lx + lw / 2, ly + lh / 2);
+      ctx.scale(Math.max(0.02, lIn), Math.max(0.02, lIn));
+      ctx.translate(-(lx + lw / 2), -(ly + lh / 2));
+
+      // Offset card shadow + frame
+      ctx.fillStyle = "rgba(15,23,42,0.10)";
+      ctx.fillRect(lx + 10, ly + 12, lw, lh);
+      fillRoundRect(lx, ly, lw, lh, 14, "#fffafa", "#111827", 4.5);
+      // Crimson header bar
+      ctx.fillStyle = "#991b1b";
+      ctx.beginPath();
+      ctx.roundRect(lx, ly, lw, 64, [14, 14, 0, 0]);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `900 24px ${ep.FONT_MONO}`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("REGULAR PAYCHECK · ORDINARY INCOME", lx + lw / 2, ly + 33);
+      ep.trackText("2a_lhdr", "REGULAR PAYCHECK · ORDINARY INCOME", lx + 20, ly + 12, lw - 40, 42);
+
+      // Paycheck entering IRS Shredder (x=145..585)
+      const shredX = 165, shredY = 445, shredW = 390, shredH = 195;
+      const isShredding = t >= A.TAX_37;
+      const overdrive = t >= A.TAX_CA;
+      const bladeSpeed = overdrive ? 14 : (isShredding ? 8.5 : 1.6);
+
+      // Feed paycheck from above into the mouth of shredder
+      const checkEnter = d.easeOut(d.inv(t, A.TAX_CODE, A.TAX_CODE + 0.8));
+      const feedProgress = d.inv(t, A.TAX_37, A.TAX_CA + 4.0);
+      const checkY = d.lerp(245, 455, d.clamp(checkEnter * 0.28 + feedProgress * 0.72, 0, 1));
+      if (checkEnter > 0.02) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(shredX - 20, ly + 66, shredW + 40, shredY - (ly + 66) + 12);
+        ctx.clip();
+        const vib = isShredding ? Math.sin(t * 58) * (overdrive ? 4.5 : 2.5) : 0;
+        drawPaycheck(shredX + shredW / 2 + vib, checkY, 270, 128, "$1,500,000", "#fef3c7", Math.sin(t * 2) * 0.02);
+        ctx.restore();
+      }
+
+      // Continuous shredded crimson paper confetti falling from bottom slot!
+      if (isShredding) {
+        const stripCount = overdrive ? 18 : 10;
+        ctx.save();
+        for (let i = 0; i < stripCount; i++) {
+          const cycle = ((t * (overdrive ? 1.85 : 1.15) + d.rand(i * 19 + 3)) % 1);
+          const sx = shredX + 36 + d.rand(i * 31 + 7) * (shredW - 72);
+          const sy = shredY + shredH - 6 + cycle * 140;
+          const srot = (d.rand(i * 13) - 0.5) * 1.4 + cycle * 2.2;
+          ctx.save();
+          ctx.translate(sx, sy);
+          ctx.rotate(srot);
+          ctx.globalAlpha = 1 - Math.pow(cycle, 2.2);
+          ctx.fillStyle = i % 3 === 0 ? "#dc2626" : (i % 3 === 1 ? "#ef4444" : "#fca5a5");
+          ctx.fillRect(-5, -16, 10, 32);
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      // IRS Woodchipper / Shredder Machine Body
+      const machVibX = isShredding ? Math.sin(t * 64) * (overdrive ? 3.5 : 1.8) : 0;
+      const mx = shredX + machVibX, my = shredY;
+      // Steel intake hopper mouth
+      ctx.fillStyle = "#334155";
+      ctx.strokeStyle = "#111827";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(mx + 22, my - 34);
+      ctx.lineTo(mx + shredW - 22, my - 34);
+      ctx.lineTo(mx + shredW - 50, my + 8);
+      ctx.lineTo(mx + 50, my + 8);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Spinning metallic saw gears inside the shredder mouth
+      for (let g = 0; g < 5; g++) {
+        const gx = mx + 72 + g * 62;
+        drawGear(gx, my + 4, 24, 8, t * bladeSpeed * (g % 2 === 0 ? 1 : -1), "#cbd5e1", "#0f172a");
+      }
+
+      // Main heavy steel shredder housing
+      ctx.fillStyle = "rgba(15,23,42,0.22)";
+      ctx.fillRect(mx + 8, my + 12, shredW, shredH - 8);
+      fillRoundRect(mx, my + 4, shredW, shredH - 8, 12, "#1e293b", "#111827", 4.5);
+
+      // Caution red/yellow industrial stripe across top edge
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(mx + 4, my + 8, shredW - 8, 22);
+      ctx.clip();
+      ctx.fillStyle = "#facc15";
+      ctx.fillRect(mx + 4, my + 8, shredW - 8, 22);
+      ctx.fillStyle = "#dc2626";
+      for (let sx = mx - 20; sx < mx + shredW + 20; sx += 32) {
+        ctx.beginPath();
+        ctx.moveTo(sx, my + 30);
+        ctx.lineTo(sx + 14, my + 8);
+        ctx.lineTo(sx + 28, my + 8);
+        ctx.lineTo(sx + 14, my + 30);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Red "IRS TAX SHREDDER" nameplate
+      fillRoundRect(mx + 52, my + 58, shredW - 104, 72, 8, "#dc2626", "#facc15", 3.5);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `900 30px ${ep.FONT_BOLD}`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("IRS TAX SHREDDER", mx + shredW / 2, my + 95);
+      ep.trackText("2a_shred", "IRS TAX SHREDDER", mx + 52, my + 58, shredW - 104, 72);
+
+      // Glowing status LEDs
+      const ledOn = Math.floor(t * (overdrive ? 10 : 4)) % 2 === 0;
+      ctx.fillStyle = isShredding && ledOn ? "#ef4444" : "#7f1d1d";
+      ctx.beginPath(); ctx.arc(mx + 34, my + 158, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = `800 16px ${ep.FONT_MONO}`;
+      ctx.textAlign = "left";
+      ctx.fillText(overdrive ? "MODE: MAX HAIRCUT (~50%)" : (isShredding ? "MODE: TOP BRACKET (37%)" : "STATUS: READY"), mx + 54, my + 159);
+
+      // Particle bursts on tax slams
+      ep.drawParticleBurst(mx + shredW / 2, my + 10, t, A.TAX_37, "#ef4444", 18);
+      ep.drawParticleBurst(mx + shredW / 2, my + 10, t, A.TAX_CA, "#dc2626", 22);
+
+      // Right-column Tax Stack Readouts inside Left Panel (x=590..885)
+      const tx = 588, tw = 292;
+      if (t >= A.TAX_37) {
+        const u1 = d.easeBack(d.inv(t, A.TAX_37, A.TAX_37 + 0.35));
+        ctx.save();
+        ctx.translate(tx + tw / 2, 300);
+        ctx.scale(Math.max(0.02, u1), Math.max(0.02, u1));
+        fillRoundRect(-tw / 2, -46, tw, 92, 10, "#fee2e2", "#dc2626", 4);
+        ctx.fillStyle = "#b91c1c";
+        ctx.font = `900 38px ${ep.FONT_BOLD}`;
+        ctx.textAlign = "center";
+        ctx.fillText("-37.0%", 0, -10);
+        ctx.fillStyle = "#7f1d1d";
+        ctx.font = `800 18px ${ep.FONT_MONO}`;
+        ctx.fillText("FEDERAL TOP BRACKET", 0, 24);
+        ctx.restore();
+        ep.trackText("2a_fed", "-37.0% FEDERAL TOP BRACKET", tx, 254, tw, 92);
+      }
+
+      if (t >= A.TAX_CA) {
+        const u2 = d.easeBack(d.inv(t, A.TAX_CA, A.TAX_CA + 0.35));
+        ctx.save();
+        ctx.translate(tx + tw / 2, 418);
+        ctx.scale(Math.max(0.02, u2), Math.max(0.02, u2));
+        fillRoundRect(-tw / 2, -46, tw, 92, 10, "#fecaca", "#991b1b", 4);
+        ctx.fillStyle = "#991b1b";
+        ctx.font = `900 38px ${ep.FONT_BOLD}`;
+        ctx.textAlign = "center";
+        ctx.fillText("-13.3%", 0, -10);
+        ctx.fillStyle = "#7f1d1d";
+        ctx.font = `800 18px ${ep.FONT_MONO}`;
+        ctx.fillText("CALIFORNIA STATE TAX", 0, 24);
+        ctx.restore();
+        ep.trackText("2a_ca", "-13.3% CALIFORNIA STATE TAX", tx, 372, tw, 92);
+      }
+
+      // Take-home bar meter (x=588..880, y=490..638)
+      if (t >= A.TAX_CODE + 1.0) {
+        const keepFrac = t >= A.TAX_CA
+          ? d.lerp(0.63, 0.497, d.easeOut(d.inv(t, A.TAX_CA, A.TAX_CA + 1.2)))
+          : (t >= A.TAX_37 ? d.lerp(1.0, 0.63, d.easeOut(d.inv(t, A.TAX_37, A.TAX_37 + 1.1))) : 1.0);
+        fillRoundRect(tx, 492, tw, 134, 10, "#ffffff", "#cbd5e1", 3);
+        ctx.fillStyle = "#334155";
+        ctx.font = `800 17px ${ep.FONT_MONO}`;
+        ctx.textAlign = "left";
+        ctx.fillText("TAKE-HOME PAY LEFT", tx + 16, 518);
+        // Track bar
+        fillRoundRect(tx + 16, 536, tw - 32, 34, 6, "#e2e8f0", "#94a3b8", 2);
+        fillRoundRect(tx + 16, 536, (tw - 32) * keepFrac, 34, 6, keepFrac < 0.55 ? "#dc2626" : "#10b981", null, 0);
+        ctx.fillStyle = keepFrac < 0.55 ? "#dc2626" : "#0f172a";
+        ctx.font = `900 22px ${ep.FONT_BOLD}`;
+        ctx.textAlign = "center";
+        ctx.fillText(`${Math.round(keepFrac * 100)}¢ LEFT PER $1`, tx + tw / 2, 598);
+        ep.trackText("2a_keep", "TAKE-HOME PAY LEFT", tx, 492, tw, 134);
+      }
+
+      // Giant "~50% GONE!" rubber stamp in lower-right area of Left Panel
+      if (t >= 28.58) {
+        d.drawRubberStamp(695, 765, "~50% GONE!", {
+          col: "#dc2626", fontSize: 42, rot: -0.09,
+          progress: d.inv(t, 28.58, 28.98), seed: 112,
+        });
+        ep.trackText("2a_50gone", "~50% GONE!", 520, 718, 350, 94);
+      }
+
+      // Live sweating panic Weirdo bottom-left
+      ep.drawActor("weirdo_panic_fire", 285, 845, 225, t, {
+        enterAt: A.TAX_37 - 0.2, mood: "sweat", talking: t >= A.TAX_37 && t < A.TAX_ONE_DOLLAR, seed: 2,
+      });
+
+      ctx.restore();
+
+      // ---- CENTER "VS" BADGE ----
+      ctx.save();
+      ctx.fillStyle = "#0f172a";
+      ctx.strokeStyle = "#facc15";
+      ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.arc(960, 560, 40, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#facc15";
+      ctx.font = `900 28px ${ep.FONT_BOLD}`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("VS", 960, 562);
+      ctx.restore();
+
+      // ---- RIGHT PANEL: $1 CEO SALARY BYPASS ----
+      const rIn = d.easeBack(d.inv(t, 3.85, 4.45));
+      const rx = 1014, ry = 160, rw = 810, rh = 835;
+      const rightLive = t >= A.TAX_ONE_DOLLAR;
+      const rightAlpha = rightLive ? 1.0 : 0.44;
+      ctx.save();
+      ctx.translate(rx + rw / 2, ry + rh / 2);
+      ctx.scale(Math.max(0.02, rIn), Math.max(0.02, rIn));
+      ctx.translate(-(rx + rw / 2), -(ry + rh / 2));
+      ctx.globalAlpha = rightAlpha;
+
+      ctx.fillStyle = "rgba(15,23,42,0.10)";
+      ctx.fillRect(rx + 10, ry + 12, rw, rh);
+      fillRoundRect(rx, ry, rw, rh, 14, rightLive ? "#f0fdf4" : "#f8fafc", "#111827", 4.5);
+      ctx.fillStyle = "#065f46";
+      ctx.beginPath();
+      ctx.roundRect(rx, ry, rw, 64, [14, 14, 0, 0]);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `900 24px ${ep.FONT_MONO}`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("BILLIONAIRE CEO · $1 BASE SALARY", rx + rw / 2, ry + 33);
+      ep.trackText("2a_rhdr", "BILLIONAIRE CEO · $1 BASE SALARY", rx + 20, ry + 12, rw - 40, 42);
+
+      // Dormant IRS taxman box in lower-middle of upper zone (sleeping cat on top!)
+      const sleepX = 1130, sleepY = 445;
+      fillRoundRect(sleepX, sleepY, 220, 118, 10, "#475569", "#111827", 3.5);
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = `900 22px ${ep.FONT_BOLD}`;
+      ctx.textAlign = "center";
+      ctx.fillText("IRS SALARY TAX", sleepX + 110, sleepY + 46);
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = `800 18px ${ep.FONT_MONO}`;
+      ctx.fillText("IDLE · ZZZ", sleepX + 110, sleepY + 84);
+      ep.drawActor("cat_sleeping", sleepX + 110, sleepY - 36, 155, t, { enterAt: 4.0, bobAmp: 2, rotAmp: 0.01 });
+
+      // Floating "Z z z"
+      ctx.fillStyle = "#64748b";
+      ctx.font = `900 22px ${ep.FONT_HAND}`;
+      for (let z = 0; z < 3; z++) {
+        const zu = (t * 0.65 + z * 0.33) % 1;
+        ctx.save();
+        ctx.globalAlpha = rightAlpha * (1 - zu);
+        ctx.fillText("z", sleepX + 175 + z * 16 + zu * 18, sleepY - 70 - zu * 44);
+        ctx.restore();
+      }
+
+      // Crisp $1 paycheck gliding smoothly OVER the dormant IRS right into velvet pad!
+      if (rightLive) {
+        const glideU = d.easeInOut(d.inv(t, A.TAX_ONE_DOLLAR, A.TAX_ONE_DOLLAR + 1.6));
+        d.drawCurvedArrow(1105, 315, 1555, 335, {
+          progress: glideU, bend: -95, col: "#10b981", lw: 7, head: 22, seed: 54,
+        });
+        const bx = d.lerp(1110, 1590, glideU);
+        const by = d.lerp(315, 335, glideU) - Math.sin(glideU * Math.PI) * 88;
+        drawPaycheck(bx, by, 210, 102, "$1.00", "#fef08a", Math.sin(t * 3) * 0.03 - 0.03);
+
+        // "$0 INCOME TAX!" emerald stamp slamming cleanly at 37.42s
+        if (t >= 37.42) {
+          d.drawRubberStamp(1570, 505, "$0 INCOME TAX!", {
+            col: "#059669", fontSize: 36, rot: -0.06,
+            progress: d.inv(t, 37.42, 37.82), seed: 140,
+          });
+          ep.trackText("2a_zero", "$0 INCOME TAX!", 1365, 464, 410, 82);
+          ep.drawParticleBurst(1570, 505, t, 37.42, "#10b981", 20);
+        }
+
+        // Crisp green benefit checklists (41.14s and 43.54s)
+        if (t >= 41.14) {
+          const cu1 = d.easeBack(d.inv(t, 41.14, 41.52));
+          ctx.save();
+          ctx.translate(1419, 620);
+          ctx.scale(Math.max(0.02, cu1), Math.max(0.02, cu1));
+          fillRoundRect(-340, -28, 680, 56, 10, "#dcfce7", "#15803d", 3.5);
+          ctx.fillStyle = "#14532d";
+          ctx.font = `900 24px ${ep.FONT_SANS}`;
+          ctx.textAlign = "center";
+          ctx.fillText("✓  NO PAINFUL 50% PAYCHECK HAIRCUT", 0, 2);
+          ctx.restore();
+          ep.trackText("2a_chk1", "NO PAINFUL 50% PAYCHECK HAIRCUT", 1079, 592, 680, 56);
+        }
+        if (t >= 43.54) {
+          const cu2 = d.easeBack(d.inv(t, 43.54, 43.92));
+          ctx.save();
+          ctx.translate(1419, 696);
+          ctx.scale(Math.max(0.02, cu2), Math.max(0.02, cu2));
+          fillRoundRect(-340, -28, 680, 56, 10, "#dcfce7", "#15803d", 3.5);
+          ctx.fillStyle = "#14532d";
+          ctx.font = `900 24px ${ep.FONT_SANS}`;
+          ctx.textAlign = "center";
+          ctx.fillText("✓  ZERO AWKWARD CASH-WAGE HEADLINES", 0, 2);
+          ctx.restore();
+          ep.trackText("2a_chk2", "ZERO AWKWARD CASH-WAGE HEADLINES", 1079, 668, 680, 56);
+        }
+      }
+
+      // Smug shades + lounging billionaire weirdos bottom-right!
+      ep.drawActor("weirdo_smug_shades", 1235, 855, 200, t, { enterAt: A.TAX_ONE_DOLLAR + 0.1, seed: 4 });
+      ep.drawActor("weirdo_rich_lounger", 1605, 855, 210, t, { enterAt: 37.5, seed: 9 });
+
+      ctx.restore();
+    });
+
+    // Transitions at edges of 2A
+    if (t < 3.78) ep.drawCrimsonSlashWipe(0.5 + d.inv(t, 3.4, 3.78) * 0.5);
+    if (t > 47.62) ep.drawCrimsonSlashWipe(d.inv(t, 47.62, 48.0) * 0.5);
+  }
+
+  // =========================================================================
+  // SCENE 2B-1 (48.00 -> 80.50): $36.3M SEC PROXY BREAKDOWN ON CUTTING MAT
+  // =========================================================================
+  function renderScene2B1(t) {
+    ep.withCamera(t, 48.0, 80.5, {
+      z0: 1.0, z1: 1.026, x0: -6, x1: 6, y0: 0, y1: -4,
+      shakeAt: A.COMP_36M, shakeDur: 0.34, shakeAmp: 10,
+    }, () => {
+      ep.drawCuttingMat(t, "SEC PROXY MATH · EXECUTIVE COMPENSATION");
+      ep.trackText("2b_badge", "SEC PROXY MATH · EXECUTIVE COMPENSATION", 72, 66, 560, 44);
+
+      // ---- LEFT-CENTER TILTED COMPENSATION RECEIPT CARD ----
+      const cardIn = d.easeBack(d.inv(t, A.COMP_MATH, A.COMP_MATH + 0.55));
+      const rx = 104, ry = 136, rw = 932, rh = 804;
+      ctx.save();
+      ctx.translate(rx + rw / 2, ry + rh / 2);
+      ctx.rotate(-0.012);
+      ctx.scale(Math.max(0.02, cardIn), Math.max(0.02, cardIn));
+      ctx.translate(-rw / 2, -rh / 2);
+
+      // Crisp hard paper drop shadow
+      ctx.fillStyle = "rgba(0,0,0,0.34)";
+      ctx.fillRect(14, 16, rw, rh);
+
+      // Archival cream paper with jagged receipt bottom
+      ctx.fillStyle = "#fffef7";
+      ctx.strokeStyle = "#111827";
+      ctx.lineWidth = 4.5;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(rw, 0);
+      ctx.lineTo(rw, rh - 14);
+      const teeth = 28;
+      for (let i = teeth; i >= 0; i--) {
+        ctx.lineTo((rw * i) / teeth, rh - (i % 2 === 0 ? 14 : 0));
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Official SEC Header Strip
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(0, 0, rw, 78);
+      ctx.fillStyle = "#facc15";
+      ctx.font = `900 22px ${ep.FONT_MONO}`;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText("SEC PROXY FILING · FORM DEF 14A", 32, 30);
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = `700 17px ${ep.FONT_MONO}`;
+      ctx.fillText("NVIDIA CORP. · CEO ANNUAL TOTAL COMPENSATION RECEIPT", 32, 56);
+      ep.trackText("2b_rcpt_hdr", "SEC PROXY FILING · FORM DEF 14A", rx + 24, ry + 10, rw - 48, 62);
+
+      // Column subheaders
+      ctx.fillStyle = "#64748b";
+      ctx.font = `800 18px ${ep.FONT_MONO}`;
+      ctx.textAlign = "left";
+      ctx.fillText("COMPENSATION COMPONENT", 38, 114);
+      ctx.textAlign = "right";
+      ctx.fillText("REPORTED VALUE", rw - 38, 114);
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(32, 134); ctx.lineTo(rw - 32, 134); ctx.stroke();
+
+      // Itemized rows with live sweeping yellow highlighter bars!
+      const rows = [
+        {
+          id: "r1", y: 196, at: 50.90, hlAt: 54.14,
+          label: "Base Salary", sub: "Tiny appetizer · cut from $1.5M",
+          val: "$1.5M → $1", valCol: "#64748b", dot: "#94a3b8",
+        },
+        {
+          id: "r2", y: 312, at: 58.60, hlAt: 59.25,
+          label: "Stock Awards (Equity)", sub: "Main course · 68.3% of package",
+          val: "$24.8M", valCol: "#059669", dot: "#10b981",
+        },
+        {
+          id: "r3", y: 428, at: 63.10, hlAt: 63.60,
+          label: "Non-Equity Cash Bonus", sub: "Performance cash incentive",
+          val: "$6.0M", valCol: "#d97706", dot: "#f59e0b",
+        },
+        {
+          id: "r4", y: 544, at: 66.80, hlAt: 67.35,
+          label: "Other · Security & Perks", sub: "Executive security, aircraft & benefits",
+          val: "$4.0M", valCol: "#0284c7", dot: "#0ea5e9",
+        },
+      ];
+
+      // Subtle pre-populated receipt watermark lines so card is never blank before rows land
+      rows.forEach((row) => {
+        if (t < row.at) {
+          ctx.fillStyle = "rgba(203,213,225,0.45)";
+          ctx.fillRect(42, row.y - 12, 340, 14);
+          ctx.fillRect(42, row.y + 12, 220, 10);
+          ctx.fillRect(rw - 180, row.y - 10, 138, 20);
+        }
+      });
+
+      rows.forEach((row) => {
+        const popU = d.easeOut(d.inv(t, row.at, row.at + 0.35));
+        if (popU <= 0.01) return;
+        ctx.save();
+        ctx.globalAlpha = popU;
+
+        // Sweeping yellow highlighter behind active row
+        const hlU = d.easeOut(d.inv(t, row.hlAt, row.hlAt + 0.55));
+        if (hlU > 0.01) {
+          ctx.fillStyle = "rgba(254, 240, 138, 0.72)";
+          ctx.fillRect(28, row.y - 40, (rw - 56) * hlU, 80);
+        }
+
+        // Color swatch dot
+        ctx.fillStyle = row.dot;
+        ctx.strokeStyle = "#111827";
+        ctx.lineWidth = 2.5;
+        ctx.fillRect(42, row.y - 18, 24, 24);
+        ctx.strokeRect(42, row.y - 18, 24, 24);
+
+        // Main label & subtitle
+        ctx.fillStyle = "#0f172a";
+        ctx.font = `900 30px ${ep.FONT_SANS}`;
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        ctx.fillText(row.label, 84, row.y - 10);
+
+        ctx.fillStyle = "#475569";
+        ctx.font = `700 18px ${ep.FONT_MONO}`;
+        ctx.fillText(row.sub, 84, row.y + 22);
+
+        // Dollar value right-aligned
+        ctx.fillStyle = row.valCol;
+        ctx.font = `900 40px ${ep.FONT_BOLD}`;
+        ctx.textAlign = "right";
+        ctx.fillText(row.val, rw - 42, row.y);
+
+        // Thin dotted separator
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 6]);
+        ctx.beginPath(); ctx.moveTo(36, row.y + 52); ctx.lineTo(rw - 36, row.y + 52); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+
+        ep.trackText("2b_" + row.id, `${row.label} ${row.val}`, rx + 36, ry + row.y - 36, rw - 72, 74);
+      });
+
+      // Double ledger rule + Giant Total Stamp at 72.29s (COMP_36M)
+      if (t >= A.COMP_36M - 0.1) {
+        const totU = d.easeBack(d.inv(t, A.COMP_36M, A.COMP_36M + 0.42));
+        ctx.strokeStyle = "#0f172a";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(32, 624); ctx.lineTo(rw - 32, 624);
+        ctx.moveTo(32, 632); ctx.lineTo(rw - 32, 632);
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(rw / 2, 692);
+        ctx.scale(Math.max(0.02, totU), Math.max(0.02, totU));
+        fillRoundRect(-416, -42, 832, 84, 12, "#064e3b", "#facc15", 5);
+        ctx.fillStyle = "#facc15";
+        ctx.font = `900 48px ${ep.FONT_BOLD}`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("= $36.3 MILLION TOTAL", 0, 2);
+        ctx.restore();
+        ep.trackText("2b_total", "= $36.3 MILLION TOTAL", rx + 50, ry + 650, 832, 84);
+      }
+
+      // Ratio punchline strip at 75.78s
+      if (t >= 75.78) {
+        const ratU = d.easeOut(d.inv(t, 75.78, 76.2));
+        ctx.save();
+        ctx.globalAlpha = ratU;
+        fillRoundRect(48, 748, rw - 96, 44, 8, "#fef2f2", "#dc2626", 3);
+        ctx.fillStyle = "#b91c1c";
+        ctx.font = `900 22px ${ep.FONT_MONO}`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("$1 BASE SALARY = 0.000003% OF REAL ANNUAL PAY", rw / 2, 770);
+        ctx.restore();
+        ep.trackText("2b_ratio", "$1 BASE SALARY = 0.000003% OF REAL ANNUAL PAY", rx + 48, ry + 748, rw - 96, 44);
+      }
+      ctx.restore();
+
+      // Particle burst when $36.3M total slams
+      ep.drawParticleBurst(rx + rw / 2, ry + 692, t, A.COMP_36M, "#facc15", 22);
+
+      // ---- RIGHT SIDE: LIVE STACKED BAR CHART + WEIRDO POINTER ----
+      const bx = 1096, by = 148, bw = 420, bh = 795;
+      ctx.fillStyle = "rgba(0,0,0,0.28)";
+      ctx.fillRect(bx + 10, by + 12, bw, bh);
+      fillRoundRect(bx, by, bw, bh, 14, "#0f172a", "#facc15", 3.5);
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = `900 24px ${ep.FONT_MONO}`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("REAL PAY STACK", bx + bw / 2, by + 38);
+      ep.trackText("2b_stack_hdr", "REAL PAY STACK", bx + 20, by + 16, bw - 40, 42);
+
+      // Scale: $36.3M -> 560px max bar height
+      const barW = 210;
+      const barX = bx + (bw - barW) / 2;
+      const baseY = by + 728;
+      const pxPerM = 540 / 36.3;
+
+      // Baseline rule
+      ctx.strokeStyle = "#475569";
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(bx + 36, baseY); ctx.lineTo(bx + bw - 36, baseY); ctx.stroke();
+
+      // Segment 1: Base salary shrinks from 1.5M down to $1 hairline sliver
+      const sBaseU = d.easeOut(d.inv(t, 54.14, 54.7));
+      const cutShrink = d.easeInOut(d.inv(t, 56.0, 57.2));
+      const hBase = sBaseU * d.lerp(1.5 * pxPerM, 5, cutShrink);
+      let curY = baseY;
+      if (hBase > 0.5) {
+        ctx.fillStyle = "#94a3b8";
+        ctx.fillRect(barX, curY - hBase, barW, hBase);
+        curY -= hBase;
+      }
+
+      // Segment 2: Stock Awards $24.8M (Emerald)
+      const sStockU = d.easeOut(d.inv(t, 59.10, 60.4));
+      const hStock = 24.8 * pxPerM * sStockU;
+      if (hStock > 1) {
+        fillRoundRect(barX, curY - hStock, barW, hStock, 4, "#10b981", "#064e3b", 3);
+        if (sStockU > 0.45) {
+          ctx.fillStyle = "#ffffff";
+          ctx.font = `900 34px ${ep.FONT_BOLD}`;
+          ctx.textAlign = "center";
+          ctx.fillText("$24.8M", barX + barW / 2, curY - hStock / 2 - 14);
+          ctx.font = `800 18px ${ep.FONT_MONO}`;
+          ctx.fillText("STOCK AWARDS", barX + barW / 2, curY - hStock / 2 + 20);
+        }
+        curY -= hStock;
+      }
+
+      // Segment 3: Cash Bonus $6.0M (Gold)
+      const sBonusU = d.easeOut(d.inv(t, 63.40, 64.3));
+      const hBonus = 6.0 * pxPerM * sBonusU;
+      if (hBonus > 1) {
+        fillRoundRect(barX, curY - hBonus, barW, hBonus, 4, "#f59e0b", "#78350f", 3);
+        if (sBonusU > 0.55) {
+          ctx.fillStyle = "#0f172a";
+          ctx.font = `900 24px ${ep.FONT_BOLD}`;
+          ctx.textAlign = "center";
+          ctx.fillText("$6.0M BONUS", barX + barW / 2, curY - hBonus / 2 + 2);
+        }
+        curY -= hBonus;
+      }
+
+      // Segment 4: Other / Security & Perks $4.0M (Sky Blue)
+      const sPerksU = d.easeOut(d.inv(t, 67.10, 67.9));
+      const hPerks = 4.0 * pxPerM * sPerksU;
+      if (hPerks > 1) {
+        fillRoundRect(barX, curY - hPerks, barW, hPerks, 4, "#0ea5e9", "#0c4a6e", 3);
+        if (sPerksU > 0.6) {
+          ctx.fillStyle = "#ffffff";
+          ctx.font = `900 22px ${ep.FONT_BOLD}`;
+          ctx.textAlign = "center";
+          ctx.fillText("$4.0M PERKS", barX + barW / 2, curY - hPerks / 2 + 2);
+        }
+        curY -= hPerks;
+      }
+
+      // Total Crown Badge at top of bar
+      if (t >= A.COMP_36M) {
+        const crownU = d.easeBack(d.inv(t, A.COMP_36M, A.COMP_36M + 0.4));
+        ctx.save();
+        ctx.translate(barX + barW / 2, curY - 46);
+        ctx.scale(Math.max(0.02, crownU), Math.max(0.02, crownU));
+        fillRoundRect(-115, -28, 230, 56, 10, "#facc15", "#0f172a", 3.5);
+        ctx.fillStyle = "#0f172a";
+        ctx.font = `900 32px ${ep.FONT_BOLD}`;
+        ctx.textAlign = "center";
+        ctx.fillText("$36.3M", 0, 2);
+        ctx.restore();
+        ep.trackText("2b_crown", "$36.3M", barX - 10, curY - 74, 230, 56);
+      }
+
+      // Base sliver footer label
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = `800 17px ${ep.FONT_MONO}`;
+      ctx.textAlign = "center";
+      ctx.fillText("BASE: $1 (TINY SLIVER ↑)", bx + bw / 2, baseY + 34);
+      ep.trackText("2b_sliver", "BASE: $1 (TINY SLIVER)", bx + 30, baseY + 18, bw - 60, 32);
+
+      // Weirdo Pointer tapping the chart from the right!
+      ep.drawActor("weirdo_pointer_talk", 1715, 650, 290, t, {
+        enterAt: 48.5, flipX: true, talking: true, bobAmp: 7, seed: 11,
+      });
+    });
+
+    if (t < 48.38) ep.drawCrimsonSlashWipe(0.5 + d.inv(t, 48.0, 48.38) * 0.5);
+    if (t > 80.12) ep.drawCrimsonSlashWipe(d.inv(t, 80.12, 80.5) * 0.5);
+  }
+
+  // =========================================================================
+  // SCENE 2B-2 (80.50 -> 91.38): LUXURY STEAKHOUSE COMEDY SKIT
+  // =========================================================================
+  function renderScene2B2(t) {
+    ep.withCamera(t, 80.5, 91.38, { z0: 1.0, z1: 1.035, x0: 0, x1: 0, y0: 4, y1: -4 }, () => {
+      ep.drawNakedWhite(t);
+      ep.drawHeadline("THE BILLIONAIRE STEAKHOUSE DIET", 86, {
+        size: 52, col: "#111827", underline: "#facc15",
+      });
+
+      // Luxury white-tablecloth banquet table
+      const tableY = 635;
+      ctx.save();
+      // Table skirt & legs
+      d.sketchRect(265, tableY, 1390, 270, "#f8fafc", "#111827", 5.5, 31);
+      // Crimson luxury runner stripe
+      ctx.fillStyle = "#991b1b";
+      ctx.fillRect(272, tableY + 6, 1376, 36);
+      // Gold trim line
+      ctx.fillStyle = "#facc15";
+      ctx.fillRect(272, tableY + 42, 1376, 8);
+      // Subtle cloth drape lines
+      d.sketchLine(440, tableY + 58, 425, tableY + 258, "#cbd5e1", 3, 32);
+      d.sketchLine(860, tableY + 58, 860, tableY + 258, "#cbd5e1", 3, 33);
+      d.sketchLine(1460, tableY + 58, 1475, tableY + 258, "#cbd5e1", 3, 34);
+      ctx.restore();
+
+      // ---- LEFT OF TABLE: TINY $3 BREADBASKET + RED X "$1 CUT!" ----
+      const bbX = 575, bbY = 575;
+      const bbPop = d.easeBack(d.inv(t, 80.7, 81.2));
+      ctx.save();
+      ctx.translate(bbX, bbY);
+      ctx.scale(Math.max(0.02, bbPop), Math.max(0.02, bbPop));
+      // 3 little golden dinner rolls
+      [[-32, -26], [0, -34], [34, -24]].forEach(([rx, ry]) => {
+        ctx.fillStyle = "#f59e0b";
+        ctx.strokeStyle = "#111827";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.ellipse(rx, ry, 28, 20, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      });
+      // Wicker basket bowl
+      ctx.fillStyle = "#b45309";
+      ctx.strokeStyle = "#111827";
+      ctx.lineWidth = 4.5;
+      ctx.beginPath();
+      ctx.moveTo(-78, -14);
+      ctx.lineTo(78, -14);
+      ctx.lineTo(58, 44);
+      ctx.lineTo(-58, 44);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Basket weave crosshatch
+      ctx.strokeStyle = "#78350f"; ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(-64, 6); ctx.lineTo(64, 6);
+      ctx.moveTo(-58, 25); ctx.lineTo(58, 25);
+      ctx.stroke();
+      ctx.restore();
+
+      // Breadbasket label above
+      ctx.fillStyle = "#475569";
+      ctx.font = `900 30px ${ep.FONT_BOLD}`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("$3 BREADBASKET", bbX, 468);
+      ep.trackText("2b2_bread", "$3 BREADBASKET", bbX - 165, 446, 330, 44);
+
+      // Bold red marker X slashing out breadbasket at 82.1s!
+      if (t >= 82.1) {
+        d.drawRedMarkerX(bbX, bbY - 6, 175, 130, d.inv(t, 82.1, 82.6), "#dc2626", 15);
+        const tagU = d.easeBack(d.inv(t, 82.5, 82.9));
+        ctx.save();
+        ctx.translate(bbX, 745);
+        ctx.scale(Math.max(0.02, tagU), Math.max(0.02, tagU));
+        fillRoundRect(-120, -32, 240, 64, 10, "#fee2e2", "#dc2626", 4.5);
+        ctx.fillStyle = "#dc2626";
+        ctx.font = `900 34px ${ep.FONT_BOLD}`;
+        ctx.fillText('"$1 CUT!"', 0, 2);
+        ctx.restore();
+        ep.trackText("2b2_cut", '"$1 CUT!"', bbX - 120, 713, 240, 64);
+      }
+
+      // ---- CENTER-RIGHT OF TABLE: GIANT WAGYU TOMAHAWK + CHAMPAGNE TOWER ----
+      const stPop = d.easeBack(d.inv(t, 83.2, 83.85));
+      if (stPop > 0.02) {
+        // Giant sizzling Wagyu Tomahawk Steak on silver platter (x=1050, y=575)
+        ctx.save();
+        ctx.translate(1055, 580);
+        ctx.scale(Math.max(0.02, stPop), Math.max(0.02, stPop));
+
+        // Silver platter
+        ctx.fillStyle = "#cbd5e1";
+        ctx.strokeStyle = "#111827";
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.ellipse(0, 34, 185, 46, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Long French-trimmed tomahawk rib bone extending top-right
+        ctx.fillStyle = "#fef3c7";
+        ctx.strokeStyle = "#111827";
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(55, -26);
+        ctx.lineTo(175, -135);
+        ctx.quadraticCurveTo(195, -148, 200, -125);
+        ctx.quadraticCurveTo(205, -108, 182, -102);
+        ctx.lineTo(82, 4);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Thick seared Wagyu ribeye slab
+        ctx.fillStyle = "#7c2d12";
+        ctx.strokeStyle = "#111827";
+        ctx.lineWidth = 5.5;
+        ctx.beginPath();
+        ctx.ellipse(-22, -6, 128, 66, -0.08, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        // Rich caramelized crust top face
+        ctx.fillStyle = "#9a3412";
+        ctx.beginPath();
+        ctx.ellipse(-24, -18, 114, 50, -0.08, 0, Math.PI * 2);
+        ctx.fill();
+        // Criss-cross dark grill sear marks
+        ctx.strokeStyle = "#431407";
+        ctx.lineWidth = 6;
+        ctx.lineCap = "round";
+        for (let i = -2; i <= 2; i++) {
+          ctx.beginPath();
+          ctx.moveTo(-78 + i * 32, -42);
+          ctx.lineTo(-42 + i * 32, 6);
+          ctx.stroke();
+        }
+        // Melting golden herb butter pat on center!
+        ctx.fillStyle = "#fef08a";
+        ctx.strokeStyle = "#ca8a04";
+        ctx.lineWidth = 3;
+        ctx.fillRect(-44, -34, 42, 24);
+        ctx.strokeRect(-44, -34, 42, 24);
+        ctx.fillStyle = "#16a34a";
+        ctx.beginPath(); ctx.arc(-23, -22, 5, 0, Math.PI * 2); ctx.fill();
+
+        // Animated rising wavy steam plumes!
+        ctx.strokeStyle = "rgba(100,116,139,0.55)";
+        ctx.lineWidth = 5;
+        for (let s = 0; s < 3; s++) {
+          const sx = -70 + s * 52;
+          const phase = t * 4.5 + s * 1.4;
+          ctx.beginPath();
+          ctx.moveTo(sx, -78);
+          ctx.bezierCurveTo(
+            sx + Math.sin(phase) * 20, -118,
+            sx - Math.sin(phase) * 20, -152,
+            sx + Math.sin(phase + 1) * 14, -195
+          );
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Vintage Champagne Pyramid Tower (x=1390, y=595)
+        ctx.save();
+        ctx.translate(1395, 595);
+        ctx.scale(Math.max(0.02, stPop), Math.max(0.02, stPop));
+        const glasses = [
+          [-56, -20], [0, -20], [56, -20],
+          [-28, -90], [28, -90],
+          [0, -160],
+        ];
+        glasses.forEach(([gx, gy]) => {
+          // Coupe bowl
+          ctx.fillStyle = "#fef08a";
+          ctx.strokeStyle = "#111827";
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.moveTo(gx - 24, gy - 22);
+          ctx.lineTo(gx + 24, gy - 22);
+          ctx.quadraticCurveTo(gx + 20, gy + 4, gx, gy + 6);
+          ctx.quadraticCurveTo(gx - 20, gy + 4, gx - 24, gy - 22);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          // Stem & base
+          ctx.beginPath();
+          ctx.moveTo(gx, gy + 6); ctx.lineTo(gx, gy + 36);
+          ctx.moveTo(gx - 16, gy + 36); ctx.lineTo(gx + 16, gy + 36);
+          ctx.stroke();
+        });
+        // Effervescent rising champagne bubbles!
+        ctx.fillStyle = "#facc15";
+        for (let b = 0; b < 10; b++) {
+          const bu = (t * 1.3 + b * 0.17) % 1;
+          const bx = Math.sin(b * 3.1 + t * 3) * 32;
+          const by = -180 - bu * 95;
+          ctx.globalAlpha = 1 - bu;
+          ctx.beginPath(); ctx.arc(bx, by, 4 + (b % 3) * 2, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        ctx.restore();
+
+        // Label above Wagyu + Champagne
+        fillRoundRect(865, 200, 690, 56, 10, "#fefce8", "#ca8a04", 3.5);
+        ctx.fillStyle = "#854d0e";
+        ctx.font = `900 26px ${ep.FONT_BOLD}`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("WAGYU TOMAHAWK + VINTAGE CHAMPAGNE", 1210, 229);
+        ep.trackText("2b2_wagyu", "WAGYU TOMAHAWK + VINTAGE CHAMPAGNE", 865, 200, 690, 56);
+
+        // Giant Emerald Banner on front of table
+        fillRoundRect(975, 710, 470, 74, 12, "#065f46", "#facc15", 5);
+        ctx.fillStyle = "#facc15";
+        ctx.font = `900 40px ${ep.FONT_BOLD}`;
+        ctx.fillText('"$36.3M REAL PAY"', 1210, 748);
+        ep.trackText("2b2_pay", '"$36.3M REAL PAY"', 975, 710, 470, 74);
+      }
+
+      // ---- CAST ACTING: UNIMPRESSED CAT & GREEDY FROG ----
+      ep.drawActor("cat_unimpressed", 205, 630, 260, t, { enterAt: 80.7, seed: 3 });
+      ep.drawActor("frog_greedy", 1710, 610, 275, t, { enterAt: 80.85, flipX: true, talking: true, bobAmp: 9, seed: 8 });
+
+      // Deadpan punchline speech bubble at 87.6s!
+      if (t >= 87.6) {
+        const bubU = d.easeBack(d.inv(t, 87.6, 88.05));
+        ctx.save();
+        ctx.translate(275, 290);
+        ctx.scale(Math.max(0.02, bubU), Math.max(0.02, bubU));
+        ctx.translate(-275, -290);
+        d.drawSpeechBubble(275, 290, 410, 150, 215, 455, "I'm fasting\nfor the team.", 38, "#111827", 71);
+        ctx.restore();
+        ep.trackText("2b2_fast", "I'm fasting for the team.", 70, 215, 410, 150);
+      }
+    });
+
+    if (t < 80.86) ep.drawCrimsonSlashWipe(0.5 + d.inv(t, 80.5, 80.86) * 0.5);
+    if (t > 91.02) ep.drawCrimsonSlashWipe(d.inv(t, 91.02, 91.38) * 0.5);
+  }
+
+  // =========================================================================
+  // SCENE 2C-1 (91.38 -> 110.38): WHITEBOARD INTERLUDE ("SELL STOCK?" -> NOPE!)
+  // =========================================================================
+  function renderScene2C1(t) {
+    ep.withCamera(t, 91.38, 110.38, {
+      z0: 1.0, z1: 1.028, x0: 0, x1: 0, y0: 0, y1: -4,
+      shakeAt: 106.30, shakeDur: 0.38, shakeAmp: 15,
+    }, () => {
+      ep.drawEditorialCanvas(t, "CHAPTER 02 · THE REAL ENGINE", "THE LESSON SCHOOLS NEVER TEACH");
+
+      // Handwritten whiteboard question (word-by-word synced to 95.22 -> 102.1s)
+      d.drawHandStory(t, [
+        [
+          { txt: "Wait...", at: 92.0, size: 54 },
+          { txt: "doesn't he have to", at: 95.2, size: 54 },
+        ],
+        [
+          { txt: "SELL STOCK  ", at: 98.5, size: 68, col: "#dc2626", bold: true, tilt: -0.015 },
+          { txt: "just to spend money?", at: 100.4, size: 54 },
+        ],
+      ], 162, 84);
+      ep.trackText("2c1_q", "Wait... doesn't he have to SELL STOCK just to spend money?", 260, 118, 1400, 180);
+
+      // Left: Weirdo thinking with glasses + animated question marks
+      ep.drawActor("weirdo_thinking_glasses", 225, 650, 255, t, {
+        enterAt: 91.6, talking: t < 106.2, bobAmp: 5, seed: 5,
+      });
+      if (t < 106.3) {
+        ctx.fillStyle = "#2563eb";
+        ctx.font = `900 44px ${ep.FONT_HAND}`;
+        ctx.textAlign = "center";
+        for (let q = 0; q < 3; q++) {
+          const qy = 435 - q * 18 + Math.sin(t * 4.5 + q * 1.6) * 10;
+          ctx.fillText("?", 150 + q * 68, qy);
+        }
+      }
+
+      // Diagram Step 1: NVDA Stock Block (x=420..690, y=455..655)
+      const b1U = d.easeBack(d.inv(t, 96.4, 96.95));
+      if (b1U > 0.02) {
+        ctx.save();
+        ctx.translate(555, 555);
+        ctx.scale(Math.max(0.02, b1U), Math.max(0.02, b1U));
+        d.sketchRect(-135, -95, 270, 190, "#dcfce7", "#111827", 5, 41);
+        ctx.fillStyle = "#065f46";
+        ctx.font = `900 36px ${ep.FONT_BOLD}`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("NVDA", 0, -28);
+        ctx.fillText("STOCK", 0, 16);
+        ctx.fillStyle = "#15803d";
+        ctx.font = `800 22px ${ep.FONT_MONO}`;
+        ctx.fillText("$109B LOCKED", 0, 58);
+        ctx.restore();
+        ep.trackText("2c1_stk", "NVDA STOCK $109B LOCKED", 420, 460, 270, 190);
+      }
+
+      // Arrow 1 -> Capital Gains Tax
+      if (t >= 98.6) {
+        d.drawCurvedArrow(705, 555, 865, 555, {
+          progress: d.inv(t, 98.6, 99.4), bend: -32, col: "#dc2626", lw: 6, head: 20, seed: 42,
+        });
+      }
+
+      // Diagram Step 2: Capital Gains Tax Box (x=885..1175, y=455..655)
+      const b2U = d.easeBack(d.inv(t, 100.8, 101.35));
+      if (b2U > 0.02) {
+        ctx.save();
+        ctx.translate(1030, 555);
+        ctx.scale(Math.max(0.02, b2U), Math.max(0.02, b2U));
+        d.sketchRect(-145, -95, 290, 190, "#fee2e2", "#dc2626", 5, 43);
+        ctx.fillStyle = "#991b1b";
+        ctx.font = `900 30px ${ep.FONT_BOLD}`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("CAPITAL GAINS", 0, -26);
+        ctx.fillText("TAX BILL", 0, 16);
+        ctx.fillStyle = "#dc2626";
+        ctx.font = `800 22px ${ep.FONT_MONO}`;
+        ctx.fillText("20%–37% IRS", 0, 58);
+        ctx.restore();
+        ep.trackText("2c1_tax", "CAPITAL GAINS TAX BILL", 885, 460, 290, 190);
+      }
+
+      // Arrow 2 -> Spending items
+      if (t >= 102.0) {
+        d.drawCurvedArrow(1190, 555, 1340, 555, {
+          progress: d.inv(t, 102.0, 102.6), bend: -28, col: "#111827", lw: 6, head: 20, seed: 44,
+        });
+      }
+
+      // Lifestyle tiles (Groceries, Private Jets, Real Estate) popping cleanly at right!
+      const items = [
+        { lbl: "GROCERIES", col: "#fef3c7", accent: "#b45309", y: 422, at: 102.2, icon: "bag" },
+        { lbl: "PRIVATE JETS", col: "#e0f2fe", accent: "#0369a1", y: 555, at: 103.3, icon: "jet" },
+        { lbl: "REAL ESTATE", col: "#f3e8ff", accent: "#7e22ce", y: 688, at: 104.3, icon: "house" },
+      ];
+      items.forEach((it, idx) => {
+        const iu = d.easeBack(d.inv(t, it.at, it.at + 0.35));
+        if (iu <= 0.02) return;
+        ctx.save();
+        ctx.translate(1570, it.y);
+        ctx.scale(Math.max(0.02, iu), Math.max(0.02, iu));
+        d.sketchRect(-195, -48, 390, 96, it.col, "#111827", 4.5, 46 + idx);
+        // Simple clean vector icon on left of tile
+        ctx.fillStyle = it.accent;
+        ctx.strokeStyle = "#111827";
+        ctx.lineWidth = 3;
+        if (it.icon === "bag") {
+          ctx.fillRect(-164, -22, 42, 48); ctx.strokeRect(-164, -22, 42, 48);
+          ctx.beginPath(); ctx.arc(-143, -22, 12, Math.PI, 0); ctx.stroke();
+        } else if (it.icon === "jet") {
+          ctx.beginPath();
+          ctx.moveTo(-172, 6); ctx.lineTo(-116, -12); ctx.lineTo(-136, 18); ctx.lineTo(-148, 8);
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.moveTo(-168, 0); ctx.lineTo(-143, -26); ctx.lineTo(-118, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillRect(-162, 0, 38, 26); ctx.strokeRect(-162, 0, 38, 26);
+        }
+        ctx.fillStyle = "#0f172a";
+        ctx.font = `900 28px ${ep.FONT_BOLD}`;
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        ctx.fillText(it.lbl, -96, 2);
+        ctx.restore();
+        ep.trackText("2c1_it_" + idx, it.lbl, 1375, it.y - 48, 390, 96);
+      });
+
+      // ---- GIANT RED STAMP "NOPE!" AT 106.30s! ----
+      if (t >= 106.30) {
+        d.drawRubberStamp(960, 555, "NOPE!", {
+          col: "#dc2626", fontSize: 112, rot: -0.10,
+          progress: d.inv(t, 106.30, 106.66), seed: 180,
+        });
+        ep.drawParticleBurst(960, 555, t, 106.30, "#dc2626", 24);
+      }
+
+      // Bottom teaser pill introducing Wall Street's 3-word playbook (107.26s)
+      if (t >= 107.26) {
+        const pbU = d.easeBack(d.inv(t, 107.26, 107.72));
+        ctx.save();
+        ctx.translate(960, 882);
+        ctx.scale(Math.max(0.02, pbU), Math.max(0.02, pbU));
+        fillRoundRect(-560, -46, 1120, 92, 14, "#0f172a", "#facc15", 5);
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = `800 22px ${ep.FONT_MONO}`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("WALL STREET'S 3-WORD PLAYBOOK", 0, -20);
+        ctx.fillStyle = "#facc15";
+        ctx.font = `900 38px ${ep.FONT_BOLD}`;
+        ctx.fillText("BUY   ·   BORROW   ·   DIE", 0, 18);
+        ctx.restore();
+        ep.trackText("2c1_pb", "WALL STREET'S 3-WORD PLAYBOOK BUY BORROW DIE", 400, 836, 1120, 92);
+      }
+    });
+
+    if (t < 91.74) ep.drawCrimsonSlashWipe(0.5 + d.inv(t, 91.38, 91.74) * 0.5);
+    if (t > 110.02) ep.drawCrimsonSlashWipe(d.inv(t, 110.02, 110.38) * 0.5);
+  }
+
+  // =========================================================================
+  // SCENE 2C-2 (110.38 -> 193.90): BUY, BORROW, DIE KINETIC CONVEYOR MACHINE
+  // =========================================================================
+  function renderScene2C2(t) {
+    const step1 = t >= A.BBD_STEP1;
+    const step2 = t >= A.BBD_STEP2;
+    const step3 = t >= A.BBD_STEP3;
+    const shakeAt = step3 ? 178.10 : (step2 ? 146.20 : (step1 ? 124.63 : null));
+
+    ep.withCamera(t, 110.38, 193.90, {
+      z0: 1.0, z1: 1.022, x0: 0, x1: 0, y0: 0, y1: -3,
+      shakeAt, shakeDur: 0.28, shakeAmp: 7,
+    }, () => {
+      ep.drawEditorialCanvas(t, "WALL STREET'S PLAYBOOK", "BUY · BORROW · DIE MACHINE");
+
+      // ---- TOP KINETIC STEP PROGRESS BAR (y=72..136) ----
+      const pills = [
+        { x: 370, txt: "1. BUY", active: step1, col: "#10b981", dark: "#064e3b" },
+        { x: 960, txt: "2. BORROW", active: step2, col: "#f59e0b", dark: "#78350f" },
+        { x: 1550, txt: "3. DIE", active: step3, col: "#6366f1", dark: "#312e81" },
+      ];
+      // Connecting arrows between top pills
+      ctx.strokeStyle = "#94a3b8";
+      ctx.lineWidth = 5;
+      [[545, 765], [1155, 1375]].forEach(([x1, x2]) => {
+        ctx.beginPath(); ctx.moveTo(x1, 102); ctx.lineTo(x2, 102); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x2 - 14, 90); ctx.lineTo(x2, 102); ctx.lineTo(x2 - 14, 114); ctx.stroke();
+      });
+      pills.forEach((p, idx) => {
+        const pw = idx === 1 ? 350 : 310;
+        fillRoundRect(p.x - pw / 2, 70, pw, 64, 12, p.active ? p.dark : "#e2e8f0", p.active ? p.col : "#94a3b8", 4.5);
+        ctx.fillStyle = p.active ? "#ffffff" : "#64748b";
+        ctx.font = `900 34px ${ep.FONT_BOLD}`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(p.txt, p.x, 103);
+        ep.trackText("2c2_pill_" + idx, p.txt, p.x - pw / 2, 70, pw, 64);
+      });
+
+      // ---- STEEL GANTRY STRUTS CONNECTING STATIONS DOWN TO CONVEYOR ----
+      ctx.fillStyle = "#475569";
+      [170, 570, 760, 1160, 1350, 1750].forEach((sx) => {
+        ctx.fillRect(sx - 10, 514, 20, 96);
+      });
+
+      // ---- STATION 1: BUY & HOLD (x=110..630, y=148..522) ----
+      const s1x = 110, sy = 148, sw = 520, sh = 374;
+      ctx.save();
+      ctx.globalAlpha = step1 ? 1.0 : 0.42;
+      ctx.fillStyle = "rgba(15,23,42,0.12)";
+      ctx.fillRect(s1x + 8, sy + 10, sw, sh);
+      fillRoundRect(s1x, sy, sw, sh, 14, step1 ? "#f0fdf4" : "#f8fafc", step1 ? "#059669" : "#94a3b8", 4.5);
+      // Header bar
+      ctx.fillStyle = step1 ? "#065f46" : "#475569";
+      ctx.beginPath(); ctx.roundRect(s1x, sy, sw, 50, [14, 14, 0, 0]); ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `900 21px ${ep.FONT_MONO}`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("STATION 1 · BUY & HOLD VAULT", s1x + sw / 2, sy + 26);
+      ep.trackText("2c2_s1h", "STATION 1 · BUY & HOLD VAULT", s1x + 16, sy + 6, sw - 32, 38);
+
+      // Animated compounding Nvidia stock bars inside emerald vault
+      fillRoundRect(s1x + 30, sy + 64, sw - 60, 188, 10, "#0f172a", "#334155", 3);
+      const growU = d.easeOut(d.inv(t, A.BBD_STEP1, A.BBD_STEP1 + 5.0));
+      const barH = [38, 62, 90, 120, 148];
+      barH.forEach((bh, i) => {
+        const pulse = step1 ? 1 + Math.sin(t * 3.5 + i * 0.7) * 0.04 : 1;
+        const hNow = bh * growU * pulse;
+        const bx = s1x + 70 + i * 80;
+        const by = sy + 236 - hNow;
+        ctx.fillStyle = i === 4 ? "#facc15" : "#10b981";
+        ctx.fillRect(bx, by, 54, hNow);
+      });
+      ctx.fillStyle = "#86efac";
+      ctx.font = `800 17px ${ep.FONT_MONO}`;
+      ctx.textAlign = "left";
+      ctx.fillText("NVDA EQUITY COMPOUNDING ↑", s1x + 48, sy + 88);
+
+      // Emerald shield: "0% TAX (UNREALIZED)" pops at 123.5s
+      const sh1U = t >= 123.0 ? d.easeBack(d.inv(t, 123.0, 123.5)) : (step1 ? 0.85 : 0);
+      if (sh1U > 0.05) {
+        ctx.save();
+        ctx.translate(s1x + sw / 2, sy + 312);
+        ctx.scale(Math.max(0.02, sh1U), Math.max(0.02, sh1U));
+        fillRoundRect(-220, -38, 440, 76, 12, "#059669", "#facc15", 4);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `900 30px ${ep.FONT_BOLD}`;
+        ctx.textAlign = "center";
+        ctx.fillText("0% TAX (UNREALIZED)", 0, -8);
+        ctx.fillStyle = "#fef08a";
+        ctx.font = `800 16px ${ep.FONT_MONO}`;
+        ctx.fillText("DON'T SELL = NO IRS BILL", 0, 21);
+        ctx.restore();
+        ep.trackText("2c2_s1b", "0% TAX (UNREALIZED)", s1x + 40, sy + 274, 440, 76);
+      }
+      ctx.restore();
+      ep.drawParticleBurst(s1x + sw / 2, sy + 312, t, 124.63, "#10b981", 16);
+
+      // ---- STATION 2: BORROW TAX-FREE (x=700..1220, y=148..522) ----
+      const s2x = 700;
+      ctx.save();
+      ctx.globalAlpha = step2 ? 1.0 : 0.42;
+      ctx.fillStyle = "rgba(15,23,42,0.12)";
+      ctx.fillRect(s2x + 8, sy + 10, sw, sh);
+      fillRoundRect(s2x, sy, sw, sh, 14, step2 ? "#fffbeb" : "#f8fafc", step2 ? "#d97706" : "#94a3b8", 4.5);
+      // Header bar
+      ctx.fillStyle = step2 ? "#b45309" : "#475569";
+      ctx.beginPath(); ctx.roundRect(s2x, sy, sw, 50, [14, 14, 0, 0]); ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `900 21px ${ep.FONT_MONO}`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("STATION 2 · PRIVATE BANK LOAN VAULT", s2x + sw / 2, sy + 26);
+      ep.trackText("2c2_s2h", "STATION 2 · PRIVATE BANK LOAN VAULT", s2x + 16, sy + 6, sw - 32, 38);
+
+      // Hydraulic Collateral Clamp Chamber
+      fillRoundRect(s2x + 30, sy + 64, sw - 60, 188, 10, "#0f172a", "#f59e0b", 3);
+      const clampAnim = step2 ? Math.abs(Math.sin(t * 2.8)) : 0;
+      const jawGap = d.lerp(42, 10, clampAnim);
+      // Left & right hydraulic clamp arms
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillRect(s2x + 48, sy + 138, 92 - jawGap, 42);
+      ctx.fillRect(s2x + sw - 140 + jawGap, sy + 138, 92 - jawGap, 42);
+      // Clamped Gold NVDA Collateral Bar in center
+      fillRoundRect(s2x + sw / 2 - 58, sy + 130, 116, 58, 8, "#facc15", "#78350f", 3.5);
+      ctx.fillStyle = "#0f172a";
+      ctx.font = `900 22px ${ep.FONT_BOLD}`;
+      ctx.textAlign = "center";
+      ctx.fillText("NVDA", s2x + sw / 2, sy + 160);
+
+      // Ticking SBLOC credit readout at top of chamber
+      const loanVal = step2 ? Math.min(50, Math.round(d.inv(t, A.BBD_STEP2 + 3, A.BBD_STEP2 + 22) * 50)) : 0;
+      ctx.fillStyle = "#fde047";
+      ctx.font = `900 18px ${ep.FONT_MONO}`;
+      ctx.fillText(`SBLOC CREDIT LINE: $${loanVal}.0M SPENDABLE`, s2x + sw / 2, sy + 94);
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = `800 14px ${ep.FONT_MONO}`;
+      ctx.fillText("PLEDGE SHARES AS COLLATERAL → PRINT CASH", s2x + sw / 2, sy + 224);
+
+      // Continuous flying crisp cash bills bursting out of Station 2!
+      if (step2) {
+        for (let b = 0; b < 5; b++) {
+          const bu = ((t * 0.95 + b * 0.20) % 1);
+          const bx = s2x + sw - 54 + bu * 105;
+          const by = sy + 155 - Math.sin(bu * Math.PI) * 65 + bu * 70;
+          ctx.save();
+          ctx.globalAlpha = Math.sin(bu * Math.PI);
+          d.drawCashBill(bx, by, -0.3 + bu * 0.7, 0.72, "$", "#86efac");
+          ctx.restore();
+        }
+      }
+
+      // Stamp: "LOAN = $0 INCOME TAX" at 145.6s
+      const sh2U = t >= 145.5 ? d.easeBack(d.inv(t, 145.5, 146.0)) : (step2 ? 0.85 : 0);
+      if (sh2U > 0.05) {
+        ctx.save();
+        ctx.translate(s2x + sw / 2, sy + 312);
+        ctx.scale(Math.max(0.02, sh2U), Math.max(0.02, sh2U));
+        fillRoundRect(-220, -38, 440, 76, 12, "#065f46", "#facc15", 4);
+        ctx.fillStyle = "#facc15";
+        ctx.font = `900 29px ${ep.FONT_BOLD}`;
+        ctx.textAlign = "center";
+        ctx.fillText("LOAN = $0 INCOME TAX", 0, -8);
+        ctx.fillStyle = "#dcfce7";
+        ctx.font = `800 16px ${ep.FONT_MONO}`;
+        ctx.fillText("DEBT IS NOT TAXABLE INCOME", 0, 21);
+        ctx.restore();
+        ep.trackText("2c2_s2b", "LOAN = $0 INCOME TAX", s2x + 40, sy + 274, 440, 76);
+      }
+      ctx.restore();
+      ep.drawParticleBurst(s2x + sw / 2, sy + 312, t, 146.20, "#facc15", 18);
+
+      // ---- STATION 3: DIE (STEP-UP IN BASIS) (x=1290..1810, y=148..522) ----
+      const s3x = 1290;
+      ctx.save();
+      ctx.globalAlpha = step3 ? 1.0 : 0.42;
+      ctx.fillStyle = "rgba(15,23,42,0.12)";
+      ctx.fillRect(s3x + 8, sy + 10, sw, sh);
+      fillRoundRect(s3x, sy, sw, sh, 14, step3 ? "#eef2ff" : "#f8fafc", step3 ? "#4f46e5" : "#94a3b8", 4.5);
+      // Header bar
+      ctx.fillStyle = step3 ? "#3730a3" : "#475569";
+      ctx.beginPath(); ctx.roundRect(s3x, sy, sw, 50, [14, 14, 0, 0]); ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `900 21px ${ep.FONT_MONO}`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("STATION 3 · DIE (STEP-UP IN BASIS)", s3x + sw / 2, sy + 26);
+      ep.trackText("2c2_s3h", "STATION 3 · DIE (STEP-UP IN BASIS)", s3x + 16, sy + 6, sw - 32, 38);
+
+      // Semicircular Cost-Basis Reset Gauge inside dark instrument bay
+      fillRoundRect(s3x + 30, sy + 64, sw - 60, 188, 10, "#0f172a", "#818cf8", 3);
+      const gcx = s3x + sw / 2, gcy = sy + 216, gr = 78;
+      // Gauge colored arcs (left green $0 -> middle amber -> right red HIGH TAX)
+      ctx.lineWidth = 18;
+      ctx.strokeStyle = "#10b981";
+      ctx.beginPath(); ctx.arc(gcx, gcy, gr, Math.PI, Math.PI * 1.33); ctx.stroke();
+      ctx.strokeStyle = "#f59e0b";
+      ctx.beginPath(); ctx.arc(gcx, gcy, gr, Math.PI * 1.33, Math.PI * 1.66); ctx.stroke();
+      ctx.strokeStyle = "#ef4444";
+      ctx.beginPath(); ctx.arc(gcx, gcy, gr, Math.PI * 1.66, Math.PI * 2.0); ctx.stroke();
+
+      // Gauge labels with generous inner margin inside dark bay
+      ctx.fillStyle = "#10b981"; ctx.font = `900 17px ${ep.FONT_MONO}`; ctx.textAlign = "right";
+      ctx.fillText("$0 TAX", gcx - gr - 18, gcy - 6);
+      ctx.fillStyle = "#f87171"; ctx.textAlign = "left";
+      ctx.fillText("HIGH TAX", gcx + gr + 18, gcy - 6);
+
+      // Animated needle sweeping from HIGH TAX (right) -> $0 TAX (left) at 178.1s!
+      const resetU = d.easeInOut(d.inv(t, 178.1, 180.6));
+      const needleAng = d.lerp(-0.14, -Math.PI + 0.14, resetU) + (resetU < 0.05 ? Math.sin(t * 16) * 0.04 : 0);
+      ctx.save();
+      ctx.translate(gcx, gcy);
+      ctx.rotate(needleAng);
+      ctx.strokeStyle = "#facc15";
+      ctx.lineWidth = 6;
+      ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(gr - 6, 0); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = "#f8fafc";
+      ctx.beginPath(); ctx.arc(gcx, gcy, 10, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = resetU > 0.7 ? "#4ade80" : "#cbd5e1";
+      ctx.font = `900 17px ${ep.FONT_MONO}`;
+      ctx.textAlign = "center";
+      ctx.fillText(resetU > 0.7 ? "COST BASIS RESET → $0 CAP GAINS" : "BUILT-UP CAPITAL GAINS TAX", gcx, sy + 92);
+
+      // Estate badge: "CAPITAL GAINS -> $0"
+      const sh3U = t >= 179.5 ? d.easeBack(d.inv(t, 179.5, 180.0)) : (step3 ? 0.85 : 0);
+      if (sh3U > 0.05) {
+        ctx.save();
+        ctx.translate(s3x + sw / 2, sy + 312);
+        ctx.scale(Math.max(0.02, sh3U), Math.max(0.02, sh3U));
+        fillRoundRect(-220, -38, 440, 76, 12, "#312e81", "#4ade80", 4);
+        ctx.fillStyle = "#4ade80";
+        ctx.font = `900 28px ${ep.FONT_BOLD}`;
+        ctx.textAlign = "center";
+        ctx.fillText("CAPITAL GAINS → $0", 0, -8);
+        ctx.fillStyle = "#e0e7ff";
+        ctx.font = `800 16px ${ep.FONT_MONO}`;
+        ctx.fillText("ESTATE SETTLES LOANS TAX-FREE", 0, 21);
+        ctx.restore();
+        ep.trackText("2c2_s3b", "CAPITAL GAINS -> $0", s3x + 40, sy + 274, 440, 76);
+      }
+      ctx.restore();
+      ep.drawParticleBurst(s3x + sw / 2, sy + 312, t, 180.0, "#4ade80", 20);
+
+      // ---- CONTINUOUS ANIMATED CONVEYOR BELT + RIDING GOLD NVDA STOCK BARS ----
+      const beltX = 96, beltY = 604, beltW = 1728, beltH = 62;
+      ep.drawConveyorBelt(beltX, beltY, beltW, beltH, t, 134);
+
+      // 6 Gold NVDA Stock Bars gliding continuously L -> R on top of the belt!
+      for (let i = 0; i < 6; i++) {
+        const u = ((t * 0.088 + i / 6) % 1);
+        const gx = d.lerp(beltX + 55, beltX + beltW - 55, u);
+        // Bar grows taller after Station 1
+        const barScale = u > 0.25 ? 1.18 : 0.94;
+        const bw = 96 * barScale, bh = 44 * barScale;
+        const gy = beltY - bh + 2;
+
+        ctx.save();
+        ctx.fillStyle = "#facc15";
+        ctx.strokeStyle = "#78350f";
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(gx - bw * 0.42, gy);
+        ctx.lineTo(gx + bw * 0.42, gy);
+        ctx.lineTo(gx + bw * 0.50, gy + bh);
+        ctx.lineTo(gx - bw * 0.50, gy + bh);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Top specular strip
+        ctx.fillStyle = "#fef9c3";
+        ctx.fillRect(gx - bw * 0.34, gy + 5, bw * 0.68, 7);
+
+        // Embossed NVDA text
+        ctx.fillStyle = "#451a03";
+        ctx.font = `900 18px ${ep.FONT_BOLD}`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("NVDA", gx, gy + bh * 0.62);
+
+        // Status pip riding above bar
+        if (u > 0.72 && step3) {
+          fillRoundRect(gx - 34, gy - 26, 68, 22, 6, "#10b981", "#064e3b", 2);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = `900 13px ${ep.FONT_MONO}`;
+          ctx.fillText("$0 TAX", gx, gy - 14);
+        } else if (u > 0.42 && u <= 0.72 && step2) {
+          fillRoundRect(gx - 34, gy - 26, 68, 22, 6, "#f59e0b", "#78350f", 2);
+          ctx.fillStyle = "#0f172a";
+          ctx.font = `900 13px ${ep.FONT_MONO}`;
+          ctx.fillText("LOAN", gx, gy - 14);
+        }
+        ctx.restore();
+      }
+
+      // ---- LIVE CAST ACTING BELOW THE CONVEYOR (y=680..970) ----
+      // Left: Cat Thinking analyzing the unrealized vault
+      ep.drawActor("cat_thinking", 295, 835, 210, t, { enterAt: 112.5, seed: 3 });
+
+      // Center: Walking Weirdo pacing smoothly carrying green cash sack!
+      const walkCycle = (t - 110.38) * 0.24;
+      const walkTri = 1 - Math.abs(((walkCycle % 2) + 2) % 2 - 1); // 0..1..0 triangle wave
+      const walkX = d.lerp(660, 1220, walkTri);
+      const walkDir = (((walkCycle % 2) + 2) % 2) < 1 ? 1 : -1;
+      ep.drawActor("weirdo_walk", walkX, 835, 215, t, {
+        enterAt: 111.0, flipX: walkDir < 0, bobAmp: 6, seed: 1,
+      });
+      d.drawSprite("debt_bag", walkX + walkDir * 95, 855 + Math.sin(t * 11) * 6, 112, walkDir * 0.08);
+      if (step2) {
+        d.drawCashBill(walkX + walkDir * 145, 765 + Math.sin(t * 7) * 10, walkDir * 0.2, 0.85, "$", "#86efac");
+      }
+
+      // Right: Greedy Frog laughing as tax-free cash rains around him!
+      ep.drawActor("frog_greedy", 1620, 835, 225, t, {
+        enterAt: 128.8, flipX: true, talking: step2, bobAmp: 9, seed: 7,
+      });
+      if (step2) {
+        for (let f = 0; f < 3; f++) {
+          const fu = ((t * 0.75 + f * 0.33) % 1);
+          const fx = 1525 + f * 95 + Math.sin(t * 4 + f) * 14;
+          const fy = 685 + fu * 220;
+          ctx.save();
+          ctx.globalAlpha = 1 - fu;
+          d.drawCashBill(fx, fy, Math.sin(t * 5 + f) * 0.4, 0.7, "$", "#86efac");
+          ctx.restore();
+        }
+      }
+
+      // ---- BOTTOM LIVE TICKER BANNER (y=976..1030) ----
+      const statusTxt = step3
+        ? "STEP 3: HEIRS RECEIVE STEP-UP IN BASIS → DECADES OF CAPITAL GAINS WIPED TO $0"
+        : (step2
+          ? "STEP 2: PLEDGE STOCK TO PRIVATE BANK → BORROW SPENDABLE CASH AT $0 INCOME TAX"
+          : (step1
+            ? "STEP 1: ACCUMULATE & HOLD COMPANY STOCK → UNREALIZED GAINS TAXED AT 0%"
+            : "WALL STREET'S 3-STAGE WEALTH ENGINE: BUY · BORROW · DIE"));
+      fillRoundRect(160, 976, 1600, 52, 10, "#0f172a", "#facc15", 3);
+      ctx.fillStyle = "#facc15";
+      ctx.font = `900 22px ${ep.FONT_MONO}`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(statusTxt, 960, 1003);
+      ep.trackText("2c2_bot", statusTxt, 160, 976, 1600, 52);
+    });
+
+    if (t < 110.74) ep.drawCrimsonSlashWipe(0.5 + d.inv(t, 110.38, 110.74) * 0.5);
+    if (t > 193.52) ep.drawCrimsonSlashWipe(d.inv(t, 193.52, 193.90) * 0.5);
+  }
+
+  // =========================================================================
+  // SCENE 2D (193.90 -> 222.49): HALL OF FAME $1 CLUB GALLERY (OBSIDIAN)
+  // =========================================================================
+  function drawCeoPortrait(cx, cy, r, who) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.clip();
+
+    // Backdrop gradient inside medallion
+    const bg = ctx.createRadialGradient(cx, cy - 18, 10, cx, cy, r);
+    if (who === "jobs") {
+      bg.addColorStop(0, "#334155"); bg.addColorStop(1, "#0f172a");
+    } else if (who === "zuck") {
+      bg.addColorStop(0, "#1e3a8a"); bg.addColorStop(1, "#0b1120");
+    } else {
+      bg.addColorStop(0, "#14532d"); bg.addColorStop(1, "#090d16");
+    }
+    ctx.fillStyle = bg;
+    ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+
+    ctx.translate(cx, cy + 16);
+
+    // Shoulders / iconic outfit
+    if (who === "jobs") {
+      // Iconic black mock turtleneck
+      ctx.fillStyle = "#090d16";
+      ctx.beginPath();
+      ctx.ellipse(0, 74, 82, 48, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillRect(-24, 18, 48, 36);
+      // Neck collar rib
+      ctx.strokeStyle = "#334155"; ctx.lineWidth = 2;
+      ctx.strokeRect(-24, 22, 48, 22);
+    } else if (who === "zuck") {
+      // Dark grey crewneck t-shirt
+      ctx.fillStyle = "#334155";
+      ctx.beginPath();
+      ctx.ellipse(0, 76, 84, 48, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#e8c4a6";
+      ctx.fillRect(-18, 16, 36, 30);
+    } else {
+      // Iconic black leather biker jacket + silver zipper!
+      ctx.fillStyle = "#0b0f17";
+      ctx.beginPath();
+      ctx.ellipse(0, 76, 88, 50, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // Jacket collar lapels
+      ctx.strokeStyle = "#64748b"; ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(-26, 26); ctx.lineTo(-48, 56); ctx.lineTo(-18, 86);
+      ctx.moveTo(26, 26); ctx.lineTo(48, 56); ctx.lineTo(18, 86);
+      ctx.stroke();
+      // Silver zipper
+      ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(0, 42); ctx.lineTo(0, 92); ctx.stroke();
+      // Neck
+      ctx.fillStyle = "#d9a982";
+      ctx.fillRect(-18, 14, 36, 28);
+    }
+
+    // Head shape
+    ctx.fillStyle = who === "zuck" ? "#f2cfb6" : (who === "jobs" ? "#eac1a3" : "#dfa87e");
+    ctx.beginPath();
+    ctx.ellipse(0, -24, 39, 48, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (who === "jobs") {
+      // Short silver-grey receding hairline + iconic trimmed beard
+      ctx.fillStyle = "#94a3b8";
+      ctx.beginPath();
+      ctx.arc(0, -34, 41, Math.PI * 1.12, Math.PI * 1.88);
+      ctx.fill();
+      // Beard shadow
+      ctx.fillStyle = "rgba(100,116,139,0.55)";
+      ctx.beginPath();
+      ctx.arc(0, -14, 36, Math.PI * 0.14, Math.PI * 0.86);
+      ctx.fill();
+      // Iconic round rimless glasses
+      ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(-16, -24, 13, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(16, -24, 13, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-3, -24); ctx.lineTo(3, -24); ctx.stroke();
+      // Eyes
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath(); ctx.arc(-16, -24, 3.2, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(16, -24, 3.2, 0, Math.PI * 2); ctx.fill();
+    } else if (who === "zuck") {
+      // Curly brown hair clusters
+      ctx.fillStyle = "#78350f";
+      [[-28, -56, 16], [-12, -66, 18], [8, -68, 18], [26, -58, 16], [0, -56, 20]].forEach(([hx, hy, hr]) => {
+        ctx.beginPath(); ctx.arc(hx, hy, hr, 0, Math.PI * 2); ctx.fill();
+      });
+      // Eyes + neutral smirk
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath(); ctx.arc(-14, -24, 3.8, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(14, -24, 3.8, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#7c2d12"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(-12, -2); ctx.quadraticCurveTo(0, 4, 14, -3); ctx.stroke();
+    } else {
+      // Silver slicked-back hair + sharp rectangular glasses
+      ctx.fillStyle = "#cbd5e1";
+      ctx.beginPath();
+      ctx.ellipse(0, -56, 42, 22, 0, Math.PI, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillRect(-40, -58, 80, 14);
+      // Rectangular dark glasses
+      ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 3.5;
+      ctx.fillStyle = "rgba(15,23,42,0.22)";
+      ctx.beginPath(); ctx.roundRect(-31, -34, 26, 16, 4); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(5, -34, 26, 16, 4); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-5, -26); ctx.lineTo(5, -26); ctx.stroke();
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath(); ctx.arc(-18, -26, 3.2, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(18, -26, 3.2, 0, Math.PI * 2); ctx.fill();
+      // Confident smirk
+      ctx.strokeStyle = "#451a03"; ctx.lineWidth = 3.2;
+      ctx.beginPath(); ctx.moveTo(-13, -3); ctx.quadraticCurveTo(2, 3, 16, -5); ctx.stroke();
+    }
+
+    ctx.restore();
+
+    // Outer metallic ring border
+    ctx.strokeStyle = who === "jobs" ? "#cbd5e1" : (who === "zuck" ? "#38bdf8" : "#facc15");
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  function renderScene2D(t) {
+    ep.withCamera(t, 193.90, DUR, {
+      z0: 1.0, z1: 1.028, x0: 0, x1: 0, y0: 4, y1: -4,
+      shakeAt: A.COVER_ENGINE, shakeDur: 0.32, shakeAmp: 9,
+    }, () => {
+      ep.drawObsidianStage(t, "#facc15");
+
+      // Top Museum Pill + White Headline
+      fillRoundRect(745, 56, 430, 38, 19, "rgba(220,38,38,0.20)", "#ef4444", 2);
+      ctx.fillStyle = "#fca5a5";
+      ctx.font = `900 18px ${ep.FONT_MONO}`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("HALL OF FAME · SILICON VALLEY", 960, 76);
+      ep.trackText("2d_pill", "HALL OF FAME · SILICON VALLEY", 745, 56, 430, 38);
+
+      ep.drawHeadline("THE $1 SALARY CLUB", 136, { size: 58, col: "#ffffff" });
+
+      // Three illuminated Obsidian Dossier Cards
+      const cards = [
+        {
+          id: "jobs", x: 110, at: A.JOBS,
+          accent: "#cbd5e1", accentBg: "rgba(148,163,184,0.14)",
+          name: "STEVE JOBS", meta: "APPLE · 1997–2011",
+          salary: "$1 SALARY",
+          statBig: "BILLIONS",
+          statSub: "IN AAPL / DIS STOCK",
+          who: "jobs",
+        },
+        {
+          id: "zuck", x: 700, at: A.ZUCK,
+          accent: "#38bdf8", accentBg: "rgba(56,189,248,0.14)",
+          name: "MARK ZUCKERBERG", meta: "META · 2013–PRESENT",
+          salary: "$1 SALARY",
+          statBig: "TENS OF BILLIONS",
+          statSub: "EQUITY + SECURITY PERKS",
+          who: "zuck",
+        },
+        {
+          id: "jensen", x: 1290, at: 210.40,
+          accent: "#22c55e", accentBg: "rgba(34,197,94,0.16)",
+          name: "JENSEN HUANG", meta: "NVIDIA · 2026",
+          salary: "$1 SALARY",
+          statBig: "$109 BILLION",
+          statSub: "IN NVIDIA EQUITY",
+          who: "jensen",
+        },
+      ];
+
+      const cy = 200, cw = 520, ch = 582;
+      cards.forEach((c) => {
+        const popU = d.easeBack(d.inv(t, c.at, c.at + 0.52));
+        if (popU <= 0.02) return;
+        const slideY = (1 - d.easeOut(d.inv(t, c.at, c.at + 0.45))) * 55;
+
+        ctx.save();
+        ctx.translate(c.x + cw / 2, cy + ch / 2 + slideY);
+        ctx.scale(Math.max(0.02, popU), Math.max(0.02, popU));
+        ctx.translate(-cw / 2, -ch / 2);
+
+        // Ambient top cone glow behind medallion (fast gradient, zero shadowBlur)
+        const sp = ctx.createRadialGradient(cw / 2, 155, 20, cw / 2, 155, 220);
+        sp.addColorStop(0, c.accentBg);
+        sp.addColorStop(1, "rgba(15,23,42,0)");
+        ctx.fillStyle = "#111827";
+        ctx.beginPath(); ctx.roundRect(0, 0, cw, ch, 16); ctx.fill();
+        ctx.fillStyle = sp;
+        ctx.fillRect(0, 0, cw, ch);
+
+        // Sleek card border + top accent bar
+        ctx.strokeStyle = c.who === "jensen" ? "#facc15" : "#334155";
+        ctx.lineWidth = c.who === "jensen" ? 4 : 2.5;
+        ctx.beginPath(); ctx.roundRect(0, 0, cw, ch, 16); ctx.stroke();
+
+        ctx.fillStyle = c.accent;
+        ctx.beginPath(); ctx.roundRect(0, 0, cw, 12, [16, 16, 0, 0]); ctx.fill();
+
+        // Editorial Portrait Medallion
+        drawCeoPortrait(cw / 2, 146, 94, c.who);
+
+        // CEO Name
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `900 34px ${ep.FONT_BOLD}`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(c.name, cw / 2, 286);
+
+        // Company & Era
+        ctx.fillStyle = c.accent;
+        ctx.font = `800 20px ${ep.FONT_MONO}`;
+        ctx.fillText(c.meta, cw / 2, 326);
+
+        // "$1 SALARY" badge pill
+        fillRoundRect(cw / 2 - 125, 358, 250, 48, 24, "#1e293b", "#64748b", 2.5);
+        ctx.fillStyle = "#e2e8f0";
+        ctx.font = `900 24px ${ep.FONT_MONO}`;
+        ctx.fillText(c.salary, cw / 2, 383);
+
+        // Divider
+        ctx.strokeStyle = "rgba(148,163,184,0.22)";
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(44, 434); ctx.lineTo(cw - 44, 434); ctx.stroke();
+
+        // Bottom Real Wealth Stat Box
+        fillRoundRect(36, 456, cw - 72, 102, 12, "#0b0e17", c.who === "jensen" ? "#facc15" : c.accent, 3);
+        ctx.fillStyle = c.who === "jensen" ? "#facc15" : "#ffffff";
+        ctx.font = `900 ${c.who === "zuck" ? 32 : 38}px ${ep.FONT_BOLD}`;
+        ctx.fillText(c.statBig, cw / 2, 494);
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = `800 18px ${ep.FONT_MONO}`;
+        ctx.fillText(c.statSub, cw / 2, 534);
+
+        ctx.restore();
+        ep.trackText("2d_" + c.id, `${c.name} ${c.meta} ${c.statBig}`, c.x + 24, cy + 258, cw - 48, 308);
+      });
+
+      // ---- FINAL GLOWING BOTTOM BANNER (215.78 -> 222.49s) ----
+      if (t >= 215.78) {
+        const banU = d.easeBack(d.inv(t, 215.78, 216.38));
+        const glowPulse = 0.65 + 0.35 * Math.sin(t * 5.2);
+        ctx.save();
+        ctx.translate(960, 908);
+        ctx.scale(Math.max(0.02, banU), Math.max(0.02, banU));
+
+        // Outer golden rim aura (layered stroke, zero shadowBlur)
+        ctx.strokeStyle = `rgba(250,204,21,${(0.28 * glowPulse).toFixed(2)})`;
+        ctx.lineWidth = 14;
+        ctx.beginPath(); ctx.roundRect(-840, -76, 1680, 152, 16); ctx.stroke();
+
+        // Main dark obsidian + gold frame
+        fillRoundRect(-832, -68, 1664, 136, 14, "#0f172a", "#facc15", 4.5);
+
+        // Left crimson accent bar
+        ctx.fillStyle = "#dc2626";
+        ctx.beginPath(); ctx.roundRect(-832, -68, 18, 136, [14, 0, 0, 14]); ctx.fill();
+
+        // Text line 1 & glowing gold punchline line 2
+        ctx.fillStyle = "#e2e8f0";
+        ctx.font = `900 32px ${ep.FONT_MONO}`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("$1 IS THE COVER.", 0, -24);
+
+        ctx.fillStyle = "#facc15";
+        ctx.font = `900 46px ${ep.FONT_BOLD}`;
+        ctx.fillText("EQUITY & CREDIT ARE THE ENGINE.", 0, 28);
+        ctx.restore();
+
+        ep.trackText("2d_banner", "$1 IS THE COVER. EQUITY & CREDIT ARE THE ENGINE.", 128, 840, 1664, 136);
+        ep.drawParticleBurst(960, 908, t, A.COVER_ENGINE, "#facc15", 20);
+      }
+    });
+
+    if (t < 194.28) ep.drawCrimsonSlashWipe(0.5 + d.inv(t, 193.90, 194.28) * 0.5);
+    if (t > 222.10) ep.drawCrimsonSlashWipe(d.inv(t, 222.10, DUR) * 0.5);
+  }
+
+  // =========================================================================
+  // MASTER DETERMINISTIC TIMELINE RENDERER
+  // =========================================================================
+  window.render = function (t) {
+    if (!d || !ep) return;
+    const sec = d.clamp(Number(t) || 0, 0, DUR);
+    d.setTime(sec);
+    ep.resetTexts();
+
+    if (sec < 3.4) {
+      ep.drawChapterCard(sec, 0.0, 3.4, "02", "THE $1 SALARY TRICK", "HOW $1 STILL MAKES BILLIONS");
+    } else if (sec < 48.0) {
+      renderScene2A(sec);
+    } else if (sec < 80.5) {
+      renderScene2B1(sec);
+    } else if (sec < 91.38) {
+      renderScene2B2(sec);
+    } else if (sec < 110.38) {
+      renderScene2C1(sec);
+    } else if (sec < 193.90) {
+      renderScene2C2(sec);
+    } else {
+      renderScene2D(sec);
+    }
+  };
+  window.setTime = window.render;
+
+  window.TEXTS = function () {
+    if (!ep) return [];
+    return ep.getTexts().map((it) => {
+      if (it.x != null) {
+        return {
+          id: it.id,
+          text: it.text,
+          x0: it.x,
+          y0: it.y,
+          x1: it.x + it.w,
+          y1: it.y + it.h,
+          opacity: it.opacity != null ? it.opacity : 1,
+        };
+      }
+      return { id: it.id || "stage", text: it.text || "", x0: 100, y0: 100, x1: 400, y1: 140, opacity: 1 };
+    });
+  };
+
+  SCEE.loadImages(SPRITES).then((images) => {
+    d = SCEE.create(canvas, { images });
+    ep = EP2.create(canvas, d, images);
+    // Pre-warm across 8 key chapter timestamps before signaling READY
+    for (const wt of [1.5, 22.0, 40.0, 74.0, 88.5, 106.8, 150.0, 218.0]) {
+      window.render(wt);
+    }
+    window.render(0);
+    window.READY = true;
+    document.body.dataset.ready = "1";
+  });
+})();
+</script>
+</body>
+</html>

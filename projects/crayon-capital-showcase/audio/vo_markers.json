@@ -1,0 +1,19 @@
+{
+  "turn1_hook": 0.0,
+  "gap_boom": 12.15,
+  "turn2_ledger": 12.9,
+  "gap_to_boss": 19.75,
+  "turn3_boss": 20.2,
+  "gap_to_nick1": 25.75,
+  "turn4_nick_skill": 26.05,
+  "gap_silence_gag": 27.05,
+  "turn5_nick_mostly": 27.7,
+  "gap_to_quake": 28.6,
+  "turn6_quake": 29.15,
+  "gap_to_panels": 37.9,
+  "turn7_panels": 38.35,
+  "gap_to_finale": 46.55,
+  "turn8_finale": 47.25,
+  "tail_ringout": 54.13,
+  "total_dur": 55.73
+}

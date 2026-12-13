@@ -1,0 +1,14 @@
+{
+  "schema": "reva-project-lock",
+  "version": 1,
+  "slug": "fed-nvidia-same-week",
+  "style_id": "weird-protocol",
+  "style_version": "1.0.0",
+  "style_sha256": "59e1f715e7879f87f078e823a933e908e7d94b39e8d21090a92f7951c5a745dd",
+  "dimension": "2d",
+  "format": "long",
+  "status": "active",
+  "overrides": {},
+  "created_at": "2026-12-13",
+  "updated_at": "2026-12-13"
+}

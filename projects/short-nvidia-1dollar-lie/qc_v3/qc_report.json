@@ -1,0 +1,165 @@
+{
+  "status": "PASS",
+  "target": "C:\\Users\\Ahmad\\OneDrive\\Documents\\A AGENTIC AI WORKS\\Agentic AI\\REVA\\projects\\short-nvidia-1dollar-lie\\ch1_v3.html",
+  "size": "1080x1920",
+  "duration": 90.0,
+  "reasons": [],
+  "page_errors": [],
+  "network_errors": [],
+  "perf": {
+    "frames": 20,
+    "avg_ms": 0.13,
+    "p95_ms": 0.3,
+    "max_ms": 0.3,
+    "budget_ms": 33.0,
+    "pass": true
+  },
+  "blank_frames": [],
+  "static_timeline": false,
+  "text_issues": {
+    "cropped": [],
+    "overlaps": [],
+    "checked": true
+  },
+  "stills": [
+    {
+      "t": 2.03,
+      "luma_mean": 250.1,
+      "luma_std": 31.2,
+      "blank": false
+    },
+    {
+      "t": 4.3,
+      "luma_mean": 242.6,
+      "luma_std": 43.5,
+      "blank": false
+    },
+    {
+      "t": 6.8,
+      "luma_mean": 241.7,
+      "luma_std": 47.7,
+      "blank": false
+    },
+    {
+      "t": 9.8,
+      "luma_mean": 244.2,
+      "luma_std": 42.5,
+      "blank": false
+    },
+    {
+      "t": 13.8,
+      "luma_mean": 243.6,
+      "luma_std": 43.5,
+      "blank": false
+    },
+    {
+      "t": 17.0,
+      "luma_mean": 243.2,
+      "luma_std": 45.8,
+      "blank": false
+    },
+    {
+      "t": 20.1,
+      "luma_mean": 247.7,
+      "luma_std": 34.4,
+      "blank": false
+    },
+    {
+      "t": 23.9,
+      "luma_mean": 201.1,
+      "luma_std": 73.1,
+      "blank": false
+    },
+    {
+      "t": 27.1,
+      "luma_mean": 246.9,
+      "luma_std": 34.6,
+      "blank": false
+    },
+    {
+      "t": 31.4,
+      "luma_mean": 234.7,
+      "luma_std": 56.9,
+      "blank": false
+    },
+    {
+      "t": 33.0,
+      "luma_mean": 237.7,
+      "luma_std": 50.0,
+      "blank": false
+    },
+    {
+      "t": 40.2,
+      "luma_mean": 238.0,
+      "luma_std": 46.7,
+      "blank": false
+    },
+    {
+      "t": 43.3,
+      "luma_mean": 231.9,
+      "luma_std": 63.9,
+      "blank": false
+    },
+    {
+      "t": 46.6,
+      "luma_mean": 244.3,
+      "luma_std": 40.1,
+      "blank": false
+    },
+    {
+      "t": 50.8,
+      "luma_mean": 245.5,
+      "luma_std": 41.6,
+      "blank": false
+    },
+    {
+      "t": 57.6,
+      "luma_mean": 243.2,
+      "luma_std": 46.7,
+      "blank": false
+    },
+    {
+      "t": 61.3,
+      "luma_mean": 244.9,
+      "luma_std": 36.5,
+      "blank": false
+    },
+    {
+      "t": 65.8,
+      "luma_mean": 195.4,
+      "luma_std": 72.2,
+      "blank": false
+    },
+    {
+      "t": 73.5,
+      "luma_mean": 199.9,
+      "luma_std": 69.9,
+      "blank": false
+    },
+    {
+      "t": 78.7,
+      "luma_mean": 227.4,
+      "luma_std": 64.8,
+      "blank": false
+    },
+    {
+      "t": 84.2,
+      "luma_mean": 241.1,
+      "luma_std": 44.7,
+      "blank": false
+    },
+    {
+      "t": 88.8,
+      "luma_mean": 243.5,
+      "luma_std": 42.6,
+      "blank": false
+    },
+    {
+      "t": 89.6,
+      "luma_mean": 249.5,
+      "luma_std": 32.9,
+      "blank": false
+    }
+  ],
+  "sheet": "C:\\Users\\Ahmad\\OneDrive\\Documents\\A AGENTIC AI WORKS\\Agentic AI\\REVA\\projects\\short-nvidia-1dollar-lie\\qc_v3\\qc_sheet.jpg"
+}

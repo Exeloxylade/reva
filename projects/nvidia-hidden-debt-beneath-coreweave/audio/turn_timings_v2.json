@@ -1,0 +1,768 @@
+{
+  "chunks": [
+    {
+      "label": "ch1",
+      "start": 0.0,
+      "end": 193.221,
+      "speech_end": 191.421,
+      "dur": 193.221
+    },
+    {
+      "label": "ch2",
+      "start": 193.221,
+      "end": 390.291,
+      "speech_end": 388.491,
+      "dur": 197.071
+    },
+    {
+      "label": "ch3",
+      "start": 390.292,
+      "end": 615.092,
+      "speech_end": 613.292,
+      "dur": 224.801
+    },
+    {
+      "label": "ch4",
+      "start": 615.092,
+      "end": 804.663,
+      "speech_end": 802.863,
+      "dur": 189.571
+    },
+    {
+      "label": "ch5",
+      "start": 804.663,
+      "end": 975.884,
+      "speech_end": 974.084,
+      "dur": 171.221
+    },
+    {
+      "label": "ch6",
+      "start": 975.884,
+      "end": 1105.134,
+      "speech_end": 1105.134,
+      "dur": 129.251
+    }
+  ],
+  "turns": [
+    {
+      "idx": 0,
+      "ch": 1,
+      "speaker": "Narrator",
+      "l0": 0.02,
+      "l1": 11.43,
+      "g0": 0.02,
+      "g1": 11.43,
+      "text": "Everyone is watching CoreWeave falling. Stock down 20% in a week. Debt $66 billion. Interest four times profit."
+    },
+    {
+      "idx": 1,
+      "ch": 1,
+      "speaker": "Narrator",
+      "l0": 11.66,
+      "l1": 13.92,
+      "g0": 11.66,
+      "g1": 13.92,
+      "text": "Nobody is looking beneath it."
+    },
+    {
+      "idx": 2,
+      "ch": 1,
+      "speaker": "Narrator",
+      "l0": 13.94,
+      "l1": 30.19,
+      "g0": 13.94,
+      "g1": 30.19,
+      "text": "Beneath CoreWeave's downfall, there is Nvidia's $118 billion hidden debt. If CoreWeave falls, Nvidia pays. This video is not about CoreWeave falling. It's about what's underneath it."
+    },
+    {
+      "idx": 3,
+      "ch": 1,
+      "speaker": "Narrator",
+      "l0": 30.22,
+      "l1": 45.36,
+      "g0": 30.22,
+      "g1": 45.36,
+      "text": "Alright, start on the surface \u2014 because the surface is already a glorious dumpster fire. On December 4th, 2026, CoreWeave fell 11 percent in a single afternoon down to $48.55, leaving shares down 32 percent on the year."
+    },
+    {
+      "idx": 4,
+      "ch": 1,
+      "speaker": "Narrator",
+      "l0": 45.78,
+      "l1": 62.53,
+      "g0": 45.78,
+      "g1": 62.53,
+      "text": "What lit the fuse? One day earlier, on December 3rd, reports broke that OpenAI's annualized revenue had stalled near $50 billion, missing internal targets. Fifty billion sounds huge \u2014 unless Wall Street just built a casino assuming you'd double it every Tuesday."
+    },
+    {
+      "idx": 5,
+      "ch": 1,
+      "speaker": "Narrator",
+      "l0": 62.58,
+      "l1": 86.48,
+      "g0": 62.58,
+      "g1": 86.48,
+      "text": "Nobody bet bigger on that casino than CoreWeave. Back in 2024, it owed $10.6 billion. By September 30th, 2026, its Q3 Form 10-Q shows debt and leases exploded to $66 billion \u2014 six times bigger on just $4.0 billion of equity.  That's like balancing a cruise ship on a folding camping chair."
+    },
+    {
+      "idx": 6,
+      "ch": 1,
+      "speaker": "Narrator",
+      "l0": 86.5,
+      "l1": 104.0,
+      "g0": 86.5,
+      "g1": 104.0,
+      "text": "Wait till you see Page 7 of that filing. In Q3, CoreWeave earned $207 million in operating profit running AI data centers. Great! Except right below that line, it paid $846 million in interest \u2014 four times its operating profit."
+    },
+    {
+      "idx": 7,
+      "ch": 1,
+      "speaker": "Narrator",
+      "l0": 104.02,
+      "l1": 113.76,
+      "g0": 104.02,
+      "g1": 113.76,
+      "text": "Picture earning two thousand bucks at your job while your car payment is eight thousand four hundred. You don't have a budget issue. You have a math emergency."
+    },
+    {
+      "idx": 8,
+      "ch": 1,
+      "speaker": "Auditor",
+      "l0": 113.78,
+      "l1": 121.6,
+      "g0": 113.78,
+      "g1": 121.6,
+      "text": "Good news! Our AI server farms made $207 million in profit last quarter! We're basically printing the future!"
+    },
+    {
+      "idx": 9,
+      "ch": 1,
+      "speaker": "Banker",
+      "l0": 121.62,
+      "l1": 125.4,
+      "g0": 121.62,
+      "g1": 125.4,
+      "text": "Fantastic. And how much did you pay us in interest?"
+    },
+    {
+      "idx": 10,
+      "ch": 1,
+      "speaker": "Auditor",
+      "l0": 125.42,
+      "l1": 130.4,
+      "g0": 125.42,
+      "g1": 130.4,
+      "text": "Just a tiny $846 million. Totally normal growth-stage vibes."
+    },
+    {
+      "idx": 11,
+      "ch": 1,
+      "speaker": "Banker",
+      "l0": 130.46,
+      "l1": 140.04,
+      "g0": 130.46,
+      "g1": 140.04,
+      "text": "You paid four dollars of interest for every dollar of profit. And you owe us $11 billion in 2027."
+    },
+    {
+      "idx": 12,
+      "ch": 1,
+      "speaker": "Auditor",
+      "l0": 140.1,
+      "l1": 145.76,
+      "g0": 140.1,
+      "g1": 145.76,
+      "text": "Right! Which is why I'm here to borrow another $3 billion. Do you validate parking?"
+    },
+    {
+      "idx": 13,
+      "ch": 1,
+      "speaker": "Narrator",
+      "l0": 147.04,
+      "l1": 161.72,
+      "g0": 147.04,
+      "g1": 161.72,
+      "text": "That joke isn't even exaggerated. CoreWeave really does owe $11 billion coming due in 2027, and it really did scramble for a $3.0 billion lifeline from Jane Street in early December. Bond traders weren't charmed."
+    },
+    {
+      "idx": 14,
+      "ch": 1,
+      "speaker": "Narrator",
+      "l0": 161.74,
+      "l1": 181.55,
+      "g0": 161.74,
+      "g1": 181.55,
+      "text": "CoreWeave's bonds sank to 75 cents on the dollar \u2014 pushing yields to 16.7 percent. Credit-card APR on corporate debt! And five-year credit default swaps blew out to price a 64 percent chance CoreWeave defaults within five years. Flip a coin, rig it against yourself, and call it AI infrastructure."
+    },
+    {
+      "idx": 15,
+      "ch": 1,
+      "speaker": "Narrator",
+      "l0": 181.58,
+      "l1": 191.35,
+      "g0": 181.58,
+      "g1": 191.35,
+      "text": "Everyone's staring at CoreWeave burning on the surface. Almost nobody scrolled down to Page 19 of Nvidia's December 9th filing. Grab a flashlight \u2014 we're going underneath."
+    },
+    {
+      "idx": 16,
+      "ch": 2,
+      "speaker": "Narrator",
+      "l0": 0.02,
+      "l1": 21.73,
+      "g0": 193.24,
+      "g1": 214.95,
+      "text": "Open Nvidia's Q3 Form 10-Q from December 9th, 2026, and Page 5 looks like an angel wrote it. Quarterly net income: $65.3 billion. Liquid cash sitting in the vault: $53.5 billion. You practically hear a choir singing when you open this spreadsheet."
+    },
+    {
+      "idx": 17,
+      "ch": 2,
+      "speaker": "Narrator",
+      "l0": 21.76,
+      "l1": 40.54,
+      "g0": 214.98,
+      "g1": 233.76,
+      "text": "Check the debt line on Page 5. Long-term debt sits at $32.4 billion, and total liabilities across the whole company hit $105.5 billion. Next to $65.3 billion of quarterly profit, that looks spotless. Most investors closed the tab right here and went to lunch."
+    },
+    {
+      "idx": 18,
+      "ch": 2,
+      "speaker": "Narrator",
+      "l0": 40.56,
+      "l1": 60.9,
+      "g0": 233.78,
+      "g1": 254.12,
+      "text": "Big mistake. Rip past Page 5, scroll to Page 19, and squint at Note 10. Sitting in a tiny four-row table is a number Wall Street's balance-sheet scanners completely skipped:  $118 billion in off-balance-sheet guarantees!"
+    },
+    {
+      "idx": 19,
+      "ch": 2,
+      "speaker": "Narrator",
+      "l0": 60.92,
+      "l1": 84.74,
+      "g0": 254.14,
+      "g1": 277.96,
+      "text": "One buried footnote table is bigger than EVERY single liability Nvidia reports on its actual balance sheet \u2014 $118 billion hiding outside the ledger versus $105.5 billion inside it. How much of that $118 billion sits on Nvidia's debt line today?  Zero. Not a penny. Not debt... until somebody misses rent."
+    },
+    {
+      "idx": 20,
+      "ch": 2,
+      "speaker": "Narrator",
+      "l0": 84.96,
+      "l1": 104.55,
+      "g0": 278.18,
+      "g1": 297.77,
+      "text": "So who did Nvidia co-sign $118 billion for? Look at Row Two \u2014 it's 89 percent of the whole pile. $105 billion in credit support guarantees for SB Energy Corp., an OpenAI affiliate building a giant campus in Pike County, Ohio."
+    },
+    {
+      "idx": 21,
+      "ch": 2,
+      "speaker": "Narrator",
+      "l0": 104.6,
+      "l1": 129.31,
+      "g0": 297.82,
+      "g1": 322.53,
+      "text": "We're talking 4.25 gigawatts of data centers \u2014 enough juice to power millions of American homes \u2014 locked into twenty-year leases, plus an Nvidia option for another 3.8 gigawatts next door. Why co-sign OpenAI's rent for twenty years? Because those halls must run exclusively on Nvidia chips. You buy my silicon, I co-sign your skyscraper."
+    },
+    {
+      "idx": 22,
+      "ch": 2,
+      "speaker": "Narrator",
+      "l0": 129.4,
+      "l1": 148.42,
+      "g0": 322.62,
+      "g1": 341.64,
+      "text": "The remaining slices pack their own punch. Row Three adds $9.5 billion backing power and GPU financing vehicles. And Row One adds $3.5 billion guaranteeing land, power, and empty building shells for neocloud partners built just like CoreWeave."
+    },
+    {
+      "idx": 23,
+      "ch": 2,
+      "speaker": "Narrator",
+      "l0": 148.44,
+      "l1": 165.87,
+      "g0": 341.66,
+      "g1": 359.09,
+      "text": "Wait \u2014 it gets funnier. How much cash did those neoclouds park in escrow to protect Nvidia's $3.5 billion guarantee?  $712 million. Twenty cents on the dollar. That's walking into a hurricane holding a cocktail umbrella."
+    },
+    {
+      "idx": 24,
+      "ch": 2,
+      "speaker": "Narrator",
+      "l0": 165.92,
+      "l1": 195.25,
+      "g0": 359.14,
+      "g1": 388.47,
+      "text": "$105 billion for OpenAI's Ohio campus, $9.5 billion for power vehicles, $3.5 billion for neocloud shells \u2014 $118 billion total. Which leaves every normal human asking one obvious question: how on earth do you co-sign $118 billion of leases and put ZERO of it on your balance sheet?"
+    },
+    {
+      "idx": 25,
+      "ch": 3,
+      "speaker": "Narrator",
+      "l0": 0.05,
+      "l1": 6.99,
+      "g0": 390.34,
+      "g1": 397.28,
+      "text": "Relax, you don't need an accounting degree for this. You just need to imagine a giant cardboard box."
+    },
+    {
+      "idx": 26,
+      "ch": 3,
+      "speaker": "Narrator",
+      "l0": 7.01,
+      "l1": 24.39,
+      "g0": 397.3,
+      "g1": 414.68,
+      "text": "In Wall Street jargon, these Ohio data centers and power vehicles are Variable Interest Entities \u2014 VIEs. Under U.S. accounting rules, you only put a VIE's debt on your balance sheet if you're its primary beneficiary \u2014 meaning you run daily construction."
+    },
+    {
+      "idx": 27,
+      "ch": 3,
+      "speaker": "Narrator",
+      "l0": 24.41,
+      "l1": 52.35,
+      "g0": 414.7,
+      "g1": 442.64,
+      "text": "So Nvidia writes the magic spell twice on Page 19: we are not the primary beneficiary of these VIEs. Translation? SB Energy pours the concrete, legal shells sign the leases, and we shove all $118 billion into a cardboard box stamped 'Dave's Box \u2014 Totally Not Mine.' Meanwhile, Nvidia stands right outside holding a signed blank checkbook."
+    },
+    {
+      "idx": 28,
+      "ch": 3,
+      "speaker": "Narrator",
+      "l0": 52.37,
+      "l1": 67.17,
+      "g0": 442.66,
+      "g1": 457.46,
+      "text": "It's like co-signing your broke roommate's Lamborghini lease. Technically, his name's on the title! You don't drive it! You can tell your mum you're debt-free! Right up until he blows his rent money on meme coins and the dealership knocks on YOUR front door."
+    },
+    {
+      "idx": 29,
+      "ch": 3,
+      "speaker": "Narrator",
+      "l0": 67.25,
+      "l1": 92.47,
+      "g0": 457.54,
+      "g1": 482.76,
+      "text": "Now flip back to Note 8 on Page 17 \u2014 because whoever dreamed up this next part deserves a comedy trophy. Nvidia treats these $118 billion guarantees as credit derivatives, priced with internal Level 3 assumptions. So as of October 25th, 2026, how big was the liability Nvidia put on its balance sheet?"
+    },
+    {
+      "idx": 30,
+      "ch": 3,
+      "speaker": "Narrator",
+      "l0": 92.49,
+      "l1": 111.78,
+      "g0": 482.78,
+      "g1": 502.07,
+      "text": "Not significant!  Instead, Nvidia booked a positive $450 million ASSET!  Seriously \u2014 read Page 17 verbatim: the credit derivative asset balance was $450 million, and the liability balance was not significant."
+    },
+    {
+      "idx": 31,
+      "ch": 3,
+      "speaker": "Narrator",
+      "l0": 111.85,
+      "l1": 123.79,
+      "g0": 502.14,
+      "g1": 514.08,
+      "text": "Imagine co-signing your broke roommate's Lamborghini, walking into the bank, and saying: 'Actually, my Excel spreadsheet says co-signing his Lambo just made me $450 million richer!'"
+    },
+    {
+      "idx": 32,
+      "ch": 3,
+      "speaker": "Auditor",
+      "l0": 123.81,
+      "l1": 134.88,
+      "g0": 514.1,
+      "g1": 525.17,
+      "text": "Hold on. Let me make sure I read Page 19 right. We co-signed $118 billion of data center leases and power plants for our own customers?"
+    },
+    {
+      "idx": 33,
+      "ch": 3,
+      "speaker": "CFO",
+      "l0": 135.0,
+      "l1": 142.85,
+      "g0": 525.29,
+      "g1": 533.14,
+      "text": "Technically, we provided credit support to unconsolidated Variable Interest Entities. Completely different vibe."
+    },
+    {
+      "idx": 34,
+      "ch": 3,
+      "speaker": "Auditor",
+      "l0": 142.93,
+      "l1": 147.11,
+      "g0": 533.22,
+      "g1": 537.4,
+      "text": "Vibe noted. So how big is the liability we put on the balance sheet?"
+    },
+    {
+      "idx": 35,
+      "ch": 3,
+      "speaker": "CFO",
+      "l0": 147.29,
+      "l1": 158.94,
+      "g0": 537.58,
+      "g1": 549.23,
+      "text": "Liability? Oh, not significant! Actually, our internal Level 3 model says those guarantees are worth positive $450 million. So we booked an asset."
+    },
+    {
+      "idx": 36,
+      "ch": 3,
+      "speaker": "Auditor",
+      "l0": 158.97,
+      "l1": 167.91,
+      "g0": 549.26,
+      "g1": 558.2,
+      "text": "Co-signing our customer's $105 billion rent check made us $450 million richer on paper."
+    },
+    {
+      "idx": 37,
+      "ch": 3,
+      "speaker": "CFO",
+      "l0": 167.93,
+      "l1": 170.56,
+      "g0": 558.22,
+      "g1": 560.85,
+      "text": "As long as nobody misses rent, math is whatever Excel says it is!"
+    },
+    {
+      "idx": 38,
+      "ch": 3,
+      "speaker": "Narrator",
+      "l0": 173.05,
+      "l1": 188.21,
+      "g0": 563.34,
+      "g1": 578.5,
+      "text": "Now let's be fair \u2014 this isn't Enron burning fake invoices in a basement. Nvidia builds real chips, prints real profit, and legally disclosed every single dollar in Note 10 for anyone who reads past Page 5."
+    },
+    {
+      "idx": 39,
+      "ch": 3,
+      "speaker": "Narrator",
+      "l0": 188.21,
+      "l1": 211.55,
+      "g0": 578.5,
+      "g1": 601.84,
+      "text": "The danger is how credit guarantees behave when music stops. In an AI boom, when tenants pay rent on time, your guarantee costs zero dollars and floats like a feather. In a credit squeeze, when one giant tenant stumbles, guarantees slam onto your balance sheet in multi-billion-dollar chunks right when Wall Street is already panicking."
+    },
+    {
+      "idx": 40,
+      "ch": 3,
+      "speaker": "Narrator",
+      "l0": 211.57,
+      "l1": 222.87,
+      "g0": 601.86,
+      "g1": 613.16,
+      "text": "And here's the wild part: $118 billion wasn't even the whole footnote. Scroll one inch up on Page 18 \u2014 because Nvidia built a second safety net right above it."
+    },
+    {
+      "idx": 41,
+      "ch": 4,
+      "speaker": "Narrator",
+      "l0": 0.07,
+      "l1": 18.74,
+      "g0": 615.16,
+      "g1": 633.83,
+      "text": "Under Additional Commitments sits another $32 billion Nvidia promised to spend renting cloud servers from neoclouds \u2014 separate from its regular R&D cloud budget. Why on earth does the world's biggest chipmaker need to rent $32 billion of its own chips back?"
+    },
+    {
+      "idx": 42,
+      "ch": 4,
+      "speaker": "Narrator",
+      "l0": 18.77,
+      "l1": 31.23,
+      "g0": 633.86,
+      "g1": 646.32,
+      "text": "Read the exact fine print on Page 18: neoclouds can unilaterally stop providing capacity to Nvidia and sell it to third-party customers at more advantageous rates."
+    },
+    {
+      "idx": 43,
+      "ch": 4,
+      "speaker": "Narrator",
+      "l0": 31.25,
+      "l1": 58.44,
+      "g0": 646.34,
+      "g1": 673.53,
+      "text": "Sure, Nvidia can share some upside if outside sales hit certain targets, and most of these deals haven't kicked in yet. Still, look at the coin flip! Heads \u2014 AI demand stays red hot, so the neocloud ditches Nvidia and rents those racks elsewhere for top dollar. Tails \u2014 AI demand cools off, servers sit idle, and Nvidia stands there as the $32 billion buyer of last resort for compute running on its own chips!"
+    },
+    {
+      "idx": 44,
+      "ch": 4,
+      "speaker": "Narrator",
+      "l0": 58.49,
+      "l1": 92.68,
+      "g0": 673.58,
+      "g1": 707.77,
+      "text": "Put all four pieces on one conveyor belt and watch the magic loop spin. Step one: a bank lends $5 billion at high interest to a neocloud. Step two: the neocloud hands that cash to Nvidia for shiny Blackwell racks. Step three: Nvidia books the chip sale as revenue TODAY! Step four: if nobody rents the empty warehouse, Nvidia promised up to $32 billion to rent the racks back \u2014 AND co-signed the lease too!  It's a financial perpetual-motion machine."
+    },
+    {
+      "idx": 45,
+      "ch": 4,
+      "speaker": "Auditor",
+      "l0": 92.77,
+      "l1": 98.13,
+      "g0": 707.86,
+      "g1": 713.22,
+      "text": "Look, I need $5 billion at 15 percent to buy Blackwell racks and wire an empty shell."
+    },
+    {
+      "idx": 46,
+      "ch": 4,
+      "speaker": "Banker",
+      "l0": 98.21,
+      "l1": 102.35,
+      "g0": 713.3,
+      "g1": 717.44,
+      "text": "And what happens if OpenAI slows down and nobody rents your shell?"
+    },
+    {
+      "idx": 47,
+      "ch": 4,
+      "speaker": "Auditor",
+      "l0": 102.37,
+      "l1": 110.43,
+      "g0": 717.46,
+      "g1": 725.52,
+      "text": "Easy! The guy selling me the chips promised to rent my unsold capacity back! And if I still default on the building, he co-signed the lease too!"
+    },
+    {
+      "idx": 48,
+      "ch": 4,
+      "speaker": "Banker",
+      "l0": 110.49,
+      "l1": 116.05,
+      "g0": 725.58,
+      "g1": 731.14,
+      "text": "Got it. So I'm basically underwriting Nvidia's balance sheet while charging you 16 percent."
+    },
+    {
+      "idx": 49,
+      "ch": 4,
+      "speaker": "CFO",
+      "l0": 116.05,
+      "l1": 118.97,
+      "g0": 731.14,
+      "g1": 734.06,
+      "text": "And we recognize the chip sale as revenue today!"
+    },
+    {
+      "idx": 50,
+      "ch": 4,
+      "speaker": "Narrator",
+      "l0": 119.01,
+      "l1": 143.27,
+      "g0": 734.1,
+      "g1": 758.36,
+      "text": "Now stack the rest of Page 18 on top, because the Jenga tower keeps climbing. Beyond the $118 billion in guarantees and $32 billion in neocloud backstops, Nvidia's standard commitments table hits $518 billion! Most of it \u2014 $390 billion \u2014 goes to factories and memory supply, plus $74 billion in twenty-year data center leases that haven't even started yet."
+    },
+    {
+      "idx": 51,
+      "ch": 4,
+      "speaker": "Narrator",
+      "l0": 143.29,
+      "l1": 160.93,
+      "g0": 758.38,
+      "g1": 776.02,
+      "text": "And peek back at Page 5 for one last pulse check: Accounts Receivable \u2014 basically IOUs from customers who bought chips and haven't paid cash yet. In nine months, those unpaid invoices more than doubled, jumping from $38.5 billion to $81 billion."
+    },
+    {
+      "idx": 52,
+      "ch": 4,
+      "speaker": "Narrator",
+      "l0": 161.55,
+      "l1": 187.75,
+      "g0": 776.64,
+      "g1": 802.84,
+      "text": "$81 billion in unpaid IOUs, $518 billion in factory and lease commitments, $32 billion in neocloud backstops, and $118 billion in off-balance-sheet guarantees. Nvidia didn't just sell picks and shovels in the AI gold rush. It quietly became the central bank financing the miners' mortgages."
+    },
+    {
+      "idx": 53,
+      "ch": 5,
+      "speaker": "Narrator",
+      "l0": 0.02,
+      "l1": 10.45,
+      "g0": 804.68,
+      "g1": 815.11,
+      "text": "Hold on! Before you sprint to your trading app screaming apocalypse, let's hand Nvidia's defenders the mic \u2014 because Nvidia is NOT CoreWeave."
+    },
+    {
+      "idx": 54,
+      "ch": 5,
+      "speaker": "Narrator",
+      "l0": 10.48,
+      "l1": 33.86,
+      "g0": 815.14,
+      "g1": 838.52,
+      "text": "Nvidia earned $65.3 billion in net income in ONE quarter and sits on $53.5 billion in liquid cash. Plus, that $105 billion Ohio guarantee doesn't even start phasing in until fiscal 2029, and it can end early if OpenAI earns an investment-grade credit rating. Nvidia isn't going broke next Tuesday."
+    },
+    {
+      "idx": 55,
+      "ch": 5,
+      "speaker": "Narrator",
+      "l0": 33.88,
+      "l1": 51.58,
+      "g0": 838.54,
+      "g1": 856.24,
+      "text": "So if Nvidia lives inside a $53.5 billion cash castle, why did credit desks sweat the hour CoreWeave cracked? Flip all the way to Page 48 \u2014 Risk Factors \u2014 where Nvidia's own lawyers quietly wrote down the worst-case scenario."
+    },
+    {
+      "idx": 56,
+      "ch": 5,
+      "speaker": "Narrator",
+      "l0": 51.6,
+      "l1": 74.22,
+      "g0": 856.26,
+      "g1": 878.88,
+      "text": "Read Nvidia's exact words on Page 48: 'Although we may have rights to reimbursement, collateral, or to take control of, sell or re-lease the underlying assets, these rights may be subordinated to the rights of other creditors, and recovery may be delayed or less than anticipated, including if rapid technological change reduce the value of the equipment.'"
+    },
+    {
+      "idx": 57,
+      "ch": 5,
+      "speaker": "Narrator",
+      "l0": 74.24,
+      "l1": 87.3,
+      "g0": 878.9,
+      "g1": 891.96,
+      "text": "Subordinated to other creditors!  In plain English, when a leveraged neocloud blows up, there's a VIP velvet rope at the bankruptcy door \u2014 and Nvidia's standing at the very back of the line."
+    },
+    {
+      "idx": 58,
+      "ch": 5,
+      "speaker": "Narrator",
+      "l0": 87.32,
+      "l1": 104.21,
+      "g0": 891.98,
+      "g1": 908.87,
+      "text": "First past the velvet rope are senior lenders owed $46.9 billion at a firm like CoreWeave. They walk out with the cash, the building, and the power contracts. Only AFTER the banks finish eating does Nvidia get invited inside to repossess its collateral."
+    },
+    {
+      "idx": 59,
+      "ch": 5,
+      "speaker": "Banker",
+      "l0": 104.24,
+      "l1": 111.44,
+      "g0": 908.9,
+      "g1": 916.1,
+      "text": "Alright, liquidation complete! Senior lenders are taking the cash, the building, and the power substation. Thanks for playing!"
+    },
+    {
+      "idx": 60,
+      "ch": 5,
+      "speaker": "CFO",
+      "l0": 111.44,
+      "l1": 115.98,
+      "g0": 916.1,
+      "g1": 920.64,
+      "text": "Awesome! Now it's Nvidia's turn to recover our guarantee money! What's left for us?"
+    },
+    {
+      "idx": 61,
+      "ch": 5,
+      "speaker": "Banker",
+      "l0": 115.98,
+      "l1": 120.91,
+      "g0": 920.64,
+      "g1": 925.57,
+      "text": "Here you go. Three thousand used GPUs from two years ago. Good luck on eBay."
+    },
+    {
+      "idx": 62,
+      "ch": 5,
+      "speaker": "CFO",
+      "l0": 120.96,
+      "l1": 125.95,
+      "g0": 925.62,
+      "g1": 930.61,
+      "text": "Wait... didn't WE just launch a faster chip last month that made these obsolete?"
+    },
+    {
+      "idx": 63,
+      "ch": 5,
+      "speaker": "Narrator",
+      "l0": 126.0,
+      "l1": 145.34,
+      "g0": 930.66,
+      "g1": 950.0,
+      "text": "Bingo! Nvidia's greatest superpower \u2014 releasing faster AI chips every twelve months \u2014 turns into a boomerang the second it has to repossess old servers! Repossessing last year's GPUs in a downturn is like paying off a mortgage by reselling last year's cracked iPhones."
+    },
+    {
+      "idx": 64,
+      "ch": 5,
+      "speaker": "Narrator",
+      "l0": 145.36,
+      "l1": 169.9,
+      "g0": 950.02,
+      "g1": 974.56,
+      "text": "And Nvidia doesn't need bankruptcy to hurt shareholders. If OpenAI stalls, neoclouds freeze, seized GPUs sell for pennies, and even a slice of those lease guarantees snaps onto Nvidia's balance sheet, Wall Street stops pricing Nvidia like a magical debt-free software king \u2014 and starts pricing it like a leveraged infrastructure bank. One domino flips the multiple."
+    },
+    {
+      "idx": 65,
+      "ch": 6,
+      "speaker": "Narrator",
+      "l0": 0.2,
+      "l1": 13.34,
+      "g0": 976.08,
+      "g1": 989.22,
+      "text": "Which brings us straight to tomorrow \u2014 Monday, December 14th, 2026 \u2014 when one earnings call tests the entire stack. After the closing bell, Oracle reports Q2 fiscal 2027 earnings."
+    },
+    {
+      "idx": 66,
+      "ch": 6,
+      "speaker": "Narrator",
+      "l0": 13.38,
+      "l1": 32.75,
+      "g0": 989.26,
+      "g1": 1008.63,
+      "text": "Why does Oracle matter to Nvidia's hidden debt? Because Oracle's sitting on the exact same volcano. Its latest Form 10-Q shows a jaw-dropping $664 billion backlog of future cloud contracts \u2014 and analysts estimate roughly HALF of that pile comes from one single customer: OpenAI."
+    },
+    {
+      "idx": 67,
+      "ch": 6,
+      "speaker": "Narrator",
+      "l0": 32.78,
+      "l1": 58.08,
+      "g0": 1008.66,
+      "g1": 1033.96,
+      "text": "To build those OpenAI data centers, Oracle racked up $155.9 billion in debt and leases, burned negative $5.4 billion in free cash flow in one quarter, and clings to a BBB-minus credit rating \u2014 one tiny notch above junk. Imagine balancing a $664 billion promise on a tightrope while setting five billion bucks on fire every ninety days."
+    },
+    {
+      "idx": 68,
+      "ch": 6,
+      "speaker": "Narrator",
+      "l0": 58.18,
+      "l1": 79.59,
+      "g0": 1034.06,
+      "g1": 1055.47,
+      "text": "Step back and look at all three giants together. On the surface, CoreWeave owes $66 billion and trades like it's heading for default. Across town, Oracle borrowed $155.9 billion chasing a $664 billion backlog. And underneath both sits Nvidia's $118 billion in off-balance-sheet guarantees."
+    },
+    {
+      "idx": 69,
+      "ch": 6,
+      "speaker": "Narrator",
+      "l0": 79.62,
+      "l1": 93.4,
+      "g0": 1055.5,
+      "g1": 1069.28,
+      "text": "Three stock tickers. Three balance sheets.  ONE single tenant holding up the entire floor: OpenAI \u2014 whose revenue just stalled at $50 billion."
+    },
+    {
+      "idx": 70,
+      "ch": 6,
+      "speaker": "Narrator",
+      "l0": 94.1,
+      "l1": 115.56,
+      "g0": 1069.98,
+      "g1": 1091.44,
+      "text": "Tomorrow afternoon, Oracle opens one of two doors. Door One: OpenAI is paying on schedule, data centers are coming online fast, and the calm surface holds. Door Two: Oracle admits OpenAI deployments are slipping, power hookups are late, or cash burn is widening."
+    },
+    {
+      "idx": 71,
+      "ch": 6,
+      "speaker": "Narrator",
+      "l0": 115.62,
+      "l1": 129.16,
+      "g0": 1091.5,
+      "g1": 1105.04,
+      "text": "Tomorrow Oracle reports. If Oracle says OpenAI is late, the surface cracks, and the hidden debt underneath comes out. Subscribe, tomorrow we dig beneath Oracle."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "reva-project-lock",
+  "version": 1,
+  "slug": "short-fed-nvidia-week",
+  "style_id": "weird-protocol-shorts",
+  "style_version": "5.0.0",
+  "style_sha256": "1eb82c735c75bbc093cfbffcc77dd8ea4472dccc0c7e1673fb321697bf44dd22",
+  "dimension": "2d",
+  "format": "short",
+  "status": "finished",
+  "overrides": {},
+  "created_at": "2026-12-13",
+  "updated_at": "2026-12-13"
+}

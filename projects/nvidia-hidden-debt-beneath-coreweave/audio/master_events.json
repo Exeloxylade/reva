@@ -1,0 +1,1125 @@
+{
+  "dur": 1107.63,
+  "ev": [
+    {
+      "t": 0.25,
+      "sample": "tension_riser",
+      "gain": 0.72
+    },
+    {
+      "t": 2.85,
+      "sample": "vine_boom",
+      "gain": 0.92
+    },
+    {
+      "t": 6.25,
+      "sample": "anvil_drop",
+      "gain": 0.9
+    },
+    {
+      "t": 8.65,
+      "sample": "glass_crack",
+      "gain": 0.88
+    },
+    {
+      "t": 11.45,
+      "sample": "among_us_reveal",
+      "gain": 0.92
+    },
+    {
+      "t": 17.5,
+      "sample": "vine_boom",
+      "gain": 1
+    },
+    {
+      "t": 18.8,
+      "sample": "undertaker_bell",
+      "gain": 0.88
+    },
+    {
+      "t": 24.0,
+      "sample": "taco_bell",
+      "gain": 0.82
+    },
+    {
+      "t": 30.0,
+      "sample": "whoosh_deep",
+      "gain": 0.82
+    },
+    {
+      "t": 33.4,
+      "sample": "spongebob_fail",
+      "gain": 0.88
+    },
+    {
+      "t": 36.8,
+      "sample": "disappear_scream",
+      "gain": 0.78
+    },
+    {
+      "t": 40.5,
+      "sample": "anvil_drop",
+      "gain": 0.86
+    },
+    {
+      "t": 45.4,
+      "sample": "whoosh_deep",
+      "gain": 0.78
+    },
+    {
+      "t": 48.2,
+      "sample": "pop_clean",
+      "gain": 0.75
+    },
+    {
+      "t": 52.8,
+      "sample": "windows_error",
+      "gain": 0.88
+    },
+    {
+      "t": 58.6,
+      "sample": "comic_boing",
+      "gain": 0.84
+    },
+    {
+      "t": 62.35,
+      "sample": "paper_swipe",
+      "gain": 0.8
+    },
+    {
+      "t": 65.5,
+      "sample": "marker_scribble",
+      "gain": 0.78
+    },
+    {
+      "t": 68.4,
+      "sample": "vine_boom",
+      "gain": 0.94
+    },
+    {
+      "t": 70.3,
+      "sample": "whoosh_sweep",
+      "gain": 0.78
+    },
+    {
+      "t": 73.2,
+      "sample": "comic_boing",
+      "gain": 0.86
+    },
+    {
+      "t": 76.8,
+      "sample": "rubber_duck",
+      "gain": 0.85
+    },
+    {
+      "t": 80.6,
+      "sample": "oof",
+      "gain": 0.92
+    },
+    {
+      "t": 83.2,
+      "sample": "glass_crack",
+      "gain": 0.84
+    },
+    {
+      "t": 86.3,
+      "sample": "paper_swipe",
+      "gain": 0.82
+    },
+    {
+      "t": 89.6,
+      "sample": "cash_chime",
+      "gain": 0.84
+    },
+    {
+      "t": 93.2,
+      "sample": "vine_boom",
+      "gain": 0.95
+    },
+    {
+      "t": 95.3,
+      "sample": "whoosh_deep",
+      "gain": 0.78
+    },
+    {
+      "t": 97.4,
+      "sample": "money_counter",
+      "gain": 0.86
+    },
+    {
+      "t": 100.8,
+      "sample": "fart_meme",
+      "gain": 0.78
+    },
+    {
+      "t": 106.2,
+      "sample": "pop_clean",
+      "gain": 0.76
+    },
+    {
+      "t": 109.8,
+      "sample": "windows_error",
+      "gain": 0.92
+    },
+    {
+      "t": 113.55,
+      "sample": "whoosh_deep",
+      "gain": 0.76
+    },
+    {
+      "t": 117.4,
+      "sample": "apple_pay",
+      "gain": 0.84
+    },
+    {
+      "t": 120.95,
+      "sample": "cash_chime",
+      "gain": 0.86
+    },
+    {
+      "t": 126.8,
+      "sample": "bruh",
+      "gain": 0.94
+    },
+    {
+      "t": 133.2,
+      "sample": "vine_boom",
+      "gain": 0.92
+    },
+    {
+      "t": 137.4,
+      "sample": "anvil_drop",
+      "gain": 0.88
+    },
+    {
+      "t": 145.65,
+      "sample": "crickets",
+      "gain": 0.94
+    },
+    {
+      "t": 146.92,
+      "sample": "whoosh_deep",
+      "gain": 0.74
+    },
+    {
+      "t": 150.2,
+      "sample": "drum_roll",
+      "gain": 0.82
+    },
+    {
+      "t": 154.5,
+      "sample": "anvil_drop",
+      "gain": 0.94
+    },
+    {
+      "t": 156.2,
+      "sample": "oof",
+      "gain": 0.9
+    },
+    {
+      "t": 161.55,
+      "sample": "whoosh_sweep",
+      "gain": 0.78
+    },
+    {
+      "t": 164.8,
+      "sample": "spongebob_fail",
+      "gain": 0.9
+    },
+    {
+      "t": 169.5,
+      "sample": "windows_error",
+      "gain": 0.88
+    },
+    {
+      "t": 174.4,
+      "sample": "vine_boom",
+      "gain": 0.96
+    },
+    {
+      "t": 178.2,
+      "sample": "mission_failed",
+      "gain": 0.84
+    },
+    {
+      "t": 181.35,
+      "sample": "whoosh_deep",
+      "gain": 0.82
+    },
+    {
+      "t": 184.8,
+      "sample": "tension_riser",
+      "gain": 0.78
+    },
+    {
+      "t": 188.6,
+      "sample": "undertaker_bell",
+      "gain": 0.9
+    },
+    {
+      "t": 193.62,
+      "sample": "heavenly_music",
+      "gain": 0.88
+    },
+    {
+      "t": 200.62,
+      "sample": "cash_chime",
+      "gain": 0.86
+    },
+    {
+      "t": 205.42,
+      "sample": "apple_pay",
+      "gain": 0.86
+    },
+    {
+      "t": 214.77,
+      "sample": "paper_swipe",
+      "gain": 0.8
+    },
+    {
+      "t": 220.02,
+      "sample": "marker_scribble",
+      "gain": 0.78
+    },
+    {
+      "t": 229.42,
+      "sample": "crickets",
+      "gain": 0.72
+    },
+    {
+      "t": 234.42,
+      "sample": "glass_crack",
+      "gain": 0.96
+    },
+    {
+      "t": 235.22,
+      "sample": "vine_boom",
+      "gain": 0.98
+    },
+    {
+      "t": 240.02,
+      "sample": "paper_swipe",
+      "gain": 0.82
+    },
+    {
+      "t": 247.22,
+      "sample": "drum_roll",
+      "gain": 0.82
+    },
+    {
+      "t": 249.72,
+      "sample": "anvil_drop",
+      "gain": 0.96
+    },
+    {
+      "t": 250.82,
+      "sample": "undertaker_bell",
+      "gain": 0.92
+    },
+    {
+      "t": 253.92,
+      "sample": "whoosh_deep",
+      "gain": 0.8
+    },
+    {
+      "t": 257.72,
+      "sample": "anvil_drop",
+      "gain": 0.96
+    },
+    {
+      "t": 259.42,
+      "sample": "wowwww",
+      "gain": 0.82
+    },
+    {
+      "t": 267.52,
+      "sample": "whoosh_sweep",
+      "gain": 0.78
+    },
+    {
+      "t": 270.72,
+      "sample": "comic_boing",
+      "gain": 0.88
+    },
+    {
+      "t": 272.62,
+      "sample": "bruh",
+      "gain": 0.92
+    },
+    {
+      "t": 275.02,
+      "sample": "taco_bell",
+      "gain": 0.9
+    },
+    {
+      "t": 278.02,
+      "sample": "whoosh_deep",
+      "gain": 0.84
+    },
+    {
+      "t": 283.42,
+      "sample": "vine_boom",
+      "gain": 0.94
+    },
+    {
+      "t": 289.72,
+      "sample": "camera_shutter",
+      "gain": 0.78
+    },
+    {
+      "t": 297.62,
+      "sample": "whoosh_deep",
+      "gain": 0.8
+    },
+    {
+      "t": 301.02,
+      "sample": "among_us_reveal",
+      "gain": 0.86
+    },
+    {
+      "t": 309.72,
+      "sample": "cash_chime",
+      "gain": 0.84
+    },
+    {
+      "t": 317.72,
+      "sample": "vine_boom",
+      "gain": 0.9
+    },
+    {
+      "t": 322.42,
+      "sample": "whoosh_sweep",
+      "gain": 0.78
+    },
+    {
+      "t": 326.72,
+      "sample": "pop_clean",
+      "gain": 0.78
+    },
+    {
+      "t": 332.72,
+      "sample": "pop_clean",
+      "gain": 0.78
+    },
+    {
+      "t": 341.47,
+      "sample": "whoosh_deep",
+      "gain": 0.8
+    },
+    {
+      "t": 347.22,
+      "sample": "drum_roll",
+      "gain": 0.8
+    },
+    {
+      "t": 351.02,
+      "sample": "spongebob_fail",
+      "gain": 0.94
+    },
+    {
+      "t": 354.42,
+      "sample": "rubber_duck",
+      "gain": 0.9
+    },
+    {
+      "t": 359.02,
+      "sample": "whoosh_deep",
+      "gain": 0.8
+    },
+    {
+      "t": 368.22,
+      "sample": "vine_boom",
+      "gain": 0.92
+    },
+    {
+      "t": 378.22,
+      "sample": "among_us_reveal",
+      "gain": 0.88
+    },
+    {
+      "t": 384.72,
+      "sample": "tension_riser",
+      "gain": 0.8
+    },
+    {
+      "t": 390.69,
+      "sample": "comic_boing",
+      "gain": 0.86
+    },
+    {
+      "t": 395.69,
+      "sample": "pop_clean",
+      "gain": 0.78
+    },
+    {
+      "t": 404.79,
+      "sample": "marker_scribble",
+      "gain": 0.76
+    },
+    {
+      "t": 414.49,
+      "sample": "whoosh_deep",
+      "gain": 0.8
+    },
+    {
+      "t": 420.09,
+      "sample": "among_us_reveal",
+      "gain": 0.88
+    },
+    {
+      "t": 427.49,
+      "sample": "rubber_duck",
+      "gain": 0.88
+    },
+    {
+      "t": 435.09,
+      "sample": "cash_chime",
+      "gain": 0.86
+    },
+    {
+      "t": 442.44,
+      "sample": "whoosh_sweep",
+      "gain": 0.78
+    },
+    {
+      "t": 445.29,
+      "sample": "apple_pay",
+      "gain": 0.85
+    },
+    {
+      "t": 451.79,
+      "sample": "fbi_open_up",
+      "gain": 0.92
+    },
+    {
+      "t": 457.29,
+      "sample": "paper_swipe",
+      "gain": 0.82
+    },
+    {
+      "t": 464.79,
+      "sample": "marker_scribble",
+      "gain": 0.78
+    },
+    {
+      "t": 474.79,
+      "sample": "drum_roll",
+      "gain": 0.84
+    },
+    {
+      "t": 482.59,
+      "sample": "whoosh_deep",
+      "gain": 0.8
+    },
+    {
+      "t": 483.49,
+      "sample": "vine_boom",
+      "gain": 0.98
+    },
+    {
+      "t": 486.69,
+      "sample": "windows_startup",
+      "gain": 0.94
+    },
+    {
+      "t": 489.29,
+      "sample": "cash_chime",
+      "gain": 0.9
+    },
+    {
+      "t": 505.49,
+      "sample": "wowwww",
+      "gain": 0.86
+    },
+    {
+      "t": 510.79,
+      "sample": "bruh",
+      "gain": 0.92
+    },
+    {
+      "t": 513.89,
+      "sample": "whoosh_deep",
+      "gain": 0.78
+    },
+    {
+      "t": 516.29,
+      "sample": "pop_clean",
+      "gain": 0.76
+    },
+    {
+      "t": 525.49,
+      "sample": "comic_boing",
+      "gain": 0.86
+    },
+    {
+      "t": 533.09,
+      "sample": "pop_clean",
+      "gain": 0.76
+    },
+    {
+      "t": 539.19,
+      "sample": "comic_boing",
+      "gain": 0.86
+    },
+    {
+      "t": 548.19,
+      "sample": "cash_chime",
+      "gain": 0.88
+    },
+    {
+      "t": 551.49,
+      "sample": "vine_boom",
+      "gain": 0.94
+    },
+    {
+      "t": 557.49,
+      "sample": "bruh",
+      "gain": 0.94
+    },
+    {
+      "t": 561.09,
+      "sample": "crickets",
+      "gain": 0.92
+    },
+    {
+      "t": 563.09,
+      "sample": "whoosh_deep",
+      "gain": 0.78
+    },
+    {
+      "t": 566.79,
+      "sample": "pop_clean",
+      "gain": 0.76
+    },
+    {
+      "t": 572.29,
+      "sample": "cash_chime",
+      "gain": 0.8
+    },
+    {
+      "t": 578.29,
+      "sample": "whoosh_sweep",
+      "gain": 0.8
+    },
+    {
+      "t": 581.79,
+      "sample": "taco_bell",
+      "gain": 0.88
+    },
+    {
+      "t": 590.79,
+      "sample": "anvil_drop",
+      "gain": 0.96
+    },
+    {
+      "t": 593.49,
+      "sample": "glass_crack",
+      "gain": 0.9
+    },
+    {
+      "t": 601.64,
+      "sample": "whoosh_deep",
+      "gain": 0.8
+    },
+    {
+      "t": 606.49,
+      "sample": "among_us_reveal",
+      "gain": 0.9
+    },
+    {
+      "t": 611.29,
+      "sample": "tension_riser",
+      "gain": 0.8
+    },
+    {
+      "t": 615.49,
+      "sample": "paper_swipe",
+      "gain": 0.84
+    },
+    {
+      "t": 618.59,
+      "sample": "vine_boom",
+      "gain": 0.94
+    },
+    {
+      "t": 624.89,
+      "sample": "pop_clean",
+      "gain": 0.8
+    },
+    {
+      "t": 628.89,
+      "sample": "comic_boing",
+      "gain": 0.86
+    },
+    {
+      "t": 633.69,
+      "sample": "whoosh_deep",
+      "gain": 0.8
+    },
+    {
+      "t": 636.09,
+      "sample": "windows_error",
+      "gain": 0.92
+    },
+    {
+      "t": 642.59,
+      "sample": "rubber_duck",
+      "gain": 0.88
+    },
+    {
+      "t": 646.14,
+      "sample": "whoosh_sweep",
+      "gain": 0.8
+    },
+    {
+      "t": 651.29,
+      "sample": "coin_clink",
+      "gain": 0.9
+    },
+    {
+      "t": 655.59,
+      "sample": "cash_chime",
+      "gain": 0.88
+    },
+    {
+      "t": 662.09,
+      "sample": "spongebob_fail",
+      "gain": 0.94
+    },
+    {
+      "t": 669.09,
+      "sample": "bruh",
+      "gain": 0.92
+    },
+    {
+      "t": 673.37,
+      "sample": "whoosh_deep",
+      "gain": 0.8
+    },
+    {
+      "t": 677.59,
+      "sample": "money_counter",
+      "gain": 0.86
+    },
+    {
+      "t": 684.59,
+      "sample": "apple_pay",
+      "gain": 0.88
+    },
+    {
+      "t": 689.59,
+      "sample": "cash_chime",
+      "gain": 0.9
+    },
+    {
+      "t": 697.09,
+      "sample": "vine_boom",
+      "gain": 0.96
+    },
+    {
+      "t": 704.29,
+      "sample": "wowwww",
+      "gain": 0.88
+    },
+    {
+      "t": 707.64,
+      "sample": "whoosh_deep",
+      "gain": 0.8
+    },
+    {
+      "t": 709.09,
+      "sample": "pop_clean",
+      "gain": 0.78
+    },
+    {
+      "t": 713.49,
+      "sample": "comic_boing",
+      "gain": 0.86
+    },
+    {
+      "t": 718.59,
+      "sample": "rubber_duck",
+      "gain": 0.88
+    },
+    {
+      "t": 726.09,
+      "sample": "bruh",
+      "gain": 0.92
+    },
+    {
+      "t": 731.29,
+      "sample": "cash_chime",
+      "gain": 0.94
+    },
+    {
+      "t": 733.29,
+      "sample": "crickets",
+      "gain": 0.9
+    },
+    {
+      "t": 733.89,
+      "sample": "paper_swipe",
+      "gain": 0.82
+    },
+    {
+      "t": 737.09,
+      "sample": "vine_boom",
+      "gain": 0.96
+    },
+    {
+      "t": 743.89,
+      "sample": "whoosh_sweep",
+      "gain": 0.8
+    },
+    {
+      "t": 745.59,
+      "sample": "anvil_drop",
+      "gain": 0.92
+    },
+    {
+      "t": 749.89,
+      "sample": "anvil_drop",
+      "gain": 0.9
+    },
+    {
+      "t": 754.29,
+      "sample": "glass_crack",
+      "gain": 0.88
+    },
+    {
+      "t": 758.19,
+      "sample": "whoosh_deep",
+      "gain": 0.8
+    },
+    {
+      "t": 767.59,
+      "sample": "money_counter",
+      "gain": 0.86
+    },
+    {
+      "t": 771.59,
+      "sample": "oof",
+      "gain": 0.94
+    },
+    {
+      "t": 776.39,
+      "sample": "whoosh_deep",
+      "gain": 0.8
+    },
+    {
+      "t": 780.09,
+      "sample": "vine_boom",
+      "gain": 0.92
+    },
+    {
+      "t": 787.09,
+      "sample": "among_us_reveal",
+      "gain": 0.9
+    },
+    {
+      "t": 797.09,
+      "sample": "taco_bell",
+      "gain": 0.94
+    },
+    {
+      "t": 804.91,
+      "sample": "comic_boing",
+      "gain": 0.9
+    },
+    {
+      "t": 808.86,
+      "sample": "pop_clean",
+      "gain": 0.8
+    },
+    {
+      "t": 814.94,
+      "sample": "whoosh_deep",
+      "gain": 0.8
+    },
+    {
+      "t": 816.06,
+      "sample": "heavenly_music",
+      "gain": 0.88
+    },
+    {
+      "t": 822.86,
+      "sample": "cash_chime",
+      "gain": 0.88
+    },
+    {
+      "t": 831.16,
+      "sample": "pop_clean",
+      "gain": 0.78
+    },
+    {
+      "t": 838.34,
+      "sample": "whoosh_deep",
+      "gain": 0.8
+    },
+    {
+      "t": 840.46,
+      "sample": "undertaker_bell",
+      "gain": 0.94
+    },
+    {
+      "t": 849.86,
+      "sample": "paper_rustle",
+      "gain": 0.82
+    },
+    {
+      "t": 856.06,
+      "sample": "paper_swipe",
+      "gain": 0.84
+    },
+    {
+      "t": 862.86,
+      "sample": "marker_scribble",
+      "gain": 0.8
+    },
+    {
+      "t": 867.16,
+      "sample": "vine_boom",
+      "gain": 0.96
+    },
+    {
+      "t": 873.66,
+      "sample": "windows_error",
+      "gain": 0.9
+    },
+    {
+      "t": 878.7,
+      "sample": "whoosh_sweep",
+      "gain": 0.8
+    },
+    {
+      "t": 880.16,
+      "sample": "vine_boom",
+      "gain": 0.94
+    },
+    {
+      "t": 886.16,
+      "sample": "rubber_duck",
+      "gain": 0.88
+    },
+    {
+      "t": 894.66,
+      "sample": "money_counter",
+      "gain": 0.86
+    },
+    {
+      "t": 902.16,
+      "sample": "spongebob_fail",
+      "gain": 0.92
+    },
+    {
+      "t": 908.68,
+      "sample": "whoosh_deep",
+      "gain": 0.8
+    },
+    {
+      "t": 910.16,
+      "sample": "cash_chime",
+      "gain": 0.86
+    },
+    {
+      "t": 916.26,
+      "sample": "pop_clean",
+      "gain": 0.78
+    },
+    {
+      "t": 920.96,
+      "sample": "anvil_drop",
+      "gain": 0.9
+    },
+    {
+      "t": 925.41,
+      "sample": "bruh",
+      "gain": 0.94
+    },
+    {
+      "t": 929.81,
+      "sample": "oof",
+      "gain": 0.92
+    },
+    {
+      "t": 930.26,
+      "sample": "crickets",
+      "gain": 0.92
+    },
+    {
+      "t": 930.44,
+      "sample": "whoosh_sweep",
+      "gain": 0.8
+    },
+    {
+      "t": 931.66,
+      "sample": "comic_boing",
+      "gain": 0.88
+    },
+    {
+      "t": 938.16,
+      "sample": "glass_crack",
+      "gain": 0.92
+    },
+    {
+      "t": 943.66,
+      "sample": "spongebob_fail",
+      "gain": 0.92
+    },
+    {
+      "t": 949.82,
+      "sample": "whoosh_deep",
+      "gain": 0.8
+    },
+    {
+      "t": 952.66,
+      "sample": "vine_boom",
+      "gain": 0.92
+    },
+    {
+      "t": 957.16,
+      "sample": "anvil_drop",
+      "gain": 0.9
+    },
+    {
+      "t": 962.16,
+      "sample": "glass_crack",
+      "gain": 0.9
+    },
+    {
+      "t": 967.46,
+      "sample": "mission_failed",
+      "gain": 0.9
+    },
+    {
+      "t": 976.28,
+      "sample": "undertaker_bell",
+      "gain": 0.94
+    },
+    {
+      "t": 981.38,
+      "sample": "drum_roll",
+      "gain": 0.86
+    },
+    {
+      "t": 987.08,
+      "sample": "vine_boom",
+      "gain": 0.94
+    },
+    {
+      "t": 989.04,
+      "sample": "paper_swipe",
+      "gain": 0.84
+    },
+    {
+      "t": 996.38,
+      "sample": "vine_boom",
+      "gain": 0.96
+    },
+    {
+      "t": 1002.68,
+      "sample": "among_us_reveal",
+      "gain": 0.92
+    },
+    {
+      "t": 1008.46,
+      "sample": "whoosh_deep",
+      "gain": 0.8
+    },
+    {
+      "t": 1011.38,
+      "sample": "money_counter",
+      "gain": 0.86
+    },
+    {
+      "t": 1016.08,
+      "sample": "windows_error",
+      "gain": 0.92
+    },
+    {
+      "t": 1021.68,
+      "sample": "spongebob_fail",
+      "gain": 0.94
+    },
+    {
+      "t": 1028.88,
+      "sample": "oof",
+      "gain": 0.92
+    },
+    {
+      "t": 1033.83,
+      "sample": "whoosh_sweep",
+      "gain": 0.8
+    },
+    {
+      "t": 1037.08,
+      "sample": "vine_boom",
+      "gain": 0.92
+    },
+    {
+      "t": 1043.38,
+      "sample": "vine_boom",
+      "gain": 0.94
+    },
+    {
+      "t": 1049.68,
+      "sample": "anvil_drop",
+      "gain": 0.94
+    },
+    {
+      "t": 1055.28,
+      "sample": "whoosh_deep",
+      "gain": 0.8
+    },
+    {
+      "t": 1060.38,
+      "sample": "taco_bell",
+      "gain": 0.96
+    },
+    {
+      "t": 1065.88,
+      "sample": "glass_crack",
+      "gain": 0.92
+    },
+    {
+      "t": 1069.68,
+      "sample": "whoosh_sweep",
+      "gain": 0.8
+    },
+    {
+      "t": 1073.38,
+      "sample": "cash_chime",
+      "gain": 0.84
+    },
+    {
+      "t": 1081.38,
+      "sample": "windows_error",
+      "gain": 0.92
+    },
+    {
+      "t": 1086.08,
+      "sample": "glass_crack",
+      "gain": 0.94
+    },
+    {
+      "t": 1091.28,
+      "sample": "whoosh_deep",
+      "gain": 0.82
+    },
+    {
+      "t": 1092.88,
+      "sample": "vine_boom",
+      "gain": 0.96
+    },
+    {
+      "t": 1096.38,
+      "sample": "glass_crack",
+      "gain": 0.94
+    },
+    {
+      "t": 1100.08,
+      "sample": "undertaker_bell",
+      "gain": 0.9
+    }
+  ]
+}
