@@ -1,0 +1,65 @@
+{
+  "sha256": "f5c4b10d81040f80c693b03a86b8057f864cc32448df0069de30d46f97db537c",
+  "file": "weird_protocol_short_v5_casual_monkey.mp4",
+  "duration": 56.0,
+  "format": "short",
+  "events": [
+    {
+      "t": 1.22,
+      "sample": "pop_clean",
+      "role": "reveal",
+      "note": "$65B doodle pop"
+    },
+    {
+      "t": 4.55,
+      "sample": "wood_knock",
+      "role": "impact",
+      "note": "-42% crayon crash bonk"
+    },
+    {
+      "t": 6.72,
+      "sample": "bubble_pop",
+      "role": "reveal",
+      "note": "Deadpan Cat cut pop"
+    },
+    {
+      "t": 9.8,
+      "sample": "paper_rustle",
+      "role": "document",
+      "note": "Real SEC NT 10-Q slides in"
+    },
+    {
+      "t": 15.53,
+      "sample": "wood_knock",
+      "role": "impact",
+      "note": "LATE! rubber stamp"
+    },
+    {
+      "t": 23.45,
+      "sample": "wood_knock",
+      "role": "impact",
+      "note": "Cartoon shop shutter drops"
+    },
+    {
+      "t": 27.2,
+      "sample": "paper_swipe",
+      "role": "page_turn",
+      "note": "12 calendar pages rip"
+    },
+    {
+      "t": 34.4,
+      "sample": "swish",
+      "role": "transition",
+      "note": "Cartoon AI car skid"
+    },
+    {
+      "t": 44.22,
+      "sample": "cash_chime",
+      "role": "reveal",
+      "note": "Winner #1 Cash Kings crown"
+    }
+  ],
+  "sheet_sha256": "cfd2372137e92c15d5f8210d08a9025320eadbd66fbfe64849587968c18ec8e7",
+  "status": "approved",
+  "basis": "Approved v5 Short, weird-protocol-shorts/STYLE.md. V5_EVENTS in mix_sfx_v5_casual_monkey.py. Sampled audio correlation over 0.99."
+}

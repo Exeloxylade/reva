@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Weird Protocol Finance Channel — Long 6-Channel Fusion Starter (v4 / EP1 Composition)</title>
+<link rel="stylesheet" href="shared/fusion_style.css" />
+</head>
+<body>
+<div id="stage">
+  <!-- SCENE 1: Casual Finance Crisp #FFFFFF Micro-Dot Editorial + TSCS Split-Flap Odometer (30% + 25%) -->
+  <div id="s1" class="scene">
+    <svg id="svg1" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- SCENE 2: How Money Works Green Cutting-Mat Hero Receipt (use selectively: <= 15% of episode!) -->
+  <div id="s2" class="scene">
+    <div class="desk-stage"><div class="desk-grid"></div></div>
+    <div id="s2-clip" class="paper-clip" style="left:210px;top:155px;width:980px;padding:42px 48px;border-radius:4px;">
+      <div class="mono" style="font-size:16px;color:#64748b;letter-spacing:1.4px;margin-bottom:14px;">PRIMARY FILING · VERIFIED SOURCE</div>
+      <div class="editorial" data-qc-html="1" style="font-size:34px;line-height:1.45;color:#111215;font-weight:700;">
+        “Every long-form chapter leads with <span id="s2-hl" class="paper-hl">real verifiable filings</span> — never generic dashboard slides.”
+      </div>
+    </div>
+    <svg id="svg2" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- SCENE 3: ColdFusion Obsidian Stakes + Liquid-Fill Stat (15% + real documentary B-roll/photos) -->
+  <div id="s3" class="scene" style="background:#0f1013;">
+    <svg id="svg3" class="layer" viewBox="0 0 1920 1080"></svg>
+  </div>
+
+  <!-- GLOBAL OVERLAY: TSCS Diagonal Crimson Slash Transition -->
+  <svg id="svg-wipe" class="layer" viewBox="0 0 1920 1080" style="z-index:20;pointer-events:none;"></svg>
+</div>
+
+<script src="shared/weird_protocol_kit.js"></script>
+<script>
+const {
+  clamp, lerp, seg, eo, springPop, el, txt,
+  createEditorialBackdrop, addDeskProps,
+  createSplitFlapOdometer, createLiquidFillStat, createCrimsonSlashWipe,
+  registerFusionPage
+} = window.WP;
+
+const DUR = 9.0;
+const SCENES = [
+  ["s1", 0.0, 3.0],
+  ["s2", 3.0, 6.0],
+  ["s3", 6.0, 9.01],
+];
+
+// Video 1 (v4) & Video 2 (EP1) fun, precise tactile SFX composition (28-42/min Long, varied gains 0.35-0.92)
+const EV = [
+  { t: 0.15, sample: "pop_clean", gain: 0.58, role: "reveal", note: "Headline enters on crisp editorial paper" },
+  { t: 0.55, sample: "ui_click", gain: 0.44, role: "click", note: "Split-flap odometer rolls" },
+  { t: 1.05, sample: "ui_click", gain: 0.46, role: "click", note: "Odometer digit settles" },
+  { t: 1.65, sample: "cash_chime", gain: 0.62, role: "payment", note: "Hero figure locks" },
+  { t: 2.95, sample: "whoosh_light", gain: 0.68, role: "transition", note: "Crimson slash wipe to cutting mat" },
+  { t: 3.25, sample: "paper_rustle", gain: 0.56, role: "document", note: "Primary receipt lands on cutting mat" },
+  { t: 3.95, sample: "swish", gain: 0.60, role: "writing", note: "Yellow highlighter sweeps verified phrase" },
+  { t: 5.95, sample: "whoosh_deep", gain: 0.78, role: "transition", note: "Crimson slash wipe to obsidian stakes" },
+  { t: 6.45, sample: "tension_riser", gain: 0.55, role: "tension", note: "Liquid-fill percentage rises" },
+  { t: 7.80, sample: "anvil_drop", gain: 0.84, role: "impact", note: "Final figure locks on dark canvas" },
+];
+
+// Build Scene 1 (Crisp Editorial White + TSCS Mechanical Split-Flap Odometer)
+const svg1 = document.getElementById("svg1");
+createEditorialBackdrop(svg1, "01 · THE OPENING RECEIPT", "WEIRD PROTOCOL · LONG 16:9");
+const s1Head = txt("Precision Editorial + Mechanical Data", {
+  x: 960, y: 210, "text-anchor": "middle", "font-size": 62, "font-weight": 900,
+  fill: "#111215", class: "ui", "data-qc": "1", opacity: 0
+}, svg1);
+const odo1 = createSplitFlapOdometer(svg1, { cx: 960, cy: 520, chars: 7, suffix: "BILLION DOLLARS" });
+
+// Build Scene 2 (How Money Works Cutting Mat Props — mug + pencil)
+const svg2 = document.getElementById("svg2");
+addDeskProps(svg2, { pencil: true, mug: true });
+const s2Clip = document.getElementById("s2-clip");
+const s2Hl = document.getElementById("s2-hl");
+
+// Build Scene 3 (ColdFusion Obsidian Stakes + Liquid-Fill Hero Stat)
+const svg3 = document.getElementById("svg3");
+el("rect", { x: 0, y: 0, width: 1920, height: 1080, fill: "#0f1013" }, svg3);
+txt("03 · THE MACRO STAKES", {
+  x: 960, y: 150, "text-anchor": "middle", "font-size": 24, "font-weight": 800,
+  fill: "#94a3b8", "letter-spacing": 4, class: "ui", "data-qc": "1"
+}, svg3);
+const liq3 = createLiquidFillStat(svg3, {
+  cx: 960, cy: 560, label: "67%", sub: "ZERO CUSTOMERS CONTRACTED",
+  fontSize: 280, fillCol: "#dc2626", idPrefix: "s3liq"
+});
+
+const slashWipe = createCrimsonSlashWipe(document.getElementById("svg-wipe"));
+
+function render(t) {
+  t = clamp(Number(t) || 0, 0, DUR);
+  for (const [id, a, b] of SCENES) {
+    document.getElementById(id).classList.toggle("active", t >= a && t < b);
+  }
+
+  if (t < 3.0) {
+    const p = springPop(t, 0.12, 0.38);
+    s1Head.setAttribute("opacity", clamp(p * 1.2).toFixed(3));
+    const val = lerp(0, 46.9, eo(seg(t, 0.35, 2.45)));
+    odo1.setText(`$${val.toFixed(1)}B`);
+    const sc1 = lerp(0.95, 1.035, seg(t, 0.0, 3.0));
+    odo1.root.setAttribute("transform", `translate(960, ${(520 + Math.sin(t * 2.4) * 5).toFixed(1)}) scale(${sc1.toFixed(4)})`);
+  } else if (t < 6.0) {
+    const land = eo(seg(t, 3.05, 3.65));
+    const hl = eo(seg(t, 3.60, 5.45));
+    const sc2 = lerp(0.96, 1.045, seg(t, 3.0, 6.0));
+    s2Clip.style.transform = `translateY(${(lerp(40, 0, land) - seg(t, 3.0, 6.0) * 14).toFixed(1)}px) rotate(${lerp(-3.5, -1.0, seg(t, 3.0, 6.0)).toFixed(2)}deg) scale(${sc2.toFixed(4)})`;
+    s2Clip.style.opacity = clamp(land * 1.4).toFixed(3);
+    s2Hl.style.backgroundSize = `${(hl * 100).toFixed(1)}% 100%`;
+  } else {
+    const fillU = eo(seg(t, 6.10, 8.75));
+    liq3.update(fillU * 0.88, t);
+    const sc3 = lerp(0.98, 1.04, seg(t, 6.0, 9.0));
+    liq3.g.setAttribute("transform", `translate(960, 560) scale(${sc3.toFixed(4)})`);
+  }
+
+  slashWipe.update(t, [2.85, 5.85]);
+}
+
+registerFusionPage(DUR, EV, render);
+</script>
+</body>
+</html>

@@ -1,0 +1,939 @@
+{
+  "short": {
+    "format": "short",
+    "sources": [
+      {
+        "id": "short-fed-nvidia-week",
+        "status": "approved",
+        "named_cues": 9,
+        "observed_peaks": 0,
+        "file": "weird_protocol_short_v5_casual_monkey.mp4"
+      },
+      {
+        "id": "short-cf_cas-1",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 0,
+        "analyzed_s": 59.27,
+        "uncertain": "insufficient stereo separation"
+      },
+      {
+        "id": "short-cf_cas-2",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 0,
+        "analyzed_s": 64.93,
+        "uncertain": "insufficient stereo separation"
+      },
+      {
+        "id": "short-cf_cas-3",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 0,
+        "analyzed_s": 55.13,
+        "uncertain": "insufficient stereo separation"
+      },
+      {
+        "id": "short-cf_cas-4",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 0,
+        "analyzed_s": 62.43,
+        "uncertain": "insufficient stereo separation"
+      },
+      {
+        "id": "short-cf_cas-5",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 0,
+        "analyzed_s": 60.41,
+        "uncertain": "insufficient stereo separation"
+      },
+      {
+        "id": "short-coldf-1",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 9,
+        "analyzed_s": 147.13
+      },
+      {
+        "id": "short-coldf-2",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 67,
+        "analyzed_s": 145.79
+      },
+      {
+        "id": "short-coldf-3",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 0,
+        "analyzed_s": 0.0,
+        "uncertain": "insufficient stereo separation"
+      },
+      {
+        "id": "short-coldf-4",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 26,
+        "analyzed_s": 74.71
+      },
+      {
+        "id": "short-coldf-5",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 0,
+        "analyzed_s": 61.97,
+        "uncertain": "insufficient stereo separation"
+      },
+      {
+        "id": "short-hmw-1",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 5,
+        "analyzed_s": 28.47
+      },
+      {
+        "id": "short-hmw-2",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 11,
+        "analyzed_s": 58.61
+      },
+      {
+        "id": "short-hmw-3",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 4,
+        "analyzed_s": 57.51
+      },
+      {
+        "id": "short-hmw-4",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 12,
+        "analyzed_s": 59.83
+      },
+      {
+        "id": "short-hmw-5",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 7,
+        "analyzed_s": 51.57
+      },
+      {
+        "id": "short-monkey-1",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 71,
+        "analyzed_s": 92.45
+      },
+      {
+        "id": "short-monkey-2",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 4,
+        "analyzed_s": 72.05
+      },
+      {
+        "id": "short-monkey-3",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 9,
+        "analyzed_s": 78.13
+      },
+      {
+        "id": "short-monkey-4",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 44,
+        "analyzed_s": 71.37
+      },
+      {
+        "id": "short-monkey-5",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 38,
+        "analyzed_s": 96.07
+      },
+      {
+        "id": "short-primate-1",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 6,
+        "analyzed_s": 48.59
+      },
+      {
+        "id": "short-primate-2",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 5,
+        "analyzed_s": 65.17
+      },
+      {
+        "id": "short-primate-3",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 8,
+        "analyzed_s": 55.49
+      },
+      {
+        "id": "short-primate-4",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 0,
+        "analyzed_s": 46.21,
+        "uncertain": "insufficient stereo separation"
+      },
+      {
+        "id": "short-primate-5",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 5,
+        "analyzed_s": 50.17
+      },
+      {
+        "id": "short-tscs-1",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 0,
+        "analyzed_s": 80.63
+      },
+      {
+        "id": "short-tscs-2",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 3,
+        "analyzed_s": 48.27
+      },
+      {
+        "id": "short-tscs-3",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 13,
+        "analyzed_s": 52.49
+      },
+      {
+        "id": "short-tscs-4",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 20,
+        "analyzed_s": 60.69
+      },
+      {
+        "id": "short-tscs-5",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 4,
+        "analyzed_s": 57.83
+      }
+    ],
+    "examples": [
+      {
+        "source": "short-fed-nvidia-week",
+        "role": "reveal",
+        "role_basis": "cue",
+        "t": 1.22,
+        "sample": "pop_clean",
+        "note": "$65B doodle pop"
+      },
+      {
+        "source": "short-fed-nvidia-week",
+        "role": "document",
+        "role_basis": "cue",
+        "t": 9.8,
+        "sample": "paper_rustle",
+        "note": "Real SEC NT 10-Q slides in"
+      },
+      {
+        "source": "short-fed-nvidia-week",
+        "role": "page_turn",
+        "role_basis": "cue",
+        "t": 27.2,
+        "sample": "paper_swipe",
+        "note": "12 calendar pages rip"
+      },
+      {
+        "source": "short-fed-nvidia-week",
+        "role": "transition",
+        "role_basis": "cue",
+        "t": 34.4,
+        "sample": "swish",
+        "note": "Cartoon AI car skid"
+      },
+      {
+        "source": "short-fed-nvidia-week",
+        "role": "reveal",
+        "role_basis": "cue",
+        "t": 44.22,
+        "sample": "cash_chime",
+        "note": "Winner #1 Cash Kings crown"
+      }
+    ],
+    "cut_examples": [
+      {
+        "source": "short-coldf-2",
+        "t": 26.74,
+        "duration": 0.16,
+        "shape": "swell (slow whoosh)",
+        "cut_offset": 0.01
+      },
+      {
+        "source": "short-hmw-2",
+        "t": 37.88,
+        "duration": 0.06,
+        "shape": "pop / tick",
+        "cut_offset": 0.0
+      },
+      {
+        "source": "short-hmw-3",
+        "t": 42.52,
+        "duration": 0.08,
+        "shape": "pop / tick",
+        "cut_offset": 0.22
+      },
+      {
+        "source": "short-hmw-5",
+        "t": 22.44,
+        "duration": 0.14,
+        "shape": "pop / tick",
+        "cut_offset": 0.25
+      },
+      {
+        "source": "short-monkey-1",
+        "t": 28.22,
+        "duration": 0.18,
+        "shape": "pop / tick",
+        "cut_offset": -0.03,
+        "caption_offset": -0.05
+      },
+      {
+        "source": "short-monkey-3",
+        "t": 35.84,
+        "duration": 0.32,
+        "shape": "swell (slow whoosh)",
+        "cut_offset": -0.03
+      },
+      {
+        "source": "short-monkey-4",
+        "t": 13.04,
+        "duration": 1.16,
+        "shape": "swell (slow whoosh)",
+        "cut_offset": -0.03,
+        "caption_offset": 0.25
+      },
+      {
+        "source": "short-monkey-5",
+        "t": 25.66,
+        "duration": 0.08,
+        "shape": "pop / tick",
+        "cut_offset": 0.23,
+        "caption_offset": 0.27
+      },
+      {
+        "source": "short-primate-2",
+        "t": 56.5,
+        "duration": 0.72,
+        "shape": "swell (slow whoosh)",
+        "cut_offset": 0.13,
+        "caption_offset": -0.209
+      }
+    ],
+    "votes": {
+      "reveal": {
+        "pop_clean": 1,
+        "cash_chime": 1
+      },
+      "document": {
+        "paper_rustle": 1
+      },
+      "page_turn": {
+        "paper_swipe": 1
+      },
+      "transition": {
+        "swish": 1
+      }
+    },
+    "missing_from_vault": {
+      "bubble_pop": [
+        "short-fed-nvidia-week"
+      ],
+      "wood_knock": [
+        "short-fed-nvidia-week"
+      ]
+    },
+    "median_cue_gap_s": 4.74,
+    "timing_hints": {
+      "peak_length": {
+        "videos": 21,
+        "median_s": 0.18
+      },
+      "peak_minus_cut": {
+        "videos": 9,
+        "median_s": 0.15
+      },
+      "peak_minus_caption_end": {
+        "videos": 20,
+        "median_s": 0.045
+      }
+    }
+  },
+  "long": {
+    "format": "long",
+    "sources": [
+      {
+        "id": "fed-hike-nvidia-crash",
+        "status": "posted",
+        "named_cues": 414,
+        "observed_peaks": 0,
+        "file": "weird_protocol_ep1_fed_nvidia_master.mp4"
+      },
+      {
+        "id": "fed-rate-trap-12min",
+        "status": "approved",
+        "named_cues": 417,
+        "observed_peaks": 0,
+        "file": "fed_rate_trap_12min_v4_master.mp4"
+      },
+      {
+        "id": "casual-finance-ai-bubble",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 0,
+        "analyzed_s": 179.99,
+        "uncertain": "insufficient stereo separation"
+      },
+      {
+        "id": "casual-finance-housing-crisis",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 0,
+        "analyzed_s": 179.99,
+        "uncertain": "insufficient stereo separation"
+      },
+      {
+        "id": "casual-finance-safe-place",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 0,
+        "analyzed_s": 179.99,
+        "uncertain": "insufficient stereo separation"
+      },
+      {
+        "id": "cf-apollo13",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 22,
+        "analyzed_s": 179.99
+      },
+      {
+        "id": "cf-volkswagen",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 74,
+        "analyzed_s": 179.99
+      },
+      {
+        "id": "cf-xbox",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 94,
+        "analyzed_s": 179.99
+      },
+      {
+        "id": "hmw-bullshit-jobs",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 99,
+        "analyzed_s": 179.99
+      },
+      {
+        "id": "hmw-jensen-huang",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 38,
+        "analyzed_s": 179.99
+      },
+      {
+        "id": "hmw-only-variable",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 0,
+        "analyzed_s": 179.99,
+        "uncertain": "insufficient stereo separation"
+      },
+      {
+        "id": "monkey-ai-bankrupt",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 0,
+        "analyzed_s": 179.99,
+        "uncertain": "insufficient stereo separation"
+      },
+      {
+        "id": "monkey-ai-bubble-pop",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 13,
+        "analyzed_s": 179.99
+      },
+      {
+        "id": "monkey-nvidia-china",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 0,
+        "analyzed_s": 179.99,
+        "uncertain": "insufficient stereo separation"
+      },
+      {
+        "id": "primate-401k",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 7,
+        "analyzed_s": 179.99
+      },
+      {
+        "id": "primate-ai-bubble",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 0,
+        "analyzed_s": 179.99
+      },
+      {
+        "id": "primate-inflation",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 22,
+        "analyzed_s": 150.21
+      },
+      {
+        "id": "tscs-ai-encryption",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 24,
+        "analyzed_s": 179.99
+      },
+      {
+        "id": "tscs-indonesia-crash",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 50,
+        "analyzed_s": 179.99
+      },
+      {
+        "id": "tscs-stock-market",
+        "status": "reference",
+        "named_cues": 0,
+        "observed_peaks": 47,
+        "analyzed_s": 179.99
+      }
+    ],
+    "examples": [
+      {
+        "source": "fed-hike-nvidia-crash",
+        "role": "click",
+        "role_basis": "sample family",
+        "t": 0.95,
+        "sample": "ui_click"
+      },
+      {
+        "source": "fed-hike-nvidia-crash",
+        "role": "reveal",
+        "role_basis": "sample family",
+        "t": 1.65,
+        "sample": "pop_clean"
+      },
+      {
+        "source": "fed-hike-nvidia-crash",
+        "role": "transition",
+        "role_basis": "sample family",
+        "t": 3.05,
+        "sample": "whoosh_light"
+      },
+      {
+        "source": "fed-hike-nvidia-crash",
+        "role": "transition",
+        "role_basis": "sample family",
+        "t": 6.75,
+        "sample": "swish"
+      },
+      {
+        "source": "fed-hike-nvidia-crash",
+        "role": "document",
+        "role_basis": "sample family",
+        "t": 24.1,
+        "sample": "paper_rustle"
+      },
+      {
+        "source": "fed-hike-nvidia-crash",
+        "role": "impact",
+        "role_basis": "sample family",
+        "t": 26.2,
+        "sample": "anvil_drop"
+      },
+      {
+        "source": "fed-hike-nvidia-crash",
+        "role": "tension",
+        "role_basis": "sample family",
+        "t": 29.0,
+        "sample": "tension_riser"
+      },
+      {
+        "source": "fed-hike-nvidia-crash",
+        "role": "transition",
+        "role_basis": "sample family",
+        "t": 32.15,
+        "sample": "whoosh_deep"
+      },
+      {
+        "source": "fed-hike-nvidia-crash",
+        "role": "photo",
+        "role_basis": "sample family",
+        "t": 53.4,
+        "sample": "camera_shutter"
+      },
+      {
+        "source": "fed-hike-nvidia-crash",
+        "role": "typing",
+        "role_basis": "sample family",
+        "t": 61.55,
+        "sample": "keyboard"
+      },
+      {
+        "source": "fed-hike-nvidia-crash",
+        "role": "transition",
+        "role_basis": "sample family",
+        "t": 74.6,
+        "sample": "whoosh_sweep"
+      },
+      {
+        "source": "fed-hike-nvidia-crash",
+        "role": "counting",
+        "role_basis": "sample family",
+        "t": 114.4,
+        "sample": "money_counter"
+      },
+      {
+        "source": "fed-hike-nvidia-crash",
+        "role": "payment",
+        "role_basis": "sample family",
+        "t": 117.35,
+        "sample": "cash_chime"
+      },
+      {
+        "source": "fed-hike-nvidia-crash",
+        "role": "coins",
+        "role_basis": "sample family",
+        "t": 128.5,
+        "sample": "coin_clink"
+      },
+      {
+        "source": "fed-hike-nvidia-crash",
+        "role": "payment",
+        "role_basis": "sample family",
+        "t": 131.55,
+        "sample": "apple_pay"
+      },
+      {
+        "source": "fed-hike-nvidia-crash",
+        "role": "document",
+        "role_basis": "sample family",
+        "t": 140.5,
+        "sample": "paper_swipe"
+      },
+      {
+        "source": "fed-hike-nvidia-crash",
+        "role": "click",
+        "role_basis": "sample family",
+        "t": 156.45,
+        "sample": "mouse_click"
+      },
+      {
+        "source": "fed-rate-trap-12min",
+        "role": "transition",
+        "role_basis": "sample family",
+        "t": 0.08,
+        "sample": "whoosh_light"
+      },
+      {
+        "source": "fed-rate-trap-12min",
+        "role": "click",
+        "role_basis": "sample family",
+        "t": 1.05,
+        "sample": "mouse_click"
+      },
+      {
+        "source": "fed-rate-trap-12min",
+        "role": "reveal",
+        "role_basis": "sample family",
+        "t": 2.3,
+        "sample": "pop_clean"
+      },
+      {
+        "source": "fed-rate-trap-12min",
+        "role": "typing",
+        "role_basis": "sample family",
+        "t": 6.0,
+        "sample": "keyboard"
+      },
+      {
+        "source": "fed-rate-trap-12min",
+        "role": "click",
+        "role_basis": "sample family",
+        "t": 6.25,
+        "sample": "ui_click"
+      },
+      {
+        "source": "fed-rate-trap-12min",
+        "role": "transition",
+        "role_basis": "sample family",
+        "t": 7.45,
+        "sample": "swish"
+      },
+      {
+        "source": "fed-rate-trap-12min",
+        "role": "photo",
+        "role_basis": "sample family",
+        "t": 19.75,
+        "sample": "camera_shutter"
+      },
+      {
+        "source": "fed-rate-trap-12min",
+        "role": "reaction",
+        "role_basis": "sample family",
+        "t": 19.95,
+        "sample": "crickets"
+      },
+      {
+        "source": "fed-rate-trap-12min",
+        "role": "transition",
+        "role_basis": "sample family",
+        "t": 24.82,
+        "sample": "whoosh_deep"
+      },
+      {
+        "source": "fed-rate-trap-12min",
+        "role": "tension",
+        "role_basis": "sample family",
+        "t": 26.25,
+        "sample": "tension_riser"
+      },
+      {
+        "source": "fed-rate-trap-12min",
+        "role": "document",
+        "role_basis": "sample family",
+        "t": 34.18,
+        "sample": "paper_rustle"
+      },
+      {
+        "source": "fed-rate-trap-12min",
+        "role": "document",
+        "role_basis": "sample family",
+        "t": 40.1,
+        "sample": "paper_swipe"
+      },
+      {
+        "source": "fed-rate-trap-12min",
+        "role": "counting",
+        "role_basis": "sample family",
+        "t": 55.65,
+        "sample": "money_counter"
+      },
+      {
+        "source": "fed-rate-trap-12min",
+        "role": "impact",
+        "role_basis": "sample family",
+        "t": 103.0,
+        "sample": "anvil_drop"
+      },
+      {
+        "source": "fed-rate-trap-12min",
+        "role": "payment",
+        "role_basis": "sample family",
+        "t": 106.45,
+        "sample": "cash_chime"
+      },
+      {
+        "source": "fed-rate-trap-12min",
+        "role": "payment",
+        "role_basis": "sample family",
+        "t": 109.6,
+        "sample": "apple_pay"
+      },
+      {
+        "source": "fed-rate-trap-12min",
+        "role": "transition",
+        "role_basis": "sample family",
+        "t": 155.35,
+        "sample": "whoosh_sweep"
+      },
+      {
+        "source": "fed-rate-trap-12min",
+        "role": "coins",
+        "role_basis": "sample family",
+        "t": 246.05,
+        "sample": "coin_clink"
+      }
+    ],
+    "cut_examples": [
+      {
+        "source": "cf-apollo13",
+        "t": 122.52,
+        "duration": 0.76,
+        "shape": "hit / short whoosh",
+        "cut_offset": 0.15
+      },
+      {
+        "source": "cf-volkswagen",
+        "t": 145.82,
+        "duration": 0.12,
+        "shape": "pop / tick",
+        "cut_offset": 0.01
+      },
+      {
+        "source": "cf-xbox",
+        "t": 116.54,
+        "duration": 0.2,
+        "shape": "swell (slow whoosh)",
+        "cut_offset": 0.02
+      },
+      {
+        "source": "hmw-bullshit-jobs",
+        "t": 2.38,
+        "duration": 2.54,
+        "shape": "swell (slow whoosh)",
+        "cut_offset": 0.14,
+        "caption_offset": -0.18
+      },
+      {
+        "source": "hmw-jensen-huang",
+        "t": 83.9,
+        "duration": 0.74,
+        "shape": "swell (slow whoosh)",
+        "cut_offset": -0.07
+      },
+      {
+        "source": "monkey-ai-bubble-pop",
+        "t": 119.54,
+        "duration": 0.64,
+        "shape": "swell (slow whoosh)",
+        "cut_offset": 0.0
+      },
+      {
+        "source": "primate-401k",
+        "t": 13.74,
+        "duration": 0.54,
+        "shape": "swell (slow whoosh)",
+        "cut_offset": 0.07
+      },
+      {
+        "source": "primate-inflation",
+        "t": 55.14,
+        "duration": 0.17,
+        "shape": "pop / tick",
+        "cut_offset": -0.03
+      },
+      {
+        "source": "tscs-indonesia-crash",
+        "t": 73.46,
+        "duration": 1.76,
+        "shape": "swell (slow whoosh)",
+        "cut_offset": -0.11,
+        "caption_offset": -0.13
+      }
+    ],
+    "votes": {
+      "click": {
+        "ui_click": 2,
+        "mouse_click": 2
+      },
+      "reveal": {
+        "pop_clean": 2
+      },
+      "transition": {
+        "whoosh_light": 2,
+        "swish": 2,
+        "whoosh_deep": 2,
+        "whoosh_sweep": 2
+      },
+      "document": {
+        "paper_rustle": 2,
+        "paper_swipe": 2
+      },
+      "impact": {
+        "anvil_drop": 2
+      },
+      "tension": {
+        "tension_riser": 2
+      },
+      "photo": {
+        "camera_shutter": 2
+      },
+      "typing": {
+        "keyboard": 2
+      },
+      "counting": {
+        "money_counter": 2
+      },
+      "payment": {
+        "cash_chime": 2,
+        "apple_pay": 2
+      },
+      "coins": {
+        "coin_clink": 2
+      },
+      "reaction": {
+        "crickets": 1
+      }
+    },
+    "missing_from_vault": {
+      "bell_ding": [
+        "fed-hike-nvidia-crash",
+        "fed-rate-trap-12min"
+      ],
+      "bubble_pop": [
+        "fed-hike-nvidia-crash",
+        "fed-rate-trap-12min"
+      ],
+      "camera_snap": [
+        "fed-hike-nvidia-crash",
+        "fed-rate-trap-12min"
+      ],
+      "cinema_boom": [
+        "fed-hike-nvidia-crash",
+        "fed-rate-trap-12min"
+      ],
+      "clock_ticking": [
+        "fed-hike-nvidia-crash",
+        "fed-rate-trap-12min"
+      ],
+      "heavy_lever": [
+        "fed-hike-nvidia-crash",
+        "fed-rate-trap-12min"
+      ],
+      "suspense_sting": [
+        "fed-hike-nvidia-crash",
+        "fed-rate-trap-12min"
+      ],
+      "wood_knock": [
+        "fed-hike-nvidia-crash",
+        "fed-rate-trap-12min"
+      ]
+    },
+    "median_cue_gap_s": 1.395,
+    "timing_hints": {
+      "peak_length": {
+        "videos": 11,
+        "median_s": 0.37
+      },
+      "peak_minus_cut": {
+        "videos": 9,
+        "median_s": 0.07
+      },
+      "peak_minus_caption_end": {
+        "videos": 10,
+        "median_s": 0.009
+      }
+    }
+  }
+}

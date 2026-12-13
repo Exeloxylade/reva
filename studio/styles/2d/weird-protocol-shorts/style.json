@@ -1,0 +1,102 @@
+{
+  "schema": "reva-style-profile",
+  "version": 1,
+  "id": "weird-protocol-shorts",
+  "style_version": "5.0.0",
+  "dimension": "2d",
+  "format": "short",
+  "status": "approved",
+  "locked": true,
+  "display_name": "Weird Protocol Shorts — v5 Casual Finance x Monkey Explains (9:16)",
+  "description": "100% pure #FFFFFF white 2D canvas Shorts with handwritten storytelling, raw highlighted SEC/FRED filings, 6-fps line-boil cartoon skits, NO music, and loud unducked comedy/foley SFX.",
+  "video": {
+    "size": "1080x1920",
+    "fps": 24,
+    "engine": "hyperframes-2d-canvas",
+    "primary_kit": [
+      "scee_draw.js"
+    ],
+    "optional_modules": [],
+    "palette": {
+      "primary_bg": "#FFFFFF",
+      "allowed_stages": [
+        "#FFFFFF"
+      ],
+      "forbidden_bg": [
+        "#0F1013",
+        "#1E5E49",
+        "#F3EDE1"
+      ]
+    }
+  },
+  "audio": {
+    "voice_id": "voice_ku4zdthyaei6",
+    "planning_wpm": 165,
+    "allow_music": false,
+    "music_rel_db": null,
+    "sfx_rel_db": -9.5,
+    "ducking": false,
+    "ducking_db": 0.0,
+    "lufs_target": -18.5,
+    "max_sfx_per_min": 30.0,
+    "allow_meme_sfx": true,
+    "min_meme_sfx_ratio": 0.2,
+    "max_ui_click_ratio": 0.25,
+    "require_silence_drops": false,
+    "forbid_suno": true
+  },
+  "boundaries": {
+    "required_shared_files": [
+      "scee_draw.js"
+    ],
+    "forbidden_shared_files": [
+      "fusion_style.css",
+      "weird_protocol_kit.js"
+    ],
+    "forbidden_primary_scripts": [
+      "weird_protocol_kit.js"
+    ],
+    "forbidden_asset_globs": [
+      "plate_floor.*",
+      "plate_boardroom.*",
+      "plate_desk.*"
+    ],
+    "forbidden_html_patterns": [
+      "WP\\.registerFusionPage",
+      "class=[\"'][^\"']*desk-stage"
+    ],
+    "allowed_external_modules": []
+  },
+  "reference_masters": [
+    "projects/short-fed-nvidia-week/out/weird_protocol_short_v5_casual_monkey.mp4"
+  ],
+  "updated_at": "2026-12-13",
+  "locked_kit_files": [
+    "studio/styles/2d/weird-protocol-finance-channel/kit/scee_draw.js"
+  ],
+  "flow_art": {
+    "default_kind": "png",
+    "png_prompt_prefix": "Hand-drawn bold-ink 2D whiteboard cartoon prop matching Casual Finance x Monkey Explains x Little Weirdo style: thick 5-6px #111827 black ink outline, flat comic marker fills (#4ade80, #f87171, #fef08a, #93c5fd), zero gradients, zero 3D shading.",
+    "png_prompt_suffix": "Isolated centered object on a pure solid flat #FFFFFF white background, zero drop shadow, zero background scenery, zero readable text."
+  },
+  "tool_adapters": {
+    "vector-world-map": {
+      "theme": "editorial-white"
+    },
+    "finance-charts": {
+      "bg": "#FFFFFF",
+      "accent": "#DC2626",
+      "ink": "#111827"
+    }
+  },
+  "lock": {
+    "locked_at": "2026-12-13T23:21:41",
+    "style_sha256": "1eb82c735c75bbc093cfbffcc77dd8ea4472dccc0c7e1673fb321697bf44dd22",
+    "files": {
+      "style.json": "77a7b3b7dcaf50c3d220d717ca00cda30a248f9b992eed285939bf0922e790b6",
+      "STYLE.md": "5b6fb0198aa0b05b9694318aac38261692acbe93f0fe8bff82004fb92c1bb5d0",
+      "@root/studio/styles/2d/weird-protocol-finance-channel/kit/scee_draw.js": "e699a8cec20f8bbbfc4a699940ee1b2ddd3029412c69d1ca72ec822666c921ec"
+    },
+    "note": "Locked style pack + runtime kit + flow_art & tool_adapters"
+  }
+}

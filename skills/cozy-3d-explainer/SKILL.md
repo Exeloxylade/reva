@@ -5,6 +5,8 @@ description: "Topic-agnostic Simple-Realistic Architectural 3D Explainer style g
 
 # Simple-Realistic 3D Explainer — Style, Direction & DO/DON'T Guide (`threejs-webgl`)
 
+**For narrated episodes** — Read [the writing guide](../../studio/SCRIPTING.md) and run `python reva.py brief projects/<slug>` before drafting. The agent selects an original angle, maps claims to sources, and writes toward a concrete payoff. Check the opening and ending against the brief before TTS. Never force a speech pattern for points.
+
 This skill defines the **complete, topic-agnostic aesthetic, directorial taste, DO/DON'T guardrails, lighting, camera grammar, material palette, and HUD rules** for procedural Three.js (`three.min.js`) explainer videos.
 
 **Core principle:** *Simple geometry + true real-world proportions + calibrated physical daylight = looks expensive and realistic while staying cheap in tokens and fast to render.*
@@ -12,7 +14,7 @@ This skill defines the **complete, topic-agnostic aesthetic, directorial taste, 
 **Studio Architecture:**
 - **Studio guides:** [`studio/DIRECTOR.md`](../../studio/DIRECTOR.md) (Sound -> Rhythm -> Camera -> Directing, `TREATMENT.md`, 3 candidate structures, anti-clone guard), [`studio/TECHNIQUE.md`](../../studio/TECHNIQUE.md) (`window.DUR`/`render`/`EV`/`TEXTS` contract), and [`studio/MY-STYLES.md`](../../studio/MY-STYLES.md) (customization tiers + learning a new style from a reference study).
 - **The style:** [`studio/styles/simple-realistic/STYLE.md`](../../studio/styles/simple-realistic/STYLE.md) — the one measured style (`RevaCanvas.boot()` default). Reference videos are **calibration tests**, not something to clone: the goal is to reproduce the *style* on any new topic.
-- **Never invent new styles.** Only add one when the user explicitly asks, learned from a real reference (`python reva_lab.py styles init <slug> --from-study <study>`). Default work = improving `simple-realistic` and the lab.
+- **Never invent new styles.** Only add one when the user explicitly asks, learned from a real reference inside `studio/styles/sandbox/` (`python reva_lab.py styles init <slug> --sandbox --from-study <study>`). Keep 3D projects strictly isolated from 2D channel kits/sprites/meme SFX via `project.json` + `python reva.py gate projects/<slug> --stage style`.
 
 **Core runtime stack (auto-staged into every `threejs-webgl` bench):**
 - [`lab/kit/threejs_canvas.js`](../../lab/kit/threejs_canvas.js) (`RevaCanvas`) — self-contained 2× SSAA architectural renderer, `simple-realistic` preset (`RevaCanvas.STYLES`, `registerStyle` for future approved styles), 16-tap Depth Contact AO (`aoStrength: 0.34`), optional 24-tap Physical DoF + Tilt-Shift band (`setDof`, `setTiltBand`), `setCam` / `setSunAzimuth`, ACES Filmic (`exposure: 0.86`) + sRGB, olive-meadow grass diorama, and auto `window.TEXTS` (`getTexts()`). **Cartoon ink is OFF by default (`outline: false`)**.
@@ -178,3 +180,13 @@ Call `RevaCanvas.boot({ W: 1080, H: 1920 })` — these Simple-Realistic defaults
 </body>
 </html>
 ```
+
+---
+
+## 5. REVA v2 Autonomous Anti-Slop & Dual-Critic Gate
+
+Before rendering any full 3D explainer MP4, run REVA's non-blocking autonomous gates:
+1. Run `python reva.py gate <proj> --stage script --format documentary`.
+2. **Visual & Mobile QC:** `python lab/kit/reva_render.py qc <scene_dir> --at <director_beats> --size 1080x1920` (checks perf, text bounds, `mobile_sheet.jpg`, alive motion, and clutter).
+3. **Dual Critics (`skills/reva-qa/SKILL.md`):** Technical Critic A (`TREATMENT.md` vs `qc_sheet.jpg`) + Blind Hostile Viewer & YPP Policy Critic B (NO `TREATMENT.md` excuses).
+4. **Post-Finish Review Board:** `python reva.py gate <proj> --stage final --commit-memory` updates `<proj>/qc/review_board.html` for non-blocking post-finish inspection.

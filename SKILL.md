@@ -1,11 +1,17 @@
 ---
 name: reva
-description: "BRANCH 2 - REVA (Reverse Engineering Video Anything). Router skill directing between four dedicated pipelines: (1) reva-lab (extensible engine registry, multi-tool test bench & cross-study structured-code library), (2) reva-browse (headless JS web browsing & 6-aisle external ingredient sourcing: docs, images, footage, audio, 3D models, datasets), (3) reva-code (pure coding video skills -> HyperFrames/Three.js/Manim/Remotion/Blender -> Branch 1), and (4) reva-style (prompt-style cloning -> Automated-Lunch-Free CLI). Use for any 'reverse engineer this video', 'scrape this style', 'source reference assets', 'test bench', or 'learn this animation technique' request. Also routes Blender scene design and troubleshooting to blender-scene-design."
+description: "REVA routes video reverse engineering, style analysis, asset sourcing, animation techniques, Blender scene design, and test benches to its specialized workflows. Use for REVA image generation and reference-guided editing with Nano Banana 3 through Flow2API, or to run REVA's code, style, and engineering-lab tools."
 ---
 
 # REVA: Engineering Lab & Reverse-Engineering Suite
 
 REVA pairs **one shared Understanding Brain + Measurement Engine** with an **Engineering Lab** (`lab/engines.json`, `lab/library.json`, `lab/kit/`, `lab/patterns/`, `lab/harnesses/`) across **four specialized tools and skill guides**:
+
+## Before writing any narrated episode
+
+Follow [the writing guide](studio/SCRIPTING.md) and run `python reva.py brief projects/<slug>` before outlining. Estimate duration at script time (~150 WPM Long, ~165 WPM Short, ~142 WPM Documentary); once TTS generates the VO, keep natural `1.00×` speed (never apply `atempo` speedup/slowdown — slight runtime variance is accepted). The agent researches and drafts autonomously, then runs the script gate. Personal review is separate.
+
+For Weird Protocol Finance, use [sound direction](studio/SFX.md) during planning, when studying external video, after stitching and when the user approves a cut or chooses one to post. Record the exact cut once. Never ask for per-sound ratings.
 
 ## The Fundamental 3-Phase Brain (Always Run in Order)
 
@@ -23,9 +29,11 @@ Run this sequence for reference-analysis studies. For direct Blender scene desig
 | **Build or refine a Blender GLB / Three.js WebGPU scene with a 2.5D cast** | [`skills/blender-threejs-25d/SKILL.md`](skills/blender-threejs-25d/SKILL.md) | Open the study’s live viewer or use `python lab/kit/reva_render.py` for export | Verified scene, camera playback, or video export |
 | **Discover news, find primary-source websites/labs, hunt raw `.mp4` footage & shop ingredients** | [`skills/reva-browse/SKILL.md`](skills/reva-browse/SKILL.md) | `python reva.py research sources\|news\|hunt\|shop\|browse ...` | `lab/browse_sources.json`, `research/assets/` & `brief.{json,md}` |
 | **Pure coding & animation skills** (`--grid` px layout, 5 fps timing, stereo SFX, `run-bench`, `verdict`, `verify --promote`) | [`skills/reva-code/SKILL.md`](skills/reva-code/SKILL.md) | `python reva_code.py ...` *(or `reva-code` / `reva code`)* | `skill-export.md` → **Branch 1 (`video-making-skills`)** & `lab/patterns/` |
-| **Internal Two-Agent QA/QC Critic Gate** (`reva_render.py qc` + independent read-only Critic subagent `PASS`/`FAIL` revise loop before showing user) | [`skills/reva-qa/SKILL.md`](skills/reva-qa/SKILL.md) | `python lab/kit/reva_render.py qc <dir>` | `qc/qc_report.json`, `qc/qc_sheet.jpg` & verified user handoff |
+| **Autonomous Anti-Slop Gates, Dual-Critic QA & Non-Blocking Review Board** (Script de-slop + Channel Memory + Voice LRA + Visual dashboard/360px mobile check + Blind Hostile Viewer/YPP Critic + post-finish MP4 review board) | [`skills/reva-qa/SKILL.md`](skills/reva-qa/SKILL.md) | `python reva.py gate <proj> --stage script\|audio\|visual\|final` · `python reva.py review <proj>` · `python reva.py memory rebuild\|check` | `qc/script_lint.json`, `qc/audio_qc.json`, `qc/visual_lint.json`, `qc/mobile_sheet.jpg`, `qc/scorecard.json`, `qc/review_board.html` & `lab/channel_memory.json` |
 | **Opt-In Cloud GPU Render Offload (`colab-gpu`)** *(STRICT OPT-IN ONLY — never invoke unless the user explicitly asks; always design & preview locally first)* | [`skills/reva-colab/SKILL.md`](skills/reva-colab/SKILL.md) | `python lab/kit/reva_colab.py status\|usage\|notebook\|blender\|run` | Remote Blender Cycles (OptiX/CUDA) or CUDA AI outputs pulled back to local study + auto-stopped VM |
 | **Prompt-style cloning** (art style, 5–8 `picture_rules`, `framing`, `scene_cards`, cut pace, still-vs-video ratio, WPM, palette, 8 golden beats) | [`skills/reva-style/SKILL.md`](skills/reva-style/SKILL.md) | `python reva_style.py ...` *(or `reva-style` / `reva style`)* | `<id>.style.json` → **`Automated-Lunch-Free` CLI** |
+
+For direct image generation, reference-guided edits, or consistent assets across shots, use the [Nano Banana 3 workflow](skills/reva-lab/references/flow-images.md) and `python reva.py flow generate --kind image`.
 
 All tools store study folders in `./studies/<study>/` (or `REVA_WORKSPACE` / `--root`) and check environment health with:
 

@@ -1272,6 +1272,7 @@ class TestRevaSplitTools(unittest.TestCase):
     def test_17_flow2api_client_models_mock_sse_and_bench(self):
         import http.server
         import threading
+        from unittest.mock import patch
 
         kit_dir = os.path.join(REPO, "lab", "kit")
         if kit_dir not in sys.path:
@@ -1281,9 +1282,12 @@ class TestRevaSplitTools(unittest.TestCase):
         # 1. Offline model ID & Omni 1.2 / Veo 3.1 clip-duration resolution parity.
         self.assertEqual(reva_flow.DEFAULT_IMAGE_MODEL, "gemini-nano-banana-3-image")
         self.assertEqual(reva_flow.image_request_model("gemini-nano-banana-3-image", "9:16"), "gemini-nano-banana-3-image-portrait")
-        self.assertEqual(reva_flow.image_request_model("gemini-3.1-flash-image", "9:16"), "gemini-3.1-flash-image-portrait")
-        self.assertEqual(reva_flow.image_request_model("gemini-3.1-flash-image-landscape-2k", "9:16"), "gemini-3.1-flash-image-portrait-2k")
-        self.assertEqual(reva_flow.image_request_model("gemini-3.0-pro-image", "1:1", size="4k"), "gemini-3.0-pro-image-square-4k")
+        self.assertEqual(reva_flow.image_request_model("gemini-nano-banana-3-landscape-2k", "9:16"), "gemini-nano-banana-3-image-portrait-2k")
+        self.assertEqual(reva_flow.image_request_model(aspect="1:1", size="4k"), "gemini-nano-banana-3-image-square-4k")
+        with self.assertRaisesRegex(ValueError, "REVA uses Nano Banana 3"):
+            reva_flow.image_request_model("gemini-3.1-flash-image", "9:16")
+        with self.assertRaisesRegex(ValueError, "up to 14"):
+            reva_flow.generate("Too many references", "out.jpg", refs=["reference.png"] * 15)
         self.assertEqual(reva_flow.clip_length_for(6.4, reva_flow.supported_clip_seconds("omni-1.2-flash")), 6)
         self.assertEqual(reva_flow.clip_length_for(12.2, reva_flow.supported_clip_seconds("omni-1.2-flash")), 12)
         self.assertEqual(reva_flow.video_request_model("omni-1.2-flash", "9:16", 7.0), "omni-1.2-flash-7s-portrait")
@@ -1293,6 +1297,7 @@ class TestRevaSplitTools(unittest.TestCase):
             [
                 {"id": "gemini-nano-banana-3-image-landscape", "display_name": "Nano Banana 3"},
                 {"id": "gemini-nano-banana-3-image-portrait", "display_name": "Nano Banana 3"},
+                {"id": "gemini-3.1-flash-image-portrait", "display_name": "Nano Banana 2"},
                 {"id": "omni-1.2-flash-6s-portrait", "display_name": "Omni 1.2 Flash · 6s · portrait"},
             ],
             kind="image",
@@ -1326,6 +1331,7 @@ class TestRevaSplitTools(unittest.TestCase):
                     payload = json.dumps({
                         "data": [
                             {"id": "gemini-nano-banana-3-image-portrait", "display_name": "Nano Banana 3"},
+                            {"id": "gemini-3.1-flash-image-portrait", "display_name": "Nano Banana 2"},
                             {"id": "omni-1.2-flash-6s-portrait", "display_name": "Omni 1.2 Flash · 6s · portrait"},
                         ]
                     }).encode("utf-8")
@@ -1377,8 +1383,12 @@ class TestRevaSplitTools(unittest.TestCase):
         th.start()
         try:
             mock_url = f"http://127.0.0.1:{port}"
-            mods = reva_flow.list_models(kind="video", url=mock_url, api_key="test-flow-secret", backend="http")
+            mods = reva_flow.list_models(kind="video", url=mock_url, api_key="test-flow-secret")
             self.assertEqual([m["id"] for m in mods["models"]], ["omni-1.2-flash"])
+            image_mods = reva_flow.list_models(kind="image", url=mock_url, api_key="test-flow-secret")
+            self.assertEqual([m["id"] for m in image_mods["models"]], [reva_flow.DEFAULT_IMAGE_MODEL])
+            with patch.dict(os.environ, {"FLOW2API_URL": mock_url, "FLOW2API_KEY": ""}):
+                self.assertTrue(reva_flow._should_use_http())
 
             out_img = os.path.join(self.tmp.name, "flow_gen.png")
             r_img = reva_flow.generate(
@@ -1445,18 +1455,31 @@ class TestRevaSplitTools(unittest.TestCase):
             self.assertEqual(rr.returncode, 0, msg=rr.stdout + rr.stderr)
             self.assertTrue(os.path.isfile(os.path.join(bdir, "out_0.png")))
             self.assertIn("reva_code.py compare flow-bench-study hero-plate --tool flow2api", rr.stdout)
+
+            with open(os.path.join(bdir, "bench_prompt.json"), "w", encoding="utf-8") as fp:
+                json.dump({"refs": [out_img], "model": "gemini-3.1-flash-image-landscape-2k",
+                           "shots": [{"prompt": "Recolor the valve", "aspect": "3:4", "out": "edit.png"}]}, fp)
+            rr = subprocess.run([sys.executable, os.path.join(bdir, "render_bench.py")], cwd=bdir, env=env, capture_output=True, text=True)
+            self.assertEqual(rr.returncode, 0, msg=rr.stdout + rr.stderr)
+            self.assertEqual(seen_requests[-1]["model"], "gemini-nano-banana-3-image-three-four-2k")
+            self.assertEqual(seen_requests[-1]["messages"][0]["content"][1]["type"], "image_url")
         finally:
             srv.shutdown()
             srv.server_close()
 
     def test_18_flow2api_headless_bridge_and_retry(self):
-        """Verify headless ALF connectCli default, wakeFlow retry, models zero-browser path, and shutdown cleanup."""
+        """Verify headless startup and retry despite the saved visible mode, plus the per-run override."""
         import importlib.util
+        from unittest.mock import patch
 
         rf_path = os.path.join(REPO, "lab", "kit", "reva_flow.py")
         spec = importlib.util.spec_from_file_location("reva_flow_mod2", rf_path)
         reva_flow = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(reva_flow)
+
+        with patch.object(reva_flow, "_run_alf_bridge", return_value={"ok": True}) as bridge:
+            reva_flow.generate("Square product plate", "out.jpg", aspect="1:1", size="4k", backend="alf")
+            self.assertEqual(bridge.call_args.args[0]["model"], "gemini-nano-banana-3-image-square-4k")
 
         ap = reva_flow.build_parser()
         acc_def = ap.parse_args(["accounts"])
@@ -1485,7 +1508,7 @@ class TestRevaSplitTools(unittest.TestCase):
 
             with open(os.path.join(main_dir, "settings.js"), "w", encoding="utf-8") as fp:
                 fp.write(
-                    "exports.getSettings = () => ({ flowLocalEnabled: true, flowHeadless: true, imageModel: 'gemini-nano-banana-3-image', videoModel: 'omni-1.2-flash' });\n"
+                    "exports.getSettings = () => ({ flowLocalEnabled: true, flowHeadless: false, imageModel: 'gemini-nano-banana-3-image', videoModel: 'omni-1.2-flash' });\n"
                     "exports.getSecret = k => ({ flowLocalKey: 'sec-local-key', flowAdmin: 'sec-admin-pass', flowKey: '' }[k] || '');\n"
                 )
             with open(os.path.join(main_dir, "providers.js"), "w", encoding="utf-8") as fp:
@@ -1495,11 +1518,6 @@ class TestRevaSplitTools(unittest.TestCase):
                     "  for (const k of secrets) if (k) s = s.split(k).join('[redacted]');\n"
                     "  return s;\n"
                     "};\n"
-                )
-            with open(os.path.join(main_dir, "flowModels.js"), "w", encoding="utf-8") as fp:
-                fp.write(
-                    "exports.imageRequestModel = (m, aspect) => `${m}-${aspect === '9:16' ? 'portrait' : 'landscape'}`;\n"
-                    "exports.modelOptions = (list, kind) => list.filter(x => kind === 'video' ? x.id.includes('omni') : x.id.includes('image'));\n"
                 )
             with open(os.path.join(main_dir, "flowBrowser.js"), "w", encoding="utf-8") as fp:
                 fp.write(
@@ -1519,18 +1537,18 @@ class TestRevaSplitTools(unittest.TestCase):
                     "exports.localFlowUrl = () => 'http://127.0.0.1:1';\n"
                     "exports.status = () => st;\n"
                     "exports.start = async () => {\n"
-                    "  record({ fn: 'start', hasProfile: flowBrowser.hasProfile('flow1') });\n"
+                    "  record({ fn: 'start', hasProfile: flowBrowser.hasProfile('flow1'), mode: process.env.FL_FLOW_HEADLESS });\n"
                     "  st = { ...st, state: 'running' };\n"
                     "};\n"
                     "exports.connectCli = async ({ headless, log }) => {\n"
-                    "  record({ fn: 'connectCli', headless });\n"
+                    "  record({ fn: 'connectCli', headless, mode: process.env.FL_FLOW_HEADLESS });\n"
                     "  if (typeof log === 'function') log('token=sec-local-key ready');\n"
                     "  st = { state: 'running', installed: true, accountReady: true, activeAccounts: 1, accounts: [{ id: 1, enabled: true, connected: true, ready: true, credits: 1050, profileId: 'flow1', problem: '' }] };\n"
                     "  return { ownFlow: true };\n"
                     "};\n"
                     "exports.check = async () => st;\n"
                     "exports.checkAccounts = async () => { record({ fn: 'checkAccounts' }); return st; };\n"
-                    "exports.wakeFlow = async ({ log }) => { record({ fn: 'wakeFlow' }); if (typeof log === 'function') log('woke headless'); };\n"
+                    "exports.wakeFlow = async ({ log }) => { record({ fn: 'wakeFlow', mode: process.env.FL_FLOW_HEADLESS }); if (typeof log === 'function') log('woke headless'); };\n"
                     "exports.shutdown = () => { record({ fn: 'shutdown' }); st = { ...st, state: 'installed' }; };\n"
                     "exports.stop = () => { record({ fn: 'stop' }); };\n"
                 )
@@ -1538,7 +1556,6 @@ class TestRevaSplitTools(unittest.TestCase):
                 fp.write(
                     "const fs = require('fs');\n"
                     "let tries = 0;\n"
-                    "exports.imageModel = aspect => aspect === '9:16' ? 'gemini-nano-banana-3-image-portrait' : 'gemini-nano-banana-3-image-landscape';\n"
                     "exports.videoModel = () => 'omni-1.2-flash-6s-landscape';\n"
                     "exports.clipSeconds = s => Math.round(s);\n"
                     "exports.orientation = a => a === '9:16' ? 'portrait' : 'landscape';\n"
@@ -1591,21 +1608,28 @@ class TestRevaSplitTools(unittest.TestCase):
             self.assertTrue(res_acc["ok"])
             self.assertTrue(res_acc["headless"])
             self.assertEqual(res_acc["activeAccounts"], 1)
-            self.assertTrue(any(e.get("fn") == "connectCli" and e.get("headless") is True for e in tr_acc))
+            self.assertIn({"fn": "connectCli", "headless": True, "mode": "1"}, tr_acc)
             self.assertTrue(any(e.get("fn") == "shutdown" for e in tr_acc))
             self.assertFalse(any("sec-local-key" in l for l in res_acc.get("logs", [])))
 
+            res_visible, tr_visible = _invoke({"action": "accounts", "visible": True})
+            self.assertFalse(res_visible["headless"])
+            self.assertIn({"fn": "connectCli", "headless": False, "mode": "0"}, tr_visible)
+
             res_mod, tr_mod = _invoke({"action": "models", "kind": "video"})
             self.assertTrue(res_mod["ok"])
-            self.assertEqual([m["id"] for m in res_mod["models"]], ["omni-1.2-flash"])
-            self.assertTrue(any(e.get("fn") == "start" and e.get("hasProfile") is False for e in tr_mod))
+            self.assertEqual([m["id"] for m in reva_flow.model_options(res_mod["models"], kind="video")], ["omni-1.2-flash"])
+            self.assertIn({"fn": "start", "hasProfile": False, "mode": "0"}, tr_mod)
             self.assertTrue(any(e.get("fn") == "shutdown" for e in tr_mod))
 
             out_img = os.path.join(td, "out_retry.png")
-            res_gen, tr_gen = _invoke({"action": "generate", "kind": "image", "prompt": "Test valve", "outFile": out_img, "retryWaitMs": 10})
+            model = "gemini-nano-banana-3-image-square-4k"
+            res_gen, tr_gen = _invoke({"action": "generate", "kind": "image", "model": model, "prompt": "Test valve", "outFile": out_img, "retryWaitMs": 10})
             self.assertTrue(res_gen["ok"])
+            self.assertEqual(res_gen["model"], model)
             self.assertTrue(os.path.isfile(out_img))
             self.assertEqual([e.get("fn") for e in tr_gen], ["connectCli", "wakeFlow", "shutdown"])
+            self.assertIn({"fn": "wakeFlow", "mode": "1"}, tr_gen)
 
     def test_19_whisper_cli_and_mixed_media_compose(self):
         """Verify local whisper-cli discovery/JSON parser, npm JS lib staging, and reva_compose footage+image+doc pipeline."""

@@ -6,7 +6,7 @@
  * Usage:
  *   electron.exe flow_bridge.js --cmd-file cmd.json --result-file res.json
  *
- * NEVER opens any BrowserWindow / GUI and NEVER prints or exposes credentials.
+ * Runs without an Electron window. Flow Chromium runs headlessly by default.
  */
 const fs = require('fs')
 const path = require('path')
@@ -65,7 +65,7 @@ async function isFlowServerRunning(flowSetup, settings) {
 async function reuseRunningFlow(flowSetup, settings) {
   if (!await isFlowServerRunning(flowSetup, settings)) return false
   const realStatus = flowSetup.status
-  flowSetup.status = () => ({ ...realStatus(), state: 'running', accountReady: true })
+  flowSetup.status = () => ({ ...realStatus(), state: 'running' })
   return true
 }
 
@@ -115,7 +115,6 @@ app.whenReady().then(async () => {
   const resultFile = parseArg('result-file')
   const flowSetup = M('flowSetup')
   const flow = M('flow')
-  const flowModels = M('flowModels')
   const settings = M('settings')
   let flowBrowser = null
   try { flowBrowser = M('flowBrowser') } catch { /* optional */ }
@@ -182,7 +181,9 @@ app.whenReady().then(async () => {
     const action = String(cmd.action || 'status')
     const cfg = settings.getSettings()
     secretsToRedact = [settings.getSecret('flowLocalKey'), settings.getSecret('flowAdmin'), settings.getSecret('flowKey')].filter(Boolean)
-    const useHeadless = cmd.visible ? false : (typeof cmd.headless === 'boolean' ? cmd.headless : true)
+    const useHeadless = !cmd.visible && cmd.headless !== false
+    const connectBrowser = action === 'generate' || action === 'batch' || (action === 'accounts' && cmd.connect !== false)
+    process.env.FL_FLOW_HEADLESS = connectBrowser && useHeadless ? '1' : '0'
 
     if (action === 'status') {
       const running = await reuseRunningFlow(flowSetup, settings)
@@ -194,11 +195,10 @@ app.whenReady().then(async () => {
         appDir: APP_DIR,
         url: flowSetup.localFlowUrl(),
         flowLocalEnabled: Boolean(cfg.flowLocalEnabled),
-        flowHeadless: cfg.flowHeadless !== false,
+        flowHeadless: useHeadless,
         headlessSupported: typeof flowSetup.connectCli === 'function',
         installed: Boolean(st.installed),
         state: running ? 'running' : st.state,
-        imageModel: cfg.imageModel || 'gemini-nano-banana-3-image',
         videoModel: cfg.videoModel || 'omni-1.2-flash',
         accountReady: acct ? acct.activeAccounts > 0 : Boolean(st.accountReady),
         activeAccounts: acct ? acct.activeAccounts : st.activeAccounts,
@@ -239,14 +239,12 @@ app.whenReady().then(async () => {
       if (origHasProfile) flowBrowser.hasProfile = () => false
       try {
         ownFlow = await ensureServerOnly()
-        const rawModels = await flow.listModels(AbortSignal.timeout(30000))
-        const kind = cmd.kind || 'all'
-        const models = cmd.raw || !['image', 'video'].includes(kind) ? rawModels : flowModels.modelOptions(rawModels, kind)
+        const models = await flow.listModels(AbortSignal.timeout(30000))
         writeResult(resultFile, {
           ok: true,
           backend: 'alf',
           url: flowSetup.localFlowUrl(),
-          kind,
+          kind: cmd.kind || 'all',
           models,
           logs
         })
@@ -254,6 +252,9 @@ app.whenReady().then(async () => {
         if (origHasProfile) flowBrowser.hasProfile = origHasProfile
       }
     } else if (action === 'generate') {
+      const kind = cmd.kind === 'video' ? 'video' : 'image'
+      let model = String(cmd.model || '').trim()
+      if (kind === 'image' && !model) throw new Error('Missing resolved Nano Banana 3 model. Run generation through reva flow.')
       const { usedConnectCli } = await ensureConnected({
         headless: useHeadless,
         requireReady: true,
@@ -287,17 +288,14 @@ app.whenReady().then(async () => {
         await flowSetup.checkAccounts(AbortSignal.timeout(120000), log)
       }
 
-      const kind = cmd.kind === 'video' ? 'video' : 'image'
-      const aspect = cmd.aspect === '9:16' || cmd.aspect === 'portrait' ? '9:16' : '16:9'
-      const seconds = Number(cmd.seconds || 6)
-      let model = String(cmd.model || '').trim()
-      if (!model) {
-        model = kind === 'image' ? flow.imageModel(aspect) : flow.videoModel(aspect, seconds)
-      } else if (kind === 'image' && !/-(?:landscape|portrait|square|four-three|three-four)(?:-(?:2k|4k))?$/.test(model)) {
-        const size = cmd.size ? `-${cmd.size}` : ''
-        model = flowModels.imageRequestModel(model + size, aspect)
-      } else if (kind === 'video' && !model.startsWith('veo_3_1_') && !/-\d+s-(?:landscape|portrait)$/.test(model)) {
-        model = `${model}-${flow.clipSeconds(seconds, aspect)}s-${flow.orientation(aspect)}`
+      if (kind === 'video') {
+        const aspect = cmd.aspect === '9:16' || cmd.aspect === 'portrait' ? '9:16' : '16:9'
+        const seconds = Number(cmd.seconds || 6)
+        if (!model) {
+          model = flow.videoModel(aspect, seconds)
+        } else if (!model.startsWith('veo_3_1_') && !/-\d+s-(?:landscape|portrait)$/.test(model)) {
+          model = `${model}-${flow.clipSeconds(seconds, aspect)}s-${flow.orientation(aspect)}`
+        }
       }
 
       const outFile = path.resolve(String(cmd.outFile))
@@ -347,6 +345,127 @@ app.whenReady().then(async () => {
         bytes: sz,
         logs
       })
+    } else if (action === 'batch') {
+      const jobs = Array.isArray(cmd.jobs) ? cmd.jobs : []
+      if (!jobs.length) throw new Error('Batch request contains no jobs.')
+      const continueOnError = cmd.continueOnError !== false
+      const retryWaitMs = Math.max(0, Number(cmd.retryWaitMs ?? 12000))
+
+      const { usedConnectCli } = await ensureConnected({
+        headless: useHeadless,
+        requireReady: true,
+        allowConnect: true
+      })
+      if (!usedConnectCli) {
+        const acct = ownFlow ? await flowSetup.check(10000) : (await adminSummary(flowSetup, settings)) || { activeAccounts: 1, accounts: [] }
+        if (cmd.verify) {
+          if (ownFlow) {
+            await flowSetup.prepareGeneration(AbortSignal.timeout(120000), log)
+          } else {
+            const base = flowSetup.localFlowUrl()
+            const login = await fetch(`${base}/api/admin/login`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ username: 'admin', password: settings.getSecret('flowAdmin') }),
+              signal: AbortSignal.timeout(10000)
+            })
+            const { token } = await login.json()
+            const toks = await (await fetch(`${base}/api/tokens`, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(10000) })).json()
+            const cands = toks.filter(t => t.is_active && t.browser_bridge && t.browser_connected)
+            await Promise.all(cands.map(t => fetch(`${base}/api/tokens/${t.id}/refresh-credits`, { method: 'POST', headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(60000) })))
+          }
+        } else if (acct.activeAccounts === 0) {
+          if (typeof flowSetup.wakeFlow === 'function') {
+            await flowSetup.wakeFlow({ log, signal: AbortSignal.timeout(120000) })
+          }
+          throw new Error('No ready Google Flow account connected in flow2api. Open Settings -> Google Flow once to sign in and retry.')
+        }
+      } else if (!useHeadless && cmd.verify) {
+        await flowSetup.checkAccounts(AbortSignal.timeout(120000), log)
+      }
+
+      const results = []
+      for (let i = 0; i < jobs.length; i++) {
+        const j = jobs[i] || {}
+        const jKind = j.kind === 'video' ? 'video' : 'image'
+        let jModel = String(j.model || '').trim()
+        if (jKind === 'image' && !jModel) {
+          results.push({ index: i, id: j.id || `job_${i}`, ok: false, error: 'Missing resolved Nano Banana 3 model.' })
+          if (!continueOnError) break
+          continue
+        }
+        if (jKind === 'video') {
+          const aspect = j.aspect === '9:16' || j.aspect === 'portrait' ? '9:16' : '16:9'
+          const seconds = Number(j.seconds || 6)
+          if (!jModel) {
+            jModel = flow.videoModel(aspect, seconds)
+          } else if (!jModel.startsWith('veo_3_1_') && !/-\d+s-(?:landscape|portrait)$/.test(jModel)) {
+            jModel = `${jModel}-${flow.clipSeconds(seconds, aspect)}s-${flow.orientation(aspect)}`
+          }
+        }
+        const outFile = path.resolve(String(j.outFile))
+        const refs = Array.isArray(j.refs) ? j.refs : []
+        const missingRef = refs.find(r => !fs.existsSync(r))
+        if (missingRef) {
+          results.push({ index: i, id: j.id || `job_${i}`, ok: false, out_file: outFile, error: `reference image not found: ${missingRef}` })
+          if (!continueOnError) break
+          continue
+        }
+        log(`Batch [${i + 1}/${jobs.length}] ${j.id || path.basename(outFile)} (${jKind}, ${jModel})`)
+        const signal = AbortSignal.timeout(30 * 60 * 1000)
+        const maxAttempts = 2
+        let lastErr = null
+        for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+          try {
+            await flow.generate({
+              model: jModel,
+              prompt: String(j.prompt || ''),
+              images: refs,
+              kind: jKind,
+              outFile,
+              signal,
+              log
+            })
+            lastErr = null
+            break
+          } catch (err) {
+            lastErr = err
+            const msg = err?.message || String(err)
+            if (attempt < maxAttempts && TAB_NOT_READY.test(msg)) {
+              log(`Flow tab unready on batch item ${i + 1} attempt ${attempt}; waking Flow and retrying...`)
+              if (!useHeadless && typeof flowSetup.openProfiles === 'function') {
+                await flowSetup.openProfiles({ headless: false, log, signal }).catch(() => {})
+              } else if (typeof flowSetup.wakeFlow === 'function') {
+                await flowSetup.wakeFlow({ log, signal }).catch(() => {})
+              }
+              if (retryWaitMs > 0) await sleep(retryWaitMs)
+              continue
+            }
+            break
+          }
+        }
+        if (lastErr) {
+          let emsg = lastErr?.message || String(lastErr)
+          try { if (secretsToRedact.length) emsg = safeError(emsg, secretsToRedact) } catch { /* fallback */ }
+          results.push({ index: i, id: j.id || `job_${i}`, ok: false, kind: jKind, model: jModel, out_file: outFile, error: emsg })
+          if (!continueOnError) break
+        } else {
+          const sz = fs.existsSync(outFile) ? fs.statSync(outFile).size : 0
+          results.push({ index: i, id: j.id || `job_${i}`, ok: true, kind: jKind, model: jModel, out_file: outFile, bytes: sz })
+        }
+      }
+      const failedCount = results.filter(r => !r.ok).length
+      writeResult(resultFile, {
+        ok: failedCount === 0,
+        backend: 'alf',
+        headless: useHeadless,
+        total: jobs.length,
+        succeeded: results.filter(r => r.ok).length,
+        failed: failedCount,
+        results,
+        logs
+      })
+      if (failedCount > 0 && !continueOnError) exitCode = 1
     } else {
       throw new Error(`Unknown action: ${action}`)
     }

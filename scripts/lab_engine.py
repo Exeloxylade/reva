@@ -486,7 +486,6 @@ def init_bench(study_dir, technique, engine_id, aspect=None, lab_root=None, from
                 {
                     "kind": "image",
                     "aspect": "9:16" if chosen_aspect == "9:16" else "16:9",
-                    "model": "gemini-nano-banana-3-image",
                     "size": "",
                     "seconds": max(3, min(15, round(dur_sec))),
                     "prompt": f"Clean studio visual plate for '{technique}': {prompt_hint}. Simple realistic composition, zero overlaid text.",

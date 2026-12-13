@@ -1,0 +1,310 @@
+{
+    "voice":  "en-US-AndrewMultilingualNeural",
+    "rate":  "+0%",
+    "lead":  0.5,
+    "gap":  0.35,
+    "tail":  2.0,
+    "caption_words":  5,
+    "voice_gemini":  "en-us-enzo",
+    "segments":  [
+                     {
+                         "id":  "hook",
+                         "text":  "In 1667, two empires signed a deal. \u003cshort pause\u003e England gave up a tiny island in Indonesia, smaller than most airports. In return, it kept a swampy trading post on the other side of the world. That trading post was New Amsterdam. \u003cshort pause\u003e Today we call it Manhattan. \u003clong pause\u003e So what was on that tiny island that was worth New York? \u003cshort pause\u003e One seed. Nutmeg.",
+                         "pause_after":  "long"
+                     },
+                     {
+                         "id":  "ch1",
+                         "text":  "Part one. The only place on Earth.",
+                         "pause_after":  "short"
+                     },
+                     {
+                         "id":  "globe",
+                         "text":  "Zoom in on Indonesia. Past Java, past Bali, far to the east, in the Banda Sea.",
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "banda",
+                         "text":  "Here are the Banda Islands. A cluster of volcanic islands so small that you can walk across most of them in an hour.",
+                         "pause_after":  "short"
+                     },
+                     {
+                         "id":  "only",
+                         "text":  "For thousands of years, this was the only place in the world where nutmeg trees grew. \u003cshort pause\u003e Not mostly here. Only here.",
+                         "pause_after":  "short"
+                     },
+                     {
+                         "id":  "people",
+                         "text":  "The people of Banda did not need Europe. They traded nutmeg and mace with sailors from Java, Malaya, China and Arabia, in return for rice, cloth and metal. Their islands were rich, busy and free.",
+                         "pause_after":  "short"
+                     },
+                     {
+                         "id":  "seed",
+                         "text":  "The tree gives two spices from one fruit. The seed is nutmeg. The red lace wrapped around it is mace. In Europe, both were treated almost like gold.",
+                         "pause_after":  "short"
+                     },
+                     {
+                         "id":  "harvest",
+                         "text":  "Even today, farmers pick the fruit with a long bamboo pole that has a small basket at the end. The seeds are then dried for weeks before they are ready to sell.",
+                         "pause_after":  "short"
+                     },
+                     {
+                         "id":  "why",
+                         "text":  "Rich Europeans used them to flavour food and wine, to show off at feasts, and as medicine. Some doctors even claimed nutmeg could protect you from the plague. \u003cshort pause\u003e It could not. But people believed it, and they paid.",
+                         "pause_after":  "long"
+                     },
+                     {
+                         "id":  "ch2",
+                         "text":  "Part two. The long road.",
+                         "pause_after":  "short"
+                     },
+                     {
+                         "id":  "route",
+                         "text":  "For centuries, no European had ever seen the Banda Islands. The nutmeg reached them through a chain of traders.",
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "nobody",
+                         "text":  "Each trader knew only the next step. In Europe, almost nobody knew where nutmeg really came from. Some guessed India. Others had no idea at all.",
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "malacca",
+                         "text":  "Local sailors carried it west to the great port of Malacca.",
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "calicut",
+                         "text":  "Then across the Indian Ocean to the spice markets of Calicut, in India.",
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "alex",
+                         "text":  "Arab merchants took it up the Red Sea to Egypt, and on to Alexandria.",
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "venice",
+                         "text":  "And from there, Venetian ships carried it into Europe.",
+                         "pause_after":  "short"
+                     },
+                     {
+                         "id":  "venicerich",
+                         "text":  "Venice grew rich on this trade. Its merchants bought spices in Alexandria and sold them across Europe, and the profits paid for its palaces and its fleets.",
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "markup",
+                         "text":  "Every hand along the way took a cut. By the time a nutmeg reached a market in Venice, its price had multiplied many times over. \u003cshort pause\u003e Whoever could skip the middlemen, and sail straight to the source, would become very, very rich.",
+                         "pause_after":  "long"
+                     },
+                     {
+                         "id":  "blocked",
+                         "text":  "And after 1453, when the Ottomans took Constantinople, the old roads to the east became even harder for European merchants to use. The pressure to find a new way grew.",
+                         "pause_after":  "long"
+                     },
+                     {
+                         "id":  "ch3",
+                         "text":  "Part three. The race to the islands.",
+                         "pause_after":  "short"
+                     },
+                     {
+                         "id":  "gama",
+                         "text":  "Portugal moved first. In 1498, Vasco da Gama sailed around Africa and reached Calicut.",
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "columbus",
+                         "text":  "Six years earlier, in 1492, Christopher Columbus had sailed west from Spain, looking for the same spice islands. He found the Americas instead, and never reached Asia.",
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "malacca2",
+                         "text":  "In 1511, the Portuguese captured Malacca itself.",
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "arrive",
+                         "text":  "And in 1512, their ships finally reached Banda. The first Europeans to see the nutmeg trees with their own eyes.",
+                         "pause_after":  "short"
+                     },
+                     {
+                         "id":  "magellan",
+                         "text":  "Spain kept trying. In 1519, Ferdinand Magellan set out to reach the Spice Islands by sailing west around South America. He was killed on the way, but one of his ships made it, and came home loaded with cloves. The first voyage around the world was a spice run.",
+                         "pause_after":  "short"
+                     },
+                     {
+                         "id":  "dutch",
+                         "text":  "But Portugal could not hold the trade. A century later, a new power arrived. \u003cshort pause\u003e In 1602, the Dutch founded the United East India Company, the VOC. It could raise armies, build forts, and sign treaties. A company that acted like a country.",
+                         "pause_after":  "short"
+                     },
+                     {
+                         "id":  "vocbig",
+                         "text":  "Within a few decades, the VOC would become one of the largest trading companies the world had ever seen.",
+                         "pause_after":  "short"
+                     },
+                     {
+                         "id":  "monopoly",
+                         "text":  "The Dutch wanted more than a share of the nutmeg trade. They wanted all of it.",
+                         "pause_after":  "long"
+                     },
+                     {
+                         "id":  "ch4",
+                         "text":  "Part four. The island of Run.",
+                         "pause_after":  "short"
+                     },
+                     {
+                         "id":  "run",
+                         "text":  "There was one problem. On Run, the smallest and most remote of the Banda Islands, the English had planted their flag.",
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "runsize",
+                         "text":  "Run is only about three kilometres long. It has no river and no harbour, and yet for a time it mattered so much that the English king added it to his royal titles.",
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "court",
+                         "text":  "In 1616, an English captain named Nathaniel Courthope landed there with a few dozen men. With almost no food and no fresh water, they held off the Dutch for more than four years.",
+                         "pause_after":  "short"
+                     },
+                     {
+                         "id":  "courtend",
+                         "text":  "Courthope was killed in 1620. Soon after, the English on Run gave in.",
+                         "pause_after":  "long"
+                     },
+                     {
+                         "id":  "london",
+                         "text":  "When the news reached London, England was furious. But it could do little. In the East, the Dutch were simply too strong.",
+                         "pause_after":  "long"
+                     },
+                     {
+                         "id":  "ch5",
+                         "text":  "Part five. The conquest.",
+                         "pause_after":  "short"
+                     },
+                     {
+                         "id":  "coen",
+                         "text":  "In 1621, the Dutch governor general, Jan Pieterszoon Coen, came to Banda with a fleet and an army.",
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "leaders",
+                         "text":  "Coen accused the Bandanese leaders of breaking their contracts with the company. According to Dutch records, forty four village elders, the orang kaya, were executed by hired Japanese soldiers.",
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "massacre",
+                         "text":  "What followed was one of the darkest chapters of the spice trade. \u003cshort pause\u003e Historians estimate that around fifteen thousand people lived on the islands before the conquest. Within a few years, only about a thousand remained. Many were killed. Many starved, or were enslaved and shipped away.",
+                         "pause_after":  "long"
+                     },
+                     {
+                         "id":  "fled",
+                         "text":  "Survivors fled to other islands, or were forced to work for the new owners of their own land.",
+                         "pause_after":  "short"
+                     },
+                     {
+                         "id":  "perken",
+                         "text":  "The Dutch divided the land into plantations, called perken, worked by enslaved people. Nutmeg now had one owner.",
+                         "pause_after":  "short"
+                     },
+                     {
+                         "id":  "perkenier",
+                         "text":  "Each plantation was run by a Dutch planter, called a perkenier. The company bought every nutmeg at a fixed low price, and sold it in Amsterdam for many times more.",
+                         "pause_after":  "short"
+                     },
+                     {
+                         "id":  "control",
+                         "text":  "To keep it that way, they soaked the seeds in lime before export, so no one could plant them anywhere else.",
+                         "pause_after":  "long"
+                     },
+                     {
+                         "id":  "belgica",
+                         "text":  "Above the harbour of Banda Neira, the Dutch built a stone fortress with five sharp corners, Fort Belgica. Its guns watched every ship that came in and out. For about a century and a half, almost every nutmeg sold in the world passed through Dutch hands.",
+                         "pause_after":  "long"
+                     },
+                     {
+                         "id":  "ch6",
+                         "text":  "Part six. The swap.",
+                         "pause_after":  "short"
+                     },
+                     {
+                         "id":  "wars",
+                         "text":  "Back in Europe, England and the Netherlands went to war again and again. In 1664, English ships sailed into the Dutch colony of New Amsterdam, and took it without a fight.",
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "threewars",
+                         "text":  "The two countries fought three wars at sea in a little over twenty years, over trade in Asia, Africa and the Americas.",
+                         "pause_after":  "short"
+                     },
+                     {
+                         "id":  "breda",
+                         "text":  "In 1667, the Treaty of Breda ended the war. Each side kept what it held. The Dutch kept Run. The English kept New Amsterdam.",
+                         "pause_after":  "short"
+                     },
+                     {
+                         "id":  "stuyvesant",
+                         "text":  "On the Dutch side, the colony\u0027s governor, Peter Stuyvesant, had wanted to fight. But the town\u0027s own people refused, and he signed the surrender.",
+                         "pause_after":  "short"
+                     },
+                     {
+                         "id":  "ny",
+                         "text":  "It was renamed New York. \u003cshort pause\u003e At the time, the Dutch thought they had the better deal.",
+                         "pause_after":  "long"
+                     },
+                     {
+                         "id":  "nygrow",
+                         "text":  "Over the next three centuries, that small town at the tip of a swampy island grew into the biggest city in the United States.",
+                         "pause_after":  "long"
+                     },
+                     {
+                         "id":  "ch7",
+                         "text":  "Part seven. The secret escapes.",
+                         "pause_after":  "short"
+                     },
+                     {
+                         "id":  "poivre",
+                         "text":  "No monopoly lasts forever. In 1770, a French official named Pierre Poivre smuggled nutmeg seedlings out of the Dutch islands, and planted them on Mauritius.",
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "british",
+                         "text":  "During the Napoleonic Wars, the British took over Banda for a time, and carried young trees to their own colonies, to Ceylon, to Penang, and later to the Caribbean.",
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "grenada",
+                         "text":  "The island of Grenada grew so much nutmeg that it put one on its national flag.",
+                         "pause_after":  "short"
+                     },
+                     {
+                         "id":  "growers",
+                         "text":  "Today nutmeg grows in Indonesia, India, Sri Lanka, Grenada and beyond, and Indonesia is still one of the biggest producers in the world.",
+                         "pause_after":  "short"
+                     },
+                     {
+                         "id":  "fall",
+                         "text":  "Once nutmeg grew in many places, its price fell. The spice that once started wars became something you keep in a kitchen drawer.",
+                         "pause_after":  "long"
+                     },
+                     {
+                         "id":  "today",
+                         "text":  "Today, the Banda Islands are quiet. Old Dutch forts stand above the harbour, and nutmeg trees still grow in the shade of the volcano.",
+                         "pause_after":  "short"
+                     },
+                     {
+                         "id":  "legacy",
+                         "text":  "Many people in Banda today are descendants of families brought in from across the archipelago after the conquest. The old Bandanese culture survived in another place too, on the Kei Islands, where refugees fled four centuries ago, and where their language is still spoken.",
+                         "pause_after":  "short"
+                     },
+                     {
+                         "id":  "lesson",
+                         "text":  "The story of nutmeg is the story of how the world got connected. A single seed pulled ships around Africa, sent explorers across oceans, built a company that acted like a state, and destroyed a people whose only crime was growing it.",
+                         "pause_after":  "long"
+                     },
+                     {
+                         "id":  "end",
+                         "text":  "And on the other side of the world, the trading post they once traded away is one of the richest cities on Earth. \u003cshort pause\u003e All because of a seed."
+                     }
+                 ]
+}

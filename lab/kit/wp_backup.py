@@ -76,6 +76,8 @@ def collect_studio_files() -> list[tuple[str, Path]]:
         ROOT / "studio" / "DIRECTOR.md",
         ROOT / "studio" / "QA.md",
         ROOT / "studio" / "TECHNIQUE.md",
+        ROOT / "studio" / "SCRIPTING.md",
+        ROOT / "studio" / "SFX.md",
         ROOT / "lab" / "library.json",
     ]
     for p in candidates:
@@ -104,6 +106,36 @@ def collect_kit_files() -> list[tuple[str, Path]]:
             mf = kit_dir / vault / "manifest.json"
             if mf.is_file():
                 items.append(("kit", mf))
+    return items
+
+
+def collect_governance_files() -> list[tuple[str, Path]]:
+    """Collect global rules, guard hooks, canonical skills, and style-isolation scripts."""
+    items: list[tuple[str, Path]] = []
+    singles = [
+        ROOT / "GEMINI.md",
+        ROOT / "SKILL.md",
+        ROOT / ".agents" / "hooks.json",
+        ROOT / "scripts" / "style_registry.py",
+        ROOT / "scripts" / "studio_styles.py",
+        ROOT / "scripts" / "plugin_sync.py",
+        ROOT / "scripts" / "project_ops.py",
+        ROOT / "scripts" / "focus_ops.py",
+        ROOT / "scripts" / "skill_finder.py",
+        ROOT / "scripts" / "sfx_learning.py",
+    ]
+    for p in singles:
+        if p.is_file():
+            items.append(("governance", p))
+    hook_scripts = ROOT / ".agents" / "scripts"
+    if hook_scripts.is_dir():
+        for p in sorted(hook_scripts.glob("*.py")):
+            items.append(("governance", p))
+    skills_root = ROOT / "skills"
+    if skills_root.is_dir():
+        for p in sorted(skills_root.rglob("*")):
+            if p.is_file() and not any(part in {"__pycache__", "node_modules", ".git"} for part in p.parts) and p.suffix.lower() in {".md", ".json"}:
+                items.append(("governance", p))
     return items
 
 
@@ -145,6 +177,7 @@ def save_checkpoint(
     if not project_only:
         collected.extend(collect_studio_files())
         collected.extend(collect_kit_files())
+        collected.extend(collect_governance_files())
     proj_rel = None
     if project:
         proj_path = Path(project)
@@ -405,12 +438,12 @@ def main():
 
     p_diff = sub.add_parser("diff", help="Show what changed since a checkpoint")
     p_diff.add_argument("target", nargs="?", default="latest", help="Checkpoint #, ID, label substring, or 'latest'")
-    p_diff.add_argument("--only", choices=["styles", "kit", "project"], default=None)
+    p_diff.add_argument("--only", choices=["styles", "kit", "governance", "project"], default=None)
     p_diff.set_defaults(func=cmd_diff)
 
     p_back = sub.add_parser("back", help="Roll back to a checkpoint (auto-saves current state first)")
     p_back.add_argument("target", nargs="?", default="latest", help="Checkpoint #, ID, label substring, or 'latest'")
-    p_back.add_argument("--only", choices=["styles", "kit", "project"], default=None, help="Restore only one layer so you keep other improvements")
+    p_back.add_argument("--only", choices=["styles", "kit", "governance", "project"], default=None, help="Restore only one layer so you keep other improvements")
     p_back.add_argument("--force", action="store_true", help="Rewrite all matching files even if hash matches")
     p_back.add_argument("--no-safety-save", action="store_true", help="Skip pre-rollback safety snapshot")
     p_back.add_argument("--confirm-3x", action="store_true", help="Pass ONLY after user gives 3 explicit confirmations")

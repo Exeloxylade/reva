@@ -1,5 +1,7 @@
 # REVA - Reverse Engineering Video Anything (Branch 2)
 
+For narrated production, start with [the script guide](studio/SCRIPTING.md). The writing agent runs `python reva.py brief projects/<slug>`, prepares the story and evidence, and drafts before `python reva.py gate projects/<slug> --stage script`. Manual review stays outside scoring.
+
 An **Engineering Lab** and video reverse-engineering toolkit for Kiro Crew, Codex, and Antigravity. **One shared measurement engine** + **extensible Engine Registry & Reusable Pattern Library (`lab/`)** feed **three specialized tools**:
 
 | Tool / Skill | Purpose | Target |
@@ -50,10 +52,12 @@ python reva_lab.py recommend my-study --tags "animated-map,route"
 python reva_lab.py register my-engine --name "My Engine" --kind code-3d --strengths "pbr-3d,physics" --bin my-engine
 python lab/kit/reva_render.py still path/to/scene --at 0,1.5 --q "style=simple-realistic"
 python lab/kit/reva_render.py readcheck path/to/scene
-python lab/kit/reva_flow.py status
-python lab/kit/reva_flow.py models --kind video
-python lab/kit/reva_flow.py generate --kind image --aspect 9:16 --prompt "..." --out frame.png
+python reva.py flow status
+python reva.py flow models --kind image
+python reva.py flow generate --kind image --aspect 9:16 --prompt "..." --out frame.jpg
 ```
+
+See the [Nano Banana 3 workflow](skills/reva-lab/references/flow-images.md) for image edits, visual references, and consistent subjects across shots.
 
 ### Pure Coding & Test-Bench Bake-Off (`reva-code`)
 ```cmd
@@ -113,17 +117,34 @@ python reva_style.py deliver my-study --promote
 | `davin-lele` (Davin Azhar 3D Short) | `gem-3d-world`, style `kolam` (full 2m 16s film, own script) |
 | `redha-beton` (3D civil engineering Short) | `gem-3d-world`, style `konstruksi`; `lib/construct3d.js` |
 
-## Setup & Configuration
+## Setup & Configuration (New Computer Quick Start)
 
-```cmd
-pip install -r requirements.txt
-python reva_lab.py engines
-python reva_code.py doctor
-python reva_style.py doctor
+```powershell
+git clone https://github.com/Exeloxylade/reva.git
+cd reva
+python -m pip install -r requirements.txt
+python reva.py sync-plugin          # syncs all 18 canonical skills into ~/.gemini/config/plugins/reva/skills/
+python reva.py styles verify        # verifies SHA-256 locks on all APPROVED styles
+python reva.py skills list          # confirms map-video, vector-world-map, finance-charts, etc.
+
+# Optional: only needed when baking Odysseus satellite maps (`skills/map-video/`)
+Push-Location skills\map-video\scripts; npm.cmd ci; Pop-Location
+```
+
+### Everyday Style-Isolation, Focus, Maps & Flow2API Commands
+```powershell
+python reva.py focus weird-protocol             # hard single-style read/edit focus tunnel (use `focus off` to clear)
+python reva.py styles inspect weird-protocol    # inspect ONE style cleanly without listing any other styles
+python reva.py styles fork weird-protocol weird-protocol-v2   # safe sandbox fork to experiment without mutating approved v1
+python reva.py gate projects/<slug> --stage style             # automated cross-style lint + golden showcase parity sheet
+python reva.py project freeze projects/<slug>                 # freeze finished project (use `reopen` to edit later)
+python reva.py skills find map                                # find proven map/chart skills before coding
+python reva.py flow generate --project projects/<slug> --kind png --aspect 1:1 --prompt "..." --out prop.png
+python reva.py flow batch projects/<slug>/assets/props/batch.json --project projects/<slug> --skip-existing
 ```
 
 - **Study folders:** Stored in `./studies/<study>/` (gitignored). Override with `REVA_WORKSPACE` or `--root <dir>`.
 - **Engineering Lab:** Stored in `./lab/`. Override with `REVA_LAB_DIR` or `--lab-dir <dir>`.
-- **Branch 1 skills:** Auto-detects `REVA_BRANCH1`, sibling `video-making-skills`, `~/.kiro/crew/skills`, `~/.codex/skills`, and `~/.gemini/config/plugins`.
-- **Target app (`reva-style`):** Auto-detects sibling `Automated-Lunch-Free` (or `Automated Lunch Free`). Override with `REVA_APP` or `--app <dir>`.
-- **Binaries:** Uses `ffmpeg` / `ffprobe` on `PATH` (or `C:\ffmpeg\bin\`, or `REVA_FFMPEG` / `REVA_FFPROBE`), plus `node` for `reva-style check` / `deliver`.
+- **Canonical Skills:** All 18 skills live in `./skills/` and sync to `~/.gemini/config/plugins/reva/skills/` via `python reva.py sync-plugin` (zero Kiro Crew dependency).
+- **Target app (`reva-style` & `flow2api`):** Auto-detects sibling `Automated-Lunch-Free` (or `Automated Lunch Free`). Override with `REVA_APP` or `--app <dir>`.
+- **Binaries:** Uses `ffmpeg` / `ffprobe` on `PATH` (or `C:\ffmpeg\bin\`, or `REVA_FFMPEG` / `REVA_FFPROBE`), plus `node` / `electron` for rendering and `flow2api`.

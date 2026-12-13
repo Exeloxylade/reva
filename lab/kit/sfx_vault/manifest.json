@@ -9,8 +9,8 @@
       "usage": "Crisp real mouse click (calendar / UI click)",
       "eq": {
         "hpf": 55,
-        "lpf": 1800,
-        "bell_db": -5.5,
+        "lpf": 11500,
+        "bell_db": -1.5,
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
@@ -22,8 +22,8 @@
       "usage": "Minimal dry UI click (data tick / counter)",
       "eq": {
         "hpf": 55,
-        "lpf": 1800,
-        "bell_db": -5.5,
+        "lpf": 11500,
+        "bell_db": -1.5,
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
@@ -35,8 +35,8 @@
       "usage": "Real mechanical keyboard burst (FRED search / terminal)",
       "eq": {
         "hpf": 55,
-        "lpf": 1800,
-        "bell_db": -5.5,
+        "lpf": 11500,
+        "bell_db": -1.5,
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
@@ -44,12 +44,12 @@
     "paper_rustle": {
       "file": "paper_rustle.wav",
       "category": "docs_ui",
-      "dur": 0.4,
+      "dur": 0.609,
       "usage": "Real tactile paper drop / handling on cutting mat",
       "eq": {
         "hpf": 55,
-        "lpf": 1800,
-        "bell_db": -5.5,
+        "lpf": 11500,
+        "bell_db": -1.5,
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
@@ -57,12 +57,12 @@
     "paper_swipe": {
       "file": "paper_swipe.wav",
       "category": "docs_ui",
-      "dur": 0.4,
+      "dur": 0.525,
       "usage": "Crisp page flip / paper tear swipe",
       "eq": {
         "hpf": 55,
-        "lpf": 1800,
-        "bell_db": -5.5,
+        "lpf": 11500,
+        "bell_db": -1.5,
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
@@ -74,8 +74,8 @@
       "usage": "Clean SLR camera shutter snap (photo / evidence)",
       "eq": {
         "hpf": 55,
-        "lpf": 1800,
-        "bell_db": -5.5,
+        "lpf": 11500,
+        "bell_db": -1.5,
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
@@ -87,8 +87,8 @@
       "usage": "Crisp short cash register cha-ching",
       "eq": {
         "hpf": 55,
-        "lpf": 1950,
-        "bell_db": -5.5,
+        "lpf": 11500,
+        "bell_db": -1.0,
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
@@ -100,8 +100,8 @@
       "usage": "Real high-speed bill-counting machine ($1.33T / +$1B)",
       "eq": {
         "hpf": 55,
-        "lpf": 1950,
-        "bell_db": -5.5,
+        "lpf": 11500,
+        "bell_db": -1.0,
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
@@ -109,12 +109,12 @@
     "coin_clink": {
       "file": "coin_clink.wav",
       "category": "finance",
-      "dur": 0.45,
+      "dur": 0.497,
       "usage": "Bright metallic coin clink",
       "eq": {
         "hpf": 55,
-        "lpf": 1950,
-        "bell_db": -5.5,
+        "lpf": 11500,
+        "bell_db": -1.0,
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
@@ -122,12 +122,12 @@
     "apple_pay": {
       "file": "apple_pay.wav",
       "category": "finance",
-      "dur": 0.45,
+      "dur": 0.608,
       "usage": "Clean modern digital payment double-ping",
       "eq": {
         "hpf": 55,
-        "lpf": 1950,
-        "bell_db": -5.5,
+        "lpf": 11500,
+        "bell_db": -1.0,
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
@@ -135,12 +135,12 @@
     "whoosh_light": {
       "file": "whoosh_light.wav",
       "category": "transition",
-      "dur": 0.45,
+      "dur": 0.481,
       "usage": "Tight airy whip-pan / card flick",
       "eq": {
         "hpf": 55,
-        "lpf": 1650,
-        "bell_db": -5.5,
+        "lpf": 11000,
+        "bell_db": -1.5,
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
@@ -148,12 +148,12 @@
     "whoosh_deep": {
       "file": "whoosh_deep.wav",
       "category": "transition",
-      "dur": 0.45,
+      "dur": 0.86,
       "usage": "Smooth cinematic crimson slash transition",
       "eq": {
         "hpf": 55,
-        "lpf": 1650,
-        "bell_db": -5.5,
+        "lpf": 11000,
+        "bell_db": -1.5,
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
@@ -161,12 +161,12 @@
     "whoosh_sweep": {
       "file": "whoosh_sweep.wav",
       "category": "transition",
-      "dur": 0.45,
+      "dur": 0.657,
       "usage": "Modern sleek cinema sweep",
       "eq": {
         "hpf": 55,
-        "lpf": 1650,
-        "bell_db": -5.5,
+        "lpf": 11000,
+        "bell_db": -1.5,
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
@@ -178,8 +178,8 @@
       "usage": "Fast nimble arrow / highlight swish",
       "eq": {
         "hpf": 55,
-        "lpf": 1650,
-        "bell_db": -5.5,
+        "lpf": 11000,
+        "bell_db": -1.5,
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
@@ -191,8 +191,8 @@
       "usage": "Dark ColdFusion build riser (5.1% Trap buildup)",
       "eq": {
         "hpf": 55,
-        "lpf": 1500,
-        "bell_db": -5.5,
+        "lpf": 10000,
+        "bell_db": -1.0,
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
@@ -200,12 +200,12 @@
     "glass_crack": {
       "file": "glass_crack.wav",
       "category": "impact",
-      "dur": 0.6,
+      "dur": 0.863,
       "usage": "Sharp glass/ceiling break (5.1% ceiling / tear)",
       "eq": {
         "hpf": 55,
-        "lpf": 1400,
-        "bell_db": -5.5,
+        "lpf": 9500,
+        "bell_db": -1.5,
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
@@ -217,8 +217,8 @@
       "usage": "Bouncy friendly pop (bars / badges / icons)",
       "eq": {
         "hpf": 55,
-        "lpf": 1700,
-        "bell_db": -5.5,
+        "lpf": 10000,
+        "bell_db": -1.0,
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
@@ -226,12 +226,12 @@
     "anvil_drop": {
       "file": "anvil_drop.wav",
       "category": "comedy",
-      "dur": 0.35,
+      "dur": 0.514,
       "usage": "Heavy comic metal slam (mortgage bill onto Dave)",
       "eq": {
         "hpf": 55,
-        "lpf": 1700,
-        "bell_db": -5.5,
+        "lpf": 10000,
+        "bell_db": -1.0,
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
@@ -243,8 +243,8 @@
       "usage": "Dry comedic crickets (Dave's empty wallet + moth)",
       "eq": {
         "hpf": 55,
-        "lpf": 1700,
-        "bell_db": -5.5,
+        "lpf": 10000,
+        "bell_db": -1.0,
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
@@ -256,8 +256,8 @@
       "usage": "Natural whiteboard marker scribble stroke (handwritten charts/labels; full natural tail)",
       "eq": {
         "hpf": 55,
-        "lpf": 1800,
-        "bell_db": -5.5,
+        "lpf": 11500,
+        "bell_db": -1.5,
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
@@ -269,8 +269,8 @@
       "usage": "Classic cartoon spring boing (full natural bounce; use SPARINGLY on true bounce/rebound punchlines only)",
       "eq": {
         "hpf": 55,
-        "lpf": 1700,
-        "bell_db": -5.5,
+        "lpf": 10000,
+        "bell_db": -1.0,
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
@@ -282,8 +282,8 @@
       "usage": "Ominous deep Undertaker gong bell",
       "eq": {
         "hpf": 55,
-        "lpf": 2800,
-        "bell_db": -2.0,
+        "lpf": 14000,
+        "bell_db": 0.0,
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
@@ -295,8 +295,8 @@
       "usage": "Classic deadpan Vine Boom bass hit",
       "eq": {
         "hpf": 55,
-        "lpf": 2800,
-        "bell_db": -2.0,
+        "lpf": 14000,
+        "bell_db": 0.0,
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
@@ -308,8 +308,8 @@
       "usage": "Suspicious imposter reveal bass sting",
       "eq": {
         "hpf": 55,
-        "lpf": 2800,
-        "bell_db": -2.0,
+        "lpf": 14000,
+        "bell_db": 0.0,
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
@@ -321,7 +321,7 @@
       "usage": "Classic French narrator time-skip gag",
       "eq": {
         "hpf": 55,
-        "lpf": 4800,
+        "lpf": 14000,
         "bell_db": 0.0,
         "bell_hz": 2200
       },
@@ -334,7 +334,7 @@
       "usage": "Fading echo scream as something vanishes",
       "eq": {
         "hpf": 55,
-        "lpf": 4800,
+        "lpf": 14000,
         "bell_db": 0.0,
         "bell_hz": 2200
       },
@@ -347,8 +347,8 @@
       "usage": "Classic sad wah-wah-waaah trombone fail",
       "eq": {
         "hpf": 55,
-        "lpf": 2800,
-        "bell_db": -2.0,
+        "lpf": 14000,
+        "bell_db": 0.0,
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
@@ -360,7 +360,7 @@
       "usage": "Crisp single YEET throw gag",
       "eq": {
         "hpf": 55,
-        "lpf": 4800,
+        "lpf": 14000,
         "bell_db": 0.0,
         "bell_hz": 2200
       },
@@ -373,7 +373,7 @@
       "usage": "Classic instant OOF hit",
       "eq": {
         "hpf": 55,
-        "lpf": 4800,
+        "lpf": 14000,
         "bell_db": 0.0,
         "bell_hz": 2200
       },
@@ -386,8 +386,8 @@
       "usage": "Classic Windows XP error ding (brain freeze / bug)",
       "eq": {
         "hpf": 55,
-        "lpf": 2800,
-        "bell_db": -2.0,
+        "lpf": 14000,
+        "bell_db": 0.0,
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
@@ -399,8 +399,8 @@
       "usage": "Classic Windows startup chime (reboot/waking up)",
       "eq": {
         "hpf": 55,
-        "lpf": 2800,
-        "bell_db": -2.0,
+        "lpf": 14000,
+        "bell_db": 0.0,
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
@@ -412,7 +412,7 @@
       "usage": "Surprised 'Woooow' meme reaction",
       "eq": {
         "hpf": 55,
-        "lpf": 4800,
+        "lpf": 14000,
         "bell_db": 0.0,
         "bell_hz": 2200
       },
@@ -425,7 +425,7 @@
       "usage": "Deadpan 'Bruh' (top-tier economic comedy sting)",
       "eq": {
         "hpf": 55,
-        "lpf": 4800,
+        "lpf": 14000,
         "bell_db": 0.0,
         "bell_hz": 2200
       },
@@ -438,7 +438,7 @@
       "usage": "Kazoo Kid 'Wait a minute, who are you?'",
       "eq": {
         "hpf": 55,
-        "lpf": 4800,
+        "lpf": 14000,
         "bell_db": 0.0,
         "bell_hz": 2200
       },
@@ -451,7 +451,7 @@
       "usage": "'FBI OPEN UP!' door-kick gag (SEC raid jokes!)",
       "eq": {
         "hpf": 55,
-        "lpf": 4800,
+        "lpf": 14000,
         "bell_db": 0.0,
         "bell_hz": 2200
       },
@@ -464,8 +464,8 @@
       "usage": "Iconic Taco Bell bong bell hit",
       "eq": {
         "hpf": 55,
-        "lpf": 2800,
-        "bell_db": -2.0,
+        "lpf": 14000,
+        "bell_db": 0.0,
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
@@ -477,7 +477,7 @@
       "usage": "Michael Scott 'NO GOD PLEASE NO!'",
       "eq": {
         "hpf": 55,
-        "lpf": 4800,
+        "lpf": 14000,
         "bell_db": 0.0,
         "bell_hz": 2200
       },
@@ -490,8 +490,8 @@
       "usage": "Angelic choir 'Ahhhh' reveal (trimmed cleanly to 7.2s)",
       "eq": {
         "hpf": 55,
-        "lpf": 2800,
-        "bell_db": -2.0,
+        "lpf": 14000,
+        "bell_db": 0.0,
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
@@ -503,7 +503,7 @@
       "usage": "Shia LaBeouf 'DO IT! Just do it!'",
       "eq": {
         "hpf": 55,
-        "lpf": 4800,
+        "lpf": 14000,
         "bell_db": 0.0,
         "bell_hz": 2200
       },
@@ -516,7 +516,7 @@
       "usage": "Obi-Wan 'Hello there'",
       "eq": {
         "hpf": 55,
-        "lpf": 4800,
+        "lpf": 14000,
         "bell_db": 0.0,
         "bell_hz": 2200
       },
@@ -529,7 +529,7 @@
       "usage": "'Hey, that's pretty good!' approval gag",
       "eq": {
         "hpf": 55,
-        "lpf": 4800,
+        "lpf": 14000,
         "bell_db": 0.0,
         "bell_hz": 2200
       },
@@ -542,7 +542,7 @@
       "usage": "SpongeBob French narrator '2 hours later...'",
       "eq": {
         "hpf": 55,
-        "lpf": 4800,
+        "lpf": 14000,
         "bell_db": 0.0,
         "bell_hz": 2200
       },
@@ -555,7 +555,7 @@
       "usage": "'Why are you running?' panic selloff gag",
       "eq": {
         "hpf": 55,
-        "lpf": 4800,
+        "lpf": 14000,
         "bell_db": 0.0,
         "bell_hz": 2200
       },
@@ -568,8 +568,8 @@
       "usage": "Classic suspense snare drum roll",
       "eq": {
         "hpf": 55,
-        "lpf": 2800,
-        "bell_db": -2.0,
+        "lpf": 14000,
+        "bell_db": 0.0,
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
@@ -581,8 +581,8 @@
       "usage": "3-2-1-GO countdown beeps",
       "eq": {
         "hpf": 55,
-        "lpf": 2800,
-        "bell_db": -2.0,
+        "lpf": 14000,
+        "bell_db": 0.0,
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
@@ -594,7 +594,7 @@
       "usage": "'Mission failed, we'll get em next time'",
       "eq": {
         "hpf": 55,
-        "lpf": 4800,
+        "lpf": 14000,
         "bell_db": 0.0,
         "bell_hz": 2200
       },
@@ -607,7 +607,7 @@
       "usage": "Confused 'Hey, what happened?'",
       "eq": {
         "hpf": 55,
-        "lpf": 4800,
+        "lpf": 14000,
         "bell_db": 0.0,
         "bell_hz": 2200
       },
@@ -620,8 +620,8 @@
       "usage": "Short cute rubber duck squeak",
       "eq": {
         "hpf": 55,
-        "lpf": 2800,
-        "bell_db": -2.0,
+        "lpf": 14000,
+        "bell_db": 0.0,
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
@@ -633,14 +633,14 @@
       "usage": "Snappy classic viral meme fart (Top 10 Farts #1; sparing comedic gag)",
       "eq": {
         "hpf": 55,
-        "lpf": 2800,
-        "bell_db": -2.0,
+        "lpf": 14000,
+        "bell_db": 0.0,
         "bell_hz": 2200
       },
       "active_rms_dbfs": -20.0
     }
   },
-  "eq_profile": "scee-pro-v1",
+  "eq_profile": "weird-protocol-crisp-v2",
   "raw_dir": "raw",
   "ear_verified_at": "2026-12-10",
   "ear_verified_count": 49

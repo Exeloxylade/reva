@@ -19,6 +19,10 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 KIT = os.path.join(ROOT, "lab", "kit")
+SCRIPTS = os.path.join(ROOT, "scripts")
+if SCRIPTS not in sys.path:
+    sys.path.insert(0, SCRIPTS)
+import style_registry as SR  # noqa: E402
 
 
 def find_first(paths):
@@ -57,22 +61,55 @@ def main():
     ap.add_argument("--skip-existing", action="store_true", help="With --render, skip chapters whose MP4 already exists")
     ap.add_argument("--master-audio", default="", help="Single continuous uncut Master Mix WAV (zero chapter audio seams!)")
     ap.add_argument("--suffix", default="", help="Optional HTML/MP4 filename suffix (e.g. _v2)")
-    ap.add_argument("--format", choices=["auto", "long", "short"], default="auto", help="Format preset: auto (detect), long (1920x1080), or short (1080x1920)")
-    ap.add_argument("--fps", type=int, default=24)
-    ap.add_argument("--size", default="", help="Canvas size WxH (defaults to 1080x1920 for --format short, else 1920x1080)")
+    ap.add_argument("--format", choices=["auto", "long", "short"], default="auto", help="Format preset: auto (from project.json/style.json), long (1920x1080), or short (1080x1920)")
+    ap.add_argument("--fps", type=int, default=0, help="Frame rate (defaults to style.json fps, fallback 24)")
+    ap.add_argument("--size", default="", help="Canvas size WxH (defaults to style.json size)")
     ap.add_argument("--crf", type=int, default=18)
     ap.add_argument("--parallel", type=int, default=1, help="Parallel chapter render workers when --render is set (e.g. 2 for Long)")
     ap.add_argument("--no-backup", action="store_true", help="Skip automatic pre-render source/video backup")
+    ap.add_argument("--strict-gates", action="store_true", help="Block --render if qc/script_lint.json, qc/visual_lint.json, or qc/style_lint.json has status FAIL")
+    ap.add_argument("--skip-gates", action="store_true", help="Skip pre-render anti-slop gate status check")
     args = ap.parse_args()
-    if not args.size:
-        args.size = "1080x1920" if args.format == "short" else "1920x1080"
 
     proj = os.path.abspath(args.project_dir)
+    _lock, _prof, _src = SR.resolve_project_style(proj, explicit_fmt=None if args.format == "auto" else args.format)
+    _vid = _prof.get("video") or {}
+    if args.format == "auto":
+        args.format = "short" if _prof.get("format") == "short" else "long"
+    if not args.size:
+        args.size = str(_vid.get("size") or ("1080x1920" if args.format == "short" else "1920x1080"))
+    if not args.fps:
+        args.fps = int(_vid.get("fps") or 24)
     aud_dir = os.path.join(proj, "audio")
     out_dir = os.path.join(proj, "out")
     os.makedirs(out_dir, exist_ok=True)
     master_mp4 = args.out if os.path.isabs(args.out) else os.path.join(proj, args.out)
     os.makedirs(os.path.dirname(master_mp4), exist_ok=True)
+
+    # Pre-render fail-fast Anti-Slop & Style-Boundary gate check (warns loudly or blocks under --strict-gates)
+    if args.render and not args.skip_gates:
+        import json as _json
+        qc_dir = os.path.join(proj, "qc")
+        gate_fails = []
+        gate_files = ["script_lint.json", "audio_qc.json", "visual_lint.json"]
+        if os.path.isfile(os.path.join(proj, "project.json")):
+            gate_files.append("style_lint.json")
+        for gname in gate_files:
+            gp = os.path.join(qc_dir, gname)
+            if os.path.isfile(gp):
+                try:
+                    gd = _json.load(open(gp, encoding="utf-8"))
+                    if gd.get("status") not in ("PASS", "WARN"):
+                        gate_fails.append(f"{gname}={gd.get('status', 'INVALID')}")
+                except (OSError, ValueError, AttributeError):
+                    gate_fails.append(f"{gname}=INVALID")
+            else:
+                gate_fails.append(f"{gname}=MISSING")
+        if gate_fails:
+            msg = f"[ANTI-SLOP GATE ALERT] Pre-render check found failing gates: {', '.join(gate_fails)}"
+            print(msg, file=sys.stderr)
+            if args.strict_gates:
+                sys.exit("BLOCKED by --strict-gates. Fix failing gates or re-run with --skip-gates.")
 
     # Auto-backup project source files & previous rendered MP4 before overwriting
     if not args.no_backup:
@@ -259,6 +296,14 @@ def main():
     ], check=True, capture_output=True)
     print(f"MASTER_COMPLETE -> {master_mp4}")
     print(f"MONTAGE_COMPLETE -> {montage}")
+
+    # Silently refresh non-blocking Post-Finish Review Board with final MP4 & montage
+    rev_script = os.path.join(KIT, "reva_review.py")
+    if os.path.isfile(rev_script):
+        try:
+            subprocess.run([sys.executable, rev_script, proj], check=False)
+        except Exception as e:
+            print(f"[WARN] Could not refresh review_board.html: {e}")
 
 
 if __name__ == "__main__":

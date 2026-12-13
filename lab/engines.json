@@ -294,9 +294,9 @@
     },
     {
       "id": "flow2api",
-      "name": "Flow2API Code-Only Media Engine (Nano Banana / Omni 1.2 Flash / Veo 3.1)",
+      "name": "Flow2API Code-Only Media Engine (Nano Banana 3 / Omni 1.2 Flash / Veo 3.1)",
       "kind": "ai-gen",
-      "callable_via": "python lab/kit/reva_flow.py generate --kind image|video --prompt \"...\" --out <file>",
+      "callable_via": "python reva.py flow generate --kind image|video --prompt \"...\" --out <file>",
       "probes": {
         "app_check": "automated-lunch-free",
         "win_globs": [
@@ -308,6 +308,9 @@
         "ai-video",
         "omni-1.2-flash",
         "nano-banana",
+        "nano-banana-3",
+        "image-editing",
+        "reference-to-image",
         "veo-3.1",
         "photoreal-plates",
         "reference-to-video",

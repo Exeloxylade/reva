@@ -1,0 +1,58 @@
+{
+  "schema": "reva-style-profile",
+  "version": 1,
+  "id": "simple-realistic",
+  "style_version": "1.0.0",
+  "dimension": "3d",
+  "format": "3d-short",
+  "status": "rejected",
+  "locked": false,
+  "display_name": "Simple Realistic WebGL2 (Rejected)",
+  "description": "Legacy flat WebGL2 schematic style — rejected in favor of blender-webgpu-25d.",
+  "video": {
+    "size": "1080x1920",
+    "fps": 30,
+    "engine": "threejs-webgl",
+    "primary_kit": [
+      "threejs_canvas.js",
+      "threejs_pbr_materials.js"
+    ],
+    "optional_modules": [],
+    "palette": {
+      "primary_bg": "#DCE4EC",
+      "allowed_stages": [],
+      "forbidden_bg": []
+    }
+  },
+  "audio": {
+    "voice_id": "",
+    "planning_wpm": 150,
+    "allow_music": true,
+    "music_rel_db": -18.0,
+    "sfx_rel_db": -14.0,
+    "ducking": true,
+    "ducking_db": -4.0,
+    "lufs_target": -14.0,
+    "max_sfx_per_min": 45.0,
+    "allow_meme_sfx": false,
+    "min_meme_sfx_ratio": 0.0,
+    "max_ui_click_ratio": 0.35,
+    "require_silence_drops": true,
+    "forbid_suno": true
+  },
+  "boundaries": {
+    "required_shared_files": [],
+    "forbidden_shared_files": [
+      "fusion_style.css",
+      "weird_protocol_kit.js",
+      "scee_draw.js"
+    ],
+    "forbidden_primary_scripts": [],
+    "forbidden_asset_globs": [
+      "weirdo_*.png"
+    ],
+    "forbidden_html_patterns": [],
+    "allowed_external_modules": []
+  },
+  "reference_masters": []
+}

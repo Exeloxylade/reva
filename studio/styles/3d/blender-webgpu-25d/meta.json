@@ -11,6 +11,8 @@
     ],
     "video": "showcase/demo.mp4"
   },
-  "updated_at": "2026-12-07",
-  "status_note": "Flagship approved 3D style: Blender PBR GLB + Three.js r187 WebGPU (GTAO+DoF+Bloom+AgX) + 2.5D animated characters."
+  "updated_at": "2026-12-13",
+  "status_note": "Locked style pack + runtime kit + flow_art & tool_adapters",
+  "locked": true,
+  "style_sha256": "6c62d42a52f3e9655260edd9bd137c5ecc51b45d1daf7f01bea2efc37dcc448a"
 }

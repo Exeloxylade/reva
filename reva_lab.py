@@ -275,9 +275,11 @@ def cmd_styles(a, root):
             print(json.dumps({"studio_dir": C.studio_dir(a.studio_dir), "styles": rows}, indent=2))
             return
         approved_n = sum(1 for r in rows if r["status"] == "approved")
-        print(f"=== REVA STUDIO STYLES ({len(rows)} total | {approved_n} approved) ===")
+        sandbox_rows = [r for r in rows if r.get("sandbox")]
+        prod_rows = [r for r in rows if not r.get("sandbox")]
+        print(f"=== REVA STUDIO STYLES ({len(rows)} total | {approved_n} approved | {len(sandbox_rows)} sandbox) ===")
         for dim in ("2d", "3d"):
-            grp = [r for r in rows if r["dimension"] == dim]
+            grp = [r for r in prod_rows if r["dimension"] == dim]
             if getattr(a, "dim", None) and a.dim != dim:
                 continue
             print(f"\n  [{dim.upper()} STYLES — {len(grp)}]")
@@ -285,11 +287,18 @@ def cmd_styles(a, root):
                 print("    (none)")
             for r in grp:
                 st_tag = r["status"].upper()
+                lock_tag = " LOCKED" if r.get("lock_status") == "LOCKED_OK" else (" DRIFT!" if r.get("lock_status") == "DRIFTED" else "")
                 sh = r["showcase"]
                 sh_txt = f"{len(sh['pictures'])} pics + {'1 video' if sh['video'] else '0 videos'}"
-                print(f"  * [{st_tag:9}] {r['slug']:24} — {r['title']} ({sh_txt})")
+                print(f"  * [{st_tag:9}] {r['slug']:28} — {r['title']} ({sh_txt}){lock_tag}")
                 if r["essence"]:
                     print(f"                {r['essence'][:110]}")
+                if r["status_note"]:
+                    print(f"                note: {r['status_note'][:110]}")
+        if sandbox_rows:
+            print(f"\n  [SANDBOX CANDIDATES (ISOLATED) — {len(sandbox_rows)}]")
+            for r in sandbox_rows:
+                print(f"  * [{r['status'].upper():9}] {r['slug']:28} ({r['dimension'].upper()}) — {r['title']}")
                 if r["status_note"]:
                     print(f"                note: {r['status_note'][:110]}")
         return
@@ -299,6 +308,36 @@ def cmd_styles(a, root):
             print(studio_styles.read_style(a.slug, studio_root=a.studio_dir))
         except FileNotFoundError as exc:
             raise SystemExit(str(exc))
+        return
+
+    if a.styles_cmd == "inspect":
+        try:
+            info = studio_styles.inspect_style(a.slug, studio_root=a.studio_dir)
+        except FileNotFoundError as exc:
+            raise SystemExit(str(exc))
+        if a.json:
+            print(json.dumps(info, indent=2))
+            return
+        v = info["video"]
+        au = info["audio"]
+        sh = info["showcase"]
+        print(f"=== STYLE INSPECT (ISOLATED): {info['slug']} ===")
+        print(f"  name:      {info['display_name']}")
+        print(f"  status:    {info['status'].upper()} ({info['lock_status']}) | dim={info['dimension'].upper()} | fmt={info['format']}")
+        print(f"  files:     {info['style_md']} | {info['style_json']}")
+        print(f"  video:     {v.get('size', '?')} @ {v.get('fps', '?')}fps | engine={v.get('engine', '?')} | kit={v.get('primary_kit', [])}")
+        print(f"  palette:   primary_bg={(v.get('palette') or {}).get('primary_bg', '?')} | stages={(v.get('palette') or {}).get('allowed_stages', [])}")
+        print(f"  audio:     voice={au.get('voice_id') or '-'} | wpm={au.get('planning_wpm')} | music={'ON (' + str(au.get('music_rel_db')) + ' dB)' if au.get('allow_music') else 'OFF'} | sfx={au.get('sfx_rel_db')} dB | ducking={'ON' if au.get('ducking') else 'OFF'} | meme_sfx={'ALLOW' if au.get('allow_meme_sfx') else 'FORBID'} | lufs={au.get('lufs_target')}")
+        if info["showcase"]["pictures"] or info["showcase"]["video"]:
+            print(f"  showcase:  pics={sh['pictures']} | video={sh['video'] or '-'}")
+        if info["reference_masters"]:
+            print(f"  masters:   {', '.join(info['reference_masters'])}")
+        if info["tool_adapters"]:
+            print(f"  adapters:  {json.dumps(info['tool_adapters'])}")
+        if info["projects"]:
+            print(f"  projects ({len(info['projects'])} in this style family ONLY):")
+            for p in info["projects"]:
+                print(f"    * [{p['status']:8}] {p['slug']:36} ({p['style_id']} · {p['format']})")
         return
 
     if a.styles_cmd == "init":
@@ -315,10 +354,55 @@ def cmd_styles(a, root):
                 study_dir=study_dir,
                 studio_root=a.studio_dir,
                 force=a.force,
+                sandbox=bool(getattr(a, "sandbox", False)),
             )
-        except (ValueError, FileExistsError) as exc:
+        except (ValueError, FileExistsError, PermissionError) as exc:
             raise SystemExit(str(exc))
-        print(f"initialized {meta['dimension'].upper()} studio style '{meta['slug']}' [{meta['status'].upper()}] -> {meta['path']}")
+        bucket_tag = "SANDBOX " if meta.get("sandbox") else ""
+        print(f"initialized {bucket_tag}{meta['dimension'].upper()} studio style '{meta['slug']}' [{meta['status'].upper()}] -> {meta['path']}")
+        return
+
+    if a.styles_cmd == "fork":
+        try:
+            res = studio_styles.fork_style(
+                a.src_slug,
+                a.new_slug,
+                note=a.note or "",
+                studio_root=a.studio_dir,
+                force=a.force,
+            )
+        except Exception as exc:
+            raise SystemExit(str(exc))
+        print(f"forked style '{res['forked_from']}' -> sandbox candidate '{res['slug']}' ({res['dir']})")
+        return
+
+    if a.styles_cmd == "promote":
+        try:
+            res = studio_styles.promote_style(
+                a.slug,
+                dimension=a.dim or "",
+                studio_root=a.studio_dir,
+                force=a.force,
+            )
+        except Exception as exc:
+            raise SystemExit(str(exc))
+        print(f"promoted sandbox style '{res['slug']}' -> {res['dimension'].upper()} ({res['dir']}) [still CANDIDATE until `reva styles approve`]")
+        return
+
+    if a.styles_cmd == "verify":
+        try:
+            results = studio_styles.verify_styles(slug=a.slug, studio_root=a.studio_dir)
+        except Exception as exc:
+            raise SystemExit(str(exc))
+        if a.json:
+            print(json.dumps({"results": results}, indent=2))
+        else:
+            print(f"=== REVA STYLE LOCK VERIFICATION ({len(results)}) ===")
+            for r in results:
+                extra = f" | drifted: {', '.join(r['drifted_files'])}" if r.get("drifted_files") else ""
+                print(f"  [{r['status']:15}] {r['slug']:32}{extra}")
+        if any(not r["ok"] for r in results):
+            raise SystemExit(2)
         return
 
     if a.styles_cmd == "showcase":
@@ -668,12 +752,28 @@ def build_parser():
     sl.add_argument("--json", action="store_true")
     ss = st_sub.add_parser("show", help="print full 11-section STYLE.md for a studio style")
     ss.add_argument("slug")
-    si = st_sub.add_parser("init", help="scaffold a new 11-section STYLE.md under studio/styles/[2d|3d/]<slug>/")
+    sinsp = st_sub.add_parser("inspect", help="inspect ONE style in complete isolation (profile, showcase, and matching projects ONLY)")
+    sinsp.add_argument("slug")
+    sinsp.add_argument("--json", action="store_true")
+    si = st_sub.add_parser("init", help="scaffold a new 11-section STYLE.md + style.json under studio/styles/[sandbox|2d|3d/]<slug>/")
     si.add_argument("slug")
     si.add_argument("--dim", choices=("2d", "3d"), default="", help="organize under 2d/ or 3d/")
+    si.add_argument("--sandbox", action="store_true", help="create inside isolated studio/styles/sandbox/<slug>/ (recommended when learning a new style)")
     si.add_argument("--engine", default="threejs-r187-webgpu")
     si.add_argument("--from-study", help="measured REVA study slug to extract palette, WPM, aspect, and cuts")
     si.add_argument("--force", action="store_true")
+    sf = st_sub.add_parser("fork", help="clone an approved or candidate style safely into studio/styles/sandbox/<new-slug>/")
+    sf.add_argument("src_slug")
+    sf.add_argument("new_slug")
+    sf.add_argument("--note", default="", help="why this fork exists")
+    sf.add_argument("--force", action="store_true")
+    sp = st_sub.add_parser("promote", help="promote a verified sandbox style into studio/styles/<2d|3d>/<slug>/")
+    sp.add_argument("slug")
+    sp.add_argument("--dim", choices=("2d", "3d"), default="", help="target dimension folder (2d or 3d)")
+    sp.add_argument("--force", action="store_true")
+    sv = st_sub.add_parser("verify", help="verify SHA-256 immutability lock hashes on approved studio styles")
+    sv.add_argument("slug", nargs="?", default=None)
+    sv.add_argument("--json", action="store_true")
     sh = st_sub.add_parser("showcase", help="save 3 hero pictures + 1 demo video into <style>/showcase/")
     sh.add_argument("slug")
     sh.add_argument("--video", required=True, help="best rendered MP4 video for this style")

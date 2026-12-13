@@ -5,8 +5,12 @@ description: "BRANCH 2B - REVA Style (Prompt-Style Scraping & Cloning for Automa
 
 # REVA Style: Prompt-Style Cloning (`Automated-Lunch-Free`)
 
+**For narrated episodes** — Read [the writing guide](../../studio/SCRIPTING.md) and run `python reva.py brief projects/<slug>` before drafting. The agent selects an original angle, maps claims to sources, and writes toward a concrete payoff. Check the opening and ending against the brief before TTS. Never force a speech pattern for points.
+
 **Target:** `Automated-Lunch-Free\styles\<id>\` (`<id>.style.json`, `<id>.md`, and gitignored `test\beats.json` + `test\ref\*.jpg`).
 **CLI:** `python reva_style.py ...` (or `reva-style` / `reva style ...`).
+
+> **Learning-Mode Isolation Firewall:** Prompt-style cloning writes strictly inside `studies/<study>/`, `studio/styles/sandbox/`, and `Automated-Lunch-Free\styles\<id>\`. Never modify `GEMINI.md`, `lab/kit/`, `APPROVED` REVA studio styles, or finished `projects/<slug>/`.
 
 Prompt-style cloning captures **art direction, story order, pacing, framing, and picture rules** so `Automated-Lunch-Free` (a code-callable Electron/Node CLI engine) reproduces a channel's look and rhythm — **no manual pixel coordinates or easing curves required**.
 
@@ -66,6 +70,7 @@ Prompt-style cloning captures **art direction, story order, pacing, framing, and
 - **Never commit `styles/*/test/` reference frames** (`Automated-Lunch-Free/.gitignore` ignores them).
 - **Never copy exact reference lines, host characters, logos, or music.**
 - **Never enable `text_in_image` on photo-real styles.**
+- Capture the function of reference beats in `line_templates`. Run `python reva.py gate projects/<slug> --stage script` on the new narration.
 
 ---
 

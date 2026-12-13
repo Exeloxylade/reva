@@ -1,6 +1,6 @@
 {
   "slug": "weird-protocol",
-  "parent_style": "simple-chart-econ-explainer",
+  "parent_style": "weird-protocol-finance-channel",
   "format": "long",
   "dimension": "2d",
   "status": "approved",
@@ -8,7 +8,7 @@
     "required": "triple_confirm",
     "rule": "Before modifying locked Weird Protocol / 6-channel styles, branding, cast sprites, voice, or core lab/kit scripts, ALWAYS ask the user 3 explicit confirmations (Confirm 1: exact scope, Confirm 2: backup checkpoint via wp_backup.py save, Confirm 3: final go-ahead)."
   },
-  "status_note": "Flagship Weird Protocol 2D channel style anchored directly on all 6 reverse-engineered channels (18 studies in studies/ + studio/styles/2d/master-econ-fusion/) + proven 6-channel fusion code (16:9 long-form & 9:16 Shorts) + reusable libraries (40 animated sprites, HD YouTube branding, 5 CC-BY music beds, 27 curated SFX WAVs, British Clear 2 voice).",
+  "status_note": "Locked style pack + runtime kit + flow_art & tool_adapters",
   "engine": "hyperframes-2d",
   "six_reference_channels": {
     "casual_finance": [
@@ -76,5 +76,7 @@
     "cli_stitch": "lab/kit/wp_stitch.py",
     "cli_backup": "lab/kit/wp_backup.py"
   },
-  "updated_at": "2026-12-09"
+  "updated_at": "2026-12-13",
+  "locked": true,
+  "style_sha256": "59e1f715e7879f87f078e823a933e908e7d94b39e8d21090a92f7951c5a745dd"
 }

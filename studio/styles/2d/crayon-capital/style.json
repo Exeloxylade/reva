@@ -1,0 +1,13 @@
+{
+  "schema": "reva-style-profile",
+  "version": 1,
+  "id": "crayon-capital",
+  "style_version": "1.0.0",
+  "dimension": "2d",
+  "format": "documentary",
+  "status": "candidate",
+  "locked": false,
+  "extends": "stickman-finance-2d",
+  "display_name": "Crayon Capital Era-4 Reference Study Style",
+  "description": "Warm storybook stickman documentary reference study pack (isolated from Weird Protocol)."
+}

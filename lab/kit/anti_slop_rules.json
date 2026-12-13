@@ -1,0 +1,196 @@
+{
+  "version": "2.1.0",
+  "description": "REVA v2 editable Anti-Slop, Advisory Spoken-Voice, Visual Clutter, Voice Dynamics, and YouTube Inauthentic Content Policy rules.",
+  "script": {
+    "antithesis_patterns": [
+      "\\b(?:is|are|was|were|isn't|aren't|wasn't|weren't)\\s+(?:not|never)\\s+(?:just\\s+)?[^.!?\\n—–]{2,55}?\\s*(?:—|--|–|,|\\.\\s+)\\s*(?:it's|it is|they're|they are|that's|this is)\\s+(?:a|an|the)?\\s*[^.!?\\n—–]{2,55}",
+      "\\bnot\\s+[a-z0-9\\s'-]{2,30},\\s*not\\s+[a-z0-9\\s'-]{2,30},?\\s*(?:and\\s+(?:definitely\\s+)?)?not\\s+[a-z0-9\\s'-]{2,35}",
+      "\\bisn't\\s+(?:a\\s+)?[^.!?\\n—–]{2,35}?\\s*(?:—|--|–|,)\\s*it(?:'s|\\s+is)\\s+(?:a\\s+)?[^.!?\\n—–]{2,45}",
+      "\\b(?:is|was)\\s+NOT\\s+[^.!?\\n—–]{2,40}?\\.\\s*(?:It's|It is|They're|This is)\\s+[^.!?\\n—–]{2,45}"
+    ],
+    "antithesis_caps": {
+      "short": { "warn": 1, "fail": 2 },
+      "long": { "warn": 2, "fail": 4 }
+    },
+    "cliches_high": [
+      "let that sink in",
+      "pause and let",
+      "let those two words sink in",
+      "pull back the curtain",
+      "behind the curtain",
+      "let's be crystal clear",
+      "crystal clear",
+      "here is the million-dollar question",
+      "the million-dollar question",
+      "here's the million-dollar question",
+      "here is the cold law",
+      "here's the cold law",
+      "which brings us to the final question",
+      "every single viewer should",
+      "in today's fast-paced",
+      "in a world where",
+      "delve into",
+      "rich tapestry",
+      "a game-changer",
+      "game changer",
+      "buckle up",
+      "fast forward to",
+      "pure theatrics",
+      "here is the catch",
+      "and that tells you everything",
+      "that tells you everything",
+      "it's not just about",
+      "the real story isn't"
+    ],
+    "cliches_medium": [
+      "think about that for a second",
+      "think about that ratio for a second",
+      "most normal people never learn in school",
+      "never learn in school",
+      "here is the trick",
+      "here's the twist nobody caught",
+      "the twist nobody caught",
+      "the hidden money system",
+      "straight out of a",
+      "sitting right on the evidence table",
+      "when you zoom out",
+      "zoom out from",
+      "at the end of the day",
+      "the bottom line is",
+      "make no mistake",
+      "the reality is simple",
+      "it's not rocket science",
+      "the math is dead simple",
+      "the pr math is dead simple",
+      "textbook public relations"
+    ],
+    "cliche_caps": {
+      "short": { "warn": 2, "fail": 4 },
+      "long": { "warn": 4, "fail": 8 }
+    },
+    "formal_uncontracted": [
+      "do not",
+      "does not",
+      "did not",
+      "cannot",
+      "can not",
+      "will not",
+      "would not",
+      "could not",
+      "should not",
+      "it is",
+      "that is",
+      "there is",
+      "what is",
+      "who is",
+      "they are",
+      "we are",
+      "you are",
+      "is not",
+      "are not",
+      "was not",
+      "were not",
+      "have not",
+      "has not",
+      "had not"
+    ],
+    "spoken_contractions": [
+      "don't", "doesn't", "didn't", "can't", "won't", "wouldn't", "couldn't", "shouldn't",
+      "it's", "that's", "there's", "what's", "who's", "they're", "we're", "you're", "i'm",
+      "isn't", "aren't", "wasn't", "weren't", "haven't", "hasn't", "hadn't", "he's", "she's",
+      "you'd", "he'd", "we'd", "they'd", "you'll", "we'll", "they'll", "gonna", "kinda", "sorta", "wanna", "ain't"
+    ],
+    "spoken_natural_markers": [
+      "^\\s*(?:and|but|so|plus|look,|honestly,|weirdly,|actually,|meanwhile,|okay,|alright,|wait\\b|nope\\b|yeah\\b|sure\\b|seriously\\b)",
+      "\\bthere's\\s+(?:like\\s+)?(?:two|three|four|five|six|ten|dozens|hundreds|millions|a bunch of|a lot of|some|several)\\b",
+      "\\b(?:kind of|sort of|kinda|sorta|real quick|pretty much|a bunch of|a ton of|crazy part|wild part|weird part|funny part|thing is)\\b",
+      "\\b(?:from|for|with|about|into|onto|of|at|in|on)\\s*[?!.]\\s*$"
+    ],
+    "cringe_fake_stutter_patterns": [
+      "\\b(?:uh+|um+|uhh+|umm+|erm+|er\\b)\\b",
+      "\\boops\\b[^.!?\\n]{0,30}\\b(?:misspoke|sorry|my bad|wrong word)\\b",
+      "\\bsorry,?\\s+let me say that again\\b",
+      "\\bhaha\\b|\\blol\\b"
+    ],
+    "spoken_targets": {
+      "min_sentence_len_std": 5.2,
+      "max_neat_bow_ratio": 0.45,
+      "max_cringe_stutters": 0
+    },
+    "ymyl_financial_advice_redflags": [
+      "\\b(?:i am|i'm|as|i work as)\\s+(?:(?:a|your|an|the)\\s+)?(?:(?:certified|licensed|registered|professional|personal)\\s+)*(?:financial|investment|wealth|stock)\\s+(?:advis[eo]r|planner|manager|broker|expert)\\b",
+      "\\b(?:i (?:strongly )?(?:recommend|advise|urge)|my (?:advice|recommendation) is)\\s+(?:(?:that )?you |to )?(?:buy|sell|invest|short|put|move|allocate|dump|load up)\\w*\\b",
+      "\\b(?:invest|move|put|allocate)\\s+(?:all|half|\\d+%|most|every penny)(?: of)? your (?:savings|income|money|portfolio|retirement)\\b",
+
+      "\\byou should (?:buy|sell|short|invest in|dump|load up on)\\b",
+      "\\bguaranteed (?:profit|return|crash|to double|to 10x|money)\\b",
+      "\\bthis is (?:a )?(?:sure thing|free money|risk-free stock)\\b",
+      "\\bgo all in on\\b",
+      "\\bput your savings into\\b"
+    ],
+    "allegation_keywords": [
+      "investigation", "investigations", "probe", "probes", "fraud", "illegal",
+      "doj", "sec investigation", "material fine", "indicted", "lawsuit", "scam"
+    ],
+    "attribution_markers": [
+      "according to", "filing", "filings", "form ", "sec ", "edgar", "public reports",
+      "reported", "disclosed", "statement", "fomc", "fred", "bbc", "reuters", "bloomberg", "cfr", "rule "
+    ]
+  },
+  "audio": {
+    "natural_tempo_only": true,
+    "allowed_speed_ratio": [0.97, 1.03],
+    "planning_wpm": {
+      "long": 150.0,
+      "short": 165.0,
+      "documentary": 142.0
+    },
+    "script_estimate_warn_pct": 20.0,
+    "acceptable_runtime_variance_pct": [-20.0, 25.0],
+    "catastrophic_short_pct": -40.0,
+    "lra_min_fail": 3.5,
+    "lra_min_warn": 4.8,
+    "lra_sweet_min": 5.5,
+    "lra_sweet_max": 10.5,
+    "rolling_wpm_std_min_warn": 7.0,
+    "max_dead_silence_sec": 2.6,
+    "min_breathers_per_min": 1.5,
+    "min_breathing_room_pct_long": 10.0,
+    "tts_vocal_tags": [
+      "<breath>", "<heavy breath>", "<exhales>", "<chuckle>", "<chuckles>", "<laugh>", "<laughter>",
+      "<giggle>", "<snicker>", "<sigh>", "<sighs>", "<throat-clearing>", "<pff>", "<phew>",
+      "<tsk>", "<groan>", "<grunt>", "<gasp>", "<snort>", "<whispers>", "<whispering>"
+    ],
+    "tts_pause_markers": [
+      "<short pause>", "<long pause>", "...", "--", "—"
+    ],
+    "tts_tag_density_per_min": { "min_warn": 0.5, "max_warn": 7.5 },
+    "max_consecutive_identical_styles": 2
+  },
+  "visual": {
+    "non_filing_words_warn": 36,
+    "non_filing_words_fail": 56,
+    "max_card_boxes_warn": 4,
+    "max_card_boxes_fail": 6,
+    "max_pill_badges_warn": 4,
+    "max_pill_badges_fail": 7,
+    "min_readable_font_px_1080": 17,
+    "min_alive_motion_ratio": 0.60,
+    "alive_frame_diff_threshold": 0.45,
+    "max_style_jump_ratio": 0.55,
+    "mobile_preview_width": 360
+  },
+  "memory": {
+    "shingle_n": 4,
+    "text_overlap_warn": 0.14,
+    "text_overlap_fail": 0.22,
+    "dhash_match_bits_max": 6
+  },
+  "scorecard_weights": {
+    "script_humanness": 20,
+    "primary_receipts": 20,
+    "visual_craft": 20,
+    "voice_dynamics": 20,
+    "originality_policy": 20
+  }
+}

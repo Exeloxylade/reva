@@ -1,6 +1,6 @@
 # Master Econ Fusion — 6-Channel Hybrid Visual Style Guide (`master-econ-fusion`)
 
-> **Part of approved style: Simple Chart Economic Explainer** (`../simple-chart-econ-explainer/`) — Long-form format.
+> **Part of approved style: Weird Protocol Finance Channel** (`../weird-protocol-finance-channel/`) — Long-form format.
 
 > **TRIPLE-CONFIRM LOCK (`CONFIRM · CONFIRM · CONFIRM`):** Do NOT modify this approved 6-channel style blueprint without **3 explicit user confirmations** and a fresh `python lab/kit/wp_backup.py save` checkpoint first.
 
@@ -52,7 +52,20 @@
 | **5. TSCS** | Falling domino physics cascade, rolling split-flap mechanical odometer, 3D isometric `10×10` percentage cube grids, crimson area-fill FRED curves, forking bezier decision curves, obsidian numbered chapter dividers + `0.35 s` diagonal crimson slash wipes | **ZERO topographic contour-line backgrounds** and zero `TSCS Analysis` watermark |
 | **6. ColdFusion** | Deep matte obsidian `#0F1013` cinematic stakes, glowing liquid-fill hollow hero typography (`5.1%`, `$1`), minimalist `1-in-100` dot/square matrices, horizontal scrolling crisis timelines, selective-focus document gray-out, `2.5 s` goosebump pull-quote breathers | No ColdFusion diamond logo/intro |
 
-- **Original Channel Identity (`weird-protocol`):** **Little Weirdo & Friends** (`40` animated PNG sprites) staged over our **original Crisp `#FFFFFF` Editorial Dot-Grid Canvas** + cutting-mat evidence desks + dark obsidian stakes, anchored in real primary-source `.gov`/FRED/SEC captures and verified documentary video B-roll (`projects/fed-rate-trap-12min/ch1_fusion..ch6_fusion.html`).
+- **Original Channel Identity (`weird-protocol` — Locked to 1st Video `v4` & 2nd Video `EP1` Composition):** Build Long 16:9 chapters natively on **`shared/fusion_style.css` + `shared/weird_protocol_kit.js`** (HTML/CSS/SVG precision editorial DOM — NEVER replace the whole Long video with flat pure-2D Short canvas `scee_draw.js`!). Embed `<canvas>` only for dedicated modules like `editorial_map_kit.js` geographic maps or custom hand-drawn skits. Stage **Little Weirdo & Friends** purposefully inside comedy/explainer beats rather than pasting corner sprites on every informational chart.
+
+### 6-Channel Visual Scripting Guide (~100% Rough Planning Mix — Original 1st `v4` & 2nd `EP1` Composition)
+
+Use these rough percentages **while scripting and storyboarding visuals** (`TREATMENT.md`) so Long 16:9 episodes keep the balanced feel of Video 1 (`v4`) and Video 2 (`EP1`) — **no post-render drift enforcement needed** (slight natural variation per story is completely fine):
+
+| # | Channel | Visual Scripting Guide | Role |
+|---:|---|---:|---|
+| 1 | **Casual Finance** | **~30%** | Primary crisp `#FFFFFF` micro-dot editorial canvas (`createEditorialBackdrop`), real `.gov`/SEC/FRED scrolling browser viewports (`.doc-viewport` + `.doc-chrome` + `mix-blend-mode: multiply` `.doc-hl-bar`), and isolated-row ghosted red math. Keep most filings on crisp white browser viewports rather than putting every document on the green mat. |
+| 2 | **TSCS** | **~25%** | Precision HTML/CSS/SVG data devices: rolling split-flap mechanical odometers (`createSplitFlapOdometer`), 3D isometric `10×10` cubes (`createIsoCubeGrid100`), crimson hairline area-fill curves (`createCrimsonFredChart`), falling dominoes (`createFallingDominoes`), order-book ladders, embedded `editorial_map_kit.js` maps, obsidian chapter dividers + `0.35s` diagonal crimson slash wipes *(ZERO contour lines)*. |
+| 3 | **ColdFusion** | **~15%** | Deep matte obsidian `#0F1013` cinematic stakes, glowing liquid-fill hero numbers (`createLiquidFillStat`), pull-quote breathers, **plus documentary B-roll & photography (`.broll-canvas`/`.broll-card` + `.credit-pill`, roughly ~20–25% of scenes — real public-domain/CC footage & press photos, or Flow2API `python reva.py flow generate --kind image|video` Nano Banana 3 / Omni 1.2 Flash / Veo 3.1 atmospheric plates & cutaways logged honestly in `qc/ai_usage.json`)** for cinematic weight. |
+| 4 | **How Money Works** | **~12%** | Tactile walnut + `#1E5E49` green cutting-mat desk (`.desk-stage` + `.desk-grid` + `.paper-clip` + `addDeskProps` mug/pencil) — plan selectively for `2–3` hero receipts per episode so it stays a special tactile highlight rather than repeating across half the video. |
+| 5 | **Primate Economics** | **~12%** | Dedicated uncluttered naked-white physical comedy skits, literal props, scale zoom-outs, and Little Weirdo & Friends acting *(staged in purposeful comedy/metaphor beats rather than corner-stamping sprites onto every chart)*. |
+| 6 | **Monkey Explains** | **~6%** | Hyper-snappy `1.5–2.5 s` visual comedy beat cuts, instant reaction cutaways, and rapid framing swaps (wide → deadpan close-up → prop insert). |
 
 ---
 
@@ -108,4 +121,7 @@ Switch intentionally across these **5 distinct visual worlds** so a long-form ex
 - **Zero Multi-Second Dead Freezes (`< 3%` static across entire video):** Every single scene maintains continuous subtle life (slow camera push `1.00 → 1.04`, breathing/blinking cast, flickering flames, rolling odometers, scrolling timelines, floating particles).
 - **Dynamic Shot Cadence:** Blend Monkey/Primate's snappy **`1.5–2.8 s` comedy beats** with TSCS/HMW's **`5–10 s` continuously-building evidence sequences** and ColdFusion's **`2.5–3.5 s` dark-cinematic tension hits**.
 - **Varied Transitions:** Diagonal Crimson Slash Wipe (`TSCS`), Directional Whip-Pan Motion Blur (`HMW`), Circular Green Iris Wipe (`HMW`), Hard Snap Cut to Deadpan Close-Up (`Primate`/`Monkey`).
-- **Audio & Foley (`window.EV` → `reva_sfx.py`):** Clean British Clear 2 voiceover (`-18.5 LUFS`), curated editorial foley (`lab/kit/sfx_vault/`), plus optional single continuous CC-BY bed (`lab/kit/music_vault/`) for long-form — or pure VO + SFX (zero background music) for Shorts.
+- **Audio, Music & Fun/Precise Foley (`window.EV` → `reva_sfx.py` + `reva_music.py` + `wp_master_mix.py`):**
+  - **Voice:** Clean British Clear 2 voiceover at **natural `1.00×` speed** (estimate runtime during scripting; never `atempo` speedup/slowdown), mastered to `-18.5 LUFS`.
+  - **Long SFX Precision (1st `v4` & 2nd `EP1` Standard):** **`28–42 SFX/min`** — fun, precise, action-synced micro-foley on every visual motion (bar pops, odometer ticks, highlighter `swish`, browser `ui_click`/`mouse_click`, `camera_shutter`, `paper_rustle`/`paper_swipe`, `money_counter`, `coin_clink`, `cash_chime`, `anvil_drop`, `glass_crack`, `tension_riser`, `whoosh_light`/`whoosh_deep`, plus sparing comedic `comic_boing`/`vine_boom`/meme punchlines) with **wide dynamic per-cue gain variation (`0.35–0.92`)**, calibrated at `-20 dB` active RMS vs VO with speech-envelope sidechain ducking! *(Shorts stay sparse `8–12/min` at `-25 dB`, NO music.)*
+  - **Long Music (`stickman-finance-2d` Logic):** 3–4 ear-verified **CC0 / Public Domain** Openverse/Freesound mood beds per Long episode in `audio/music/` (ZERO Suno) + mandatory `0.3–1.5 s` hard total silence drops before deadpan punchlines/reveals + gentle outro bloom (`-12.5 dB` vs VO + `-4.2 dB` speech ducking).

@@ -1,0 +1,52 @@
+{
+  "schema": "reva-style-profile",
+  "version": 1,
+  "id": "trifecta-econ",
+  "style_version": "1.0.0",
+  "dimension": "2d",
+  "format": "long",
+  "status": "candidate",
+  "locked": false,
+  "display_name": "Trifecta Econ Reference Study Style",
+  "description": "Early 3-channel economics fusion study blueprint (superseded by master-econ-fusion).",
+  "video": {
+    "size": "1920x1080",
+    "fps": 24,
+    "engine": "hyperframes-2d",
+    "primary_kit": [],
+    "optional_modules": [],
+    "palette": {
+      "primary_bg": "#FFFFFF",
+      "allowed_stages": [
+        "#FFFFFF",
+        "#0F1013"
+      ],
+      "forbidden_bg": []
+    }
+  },
+  "audio": {
+    "voice_id": "",
+    "planning_wpm": 155,
+    "allow_music": true,
+    "music_rel_db": -18.0,
+    "sfx_rel_db": -16.0,
+    "ducking": true,
+    "ducking_db": -4.0,
+    "lufs_target": -18.5,
+    "max_sfx_per_min": 45.0,
+    "allow_meme_sfx": false,
+    "min_meme_sfx_ratio": 0.0,
+    "max_ui_click_ratio": 0.35,
+    "require_silence_drops": false,
+    "forbid_suno": true
+  },
+  "boundaries": {
+    "required_shared_files": [],
+    "forbidden_shared_files": [],
+    "forbidden_primary_scripts": [],
+    "forbidden_asset_globs": [],
+    "forbidden_html_patterns": [],
+    "allowed_external_modules": []
+  },
+  "reference_masters": []
+}

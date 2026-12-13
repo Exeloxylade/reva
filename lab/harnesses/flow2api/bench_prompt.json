@@ -1,7 +1,5 @@
 {
   "kind": "image",
-  "aspect": "16:9",
-  "model": "gemini-nano-banana-3-image",
   "size": "",
   "seconds": 6,
   "prompt": "Clean studio architectural/mechanical cutaway plate showing exact researched geometry and lighting, crisp readable focal subject, zero random text clutter.",

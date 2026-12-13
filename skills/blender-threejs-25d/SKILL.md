@@ -5,6 +5,10 @@ description: Build or improve Three.js WebGPU explainers, Shorts, and live camer
 
 # Blender GLB and Three.js WebGPU with 2.5D characters
 
+When creating narration for a REVA episode, read [the writing guide](../../studio/SCRIPTING.md) before outlining. Run `python reva.py brief projects/<slug>`, develop the question, evidence and payoff, then draft the narration. Run `python reva.py gate projects/<slug> --stage script` before TTS. The agent handles both steps. Personal review stays outside the pipeline. Skip these steps for silent work and reference analysis.
+
+> **Style Isolation Boundary:** Run `python reva.py focus blender-webgpu-25d` + `python reva.py styles inspect blender-webgpu-25d` when working on this style, pin 3D projects via `python reva.py project lock projects/<slug> --style blender-webgpu-25d`, and read mix/video settings strictly from `studio/styles/3d/blender-webgpu-25d/style.json`. Never browse unrelated styles or import 2D channel kits, sprites, or meme SFX (`allow_meme_sfx: false`). Verify via `python reva.py gate projects/<slug> --stage style`.
+
 ## Read the reference and set the scope
 
 - When a video defines the scene, sample across the timeline from opening to ending. Review the relevant passages in sequence for movement, reaction shots, and cuts. Check subtitles or dialogue when they carry a requirement the picture alone cannot resolve. State which parts you sampled or watched and which audio you assessed.
@@ -44,7 +48,7 @@ description: Build or improve Three.js WebGPU explainers, Shorts, and live camer
 
 1. Play through the requested shots at the delivery aspect ratio in a real viewport. Check subject scale, camera continuity, character visibility, and the full assembly in the wide shot. If the user will work in the live camera, exercise the relevant controls and at least one orbit or landmark view.
 2. Check the WebGPU canvas after load and after resizing. A resize during asset loading can leave the renderer with the old dimensions. Apply the resize handler after initialization as well as on window resize, and verify the canvas buffer against the viewport and pixel ratio.
-3. Use programmatic checks for counts, motion, and route fit alongside visual checks for framing and occlusion. For a video deliverable, check the requested beats and timing in the actual MP4 before handoff.
+3. Use programmatic checks for counts, motion, and route fit alongside visual checks for framing and occlusion. For a video deliverable, run the autonomous REVA v2 Anti-Slop gates (`python reva.py gate <proj> --stage script|audio|visual|final` + `reva_render.py qc` with `mobile_sheet.jpg` + Dual Critics from `skills/reva-qa/SKILL.md`), check the requested beats in the actual MP4, and generate the non-blocking `qc/review_board.html` before handoff.
 
 For an export-ready scene, use the REVA renderer to preview selected beats and render the requested format.
 

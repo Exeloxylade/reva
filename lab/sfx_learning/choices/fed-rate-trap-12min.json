@@ -1,0 +1,1678 @@
+{
+  "sha256": "ea3ac3302abeb36b0943640dcfe358d0799d15e54590cc2bf8be39688a03382c",
+  "file": "fed_rate_trap_12min_v4_master.mp4",
+  "duration": 762.52,
+  "format": "long",
+  "events": [
+    {
+      "t": 0.08,
+      "sample": "whoosh_light"
+    },
+    {
+      "t": 1.05,
+      "sample": "mouse_click"
+    },
+    {
+      "t": 2.3,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 3.1,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 3.95,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 5.75,
+      "sample": "whoosh_light"
+    },
+    {
+      "t": 6.0,
+      "sample": "keyboard"
+    },
+    {
+      "t": 6.25,
+      "sample": "ui_click"
+    },
+    {
+      "t": 7.45,
+      "sample": "swish"
+    },
+    {
+      "t": 7.6,
+      "sample": "heavy_lever"
+    },
+    {
+      "t": 8.45,
+      "sample": "cinema_boom"
+    },
+    {
+      "t": 14.3,
+      "sample": "wood_knock"
+    },
+    {
+      "t": 15.1,
+      "sample": "wood_knock"
+    },
+    {
+      "t": 15.95,
+      "sample": "wood_knock"
+    },
+    {
+      "t": 16.85,
+      "sample": "wood_knock"
+    },
+    {
+      "t": 17.75,
+      "sample": "wood_knock"
+    },
+    {
+      "t": 18.65,
+      "sample": "wood_knock"
+    },
+    {
+      "t": 19.75,
+      "sample": "camera_shutter"
+    },
+    {
+      "t": 19.95,
+      "sample": "crickets"
+    },
+    {
+      "t": 22.45,
+      "sample": "suspense_sting"
+    },
+    {
+      "t": 24.82,
+      "sample": "whoosh_deep"
+    },
+    {
+      "t": 26.25,
+      "sample": "tension_riser"
+    },
+    {
+      "t": 28.8,
+      "sample": "cinema_boom"
+    },
+    {
+      "t": 29.85,
+      "sample": "tension_riser"
+    },
+    {
+      "t": 32.35,
+      "sample": "cinema_boom"
+    },
+    {
+      "t": 33.85,
+      "sample": "whoosh_light"
+    },
+    {
+      "t": 34.18,
+      "sample": "paper_rustle"
+    },
+    {
+      "t": 37.3,
+      "sample": "swish"
+    },
+    {
+      "t": 38.35,
+      "sample": "swish"
+    },
+    {
+      "t": 40.1,
+      "sample": "paper_swipe"
+    },
+    {
+      "t": 40.14,
+      "sample": "glass_crack"
+    },
+    {
+      "t": 42.65,
+      "sample": "whoosh_light"
+    },
+    {
+      "t": 43.3,
+      "sample": "ui_click"
+    },
+    {
+      "t": 44.0,
+      "sample": "ui_click"
+    },
+    {
+      "t": 45.8,
+      "sample": "swish"
+    },
+    {
+      "t": 49.4,
+      "sample": "glass_crack"
+    },
+    {
+      "t": 50.32,
+      "sample": "bubble_pop"
+    },
+    {
+      "t": 50.45,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 55.2,
+      "sample": "whoosh_light"
+    },
+    {
+      "t": 55.65,
+      "sample": "money_counter"
+    },
+    {
+      "t": 57.2,
+      "sample": "ui_click"
+    },
+    {
+      "t": 58.55,
+      "sample": "bell_ding"
+    },
+    {
+      "t": 61.18,
+      "sample": "whoosh_deep"
+    },
+    {
+      "t": 61.6,
+      "sample": "tension_riser"
+    },
+    {
+      "t": 62.6,
+      "sample": "cinema_boom"
+    },
+    {
+      "t": 66.0,
+      "sample": "cinema_boom"
+    },
+    {
+      "t": 66.65,
+      "sample": "clock_ticking"
+    },
+    {
+      "t": 69.55,
+      "sample": "whoosh_deep"
+    },
+    {
+      "t": 70.15,
+      "sample": "swish"
+    },
+    {
+      "t": 71.1,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 75.5,
+      "sample": "glass_crack"
+    },
+    {
+      "t": 80.75,
+      "sample": "swish"
+    },
+    {
+      "t": 81.6,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 84.8,
+      "sample": "wood_knock"
+    },
+    {
+      "t": 88.25,
+      "sample": "camera_snap"
+    },
+    {
+      "t": 94.08,
+      "sample": "cinema_boom"
+    },
+    {
+      "t": 95.18,
+      "sample": "whoosh_deep"
+    },
+    {
+      "t": 96.2,
+      "sample": "bubble_pop"
+    },
+    {
+      "t": 96.4,
+      "sample": "ui_click"
+    },
+    {
+      "t": 97.0,
+      "sample": "bubble_pop"
+    },
+    {
+      "t": 97.8,
+      "sample": "bubble_pop"
+    },
+    {
+      "t": 99.0,
+      "sample": "ui_click"
+    },
+    {
+      "t": 99.18,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 101.6,
+      "sample": "heavy_lever"
+    },
+    {
+      "t": 102.05,
+      "sample": "swish"
+    },
+    {
+      "t": 103.0,
+      "sample": "anvil_drop"
+    },
+    {
+      "t": 105.8,
+      "sample": "swish"
+    },
+    {
+      "t": 106.45,
+      "sample": "cash_chime"
+    },
+    {
+      "t": 107.05,
+      "sample": "money_counter"
+    },
+    {
+      "t": 109.6,
+      "sample": "apple_pay"
+    },
+    {
+      "t": 112.05,
+      "sample": "cinema_boom"
+    },
+    {
+      "t": 112.55,
+      "sample": "clock_ticking"
+    },
+    {
+      "t": 117.0,
+      "sample": "whoosh_deep"
+    },
+    {
+      "t": 117.2,
+      "sample": "paper_rustle"
+    },
+    {
+      "t": 118.85,
+      "sample": "whoosh_light"
+    },
+    {
+      "t": 122.55,
+      "sample": "swish"
+    },
+    {
+      "t": 124.95,
+      "sample": "swish"
+    },
+    {
+      "t": 127.68,
+      "sample": "paper_swipe"
+    },
+    {
+      "t": 127.85,
+      "sample": "ui_click"
+    },
+    {
+      "t": 128.25,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 130.0,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 132.55,
+      "sample": "whoosh_light"
+    },
+    {
+      "t": 132.95,
+      "sample": "keyboard"
+    },
+    {
+      "t": 134.6,
+      "sample": "ui_click"
+    },
+    {
+      "t": 135.5,
+      "sample": "ui_click"
+    },
+    {
+      "t": 137.0,
+      "sample": "swish"
+    },
+    {
+      "t": 137.4,
+      "sample": "whoosh_light"
+    },
+    {
+      "t": 139.5,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 144.7,
+      "sample": "bell_ding"
+    },
+    {
+      "t": 147.0,
+      "sample": "bubble_pop"
+    },
+    {
+      "t": 147.25,
+      "sample": "cash_chime"
+    },
+    {
+      "t": 147.9,
+      "sample": "bubble_pop"
+    },
+    {
+      "t": 153.02,
+      "sample": "suspense_sting"
+    },
+    {
+      "t": 153.08,
+      "sample": "glass_crack"
+    },
+    {
+      "t": 154.35,
+      "sample": "cinema_boom"
+    },
+    {
+      "t": 155.35,
+      "sample": "whoosh_sweep"
+    },
+    {
+      "t": 156.2,
+      "sample": "swish"
+    },
+    {
+      "t": 160.3,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 162.0,
+      "sample": "swish"
+    },
+    {
+      "t": 162.35,
+      "sample": "ui_click"
+    },
+    {
+      "t": 164.6,
+      "sample": "wood_knock"
+    },
+    {
+      "t": 165.5,
+      "sample": "wood_knock"
+    },
+    {
+      "t": 166.4,
+      "sample": "wood_knock"
+    },
+    {
+      "t": 167.3,
+      "sample": "anvil_drop"
+    },
+    {
+      "t": 167.9,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 171.25,
+      "sample": "whoosh_light"
+    },
+    {
+      "t": 174.4,
+      "sample": "tension_riser"
+    },
+    {
+      "t": 179.38,
+      "sample": "suspense_sting"
+    },
+    {
+      "t": 179.5,
+      "sample": "cinema_boom"
+    },
+    {
+      "t": 180.55,
+      "sample": "whoosh_deep"
+    },
+    {
+      "t": 181.0,
+      "sample": "swish"
+    },
+    {
+      "t": 183.25,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 188.85,
+      "sample": "tension_riser"
+    },
+    {
+      "t": 192.0,
+      "sample": "whoosh_deep"
+    },
+    {
+      "t": 192.25,
+      "sample": "camera_snap"
+    },
+    {
+      "t": 192.8,
+      "sample": "tension_riser"
+    },
+    {
+      "t": 196.3,
+      "sample": "cinema_boom"
+    },
+    {
+      "t": 198.2,
+      "sample": "heavy_lever"
+    },
+    {
+      "t": 200.85,
+      "sample": "whoosh_deep"
+    },
+    {
+      "t": 201.5,
+      "sample": "wood_knock"
+    },
+    {
+      "t": 201.62,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 206.0,
+      "sample": "paper_rustle"
+    },
+    {
+      "t": 207.5,
+      "sample": "swish"
+    },
+    {
+      "t": 210.4,
+      "sample": "swish"
+    },
+    {
+      "t": 214.5,
+      "sample": "paper_swipe"
+    },
+    {
+      "t": 214.55,
+      "sample": "glass_crack"
+    },
+    {
+      "t": 215.88,
+      "sample": "whoosh_light"
+    },
+    {
+      "t": 216.8,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 217.45,
+      "sample": "money_counter"
+    },
+    {
+      "t": 220.28,
+      "sample": "anvil_drop"
+    },
+    {
+      "t": 221.55,
+      "sample": "bell_ding"
+    },
+    {
+      "t": 224.4,
+      "sample": "whoosh_sweep"
+    },
+    {
+      "t": 226.8,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 227.05,
+      "sample": "cinema_boom"
+    },
+    {
+      "t": 231.6,
+      "sample": "whoosh_light"
+    },
+    {
+      "t": 234.1,
+      "sample": "ui_click"
+    },
+    {
+      "t": 234.65,
+      "sample": "clock_ticking"
+    },
+    {
+      "t": 238.3,
+      "sample": "ui_click"
+    },
+    {
+      "t": 241.28,
+      "sample": "suspense_sting"
+    },
+    {
+      "t": 241.55,
+      "sample": "whoosh_light"
+    },
+    {
+      "t": 242.7,
+      "sample": "heavy_lever"
+    },
+    {
+      "t": 244.1,
+      "sample": "glass_crack"
+    },
+    {
+      "t": 245.25,
+      "sample": "cash_chime"
+    },
+    {
+      "t": 246.05,
+      "sample": "coin_clink"
+    },
+    {
+      "t": 247.4,
+      "sample": "whoosh_deep"
+    },
+    {
+      "t": 247.58,
+      "sample": "cinema_boom"
+    },
+    {
+      "t": 248.15,
+      "sample": "clock_ticking"
+    },
+    {
+      "t": 250.55,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 252.22,
+      "sample": "whoosh_deep"
+    },
+    {
+      "t": 252.6,
+      "sample": "keyboard"
+    },
+    {
+      "t": 253.35,
+      "sample": "ui_click"
+    },
+    {
+      "t": 254.4,
+      "sample": "ui_click"
+    },
+    {
+      "t": 255.88,
+      "sample": "swish"
+    },
+    {
+      "t": 258.6,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 261.3,
+      "sample": "tension_riser"
+    },
+    {
+      "t": 263.1,
+      "sample": "cinema_boom"
+    },
+    {
+      "t": 263.95,
+      "sample": "bubble_pop"
+    },
+    {
+      "t": 264.7,
+      "sample": "swish"
+    },
+    {
+      "t": 265.15,
+      "sample": "bell_ding"
+    },
+    {
+      "t": 268.1,
+      "sample": "whoosh_light"
+    },
+    {
+      "t": 268.45,
+      "sample": "paper_rustle"
+    },
+    {
+      "t": 272.3,
+      "sample": "paper_swipe"
+    },
+    {
+      "t": 276.7,
+      "sample": "swish"
+    },
+    {
+      "t": 277.7,
+      "sample": "ui_click"
+    },
+    {
+      "t": 281.95,
+      "sample": "swish"
+    },
+    {
+      "t": 289.4,
+      "sample": "swish"
+    },
+    {
+      "t": 290.6,
+      "sample": "glass_crack"
+    },
+    {
+      "t": 295.6,
+      "sample": "whoosh_light"
+    },
+    {
+      "t": 296.3,
+      "sample": "anvil_drop"
+    },
+    {
+      "t": 298.95,
+      "sample": "money_counter"
+    },
+    {
+      "t": 301.3,
+      "sample": "money_counter"
+    },
+    {
+      "t": 302.65,
+      "sample": "bell_ding"
+    },
+    {
+      "t": 302.9,
+      "sample": "wood_knock"
+    },
+    {
+      "t": 305.65,
+      "sample": "whoosh_light"
+    },
+    {
+      "t": 306.7,
+      "sample": "keyboard"
+    },
+    {
+      "t": 307.9,
+      "sample": "ui_click"
+    },
+    {
+      "t": 309.7,
+      "sample": "ui_click"
+    },
+    {
+      "t": 311.65,
+      "sample": "swish"
+    },
+    {
+      "t": 312.7,
+      "sample": "heavy_lever"
+    },
+    {
+      "t": 319.7,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 323.3,
+      "sample": "whoosh_deep"
+    },
+    {
+      "t": 323.7,
+      "sample": "tension_riser"
+    },
+    {
+      "t": 326.7,
+      "sample": "cinema_boom"
+    },
+    {
+      "t": 327.75,
+      "sample": "tension_riser"
+    },
+    {
+      "t": 330.9,
+      "sample": "cinema_boom"
+    },
+    {
+      "t": 332.62,
+      "sample": "whoosh_deep"
+    },
+    {
+      "t": 333.2,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 334.65,
+      "sample": "ui_click"
+    },
+    {
+      "t": 335.85,
+      "sample": "swish"
+    },
+    {
+      "t": 337.9,
+      "sample": "cinema_boom"
+    },
+    {
+      "t": 338.15,
+      "sample": "money_counter"
+    },
+    {
+      "t": 340.7,
+      "sample": "cash_chime"
+    },
+    {
+      "t": 343.0,
+      "sample": "apple_pay"
+    },
+    {
+      "t": 343.9,
+      "sample": "bell_ding"
+    },
+    {
+      "t": 346.7,
+      "sample": "whoosh_light"
+    },
+    {
+      "t": 347.35,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 349.9,
+      "sample": "heavy_lever"
+    },
+    {
+      "t": 350.6,
+      "sample": "bell_ding"
+    },
+    {
+      "t": 353.9,
+      "sample": "whoosh_light"
+    },
+    {
+      "t": 355.75,
+      "sample": "anvil_drop"
+    },
+    {
+      "t": 355.8,
+      "sample": "wood_knock"
+    },
+    {
+      "t": 356.6,
+      "sample": "crickets"
+    },
+    {
+      "t": 359.65,
+      "sample": "cinema_boom"
+    },
+    {
+      "t": 361.65,
+      "sample": "coin_clink"
+    },
+    {
+      "t": 363.3,
+      "sample": "whoosh_light"
+    },
+    {
+      "t": 365.18,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 365.24,
+      "sample": "wood_knock"
+    },
+    {
+      "t": 366.55,
+      "sample": "cash_chime"
+    },
+    {
+      "t": 366.62,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 367.9,
+      "sample": "whoosh_deep"
+    },
+    {
+      "t": 368.05,
+      "sample": "cinema_boom"
+    },
+    {
+      "t": 370.1,
+      "sample": "ui_click"
+    },
+    {
+      "t": 371.25,
+      "sample": "swish"
+    },
+    {
+      "t": 372.95,
+      "sample": "money_counter"
+    },
+    {
+      "t": 374.65,
+      "sample": "swish"
+    },
+    {
+      "t": 376.05,
+      "sample": "bell_ding"
+    },
+    {
+      "t": 377.75,
+      "sample": "whoosh_deep"
+    },
+    {
+      "t": 378.1,
+      "sample": "keyboard"
+    },
+    {
+      "t": 379.75,
+      "sample": "ui_click"
+    },
+    {
+      "t": 380.65,
+      "sample": "ui_click"
+    },
+    {
+      "t": 382.02,
+      "sample": "swish"
+    },
+    {
+      "t": 383.9,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 387.18,
+      "sample": "money_counter"
+    },
+    {
+      "t": 389.1,
+      "sample": "ui_click"
+    },
+    {
+      "t": 390.4,
+      "sample": "ui_click"
+    },
+    {
+      "t": 391.25,
+      "sample": "cash_chime"
+    },
+    {
+      "t": 391.6,
+      "sample": "bell_ding"
+    },
+    {
+      "t": 392.92,
+      "sample": "whoosh_light"
+    },
+    {
+      "t": 394.35,
+      "sample": "coin_clink"
+    },
+    {
+      "t": 397.68,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 401.85,
+      "sample": "wood_knock"
+    },
+    {
+      "t": 401.9,
+      "sample": "apple_pay"
+    },
+    {
+      "t": 403.65,
+      "sample": "whoosh_light"
+    },
+    {
+      "t": 404.05,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 407.45,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 410.45,
+      "sample": "cinema_boom"
+    },
+    {
+      "t": 410.55,
+      "sample": "cash_chime"
+    },
+    {
+      "t": 412.35,
+      "sample": "ui_click"
+    },
+    {
+      "t": 414.1,
+      "sample": "whoosh_deep"
+    },
+    {
+      "t": 416.95,
+      "sample": "tension_riser"
+    },
+    {
+      "t": 419.45,
+      "sample": "cinema_boom"
+    },
+    {
+      "t": 419.6,
+      "sample": "money_counter"
+    },
+    {
+      "t": 422.45,
+      "sample": "apple_pay"
+    },
+    {
+      "t": 424.68,
+      "sample": "camera_snap"
+    },
+    {
+      "t": 427.45,
+      "sample": "whoosh_deep"
+    },
+    {
+      "t": 427.9,
+      "sample": "paper_rustle"
+    },
+    {
+      "t": 434.65,
+      "sample": "ui_click"
+    },
+    {
+      "t": 435.35,
+      "sample": "bubble_pop"
+    },
+    {
+      "t": 436.45,
+      "sample": "bubble_pop"
+    },
+    {
+      "t": 437.6,
+      "sample": "bubble_pop"
+    },
+    {
+      "t": 438.8,
+      "sample": "cash_chime"
+    },
+    {
+      "t": 441.6,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 444.35,
+      "sample": "ui_click"
+    },
+    {
+      "t": 444.75,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 451.6,
+      "sample": "wood_knock"
+    },
+    {
+      "t": 455.1,
+      "sample": "whoosh_light"
+    },
+    {
+      "t": 459.0,
+      "sample": "whoosh_sweep"
+    },
+    {
+      "t": 461.1,
+      "sample": "cash_chime"
+    },
+    {
+      "t": 463.1,
+      "sample": "bubble_pop"
+    },
+    {
+      "t": 463.88,
+      "sample": "cinema_boom"
+    },
+    {
+      "t": 463.95,
+      "sample": "bell_ding"
+    },
+    {
+      "t": 467.95,
+      "sample": "whoosh_deep"
+    },
+    {
+      "t": 468.7,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 473.75,
+      "sample": "cash_chime"
+    },
+    {
+      "t": 474.2,
+      "sample": "money_counter"
+    },
+    {
+      "t": 477.15,
+      "sample": "apple_pay"
+    },
+    {
+      "t": 479.35,
+      "sample": "swish"
+    },
+    {
+      "t": 481.65,
+      "sample": "wood_knock"
+    },
+    {
+      "t": 483.75,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 483.95,
+      "sample": "crickets"
+    },
+    {
+      "t": 484.02,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 484.29,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 484.56,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 485.98,
+      "sample": "anvil_drop"
+    },
+    {
+      "t": 486.05,
+      "sample": "heavy_lever"
+    },
+    {
+      "t": 487.4,
+      "sample": "swish"
+    },
+    {
+      "t": 488.45,
+      "sample": "cinema_boom"
+    },
+    {
+      "t": 490.185,
+      "sample": "cinema_boom"
+    },
+    {
+      "t": 490.575,
+      "sample": "whoosh_light"
+    },
+    {
+      "t": 490.975,
+      "sample": "clock_ticking"
+    },
+    {
+      "t": 494.475,
+      "sample": "whoosh_deep"
+    },
+    {
+      "t": 494.825,
+      "sample": "whoosh_light"
+    },
+    {
+      "t": 495.275,
+      "sample": "heavy_lever"
+    },
+    {
+      "t": 497.325,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 500.575,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 503.975,
+      "sample": "swish"
+    },
+    {
+      "t": 504.225,
+      "sample": "keyboard"
+    },
+    {
+      "t": 505.575,
+      "sample": "ui_click"
+    },
+    {
+      "t": 506.975,
+      "sample": "ui_click"
+    },
+    {
+      "t": 508.725,
+      "sample": "swish"
+    },
+    {
+      "t": 509.525,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 512.725,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 514.925,
+      "sample": "bubble_pop"
+    },
+    {
+      "t": 518.675,
+      "sample": "whoosh_deep"
+    },
+    {
+      "t": 518.975,
+      "sample": "tension_riser"
+    },
+    {
+      "t": 521.775,
+      "sample": "cinema_boom"
+    },
+    {
+      "t": 522.575,
+      "sample": "suspense_sting"
+    },
+    {
+      "t": 525.625,
+      "sample": "camera_shutter"
+    },
+    {
+      "t": 525.745,
+      "sample": "crickets"
+    },
+    {
+      "t": 527.575,
+      "sample": "whoosh_deep"
+    },
+    {
+      "t": 527.825,
+      "sample": "swish"
+    },
+    {
+      "t": 529.275,
+      "sample": "bell_ding"
+    },
+    {
+      "t": 529.775,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 530.225,
+      "sample": "bubble_pop"
+    },
+    {
+      "t": 531.525,
+      "sample": "glass_crack"
+    },
+    {
+      "t": 533.825,
+      "sample": "whoosh_light"
+    },
+    {
+      "t": 534.075,
+      "sample": "paper_rustle"
+    },
+    {
+      "t": 539.025,
+      "sample": "ui_click"
+    },
+    {
+      "t": 540.675,
+      "sample": "wood_knock"
+    },
+    {
+      "t": 542.925,
+      "sample": "swish"
+    },
+    {
+      "t": 547.325,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 552.675,
+      "sample": "swish"
+    },
+    {
+      "t": 553.725,
+      "sample": "cash_chime"
+    },
+    {
+      "t": 555.325,
+      "sample": "paper_swipe"
+    },
+    {
+      "t": 556.925,
+      "sample": "swish"
+    },
+    {
+      "t": 558.575,
+      "sample": "swish"
+    },
+    {
+      "t": 560.225,
+      "sample": "wood_knock"
+    },
+    {
+      "t": 561.275,
+      "sample": "whoosh_deep"
+    },
+    {
+      "t": 563.525,
+      "sample": "heavy_lever"
+    },
+    {
+      "t": 564.725,
+      "sample": "ui_click"
+    },
+    {
+      "t": 567.725,
+      "sample": "swish"
+    },
+    {
+      "t": 569.025,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 569.725,
+      "sample": "money_counter"
+    },
+    {
+      "t": 574.225,
+      "sample": "money_counter"
+    },
+    {
+      "t": 574.975,
+      "sample": "cash_chime"
+    },
+    {
+      "t": 576.525,
+      "sample": "coin_clink"
+    },
+    {
+      "t": 578.575,
+      "sample": "apple_pay"
+    },
+    {
+      "t": 582.075,
+      "sample": "whoosh_light"
+    },
+    {
+      "t": 583.275,
+      "sample": "anvil_drop"
+    },
+    {
+      "t": 584.525,
+      "sample": "glass_crack"
+    },
+    {
+      "t": 589.875,
+      "sample": "whoosh_light"
+    },
+    {
+      "t": 590.275,
+      "sample": "keyboard"
+    },
+    {
+      "t": 591.325,
+      "sample": "ui_click"
+    },
+    {
+      "t": 592.575,
+      "sample": "swish"
+    },
+    {
+      "t": 593.975,
+      "sample": "cinema_boom"
+    },
+    {
+      "t": 595.625,
+      "sample": "whoosh_deep"
+    },
+    {
+      "t": 596.325,
+      "sample": "wood_knock"
+    },
+    {
+      "t": 597.225,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 598.675,
+      "sample": "camera_shutter"
+    },
+    {
+      "t": 601.225,
+      "sample": "swish"
+    },
+    {
+      "t": 603.225,
+      "sample": "bell_ding"
+    },
+    {
+      "t": 605.925,
+      "sample": "cash_chime"
+    },
+    {
+      "t": 607.725,
+      "sample": "coin_clink"
+    },
+    {
+      "t": 609.325,
+      "sample": "apple_pay"
+    },
+    {
+      "t": 612.425,
+      "sample": "whoosh_deep"
+    },
+    {
+      "t": 612.775,
+      "sample": "cinema_boom"
+    },
+    {
+      "t": 615.33,
+      "sample": "suspense_sting"
+    },
+    {
+      "t": 615.47,
+      "sample": "whoosh_light"
+    },
+    {
+      "t": 617.8,
+      "sample": "swish"
+    },
+    {
+      "t": 618.1,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 618.6,
+      "sample": "coin_clink"
+    },
+    {
+      "t": 621.45,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 621.9,
+      "sample": "ui_click"
+    },
+    {
+      "t": 624.85,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 625.3,
+      "sample": "cash_chime"
+    },
+    {
+      "t": 627.85,
+      "sample": "swish"
+    },
+    {
+      "t": 628.65,
+      "sample": "cinema_boom"
+    },
+    {
+      "t": 633.45,
+      "sample": "cinema_boom"
+    },
+    {
+      "t": 633.95,
+      "sample": "clock_ticking"
+    },
+    {
+      "t": 637.7,
+      "sample": "whoosh_deep"
+    },
+    {
+      "t": 638.75,
+      "sample": "wood_knock"
+    },
+    {
+      "t": 640.35,
+      "sample": "wood_knock"
+    },
+    {
+      "t": 642.0,
+      "sample": "wood_knock"
+    },
+    {
+      "t": 644.05,
+      "sample": "whoosh_sweep"
+    },
+    {
+      "t": 644.55,
+      "sample": "anvil_drop"
+    },
+    {
+      "t": 647.4,
+      "sample": "heavy_lever"
+    },
+    {
+      "t": 647.85,
+      "sample": "cinema_boom"
+    },
+    {
+      "t": 652.05,
+      "sample": "whoosh_light"
+    },
+    {
+      "t": 652.3,
+      "sample": "keyboard"
+    },
+    {
+      "t": 652.7,
+      "sample": "ui_click"
+    },
+    {
+      "t": 653.55,
+      "sample": "ui_click"
+    },
+    {
+      "t": 654.85,
+      "sample": "swish"
+    },
+    {
+      "t": 655.9,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 658.1,
+      "sample": "glass_crack"
+    },
+    {
+      "t": 659.45,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 660.1,
+      "sample": "bell_ding"
+    },
+    {
+      "t": 662.8,
+      "sample": "whoosh_light"
+    },
+    {
+      "t": 665.1,
+      "sample": "swish"
+    },
+    {
+      "t": 665.7,
+      "sample": "wood_knock"
+    },
+    {
+      "t": 665.77,
+      "sample": "bubble_pop"
+    },
+    {
+      "t": 668.4,
+      "sample": "heavy_lever"
+    },
+    {
+      "t": 669.55,
+      "sample": "swish"
+    },
+    {
+      "t": 670.03,
+      "sample": "wood_knock"
+    },
+    {
+      "t": 670.13,
+      "sample": "glass_crack"
+    },
+    {
+      "t": 671.35,
+      "sample": "swish"
+    },
+    {
+      "t": 674.6,
+      "sample": "anvil_drop"
+    },
+    {
+      "t": 674.7,
+      "sample": "cinema_boom"
+    },
+    {
+      "t": 678.25,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 680.45,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 682.65,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 685.95,
+      "sample": "whoosh_deep"
+    },
+    {
+      "t": 687.05,
+      "sample": "cinema_boom"
+    },
+    {
+      "t": 693.75,
+      "sample": "whoosh_deep"
+    },
+    {
+      "t": 697.35,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 700.65,
+      "sample": "swish"
+    },
+    {
+      "t": 700.83,
+      "sample": "paper_swipe"
+    },
+    {
+      "t": 703.45,
+      "sample": "bell_ding"
+    },
+    {
+      "t": 708.1,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 710.55,
+      "sample": "coin_clink"
+    },
+    {
+      "t": 711.65,
+      "sample": "cash_chime"
+    },
+    {
+      "t": 713.65,
+      "sample": "apple_pay"
+    },
+    {
+      "t": 716.9,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 719.45,
+      "sample": "heavy_lever"
+    },
+    {
+      "t": 721.45,
+      "sample": "bell_ding"
+    },
+    {
+      "t": 725.0,
+      "sample": "whoosh_light"
+    },
+    {
+      "t": 727.75,
+      "sample": "camera_shutter"
+    },
+    {
+      "t": 730.25,
+      "sample": "camera_shutter"
+    },
+    {
+      "t": 733.7,
+      "sample": "money_counter"
+    },
+    {
+      "t": 739.1,
+      "sample": "camera_shutter"
+    },
+    {
+      "t": 746.15,
+      "sample": "whoosh_deep"
+    },
+    {
+      "t": 746.4,
+      "sample": "camera_snap"
+    },
+    {
+      "t": 752.2,
+      "sample": "cinema_boom"
+    },
+    {
+      "t": 754.9,
+      "sample": "cinema_boom"
+    },
+    {
+      "t": 756.85,
+      "sample": "whoosh_light"
+    },
+    {
+      "t": 757.2,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 757.7,
+      "sample": "pop_clean"
+    },
+    {
+      "t": 758.35,
+      "sample": "bell_ding"
+    }
+  ],
+  "sheet_sha256": "fe96bc33de8ab12963af282a9d04fd5d90e67745cf946c79055bbe80fd771733",
+  "status": "approved"
+}

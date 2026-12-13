@@ -5,12 +5,15 @@ description: "BRANCH 2C - REVA Engineering Lab (Extensible Engine Registry, Mult
 
 # REVA Engineering Lab
 
+When creating narration for a REVA episode, read [the writing guide](../../studio/SCRIPTING.md) before outlining. Run `python reva.py brief projects/<slug>`, develop the question, evidence and payoff, then draft the narration. Run `python reva.py gate projects/<slug> --stage script` before TTS. The agent handles both steps. Personal review stays outside the pipeline. Skip these steps for silent work and reference analysis.
+
 **CLI:** `python reva_lab.py ...` (or `reva-lab` / `reva lab ...`).
 **Data:** [`lab/engines.json`](../../lab/engines.json) (extensible code-callable engine registry), [`lab/library.json`](../../lab/library.json) (cross-study reusable pattern library), [`lab/kit/`](../../lab/kit/) (shared CAD/canvas/motion/CDP render & SFX kits), [`studio/`](../../studio/DIRECTOR.md) (`DIRECTOR.md`, `TECHNIQUE.md`, `MY-STYLES.md` & the 11-section style blueprint in `studio/styles/simple-realistic/`), [`lab/patterns/`](../../lab/patterns/) (verified code snapshots + AST symbol index), and [`lab/harnesses/`](../../lab/harnesses/) (starter test-bench rigs).
 
 The Engineering Lab connects reference video measurements **and subject research** to **actual runnable tools** on your machine and compounds both visual learnings AND **actual structured code** across videos so Video 2's bench bootstraps straight from Video 1's proven modules and snapshots (`threejs_canvas.js` `RevaCanvas`, `threejs_pbr_materials.js` `RevaPBR`, `threejs_schematic.js` `RevaCAD`, `manim_schematic.py`, `lab/patterns/<id>/`, and the general [`cozy-3d-explainer`](../cozy-3d-explainer/SKILL.md) style guide) instead of blank starter cubes.
 
-> Always run **Transcribe (`reva transcribe`) -> Internet Learning & Ingredient Sourcing (`reva research auto` / `shop` / `browse` -> `add-concept --mechanism --specs --anatomy --must-show` -> `complete`)** before `recommend` and `bench`. Use `web-browser` / [`reva-browse`](../reva-browse/SKILL.md) whenever you need JS-rendered docs, diagrams, footage, CC audio, 3D reference models, or datasets from outside. Keep bench rigs schematic/clay-first with zero texture polish waste.
+> For reference studies, transcribe and finish the research brief before `recommend` and `bench`. Use [`reva-browse`](../reva-browse/SKILL.md) for external source material. For direct image generation or editing, use the [Nano Banana 3 workflow](references/flow-images.md).
+> **Learning-Mode Isolation Firewall:** Always scaffold new or experimental styles into `studio/styles/sandbox/` (`reva styles init <slug> --sandbox` or `reva styles fork <src> <new-slug>`). Never edit `APPROVED` styles in-place, never backport experimental taste into `GEMINI.md` or shared `lab/kit/` defaults, and never modify finished projects (`status: "finished"`).
 
 ---
 
@@ -18,13 +21,12 @@ The Engineering Lab connects reference video measurements **and subject research
 
 1. **Discover & Register Any Code-Callable Engine (`engines`, `register`)**
    - `python reva_lab.py engines` probes CLI binaries, Python modules, Branch 1 skills (`video-automation`, `gem-3d-world`, `map-video`, `finance-charts`, `tscs-finance-explainer`), `Automated-Lunch-Free` CLI availability (`npm run make`, `npm run map`, `npm run style-test`), and embedded code-only **`flow2api`** (`lab/kit/reva_flow.py` + `lab/harnesses/flow2api/`).
-   - **Code-Only Flow2API (`reva_flow.py`, zero UI, auto-headless):** Invoke Nano Banana 3 images & Omni 1.2 Flash (3–15s) / Veo 3.1 video clips using `Automated Lunch Free`'s pre-configured local service — automatically starts `flow2api`, connects Playwright Chromium headlessly (`--headless`, no manual browser opening needed), wakes sleeping Flow tabs on retry, and tears down cleanly on exit (or uses direct `FLOW2API_URL` / `FLOW2API_KEY`):
+   - **Flow2API** uses the saved Flow account in background Chromium, or a standalone `FLOW2API_URL` with its API key when required. Read the [Nano Banana 3 workflow](references/flow-images.md) for stills, reference-guided editing, visual continuity, and bench prompts. Use the video catalog for Omni Flash and Veo clips.
      ```cmd
-     python lab/kit/reva_flow.py status
-     python lab/kit/reva_flow.py accounts
-     python lab/kit/reva_flow.py models --kind video
-     python lab/kit/reva_flow.py generate --kind image --aspect 9:16 --prompt "..." --out frame.png
-     python lab/kit/reva_flow.py generate --kind video --aspect 9:16 --seconds 6 --ref frame.png --prompt "..." --out clip.mp4
+     python reva.py flow status
+     python reva.py flow accounts
+     python reva.py flow models --kind video
+     python reva.py flow generate --kind video --aspect 9:16 --seconds 6 --ref frame.jpg --prompt "..." --out clip.mp4
      ```
    - **Opt-In Google Colab Cloud GPU Worker (`colab-gpu` — [`reva-colab`](../reva-colab/SKILL.md) + `lab/kit/reva_colab.py` + `lab/harnesses/colab-gpu/`):**
      - **STRICT OPT-IN RULE:** Never allocate a Colab GPU VM (`--use-colab`) unless the user explicitly asks to offload a GPU-heavy render (e.g., Blender Cycles animation, CUDA AI upscaling/interpolation, high-VRAM pass). `colab-gpu` is marked `opt_in_only: true` in `lab/engines.json` and excluded from automatic `recommend` results.

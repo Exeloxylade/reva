@@ -1,6 +1,7 @@
 {
-  "vault": "Simple Chart Economic Explainer (Weird Protocol) Long-Form Music Vault — Cleared by User (Awaiting Fresh Tracks)",
-  "status": "empty_awaiting_fresh_tracks",
-  "note": "Previous 5 CC-BY tracks and _legacy_ccby were deleted at user request on 2026-12-10. Shorts remain strictly NO MUSIC (--no-music). Add fresh user-approved Long-form tracks here before running music-backed Long mixes.",
+  "vault": "REVA / Weird Protocol Long-Form Music Vault (Multi-Mood CC0 / Public Domain Logic)",
+  "status": "per_episode_multi_mood_cc0",
+  "music_logic": "stickman-finance-2d",
+  "note": "Long 16:9 and Documentary episodes follow the stickman-finance-2d multi-mood CC0 music logic: source 3-4 distinct ear-verified CC0 / Public Domain (or CC-BY) beds per episode into projects/<slug>/audio/music/ (ZERO Suno), match moods to story acts, cut mandatory 0.3-1.5s hard total silence drops before deadpan punchlines/reveals, bloom the closing solo bed in the outro, and duck -4.2 dB under active speech (-12.5 dB active RMS vs VO). Shorts 9:16 remain strictly NO MUSIC (--no-music).",
   "tracks": {}
 }

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="lib/tscs.js"></script>
+<script src="assets/timing.js"></script>
+<script src="assets/route.js"></script>
+<script src="assets/med-track.js"></script>
+<script src="assets/credits.js"></script>
+<style>
+  @font-face{font-family:"Bebas";src:url("lib/fonts/BebasNeue-Regular.ttf");}
+  @font-face{font-family:"Pop";src:url("lib/fonts/Poppins-SemiBold.ttf");font-weight:600;}
+  @font-face{font-family:"Pop";src:url("lib/fonts/Poppins-Bold.ttf");font-weight:700;}
+  @font-face{font-family:"Pop";src:url("lib/fonts/Poppins-ExtraBold.ttf");font-weight:800;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:#000;}
+  #root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#06121c;font-family:"Pop",sans-serif;}
+  .full{position:absolute;left:0;top:0;width:1080px;height:1920px;}
+  #map{object-fit:cover;z-index:0;filter:saturate(1.05) contrast(1.05);}
+  #vig{z-index:1;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,0.55) 100%);}
+  #routeSvg{z-index:2;}
+  #ui{z-index:3;}
+  .lab{position:absolute;opacity:0;white-space:nowrap;color:#fff;}
+  .lab .nm{font-family:"Bebas";font-size:54px;letter-spacing:0.02em;line-height:1;text-shadow:0 2px 10px rgba(0,0,0,0.85);}
+  .lab .ul{height:4px;background:linear-gradient(90deg,#ffd34d,#ffb000);margin-top:2px;box-shadow:0 0 12px #ffbf2a;transform-origin:left center;}
+  .lab .ll{font-size:15px;font-weight:600;color:#e9eef2;margin-top:5px;text-shadow:0 1px 6px #000;}
+  .lab.l{text-align:right;} .lab.l .ul{transform-origin:right center;}
+  .pin{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,0.25),0 0 16px #fff;opacity:0;}
+  .card{position:absolute;width:400px;height:290px;border:5px solid #fff;border-radius:22px;overflow:hidden;background:#111;opacity:0;box-shadow:0 18px 50px rgba(0,0,0,0.6);}
+  .card img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 50%;}
+  #tether{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible;}
+  #ship{position:absolute;width:76px;height:56px;margin:-46px 0 0 -38px;filter:drop-shadow(0 0 10px rgba(255,80,80,0.8)) drop-shadow(0 4px 6px rgba(0,0,0,0.7));opacity:0;}
+  #ten{position:absolute;left:0;width:1080px;top:330px;text-align:center;font-family:"Bebas";font-size:250px;line-height:1;opacity:0;
+       background:linear-gradient(180deg,#ffe36b 0%,#ff9a1f 55%,#ff4a12 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+       filter:drop-shadow(0 0 24px rgba(255,120,20,0.85)) drop-shadow(0 6px 4px rgba(0,0,0,0.6));}
+  #big{position:absolute;left:560px;top:640px;font-family:"Bebas";font-size:190px;color:#fff;opacity:0;transform-origin:0 50%;
+       text-shadow:0 0 30px rgba(255,255,255,0.5),0 6px 16px rgba(0,0,0,0.8);}
+  #endT{position:absolute;left:0;width:1080px;top:520px;text-align:center;font-family:"Bebas";font-size:200px;color:#fff;opacity:0;line-height:0.95;
+        text-shadow:0 0 18px #ffcc4d,0 0 46px #ff9d1f,0 8px 16px rgba(0,0,0,0.8);}
+  #endT small{display:block;font-family:"Pop";font-weight:700;font-size:40px;letter-spacing:0.06em;color:#ffe9b0;text-shadow:0 2px 12px #000;margin-top:16px;}
+  #wm{position:absolute;left:0;width:1080px;bottom:150px;text-align:center;font-size:26px;font-weight:600;color:rgba(255,255,255,0.55);}
+  #note{position:absolute;left:90px;right:90px;bottom:200px;text-align:center;font-size:17px;color:rgba(255,255,255,0.6);opacity:0;line-height:1.4;}
+  #src{position:absolute;left:40px;right:40px;bottom:96px;text-align:center;font-size:17px;color:rgba(255,255,255,0.55);}
+  #capHost{position:absolute;left:0;right:0;top:1440px;height:120px;text-align:center;z-index:5;}
+  .tcap{display:none;font-size:56px;font-weight:800;padding:0 90px;color:#fff;-webkit-text-stroke:9px rgba(0,0,0,0.9);paint-order:stroke fill;line-height:1.15;}
+  .tcap .tw{display:inline-block;margin:0 6px;opacity:0.0;} .tcap .tw.on{opacity:1;} .tcap .tw.now{color:#ffd34d;}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
+  <video id="map" class="full clip" src="assets/med.mp4" data-start="0" data-duration="__DUR__" muted playsinline></video>
+  <div id="vig" class="full clip" data-start="0" data-duration="__DUR__"></div>
+  <svg id="routeSvg" class="full clip" data-start="0" data-duration="__DUR__" viewBox="0 0 1080 1920">
+    <defs><filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <path id="rGlow" fill="none" stroke="rgba(255,255,255,0.30)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+    <path id="rLine" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="18 14"/>
+  </svg>
+  <div id="ui" class="full clip" data-start="0" data-duration="__DUR__" data-layout-allow-overflow>
+    <svg id="tether"><g id="tethers"></g></svg>
+    <div id="pins"></div>
+    <div id="cards"></div>
+    <div id="labs"></div>
+    <svg id="ship" viewBox="0 0 76 56"><path d="M36 4 L36 34" stroke="#3a1a10" stroke-width="3"/><path d="M38 6 C52 10 56 22 54 32 L38 32 Z" fill="#fff"/><path d="M34 8 C22 13 20 24 22 32 L34 32 Z" fill="#f1ece4"/>
+      <path d="M2 34 L74 34 L64 50 L12 50 Z" fill="#e2323c"/><path d="M2 34 L74 34 L72 38 L4 38 Z" fill="#ff6a6f"/><circle cx="20" cy="43" r="2" fill="#7a0f16"/><circle cx="32" cy="43" r="2" fill="#7a0f16"/><circle cx="44" cy="43" r="2" fill="#7a0f16"/><circle cx="56" cy="43" r="2" fill="#7a0f16"/></svg>
+    <div id="ten">10 YEARS?</div>
+    <div id="big">ITHACA</div>
+    <div id="endT">THE ODYSSEY<small>20 YEARS FROM HOME</small></div>
+    <div id="note">Route based on one traditional reading of Homer's Odyssey. Other versions place some stops elsewhere.</div>
+    <div id="wm">@yourchannel</div>
+    <div id="src"></div>
+  </div>
+  <div id="capHost" class="clip" data-start="0" data-duration="__DUR__" data-layout-allow-overflow></div>
+
+  <audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-duration="__VDUR__" data-volume="1.0"></audio>
+  <audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="__MDUR__" data-volume="0.16" data-fade-out="2.5"></audio>
+  <!--SFX-->
+</div>
+<script>
+const el = (id) => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
+TSCS.init();
+const R = TSCS.ramp, clamp = (x) => Math.max(0, Math.min(1, x)), W = (s, w) => TSCS.cue(s, w);
+const RT = window.__ROUTE, TR = window.__MED_TRACK, DUR = RT.dur;
+const back = (x) => { const c = 1.7; return x <= 0 ? 0 : x >= 1 ? 1 : 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const ease = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+const pidx = {}; TR.places.forEach((id, i) => (pidx[id] = i));
+function XY(f, id) { const a = TR.xy[f]; const i = pidx[id]; if (Array.isArray(a[0])) return a[i]; return [a[i * 2], a[i * 2 + 1]]; }
+const frameAt = (t) => Math.max(0, Math.min(TR.xy.length - 1, Math.round((t - (TR.start || 0)) * TR.fps)));
+
+/* ---- build stop elements: pin, label, card, tether ---- */
+const PIC = { troy: 1, ismarus: 1, malea: 1, lotus: 1, cyclops: 1, aeolus: 1, laest: 1, circe: 1, under: 1, sirens: 1, scylla: 1, thrinacia: 1, ogygia: 1, scheria: 1, home: 1 };
+const ST = RT.stops.map((s, i) => {
+  const pin = document.createElement("div"); pin.className = "pin"; el("pins").appendChild(pin);
+  const lab = document.createElement("div"); lab.className = "lab " + s.side;
+  lab.innerHTML = `<div class="nm">${s.label.toUpperCase()}</div><div class="ul"></div><div class="ll">lat: ${s.lat.toFixed(4)}°, lon: ${s.lng.toFixed(4)}°</div>`;
+  el("labs").appendChild(lab);
+  let card = null, teth = null;
+  if (PIC[s.id]) { card = document.createElement("div"); card.className = "card"; card.innerHTML = `<img src="assets/${s.id}.jpg">`; el("cards").appendChild(card);
+    teth = document.createElementNS(NS, "line"); teth.setAttribute("stroke", "#fff"); teth.setAttribute("stroke-width", "3"); el("tethers").appendChild(teth); }
+  const next = RT.stops[i + 1];
+  return { s, pin, lab, card, teth, until: next ? next.arrive - 0.35 : DUR + 1, leave: next ? next.depart : DUR + 1 };
+});
+
+/* ---- route: screen points, trail and ship ---- */
+function legPoint(f, a, b, e) {
+  const pts = []; for (let k = a; k <= b; k++) pts.push(XY(f, RT.route[k]));
+  const L = [0]; for (let k = 1; k < pts.length; k++) L.push(L[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]));
+  const want = L[L.length - 1] * e; let k = 1; while (k < pts.length - 1 && L[k] < want) k++;
+  const u = L[k] === L[k - 1] ? 0 : (want - L[k - 1]) / (L[k] - L[k - 1]);
+  return { pts: pts.slice(0, k), head: [pts[k - 1][0] + (pts[k][0] - pts[k - 1][0]) * u, pts[k - 1][1] + (pts[k][1] - pts[k - 1][1]) * u], dir: pts[k][0] - pts[k - 1][0] };
+}
+let lastDir = 1;
+const TD = RT.stops.map(() => { const c = document.createElementNS(NS, "circle"); c.setAttribute("r", 9); c.setAttribute("fill", "#e2323c");
+  c.setAttribute("stroke", "#fff"); c.setAttribute("stroke-width", 3); c.setAttribute("opacity", 0); el("routeSvg").appendChild(c); return c; });
+function drawRoute(t) {
+  const f = frameAt(t);
+  let d = "", ship = null;
+  const first = RT.stops[0];
+  if (t < first.arrive - 0.2) {
+    // the bait: the full route spills across the whole Mediterranean, then clears for the story
+    el("ship").style.opacity = 0;
+    const a = W("hook", "ten") + 0.3, b = W("hook", "Follow") - 0.4, fo = W("hook", "Follow") + 0.6;
+    const p = ease(clamp((t - a) / (b - a))), vis = 1 - R(t, fo - 0.5, fo);
+    const all = RT.route.map((id) => XY(f, id));
+    const L = [0]; for (let k = 1; k < all.length; k++) L.push(L[k - 1] + Math.hypot(all[k][0] - all[k - 1][0], all[k][1] - all[k - 1][1]));
+    const want = L[L.length - 1] * p; let dd = "M" + all[0][0].toFixed(1) + " " + all[0][1].toFixed(1);
+    for (let k = 1; k < all.length; k++) { if (L[k] <= want) { dd += "L" + all[k][0].toFixed(1) + " " + all[k][1].toFixed(1); continue; }
+      const u = (want - L[k - 1]) / (L[k] - L[k - 1]); dd += "L" + (all[k - 1][0] + (all[k][0] - all[k - 1][0]) * u).toFixed(1) + " " + (all[k - 1][1] + (all[k][1] - all[k - 1][1]) * u).toFixed(1); break; }
+    el("rLine").setAttribute("d", t > a ? dd : ""); el("rGlow").setAttribute("d", t > a ? dd : "");
+    el("rLine").setAttribute("opacity", vis.toFixed(3)); el("rGlow").setAttribute("opacity", vis.toFixed(3));
+    el("rLine").setAttribute("stroke-dashoffset", (-t * 22).toFixed(1));
+    RT.stops.forEach((s, i) => { const dot = TD[i], q = XY(f, RT.route[s.idx]); const on = L[s.idx] <= want + 1 && t > a;
+      dot.setAttribute("cx", q[0]); dot.setAttribute("cy", q[1]); dot.setAttribute("opacity", (on ? vis : 0).toFixed(3)); });
+    return;
+  }
+  el("rLine").setAttribute("opacity", 1); el("rGlow").setAttribute("opacity", 1); TD.forEach((d) => d.setAttribute("opacity", 0));
+  const p0 = XY(f, RT.route[0]); d = "M" + p0[0].toFixed(1) + " " + p0[1].toFixed(1); ship = p0;
+  for (let i = 1; i < RT.stops.length; i++) {
+    const s = RT.stops[i]; if (t < s.depart) break;
+    const e = ease(clamp((t - s.depart) / (s.arrive - s.depart)));
+    const lp = legPoint(f, s.from_idx, s.idx, e);
+    lp.pts.slice(1).forEach((p) => (d += "L" + p[0].toFixed(1) + " " + p[1].toFixed(1)));
+    d += "L" + lp.head[0].toFixed(1) + " " + lp.head[1].toFixed(1); ship = lp.head;
+    if (e < 1 && Math.abs(lp.dir) > 0.5) lastDir = lp.dir > 0 ? 1 : -1;
+  }
+  el("rLine").setAttribute("d", d); el("rGlow").setAttribute("d", d);
+  el("rLine").setAttribute("stroke-dashoffset", (-t * 22).toFixed(1));
+  const sh = el("ship"); sh.style.opacity = R(t, first.arrive - 0.2, first.arrive + 0.3).toFixed(3);
+  sh.style.left = ship[0].toFixed(1) + "px"; sh.style.top = ship[1].toFixed(1) + "px";
+  const bob = Math.sin(t * 4.2) * 2.5; sh.style.transform = `translateY(${bob.toFixed(1)}px) scaleX(${lastDir})`;
+}
+
+function drawStops(t) {
+  const f = frameAt(t);
+  ST.forEach((o, i) => {
+    const s = o.s, [x, y] = XY(f, RT.route[s.idx]);
+    const on = R(t, s.arrive - 0.25, s.arrive + 0.2), off = 1 - R(t, o.until - 0.3, o.until);
+    const vis = on * off;
+    o.pin.style.left = x + "px"; o.pin.style.top = y + "px"; o.pin.style.opacity = (vis * 0.95).toFixed(3);
+    const lw = o.lab.offsetWidth || 300;
+    const lx = s.side === "l" ? x - 26 - lw : x + 26;
+    o.lab.style.left = lx.toFixed(1) + "px"; o.lab.style.top = (y - 62).toFixed(1) + "px";
+    const p = back(clamp((t - s.arrive + 0.2) / 0.45));
+    o.lab.style.opacity = vis.toFixed(3); o.lab.style.transform = `translateY(${((1 - p) * 18).toFixed(1)}px)`;
+    o.lab.querySelector(".ul").style.transform = `scaleX(${R(t, s.arrive, s.arrive + 0.5).toFixed(3)})`;
+    if (o.card) {
+      const cOn = s.arrive + 0.35, cOff = Math.min(o.until, o.leave + 0.5);
+      const cv = R(t, cOn, cOn + 0.35) * (1 - R(t, cOff - 0.35, cOff));
+      const below = y < 1000, cw = 400, ch = 290;
+      const cx = Math.max(40, Math.min(1080 - 40 - cw, x - cw / 2 + (s.side === "l" ? -60 : 60)));
+      const cy = below ? y + 120 : y - 120 - ch;
+      const q = back(clamp((t - cOn) / 0.5));
+      o.card.style.left = cx.toFixed(1) + "px"; o.card.style.top = cy.toFixed(1) + "px";
+      o.card.style.opacity = cv.toFixed(3); o.card.style.transform = `scale(${(0.7 + 0.3 * q).toFixed(3)})`;
+      o.card.querySelector("img").style.transform = `scale(${(1.04 + 0.1 * clamp((t - cOn) / 6)).toFixed(4)})`;
+      const ty = below ? cy : cy + ch;
+      o.teth.setAttribute("x1", x); o.teth.setAttribute("y1", y); o.teth.setAttribute("x2", cx + cw / 2); o.teth.setAttribute("y2", ty);
+      o.teth.setAttribute("opacity", cv.toFixed(3));
+    }
+  });
+}
+
+const SRCS = { troy: "Painting: G. D. Tiepolo", ismarus: "Roman wall painting, Domus Fulviorum", malea: "Painting: Ivan Aivazovsky", lotus: "Print: Rijksmuseum", cyclops: "Painting: Arnold Böcklin",
+  aeolus: "Painting: Isaac Moillon", laest: "Odyssey Landscapes fresco, Rome", circe: "Painting: J. W. Waterhouse", under: "Painting: Henry Fuseli", sirens: "Painting: H. J. Draper",
+  scylla: "Painting: Henry Fuseli", thrinacia: "Fresco: Pellegrino Tibaldi", ogygia: "Painting: Arnold Böcklin", scheria: "Painting: Pieter Lastman", home: "Painting: J. H. W. Tischbein" };
+
+function renderAt(t) {
+  drawRoute(t); drawStops(t);
+  // hook: "10 YEARS?"
+  const tTen = W("hook", "ten"), tOff = W("hook", "Follow");
+  const a = back(clamp((t - tTen + 0.1) / 0.5));
+  el("ten").style.opacity = (R(t, tTen - 0.1, tTen + 0.15) * (1 - R(t, tOff - 0.3, tOff))).toFixed(3);
+  el("ten").style.transform = `scale(${(0.6 + 0.4 * a + 0.03 * clamp((t - tTen) / 4)).toFixed(4)})`;
+  // big ITHACA on arrival
+  const it = RT.stops[0].arrive;
+  el("big").style.opacity = (R(t, it, it + 0.3) * (1 - R(t, it + 2.0, it + 2.4))).toFixed(3);
+  el("big").style.transform = `rotate(-62deg) translate(-40px,-120px) scale(${(0.85 + 0.15 * back(clamp((t - it) / 0.5)) + 0.04 * clamp((t - it) / 2.4)).toFixed(4)})`;
+  el("note").style.opacity = (R(t, it, it + 0.4) * (1 - R(t, it + 2.6, it + 3))).toFixed(3);
+  // end title
+  const tE = W("home", "Odyssey") - 0.2, ep = back(clamp((t - tE) / 0.6));
+  el("endT").style.opacity = R(t, tE, tE + 0.35).toFixed(3);
+  el("endT").style.transform = `scale(${(0.75 + 0.25 * ep).toFixed(4)})`;
+  // source line
+  let src = "Map: Esri World Imagery";
+  RT.stops.forEach((s) => { if (t > s.arrive && SRCS[s.id]) src = SRCS[s.id] + " / Wikimedia Commons"; });
+  if (t > tE) src = "Map: Esri World Imagery. Paintings: Wikimedia Commons (public domain, CC0, CC BY-SA 2.0)";
+  el("src").textContent = src;
+  el("capHost").style.opacity = (1 - R(t, tE - 0.2, tE)).toFixed(3);
+  const hc = ST[ST.length - 1]; if (hc.card) { const k = 1 - R(t, tE - 0.3, tE + 0.1); hc.card.style.opacity = (parseFloat(hc.card.style.opacity) * k).toFixed(3); hc.teth.setAttribute("opacity", (parseFloat(hc.teth.getAttribute("opacity")) * k).toFixed(3)); }
+}
+const renderCaps = TSCS.captions(el("capHost"), window.__TIMING.segments);
+window.addEventListener("hf-seek", (e) => { renderAt(e.detail.time); renderCaps(e.detail.time); });
+renderAt(0);
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: DUR }, 0); window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

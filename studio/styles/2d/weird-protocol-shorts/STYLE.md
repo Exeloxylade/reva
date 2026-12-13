@@ -1,6 +1,6 @@
 # Weird Protocol Shorts — Approved Casual Finance × Monkey Explains Style (`weird-protocol-shorts`)
 
-> **Part of approved style: Simple Chart Economic Explainer** (`../simple-chart-econ-explainer/`) — Short format.
+> **Part of approved style: Weird Protocol Finance Channel** (`../weird-protocol-finance-channel/`) — Short format.
 
 > **Status:** `APPROVED` (User-approved on 2026-12-10 from `weird_protocol_short_v5_casual_monkey.mp4` — **LOCKED under Triple-Confirm Rule: NEVER modify without 3 explicit user confirmations + `wp_backup.py save`**).
 > **Primary Visual DNA:** **Casual Finance (`@CasuallyFinance`) × Monkey Explains (`@MonkeyExplains1999`)**, built on our original **Weird Protocol (`Little Weirdo & Friends`)** cast.
@@ -36,11 +36,10 @@
 ## 2. Approved Shorts Audio Law (Casual Finance Clarity × Monkey Explains Micro-Pops)
 
 - **ZERO Background Music** (strictly user-locked!).
-- **Fast, Punchy British Clear 2 Voiceover (`voice_ku4zdthyaei6`, `--format short`):** Sweet spot **`165–195 WPM`** (PASS `150–200 WPM`, hook `0:00–0:10` `<= 205 WPM`; `v4_vo.wav` at `151.1 WPM` is acceptable baseline, target faster Casual Finance `187` / Monkey `167` energy), `-18.5 LUFS`, `48 kHz` stereo — **never** use sluggish Long-form `"speaking slowly"` prompts. Verify with `wp_audio_qc.py --format short`.
-- **Light, Playful Micro-SFX ONLY (`8–10` hits per 60s):**
-  - **NO** `cinema_boom`, **NO** `glass_crack`, **NO** dramatic movie-trailer clangs!
-  - Use ONLY gentle ear-approved cartoon/paper micro-foley (`pop_clean`, `paper_rustle`, `paper_swipe`, `swish`, `cash_chime`, `marker_scribble`, plus ear-approved meme punchlines like `vine_boom`, `bruh`, `fart_meme`, `comic_boing` sparingly on genuine comedic beats only).
-  - **4th-Order Warm LPF (`1,400–1,950 Hz`) + Voice-Pocket Carve (`-5.5 dB @ 2.2 kHz`) + `-5.0 dB` Speech-Envelope Ducking** -> measured **`~512 Hz` centroid, `0.05%` harshness, `-25 dB` vs active VO**.
+- **Fast, Punchy British Clear 2 Voiceover (`voice_ku4zdthyaei6`, `--format short`, natural `1.00×`):** Sweet spot **`150–195 WPM`** (PASS `138–200 WPM`, hook `0:00–0:10` `<= 210 WPM`), `-18.5 LUFS`, `48 kHz` stereo — calculate target duration during scripting (`~165 WPM` budget), never use sluggish `"speaking slowly"` prompts, and **never apply `atempo` speedup/slowdown after VO generation** (slight runtime variance is accepted). Verify with `wp_audio_qc.py --format short`.
+- **Canonical Audio Profile (`style.json`):** `allow_music: false`, `ducking: false`, `sfx_rel_db: -9.5`, `lufs_target: -18.5`, `allow_meme_sfx: true` (read automatically by `wp_master_mix.py` via `project.json` — never manually overridden with Long-form music!).
+- **Loud, Punchy Unducked Comedy & Foley SFX (`-9.5 dB` vs VO, ZERO ducking):**
+  - Use ear-approved cartoon/paper foley (`pop_clean`, `paper_rustle`, `paper_swipe`, `swish`, `cash_chime`, `marker_scribble`) + punchy meme/comedy hits (`vine_boom`, `bruh`, `comic_boing`, `spongebob_fail`, `taco_bell`, `windows_error`, `fart_meme`) on genuine punchlines and comedic reveals — **ZERO** background music and `< 25%` `ui_click` filler.
 
 ---
 

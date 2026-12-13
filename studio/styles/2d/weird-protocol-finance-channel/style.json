@@ -1,0 +1,33 @@
+{
+  "schema": "reva-style-profile",
+  "version": 1,
+  "id": "weird-protocol-finance-channel",
+  "style_version": "1.0.0",
+  "dimension": "2d",
+  "format": "long",
+  "status": "approved",
+  "locked": true,
+  "extends": "weird-protocol",
+  "formats": {
+    "long": "weird-protocol",
+    "short": "weird-protocol-shorts"
+  },
+  "display_name": "Weird Protocol Finance Channel (Umbrella Router)",
+  "description": "Format-routing umbrella style: routes --format long to weird-protocol and --format short to weird-protocol-shorts so Long and Short kits never mix.",
+  "updated_at": "2026-12-13",
+  "lock": {
+    "locked_at": "2026-12-13T22:48:20",
+    "style_sha256": "5c23972b295231b59f95d9a7ec0112516c99a7000c28c4a5424a1628b8109009",
+    "files": {
+      "style.json": "dba271ce8337a441c5765f4af3cab4e57ead05d8b702afbbb8e60b6262bb1be1",
+      "STYLE.md": "77e65f8758fe4bb8bc7fffb72737b2a07b5f1fdafdef934b7c18d4562f2e17f0",
+      "kit/KIT.md": "1799d080ad998e334c574f33cdf20305664d62aa2a60fc73bbf9d80a52d5b1c5",
+      "kit/long_starter.html": "9cbf63b62264b8370c079f5bcc05ed55d5f7f960114ca1003c361d1779a7cd76",
+      "kit/scee_draw.js": "e699a8cec20f8bbbfc4a699940ee1b2ddd3029412c69d1ca72ec822666c921ec",
+      "kit/scee_new.py": "40b65dcee0831eeb6154a5eac4538d26ff8b728c8ff2a409c3c62d039ae59597",
+      "kit/scee_publish_kit.py": "6afcd5c81140fc7557d59263864d7bd27bfeef033459fd4d0cdeb45e369846a9",
+      "kit/short_starter.html": "7dff0edf74c58addf8d687e6436b16778c409d8ef91fa11a507ceb780d46b7b8"
+    },
+    "note": "Profile-driven scee_new.py locked"
+  }
+}

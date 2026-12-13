@@ -5,6 +5,8 @@ description: "Expressive 1-Shot Multi-Voice & Story-Driven TTS Directing Skill f
 
 # REVA TTS — Expressive 1-Shot Multi-Voice Directing (`gemini-3.8-flash-tts`)
 
+When creating narration for a REVA episode, read [the writing guide](../../studio/SCRIPTING.md) before outlining. Run `python reva.py brief projects/<slug>`, develop the question, evidence and payoff, then draft the narration. Run `python reva.py gate projects/<slug> --stage script` before TTS. The agent handles both steps. Personal review stays outside the pipeline. Skip these steps for silent work and reference analysis.
+
 This skill gives REVA a **studio-grade, RPM-efficient TTS workflow** powered by **Gemini 3.8 Flash TTS** (`POST /v1beta/interactions`) and local `ffmpeg` slicing/mastering.
 
 **Core principle:** *Generate the entire narrative or multi-speaker drama in **ONE single API call (1 RPM)** with beat-level `speech_metadata.style` turns, then slice, tighten, mix SFX, and master locally at **0 RPM**.*
@@ -31,10 +33,21 @@ $env:GEMINI_API_KEY = "..."
 node lab\kit\reva_tts.js path\to\script.json path\to\out.wav
 ```
 
-### Dry-Run Validation (0 RPM — Check Payload Before Spending a Request)
+### Long-Form Per-Chapter Chunking + Automatic Breathing Pauses (Prevents Flat 9-Min Monologues!)
 ```powershell
-node lab\kit\reva_tts.js path\to\script.json path\to\out.wav --dry-run
+& "C:\Users\Ahmad\OneDrive\Documents\A AGENTIC AI WORKS\Agentic AI\Automated Lunch Free\node_modules\.bin\electron.cmd" `
+  "lab\kit\reva_tts.js" "projects\<slug>\audio\master_tts_script.json" "projects\<slug>\audio\master_vo_raw.wav" `
+  --by-chapter --chapter-pause 1.8 --strict-lint --audition
 ```
+*For Long 10–20 min videos, pass `--by-chapter` (group turns with `"chapter": 1..6` and optional `"pause_after_sec": 1.6` on dramatic mid-chapter breaks). Sending focused 2–4 min chapters keeps Gemini 3.8 Flash TTS expressive instead of flattening over a 9-minute marathon, and inserts clean `1.6–2.2s` structural breathing breaks at pure `1.00×` speed while saving exact `chapter_offsets_sec` into `.meta.json`.*
+
+### Dry-Run Validation & Zero-RPM Pre-Flight Lint (Check Payload + Expression Before Spending a Request)
+```powershell
+node lab\kit\reva_tts.js --input path\to\script.json --out path\to\out.wav --dry-run
+node lab\kit\reva_tts.js --input path\to\script.json --out path\to\out.wav --by-chapter --dry-run
+node lab\kit\reva_tts.js --input path\to\script.json --out path\to\out.wav --strict-lint --audition
+```
+*`reva_tts.js` automatically runs a 0-RPM pre-flight check (catching consecutive identical `style` strings, wall-of-text turns `> 78 words/turn`, zero `<long pause>` breaks, narrow `< 3/4` vocal registers, theatrical tag overdose, and running `reva_script_lint.py`). Project TTS blocks failed checks by default. Use `--strict-lint` for standalone scripts, and `--audition` to auto-export a 30s `qc/audition_hook.mp3` clip.*
 
 ---
 
@@ -53,7 +66,7 @@ These rules combine the [official Gemini 3.8 TTS spec](references/gemini-3.8-tts
    * **Exact beats:** Use `<short pause>` (~0.4s) and `<long pause>` (~1.0s).
    * **Macro:** Shift turn-level speed in `style` (`"speaking briskly"` / `"speaking rapidly"` vs. `"speaking slowly and deliberately"`).
    * **Stress:** Put key words in **ALL-CAPS** (`"Ini BUKAN glitch"`, `"satu keputusan KECIL"`).
-4. **Always Use English Inline Vocal Tags (Even for Indonesian!):**
+4. **Write Optional Inline Vocal Tags in English (Even for Indonesian!):**
    * Point-in-time vocal tags (`<breath>`, `<sigh>`, `<chuckle>`, `<laugh>`, `<phew>`, `<pff>`, `<throat-clearing>`, `<gasp>`) MUST be written in English inside `<...>` brackets.
    * *Explainer tip:* `<gasp>` stretches dramatically (~1.5s)—great for horror/drama, but for snappy YouTube explainers skip `<gasp>` and use `ALL-CAPS` + `!`.
 5. **Whisper-Reset Rule (Prevents Whisper Inertia):**
@@ -62,6 +75,23 @@ These rules combine the [official Gemini 3.8 TTS spec](references/gemini-3.8-tts
 6. **Male Whisper Gender-Lock Rule:**
    * Pure `"whispered"` removes vocal-cord fundamental pitch, which can make a younger male voice (`Puck`) briefly sound female-leaning next to a female speaker (`Kore`).
    * For quiet male tension next to a female character, use **`"low-pitched hushed male undertone, speaking softly"`** instead of pure `"whispered"`.
+7. **Fit the performance to the finished draft.**
+   * Follow [the writing guide](../../studio/SCRIPTING.md) before scripting. Use natural phrasing in the intended language. Never manufacture grammatical errors, hesitations or loudness changes for a metric.
+   * Add optional cues only for a specific action, shift of thought or pause the text needs. Zero cues is fine.
+   * **Preserve natural breaths in mastering:** never aggressively noise-gate voiceover into sterile digital silence between sentences.
+   * Always verify expressiveness and natural `1.00×` speed stability with `python lab/kit/wp_audio_qc.py <vo.wav> --format long|short|documentary --words <words.json> --audition` (checks `1.00×` active-speech parity vs raw TTS, `LRA >= 4.8 LU`, rolling 30s cadence variance, and breathers).
+8. **Natural `1.00×` Voice Stability & Script-Stage Duration Budgeting (NO `atempo` Rule):**
+   * **Calculate target runtime at script time, NOT after TTS:** Use the natural planning word budgets (`~150 WPM` Long, `~165 WPM` Short, `~142 WPM` Documentary — printed automatically by `reva gate --stage script`) to size the draft before calling `reva_tts.js`.
+   * **NEVER speed up or slow down generated VO:** Once TTS outputs the WAV, **NEVER** apply FFmpeg `atempo`, `rubberband`, `asetrate`, or time-stretching to chase a target clock duration or WPM number. Slightly shorter or longer runtime (`-20%` to `+25%`) is accepted — voice stability always beats an exact stopwatch target (`wp_audio_qc.py` fails `TIME_STRETCHED_VO` if active speech speed deviates beyond `0.97×–1.03×`).
+9. **True Gemini 3.8 Acting Contrast & Breathing Room (Kill Flat `4.0 LU` Wall-to-Wall Monologues!):**
+   * **Split turns on every emotional/ironic pivot (`15–55 words/turn` + punchy `2–10 word` reveal turns):** Never stuff 90–120 words into one turn with bland medium-crisp styling! Put punchlines (`"<short pause> Zero."`, `"<short pause> Mostly."`) in their own turn with a sharp `style` shift.
+   * **Cycle ALL 4 vocal registers across every chapter (never fake LRA with artificial volume wobbles!):**
+     1. **Hushed / Conspiratorial Setup (`-5 to -7 dB`):** `"low-pitched hushed male undertone, leaning in conspiratorially, speaking softly"`
+     2. **Full-Projection Shock Reveal (`+6 to +8 dB`, Whisper-Reset):** `"loud full voice, shocked and animated, projecting clearly, no whispering"`
+     3. **Dry Sarcasm / Deadpan Comedy:** `"dry deadpan British sarcasm, wry amused disbelief"` or `"monotone and flat, mocking corporate boilerplate"` + `<pff>` / `<chuckle>` / `<snicker>` / `<tsk>`
+     4. **Quiet Reflective Weight:** `"quiet, warm, reflective documentary authority, unhurried downward cadence"` + `<long pause>`
+   * **Real Breathing Room (`14–20%` silence target, NEVER wall-to-wall `7%`):** Use `<long pause>` (~1.0s) before major twists, numbers, and punchlines; use `--by-chapter --chapter-pause 1.8` (and optional turn-level `"pause_after_sec": 1.6`) on Long episodes so chapter dividers, big charts, and visual jokes have genuine room to land.
+   * **Multi-Voice Skits + Overlapping Backchannels (`|...|`):** In Long explainers, mix 2–3 short deadpan character exchanges (`Algenib` executive/banker, `Puck` cocky trader/flipper, `Kore` sharp auditor) and occasional backchannels (`|uh-huh|`, `|wait what|`) right inside the chapter TTS call for effortless vocal contrast.
 
 ---
 

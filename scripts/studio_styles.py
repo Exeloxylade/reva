@@ -9,10 +9,13 @@ import subprocess
 
 try:
     from . import _common as C
+    from . import style_registry as SR
 except ImportError:
     import _common as C
+    import style_registry as SR
 
 VALID_DIMS = ("2d", "3d")
+VALID_BUCKETS = ("2d", "3d", "sandbox")
 VALID_STATUSES = ("approved", "candidate", "rejected")
 
 
@@ -43,23 +46,23 @@ def _write_json(path, data):
 
 
 def _style_dirs_iter(studio_root=None):
-    """Yield `(slug, dim_hint, style_dir_abs)` across `studio/styles/<slug>/` and `studio/styles/<2d|3d>/<slug>/`."""
-    sdir = styles_dir(studio_root)
+    """Yield `(slug, dim_hint, style_dir_abs)` across `2d/`, `3d/`, `sandbox/`, and flat legacy folders."""
+    sdir = styles_root = styles_dir(studio_root)
     if not os.path.isdir(sdir):
         return
     seen = set()
-    # Prefer dimension-grouped folders (2d/, 3d/) first, then flat legacy folders
-    for dim in VALID_DIMS:
-        ddir = os.path.join(sdir, dim)
+    # Prefer dimension/sandbox-grouped folders first, then flat legacy folders
+    for bucket in VALID_BUCKETS:
+        ddir = os.path.join(sdir, bucket)
         if not os.path.isdir(ddir):
             continue
         for entry in sorted(os.listdir(ddir)):
             cand = os.path.join(ddir, entry)
             if os.path.isfile(os.path.join(cand, "STYLE.md")) and entry not in seen:
                 seen.add(entry)
-                yield entry, dim, cand
+                yield entry, bucket, cand
     for entry in sorted(os.listdir(sdir)):
-        if entry in VALID_DIMS:
+        if entry in VALID_BUCKETS:
             continue
         cand = os.path.join(sdir, entry)
         if os.path.isfile(os.path.join(cand, "STYLE.md")) and entry not in seen:
@@ -119,15 +122,23 @@ def _parse_style_meta(slug, style_md_path, dim_hint=""):
 
     dim = _infer_dimension(dim_hint, engine, slug, meta_json.get("dimension") or "")
     status = meta_json.get("status") if meta_json.get("status") in VALID_STATUSES else "candidate"
+    style_json = _read_json(os.path.join(style_dir, "style.json")) or {}
+    locked = bool(style_json.get("locked") or meta_json.get("locked") or status == "approved")
+    in_sandbox = os.path.basename(os.path.dirname(style_dir)).lower() == "sandbox"
+    lock_check = SR.verify_style_lock(style_dir) if style_json else {"status": "NO_PROFILE", "ok": not locked, "drifted_files": []}
     showcase = _scan_showcase(style_dir)
     return {
         "slug": slug,
         "dimension": dim,
+        "sandbox": in_sandbox,
         "status": status,
+        "locked": locked,
+        "lock_status": lock_check.get("status"),
         "status_note": meta_json.get("status_note") or "",
         "title": title,
         "essence": essence,
         "engine_note": meta_json.get("engine") or engine[:140],
+        "has_profile": bool(style_json),
         "showcase": showcase,
         "showcase_ready": len(showcase["pictures"]) >= 3 and bool(showcase["video"]),
         "dir": style_dir,
@@ -152,12 +163,13 @@ def list_styles(studio_root=None, *, dimension=None, status=None):
 
 
 def get_style_path(slug, studio_root=None):
-    """Return path to `STYLE.md` for `slug` (checks `2d/`, `3d/`, and flat `styles/<slug>/`)."""
+    """Return path to `STYLE.md` for `slug` (checks `2d/`, `3d/`, `sandbox/`, and flat `styles/<slug>/`)."""
     clean = _slugify(slug)
     sdir = styles_dir(studio_root)
     for cand in (
         os.path.join(sdir, "3d", clean, "STYLE.md"),
         os.path.join(sdir, "2d", clean, "STYLE.md"),
+        os.path.join(sdir, "sandbox", clean, "STYLE.md"),
         os.path.join(sdir, clean, "STYLE.md"),
     ):
         if os.path.isfile(cand):
@@ -173,7 +185,7 @@ def read_style(slug, studio_root=None):
 
 
 def set_style_status(slug, status, *, note="", studio_root=None):
-    """Mark a style explicitly as `approved`, `candidate`, or `rejected` in `meta.json`."""
+    """Mark a style explicitly as `approved`, `candidate`, or `rejected` in `meta.json` and `style.json`."""
     st = (status or "").strip().lower()
     if st not in VALID_STATUSES:
         raise ValueError(f"invalid status {status!r}; choose from {', '.join(VALID_STATUSES)}")
@@ -186,12 +198,24 @@ def set_style_status(slug, status, *, note="", studio_root=None):
         "slug": parsed["slug"],
         "dimension": cur.get("dimension") or parsed["dimension"],
         "status": st,
+        "locked": st == "approved",
         "status_note": (note or cur.get("status_note") or "").strip(),
         "engine": cur.get("engine") or parsed["engine_note"],
         "showcase": _scan_showcase(style_dir),
         "updated_at": datetime.date.today().isoformat(),
     })
     _write_json(meta_path, cur)
+    if st == "approved":
+        SR.lock_style(style_dir, note=cur["status_note"])
+    else:
+        sjson = os.path.join(style_dir, "style.json")
+        if os.path.isfile(sjson):
+            prof = _read_json(sjson) or {}
+            prof["status"] = st
+            prof["locked"] = False
+            prof.pop("lock", None)
+            prof["updated_at"] = datetime.date.today().isoformat()
+            _write_json(sjson, prof)
     return _parse_style_meta(parsed["slug"], style_md, dim_hint=cur["dimension"])
 
 
@@ -262,17 +286,28 @@ def save_showcase(slug, video_path, *, at_times=None, pictures=None, studio_root
     }
 
 
-def init_style(slug, *, dimension="", engine="threejs-webgl", from_study=None, study_dir=None, studio_root=None, force=False, status="candidate"):
-    """Create an 11-section `STYLE.md` + `meta.json`, optionally under `2d/` or `3d/`."""
+def init_style(slug, *, dimension="", engine="threejs-webgl", from_study=None, study_dir=None, studio_root=None, force=False, status="candidate", sandbox=False):
+    """Create an 11-section `STYLE.md` + `meta.json` + `style.json` under `sandbox/`, `2d/`, `3d/`, or flat."""
     clean = _slugify(slug)
     dim = (dimension or "").strip().lower()
     if dim and dim not in VALID_DIMS:
         raise ValueError(f"invalid dimension {dimension!r}; choose '2d' or '3d'")
-    base_dir = os.path.join(styles_dir(studio_root), dim) if dim else styles_dir(studio_root)
+    if sandbox:
+        base_dir = os.path.join(styles_dir(studio_root), "sandbox")
+    else:
+        base_dir = os.path.join(styles_dir(studio_root), dim) if dim else styles_dir(studio_root)
     dst_dir = os.path.join(base_dir, clean)
     dst = os.path.join(dst_dir, "STYLE.md")
-    if os.path.exists(dst) and not force:
-        raise FileExistsError(f"style {clean!r} already exists at {dst} (pass --force to overwrite)")
+    if os.path.exists(dst):
+        existing_meta = _read_json(os.path.join(dst_dir, "meta.json")) or {}
+        existing_prof = _read_json(os.path.join(dst_dir, "style.json")) or {}
+        if existing_meta.get("status") == "approved" or existing_prof.get("locked"):
+            raise PermissionError(
+                f"style {clean!r} is APPROVED and LOCKED at {dst_dir}. "
+                f"Never overwrite an approved style in-place — run `reva styles fork {clean} {clean}-v2` instead."
+            )
+        if not force:
+            raise FileExistsError(f"style {clean!r} already exists at {dst} (pass --force to overwrite)")
 
     title = " ".join(w.capitalize() for w in clean.split("-"))
     aspect = "9:16"
@@ -391,13 +426,109 @@ Topic-agnostic across explainers and serialized storytelling. Vary act structure
     with open(dst, "w", encoding="utf-8") as fp:
         fp.write(content)
     eff_dim = _infer_dimension(dim, engine, clean)
+    eff_status = status if status in VALID_STATUSES else "candidate"
     _write_json(os.path.join(dst_dir, "meta.json"), {
         "slug": clean,
         "dimension": eff_dim,
-        "status": status if status in VALID_STATUSES else "candidate",
-        "status_note": "",
+        "status": eff_status,
+        "locked": eff_status == "approved",
+        "status_note": "Isolated sandbox candidate" if sandbox else "",
         "engine": engine,
         "showcase": {"pictures": [], "video": ""},
         "updated_at": datetime.date.today().isoformat(),
     })
+    fmt_guess = "short" if "9:16" in str(aspect) else "long"
+    prof = SR.default_style_profile(clean, dimension=eff_dim, fmt=fmt_guess, engine=engine, status=eff_status)
+    prof["video"]["fps"] = int(round(float(fps))) if str(fps).replace(".", "", 1).isdigit() else prof["video"]["fps"]
+    prof["video"]["palette"]["primary_bg"] = palette_hex[0] if palette_hex else "#FFFFFF"
+    _write_json(os.path.join(dst_dir, "style.json"), prof)
+    if eff_status == "approved":
+        SR.lock_style(dst_dir)
     return _parse_style_meta(clean, dst, dim_hint=eff_dim)
+
+
+def fork_style(src_slug, new_slug, *, note="", studio_root=None, force=False):
+    """Clone any style safely into `studio/styles/sandbox/<new_slug>/` as an unlocked candidate."""
+    return SR.fork_style(src_slug, new_slug, note=note, studio_root=studio_root, force=force)
+
+
+def promote_style(slug, *, dimension="", studio_root=None, force=False):
+    """Move a sandbox style into `studio/styles/<2d|3d>/<slug>/` without mutating any approved style."""
+    return SR.promote_sandbox_style(slug, dimension=dimension, studio_root=studio_root, force=force)
+
+
+def verify_styles(slug=None, *, studio_root=None):
+    """Verify SHA-256 lock integrity of one or all studio styles."""
+    if slug:
+        sdir = SR.find_style_dir(slug, studio_root=studio_root)
+        return [SR.verify_style_lock(sdir)]
+    results = []
+    for _slug, _bucket, sdir in SR.iter_style_dirs(studio_root=studio_root):
+        results.append(SR.verify_style_lock(sdir))
+    return results
+
+
+def inspect_style(slug, *, studio_root=None, projects_root=None):
+    """Return an isolated single-style dossier (profile, showcase, and matching projects ONLY — zero other styles)."""
+    sdir = SR.find_style_dir(slug, studio_root=studio_root)
+    style_md = os.path.join(str(sdir), "STYLE.md")
+    meta = _parse_style_meta(sdir.name, style_md) if os.path.isfile(style_md) else {"slug": sdir.name, "dir": str(sdir), "showcase": _scan_showcase(str(sdir))}
+    profile = SR.load_style_profile(slug, studio_root=studio_root)
+    lock_chk = SR.verify_style_lock(sdir)
+    family = SR.style_family(profile.get("id") or sdir.name)
+
+    # Also include child format profiles ONLY if this is an umbrella router (e.g. long + short)
+    sub_profiles = {}
+    for fmt_key, child_id in (profile.get("formats") or {}).items():
+        try:
+            cp = SR.load_style_profile(child_id, studio_root=studio_root)
+            cdir = cp.get("_dir") or ""
+            sub_profiles[fmt_key] = {
+                "id": cp.get("id"),
+                "dir": cdir,
+                "video": cp.get("video"),
+                "audio": cp.get("audio"),
+                "showcase": _scan_showcase(cdir) if cdir else {"pictures": [], "video": ""},
+            }
+        except Exception:
+            pass
+
+    projs_dir = os.path.abspath(projects_root) if projects_root else os.path.join(str(SR.ROOT), "projects")
+    matching_projects = []
+    if os.path.isdir(projs_dir):
+        for entry in sorted(os.listdir(projs_dir)):
+            pdir = os.path.join(projs_dir, entry)
+            if not os.path.isdir(pdir):
+                continue
+            lock = SR.read_project_lock(pdir)
+            if not lock:
+                continue
+            if SR.style_family(lock.get("style_id")) == family:
+                matching_projects.append({
+                    "slug": entry,
+                    "style_id": lock.get("style_id"),
+                    "format": lock.get("format"),
+                    "status": lock.get("status"),
+                })
+
+    return {
+        "slug": profile.get("id") or sdir.name,
+        "style_family": family,
+        "display_name": profile.get("display_name") or meta.get("title") or sdir.name,
+        "description": profile.get("description") or meta.get("essence") or "",
+        "dimension": profile.get("dimension") or meta.get("dimension") or "2d",
+        "format": profile.get("format") or "long",
+        "status": profile.get("status") or meta.get("status") or "candidate",
+        "lock_status": lock_chk.get("status"),
+        "dir": str(sdir),
+        "style_md": style_md if os.path.isfile(style_md) else "",
+        "style_json": os.path.join(str(sdir), "style.json"),
+        "video": profile.get("video") or {},
+        "audio": profile.get("audio") or {},
+        "flow_art": profile.get("flow_art") or {},
+        "tool_adapters": profile.get("tool_adapters") or {},
+        "reference_masters": profile.get("reference_masters") or [],
+        "showcase": _scan_showcase(str(sdir)),
+        "formats": sub_profiles,
+        "projects": matching_projects,
+    }

@@ -1,0 +1,101 @@
+{
+  "schema": "reva-style-profile",
+  "version": 1,
+  "id": "stickman-finance-2d",
+  "style_version": "1.0.0",
+  "dimension": "2d",
+  "format": "documentary",
+  "status": "candidate",
+  "locked": false,
+  "display_name": "Stickman Finance 2D — Warm Storybook Documentary",
+  "description": "Crayon Capital Era-4 warm storybook plates + articulated egg-capsule SVG puppets + #F3EDE1 parchment financial charts + speech-ducked CC0 multi-mood score (zero meme SFX, zero Little Weirdo sprites).",
+  "video": {
+    "size": "1920x1080",
+    "fps": 30,
+    "engine": "hyperframes-2d",
+    "primary_kit": [],
+    "optional_modules": [
+      "d3.min.js",
+      "topojson-client.min.js",
+      "countries-50m.json"
+    ],
+    "palette": {
+      "primary_bg": "#F3EDE1",
+      "allowed_stages": [
+        "#F3EDE1",
+        "#EAE1CE",
+        "#614635",
+        "#000000"
+      ],
+      "forbidden_bg": [
+        "#FFFFFF"
+      ]
+    }
+  },
+  "audio": {
+    "voice_id": "voice_ku4zdthyaei6",
+    "planning_wpm": 142,
+    "allow_music": true,
+    "music_rel_db": -12.5,
+    "sfx_rel_db": -18.0,
+    "ducking": true,
+    "ducking_db": -4.2,
+    "lufs_target": -18.2,
+    "max_sfx_per_min": 55.0,
+    "allow_meme_sfx": false,
+    "min_meme_sfx_ratio": 0.0,
+    "max_ui_click_ratio": 0.3,
+    "require_silence_drops": true,
+    "forbid_suno": true
+  },
+  "boundaries": {
+    "required_shared_files": [],
+    "forbidden_shared_files": [
+      "fusion_style.css",
+      "weird_protocol_kit.js",
+      "scee_draw.js"
+    ],
+    "forbidden_primary_scripts": [
+      "weird_protocol_kit.js",
+      "scee_draw.js"
+    ],
+    "forbidden_asset_globs": [
+      "weirdo_*.png",
+      "frog_suit*.png",
+      "capy_*.png",
+      "cat_*.png"
+    ],
+    "forbidden_html_patterns": [
+      "WP\\.registerFusionPage",
+      "SCEE\\.create\\s*\\("
+    ],
+    "allowed_external_modules": [
+      "d3.min.js",
+      "topojson-client.min.js"
+    ]
+  },
+  "reference_masters": [
+    "projects/stickman-finance-2d-showcase/out/stickman_finance_2d_showcase.mp4"
+  ],
+  "flow_art": {
+    "default_kind": "png",
+    "png_prompt_prefix": "Warm sunlit Crayon Capital Era-4 matte 2D storybook prop illustration: bold #1E1B18 charcoal ink outline, warm walnut (#614635), brass gold (#D9A73B), cream parchment (#F3EDE1), subtle cel rim-shadow, zero neon colors, zero 3D photorealism.",
+    "png_prompt_suffix": "Isolated centered object on a pure solid flat #FFFFFF white background, zero drop shadow, zero room background, zero readable text.",
+    "plate_prompt_prefix": "Warm sunlit Crayon Capital Era-4 matte 2D storybook architectural room illustration, diagonal golden sunbeams, rich walnut wood and muted heritage tones, clean wide framing.",
+    "plate_prompt_suffix": "Strictly ZERO people, ZERO faces, ZERO characters, ZERO readable text or signage."
+  },
+  "tool_adapters": {
+    "vector-world-map": {
+      "theme": "vintage-parchment"
+    },
+    "map-video": {
+      "card_accent": "#B93829",
+      "route_color": "#E6C77E"
+    },
+    "finance-charts": {
+      "bg": "#F3EDE1",
+      "accent": "#B93829",
+      "ink": "#1E1B18"
+    }
+  }
+}

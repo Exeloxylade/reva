@@ -5,6 +5,8 @@ description: Design, troubleshoot, and polish scenes and shots rendered in Blend
 
 # Blender Scene Design
 
+When creating narration for a REVA episode, read [the writing guide](../../studio/SCRIPTING.md) before outlining. Run `python reva.py brief projects/<slug>`, develop the question, evidence and payoff, then draft the narration. Run `python reva.py gate projects/<slug> --stage script` before TTS. The agent handles both steps. Personal review stays outside the pipeline. Skip these steps for silent work and reference analysis.
+
 Work from the intended shot and output format. For an existing scene, inspect the active camera, frame range, render engine, color management, and scene scale before editing. Preserve intentional choices and troubleshoot the requested issue in context.
 
 ## Block out the shot

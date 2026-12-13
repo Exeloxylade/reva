@@ -1,0 +1,121 @@
+{
+  "schema": "reva-style-profile",
+  "version": 1,
+  "id": "weird-protocol",
+  "style_version": "1.0.0",
+  "dimension": "2d",
+  "format": "long",
+  "status": "approved",
+  "locked": true,
+  "display_name": "Weird Protocol Finance Channel — Long 16:9",
+  "description": "6-Channel HTML/CSS/SVG Fusion documentary style with Little Weirdo & Friends, loud unducked meme-rich SFX, and steady unducked CC0 multi-mood music with hard silence drops.",
+  "video": {
+    "size": "1920x1080",
+    "fps": 24,
+    "engine": "hyperframes-2d",
+    "primary_kit": [
+      "fusion_style.css",
+      "weird_protocol_kit.js"
+    ],
+    "optional_modules": [
+      "editorial_map_kit.js"
+    ],
+    "palette": {
+      "primary_bg": "#FFFFFF",
+      "allowed_stages": [
+        "#FFFFFF",
+        "#0F1013",
+        "#1E5E49"
+      ],
+      "forbidden_bg": [
+        "#F3EDE1"
+      ]
+    }
+  },
+  "audio": {
+    "voice_id": "voice_ku4zdthyaei6",
+    "planning_wpm": 150,
+    "allow_music": true,
+    "music_rel_db": -18.5,
+    "sfx_rel_db": -7.0,
+    "ducking": false,
+    "ducking_db": 0.0,
+    "lufs_target": -18.5,
+    "max_sfx_per_min": 65.0,
+    "allow_meme_sfx": true,
+    "min_meme_sfx_ratio": 0.35,
+    "max_ui_click_ratio": 0.25,
+    "require_silence_drops": true,
+    "forbid_suno": true
+  },
+  "boundaries": {
+    "required_shared_files": [
+      "fusion_style.css",
+      "weird_protocol_kit.js"
+    ],
+    "forbidden_shared_files": [],
+    "forbidden_primary_scripts": [
+      "scee_draw.js"
+    ],
+    "forbidden_asset_globs": [
+      "plate_floor.*",
+      "plate_boardroom.*",
+      "plate_desk.*"
+    ],
+    "forbidden_html_patterns": [
+      "window\\.SCEE\\s*=\\s*SCEE\\.create",
+      "SCEE\\.create\\s*\\("
+    ],
+    "allowed_external_modules": [
+      "editorial_map_kit.js"
+    ]
+  },
+  "reference_masters": [
+    "projects/fed-hike-nvidia-crash/out/weird_protocol_ep1_fed_nvidia_master.mp4",
+    "projects/fed-rate-trap-12min/out/fed_rate_trap_12min_v4_master.mp4"
+  ],
+  "updated_at": "2026-12-13",
+  "locked_kit_files": [
+    "lab/kit/fusion_style.css",
+    "lab/kit/weird_protocol.css",
+    "lab/kit/weird_protocol_kit.js"
+  ],
+  "flow_art": {
+    "default_kind": "png",
+    "png_prompt_prefix": "Clean 2D flat editorial cartoon prop illustration matching Weird Protocol Little Weirdo style: bold crisp #111827 charcoal ink outline, flat matte vector-like fills with subtle 2-tone cel shading, playful expressive silhouette, zero 3D photorealism.",
+    "png_prompt_suffix": "Isolated centered object on a pure solid flat #FFFFFF white background, zero drop shadow, zero background scenery, zero readable text.",
+    "plate_prompt_prefix": "Moody editorial documentary background plate in crisp cinematic lighting matching ColdFusion / Weird Protocol obsidian stakes backdrop, uncluttered framing for graphic overlays.",
+    "plate_prompt_suffix": "Zero readable text, zero watermarks, zero logos."
+  },
+  "tool_adapters": {
+    "vector-world-map": {
+      "theme": "editorial-white",
+      "dark_theme": "obsidian-radar"
+    },
+    "map-video": {
+      "card_accent": "#DC2626",
+      "route_color": "#FFFFFF"
+    },
+    "editorial-datacenter-map": {
+      "theme": "editorial",
+      "dark_theme": "obsidian"
+    },
+    "finance-charts": {
+      "bg": "#FFFFFF",
+      "accent": "#DC2626",
+      "ink": "#111827"
+    }
+  },
+  "lock": {
+    "locked_at": "2026-12-13T23:21:41",
+    "style_sha256": "59e1f715e7879f87f078e823a933e908e7d94b39e8d21090a92f7951c5a745dd",
+    "files": {
+      "style.json": "b99f6fab0338b5f949747f83eaf926b57189dd718b32a666c1f6e99bfffb66b3",
+      "STYLE.md": "01a972c7001ccdb6dfcc19cb4b65530319e04400b0c63e1dde44940546cfe3c1",
+      "@root/lab/kit/fusion_style.css": "6b4dd975c69bd850637a0a7729d85d4119f0d6c57e8087b5beda6e784e8839fe",
+      "@root/lab/kit/weird_protocol.css": "b2e05a1c7423cff0c97fff835a45c978698a5b13a1efbe921db6e9a3b774cbfb",
+      "@root/lab/kit/weird_protocol_kit.js": "1fc5907935f1e16e25737a5484da0bb07e1a8d8297c227a36797e9cddcc51dc8"
+    },
+    "note": "Locked style pack + runtime kit + flow_art & tool_adapters"
+  }
+}

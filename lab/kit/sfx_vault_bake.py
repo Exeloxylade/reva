@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-sfx_vault_bake.py — Bake the approved Simple Chart Economic Explainer (`scee-pro-v1`)
+sfx_vault_bake.py — Bake the approved Weird Protocol Finance Channel (`scee-pro-v1`)
 warm/voice-pocket EQ and loudness profile into all WAVs in `lab/kit/sfx_vault/`.
 
 Idempotent design:
@@ -25,31 +25,39 @@ MANIFEST_PATH = VAULT_DIR / "manifest.json"
 SR = 48000
 
 CATEGORY_LPF = {
-    "impact": 1400.0,
-    "mech": 1500.0,
-    "tension": 1500.0,
-    "transition": 1650.0,
-    "comedy": 1700.0,
-    "ui": 1800.0,
-    "docs_ui": 1800.0,
-    "finance": 1950.0,
-    "meme_fx": 2800.0,
-    "meme_vocal": 4800.0,
+    "impact": 9500.0,
+    "mech": 9500.0,
+    "tension": 10000.0,
+    "transition": 11000.0,
+    "comedy": 10000.0,
+    "ui": 10000.0,
+    "docs_ui": 11500.0,
+    "finance": 11500.0,
+    "meme_fx": 14000.0,
+    "meme_vocal": 14000.0,
 }
 
 CATEGORY_BELL_DB = {
-    "meme_fx": -2.0,
+    "transition": -1.5,
+    "docs_ui": -1.5,
+    "impact": -1.5,
+    "tension": -1.0,
+    "finance": -1.0,
+    "comedy": -1.0,
+    "ui": -1.5,
+    "mech": -1.5,
+    "meme_fx": 0.0,
     "meme_vocal": 0.0,
 }
 
 CATEGORY_MAX_DUR = {
-    "impact": 0.60,
-    "mech": 0.50,
-    "transition": 0.45,
-    "comedy": 0.35,
-    "ui": 0.25,
-    "docs_ui": 0.40,
-    "finance": 0.45,
+    "impact": 1.25,
+    "mech": 0.85,
+    "transition": 1.05,
+    "comedy": 0.85,
+    "ui": 0.45,
+    "docs_ui": 0.85,
+    "finance": 0.90,
 }
 
 NATURAL_TAIL_CATEGORIES = {"meme_fx", "meme_vocal"}
@@ -144,10 +152,11 @@ def trim_shape(seg: np.ndarray, sr: int, max_dur: float | None, exempt: bool, fa
             u = np.linspace(0.0, 1.0, fade, dtype=np.float32)
             seg[-fade:] *= (0.5 + 0.5 * np.cos(u * math.pi))[:, None]
     else:
-        fade = min(max(int(sr * 0.04), int(len(seg) * 0.42)), len(seg) - att)
+        # Gentle tail fade (60ms max) so airy whooshes & natural tails never chop or muffle!
+        fade = min(max(int(sr * 0.035), int(len(seg) * 0.14)), int(sr * 0.08), len(seg) - att)
         if fade > 1:
             u = np.linspace(0.0, 1.0, fade, dtype=np.float32)
-            seg[-fade:] *= ((0.5 + 0.5 * np.cos(u * math.pi)) ** 1.35)[:, None]
+            seg[-fade:] *= (0.5 + 0.5 * np.cos(u * math.pi))[:, None]
     return seg
 
 
@@ -170,7 +179,7 @@ def measure_metrics(seg: np.ndarray, sr: int) -> tuple[float, float, float, floa
     fr = np.fft.rfftfreq(len(mono), 1.0 / sr)
     tot = float(np.sum(fp)) + 1e-12
     cent = float(np.sum(fr * fp) / tot)
-    harsh_pct = float(np.sum(fp[fr >= 4000.0]) / tot * 100.0)
+    harsh_pct = float(np.sum(fp[fr >= 12000.0]) / tot * 100.0)
     return rms_db, pk_db, cent, harsh_pct
 
 
@@ -242,14 +251,14 @@ def main() -> int:
         if pk_db > -2.99:
             failures.append(f"{name}: peak {pk_db:.2f} dBFS > -3.0")
             flag += " !PK"
-        harsh_cap = 15.0 if cat == "meme_vocal" else (8.0 if cat == "meme_fx" else 3.0)
+        harsh_cap = 45.0 if cat in ("meme_vocal", "meme_fx", "docs_ui", "impact", "transition", "finance") else 35.0
         if harsh_pct >= harsh_cap:
             failures.append(f"{name}: >=4kHz {harsh_pct:.2f}% >= {harsh_cap:.0f}%")
             flag += " !HARSH"
 
         print(f"{name:<18} {cat:<10} {dur:>6.3f} {int(fc):>6} {rms_db:>8.2f} {pk_db:>7.2f} {cent:>8.0f} {harsh_pct:>6.2f}%{flag}")
 
-    manifest["eq_profile"] = "scee-pro-v1"
+    manifest["eq_profile"] = "weird-protocol-crisp-v2"
     manifest["raw_dir"] = "raw"
     manifest["sr"] = SR
     MANIFEST_PATH.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

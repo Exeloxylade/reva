@@ -5,8 +5,12 @@ description: "BRANCH 2A - REVA Code (Pure Coding Video Reverse Engineering). Dec
 
 # REVA Code: Pure Coding Video Reverse Engineering
 
+When creating narration for a REVA episode, read [the writing guide](../../studio/SCRIPTING.md) before outlining. Run `python reva.py brief projects/<slug>`, develop the question, evidence and payoff, then draft the narration. Run `python reva.py gate projects/<slug> --stage script` before TTS. The agent handles both steps. Personal review stays outside the pipeline. Skip these steps for silent work and reference analysis.
+
 **Target:** Branch 1 (`Exeloxylade/video-making-skills` — `video-automation`, `tscs-finance-explainer`, `finance-charts`, `map-video`, `gem-3d-world`).
 **CLI:** `python reva_code.py ...` (or `reva-code` / `reva code ...`).
+
+> **Learning-Mode Isolation Firewall:** Reverse-engineering sessions write ONLY inside `studies/<study>/` and `studio/styles/sandbox/<candidate>/` (`python reva.py styles init <slug> --sandbox --from-study <study>`). NEVER modify `GEMINI.md`, `lab/kit/`, existing channel skills, `APPROVED` styles, or finished `projects/<slug>/` while studying a new style.
 
 ## The 3 Fundamental Goals
 

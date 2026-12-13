@@ -52,7 +52,7 @@ _BUILTIN_TEMPLATE = {
             "rules": [
                 {"rule": "<TODO: writing/tone rule from transcript>", "value": "<TODO: cadence>", "basis": "observed", "proof": ["00:00"]}
             ],
-            "line_templates": ["<TODO: sentence pattern with [BLANK] for new topics>"],
+            "line_templates": ["<TODO: describe the function of this beat and its evidence, without a reusable sentence>"],
         },
         "scene_maker": {
             "avg_shot_sec": {"rule": "Average picture length", "value": 3.0, "basis": "measured", "proof": ["reva measure"]},

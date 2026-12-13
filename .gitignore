@@ -1,18 +1,26 @@
 __pycache__/
 *.pyc
+node_modules/
 studies/
+work/
 .pytest_cache/
 .cache/
 .remotion/
 lab/assets/
 lab/assets/.cache/
+lab/kit/sfx_vault/_raw_broken_backup/
 backups/
+.agents/focus.json
 
 # Large rendered media / local caches (kept on disk, excluded from GitHub)
-studio/styles/3d/blender-webgpu-25d/showcase/demo.mp4
+studio/styles/**/showcase/*.mp4
 projects/**/*.mp4
 projects/**/*.wav
+projects/**/*.mp3
+projects/**/*.m4a
 projects/**/assets/frames/
 projects/**/qc/
 projects/**/out/
 projects/**/shared/sprites/
+projects/review_hub.html
+lab/sfx_learning/pending/

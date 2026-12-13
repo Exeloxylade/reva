@@ -1,0 +1,88 @@
+{
+  "schema": "reva-style-profile",
+  "version": 1,
+  "id": "blender-webgpu-25d",
+  "style_version": "1.0.0",
+  "dimension": "3d",
+  "format": "3d-short",
+  "status": "approved",
+  "locked": true,
+  "display_name": "Blender WebGPU + 2.5D Character World",
+  "description": "Sunlit Blender PBR GLB worlds in Three.js r187 WebGPU (AgX + GTAO + DoF + Bloom + TSL) with bold-ink 2.5D cutout characters.",
+  "video": {
+    "size": "1080x1920",
+    "fps": 30,
+    "engine": "threejs-r187-webgpu",
+    "primary_kit": [],
+    "optional_modules": [
+      "reva_motion.js"
+    ],
+    "palette": {
+      "primary_bg": "#96C8FF",
+      "allowed_stages": [],
+      "forbidden_bg": []
+    }
+  },
+  "audio": {
+    "voice_id": "",
+    "planning_wpm": 155,
+    "allow_music": true,
+    "music_rel_db": -18.0,
+    "sfx_rel_db": -14.0,
+    "ducking": true,
+    "ducking_db": -4.0,
+    "lufs_target": -14.0,
+    "max_sfx_per_min": 50.0,
+    "allow_meme_sfx": false,
+    "min_meme_sfx_ratio": 0.0,
+    "max_ui_click_ratio": 0.35,
+    "require_silence_drops": true,
+    "forbid_suno": true
+  },
+  "boundaries": {
+    "required_shared_files": [],
+    "forbidden_shared_files": [
+      "fusion_style.css",
+      "weird_protocol_kit.js",
+      "scee_draw.js"
+    ],
+    "forbidden_primary_scripts": [
+      "weird_protocol_kit.js",
+      "scee_draw.js"
+    ],
+    "forbidden_asset_globs": [
+      "weirdo_*.png",
+      "frog_suit*.png",
+      "capy_*.png"
+    ],
+    "forbidden_html_patterns": [
+      "WP\\.registerFusionPage",
+      "SCEE\\.create\\s*\\("
+    ],
+    "allowed_external_modules": []
+  },
+  "reference_masters": [
+    "studio/styles/3d/blender-webgpu-25d/showcase/demo.mp4"
+  ],
+  "updated_at": "2026-12-13",
+  "flow_art": {
+    "default_kind": "png",
+    "png_prompt_prefix": "Crisp bold-ink 2.5D flat cutout character or prop illustration for Three.js WebGPU 3D worlds: thick #14161c ink outline, high-contrast clean flat comic fills, instantly readable at mobile scale.",
+    "png_prompt_suffix": "Isolated centered subject on a pure solid flat #FFFFFF white background, zero drop shadow, zero background, zero readable text."
+  },
+  "tool_adapters": {
+    "map-video": {
+      "card_accent": "#C49844",
+      "route_color": "#FFFFFF"
+    }
+  },
+  "lock": {
+    "locked_at": "2026-12-13T23:21:41",
+    "style_sha256": "6c62d42a52f3e9655260edd9bd137c5ecc51b45d1daf7f01bea2efc37dcc448a",
+    "files": {
+      "style.json": "b3cc5e8ae92f67b36ac7def6d75c9338bc05aad9c7c662ec73179e0a82c19056",
+      "STYLE.md": "2dfbe662c2094d63ee411c94cc5a628422f3997baadeb579c78965544a811873"
+    },
+    "note": "Locked style pack + runtime kit + flow_art & tool_adapters"
+  }
+}

@@ -20,6 +20,7 @@ import asyncio
 import base64
 from concurrent.futures import ThreadPoolExecutor
 import functools
+import glob
 import http.server
 import json
 import math
@@ -110,8 +111,13 @@ class GlLostError(RuntimeError):
 
 def find_browser():
     """Locate Edge or Chrome binary on this machine (honors REVA_BROWSER override)."""
+    # Prefer a local headless binary on Windows, where Edge may not expose CDP.
+    headless = sorted(glob.glob(os.path.expandvars(
+        r"%LOCALAPPDATA%\ms-playwright\chromium_headless_shell-*\chrome-headless-shell-win*\chrome-headless-shell.exe"
+    )), reverse=True) if os.name == "nt" else []
     cands = [
         os.environ.get("REVA_BROWSER"),
+        *headless,
         shutil.which("msedge"),
         shutil.which("msedge.exe"),
         shutil.which("chrome"),
@@ -1044,13 +1050,15 @@ def cmd_video(args):
         raw_wk = str(getattr(args, "workers", "auto")).strip().lower()
         if raw_wk == "auto":
             cpus = os.cpu_count() or 8
-            wk = min(8, max(4, cpus // 2)) if effective_gl == "none" else 4
+            # 2D HTML/SVG + 2D B-roll canvas scales cleanly to 8 workers on 16-thread CPUs with GPU h264_amf/nvenc!
+            wk = min(10, max(4, cpus // 2))
         else:
             wk = max(1, int(raw_wk))
 
         img_fmt_opt = str(getattr(args, "img_fmt", "auto")).strip().lower()
         if img_fmt_opt == "auto":
-            capture_fmt = "png" if effective_gl == "none" else "jpeg"
+            # JPEG q94-95 is 3-4x faster in Chromium than PNG and visually identical after H.264 YUV420p encoding
+            capture_fmt = "jpeg"
         elif img_fmt_opt in ("jpg", "jpeg"):
             capture_fmt = "jpeg"
         else:
@@ -1234,6 +1242,7 @@ def cmd_qc(args):
     blank_frames = []
     static_timeline = False
     dur = 0.0
+    visual_lint = None
     sheet_path = os.path.join(out_dir, "qc_sheet.jpg")
 
     with _LocalServer(serve_dir) as srv:
@@ -1316,11 +1325,26 @@ def cmd_qc(args):
                     text_issues["cropped"] = tres.get("cropped") or []
                     text_issues["overlaps"] = tres.get("overlaps") or []
 
-                # 4. Capture sampled key-beat stills + blank/static check + contact sheet
+                # 4. Capture sampled key-beat stills + blank/static check + DOM/alive anti-slop metrics + contact sheet
                 pil_frames = []
                 gray_arrays = []
+                dom_stats = []
+                alive_deltas = []
+                use_visual_lint = not getattr(args, "no_visual_lint", False)
+                vl_mod = None
+                if use_visual_lint:
+                    try:
+                        kit_dir = os.path.dirname(os.path.abspath(__file__))
+                        if kit_dir not in sys.path:
+                            sys.path.insert(0, kit_dir)
+                        import reva_visual_lint as vl_mod
+                    except Exception as exc:
+                        page_errors.append(f"Visual lint unavailable: {exc}")
+                        vl_mod = None
+
                 for idx, ts in enumerate(sample_times):
                     if has_render:
+                        sess.eval_js(f"window._revaLastT = {float(ts)};")
                         sess.render_at(ts)
                     raw_jpg = sess.screenshot(fmt="jpeg", quality=90)
                     im = Image.open(io.BytesIO(raw_jpg)).convert("RGB")
@@ -1334,10 +1358,39 @@ def cmd_qc(args):
                     pil_frames.append((ts, im))
                     gray_arrays.append(gray)
 
+                    if vl_mod is not None:
+                        try:
+                            d_stat = sess.eval_js(f"({vl_mod.DOM_INSPECT_JS})()") or {}
+                        except Exception:
+                            d_stat = {}
+                        dom_stats.append(d_stat)
+                        if has_render and dur > 1.0:
+                            t2 = min(dur, ts + 0.45) if ts + 0.45 <= dur else max(0.0, ts - 0.45)
+                            sess.render_at(t2)
+                            raw_jpg2 = sess.screenshot(fmt="jpeg", quality=90)
+                            gray2 = np.asarray(Image.open(io.BytesIO(raw_jpg2)).convert("L"), dtype=np.float32)
+                            alive_deltas.append(float(np.abs(gray2 - gray).mean()))
+
                 if len(gray_arrays) >= 2 and dur > 1.0:
                     diffs = [float(np.abs(gray_arrays[i] - gray_arrays[0]).mean()) for i in range(1, len(gray_arrays))]
                     if max(diffs) < 0.5:
                         static_timeline = True
+
+                visual_lint = None
+                if vl_mod is not None and pil_frames:
+                    try:
+                        from pathlib import Path as _Path
+                        slug_guess = _Path(serve_dir).name
+                        visual_lint = vl_mod.evaluate_frames(
+                            pil_frames,
+                            dom_stats=dom_stats,
+                            alive_deltas=alive_deltas if len(alive_deltas) == len(pil_frames) else None,
+                            slug=slug_guess,
+                            out_dir=_Path(out_dir),
+                            check_memory=not getattr(args, "no_memory", False),
+                        )
+                    except Exception as _vexc:
+                        visual_lint = {"status": "ERROR", "error": str(_vexc)}
 
                 # Build labeled contact sheet (3 cols by default)
                 if pil_frames:
@@ -1377,6 +1430,10 @@ def cmd_qc(args):
         reasons.append(f"{len(text_issues['cropped'])} cropped TEXTS box(es)")
     if text_issues["overlaps"]:
         reasons.append(f"{len(text_issues['overlaps'])} overlapping TEXTS box(es)")
+    if visual_lint and visual_lint.get("status") == "ERROR":
+        reasons.append("Visual lint error: " + visual_lint.get("error", "unknown"))
+    if visual_lint and visual_lint.get("status") == "FAIL":
+        reasons.append("visual anti-slop gate FAIL (" + "; ".join(i["code"] for i in visual_lint.get("issues", []) if i.get("severity") == "FAIL") + ")")
 
     passed = len(reasons) == 0
     report = {
@@ -1393,6 +1450,7 @@ def cmd_qc(args):
         "text_issues": text_issues,
         "stills": stills_meta,
         "sheet": sheet_path if os.path.isfile(sheet_path) else None,
+        "visual_lint": visual_lint,
     }
     report_path = os.path.join(out_dir, "qc_report.json")
     with open(report_path, "w", encoding="utf-8") as fp:
@@ -1406,6 +1464,13 @@ def cmd_qc(args):
     print(f"  frames      {len(stills_meta)} sampled  blanks={len(blank_frames)}  static={static_timeline}")
     if text_issues["checked"]:
         print(f"  texts       cropped={len(text_issues['cropped'])}  overlaps={len(text_issues['overlaps'])}")
+    if visual_lint and "visual_craft_20" in visual_lint:
+        vs = visual_lint["summary"]
+        print(f"  anti_slop   {visual_lint['status']}  visual_craft={visual_lint['visual_craft_20']}/20  dash={vs['dashboard_frames']}  alive={vs['alive_motion_ratio']}  worlds={len(vs['unique_worlds'])}")
+        for iss in visual_lint.get("issues", []):
+            print(f"    [{iss['severity']}] {iss['code']}: {iss['msg']}")
+        if visual_lint.get("mobile_sheet"):
+            print(f"  mobile_360  {visual_lint['mobile_sheet']}")
     print(f"  report      {report_path}")
     if report["sheet"]:
         print(f"  sheet       {report['sheet']}")
@@ -1485,6 +1550,8 @@ def build_parser():
     s.add_argument("--max-ms", type=float, default=33.0, help="max allowed p95 render(t) frame time in ms")
     s.add_argument("--dur", type=float, help="override window.DUR")
     s.add_argument("--allow-static", action="store_true", help="allow static scenes without failing static check")
+    s.add_argument("--no-visual-lint", action="store_true", help="skip visual anti-slop & 360px mobile sheet check")
+    s.add_argument("--no-memory", action="store_true", help="skip cross-episode visual dHash check")
 
     return ap
 

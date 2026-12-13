@@ -1,0 +1,32 @@
+{
+  "reva-block-suno": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "call_mcp_tool|mcp_suno.*|list_resources|read_resource",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python ./scripts/block_suno.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "reva-guard-locked-styles": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "read_file|edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python ./scripts/guard_locked_styles.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

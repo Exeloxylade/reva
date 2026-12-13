@@ -1,0 +1,57 @@
+{
+  "schema": "reva-style-profile",
+  "version": 1,
+  "id": "casual-finance",
+  "style_version": "1.0.0",
+  "dimension": "2d",
+  "format": "long",
+  "status": "candidate",
+  "locked": false,
+  "display_name": "Casual Finance Reference Study Style",
+  "description": "Pure whiteboard scrolling-receipt reference study pack (isolated from Weird Protocol).",
+  "video": {
+    "size": "1920x1080",
+    "fps": 24,
+    "engine": "hyperframes-2d",
+    "primary_kit": [],
+    "optional_modules": [],
+    "palette": {
+      "primary_bg": "#FFFFFF",
+      "allowed_stages": [
+        "#FFFFFF"
+      ],
+      "forbidden_bg": [
+        "#0F1013"
+      ]
+    }
+  },
+  "audio": {
+    "voice_id": "",
+    "planning_wpm": 185,
+    "allow_music": false,
+    "music_rel_db": null,
+    "sfx_rel_db": -22.0,
+    "ducking": true,
+    "ducking_db": -4.0,
+    "lufs_target": -18.5,
+    "max_sfx_per_min": 15.0,
+    "allow_meme_sfx": false,
+    "min_meme_sfx_ratio": 0.0,
+    "max_ui_click_ratio": 0.4,
+    "require_silence_drops": false,
+    "forbid_suno": true
+  },
+  "boundaries": {
+    "required_shared_files": [],
+    "forbidden_shared_files": [
+      "weird_protocol_kit.js"
+    ],
+    "forbidden_primary_scripts": [],
+    "forbidden_asset_globs": [
+      "weirdo_*.png"
+    ],
+    "forbidden_html_patterns": [],
+    "allowed_external_modules": []
+  },
+  "reference_masters": []
+}

@@ -1,6 +1,6 @@
 {
   "slug": "master-econ-fusion",
-  "parent_style": "simple-chart-econ-explainer",
+  "parent_style": "weird-protocol-finance-channel",
   "format": "long",
   "dimension": "2d",
   "status": "approved",
@@ -8,11 +8,39 @@
     "required": "triple_confirm",
     "rule": "Ask the user 3 explicit confirmations (Confirm, Confirm, Confirm) and run wp_backup.py save before modifying this locked 6-channel style blueprint."
   },
-  "status_note": "Permanent 6-Channel Hybrid Visual Style Blueprint synthesized from all 18 reverse-engineered studies (Casual Finance, Primate Economics, How Money Works, Monkey Explains, TSCS, ColdFusion). Serves as the visual craft foundation for Weird Protocol.",
+  "status_note": "Permanent 6-Channel Hybrid Visual Style Blueprint locked to the original 1st (fed-rate-trap-12min v4) & 2nd (fed-hike-nvidia-crash EP1) HTML/CSS/SVG composition & fun precise 28-42 SFX/min standard.",
   "engine": "hyperframes-2d",
+  "primary_long_stack": {
+    "css": "lab/kit/fusion_style.css",
+    "kit_js": "lab/kit/weird_protocol_kit.js",
+    "rule": "Build Long 16:9 chapters natively on HTML/CSS/SVG fusion_style.css + weird_protocol_kit.js (NOT pure 2D Short canvas scee_draw.js). Embed <canvas> only for dedicated modules like editorial_map_kit.js maps.",
+    "real_broll_photo_target_pct": [
+      20,
+      25
+    ],
+    "cutting_mat_max_pct": 15,
+    "long_sfx_per_min_target": [
+      28,
+      42
+    ],
+    "long_sfx_gain_range": [
+      0.35,
+      0.92
+    ]
+  },
+  "mix_budget_pct": {
+    "usage": "Rough planning guide while scripting visuals (TREATMENT.md) — no automated post-render drift check needed",
+    "casual_finance": 30,
+    "tscs": 25,
+    "coldfusion": 15,
+    "how_money_works": 12,
+    "primate_economics": 12,
+    "monkey_explains": 6
+  },
   "channels": [
     {
       "name": "Casual Finance",
+      "target_pct": 30,
       "studies": [
         "studies/casual-finance-ai-bubble",
         "studies/casual-finance-safe-place",
@@ -28,6 +56,7 @@
     },
     {
       "name": "Primate Economics",
+      "target_pct": 12,
       "studies": [
         "studies/primate-ai-bubble",
         "studies/primate-401k",
@@ -42,6 +71,8 @@
     },
     {
       "name": "How Money Works",
+      "target_pct": 12,
+      "max_pct": 15,
       "studies": [
         "studies/hmw-only-variable",
         "studies/hmw-jensen-huang",
@@ -56,6 +87,7 @@
     },
     {
       "name": "Monkey Explains",
+      "target_pct": 6,
       "studies": [
         "studies/monkey-ai-bankrupt",
         "studies/monkey-nvidia-china",
@@ -69,6 +101,7 @@
     },
     {
       "name": "TSCS",
+      "target_pct": 25,
       "studies": [
         "studies/tscs-ai-encryption",
         "studies/tscs-stock-market",
@@ -88,6 +121,11 @@
     },
     {
       "name": "ColdFusion",
+      "target_pct": 15,
+      "broll_photo_overlay_pct": [
+        20,
+        25
+      ],
       "studies": [
         "studies/cf-volkswagen",
         "studies/cf-xbox",
@@ -103,12 +141,15 @@
     }
   ],
   "reference": {
-    "master_video": "projects/fed-rate-trap-12min/out/fed_rate_trap_12min_v4_master.mp4",
-    "montage": "projects/fed-rate-trap-12min/out/fed_rate_trap_v4_montage.jpg",
+    "master_video_1_v4": "projects/fed-rate-trap-12min/out/fed_rate_trap_12min_v4_master.mp4",
+    "master_video_2_ep1": "projects/fed-hike-nvidia-crash/out/weird_protocol_ep1_fed_nvidia_master.mp4",
+    "montage_1_v4": "projects/fed-rate-trap-12min/out/fed_rate_trap_v4_montage.jpg",
+    "montage_2_ep1": "projects/fed-hike-nvidia-crash/out/weird_protocol_ep1_fed_nvidia_master_montage.jpg",
     "chapters": "projects/fed-rate-trap-12min/ch1_fusion.html..ch6_fusion.html",
-    "shared_css": "lab/kit/fusion_style.css"
+    "shared_css": "lab/kit/fusion_style.css",
+    "shared_kit_js": "lab/kit/weird_protocol_kit.js"
   },
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-13",
   "showcase": {
     "pictures": [
       "showcase/pic_1.jpg",
@@ -116,5 +157,7 @@
       "showcase/pic_3.jpg"
     ],
     "video": "showcase/demo.mp4"
-  }
+  },
+  "locked": true,
+  "style_sha256": "47346348ac39bee3b79a1869a7d89129126fc21b9058b682e9ba560c1b4e36f4"
 }

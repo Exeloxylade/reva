@@ -1,0 +1,23 @@
+{
+  "schema": "reva-style-profile",
+  "version": 1,
+  "id": "master-econ-fusion",
+  "style_version": "1.0.0",
+  "dimension": "2d",
+  "format": "long",
+  "status": "approved",
+  "locked": true,
+  "extends": "weird-protocol",
+  "display_name": "Master Econ Fusion — 6-Channel Hybrid Visual Blueprint",
+  "description": "6-channel visual pacing and grammar blueprint backing Weird Protocol Long 16:9.",
+  "updated_at": "2026-12-13",
+  "lock": {
+    "locked_at": "2026-12-13T22:45:36",
+    "style_sha256": "47346348ac39bee3b79a1869a7d89129126fc21b9058b682e9ba560c1b4e36f4",
+    "files": {
+      "style.json": "44d4c098242dbf481f3b477ff5b8ee9666d3a406854ce3fc17cc9f7f1bf61d8c",
+      "STYLE.md": "d67b2526ef46a20c47c37e3ff88cc0e956aa1e33b1355f62c941c495621d7213"
+    },
+    "note": ""
+  }
+}

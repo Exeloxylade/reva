@@ -939,6 +939,9 @@
         "flow2api",
         "omni-1.2-flash",
         "nano-banana",
+        "nano-banana-3",
+        "image-editing",
+        "reference-to-image",
         "veo-3.1",
         "ai-image",
         "ai-video",
@@ -953,7 +956,7 @@
       "rejected_engines": [],
       "target_skill": "skills/reva-lab/SKILL.md",
       "template": "lab/harnesses/flow2api/render_bench.py",
-      "summary": "Scraped and embedded code-only Flow2API client & headless Automated-Lunch-Free bridge supporting Nano Banana 3 images (2k/4k, up to 14 reference images) and Omni 1.2 Flash (3-15s) / Veo 3.1 video clips directly in REVA Lab with zero UI.",
+      "summary": "Generate and edit Nano Banana 3 image assets with ordered references and optional 2K or 4K upscale. The same headless Flow2API client serves Omni 1.2 Flash and Veo video requests.",
       "code_dir": "",
       "code_files": [
         "lab/kit/reva_flow.py",
@@ -1154,7 +1157,7 @@
         "short-fed-nvidia-week"
       ],
       "updated_at": "2026-12-09",
-      "parent_style": "simple-chart-econ-explainer"
+      "parent_style": "weird-protocol-finance-channel"
     },
     {
       "id": "casual-finance-whiteboard-receipts-ghosted-math",
@@ -1215,7 +1218,7 @@
         "short-fed-nvidia-week"
       ],
       "updated_at": "2026-12-09",
-      "parent_style": "simple-chart-econ-explainer"
+      "parent_style": "weird-protocol-finance-channel"
     },
     {
       "id": "primate-monkey-naked-white-comedy",
@@ -1249,7 +1252,7 @@
         "short-fed-nvidia-week"
       ],
       "updated_at": "2026-12-09",
-      "parent_style": "simple-chart-econ-explainer"
+      "parent_style": "weird-protocol-finance-channel"
     },
     {
       "id": "tscs-mechanical-data-devices",
@@ -1280,7 +1283,7 @@
         "short-fed-nvidia-week"
       ],
       "updated_at": "2026-12-09",
-      "parent_style": "simple-chart-econ-explainer"
+      "parent_style": "weird-protocol-finance-channel"
     },
     {
       "id": "coldfusion-obsidian-cinematic-stakes",
@@ -1311,7 +1314,7 @@
         "short-fed-nvidia-week"
       ],
       "updated_at": "2026-12-09",
-      "parent_style": "simple-chart-econ-explainer"
+      "parent_style": "weird-protocol-finance-channel"
     },
     {
       "id": "weird-protocol-cast-and-vertical-shorts",
@@ -1343,7 +1346,7 @@
         "short-fed-nvidia-week"
       ],
       "updated_at": "2026-12-09",
-      "parent_style": "simple-chart-econ-explainer"
+      "parent_style": "weird-protocol-finance-channel"
     },
     {
       "id": "casual-monkey-shorts-whiteboard",
@@ -1405,13 +1408,13 @@
         "short-fed-nvidia-week"
       ],
       "updated_at": "2026-12-10",
-      "parent_style": "simple-chart-econ-explainer"
+      "parent_style": "weird-protocol-finance-channel"
     },
     {
-      "id": "simple-chart-econ-explainer",
+      "id": "weird-protocol-finance-channel",
       "category": "approved-style",
       "tags": [
-        "simple-chart-econ-explainer",
+        "weird-protocol-finance-channel",
         "approved-style",
         "2d",
         "long-16x9",
@@ -1426,15 +1429,121 @@
       "winning_engine": "hyperframes-2d",
       "secondary_engines": [],
       "rejected_engines": [],
-      "target_skill": "simple-chart-econ-explainer",
-      "style_guide": "studio/styles/2d/simple-chart-econ-explainer/STYLE.md",
-      "template": "studio/styles/2d/simple-chart-econ-explainer/kit/scee_draw.js",
-      "summary": "APPROVED umbrella 2D style (Simple Chart Economic Explainer) covering two locked formats: Long 16:9 (6-channel fusion via master-econ-fusion + weird-protocol, 1 continuous CC-BY music track, -20 dB scee-pro-v1 SFX) and Short 9:16 (v5 Casual Finance x Monkey Explains pure #FFFFFF whiteboard, live handwritten storytelling, raw highlighted primary filings, 6-fps hand-drawn line boil, NO music, -25 dB warm micro-SFX). Shared 40 Little Weirdo & Friends sprites, British Clear 2 1-shot VO, script-forced Whisper alignment, and reusable Long/Short kit/.",
+      "target_skill": "weird-protocol-finance-channel",
+      "style_guide": "studio/styles/2d/weird-protocol-finance-channel/STYLE.md",
+      "template": "studio/styles/2d/weird-protocol-finance-channel/kit/scee_draw.js",
+      "summary": "APPROVED umbrella 2D style (Weird Protocol Finance Channel) covering two locked formats: Long 16:9 (6-channel fusion via master-econ-fusion + weird-protocol, 1 continuous CC-BY music track, -20 dB scee-pro-v1 SFX) and Short 9:16 (v5 Casual Finance x Monkey Explains pure #FFFFFF whiteboard, live handwritten storytelling, raw highlighted primary filings, 6-fps hand-drawn line boil, NO music, -25 dB warm micro-SFX). Shared 40 Little Weirdo & Friends sprites, British Clear 2 1-shot VO, script-forced Whisper alignment, and reusable Long/Short kit/.",
       "used_in": [
         "fed-rate-trap-12min",
         "short-fed-nvidia-week"
       ],
       "updated_at": "2026-12-10"
+    },
+    {
+      "id": "stickman-finance-2d-hybrid",
+      "category": "character-chart-explainer",
+      "tags": [
+        "stickman",
+        "2d",
+        "finance",
+        "charts",
+        "hybrid",
+        "british-vo",
+        "clear-2",
+        "crayon-capital",
+        "scee",
+        "nano-banana",
+        "hyperframes-2d",
+        "lip-sync",
+        "bar-chart",
+        "area-chart",
+        "ledger",
+        "multi-voice"
+      ],
+      "winning_engine": "hyperframes-2d",
+      "secondary_engines": [
+        "flow-images",
+        "reva-tts",
+        "ffmpeg-compositor"
+      ],
+      "rejected_engines": [],
+      "target_skill": "stickman-finance-2d",
+      "template": "projects/stickman-finance-2d-showcase/index.html",
+      "summary": "Zero-Adobe 2D hybrid fusing Nano Banana 3 warm storybook rooms + articulated egg-capsule stickmen (6-viseme Whisper lip-sync) with live animated parchment financial charts (comparison bars, dashed solvency limits, multi-year escalation curves, area-fill crash insets, live loss odometers), British Clear 2 narrator + multi-voice comedy skits, and CC0 multi-mood scoring (-18.5 LUFS).",
+      "baseline": {
+        "aspect_ratio": "16:9",
+        "resolution": "1920x1080",
+        "fps": 30,
+        "lufs": -18.48,
+        "render_ms_avg": 0.2,
+        "voice_narrator": "voice_ku4zdthyaei6",
+        "voice_skit": [
+          "Algenib",
+          "Puck"
+        ]
+      },
+      "used_in": [
+        "stickman-finance-2d-showcase"
+      ],
+      "updated_at": "2026-12-12"
+    },
+    {
+      "id": "editorial-datacenter-map",
+      "category": "animated-map",
+      "tags": [
+        "map",
+        "animated-map",
+        "data-center",
+        "power-grid",
+        "ercot",
+        "texas",
+        "2d",
+        "editorial",
+        "canvas2d",
+        "weird-protocol",
+        "infrastructure",
+        "finance"
+      ],
+      "winning_engine": "hyperframes-2d",
+      "secondary_engines": [
+        "d3-charts"
+      ],
+      "rejected_engines": [],
+      "target_skill": "editorial-datacenter-map",
+      "template": "patterns/editorial-datacenter-map/editorial_map_kit.js",
+      "summary": "Reusable Canvas2D editorial data-center & power-grid map engine (<2.2 ms/frame, zero shadowBlur, zero topo contours) with aspect-corrected real polygon projection, point-in-polygon scatter, speculative vs survivorModeU emerald glow, 54% transfer arcs, Batch Zero red-X strikes, and smooth camera zoom.",
+      "code_dir": "patterns/editorial-datacenter-map",
+      "code_files": [
+        "README.md",
+        "editorial_map_kit.js"
+      ],
+      "code_symbols": [
+        "EditorialMapKit.create",
+        "drawTexasMap",
+        "pointInPoly",
+        "buildSites"
+      ],
+      "code_libraries": [
+        "editorial_map_kit.js",
+        "scee_draw.js"
+      ],
+      "baseline": {
+        "aspect_ratio": "16:9",
+        "fps": 24,
+        "avg_ms_per_frame": 2.39,
+        "visual_craft_20": 20,
+        "palette": [
+          "#ffffff",
+          "#0b0e17",
+          "#dc2626",
+          "#059669",
+          "#facc15"
+        ]
+      },
+      "used_in": [
+        "texas-286-data-centers"
+      ],
+      "updated_at": "2026-12-13"
     }
   ]
 }

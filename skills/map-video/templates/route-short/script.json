@@ -1,0 +1,119 @@
+{
+    "voice":  "en-US-AndrewMultilingualNeural",
+    "rate":  "+8%",
+    "lead":  0.5,
+    "gap":  0.3,
+    "tail":  2,
+    "caption_words":  4,
+    "voice_gemini":  "en-us-enzo",
+    "segments":  [
+                     {
+                         "id":  "hook",
+                         "text":  "How did Odysseus need ten years to get home, \u003cshort pause\u003e when Troy and Ithaca are only a few days apart by ship? \u003cshort pause\u003e Follow the route.",
+                         "gap_after":  0.3,
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "ithaca",
+                         "text":  "It all starts on Ithaca, a small island off western Greece.",
+                         "gap_after":  0.3,
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "troy",
+                         "text":  "Odysseus sails east to fight at Troy, in what is now Turkey.",
+                         "gap_after":  0.3,
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "ismarus",
+                         "text":  "After the war, his first stop is Ismarus. His men raid the town, and the Cicones strike back.",
+                         "gap_after":  0.3,
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "malea",
+                         "text":  "Near Cape Malea, a storm hits the fleet,",
+                         "gap_after":  0.3,
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "cythera",
+                         "text":  "and blows the ships past Cythera, out into the open sea.",
+                         "gap_after":  0.3,
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "lotus",
+                         "text":  "Nine days later, they land among the Lotus Eaters. One bite of the fruit, and the men forget home.",
+                         "gap_after":  0.3,
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "cyclops",
+                         "text":  "In Sicily, Odysseus blinds the Cyclops Polyphemus, son of Poseidon. \u003cshort pause\u003e Now the sea god wants revenge.",
+                         "gap_after":  0.3,
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "aeolus",
+                         "text":  "Aeolus, keeper of the winds, gives him a bag of storms. His men open it, hoping for gold, and the winds blow them away.",
+                         "gap_after":  0.3,
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "laest",
+                         "text":  "The Laestrygonians, cannibal giants, smash every ship but one.",
+                         "gap_after":  0.3,
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "circe",
+                         "text":  "On Circe\u0027s island, the witch turns his men into pigs.",
+                         "gap_after":  0.3,
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "under",
+                         "text":  "At the edge of the underworld, he asks the dead prophet Tiresias the way home.",
+                         "gap_after":  0.3,
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "sirens",
+                         "text":  "He sails past the Sirens, tied to his own mast,",
+                         "gap_after":  0.3,
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "scylla",
+                         "text":  "then through Scylla and Charybdis. Scylla takes six of his men.",
+                         "gap_after":  0.3,
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "thrinacia",
+                         "text":  "On Thrinacia, his crew eats the cattle of the sun god. \u003cshort pause\u003e Zeus sinks the last ship.",
+                         "gap_after":  0.3,
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "ogygia",
+                         "text":  "Alone, he washes up on Ogygia. The nymph Calypso keeps him there for seven years.",
+                         "gap_after":  0.3,
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "scheria",
+                         "text":  "At last, the Phaeacians of Scheria carry him home.",
+                         "gap_after":  0.3,
+                         "pause_after":  "none"
+                     },
+                     {
+                         "id":  "home",
+                         "text":  "Ten years at war. Ten years lost at sea. \u003cshort pause\u003e A trip of a few weeks became the Odyssey.",
+                         "gap_after":  0.3,
+                         "pause_after":  "none"
+                     }
+                 ]
+}

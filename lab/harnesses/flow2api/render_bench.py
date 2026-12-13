@@ -70,7 +70,6 @@ def main(argv=None):
     reva_flow = _load_reva_flow(here)
     aspect = spec.get("aspect") or cfg.get("aspect_ratio") or "16:9"
     kind = a.kind or spec.get("kind") or "image"
-    model = a.model or spec.get("model") or ""
     size = a.size or spec.get("size") or ""
     seconds = a.seconds or float(spec.get("seconds") or cfg.get("duration_sec") or 6.0)
     app_dir = cfg.get("app_dir") or None
@@ -96,26 +95,63 @@ def main(argv=None):
                 for i in range(max(1, len(times)))
             ]
 
-    out_files = []
-    for j in jobs:
+    batch_jobs = []
+    for idx, j in enumerate(jobs):
         j_kind = j.get("kind") or kind
-        j_out = os.path.join(here, j.get("out") or ("out.mp4" if j_kind == "video" else "out_0.png"))
-        j_refs = [os.path.join(here, r) if not os.path.isabs(r) else r for r in (j.get("refs") or [])]
-        res = reva_flow.generate(
-            j["prompt"],
-            j_out,
-            kind=j_kind,
-            model=j.get("model") or model or None,
-            aspect=j.get("aspect") or aspect,
-            seconds=float(j.get("seconds") or seconds),
-            size=j.get("size") or size,
-            refs=j_refs,
+        j_out = os.path.join(here, j.get("out") or ("out.mp4" if j_kind == "video" else f"out_{idx}.png"))
+        j_refs = [os.path.join(here, r) for r in (j.get("refs", spec.get("refs")) or [])]
+        saved_model = j.get("model") or spec.get("model") or ""
+        j_model = a.model or saved_model or ""
+        j_size = j.get("size") or size
+        if j_kind in ("image", "png", "svg") and not a.model:
+            j_model = ""
+            j_size = j_size or reva_flow.image_selection(saved_model)[1]
+        batch_jobs.append({
+            "id": j.get("id") or f"shot_{idx + 1}",
+            "kind": j_kind,
+            "prompt": j["prompt"],
+            "out": j_out,
+            "model": j_model,
+            "aspect": j.get("aspect") or aspect,
+            "seconds": float(j.get("seconds") or seconds),
+            "size": j_size,
+            "refs": j_refs,
+        })
+
+    if len(batch_jobs) > 1 and hasattr(reva_flow, "generate_batch"):
+        bres = reva_flow.generate_batch(
+            batch_jobs,
+            base_dir=here,
+            out_dir=here,
             verify=a.verify,
             visible=a.visible,
+            continue_on_error=False,
             app_dir=app_dir,
         )
-        print(f"generated {res.get('kind')} [{res.get('model')}] -> {res.get('out_file')} ({res.get('bytes', 0)} bytes)")
-        out_files.append(res["out_file"])
+        out_files = []
+        for r in bres.get("results") or []:
+            if not r.get("ok"):
+                raise SystemExit(r.get("error") or f"batch shot {r.get('id')} failed")
+            print(f"generated {r.get('kind')} [{r.get('model')}] -> {r.get('out_file')} ({r.get('bytes', 0)} bytes)")
+            out_files.append(r["out_file"])
+    else:
+        out_files = []
+        for bj in batch_jobs:
+            res = reva_flow.generate(
+                bj["prompt"],
+                bj["out"],
+                kind=bj["kind"],
+                model=bj["model"] or None,
+                aspect=bj["aspect"],
+                seconds=bj["seconds"],
+                size=bj["size"],
+                refs=bj["refs"],
+                verify=a.verify,
+                visible=a.visible,
+                app_dir=app_dir,
+            )
+            print(f"generated {res.get('kind')} [{res.get('model')}] -> {res.get('out_file')} ({res.get('bytes', 0)} bytes)")
+            out_files.append(res["out_file"])
 
     study = cfg.get("study") or "<study>"
     tech = cfg.get("technique") or "<technique>"
