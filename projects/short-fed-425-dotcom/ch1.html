@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Fed Raised To 4.25% Dec 9 — Is AI The New Dot-Com? (Weird Protocol Short 9:16)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px; height: 1920px; overflow: hidden;
+    background: #ffffff;
+  }
+  #fx {
+    display: block; width: 1080px; height: 1920px;
+    background: #ffffff;
+  }
+</style>
+</head>
+<body>
+<canvas id="fx" width="1080" height="1920"></canvas>
+<script src="shared/scee_draw.js"></script>
+<script src="shared/rigs/sheets/document_point.js"></script>
+<script>
+"use strict";
+
+const DUR = 54.70;
+window.DUR = DUR;
+window.EV = [
+  { t: 2.52,  sfx: "pop_clean",       note: "4.25% Dec 9 rate pop" },
+  { t: 6.95,  sfx: "comic_boing",     note: "2000 Dot-Com bubble pops" },
+  { t: 7.60,  sfx: "paper_rustle",    note: "Real Dec 9 2026 FOMC statement slides in" },
+  { t: 11.80, sfx: "marker_scribble", note: "Highlighter sweeps inflation & capex" },
+  { t: 14.60, sfx: "paper_swipe",     note: "Rewind to May 16 2000 FOMC statement" },
+  { t: 18.37, sfx: "vine_boom",       note: "Nasdaq -78% cliff + DOT-COM POP stamp" },
+  { t: 20.62, sfx: "pop_clean",       note: "Deadpan Cat jump-cut" },
+  { t: 30.38, sfx: "cash_chime",      note: "$700 billion real cash into Nvidia chips" },
+  { t: 39.17, sfx: "swish",           note: "4.25% iron weight tips the seesaw" },
+  { t: 53.95, sfx: "coin_clink",      note: "On the clock closing punchline" },
+];
+
+const canvas = document.getElementById("fx");
+const ctx = canvas.getContext("2d");
+const W = 1080, H = 1920;
+const INK = "#111827";
+const HAND_FONT = `"Segoe Print", "Comic Sans MS", cursive`;
+const MARKER_FONT = `"Comic Sans MS", "Segoe Print", cursive`;
+
+const DOCUMENT_POINT = window.WEIRDO_DOCUMENT_POINT;
+const documentPointPageKeys = DOCUMENT_POINT.pages.map((_, i) => "document_point_page_" + i);
+
+const SPRITES = {
+  ...Object.fromEntries(DOCUMENT_POINT.pages.map((file, i) => [
+    documentPointPageKeys[i], "shared/rigs/sheets/" + file,
+  ])),
+  weirdo_banker:   "shared/sprites/weirdo_banker_lever.png",
+  weirdo_shock:    "shared/sprites/weirdo_shock_head_grab.png",
+  weirdo_peek:     "shared/sprites/weirdo_upside_down_peek.png",
+  weirdo_reading:  "shared/sprites/weirdo_reading_doc.png",
+  weirdo_wrecked:  "shared/sprites/weirdo_trader_wrecked.png",
+  weirdo_lawyer:   "shared/sprites/weirdo_lawyer_sweat.png",
+  weirdo_thinking: "shared/sprites/weirdo_thinking_glasses.png",
+  weirdo_smug:     "shared/sprites/weirdo_smug_shades.png",
+  weirdo_talk:     "shared/sprites/weirdo_idle_talk.png",
+  weirdo_blink:    "shared/sprites/weirdo_idle_blink.png",
+  cat_deadpan:     "shared/sprites/cat_unimpressed.png",
+  frog_greedy:     "shared/sprites/frog_greedy.png",
+  frog_panic:      "shared/sprites/frog_panic.png",
+  capy_money:      "shared/sprites/capy_money.png",
+  robot_ai:        "shared/sprites/robot_ai.png",
+  // Freshly captured live .gov Federal Reserve primary documents
+  fomc_2026:       "assets/docs/fomc_2026_dec9_plate.png",
+  fomc_2000:       "assets/docs/fomc_2000_may16_plate.png",
+};
+
+let d = null;
+let documentPointPages;
+
+// ---- Custom topic-specific hand-drawn helpers (6-fps boil, 0 shadowBlur) ----
+
+function drawDocumentPoint(t) {
+  const { fps, origin, frames } = DOCUMENT_POINT;
+  const frameIndex = d.clamp(Math.floor((t - 7.52) * fps + 1e-8), 0, frames.length - 1);
+  const [page, x, y, width, height, offsetX, offsetY] = frames[frameIndex];
+
+  ctx.save();
+  // Rig origin is at the soles. Mirror the actor so the pointer faces the filing.
+  ctx.translate(770, 1605);
+  ctx.scale(-1.55, 1.55);
+  ctx.drawImage(documentPointPages[page], x, y, width, height,
+    offsetX - origin[0], offsetY - origin[1], width, height);
+  ctx.restore();
+}
+
+function drawRateThermometer(cx, cy, fillFrac, label, seed = 11) {
+  ctx.save();
+  // Outer glass tube
+  const tw = 74, th = 430;
+  d.sketchRect(cx - tw / 2, cy - th / 2, tw, th, "#f8fafc", INK, 6, seed);
+  // Mercury fill rising from bottom
+  const fh = Math.max(12, (th - 24) * d.clamp(fillFrac, 0, 1));
+  d.sketchRect(cx - tw / 2 + 12, cy + th / 2 - 12 - fh, tw - 24, fh, "#ef4444", INK, 4, seed + 2);
+  // Bottom bulb
+  ctx.fillStyle = "#dc2626";
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.arc(cx + d.jitter(seed + 4, 1.5), cy + th / 2 + 28, 62, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  // Shine dot on bulb
+  ctx.fillStyle = "rgba(255,255,255,0.65)";
+  ctx.beginPath();
+  ctx.arc(cx - 20, cy + th / 2 + 10, 14, 0, Math.PI * 2);
+  ctx.fill();
+  // Tick marks
+  const ticks = ["2%", "3%", "4%", "4.25%"];
+  ticks.forEach((tk, idx) => {
+    const ty = cy + th / 2 - 60 - idx * 105;
+    d.sketchLine(cx + tw / 2 + 6, ty, cx + tw / 2 + 28, ty, INK, 4.5, seed + 10 + idx);
+    ctx.fillStyle = idx === 3 ? "#dc2626" : "#475569";
+    ctx.font = idx === 3 ? `900 34px ${MARKER_FONT}` : `700 26px ${HAND_FONT}`;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText(tk, cx + tw / 2 + 38, ty);
+  });
+  // Top badge (generous clearance above burst rays)
+  ctx.fillStyle = "#dc2626";
+  ctx.font = `900 34px ${MARKER_FONT}`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "bottom";
+  ctx.fillText(label, cx, cy - th / 2 - 82);
+  ctx.restore();
+}
+
+function drawComicBurst(cx, cy, r, prog, col = "#ef4444", seed = 55) {
+  if (prog <= 0.01) return;
+  const rays = 12;
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.strokeStyle = col;
+  ctx.lineWidth = 7;
+  ctx.lineCap = "round";
+  for (let i = 0; i < rays; i++) {
+    const a = (i / rays) * Math.PI * 2 + 0.12;
+    const r0 = r * d.lerp(0.35, 0.72, prog);
+    const r1 = r * d.lerp(0.65, 1.38, prog) + d.jitter(seed + i, 8);
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(a) * r0, Math.sin(a) * r0);
+    ctx.lineTo(Math.cos(a) * r1, Math.sin(a) * r1);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawGreenCheck(cx, cy, sz, prog) {
+  const p = d.clamp(prog, 0, 1);
+  if (p <= 0.01) return;
+  const u1 = d.clamp(p * 2.2, 0, 1);
+  const u2 = d.clamp((p - 0.42) / 0.58, 0, 1);
+  const x0 = cx - sz * 0.45, y0 = cy + sz * 0.04;
+  const x1 = cx - sz * 0.12, y1 = cy + sz * 0.38;
+  const x2 = cx + sz * 0.50, y2 = cy - sz * 0.36;
+  ctx.save();
+  ctx.strokeStyle = "#15803d";
+  ctx.lineWidth = 14;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.beginPath();
+  ctx.moveTo(x0, y0);
+  ctx.lineTo(d.lerp(x0, x1, u1), d.lerp(y0, y1, u1));
+  if (u2 > 0) ctx.lineTo(d.lerp(x1, x2, u2), d.lerp(y1, y2, u2));
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawServerRack(x, y, w, h, label, seed = 301) {
+  d.sketchRect(x, y, w, h, "#cbd5e1", INK, 5, seed);
+  const slots = 4;
+  for (let i = 0; i < slots; i++) {
+    const sy = y + 18 + i * ((h - 36) / slots);
+    d.sketchRect(x + 12, sy, w - 24, 24, "#1e293b", INK, 3, seed + 5 + i);
+    // Blinking green/amber LED dot
+    ctx.fillStyle = i % 2 === 0 ? "#4ade80" : "#facc15";
+    ctx.beginPath();
+    ctx.arc(x + w - 28, sy + 12, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  if (label) {
+    ctx.fillStyle = INK;
+    ctx.font = `900 22px ${MARKER_FONT}`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    ctx.fillText(label, x + w / 2, y + h + 8);
+  }
+}
+
+function drawStopwatch(cx, cy, r, t, dialLabel, seed = 410) {
+  ctx.save();
+  const ring = Math.sin(t * 26) * 0.05;
+  ctx.translate(cx, cy);
+  ctx.rotate(ring);
+  // Top crown & twin alarm bells
+  d.sketchRect(-22, -r - 44, 44, 34, "#94a3b8", INK, 5, seed);
+  ctx.fillStyle = "#facc15";
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 5.5;
+  ctx.beginPath();
+  ctx.arc(-r * 0.72, -r * 0.78, 42, Math.PI * 0.65, Math.PI * 1.95);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(r * 0.72, -r * 0.78, 42, Math.PI * 1.05, Math.PI * 2.35);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  // Clock body
+  ctx.fillStyle = "#ffffff";
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 8;
+  ctx.beginPath();
+  ctx.arc(d.jitter(seed + 2, 1.5), d.jitter(seed + 3, 1.5), r, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  // Red urgency wedge sweeping clockwise
+  const sweepAng = -Math.PI / 2 + ((t - 51.08) * 1.35) % (Math.PI * 2);
+  ctx.fillStyle = "rgba(220, 38, 38, 0.16)";
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.arc(0, 0, r - 12, -Math.PI / 2, sweepAng);
+  ctx.closePath();
+  ctx.fill();
+  // Hour ticks
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2;
+    const r0 = i % 3 === 0 ? r - 30 : r - 20;
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = i % 3 === 0 ? 5.5 : 3.5;
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(a) * r0, Math.sin(a) * r0);
+    ctx.lineTo(Math.cos(a) * (r - 8), Math.sin(a) * (r - 8));
+    ctx.stroke();
+  }
+  // Sweeping hand
+  ctx.strokeStyle = "#dc2626";
+  ctx.lineWidth = 8;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(Math.cos(sweepAng) * (r - 36), Math.sin(sweepAng) * (r - 36));
+  ctx.stroke();
+  // Center pin
+  ctx.fillStyle = INK;
+  ctx.beginPath();
+  ctx.arc(0, 0, 12, 0, Math.PI * 2);
+  ctx.fill();
+  // Dial label
+  ctx.fillStyle = "#dc2626";
+  ctx.font = `900 44px ${MARKER_FONT}`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(dialLabel, 0, r * 0.44);
+  ctx.restore();
+}
+
+// ---- 13 Beats choreographed to exact Whisper word timestamps ----
+
+// BEAT 1 (0.00 - 3.80): Hook — Dec 9 Fed hiked rates to 4.25%
+function beat1(t) {
+  d.clearWhite();
+  d.drawHandStory(t, [
+    [{ txt: "On December 9th,", at: 0.06, size: 58 }],
+    [{ txt: "the Fed hiked rates to", at: 1.22, size: 54 }],
+    [{ txt: "4.25%", at: 2.50, size: 132, col: "#dc2626", bold: true, tilt: -0.03 }],
+  ], 240, 108);
+
+  const rise = d.easeOut(d.inv(t, 0.35, 2.85));
+  drawRateThermometer(225, 1175, 0.25 + 0.72 * rise, "DEC 9 HIKE", 11);
+
+  // Comic upward arrow + banker pulling lever
+  d.drawCurvedArrow(475, 1215, 425, 975, { progress: d.inv(t, 1.65, 2.65), bend: 38, col: "#dc2626", lw: 7, seed: 18 });
+  const pop = d.popEntrance(t, 0.20, 0.30);
+  d.drawSprite("weirdo_banker", 745, 1295 + Math.sin(t * 7) * 8, 480 * pop.scale, Math.sin(t * 4) * 0.03);
+
+  if (t >= 2.52) {
+    drawComicBurst(225, 965, 72, d.inv(t, 2.52, 3.15), "#dc2626", 19);
+    d.drawSpeechBubble(740, 845, 340, 128, 705, 1020, "HIKE #2\nIN 2026!", 36, "#dc2626", 22);
+  }
+}
+
+// BEAT 2 (3.80 - 7.52): Last time they hiked into a tech boom? 2000 — Dot-Com popped!
+function beat2(t) {
+  d.clearWhite();
+  d.drawHandStory(t, [
+    [{ txt: "Last time they hiked", at: 3.82, size: 54 }],
+    [{ txt: "into a tech boom?", at: 4.55, size: 56 }],
+    [{ txt: "2000", at: 5.26, size: 138, col: "#dc2626", bold: true, tilt: -0.025 }],
+    [{ txt: "right before Dot-Com popped!", at: 6.03, size: 50, col: "#111827" }],
+  ], 210, 98);
+
+  const popAt = 6.95;
+  const cx = 360, cy = 1045;
+  if (t < popAt) {
+    // Inflating Dot-Com bubble trembling as it approaches pop
+    const infl = d.easeOut(d.inv(t, 4.10, popAt));
+    const rad = d.lerp(115, 215, infl);
+    const shake = t > 6.0 ? Math.sin(t * 55) * 6 : 0;
+    ctx.save();
+    ctx.fillStyle = "#fef08a";
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 6.5;
+    ctx.beginPath();
+    ctx.arc(cx + shake, cy + d.jitter(31, 2.5), rad, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    // Glint
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 8;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.arc(cx + shake, cy, rad * 0.74, -Math.PI * 0.80, -Math.PI * 0.50);
+    ctx.stroke();
+    ctx.fillStyle = "#dc2626";
+    ctx.font = `900 46px ${MARKER_FONT}`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("DOT-COM", cx + shake, cy - 16);
+    ctx.fillStyle = INK;
+    ctx.font = `700 34px ${HAND_FONT}`;
+    ctx.fillText("2000 BUBBLE", cx + shake, cy + 38);
+    ctx.restore();
+  } else {
+    // POP!! Comic burst + "POP!" jagged shout
+    const bp = d.inv(t, popAt, popAt + 0.50);
+    drawComicBurst(cx, cy, 175, bp, "#dc2626", 35);
+    d.drawRubberStamp(cx, cy, "POP!!", { progress: d.inv(t, popAt, popAt + 0.22), col: "#dc2626", rot: -0.14, fontSize: 72, seed: 36 });
+  }
+
+  // Big shocked Little Weirdo on right
+  const wPop = d.popEntrance(t, 5.20, 0.25);
+  d.drawSprite("weirdo_shock", 760, 1345 + Math.sin(t * 10) * 7, 460 * Math.max(0.65, wPop.scale), Math.sin(t * 6) * 0.04);
+  if (t >= 5.35) {
+    d.drawSpeechBubble(765, 955, 340, 128, 745, 1110, "2000\nAGAIN?!", 40, "#dc2626", 39);
+  }
+}
+
+// BEAT 3 (7.52 - 11.44): Real Dec 9, 2026 FOMC Statement — Unanimous 12-0 vote
+function beat3(t) {
+  d.clearWhite();
+  const slide = d.easeOut(d.inv(t, 7.52, 8.05));
+  const docY = d.lerp(570, 520, slide);
+
+  // Calibrated normalized coords on fomc_2026_dec9_plate.png (676x660)
+  d.drawRawFiling("fomc_2026", 20, docY, 1040, 610, 1.0, 0, [
+    { rx: 0.036, ry: 0.114, rw: 0.220, rh: 0.028, col: "rgba(110,231,183,0.58)", u: d.inv(t, 8.10, 8.80) }, // December 09, 2026
+    { rx: 0.036, ry: 0.398, rw: 0.140, rh: 0.028, col: "rgba(250,204,21,0.62)",  u: d.inv(t, 9.85, 10.65) }, // a 12-0 vote:
+    { rx: 0.036, ry: 0.483, rw: 0.455, rh: 0.031, col: "rgba(110,231,183,0.58)", u: d.inv(t, 8.95, 9.75) }, // 1/4 percentage point to 4 to 4-1/4 percent
+  ]);
+
+  drawDocumentPoint(t);
+
+  d.drawHandStory(t, [
+    [{ txt: "Pull up the REAL Dec 9th", at: 7.54, size: 50 }],
+    [{ txt: "FOMC STATEMENT", at: 8.85, size: 68, col: "#111827", bold: true }],
+    [{ txt: "UNANIMOUS 12-0 VOTE", at: 9.79, size: 68, col: "#dc2626", bold: true, tilt: -0.02 }],
+  ], 195, 86, true);
+}
+
+// BEAT 4 (11.44 - 14.44): Zoom on Dec 9 FOMC — Inflation elevated + capital investment booms
+function beat4(t) {
+  d.clearWhite();
+  const z = d.lerp(1.00, 1.04, d.inv(t, 11.44, 14.44));
+  const panY = d.lerp(-180, -235, d.inv(t, 11.44, 14.44));
+
+  d.drawRawFiling("fomc_2026", 16, 535, 1048, 920, z, panY, [
+    { rx: 0.036, ry: 0.754, rw: 0.295, rh: 0.032, col: "rgba(250,204,21,0.62)",  u: d.inv(t, 11.48, 12.40) }, // Inflation remains elevated.
+    { rx: 0.036, ry: 0.671, rw: 0.650, rh: 0.032, col: "rgba(110,231,183,0.60)", u: d.inv(t, 12.95, 13.95) }, // Productivity growth is strong, and capital investment is robust.
+  ]);
+
+  // Magnifier sweeping cleanly from "Inflation remains elevated" up to "capital investment is robust"
+  const magU = d.easeInOut(d.inv(t, 12.75, 13.55));
+  d.drawMagnifier(d.lerp(240, 520, magU), d.lerp(1135, 1020, magU), 88, { angle: 0.72, seed: 61 });
+
+  // Signature Casual Finance upside-down top-right peek (clear of headline!)
+  const peekU = d.easeBack(d.inv(t, 11.55, 12.05));
+  d.drawSprite("weirdo_peek", 930, d.lerp(-70, 115, peekU), 245, 0.04);
+
+  // Subtle source caption at bottom
+  ctx.fillStyle = "#64748b";
+  ctx.font = `700 28px ${HAND_FONT}`;
+  ctx.textAlign = "center";
+  ctx.fillText("Source: federalreserve.gov — Dec 9, 2026", W / 2, 1545);
+
+  d.drawHandStory(t, [
+    [{ txt: "Inflation still", at: 11.44, size: 52 }, { txt: "ELEVATED", at: 12.22, size: 64, col: "#dc2626", bold: true, tilt: -0.02 }],
+    [{ txt: "while capital investment", at: 12.78, size: 48 }],
+    [{ txt: "BOOMS!", at: 13.90, size: 84, col: "#15803d", bold: true, tilt: 0.02 }],
+  ], 275, 86, true);
+}
+
+// BEAT 5 (14.44 - 17.35): Vintage May 16, 2000 FOMC Statement — 6.5%
+function beat5(t) {
+  d.clearWhite();
+  const slide = d.easeOut(d.inv(t, 14.44, 14.90));
+  const docY = d.lerp(660, 500, slide);
+
+  // Calibrated normalized coords on fomc_2000_may16_plate.png (640x625)
+  d.drawRawFiling("fomc_2000", 20, docY, 1040, 1020, 1.0, 0, [
+    { rx: 0.010, ry: 0.175, rw: 0.340, rh: 0.030, col: "rgba(250,204,21,0.62)",  u: d.inv(t, 14.88, 15.55) }, // Release Date: May 16, 2000
+    { rx: 0.015, ry: 0.391, rw: 0.375, rh: 0.030, col: "rgba(110,231,183,0.62)", u: d.inv(t, 16.15, 16.95) }, // by 50 basis points to 6-1/2 percent.
+  ]);
+
+  // Curved crimson arrow pointing straight to 6-1/2 percent (clear of Weirdo)
+  const targetY = docY + 1015 * 0.405;
+  d.drawCurvedArrow(590, 1140, 415, targetY + 18, { progress: d.inv(t, 16.10, 16.85), bend: 45, col: "#dc2626", lw: 7, seed: 74 });
+  d.drawSprite("weirdo_reading", 775, 1515 + Math.sin(t * 6) * 5, 435, -0.02);
+
+  d.drawHandStory(t, [
+    [{ txt: "Now check", at: 14.46, size: 54 }, { txt: "May 2000:", at: 14.91, size: 68, col: "#b45309", bold: true }],
+    [{ txt: "rates hit", at: 16.07, size: 56 }, { txt: "6.5%", at: 16.55, size: 108, col: "#dc2626", bold: true, tilt: -0.03 }],
+  ], 215, 102, true);
+}
+
+// BEAT 6 (17.35 - 19.12): Nasdaq crashed -78% cliff + DOT-COM POP stamp
+function beat6(t) {
+  d.clearWhite();
+  d.drawHandStory(t, [
+    [{ txt: "and the Nasdaq crashed", at: 17.37, size: 54 }],
+    [{ txt: "-78%", at: 18.30, size: 146, col: "#dc2626", bold: true, tilt: -0.03 }],
+  ], 230, 118);
+
+  d.drawHandLineChart(75, 590, 930, 580, [
+    { label: "1998", value: 1800 },
+    { label: "1999", value: 3200 },
+    { label: "Mar '00", value: 5048 },
+    { label: "2001", value: 2100 },
+    { label: "2002", value: 1114 },
+  ], {
+    t, startAt: 17.36, drawDur: 1.05,
+    title: "NASDAQ COMPOSITE (1998-2002)",
+    col: "#dc2626", fillCol: "rgba(220,38,38,0.14)",
+    minVal: 800, maxVal: 5900,
+    threshold: { value: 5048, label: "PEAK 5,048", col: "#b45309" },
+    callout: { idx: 4, text: "-78% WIPEOUT", col: "#dc2626" },
+    seed: 82,
+  });
+
+  if (t >= 18.35) {
+    d.drawRubberStamp(540, 880, "DOT-COM POP", { progress: d.inv(t, 18.35, 18.62), col: "#dc2626", rot: -0.14, fontSize: 64, seed: 85 });
+  }
+  d.drawSprite("weirdo_wrecked", 540, 1480 + Math.sin(t * 14) * 6, 440, Math.sin(t * 10) * 0.05);
+}
+
+// BEAT 7 (19.12 - 22.28): "So is AI next?" -> Instant Deadpan Cat Jump-Cut!
+function beat7(t) {
+  d.clearWhite();
+  if (t < 20.60) {
+    d.drawHandStory(t, [
+      [{ txt: "So is", at: 19.14, size: 64 }, { txt: "AI", at: 19.52, size: 96, col: "#dc2626", bold: true }],
+      [{ txt: "NEXT?!", at: 19.74, size: 118, col: "#dc2626", bold: true, tilt: -0.03 }],
+    ], 310, 122);
+    const rot = Math.sin(t * 9) * 0.08;
+    d.drawSprite("robot_ai", 310, 1140 + Math.sin(t * 10) * 10, 340, rot);
+    d.drawSprite("weirdo_shock", 755, 1160 + Math.cos(t * 10) * 10, 420, -rot * 0.6);
+    // Giant red question mark between them
+    ctx.save();
+    ctx.fillStyle = "#dc2626";
+    ctx.font = `900 220px ${MARKER_FONT}`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("?", 535, 895 + Math.sin(t * 12) * 10);
+    ctx.restore();
+  } else {
+    // Instant Monkey Explains deadpan Cat jump-cut!
+    const pop = d.popEntrance(t, 20.60, 0.16);
+    d.drawHandStory(t, [
+      [{ txt: "Wait —", at: 20.62, size: 74, col: "#dc2626", bold: true }],
+      [{ txt: "check who's", at: 20.86, size: 58 }, { txt: "ACTUALLY", at: 21.42, size: 70, col: "#15803d", bold: true }],
+      [{ txt: "buying.", at: 21.76, size: 68, bold: true }],
+    ], 240, 96);
+    d.drawSprite("cat_deadpan", 540, 1245, 600 * Math.max(0.82, pop.scale), 0);
+    d.drawSpeechBubble(775, 765, 360, 134, 635, 945, "Hold on...\ncheck receipts.", 36, INK, 91);
+  }
+}
+
+// BEAT 8 (22.28 - 27.20): Skit — 2000 Cisco 140x P/E Hot-Air Balloon + Broke Startups
+function beat8(t) {
+  d.clearWhite();
+  d.drawHandStory(t, [
+    [{ txt: "In 2000, Cisco traded above", at: 22.30, size: 48 }],
+    [{ txt: "140x EARNINGS", at: 24.00, size: 96, col: "#dc2626", bold: true, tilt: -0.025 }],
+    [{ txt: "selling gear to broke startups.", at: 25.39, size: 48 }],
+  ], 210, 94);
+
+  const bob = Math.sin(t * 5) * 14;
+  const bx = 435, by = 845 + bob;
+  const infl = d.lerp(0.86, 1.08, d.inv(t, 22.30, 26.80));
+  const rx = 205 * infl, ry = 225 * infl;
+
+  // Strings from balloon to shaky cardboard piggybank basket
+  d.sketchLine(bx - 60, by + ry - 10, bx - 40, 1240, INK, 4.5, 121);
+  d.sketchLine(bx + 60, by + ry - 10, bx + 40, 1240, INK, 4.5, 122);
+
+  // Overinflated 140x P/E Hot-Air Balloon
+  ctx.save();
+  ctx.fillStyle = "#fca5a5";
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 6.5;
+  ctx.beginPath();
+  ctx.ellipse(bx, by, rx, ry, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  // Vertical balloon stripes
+  ctx.strokeStyle = "rgba(185, 28, 28, 0.35)";
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.ellipse(bx, by, rx * 0.50, ry, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  // Text inside balloon
+  ctx.fillStyle = INK;
+  ctx.font = `900 48px ${MARKER_FONT}`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("CISCO (2000)", bx, by - 48);
+  ctx.fillStyle = "#b91c1c";
+  ctx.font = `900 72px ${MARKER_FONT}`;
+  ctx.fillText("140x P/E!", bx, by + 26);
+  ctx.restore();
+
+  // Cardboard box basket: BROKE STARTUPS / $0 PROFIT
+  d.sketchRect(bx - 155, 1235, 310, 170, "#fef3c7", INK, 5.5, 125);
+  ctx.fillStyle = "#92400e";
+  ctx.font = `900 32px ${MARKER_FONT}`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("PETS.COM", bx, 1288);
+  ctx.fillStyle = "#dc2626";
+  ctx.font = `900 38px ${MARKER_FONT}`;
+  ctx.fillText("$0 PROFIT", bx, 1348);
+
+  // Greedy frog pumping air into the balloon on the right
+  const pumpY = Math.sin(t * 16) * 14;
+  d.drawSprite("frog_greedy", 830, 1345 + pumpY * 0.4, 340, -0.04);
+  // Hand-drawn air hose
+  d.sketchLine(710, 1330, bx + rx * 0.72, by + ry * 0.52, "#475569", 6, 129);
+  if (t >= 25.4) {
+    d.drawSketchedPaper(835, 1020 + Math.sin(t * 7) * 8, 210, 230, "IOU!!", "#dc2626", 0.12, 132);
+  }
+}
+
+// BEAT 9 (27.20 - 34.04): Today — MSFT/GOOG/AMZN/META pour $700B+/yr real cash into Nvidia chips
+function beat9(t) {
+  d.clearWhite();
+  d.drawHandStory(t, [
+    [{ txt: "Today:", at: 27.22, size: 50 }, { txt: "Big Tech pours", at: 27.62, size: 50 }],
+    [{ txt: "$700 BILLION / YR", at: 30.35, size: 88, col: "#15803d", bold: true, tilt: -0.02 }],
+    [{ txt: "in REAL CASH into Nvidia chips.", at: 31.94, size: 46, col: "#111827" }],
+  ], 195, 92);
+
+  // Hand-drawn 4-Hyperscaler 2026 Capex Bar Chart popping in exact voice order!
+  d.drawHandBarChart(75, 515, 930, 455, [
+    { label: "MSFT", value: 185, display: "$185B", col: "#93c5fd", textCol: "#1d4ed8", at: 27.62 },
+    { label: "GOOG", value: 190, display: "$190B", col: "#fde047", textCol: "#a16207", at: 28.37 },
+    { label: "AMZN", value: 210, display: "$210B", col: "#fdba74", textCol: "#c2410c", at: 28.91 },
+    { label: "META", value: 130, display: "$130B", col: "#86efac", textCol: "#15803d", at: 29.53 },
+  ], {
+    t, title: "2026 AI CAPEX (REAL CASH FLOW)", maxVal: 245, barAnimDur: 0.40, seed: 140,
+  });
+
+  // Curved cash pipeline pouring straight into Nvidia GPU chips
+  d.drawCurvedArrow(290, 1005, 650, 1185, { progress: d.inv(t, 30.25, 31.40), bend: -55, col: "#15803d", lw: 8, seed: 148 });
+  // Animated flying dollar bills along the pipeline
+  for (let i = 0; i < 4; i++) {
+    const bu = ((t - 30.1 + i * 0.45) % 1.8) / 1.8;
+    if (t >= 30.3 && bu > 0) {
+      const bx = d.lerp(240, 640, bu);
+      const by = d.lerp(1030, 1215, bu) - Math.sin(bu * Math.PI) * 95;
+      d.drawCashBill(bx, by, Math.sin(t * 6 + i) * 0.25, 0.92, "$", "#86efac");
+    }
+  }
+
+  // Glowing stack of Nvidia GPU chips on bottom-right + Capybara Money on left
+  d.drawSprite("capy_money", 265, 1435 + Math.sin(t * 5) * 6, 360, 0.02);
+  const gPop = d.popEntrance(t, 32.80, 0.30);
+  if (gPop.scale > 0.02) {
+    d.drawGpuChip(710, 1345, -0.08, 1.55 * gPop.scale);
+    d.drawGpuChip(835, 1425, 0.09, 1.55 * gPop.scale);
+    d.drawGpuChip(755, 1515, -0.04, 1.55 * gPop.scale);
+    ctx.fillStyle = "#15803d";
+    ctx.font = `900 42px ${MARKER_FONT}`;
+    ctx.textAlign = "center";
+    ctx.fillText("NVIDIA GPUs", 765, 1630);
+  }
+}
+
+// BEAT 10 (34.04 - 38.97): The Catch — Casual Desk + $700B Data Centers Depreciate For Years
+function beat10(t) {
+  d.clearWhite();
+  d.drawHandStory(t, [
+    [{ txt: "Here's the catch nobody mentions:", at: 34.06, size: 46 }],
+    [{ txt: "$700B DATA CENTERS", at: 35.90, size: 78, col: "#dc2626", bold: true, tilt: -0.02 }],
+    [{ txt: "depreciates for YEARS...", at: 37.77, size: 54, col: "#111827" }],
+  ], 195, 92);
+
+  // Hand-drawn depreciating server racks on left (clean margin above Weirdo!)
+  const rPop = d.popEntrance(t, 35.80, 0.28);
+  if (rPop.scale > 0.02) {
+    drawServerRack(82, 540, 145, 248, "YR 1-2", 210);
+    drawServerRack(252, 540, 145, 248, "YR 3-4", 220);
+    drawServerRack(422, 540, 145, 248, "YR 5-6", 230);
+    // Downward red depreciation arrow across all 3 racks
+    d.drawCurvedArrow(110, 515, 565, 835, { progress: d.inv(t, 37.40, 38.60), bend: -32, col: "#dc2626", lw: 7.5, seed: 235 });
+    ctx.fillStyle = "#dc2626";
+    ctx.font = `900 32px ${MARKER_FONT}`;
+    ctx.textAlign = "center";
+    ctx.fillText("COSTS KEEP ROLLING!", 325, 875);
+  }
+
+  // Sweating Weirdo behind classic Casual Finance wooden desk holding CAPEX BILL
+  d.drawSprite("weirdo_lawyer", 500, 1235 + Math.sin(t * 8) * 6, 425, Math.sin(t * 4) * 0.02);
+  d.drawCasualDesk(1380);
+  const pPop = d.popEntrance(t, 34.50, 0.30);
+  if (pPop.scale > 0.02) {
+    d.drawSketchedPaper(835, 765 + Math.sin(t * 5) * 6, 275 * pPop.scale, 330 * pPop.scale, "CAPEX BILL", "#dc2626", 0.08, 240);
+  }
+}
+
+// BEAT 11 (38.97 - 45.35): Skit — 4.25% Iron Weight Tips the Seesaw & Squeezes Giants!
+function beat11(t) {
+  d.clearWhite();
+  d.drawHandStory(t, [
+    [{ txt: "4.25% MONEY", at: 39.15, size: 84, col: "#dc2626", bold: true, tilt: -0.02 }],
+    [{ txt: "makes patience expensive.", at: 40.30, size: 50 }],
+    [{ txt: "If AI revenue lags ->", at: 42.02, size: 48 }, { txt: "SQUEEZED!", at: 44.50, size: 68, col: "#dc2626", bold: true }],
+  ], 195, 90);
+
+  // Physics seesaw tilting sharply left when 4.25% weight slams down!
+  const dropU = d.easeOut(d.inv(t, 39.17, 39.85));
+  const tilt = d.lerp(0.05, -0.26, d.easeBack(d.inv(t, 39.55, 40.45))) + Math.sin(t * 5) * 0.015;
+  const fx = 540, fy = 1265;
+
+  // Fulcrum triangle
+  ctx.save();
+  ctx.fillStyle = "#cbd5e1";
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 6;
+  ctx.lineJoin = "round";
+  ctx.beginPath();
+  ctx.moveTo(fx, fy);
+  ctx.lineTo(fx - 75, fy + 135);
+  ctx.lineTo(fx + 75, fy + 135);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+
+  // Tilting wooden seesaw beam + loads
+  ctx.save();
+  ctx.translate(fx, fy);
+  ctx.rotate(tilt);
+  d.sketchRect(-430, -24, 860, 44, "#a16207", INK, 6, 260);
+  // Left heavy block: $700B CAPEX
+  d.sketchRect(-390, -195, 250, 170, "#fca5a5", INK, 5.5, 262);
+  ctx.fillStyle = "#991b1b";
+  ctx.font = `900 36px ${MARKER_FONT}`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("$700B", -265, -135);
+  ctx.fillText("CAPEX", -265, -85);
+
+  // Heavy 4.25% FED iron weight dropping onto the left stack!
+  const wy = d.lerp(-520, -335, dropU);
+  d.sketchRect(-355, wy, 180, 135, "#334155", INK, 6, 265);
+  ctx.fillStyle = "#fef08a";
+  ctx.font = `900 44px ${MARKER_FONT}`;
+  ctx.fillText("4.25%", -265, wy + 52);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `900 28px ${MARKER_FONT}`;
+  ctx.fillText("FED RATE", -265, wy + 100);
+
+  // Right tiny load: AI REVENUE coin bouncing nervously
+  const coinBounce = t >= 39.65 ? Math.abs(Math.sin((t - 39.65) * 7)) * 42 : 0;
+  ctx.fillStyle = "#86efac";
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.arc(285, -82 - coinBounce, 54, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = "#166534";
+  ctx.font = `900 26px ${MARKER_FONT}`;
+  ctx.fillText("AI REV", 285, -82 - coinBounce);
+  ctx.restore();
+
+  // Bottom reaction cast getting squeezed!
+  const sq = d.inv(t, 43.4, 45.2);
+  const scaleX = d.lerp(1.0, 0.78, sq);
+  ctx.save();
+  ctx.translate(290, 1590);
+  ctx.scale(scaleX, d.lerp(1.0, 1.12, sq));
+  d.drawSprite("robot_ai", 0, 0, 290, Math.sin(t * 14) * 0.04);
+  ctx.restore();
+  d.drawSprite("frog_panic", 785, 1585 + Math.sin(t * 12) * 6, 330, 0.03);
+  if (t >= 43.6) {
+    d.drawSpeechBubble(545, 1485, 295, 110, 400, 1545, "SQUEEZED!!", 38, "#dc2626", 270);
+  }
+}
+
+// BEAT 12 (45.35 - 51.08): Verdict Whiteboard — Internet was real; watch earnings, not hype
+function beat12(t) {
+  d.clearWhite();
+  d.drawHandStory(t, [
+    [{ txt: "The internet was", at: 45.38, size: 50 }, { txt: "REAL", at: 46.30, size: 70, col: "#15803d", bold: true }],
+    [{ txt: "in 2000 — prices outran profits.", at: 46.74, size: 46 }],
+    [{ txt: "Watch", at: 49.26, size: 54 }, { txt: "EARNINGS", at: 49.66, size: 68, col: "#15803d", bold: true }, { txt: "not", at: 50.24, size: 48 }, { txt: "HYPE", at: 50.56, size: 66, col: "#dc2626", bold: true, strikeAt: 50.65 }],
+  ], 195, 92);
+
+  // Clean 2-card hand-drawn whiteboard split
+  d.sketchRect(85, 560, 425, 420, "#f0fdf4", "#15803d", 6, 290);
+  ctx.fillStyle = "#15803d";
+  ctx.font = `900 44px ${MARKER_FONT}`;
+  ctx.textAlign = "center";
+  ctx.fillText("REAL TECH", 297, 635);
+  ctx.fillStyle = INK;
+  ctx.font = `700 34px ${HAND_FONT}`;
+  ctx.fillText("Internet (2000)", 297, 705);
+  ctx.fillText("AI + GPUs (2026)", 297, 760);
+  drawGreenCheck(297, 875, 125, d.inv(t, 46.25, 47.00));
+
+  d.sketchRect(570, 560, 425, 420, "#fef2f2", "#dc2626", 6, 295);
+  ctx.fillStyle = "#dc2626";
+  ctx.font = `900 44px ${MARKER_FONT}`;
+  ctx.textAlign = "center";
+  ctx.fillText("HYPE PRICES", 782, 635);
+  ctx.fillStyle = INK;
+  ctx.font = `700 34px ${HAND_FONT}`;
+  ctx.fillText("140x P/E mania", 782, 705);
+  ctx.fillText("Zero payback", 782, 760);
+  d.drawRedMarkerX(782, 875, 130, 115, d.inv(t, 48.05, 48.75), "#dc2626", 15);
+
+  // Weirdo thinking glasses holding real earnings ledger
+  d.drawSprite("weirdo_thinking", 335, 1365 + Math.sin(t * 5) * 6, 440, -0.02);
+  d.drawSketchedPaper(760, 1320 + Math.sin(t * 4) * 6, 300, 360, "EARNINGS", "#15803d", 0.06, 299);
+}
+
+// BEAT 13 (51.08 - 54.70): Closing Payoff — At 4.25%, AI isn't fake... it's just ON THE CLOCK!
+function beat13(t) {
+  d.clearWhite();
+  d.drawHandStory(t, [
+    [{ txt: "At", at: 51.10, size: 60 }, { txt: "4.25%", at: 51.20, size: 112, col: "#dc2626", bold: true, tilt: -0.025 }],
+    [{ txt: "AI isn't", at: 52.40, size: 60 }, { txt: "FAKE...", at: 52.95, size: 78, col: "#64748b", bold: true, strikeAt: 53.22 }],
+    [{ txt: "it's just", at: 53.62, size: 58 }, { txt: "ON THE CLOCK.", at: 53.90, size: 84, col: "#dc2626", bold: true, tilt: -0.02 }],
+  ], 215, 108);
+
+  // Hand-drawn ringing 4.25% stopwatch on left + smug Little Weirdo on right
+  const cPop = d.popEntrance(t, 51.15, 0.28);
+  if (cPop.scale > 0.02) {
+    drawStopwatch(330, 1060, 215 * Math.min(1.06, cPop.scale), t, "4.25%", 310);
+  }
+  const sPop = d.popEntrance(t, 52.20, 0.25);
+  d.drawSprite("weirdo_smug", 765, 1390 + Math.sin(t * 6) * 6, 455 * Math.max(0.85, sPop.scale), 0.02);
+  if (t >= 53.65) {
+    d.drawSpeechBubble(765, 920, 315, 116, 735, 1085, "Tick... tock.", 40, INK, 315);
+  }
+}
+
+window.render = function (t) {
+  if (!d) return;
+  const sec = d.clamp(Number(t) || 0, 0, DUR);
+  d.setTime(sec);
+
+  if      (sec < 3.80)  beat1(sec);
+  else if (sec < 7.52)  beat2(sec);
+  else if (sec < 11.44) beat3(sec);
+  else if (sec < 14.44) beat4(sec);
+  else if (sec < 17.35) beat5(sec);
+  else if (sec < 19.12) beat6(sec);
+  else if (sec < 22.28) beat7(sec);
+  else if (sec < 27.20) beat8(sec);
+  else if (sec < 34.04) beat9(sec);
+  else if (sec < 38.97) beat10(sec);
+  else if (sec < 45.35) beat11(sec);
+  else if (sec < 51.08) beat12(sec);
+  else                  beat13(sec);
+};
+window.setTime = window.render;
+
+window.TEXTS = function () {
+  return [{ id: "story", text: (d && d.lastText()) || "Fed Raised To 4.25% Dec 9 — Is AI The New Dot-Com?", opacity: 1 }];
+};
+
+SCEE.loadImages(SPRITES).then((images) => {
+  documentPointPages = documentPointPageKeys.map(key => images[key]);
+  d = SCEE.create(canvas, { images });
+  for (const wt of [0, 3.0, 6.2, 10.5, 13.8, 16.8, 18.6, 21.5, 25.8, 32.5, 37.5, 42.5, 48.5, 54.1, 0]) {
+    window.render(wt);
+  }
+  window.READY = true;
+  document.body.dataset.ready = "1";
+});
+</script>
+</body>
+</html>

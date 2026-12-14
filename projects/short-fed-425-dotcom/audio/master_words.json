@@ -1,0 +1,3075 @@
+{
+  "source_wav": "D:\\3. Improvement Plan\\INDEPENDENT PROJECT\\reva\\projects\\short-fed-425-dotcom\\audio\\master_vo.wav",
+  "source_script": "D:\\3. Improvement Plan\\INDEPENDENT PROJECT\\reva\\projects\\short-fed-425-dotcom\\audio\\script.txt",
+  "dur": 54.362,
+  "word_count": 150,
+  "segment_count": 216,
+  "aligned_to_script": true,
+  "match_ratio": 0.98,
+  "words": [
+    {
+      "word": "On",
+      "start": 0.06,
+      "end": 0.13,
+      "src": "match"
+    },
+    {
+      "word": "December",
+      "start": 0.14,
+      "end": 0.72,
+      "src": "match"
+    },
+    {
+      "word": "9th,",
+      "start": 0.72,
+      "end": 1.22,
+      "src": "match"
+    },
+    {
+      "word": "the",
+      "start": 1.22,
+      "end": 1.42,
+      "src": "match"
+    },
+    {
+      "word": "Fed",
+      "start": 1.43,
+      "end": 1.61,
+      "src": "match"
+    },
+    {
+      "word": "hiked",
+      "start": 1.67,
+      "end": 1.99,
+      "src": "match"
+    },
+    {
+      "word": "rates",
+      "start": 2.02,
+      "end": 2.38,
+      "src": "match"
+    },
+    {
+      "word": "to",
+      "start": 2.38,
+      "end": 2.52,
+      "src": "match"
+    },
+    {
+      "word": "4.25%.",
+      "start": 2.52,
+      "end": 3.75,
+      "src": "match"
+    },
+    {
+      "word": "Last",
+      "start": 3.82,
+      "end": 3.93,
+      "src": "match"
+    },
+    {
+      "word": "time",
+      "start": 3.96,
+      "end": 4.14,
+      "src": "match"
+    },
+    {
+      "word": "they",
+      "start": 4.14,
+      "end": 4.33,
+      "src": "match"
+    },
+    {
+      "word": "hiked",
+      "start": 4.33,
+      "end": 4.53,
+      "src": "match"
+    },
+    {
+      "word": "into",
+      "start": 4.55,
+      "end": 4.74,
+      "src": "match"
+    },
+    {
+      "word": "a",
+      "start": 4.74,
+      "end": 4.78,
+      "src": "match"
+    },
+    {
+      "word": "tech",
+      "start": 4.78,
+      "end": 4.97,
+      "src": "match"
+    },
+    {
+      "word": "boom?",
+      "start": 4.97,
+      "end": 5.28,
+      "src": "match"
+    },
+    {
+      "word": "2000",
+      "start": 5.28,
+      "end": 6.03,
+      "src": "match"
+    },
+    {
+      "word": "\u2014",
+      "start": 6.03,
+      "end": 6.03,
+      "src": "interp"
+    },
+    {
+      "word": "right",
+      "start": 6.03,
+      "end": 6.29,
+      "src": "match"
+    },
+    {
+      "word": "before",
+      "start": 6.39,
+      "end": 6.79,
+      "src": "match"
+    },
+    {
+      "word": "Dot-Com",
+      "start": 6.79,
+      "end": 6.95,
+      "src": "match"
+    },
+    {
+      "word": "popped.",
+      "start": 6.95,
+      "end": 7.48,
+      "src": "match"
+    },
+    {
+      "word": "Pull",
+      "start": 7.54,
+      "end": 7.69,
+      "src": "match"
+    },
+    {
+      "word": "up",
+      "start": 7.69,
+      "end": 7.79,
+      "src": "match"
+    },
+    {
+      "word": "the",
+      "start": 7.79,
+      "end": 7.95,
+      "src": "match"
+    },
+    {
+      "word": "real",
+      "start": 7.95,
+      "end": 8.16,
+      "src": "match"
+    },
+    {
+      "word": "December",
+      "start": 8.16,
+      "end": 8.53,
+      "src": "match"
+    },
+    {
+      "word": "9th",
+      "start": 8.67,
+      "end": 8.85,
+      "src": "match"
+    },
+    {
+      "word": "FOMC",
+      "start": 8.85,
+      "end": 9.05,
+      "src": "match"
+    },
+    {
+      "word": "statement:",
+      "start": 9.05,
+      "end": 9.79,
+      "src": "match"
+    },
+    {
+      "word": "unanimous",
+      "start": 9.79,
+      "end": 10.28,
+      "src": "match"
+    },
+    {
+      "word": "12-0",
+      "start": 10.38,
+      "end": 10.94,
+      "src": "match"
+    },
+    {
+      "word": "vote,",
+      "start": 11.05,
+      "end": 11.44,
+      "src": "match"
+    },
+    {
+      "word": "inflation",
+      "start": 11.44,
+      "end": 11.88,
+      "src": "match"
+    },
+    {
+      "word": "still",
+      "start": 11.93,
+      "end": 12.15,
+      "src": "match"
+    },
+    {
+      "word": "elevated",
+      "start": 12.26,
+      "end": 12.7,
+      "src": "match"
+    },
+    {
+      "word": "while",
+      "start": 12.78,
+      "end": 13.0,
+      "src": "match"
+    },
+    {
+      "word": "capital",
+      "start": 13.0,
+      "end": 13.39,
+      "src": "match"
+    },
+    {
+      "word": "investment",
+      "start": 13.39,
+      "end": 13.94,
+      "src": "match"
+    },
+    {
+      "word": "booms.",
+      "start": 13.94,
+      "end": 14.39,
+      "src": "match"
+    },
+    {
+      "word": "Now",
+      "start": 14.46,
+      "end": 14.57,
+      "src": "match"
+    },
+    {
+      "word": "check",
+      "start": 14.6,
+      "end": 14.91,
+      "src": "match"
+    },
+    {
+      "word": "May",
+      "start": 14.91,
+      "end": 15.16,
+      "src": "match"
+    },
+    {
+      "word": "2000:",
+      "start": 15.16,
+      "end": 16.01,
+      "src": "match"
+    },
+    {
+      "word": "rates",
+      "start": 16.07,
+      "end": 16.36,
+      "src": "match"
+    },
+    {
+      "word": "hit",
+      "start": 16.36,
+      "end": 16.48,
+      "src": "match"
+    },
+    {
+      "word": "6.5%,",
+      "start": 16.58,
+      "end": 17.18,
+      "src": "match"
+    },
+    {
+      "word": "and",
+      "start": 17.18,
+      "end": 17.37,
+      "src": "match"
+    },
+    {
+      "word": "the",
+      "start": 17.37,
+      "end": 17.56,
+      "src": "match"
+    },
+    {
+      "word": "Nasdaq",
+      "start": 17.56,
+      "end": 17.93,
+      "src": "match"
+    },
+    {
+      "word": "crashed",
+      "start": 17.97,
+      "end": 18.37,
+      "src": "match"
+    },
+    {
+      "word": "78%.",
+      "start": 18.37,
+      "end": 19.07,
+      "src": "match"
+    },
+    {
+      "word": "So",
+      "start": 19.14,
+      "end": 19.3,
+      "src": "match"
+    },
+    {
+      "word": "is",
+      "start": 19.3,
+      "end": 19.52,
+      "src": "match"
+    },
+    {
+      "word": "AI",
+      "start": 19.52,
+      "end": 19.74,
+      "src": "match"
+    },
+    {
+      "word": "next?",
+      "start": 19.74,
+      "end": 20.53,
+      "src": "match"
+    },
+    {
+      "word": "Wait",
+      "start": 20.62,
+      "end": 20.85,
+      "src": "match"
+    },
+    {
+      "word": "\u2014",
+      "start": 20.85,
+      "end": 20.86,
+      "src": "interp"
+    },
+    {
+      "word": "check",
+      "start": 20.86,
+      "end": 21.11,
+      "src": "match"
+    },
+    {
+      "word": "who's",
+      "start": 21.11,
+      "end": 21.33,
+      "src": "match"
+    },
+    {
+      "word": "actually",
+      "start": 21.42,
+      "end": 21.76,
+      "src": "match"
+    },
+    {
+      "word": "buying.",
+      "start": 21.76,
+      "end": 22.23,
+      "src": "match"
+    },
+    {
+      "word": "In",
+      "start": 22.3,
+      "end": 22.35,
+      "src": "match"
+    },
+    {
+      "word": "2000,",
+      "start": 22.35,
+      "end": 23.11,
+      "src": "match"
+    },
+    {
+      "word": "Cisco",
+      "start": 23.17,
+      "end": 23.29,
+      "src": "match"
+    },
+    {
+      "word": "traded",
+      "start": 23.43,
+      "end": 23.76,
+      "src": "match"
+    },
+    {
+      "word": "above",
+      "start": 23.76,
+      "end": 24.04,
+      "src": "match"
+    },
+    {
+      "word": "140x",
+      "start": 24.04,
+      "end": 24.55,
+      "src": "match"
+    },
+    {
+      "word": "earnings,",
+      "start": 24.87,
+      "end": 25.37,
+      "src": "match"
+    },
+    {
+      "word": "selling",
+      "start": 25.39,
+      "end": 25.7,
+      "src": "match"
+    },
+    {
+      "word": "gear",
+      "start": 25.81,
+      "end": 25.99,
+      "src": "match"
+    },
+    {
+      "word": "to",
+      "start": 26.06,
+      "end": 26.12,
+      "src": "match"
+    },
+    {
+      "word": "broke",
+      "start": 26.12,
+      "end": 26.4,
+      "src": "match"
+    },
+    {
+      "word": "startups.",
+      "start": 26.4,
+      "end": 27.16,
+      "src": "match"
+    },
+    {
+      "word": "Today,",
+      "start": 27.22,
+      "end": 27.62,
+      "src": "match"
+    },
+    {
+      "word": "Microsoft,",
+      "start": 27.62,
+      "end": 28.37,
+      "src": "match"
+    },
+    {
+      "word": "Google,",
+      "start": 28.37,
+      "end": 28.91,
+      "src": "match"
+    },
+    {
+      "word": "Amazon,",
+      "start": 28.91,
+      "end": 29.24,
+      "src": "match"
+    },
+    {
+      "word": "and",
+      "start": 29.34,
+      "end": 29.48,
+      "src": "match"
+    },
+    {
+      "word": "Meta",
+      "start": 29.53,
+      "end": 29.78,
+      "src": "match"
+    },
+    {
+      "word": "pour",
+      "start": 29.79,
+      "end": 29.97,
+      "src": "match"
+    },
+    {
+      "word": "over",
+      "start": 30.06,
+      "end": 30.38,
+      "src": "match"
+    },
+    {
+      "word": "$700",
+      "start": 30.38,
+      "end": 30.99,
+      "src": "match"
+    },
+    {
+      "word": "billion",
+      "start": 30.99,
+      "end": 31.44,
+      "src": "match"
+    },
+    {
+      "word": "a",
+      "start": 31.45,
+      "end": 31.52,
+      "src": "match"
+    },
+    {
+      "word": "year",
+      "start": 31.52,
+      "end": 31.83,
+      "src": "match"
+    },
+    {
+      "word": "in",
+      "start": 31.94,
+      "end": 32.1,
+      "src": "match"
+    },
+    {
+      "word": "real",
+      "start": 32.1,
+      "end": 32.54,
+      "src": "match"
+    },
+    {
+      "word": "cash",
+      "start": 32.54,
+      "end": 33.0,
+      "src": "match"
+    },
+    {
+      "word": "into",
+      "start": 33.06,
+      "end": 33.22,
+      "src": "match"
+    },
+    {
+      "word": "Nvidia",
+      "start": 33.22,
+      "end": 33.55,
+      "src": "match"
+    },
+    {
+      "word": "chips.",
+      "start": 33.55,
+      "end": 33.99,
+      "src": "match"
+    },
+    {
+      "word": "Here's",
+      "start": 34.06,
+      "end": 34.33,
+      "src": "match"
+    },
+    {
+      "word": "the",
+      "start": 34.35,
+      "end": 34.51,
+      "src": "match"
+    },
+    {
+      "word": "catch",
+      "start": 34.51,
+      "end": 34.77,
+      "src": "match"
+    },
+    {
+      "word": "nobody",
+      "start": 34.86,
+      "end": 35.05,
+      "src": "match"
+    },
+    {
+      "word": "mentions.",
+      "start": 35.19,
+      "end": 35.84,
+      "src": "match"
+    },
+    {
+      "word": "$700",
+      "start": 35.9,
+      "end": 36.43,
+      "src": "match"
+    },
+    {
+      "word": "billion",
+      "start": 36.43,
+      "end": 36.89,
+      "src": "match"
+    },
+    {
+      "word": "in",
+      "start": 36.89,
+      "end": 36.89,
+      "src": "match"
+    },
+    {
+      "word": "data",
+      "start": 37.03,
+      "end": 37.27,
+      "src": "match"
+    },
+    {
+      "word": "centers",
+      "start": 37.27,
+      "end": 37.71,
+      "src": "match"
+    },
+    {
+      "word": "depreciates",
+      "start": 37.77,
+      "end": 38.37,
+      "src": "match"
+    },
+    {
+      "word": "for",
+      "start": 38.47,
+      "end": 38.65,
+      "src": "match"
+    },
+    {
+      "word": "years,",
+      "start": 38.65,
+      "end": 38.97,
+      "src": "match"
+    },
+    {
+      "word": "and",
+      "start": 38.98,
+      "end": 39.17,
+      "src": "match"
+    },
+    {
+      "word": "4.25%",
+      "start": 39.17,
+      "end": 40.0,
+      "src": "match"
+    },
+    {
+      "word": "money",
+      "start": 40.0,
+      "end": 40.33,
+      "src": "match"
+    },
+    {
+      "word": "makes",
+      "start": 40.33,
+      "end": 40.66,
+      "src": "match"
+    },
+    {
+      "word": "patience",
+      "start": 40.66,
+      "end": 41.19,
+      "src": "match"
+    },
+    {
+      "word": "expensive.",
+      "start": 41.19,
+      "end": 41.9,
+      "src": "match"
+    },
+    {
+      "word": "If",
+      "start": 42.02,
+      "end": 42.08,
+      "src": "match"
+    },
+    {
+      "word": "AI",
+      "start": 42.08,
+      "end": 42.2,
+      "src": "match"
+    },
+    {
+      "word": "revenue",
+      "start": 42.2,
+      "end": 42.64,
+      "src": "match"
+    },
+    {
+      "word": "lags",
+      "start": 42.64,
+      "end": 42.89,
+      "src": "match"
+    },
+    {
+      "word": "that",
+      "start": 42.89,
+      "end": 43.01,
+      "src": "match"
+    },
+    {
+      "word": "bill,",
+      "start": 43.15,
+      "end": 43.51,
+      "src": "match"
+    },
+    {
+      "word": "even",
+      "start": 43.51,
+      "end": 43.76,
+      "src": "match"
+    },
+    {
+      "word": "rich",
+      "start": 43.76,
+      "end": 44.01,
+      "src": "match"
+    },
+    {
+      "word": "giants",
+      "start": 44.01,
+      "end": 44.34,
+      "src": "match"
+    },
+    {
+      "word": "get",
+      "start": 44.39,
+      "end": 44.49,
+      "src": "match"
+    },
+    {
+      "word": "squeezed.",
+      "start": 44.59,
+      "end": 45.32,
+      "src": "match"
+    },
+    {
+      "word": "The",
+      "start": 45.38,
+      "end": 45.53,
+      "src": "match"
+    },
+    {
+      "word": "internet",
+      "start": 45.53,
+      "end": 46.09,
+      "src": "match"
+    },
+    {
+      "word": "was",
+      "start": 46.11,
+      "end": 46.31,
+      "src": "match"
+    },
+    {
+      "word": "real",
+      "start": 46.32,
+      "end": 46.61,
+      "src": "match"
+    },
+    {
+      "word": "in",
+      "start": 46.61,
+      "end": 46.72,
+      "src": "match"
+    },
+    {
+      "word": "2000",
+      "start": 46.74,
+      "end": 47.85,
+      "src": "match"
+    },
+    {
+      "word": "\u2014",
+      "start": 47.85,
+      "end": 47.93,
+      "src": "interp"
+    },
+    {
+      "word": "prices",
+      "start": 47.93,
+      "end": 48.18,
+      "src": "match"
+    },
+    {
+      "word": "just",
+      "start": 48.18,
+      "end": 48.38,
+      "src": "match"
+    },
+    {
+      "word": "outran",
+      "start": 48.38,
+      "end": 48.65,
+      "src": "match"
+    },
+    {
+      "word": "profits.",
+      "start": 48.74,
+      "end": 49.19,
+      "src": "match"
+    },
+    {
+      "word": "Watch",
+      "start": 49.26,
+      "end": 49.49,
+      "src": "match"
+    },
+    {
+      "word": "the",
+      "start": 49.49,
+      "end": 49.66,
+      "src": "match"
+    },
+    {
+      "word": "earnings,",
+      "start": 49.66,
+      "end": 50.24,
+      "src": "match"
+    },
+    {
+      "word": "not",
+      "start": 50.24,
+      "end": 50.41,
+      "src": "match"
+    },
+    {
+      "word": "the",
+      "start": 50.41,
+      "end": 50.58,
+      "src": "match"
+    },
+    {
+      "word": "hype.",
+      "start": 50.58,
+      "end": 51.04,
+      "src": "match"
+    },
+    {
+      "word": "At",
+      "start": 51.1,
+      "end": 51.19,
+      "src": "match"
+    },
+    {
+      "word": "4.25%,",
+      "start": 51.2,
+      "end": 52.4,
+      "src": "match"
+    },
+    {
+      "word": "AI",
+      "start": 52.4,
+      "end": 52.56,
+      "src": "match"
+    },
+    {
+      "word": "isn't",
+      "start": 52.56,
+      "end": 52.91,
+      "src": "match"
+    },
+    {
+      "word": "fake...",
+      "start": 52.97,
+      "end": 53.56,
+      "src": "match"
+    },
+    {
+      "word": "it's",
+      "start": 53.62,
+      "end": 53.69,
+      "src": "match"
+    },
+    {
+      "word": "just",
+      "start": 53.7,
+      "end": 53.85,
+      "src": "match"
+    },
+    {
+      "word": "on",
+      "start": 53.85,
+      "end": 53.92,
+      "src": "match"
+    },
+    {
+      "word": "the",
+      "start": 53.92,
+      "end": 54.02,
+      "src": "match"
+    },
+    {
+      "word": "clock.",
+      "start": 54.03,
+      "end": 54.33,
+      "src": "match"
+    }
+  ],
+  "raw_words": [
+    {
+      "word": "Of",
+      "start": 0.06,
+      "end": 0.13
+    },
+    {
+      "word": "December",
+      "start": 0.14,
+      "end": 0.72
+    },
+    {
+      "word": "9",
+      "start": 0.72,
+      "end": 0.94
+    },
+    {
+      "word": "th",
+      "start": 0.94,
+      "end": 1.07
+    },
+    {
+      "word": ",",
+      "start": 1.19,
+      "end": 1.22
+    },
+    {
+      "word": "the",
+      "start": 1.22,
+      "end": 1.42
+    },
+    {
+      "word": "Fed",
+      "start": 1.43,
+      "end": 1.61
+    },
+    {
+      "word": "h",
+      "start": 1.67,
+      "end": 1.67
+    },
+    {
+      "word": "iked",
+      "start": 1.72,
+      "end": 1.99
+    },
+    {
+      "word": "rates",
+      "start": 2.02,
+      "end": 2.38
+    },
+    {
+      "word": "to",
+      "start": 2.38,
+      "end": 2.52
+    },
+    {
+      "word": "4",
+      "start": 2.52,
+      "end": 2.74
+    },
+    {
+      "word": ".",
+      "start": 2.74,
+      "end": 2.96
+    },
+    {
+      "word": "25",
+      "start": 2.96,
+      "end": 3.39
+    },
+    {
+      "word": "%.",
+      "start": 3.45,
+      "end": 3.75
+    },
+    {
+      "word": "Last",
+      "start": 3.82,
+      "end": 3.93
+    },
+    {
+      "word": "time",
+      "start": 3.96,
+      "end": 4.14
+    },
+    {
+      "word": "they",
+      "start": 4.14,
+      "end": 4.33
+    },
+    {
+      "word": "h",
+      "start": 4.33,
+      "end": 4.37
+    },
+    {
+      "word": "iked",
+      "start": 4.37,
+      "end": 4.53
+    },
+    {
+      "word": "into",
+      "start": 4.55,
+      "end": 4.74
+    },
+    {
+      "word": "a",
+      "start": 4.74,
+      "end": 4.78
+    },
+    {
+      "word": "tech",
+      "start": 4.78,
+      "end": 4.97
+    },
+    {
+      "word": "boom",
+      "start": 4.97,
+      "end": 5.16
+    },
+    {
+      "word": ",",
+      "start": 5.16,
+      "end": 5.28
+    },
+    {
+      "word": "2000",
+      "start": 5.28,
+      "end": 5.83
+    },
+    {
+      "word": ",",
+      "start": 5.94,
+      "end": 6.03
+    },
+    {
+      "word": "right",
+      "start": 6.03,
+      "end": 6.29
+    },
+    {
+      "word": "before",
+      "start": 6.39,
+      "end": 6.56
+    },
+    {
+      "word": ".",
+      "start": 6.67,
+      "end": 6.79
+    },
+    {
+      "word": "com",
+      "start": 6.79,
+      "end": 6.95
+    },
+    {
+      "word": "popped",
+      "start": 6.95,
+      "end": 7.23
+    },
+    {
+      "word": ".",
+      "start": 7.33,
+      "end": 7.48
+    },
+    {
+      "word": "Pull",
+      "start": 7.54,
+      "end": 7.69
+    },
+    {
+      "word": "up",
+      "start": 7.69,
+      "end": 7.79
+    },
+    {
+      "word": "the",
+      "start": 7.79,
+      "end": 7.95
+    },
+    {
+      "word": "real",
+      "start": 7.95,
+      "end": 8.16
+    },
+    {
+      "word": "December",
+      "start": 8.16,
+      "end": 8.53
+    },
+    {
+      "word": "9",
+      "start": 8.67,
+      "end": 8.75
+    },
+    {
+      "word": "th",
+      "start": 8.75,
+      "end": 8.85
+    },
+    {
+      "word": "F",
+      "start": 8.85,
+      "end": 8.88
+    },
+    {
+      "word": "OM",
+      "start": 8.89,
+      "end": 9.0
+    },
+    {
+      "word": "C",
+      "start": 9.0,
+      "end": 9.05
+    },
+    {
+      "word": "statement",
+      "start": 9.05,
+      "end": 9.55
+    },
+    {
+      "word": ",",
+      "start": 9.66,
+      "end": 9.73
+    },
+    {
+      "word": "\"",
+      "start": 9.73,
+      "end": 9.79
+    },
+    {
+      "word": "Un",
+      "start": 9.79,
+      "end": 9.92
+    },
+    {
+      "word": "anim",
+      "start": 9.92,
+      "end": 10.17
+    },
+    {
+      "word": "ous",
+      "start": 10.19,
+      "end": 10.28
+    },
+    {
+      "word": "12",
+      "start": 10.38,
+      "end": 10.76
+    },
+    {
+      "word": "-",
+      "start": 10.76,
+      "end": 10.82
+    },
+    {
+      "word": "0",
+      "start": 10.82,
+      "end": 10.94
+    },
+    {
+      "word": "vote",
+      "start": 11.05,
+      "end": 11.23
+    },
+    {
+      "word": ",",
+      "start": 11.3,
+      "end": 11.44
+    },
+    {
+      "word": "inflation",
+      "start": 11.44,
+      "end": 11.88
+    },
+    {
+      "word": "still",
+      "start": 11.93,
+      "end": 12.15
+    },
+    {
+      "word": "elevated",
+      "start": 12.26,
+      "end": 12.7
+    },
+    {
+      "word": "while",
+      "start": 12.78,
+      "end": 13.0
+    },
+    {
+      "word": "capital",
+      "start": 13.0,
+      "end": 13.39
+    },
+    {
+      "word": "investment",
+      "start": 13.39,
+      "end": 13.94
+    },
+    {
+      "word": "bo",
+      "start": 13.94,
+      "end": 14.03
+    },
+    {
+      "word": "oms",
+      "start": 14.07,
+      "end": 14.21
+    },
+    {
+      "word": ".",
+      "start": 14.21,
+      "end": 14.39
+    },
+    {
+      "word": "Now",
+      "start": 14.46,
+      "end": 14.57
+    },
+    {
+      "word": "check",
+      "start": 14.6,
+      "end": 14.91
+    },
+    {
+      "word": "mate",
+      "start": 14.91,
+      "end": 15.16
+    },
+    {
+      "word": "2000",
+      "start": 15.16,
+      "end": 15.92
+    },
+    {
+      "word": ",",
+      "start": 15.92,
+      "end": 16.01
+    },
+    {
+      "word": "rates",
+      "start": 16.07,
+      "end": 16.36
+    },
+    {
+      "word": "hit",
+      "start": 16.36,
+      "end": 16.48
+    },
+    {
+      "word": "6",
+      "start": 16.58,
+      "end": 16.72
+    },
+    {
+      "word": ".",
+      "start": 16.77,
+      "end": 16.92
+    },
+    {
+      "word": "5",
+      "start": 16.93,
+      "end": 17.12
+    },
+    {
+      "word": "%",
+      "start": 17.12,
+      "end": 17.18
+    },
+    {
+      "word": "and",
+      "start": 17.18,
+      "end": 17.37
+    },
+    {
+      "word": "the",
+      "start": 17.37,
+      "end": 17.56
+    },
+    {
+      "word": "NAS",
+      "start": 17.56,
+      "end": 17.75
+    },
+    {
+      "word": "DA",
+      "start": 17.75,
+      "end": 17.87
+    },
+    {
+      "word": "Q",
+      "start": 17.93,
+      "end": 17.93
+    },
+    {
+      "word": "crashed",
+      "start": 17.97,
+      "end": 18.37
+    },
+    {
+      "word": "78",
+      "start": 18.37,
+      "end": 18.75
+    },
+    {
+      "word": "%.",
+      "start": 18.75,
+      "end": 19.07
+    },
+    {
+      "word": "So",
+      "start": 19.14,
+      "end": 19.3
+    },
+    {
+      "word": "is",
+      "start": 19.3,
+      "end": 19.52
+    },
+    {
+      "word": "AI",
+      "start": 19.52,
+      "end": 19.74
+    },
+    {
+      "word": "next",
+      "start": 19.74,
+      "end": 20.13
+    },
+    {
+      "word": "?",
+      "start": 20.27,
+      "end": 20.53
+    },
+    {
+      "word": "Wait",
+      "start": 20.62,
+      "end": 20.73
+    },
+    {
+      "word": ",",
+      "start": 20.76,
+      "end": 20.85
+    },
+    {
+      "word": "check",
+      "start": 20.86,
+      "end": 21.11
+    },
+    {
+      "word": "who",
+      "start": 21.11,
+      "end": 21.26
+    },
+    {
+      "word": "'s",
+      "start": 21.26,
+      "end": 21.33
+    },
+    {
+      "word": "actually",
+      "start": 21.42,
+      "end": 21.76
+    },
+    {
+      "word": "buying",
+      "start": 21.76,
+      "end": 22.06
+    },
+    {
+      "word": ".",
+      "start": 22.06,
+      "end": 22.23
+    },
+    {
+      "word": "In",
+      "start": 22.3,
+      "end": 22.35
+    },
+    {
+      "word": "2000",
+      "start": 22.35,
+      "end": 23.01
+    },
+    {
+      "word": ",",
+      "start": 23.1,
+      "end": 23.11
+    },
+    {
+      "word": "Cisco",
+      "start": 23.17,
+      "end": 23.29
+    },
+    {
+      "word": "traded",
+      "start": 23.43,
+      "end": 23.76
+    },
+    {
+      "word": "above",
+      "start": 23.76,
+      "end": 24.04
+    },
+    {
+      "word": "140",
+      "start": 24.04,
+      "end": 24.55
+    },
+    {
+      "word": "times",
+      "start": 24.55,
+      "end": 24.77
+    },
+    {
+      "word": "earnings",
+      "start": 24.87,
+      "end": 25.28
+    },
+    {
+      "word": ",",
+      "start": 25.28,
+      "end": 25.37
+    },
+    {
+      "word": "selling",
+      "start": 25.39,
+      "end": 25.7
+    },
+    {
+      "word": "gear",
+      "start": 25.81,
+      "end": 25.99
+    },
+    {
+      "word": "to",
+      "start": 26.06,
+      "end": 26.12
+    },
+    {
+      "word": "broke",
+      "start": 26.12,
+      "end": 26.4
+    },
+    {
+      "word": "start",
+      "start": 26.4,
+      "end": 26.65
+    },
+    {
+      "word": "-",
+      "start": 26.69,
+      "end": 26.73
+    },
+    {
+      "word": "ups",
+      "start": 26.73,
+      "end": 26.9
+    },
+    {
+      "word": ".",
+      "start": 26.9,
+      "end": 27.16
+    },
+    {
+      "word": "Today",
+      "start": 27.22,
+      "end": 27.49
+    },
+    {
+      "word": ",",
+      "start": 27.51,
+      "end": 27.62
+    },
+    {
+      "word": "Microsoft",
+      "start": 27.62,
+      "end": 28.21
+    },
+    {
+      "word": ",",
+      "start": 28.35,
+      "end": 28.37
+    },
+    {
+      "word": "Google",
+      "start": 28.37,
+      "end": 28.77
+    },
+    {
+      "word": ",",
+      "start": 28.83,
+      "end": 28.91
+    },
+    {
+      "word": "Amazon",
+      "start": 28.91,
+      "end": 29.24
+    },
+    {
+      "word": "and",
+      "start": 29.34,
+      "end": 29.48
+    },
+    {
+      "word": "Met",
+      "start": 29.53,
+      "end": 29.69
+    },
+    {
+      "word": "a",
+      "start": 29.78,
+      "end": 29.78
+    },
+    {
+      "word": "pour",
+      "start": 29.79,
+      "end": 29.97
+    },
+    {
+      "word": "over",
+      "start": 30.06,
+      "end": 30.32
+    },
+    {
+      "word": "$",
+      "start": 30.32,
+      "end": 30.38
+    },
+    {
+      "word": "700",
+      "start": 30.38,
+      "end": 30.99
+    },
+    {
+      "word": "billion",
+      "start": 30.99,
+      "end": 31.44
+    },
+    {
+      "word": "a",
+      "start": 31.45,
+      "end": 31.52
+    },
+    {
+      "word": "year",
+      "start": 31.52,
+      "end": 31.83
+    },
+    {
+      "word": "in",
+      "start": 31.94,
+      "end": 32.1
+    },
+    {
+      "word": "real",
+      "start": 32.1,
+      "end": 32.54
+    },
+    {
+      "word": "cash",
+      "start": 32.54,
+      "end": 33.0
+    },
+    {
+      "word": "into",
+      "start": 33.06,
+      "end": 33.22
+    },
+    {
+      "word": "Nvidia",
+      "start": 33.22,
+      "end": 33.55
+    },
+    {
+      "word": "chips",
+      "start": 33.55,
+      "end": 33.77
+    },
+    {
+      "word": ".",
+      "start": 33.86,
+      "end": 33.99
+    },
+    {
+      "word": "Here",
+      "start": 34.06,
+      "end": 34.23
+    },
+    {
+      "word": "'s",
+      "start": 34.23,
+      "end": 34.33
+    },
+    {
+      "word": "the",
+      "start": 34.35,
+      "end": 34.51
+    },
+    {
+      "word": "catch",
+      "start": 34.51,
+      "end": 34.77
+    },
+    {
+      "word": "nobody",
+      "start": 34.86,
+      "end": 35.05
+    },
+    {
+      "word": "mentions",
+      "start": 35.19,
+      "end": 35.61
+    },
+    {
+      "word": ".",
+      "start": 35.67,
+      "end": 35.84
+    },
+    {
+      "word": "700",
+      "start": 35.9,
+      "end": 36.43
+    },
+    {
+      "word": "billion",
+      "start": 36.43,
+      "end": 36.89
+    },
+    {
+      "word": "in",
+      "start": 36.89,
+      "end": 36.89
+    },
+    {
+      "word": "data",
+      "start": 37.03,
+      "end": 37.27
+    },
+    {
+      "word": "centers",
+      "start": 37.27,
+      "end": 37.71
+    },
+    {
+      "word": "depreci",
+      "start": 37.77,
+      "end": 38.16
+    },
+    {
+      "word": "ates",
+      "start": 38.21,
+      "end": 38.37
+    },
+    {
+      "word": "for",
+      "start": 38.47,
+      "end": 38.65
+    },
+    {
+      "word": "years",
+      "start": 38.65,
+      "end": 38.97
+    },
+    {
+      "word": "and",
+      "start": 38.98,
+      "end": 39.17
+    },
+    {
+      "word": "4",
+      "start": 39.17,
+      "end": 39.31
+    },
+    {
+      "word": ".",
+      "start": 39.41,
+      "end": 39.55
+    },
+    {
+      "word": "25",
+      "start": 39.57,
+      "end": 39.94
+    },
+    {
+      "word": "%",
+      "start": 39.94,
+      "end": 40.0
+    },
+    {
+      "word": "money",
+      "start": 40.0,
+      "end": 40.33
+    },
+    {
+      "word": "makes",
+      "start": 40.33,
+      "end": 40.66
+    },
+    {
+      "word": "patients",
+      "start": 40.66,
+      "end": 41.19
+    },
+    {
+      "word": "expensive",
+      "start": 41.19,
+      "end": 41.88
+    },
+    {
+      "word": ".",
+      "start": 41.88,
+      "end": 41.9
+    },
+    {
+      "word": "If",
+      "start": 42.02,
+      "end": 42.08
+    },
+    {
+      "word": "AI",
+      "start": 42.08,
+      "end": 42.2
+    },
+    {
+      "word": "revenue",
+      "start": 42.2,
+      "end": 42.64
+    },
+    {
+      "word": "lag",
+      "start": 42.64,
+      "end": 42.73
+    },
+    {
+      "word": "s",
+      "start": 42.82,
+      "end": 42.89
+    },
+    {
+      "word": "that",
+      "start": 42.89,
+      "end": 43.01
+    },
+    {
+      "word": "bill",
+      "start": 43.15,
+      "end": 43.38
+    },
+    {
+      "word": ",",
+      "start": 43.38,
+      "end": 43.51
+    },
+    {
+      "word": "even",
+      "start": 43.51,
+      "end": 43.76
+    },
+    {
+      "word": "rich",
+      "start": 43.76,
+      "end": 44.01
+    },
+    {
+      "word": "giants",
+      "start": 44.01,
+      "end": 44.34
+    },
+    {
+      "word": "get",
+      "start": 44.39,
+      "end": 44.49
+    },
+    {
+      "word": "squeezed",
+      "start": 44.59,
+      "end": 45.01
+    },
+    {
+      "word": ".",
+      "start": 45.08,
+      "end": 45.32
+    },
+    {
+      "word": "The",
+      "start": 45.38,
+      "end": 45.53
+    },
+    {
+      "word": "internet",
+      "start": 45.53,
+      "end": 46.09
+    },
+    {
+      "word": "was",
+      "start": 46.11,
+      "end": 46.31
+    },
+    {
+      "word": "real",
+      "start": 46.32,
+      "end": 46.61
+    },
+    {
+      "word": "in",
+      "start": 46.61,
+      "end": 46.72
+    },
+    {
+      "word": "2000",
+      "start": 46.74,
+      "end": 47.62
+    },
+    {
+      "word": ".",
+      "start": 47.62,
+      "end": 47.85
+    },
+    {
+      "word": "P",
+      "start": 47.93,
+      "end": 47.93
+    },
+    {
+      "word": "rices",
+      "start": 47.94,
+      "end": 48.18
+    },
+    {
+      "word": "just",
+      "start": 48.18,
+      "end": 48.38
+    },
+    {
+      "word": "out",
+      "start": 48.38,
+      "end": 48.53
+    },
+    {
+      "word": "ran",
+      "start": 48.53,
+      "end": 48.65
+    },
+    {
+      "word": "profits",
+      "start": 48.74,
+      "end": 48.93
+    },
+    {
+      "word": ".",
+      "start": 49.07,
+      "end": 49.19
+    },
+    {
+      "word": "Watch",
+      "start": 49.26,
+      "end": 49.49
+    },
+    {
+      "word": "the",
+      "start": 49.49,
+      "end": 49.66
+    },
+    {
+      "word": "earnings",
+      "start": 49.66,
+      "end": 49.97
+    },
+    {
+      "word": ",",
+      "start": 50.12,
+      "end": 50.24
+    },
+    {
+      "word": "not",
+      "start": 50.24,
+      "end": 50.41
+    },
+    {
+      "word": "the",
+      "start": 50.41,
+      "end": 50.58
+    },
+    {
+      "word": "hype",
+      "start": 50.58,
+      "end": 50.81
+    },
+    {
+      "word": ".",
+      "start": 50.87,
+      "end": 51.04
+    },
+    {
+      "word": "At",
+      "start": 51.1,
+      "end": 51.19
+    },
+    {
+      "word": "4",
+      "start": 51.2,
+      "end": 51.44
+    },
+    {
+      "word": ".",
+      "start": 51.44,
+      "end": 51.68
+    },
+    {
+      "word": "25",
+      "start": 51.68,
+      "end": 52.09
+    },
+    {
+      "word": "%,",
+      "start": 52.23,
+      "end": 52.4
+    },
+    {
+      "word": "AI",
+      "start": 52.4,
+      "end": 52.56
+    },
+    {
+      "word": "isn",
+      "start": 52.56,
+      "end": 52.8
+    },
+    {
+      "word": "'t",
+      "start": 52.8,
+      "end": 52.91
+    },
+    {
+      "word": "fake",
+      "start": 52.97,
+      "end": 53.28
+    },
+    {
+      "word": ".",
+      "start": 53.28,
+      "end": 53.56
+    },
+    {
+      "word": "It",
+      "start": 53.62,
+      "end": 53.63
+    },
+    {
+      "word": "'s",
+      "start": 53.63,
+      "end": 53.69
+    },
+    {
+      "word": "just",
+      "start": 53.7,
+      "end": 53.85
+    },
+    {
+      "word": "on",
+      "start": 53.85,
+      "end": 53.92
+    },
+    {
+      "word": "the",
+      "start": 53.92,
+      "end": 54.02
+    },
+    {
+      "word": "clock",
+      "start": 54.03,
+      "end": 54.22
+    },
+    {
+      "word": ".",
+      "start": 54.22,
+      "end": 54.33
+    }
+  ],
+  "segments": [
+    {
+      "start": 0.06,
+      "end": 0.14,
+      "text": "Of"
+    },
+    {
+      "start": 0.14,
+      "end": 0.72,
+      "text": "December"
+    },
+    {
+      "start": 0.72,
+      "end": 0.94,
+      "text": "9"
+    },
+    {
+      "start": 0.94,
+      "end": 1.19,
+      "text": "th"
+    },
+    {
+      "start": 1.19,
+      "end": 1.22,
+      "text": ","
+    },
+    {
+      "start": 1.22,
+      "end": 1.43,
+      "text": "the"
+    },
+    {
+      "start": 1.43,
+      "end": 1.67,
+      "text": "Fed"
+    },
+    {
+      "start": 1.67,
+      "end": 1.72,
+      "text": "h"
+    },
+    {
+      "start": 1.72,
+      "end": 2.02,
+      "text": "iked"
+    },
+    {
+      "start": 2.02,
+      "end": 2.38,
+      "text": "rates"
+    },
+    {
+      "start": 2.38,
+      "end": 2.52,
+      "text": "to"
+    },
+    {
+      "start": 2.52,
+      "end": 2.74,
+      "text": "4"
+    },
+    {
+      "start": 2.74,
+      "end": 2.96,
+      "text": "."
+    },
+    {
+      "start": 2.96,
+      "end": 3.45,
+      "text": "25"
+    },
+    {
+      "start": 3.45,
+      "end": 3.76,
+      "text": "%."
+    },
+    {
+      "start": 3.76,
+      "end": 3.96,
+      "text": "Last"
+    },
+    {
+      "start": 3.96,
+      "end": 4.14,
+      "text": "time"
+    },
+    {
+      "start": 4.14,
+      "end": 4.33,
+      "text": "they"
+    },
+    {
+      "start": 4.33,
+      "end": 4.37,
+      "text": "h"
+    },
+    {
+      "start": 4.37,
+      "end": 4.55,
+      "text": "iked"
+    },
+    {
+      "start": 4.55,
+      "end": 4.74,
+      "text": "into"
+    },
+    {
+      "start": 4.74,
+      "end": 4.78,
+      "text": "a"
+    },
+    {
+      "start": 4.78,
+      "end": 4.97,
+      "text": "tech"
+    },
+    {
+      "start": 4.97,
+      "end": 5.16,
+      "text": "boom"
+    },
+    {
+      "start": 5.16,
+      "end": 5.28,
+      "text": ","
+    },
+    {
+      "start": 5.28,
+      "end": 5.94,
+      "text": "2000"
+    },
+    {
+      "start": 5.94,
+      "end": 6.03,
+      "text": ","
+    },
+    {
+      "start": 6.03,
+      "end": 6.39,
+      "text": "right"
+    },
+    {
+      "start": 6.39,
+      "end": 6.67,
+      "text": "before"
+    },
+    {
+      "start": 6.67,
+      "end": 6.79,
+      "text": "."
+    },
+    {
+      "start": 6.79,
+      "end": 6.95,
+      "text": "com"
+    },
+    {
+      "start": 6.95,
+      "end": 7.33,
+      "text": "popped"
+    },
+    {
+      "start": 7.33,
+      "end": 7.48,
+      "text": "."
+    },
+    {
+      "start": 7.48,
+      "end": 7.69,
+      "text": "Pull"
+    },
+    {
+      "start": 7.69,
+      "end": 7.79,
+      "text": "up"
+    },
+    {
+      "start": 7.79,
+      "end": 7.95,
+      "text": "the"
+    },
+    {
+      "start": 7.95,
+      "end": 8.16,
+      "text": "real"
+    },
+    {
+      "start": 8.16,
+      "end": 8.67,
+      "text": "December"
+    },
+    {
+      "start": 8.67,
+      "end": 8.75,
+      "text": "9"
+    },
+    {
+      "start": 8.75,
+      "end": 8.85,
+      "text": "th"
+    },
+    {
+      "start": 8.85,
+      "end": 8.89,
+      "text": "F"
+    },
+    {
+      "start": 8.89,
+      "end": 9.0,
+      "text": "OM"
+    },
+    {
+      "start": 9.0,
+      "end": 9.05,
+      "text": "C"
+    },
+    {
+      "start": 9.05,
+      "end": 9.66,
+      "text": "statement"
+    },
+    {
+      "start": 9.66,
+      "end": 9.73,
+      "text": ","
+    },
+    {
+      "start": 9.73,
+      "end": 9.79,
+      "text": "\""
+    },
+    {
+      "start": 9.79,
+      "end": 9.92,
+      "text": "Un"
+    },
+    {
+      "start": 9.92,
+      "end": 10.19,
+      "text": "anim"
+    },
+    {
+      "start": 10.19,
+      "end": 10.38,
+      "text": "ous"
+    },
+    {
+      "start": 10.38,
+      "end": 10.76,
+      "text": "12"
+    },
+    {
+      "start": 10.76,
+      "end": 10.82,
+      "text": "-"
+    },
+    {
+      "start": 10.82,
+      "end": 11.05,
+      "text": "0"
+    },
+    {
+      "start": 11.05,
+      "end": 11.3,
+      "text": "vote"
+    },
+    {
+      "start": 11.3,
+      "end": 11.44,
+      "text": ","
+    },
+    {
+      "start": 11.44,
+      "end": 11.93,
+      "text": "inflation"
+    },
+    {
+      "start": 11.93,
+      "end": 12.26,
+      "text": "still"
+    },
+    {
+      "start": 12.26,
+      "end": 12.72,
+      "text": "elevated"
+    },
+    {
+      "start": 12.72,
+      "end": 13.0,
+      "text": "while"
+    },
+    {
+      "start": 13.0,
+      "end": 13.39,
+      "text": "capital"
+    },
+    {
+      "start": 13.39,
+      "end": 13.94,
+      "text": "investment"
+    },
+    {
+      "start": 13.94,
+      "end": 14.07,
+      "text": "bo"
+    },
+    {
+      "start": 14.07,
+      "end": 14.21,
+      "text": "oms"
+    },
+    {
+      "start": 14.21,
+      "end": 14.4,
+      "text": "."
+    },
+    {
+      "start": 14.4,
+      "end": 14.6,
+      "text": "Now"
+    },
+    {
+      "start": 14.6,
+      "end": 14.91,
+      "text": "check"
+    },
+    {
+      "start": 14.91,
+      "end": 15.16,
+      "text": "mate"
+    },
+    {
+      "start": 15.16,
+      "end": 15.92,
+      "text": "2000"
+    },
+    {
+      "start": 15.92,
+      "end": 16.07,
+      "text": ","
+    },
+    {
+      "start": 16.07,
+      "end": 16.36,
+      "text": "rates"
+    },
+    {
+      "start": 16.36,
+      "end": 16.58,
+      "text": "hit"
+    },
+    {
+      "start": 16.58,
+      "end": 16.77,
+      "text": "6"
+    },
+    {
+      "start": 16.77,
+      "end": 16.93,
+      "text": "."
+    },
+    {
+      "start": 16.93,
+      "end": 17.12,
+      "text": "5"
+    },
+    {
+      "start": 17.12,
+      "end": 17.18,
+      "text": "%"
+    },
+    {
+      "start": 17.18,
+      "end": 17.37,
+      "text": "and"
+    },
+    {
+      "start": 17.37,
+      "end": 17.56,
+      "text": "the"
+    },
+    {
+      "start": 17.56,
+      "end": 17.75,
+      "text": "NAS"
+    },
+    {
+      "start": 17.75,
+      "end": 17.93,
+      "text": "DA"
+    },
+    {
+      "start": 17.93,
+      "end": 17.97,
+      "text": "Q"
+    },
+    {
+      "start": 17.97,
+      "end": 18.37,
+      "text": "crashed"
+    },
+    {
+      "start": 18.37,
+      "end": 18.75,
+      "text": "78"
+    },
+    {
+      "start": 18.75,
+      "end": 19.08,
+      "text": "%."
+    },
+    {
+      "start": 19.08,
+      "end": 19.3,
+      "text": "So"
+    },
+    {
+      "start": 19.3,
+      "end": 19.52,
+      "text": "is"
+    },
+    {
+      "start": 19.52,
+      "end": 19.74,
+      "text": "AI"
+    },
+    {
+      "start": 19.74,
+      "end": 20.27,
+      "text": "next"
+    },
+    {
+      "start": 20.27,
+      "end": 20.56,
+      "text": "?"
+    },
+    {
+      "start": 20.56,
+      "end": 20.76,
+      "text": "Wait"
+    },
+    {
+      "start": 20.76,
+      "end": 20.86,
+      "text": ","
+    },
+    {
+      "start": 20.86,
+      "end": 21.11,
+      "text": "check"
+    },
+    {
+      "start": 21.11,
+      "end": 21.26,
+      "text": "who"
+    },
+    {
+      "start": 21.26,
+      "end": 21.42,
+      "text": "'s"
+    },
+    {
+      "start": 21.42,
+      "end": 21.76,
+      "text": "actually"
+    },
+    {
+      "start": 21.76,
+      "end": 22.06,
+      "text": "buying"
+    },
+    {
+      "start": 22.06,
+      "end": 22.24,
+      "text": "."
+    },
+    {
+      "start": 22.24,
+      "end": 22.35,
+      "text": "In"
+    },
+    {
+      "start": 22.35,
+      "end": 23.1,
+      "text": "2000"
+    },
+    {
+      "start": 23.1,
+      "end": 23.17,
+      "text": ","
+    },
+    {
+      "start": 23.17,
+      "end": 23.43,
+      "text": "Cisco"
+    },
+    {
+      "start": 23.43,
+      "end": 23.76,
+      "text": "traded"
+    },
+    {
+      "start": 23.76,
+      "end": 24.04,
+      "text": "above"
+    },
+    {
+      "start": 24.04,
+      "end": 24.55,
+      "text": "140"
+    },
+    {
+      "start": 24.55,
+      "end": 24.87,
+      "text": "times"
+    },
+    {
+      "start": 24.87,
+      "end": 25.28,
+      "text": "earnings"
+    },
+    {
+      "start": 25.28,
+      "end": 25.39,
+      "text": ","
+    },
+    {
+      "start": 25.39,
+      "end": 25.81,
+      "text": "selling"
+    },
+    {
+      "start": 25.81,
+      "end": 26.06,
+      "text": "gear"
+    },
+    {
+      "start": 26.06,
+      "end": 26.12,
+      "text": "to"
+    },
+    {
+      "start": 26.12,
+      "end": 26.4,
+      "text": "broke"
+    },
+    {
+      "start": 26.4,
+      "end": 26.69,
+      "text": "start"
+    },
+    {
+      "start": 26.69,
+      "end": 26.73,
+      "text": "-"
+    },
+    {
+      "start": 26.73,
+      "end": 26.9,
+      "text": "ups"
+    },
+    {
+      "start": 26.9,
+      "end": 27.16,
+      "text": "."
+    },
+    {
+      "start": 27.22,
+      "end": 27.51,
+      "text": "Today"
+    },
+    {
+      "start": 27.51,
+      "end": 27.62,
+      "text": ","
+    },
+    {
+      "start": 27.62,
+      "end": 28.35,
+      "text": "Microsoft"
+    },
+    {
+      "start": 28.35,
+      "end": 28.37,
+      "text": ","
+    },
+    {
+      "start": 28.37,
+      "end": 28.83,
+      "text": "Google"
+    },
+    {
+      "start": 28.83,
+      "end": 28.91,
+      "text": ","
+    },
+    {
+      "start": 28.91,
+      "end": 29.34,
+      "text": "Amazon"
+    },
+    {
+      "start": 29.34,
+      "end": 29.53,
+      "text": "and"
+    },
+    {
+      "start": 29.53,
+      "end": 29.78,
+      "text": "Met"
+    },
+    {
+      "start": 29.78,
+      "end": 29.79,
+      "text": "a"
+    },
+    {
+      "start": 29.79,
+      "end": 30.06,
+      "text": "pour"
+    },
+    {
+      "start": 30.06,
+      "end": 30.32,
+      "text": "over"
+    },
+    {
+      "start": 30.32,
+      "end": 30.38,
+      "text": "$"
+    },
+    {
+      "start": 30.38,
+      "end": 30.99,
+      "text": "700"
+    },
+    {
+      "start": 30.99,
+      "end": 31.45,
+      "text": "billion"
+    },
+    {
+      "start": 31.45,
+      "end": 31.52,
+      "text": "a"
+    },
+    {
+      "start": 31.52,
+      "end": 31.94,
+      "text": "year"
+    },
+    {
+      "start": 31.94,
+      "end": 32.1,
+      "text": "in"
+    },
+    {
+      "start": 32.1,
+      "end": 32.54,
+      "text": "real"
+    },
+    {
+      "start": 32.54,
+      "end": 33.0,
+      "text": "cash"
+    },
+    {
+      "start": 33.0,
+      "end": 33.22,
+      "text": "into"
+    },
+    {
+      "start": 33.22,
+      "end": 33.55,
+      "text": "Nvidia"
+    },
+    {
+      "start": 33.55,
+      "end": 33.86,
+      "text": "chips"
+    },
+    {
+      "start": 33.86,
+      "end": 34.0,
+      "text": "."
+    },
+    {
+      "start": 34.0,
+      "end": 34.23,
+      "text": "Here"
+    },
+    {
+      "start": 34.23,
+      "end": 34.35,
+      "text": "'s"
+    },
+    {
+      "start": 34.35,
+      "end": 34.51,
+      "text": "the"
+    },
+    {
+      "start": 34.51,
+      "end": 34.86,
+      "text": "catch"
+    },
+    {
+      "start": 34.86,
+      "end": 35.19,
+      "text": "nobody"
+    },
+    {
+      "start": 35.19,
+      "end": 35.67,
+      "text": "mentions"
+    },
+    {
+      "start": 35.67,
+      "end": 35.84,
+      "text": "."
+    },
+    {
+      "start": 35.84,
+      "end": 36.43,
+      "text": "700"
+    },
+    {
+      "start": 36.43,
+      "end": 36.89,
+      "text": "billion"
+    },
+    {
+      "start": 36.89,
+      "end": 37.03,
+      "text": "in"
+    },
+    {
+      "start": 37.03,
+      "end": 37.27,
+      "text": "data"
+    },
+    {
+      "start": 37.27,
+      "end": 37.77,
+      "text": "centers"
+    },
+    {
+      "start": 37.77,
+      "end": 38.21,
+      "text": "depreci"
+    },
+    {
+      "start": 38.21,
+      "end": 38.47,
+      "text": "ates"
+    },
+    {
+      "start": 38.47,
+      "end": 38.65,
+      "text": "for"
+    },
+    {
+      "start": 38.65,
+      "end": 38.98,
+      "text": "years"
+    },
+    {
+      "start": 38.98,
+      "end": 39.17,
+      "text": "and"
+    },
+    {
+      "start": 39.17,
+      "end": 39.41,
+      "text": "4"
+    },
+    {
+      "start": 39.41,
+      "end": 39.57,
+      "text": "."
+    },
+    {
+      "start": 39.57,
+      "end": 39.94,
+      "text": "25"
+    },
+    {
+      "start": 39.94,
+      "end": 40.0,
+      "text": "%"
+    },
+    {
+      "start": 40.0,
+      "end": 40.33,
+      "text": "money"
+    },
+    {
+      "start": 40.33,
+      "end": 40.66,
+      "text": "makes"
+    },
+    {
+      "start": 40.66,
+      "end": 41.19,
+      "text": "patients"
+    },
+    {
+      "start": 41.19,
+      "end": 41.88,
+      "text": "expensive"
+    },
+    {
+      "start": 41.88,
+      "end": 41.96,
+      "text": "."
+    },
+    {
+      "start": 41.96,
+      "end": 42.08,
+      "text": "If"
+    },
+    {
+      "start": 42.08,
+      "end": 42.2,
+      "text": "AI"
+    },
+    {
+      "start": 42.2,
+      "end": 42.64,
+      "text": "revenue"
+    },
+    {
+      "start": 42.64,
+      "end": 42.82,
+      "text": "lag"
+    },
+    {
+      "start": 42.82,
+      "end": 42.89,
+      "text": "s"
+    },
+    {
+      "start": 42.89,
+      "end": 43.15,
+      "text": "that"
+    },
+    {
+      "start": 43.15,
+      "end": 43.38,
+      "text": "bill"
+    },
+    {
+      "start": 43.38,
+      "end": 43.51,
+      "text": ","
+    },
+    {
+      "start": 43.51,
+      "end": 43.76,
+      "text": "even"
+    },
+    {
+      "start": 43.76,
+      "end": 44.01,
+      "text": "rich"
+    },
+    {
+      "start": 44.01,
+      "end": 44.39,
+      "text": "giants"
+    },
+    {
+      "start": 44.39,
+      "end": 44.59,
+      "text": "get"
+    },
+    {
+      "start": 44.59,
+      "end": 45.08,
+      "text": "squeezed"
+    },
+    {
+      "start": 45.08,
+      "end": 45.32,
+      "text": "."
+    },
+    {
+      "start": 45.32,
+      "end": 45.53,
+      "text": "The"
+    },
+    {
+      "start": 45.53,
+      "end": 46.11,
+      "text": "internet"
+    },
+    {
+      "start": 46.11,
+      "end": 46.32,
+      "text": "was"
+    },
+    {
+      "start": 46.32,
+      "end": 46.61,
+      "text": "real"
+    },
+    {
+      "start": 46.61,
+      "end": 46.74,
+      "text": "in"
+    },
+    {
+      "start": 46.74,
+      "end": 47.62,
+      "text": "2000"
+    },
+    {
+      "start": 47.62,
+      "end": 47.88,
+      "text": "."
+    },
+    {
+      "start": 47.88,
+      "end": 47.94,
+      "text": "P"
+    },
+    {
+      "start": 47.94,
+      "end": 48.18,
+      "text": "rices"
+    },
+    {
+      "start": 48.18,
+      "end": 48.38,
+      "text": "just"
+    },
+    {
+      "start": 48.38,
+      "end": 48.53,
+      "text": "out"
+    },
+    {
+      "start": 48.53,
+      "end": 48.74,
+      "text": "ran"
+    },
+    {
+      "start": 48.74,
+      "end": 49.07,
+      "text": "profits"
+    },
+    {
+      "start": 49.07,
+      "end": 49.2,
+      "text": "."
+    },
+    {
+      "start": 49.2,
+      "end": 49.49,
+      "text": "Watch"
+    },
+    {
+      "start": 49.49,
+      "end": 49.66,
+      "text": "the"
+    },
+    {
+      "start": 49.66,
+      "end": 50.12,
+      "text": "earnings"
+    },
+    {
+      "start": 50.12,
+      "end": 50.24,
+      "text": ","
+    },
+    {
+      "start": 50.24,
+      "end": 50.41,
+      "text": "not"
+    },
+    {
+      "start": 50.41,
+      "end": 50.58,
+      "text": "the"
+    },
+    {
+      "start": 50.58,
+      "end": 50.87,
+      "text": "hype"
+    },
+    {
+      "start": 50.87,
+      "end": 51.04,
+      "text": "."
+    },
+    {
+      "start": 51.04,
+      "end": 51.2,
+      "text": "At"
+    },
+    {
+      "start": 51.2,
+      "end": 51.44,
+      "text": "4"
+    },
+    {
+      "start": 51.44,
+      "end": 51.68,
+      "text": "."
+    },
+    {
+      "start": 51.68,
+      "end": 52.23,
+      "text": "25"
+    },
+    {
+      "start": 52.23,
+      "end": 52.4,
+      "text": "%,"
+    },
+    {
+      "start": 52.4,
+      "end": 52.56,
+      "text": "AI"
+    },
+    {
+      "start": 52.56,
+      "end": 52.8,
+      "text": "isn"
+    },
+    {
+      "start": 52.8,
+      "end": 52.97,
+      "text": "'t"
+    },
+    {
+      "start": 52.97,
+      "end": 53.28,
+      "text": "fake"
+    },
+    {
+      "start": 53.28,
+      "end": 53.56,
+      "text": "."
+    },
+    {
+      "start": 53.56,
+      "end": 53.63,
+      "text": "It"
+    },
+    {
+      "start": 53.63,
+      "end": 53.7,
+      "text": "'s"
+    },
+    {
+      "start": 53.7,
+      "end": 53.85,
+      "text": "just"
+    },
+    {
+      "start": 53.85,
+      "end": 53.92,
+      "text": "on"
+    },
+    {
+      "start": 53.92,
+      "end": 54.03,
+      "text": "the"
+    },
+    {
+      "start": 54.03,
+      "end": 54.22,
+      "text": "clock"
+    },
+    {
+      "start": 54.22,
+      "end": 54.36,
+      "text": "."
+    }
+  ]
+}

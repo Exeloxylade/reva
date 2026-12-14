@@ -1,0 +1,26 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "voice": "voice_ku4zdthyaei6",
+  "turns": [
+    {
+      "style": "energetic, punchy, witty British explainer, speaking briskly at fast YouTube Shorts pace, zero dragging",
+      "text": "On December ninth, the Fed hiked rates to four point two five percent. Last time they hiked into a tech boom? Two thousand — right before Dot-Com popped."
+    },
+    {
+      "style": "fast, crisp, sharp investigative British explainer, speaking briskly with lively emphasis",
+      "text": "Pull up the real December ninth FOMC statement: unanimous twelve-zero vote, inflation still elevated while capital investment booms. Now check May two thousand: rates hit six point five percent, and the Nasdaq crashed seventy-eight percent."
+    },
+    {
+      "style": "upbeat, playful, dryly witty British explainer, speaking rapidly with comedic punch",
+      "text": "So is AI next? Wait — check who's actually buying. In two thousand, Cisco traded above one hundred forty times earnings, selling gear to broke startups. Today, Microsoft, Google, Amazon, and Meta pour over seven hundred billion dollars a year in real cash into Nvidia chips."
+    },
+    {
+      "style": "brisk, punchy, rising tension British explainer, speaking rapidly and clearly",
+      "text": "Here's the catch nobody mentions. Seven hundred billion in data centers depreciates for years, and four point two five percent money makes patience expensive. If AI revenue lags that bill, even rich giants get squeezed."
+    },
+    {
+      "style": "crisp, wry, energetic British closing punchline, speaking briskly",
+      "text": "The internet was real in two thousand — prices just outran profits. Watch the earnings, not the hype. At four point two five percent, AI isn't fake... it's just on the clock."
+    }
+  ]
+}

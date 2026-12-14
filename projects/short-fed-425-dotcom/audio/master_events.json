@@ -1,0 +1,65 @@
+{
+  "dur": 54.7,
+  "ev": [
+    {
+      "t": 2.52,
+      "sfx": "pop_clean",
+      "note": "4.25% Dec 9 rate pop",
+      "sample": "pop_clean"
+    },
+    {
+      "t": 6.95,
+      "sfx": "comic_boing",
+      "note": "2000 Dot-Com bubble pops",
+      "sample": "comic_boing"
+    },
+    {
+      "t": 7.6,
+      "sfx": "paper_rustle",
+      "note": "Real Dec 9 2026 FOMC statement slides in",
+      "sample": "paper_rustle"
+    },
+    {
+      "t": 11.8,
+      "sfx": "marker_scribble",
+      "note": "Highlighter sweeps inflation & capex",
+      "sample": "marker_scribble"
+    },
+    {
+      "t": 14.6,
+      "sfx": "paper_swipe",
+      "note": "Rewind to May 16 2000 FOMC statement",
+      "sample": "paper_swipe"
+    },
+    {
+      "t": 18.37,
+      "sfx": "vine_boom",
+      "note": "Nasdaq -78% cliff + DOT-COM POP stamp",
+      "sample": "vine_boom"
+    },
+    {
+      "t": 20.62,
+      "sfx": "pop_clean",
+      "note": "Deadpan Cat jump-cut",
+      "sample": "pop_clean"
+    },
+    {
+      "t": 30.38,
+      "sfx": "cash_chime",
+      "note": "$700 billion real cash into Nvidia chips",
+      "sample": "cash_chime"
+    },
+    {
+      "t": 39.17,
+      "sfx": "swish",
+      "note": "4.25% iron weight tips the seesaw",
+      "sample": "swish"
+    },
+    {
+      "t": 53.95,
+      "sfx": "coin_clink",
+      "note": "On the clock closing punchline",
+      "sample": "coin_clink"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Thumbnail 16:9 — 4.25% = 2000 AGAIN?</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px; height: 720px; overflow: hidden;
+    background: #ffffff;
+    font-family: "Arial Black", "Segoe UI Black", "Impact", sans-serif;
+  }
+  .canvas {
+    position: relative; width: 1280px; height: 720px;
+    background: #ffffff;
+    background-image: radial-gradient(#cbd5e1 1.8px, transparent 1.8px);
+    background-size: 28px 28px;
+  }
+  svg.layer { position: absolute; inset: 0; width: 1280px; height: 720px; z-index: 3; }
+  .pill-top {
+    position: absolute; top: 24px; left: 50%; transform: translateX(-50%) rotate(-1.0deg);
+    background: #0f172a;
+    border: 5px solid #f5b700;
+    border-radius: 22px;
+    padding: 9px 30px;
+    box-shadow: 0 8px 0 rgba(15,23,42,0.16), 0 12px 24px rgba(0,0,0,0.18);
+    white-space: nowrap;
+    font-size: 30px; font-weight: 900; letter-spacing: 1.4px;
+    color: #ffffff;
+    z-index: 8;
+  }
+  .pill-top .gold { color: #facc15; }
+  .pill-top .grn { color: #4ade80; }
+  .ai-chip {
+    position: absolute;
+    left: 44px; top: 248px;
+    width: 285px; height: auto;
+    filter: drop-shadow(0 12px 16px rgba(15,23,42,0.18));
+    z-index: 5;
+  }
+  .hero-weirdo {
+    position: absolute;
+    left: 50%; transform: translateX(-52%);
+    top: 256px;
+    width: 392px; height: auto;
+    filter: drop-shadow(0 16px 20px rgba(15,23,42,0.18));
+    z-index: 7;
+  }
+  .fed-temple {
+    position: absolute;
+    right: 26px; top: 262px;
+    width: 425px; height: auto;
+    transform: rotate(2.5deg);
+    filter: drop-shadow(0 16px 20px rgba(15,23,42,0.18));
+    z-index: 5;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <svg class="layer" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg">
+    <!-- MASSIVE Top Headline: 4.25% = 2000 AGAIN? (100% unobstructed!) -->
+    <g text-anchor="middle" font-family="Arial Black, Segoe UI Black, Impact, sans-serif" font-weight="900">
+      <!-- Centered single punchy row: "4.25% =" black + "2000 AGAIN?" red outlined -->
+      <text x="275" y="212" font-size="102" fill="#cbd5e1" letter-spacing="-3">4.25% =</text>
+      <text x="275" y="203" font-size="102" fill="#0f172a" stroke="#ffffff" stroke-width="8" paint-order="stroke fill" letter-spacing="-3">4.25% =</text>
+
+      <text x="872" y="212" font-size="98" fill="#cbd5e1" letter-spacing="-3">2000 AGAIN?</text>
+      <text x="872" y="203" font-size="98" fill="#ef4444" stroke="#0f172a" stroke-width="17" stroke-linejoin="round" paint-order="stroke fill" letter-spacing="-3">2000 AGAIN?</text>
+    </g>
+
+    <!-- Bold -78% under AI Chip on bottom-left -->
+    <g font-family="Arial Black, Segoe UI Black, Impact, sans-serif" font-weight="900">
+      <text x="195" y="640" text-anchor="middle" font-size="92" fill="#cbd5e1" letter-spacing="-3">-78%</text>
+      <text x="195" y="630" text-anchor="middle" font-size="92" fill="#ef4444" stroke="#0f172a" stroke-width="16" stroke-linejoin="round" paint-order="stroke fill" letter-spacing="-3">-78%</text>
+      <rect x="64" y="648" width="262" height="44" rx="13" fill="#0f172a" stroke="#ef4444" stroke-width="4.5"/>
+      <text x="195" y="679" text-anchor="middle" font-size="23" fill="#ffffff" letter-spacing="1.4">DOT-COM 2000</text>
+    </g>
+
+    <!-- Single crisp comic Exclamation Mark on left whitespace -->
+    <g font-family="Arial Black, sans-serif" font-weight="900" font-size="78">
+      <text x="380" y="382" transform="rotate(-14 380 382)" fill="#ef4444" stroke="#0f172a" stroke-width="14" paint-order="stroke fill">!</text>
+    </g>
+
+    <!-- Ground shadow under hero -->
+    <ellipse cx="628" cy="702" rx="180" ry="15" fill="#0f172a" opacity="0.14"/>
+  </svg>
+
+  <div class="pill-top">DEC 9 · <span class="gold">FED HIKE</span> · <span class="grn">AI</span></div>
+  <img class="ai-chip" src="ai_chip_crash_hd.png" alt="Crashing AI GPU Chip" />
+  <img class="hero-weirdo" src="weirdo_shock_hd.png" alt="Shocked Little Weirdo" />
+  <img class="fed-temple" src="fed_temple_sign_hd.png" alt="Angry Fed 4.25%" />
+</div>
+<script>
+  window.addEventListener('load', () => { setTimeout(() => { window.READY = true; }, 120); });
+</script>
+</body>
+</html>

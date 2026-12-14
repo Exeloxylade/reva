@@ -1,0 +1,16 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "endpoint": "v1beta/interactions",
+  "requests_used": 1,
+  "used_key_index": 1,
+  "turns_count": 5,
+  "speakers": [
+    {
+      "speaker": "Narrator",
+      "voice": "voice_ku4zdthyaei6"
+    }
+  ],
+  "wav_bytes": 3005360,
+  "sample_rate": 24000,
+  "out_wav": "D:\\3. Improvement Plan\\INDEPENDENT PROJECT\\reva\\projects\\short-fed-425-dotcom\\audio\\master_vo_raw.wav"
+}

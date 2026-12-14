@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Thumbnail — 4.25% = 2000 AGAIN? (1080x1920 All-White)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #ffffff; }
+  #fx { display: block; width: 1080px; height: 1920px; background: #ffffff; }
+</style>
+</head>
+<body>
+<canvas id="fx" width="1080" height="1920"></canvas>
+<script src="shared/scee_draw.js"></script>
+<script>
+"use strict";
+window.DUR = 1.0;
+window.EV = [];
+const canvas = document.getElementById("fx");
+const ctx = canvas.getContext("2d");
+const INK = "#111827";
+const MARKER_FONT = `"Comic Sans MS", "Segoe Print", cursive`;
+
+const SPRITES = {
+  weirdo_shock: "shared/sprites/weirdo_shock_head_grab.png",
+  fomc_2026: "assets/docs/fomc_2026_dec9_plate.png",
+};
+let d = null;
+
+window.render = function (t) {
+  if (!d) return;
+  d.setTime(0.5);
+  d.clearWhite();
+
+  // Top badge: DEC 9 FED HIKE
+  d.sketchRect(285, 130, 510, 76, "#fef2f2", "#dc2626", 5.5, 11);
+  ctx.fillStyle = "#dc2626";
+  ctx.font = `900 38px ${MARKER_FONT}`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("DEC 9 · FED HIKE", 540, 169);
+
+  // Giant scroll-stopping Thumbnail Headline: "4.25% = 2000 AGAIN?"
+  ctx.save();
+  ctx.translate(540, 345);
+  ctx.rotate(-0.02);
+  ctx.font = `900 182px ${MARKER_FONT}`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#dc2626";
+  ctx.fillText("4.25% =", 0, 0);
+  ctx.restore();
+
+  ctx.save();
+  ctx.translate(540, 520);
+  ctx.rotate(0.015);
+  ctx.font = `900 132px ${MARKER_FONT}`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = INK;
+  ctx.fillText("2000 AGAIN?", 0, 0);
+  ctx.restore();
+
+  // Bold crimson marker swoosh underline
+  d.sketchLine(130, 608, 950, 594, "#dc2626", 14, 15);
+
+  // Real Dec 9 FOMC receipt tilted top-left behind chart edge
+  ctx.save();
+  ctx.translate(275, 935);
+  ctx.rotate(-0.07);
+  d.sketchRect(-210, -195, 420, 390, "#ffffff", INK, 5.5, 22);
+  d.drawRawFiling("fomc_2026", -196, -182, 392, 364, 1.0, -90, [
+    { rx: 0.036, ry: 0.483, rw: 0.455, rh: 0.035, col: "rgba(110,231,183,0.68)", u: 1.0 },
+    { rx: 0.036, ry: 0.398, rw: 0.145, rh: 0.032, col: "rgba(250,204,21,0.68)", u: 1.0 },
+  ]);
+  ctx.restore();
+
+  // Bold Hand-Drawn 2000 Crash Chart on right
+  d.drawHandLineChart(340, 745, 675, 445, [
+    { label: "1999", value: 2400 },
+    { label: "2000", value: 5048 },
+    { label: "Crash", value: 1114 },
+  ], {
+    t: 10, startAt: 0, drawDur: 0.5,
+    title: "LAST TIME FED HIKED...",
+    col: "#dc2626", fillCol: "rgba(220,38,38,0.16)",
+    minVal: 700, maxVal: 5800,
+    callout: { idx: 2, text: "-78% DOT-COM", col: "#dc2626" },
+    seed: 31,
+  });
+
+  // Dramatic red curved arrow into Little Weirdo shock reaction
+  d.drawCurvedArrow(230, 1145, 360, 1285, { progress: 1, bend: 35, col: "#dc2626", lw: 10, head: 24, seed: 40 });
+
+  // HUGE expressive Little Weirdo shock reaction at bottom
+  d.drawSprite("weirdo_shock", 545, 1520, 610, -0.02);
+
+  // Subtle green GPU chips flanking Weirdo to tie in AI & Nvidia immediately
+  d.drawGpuChip(165, 1455, -0.18, 1.50);
+  d.drawGpuChip(915, 1435, 0.22, 1.45);
+  ctx.fillStyle = "#15803d";
+  ctx.font = `900 44px ${MARKER_FONT}`;
+  ctx.textAlign = "center";
+  ctx.fillText("AI?", 165, 1575);
+  ctx.fillText("NVDA?", 915, 1555);
+};
+window.setTime = window.render;
+
+SCEE.loadImages(SPRITES).then((images) => {
+  d = SCEE.create(canvas, { images });
+  window.render(0.5);
+  window.READY = true;
+  document.body.dataset.ready = "1";
+});
+</script>
+</body>
+</html>
