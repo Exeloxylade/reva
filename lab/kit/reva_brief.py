@@ -2,40 +2,78 @@
 import argparse
 import json
 import re
+import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
 PLAN = ("question", "angle", "structure", "visual_proof", "payoff")
-GUIDE = Path(__file__).resolve().parents[2] / "studio" / "SCRIPTING.md"
+REPO_ROOT = Path(__file__).resolve().parents[2]
+GUIDE = REPO_ROOT / "studio" / "SCRIPTING.md"
 
 
 def normalize(text):
     return " ".join(text.casefold().replace("’", "'").split())
 
 
-def prepare(project, target_min=None, target_sec=None):
+def _rel_lens_label(lens_path):
+    if not lens_path:
+        return ""
+    p = Path(lens_path).resolve()
+    try:
+        return p.relative_to(REPO_ROOT).as_posix()
+    except ValueError:
+        return str(p)
+
+
+def prepare(project, target_min=None, target_sec=None, channel_lens=None):
     path = project / "script_brief.json"
     (project / "research").mkdir(exist_ok=True)
+    lens_label = _rel_lens_label(channel_lens) if channel_lens else ""
     if not path.exists():
         brief = {"kind": "factual", **dict.fromkeys(PLAN + ("opening", "ending"), ""),
                  "claims": [dict.fromkeys(("line", "source", "file", "excerpt"), "")]}
+        if lens_label:
+            brief["channel_lens"] = lens_label
         if target_sec and float(target_sec) > 0:
             brief["target_sec"] = round(float(target_sec), 1)
         elif target_min and float(target_min) > 0:
             brief["target_min"] = round(float(target_min), 2)
         path.write_text(json.dumps(brief, indent=2) + "\n", encoding="utf-8")
-    elif (target_sec and float(target_sec) > 0) or (target_min and float(target_min) > 0):
+    elif (target_sec and float(target_sec) > 0) or (target_min and float(target_min) > 0) or lens_label:
         try:
             brief = json.loads(path.read_text(encoding="utf-8-sig"))
-            if isinstance(brief, dict) and "target_sec" not in brief and "target_min" not in brief:
-                if target_sec and float(target_sec) > 0:
-                    brief["target_sec"] = round(float(target_sec), 1)
-                elif target_min and float(target_min) > 0:
-                    brief["target_min"] = round(float(target_min), 2)
-                path.write_text(json.dumps(brief, indent=2) + "\n", encoding="utf-8")
+            if isinstance(brief, dict):
+                changed = False
+                if lens_label and not brief.get("channel_lens"):
+                    brief["channel_lens"] = lens_label
+                    changed = True
+                if "target_sec" not in brief and "target_min" not in brief:
+                    if target_sec and float(target_sec) > 0:
+                        brief["target_sec"] = round(float(target_sec), 1)
+                        changed = True
+                    elif target_min and float(target_min) > 0:
+                        brief["target_min"] = round(float(target_min), 2)
+                        changed = True
+                if changed:
+                    path.write_text(json.dumps(brief, indent=2) + "\n", encoding="utf-8")
         except (OSError, ValueError):
             pass
     return path
+
+
+def _load_lens_for_brief(project, *, explicit_lens=None, explicit_style=None, studio_dir=None):
+    try:
+        if str(REPO_ROOT) not in sys.path:
+            sys.path.insert(0, str(REPO_ROOT))
+        from scripts import lens_ops
+        return lens_ops.resolve_lens_for_project(
+            project,
+            explicit_lens=explicit_lens,
+            explicit_style=explicit_style,
+            studio_root=studio_dir,
+        )
+    except Exception:
+        return None, "", ""
 
 
 def main(argv=None):
@@ -44,14 +82,32 @@ def main(argv=None):
     ap.add_argument("project", type=Path)
     ap.add_argument("--target-min", type=float, default=0.0, help="Optional target runtime in minutes for script word-budget estimation")
     ap.add_argument("--target-sec", type=float, default=0.0, help="Optional target runtime in seconds for script word-budget estimation")
+    ap.add_argument("--style", default=None, help="Optional style slug override for loading its Channel Story Lens")
+    ap.add_argument("--lens", default=None, help="Optional Channel Story Lens slug or path override")
+    ap.add_argument("--studio-dir", default=None, help="Optional studio root override")
     args = ap.parse_args(argv)
     if not args.project.is_dir():
         ap.error("Choose an existing project folder")
     print(GUIDE.read_text(encoding="utf-8"))
+    lens_path, lens_src, resolved_style = _load_lens_for_brief(
+        args.project,
+        explicit_lens=args.lens,
+        explicit_style=args.style,
+        studio_dir=args.studio_dir,
+    )
+    if lens_path and lens_path.is_file():
+        print(f"\n=== CHANNEL STORY LENS ({lens_src}) -> {lens_path} ===\n")
+        print(lens_path.read_text(encoding="utf-8-sig").rstrip())
+    elif resolved_style:
+        print(
+            f"\n(No Channel Story Lens yet for '{resolved_style}' — optional: "
+            f"py -3.12 reva.py lens pull {resolved_style} <url1> <url2> or lens init {resolved_style})"
+        )
     brief_path = prepare(
         args.project,
         target_min=args.target_min if args.target_min > 0 else None,
         target_sec=args.target_sec if args.target_sec > 0 else None,
+        channel_lens=lens_path,
     )
     print("\nWriting brief", brief_path)
     brief_data = read_brief(args.project)

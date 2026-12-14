@@ -6,7 +6,8 @@ Three specialized tools share one measurement engine and Engineering Lab:
   reva code <cmd> ...     (or reva_code.py / reva-code.cmd)   Pure coding skills -> Branch 1
   reva style <cmd> ...    (or reva_style.py / reva-style.cmd) Prompt-style cloning -> Automated-Lunch-Free
   reva flow <cmd> ...     Nano Banana 3 images and Flow2API video, headless by default
-  reva brief <proj>   Prepare an episode writing brief and compare related openings
+  reva lens <cmd> ...     Channel Story Lens (init | pull | show | list) — fast transcript-to-LENS.md
+  reva brief <proj>       Prepare an episode writing brief (auto-loads pinned style's Channel Story Lens)
   reva sfx <cmd> ...      Weird Protocol sound direction (sync | study | add | plan | forget)
   reva gate <proj> ...    Unified autonomous Anti-Slop & Style-Boundary gates (script/audio/visual/style/final)
   reva project <cmd> ...  Project style lockfile & finished freeze (status | lock | freeze | reopen)
@@ -94,6 +95,13 @@ def main(argv=None):
         from lab.kit import reva_flow
 
         return reva_flow.main(rest[1:])
+    if cmd == "lens":
+        from scripts import lens_ops
+
+        rc = lens_ops.main(studio_args + rest[1:])
+        if rc:
+            raise SystemExit(rc)
+        return rc
     if cmd in ("brief", "sfx"):
         from pathlib import Path
         import os
@@ -102,7 +110,7 @@ def main(argv=None):
         if cmd == "sfx":
             return sfx_learning.main(rest[1:], root)
         from lab.kit import reva_brief
-        result = reva_brief.main(rest[1:])
+        result = reva_brief.main(studio_args + rest[1:])
         try:
             proj_arg = next((t for t in rest[1:] if not t.startswith("-")), rest[1])
             sfx_learning.brief(Path(proj_arg), root)
