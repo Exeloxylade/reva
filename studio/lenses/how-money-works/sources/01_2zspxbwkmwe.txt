@@ -1,0 +1,616 @@
+[00:01] All right, so late last month, following
+[00:01] the global outage of Microsoft Teams,
+[00:03] Outlook, 365, and Copilot, the company
+[00:06] reportedly declared a code red overhaul
+[00:08] to how they would deal with severe
+[00:09] disruptions in the future while
+[00:11] simultaneously ensuring their customers
+[00:12] that it would never happen again.
+[00:14] That declaration was initially just made
+[00:16] internally amongst Microsoft staff in
+[00:18] the roles that would be responsible for
+[00:20] this kind of stuff, but perhaps
+[00:21] unsurprisingly, it basically got
+[00:23] immediately leaked to the press. Now, of
+[00:25] course, a company can't just say "code
+[00:27] red" and expect anything to happen,
+[00:29] which is why they declared it alongside
+[00:31] a list of expectations for staff in
+[00:33] these roles for the future, with the
+[00:35] main takeaway being the goal of
+[00:36] resolving all future global incidents in
+[00:38] under an hour by deploying more AI
+[00:41] agents into the QA process.
+[00:43] Now, obviously, as far as reading the
+[00:44] room goes, this is not great, but
+[00:47] accidents do happen, right?
+[00:50] Well, the problem for Microsoft, though,
+[00:51] is that in the months leading up to this
+[00:53] widespread outage, they had been
+[00:55] systematically laying off the very same
+[00:57] people that were responsible for
+[00:58] avoiding these accidents in the first
+[01:00] place and fixing them when they did
+[01:01] occur.
+[01:02] This is also not the first time this has
+[01:04] happened. Within just the last year
+[01:06] alone, the company has been plagued by
+[01:08] major outages to essential services,
+[01:10] with what happened 3 weeks ago just
+[01:12] being the latest and largest of these
+[01:13] incidents.
+[01:14] Over that same time though, the company
+[01:16] cut 4,800 workers in July and then
+[01:19] offered a further 60,000 workers
+[01:21] voluntary redundancies less than a month
+[01:23] before this major crisis.
+[01:25] Now, I'm not saying me, but a critic
+[01:27] might argue that this means as much as a
+[01:29] quarter of the company's staff are now
+[01:31] just putting in their hours waiting for
+[01:32] the redundancy packages to come through
+[01:34] later this month.
+[01:35] Even if you wanted to be really
+[01:36] generous, it's probably not unfair to
+[01:38] ask if the company should be getting rid
+[01:40] of this many people when it barely seems
+[01:42] to be able to keep things operating as
+[01:43] is.
+[01:44] And while Microsoft is certainly not
+[01:46] alone in the business of publicly
+[01:47] shooting themselves in the foot, there
+[01:49] are, however, a few important
+[01:50] differences between it and the other big
+[01:52] tech companies. which means it might be
+[01:54] the first to learn that continually
+[01:56] laying off the employees that run the
+[01:58] company in the first place might
+[02:00] eventually have some consequences.
+[02:03] &gt;&gt; Microsoft Outlook suffered a global
+[02:05] outage on Thursday that's so severe it
+[02:08] has left millions of people without
+[02:10] their email.
+[02:11] &gt;&gt; The tech company now offering buyouts to
+[02:13] 60,000 workers. That's more than one
+[02:16] quarter of its workforce, including
+[02:18] people who work on everything from the
+[02:20] Xbox to Windows.
+[02:21] &gt;&gt; Oracle became the latest tech company
+[02:23] [music] to issue mass layoffs. The cloud
+[02:25] computing company notified 30,000
+[02:27] employees via email today that they are
+[02:29] out of a job, saying that AI's [music]
+[02:31] capabilities had exponentially grow and
+[02:33] growth may be nearing the point where
+[02:35] [music] current cyber security standards
+[02:38] will be outdated and companies could be
+[02:40] more vulnerable to hacks.
+[02:42] &gt;&gt; How about the Microsoft portion of that?
+[02:43] &gt;&gt; Yeah.
+[02:44] &gt;&gt; Can we kill it?
+[02:44] &gt;&gt; Fine.
+[02:45] &gt;&gt; And just do Google?
+[02:47] &gt;&gt; Ugh.
+[02:49] &gt;&gt; Microsoft right now is really a tale of
+[02:51] two cities.
+[02:52] In many ways, it's the best of times,
+[02:54] and in other ways, it's the worst of
+[02:56] times. And if we want to be really
+[02:58] pretentious about it, just like the Tale
+[03:00] of Two Cities, it's a pretty accurate
+[03:02] allegory for what's going on in the
+[03:03] wider economy.
+[03:05] There are a lot of parts of the
+[03:06] Microsoft business that are, to put it
+[03:08] kindly, not doing particularly well.
+[03:10] Xbox is in a complete nosedive in a
+[03:12] period that should be the golden age of
+[03:14] gaming. Again, we already made a whole
+[03:16] video about that, as well as another
+[03:18] great one made by ColdFusion. The office
+[03:20] suite is being chipped away at by better
+[03:22] specialized online tools that don't
+[03:24] require an annual subscription. And
+[03:26] perhaps most importantly of all, the
+[03:27] share of personal computing being done
+[03:29] on Windows is clearly shrinking as
+[03:31] people are moving over to Mac and Linux
+[03:33] to get away from whatever the hell this
+[03:35] is.
+[03:36] All of these little details are
+[03:37] important individually, but
+[03:39] collectively, these trends have the
+[03:40] ability to snowball on one another
+[03:42] because they are all highly habit
+[03:44] forming. People get used to playing on a
+[03:45] certain console, and once they have
+[03:47] picked a lane, it's harder to get them
+[03:49] out of their chosen ecosystem,
+[03:50] especially as game offerings get more
+[03:52] homogenized. When those same people go
+[03:54] to work, yeah, sure, a majority of big
+[03:57] business is still done using the office
+[03:59] suite, but that's just because it's what
+[04:01] the current crop of
+[04:02] grew up using. Today, most young people
+[04:05] just use the online Google alternatives
+[04:06] to perform basically exactly the same
+[04:08] functions. So, in 10 years, when they
+[04:10] are managing their own teams or have had
+[04:12] time to build their own businesses, they
+[04:14] are probably going to keep using what
+[04:15] they know.
+[04:16] And of course, on a much bigger scale,
+[04:18] the same goes for an operating system.
+[04:20] The layman non-technical summary here is
+[04:23] that Windows has become incredibly
+[04:26] What's more is that this
+[04:27] enshittification has happened at the
+[04:29] same time that much more compelling
+[04:30] options from Apple have entered the
+[04:32] market and even Linux has become a lot
+[04:34] more user friendly for normies like,
+[04:36] well, me.
+[04:37] I know it's a bit of a personal
+[04:38] anecdote, but just a few years ago, I
+[04:40] couldn't imagine using anything other
+[04:42] than a Windows machine because it had
+[04:43] the apps I wanted and it was much better
+[04:45] for gaming. Today, after going through
+[04:48] three separate Windows laptops, I do my
+[04:50] work on a MacBook Pro and even my
+[04:52] regular PC runs on Linux.
+[04:54] Incumbency advantage is massive,
+[04:56] especially in industries like this where
+[04:58] an increasingly lucrative ecosystem can
+[04:59] be built around a solid core product.
+[05:02] But losing that incumbency is both
+[05:04] really hard to get back and also a sign
+[05:06] that despite all of their advantages,
+[05:08] they are still somehow managing to
+[05:10] it up anyway.
+[05:11] So, yeah, that's the worst of times,
+[05:14] which I am sure most of you probably
+[05:15] already knew deep down, even if you
+[05:17] didn't know the exact specifics.
+[05:20] But the thing is, again, as something of
+[05:21] a reflection of the wider economy, these
+[05:23] mass market products targeted towards
+[05:25] regular people just don't really matter
+[05:27] in the grand scheme of things anymore.
+[05:29] So, yeah, the best of times has largely
+[05:32] come from their infrastructure and
+[05:33] software services to other big
+[05:35] businesses. Before Jensen's uh graceful
+[05:38] return to Nvidia, Microsoft held the
+[05:40] record for the single largest daily gain
+[05:42] in market cap of any company in history.
+[05:44] On the 30th of July of this year,
+[05:46] Microsoft's stocks jumped 15.5%, adding
+[05:49] roughly $450 billion in market cap after
+[05:52] its quarterly financials were released,
+[05:54] based almost entirely on the performance
+[05:56] of its cloud business.
+[05:57] In between then and now, they have
+[05:59] really leaned into this by splitting
+[06:01] their reporting in two. On one side is
+[06:03] all of the big business services other
+[06:05] big businesses, and on the other side
+[06:07] are all the little products they make
+[06:09] for regular consumers. In many ways, for
+[06:11] reporting clarity, it almost sounds
+[06:13] sensible. But remember this for later
+[06:15] because it gets important.
+[06:17] Again, we have already made an entire
+[06:19] video on it, so I am not going to waste
+[06:20] your time going over it again. But this
+[06:22] is also a big part of the reason why
+[06:24] their company headcount hasn't really
+[06:26] shrunk despite pretty consistent layoffs
+[06:28] over the last five years.
+[06:30] They had 221,000 employees in the middle
+[06:32] of 2022 when they really started
+[06:34] consistent layoffs in earnest. And after
+[06:37] tens of thousands of people lost their
+[06:38] job with the business, they are now down
+[06:40] to uh 223,000
+[06:42] employees, at least as of the most
+[06:44] recent report before the latest round of
+[06:46] layoffs and voluntary redundancies.
+[06:48] They got rid of the people from this
+[06:50] pile and added a whole bunch to this
+[06:51] side instead. Now, again, it could be
+[06:54] argued that even though retraining might
+[06:56] have been a less scummy way of doing
+[06:57] this, a business pivoting into or simply
+[07:00] just prioritizing a more lucrative
+[07:01] market kind of makes sense, right?
+[07:04] Yes. Naturally, to use some kind of
+[07:05] corpo buzzwords, this realignment of
+[07:07] strategic priorities is going to require
+[07:10] some tough decisions. But surely it
+[07:12] would be worth it for the company
+[07:13] itself, right?
+[07:14] Well, yes, maybe. But outside of that
+[07:17] little jump, the market doesn't seem to
+[07:19] think so. And there are a few reasons
+[07:21] why. The first is that if you want to be
+[07:24] a serious business doing serious
+[07:26] business operations with other serious
+[07:27] businesses, there is just naturally
+[07:29] going to be less tolerance of being a
+[07:31] wacky little tech company going after
+[07:33] the next big thing.
+[07:35] If the Zuck Zuck wants to blow his
+[07:36] financial load and corporate credibility
+[07:38] on chasing the metaverse or purve
+[07:40] glasses or an AI Teletubby by pulling
+[07:42] staff and resources away from his core
+[07:43] business, you know what? It is what it
+[07:46] is. If Instagram ships a slightly less
+[07:48] radicalizing update or Facebook goes
+[07:50] offline for a day, honestly, there is a
+[07:52] pretty good argument that the world
+[07:54] would be better off and actually more
+[07:56] productive without them.
+[07:57] The core offerings from Microsoft,
+[07:59] though, not so much. The outage last
+[08:02] month was estimated by the Anderson
+[08:03] Economic Group to cost the global
+[08:05] economy $7 billion in lost productivity
+[08:08] conservatively. Beyond just the lost
+[08:10] shareholder value, there were also
+[08:12] essential services that relied on all of
+[08:14] this being a system that just worked.
+[08:16] Police in the UK couldn't take crime
+[08:18] reports online, and a judge in
+[08:20] Manchester had to halt a trial and send
+[08:21] the jury home. According to the company
+[08:24] itself, this one outage basically used
+[08:26] up a decade worth of allowable downtime,
+[08:28] which is not great.
+[08:30] Now, most of their clients aren't going
+[08:31] to switch providers over one outage, but
+[08:34] at the very least, it has given a few IT
+[08:36] departments, not to mention entire
+[08:38] national governments, a bit of an
+[08:40] incentive to reevaluate just how
+[08:42] dependent they really want to be on this
+[08:44] one foreign tech giant, especially one
+[08:46] that is very publicly reprioritizing the
+[08:48] people that should have seen this coming
+[08:50] in the first place. So it's time to
+[08:52] learn how many works to find out if
+[08:53] actions have consequences at this scale.
+[08:55] This video is sponsored by Monarch.
+[08:57] December is an expensive month, and the
+[08:59] usual plan is to find out how expensive
+[09:01] in January.
+[09:03] Monarch is a personal finance platform
+[09:04] that syncs your accounts, cards, loans,
+[09:06] and investments from more than 13,000
+[09:08] institutions into one clean dashboard,
+[09:11] so you can see it while it is happening.
+[09:13] That one view covers your accounts,
+[09:15] spendings, net worth, debt payoff
+[09:17] progress, and recurring bills, and it is
+[09:19] available on both web and mobile. When
+[09:21] something changes like a spending spike
+[09:23] or a dip in your net worth, it explains
+[09:25] what happened in plain English, and you
+[09:27] can ask it questions about your own
+[09:29] money. If the plan for next year is to
+[09:31] pay off a card or build an emergency
+[09:32] fund, you set it up as a goal tied to
+[09:34] your real accounts and get a payoff
+[09:36] timeline, so you know early whether the
+[09:38] plan is working. My partner and I look
+[09:40] at the same dashboard, and you can add a
+[09:42] partner and a financial advisor to your
+[09:44] account at no extra charge. It does not
+[09:47] show you third-party ads, and Monarch
+[09:49] will never sell your data. Try Monarch
+[09:51] for yourself. Scan the QR code on screen
+[09:53] or use the link in my description to
+[09:55] start a free trial and use code HMW50 to
+[09:58] get 50% off your first year.
+[10:01] Okay, so even if this kind of accident
+[10:03] would have happened without the layoffs,
+[10:05] these kinds of headlines could give
+[10:06] Microsoft's biggest clients the nudge
+[10:08] they might need to, at the very least,
+[10:10] look into some alternatives. A few days
+[10:13] after the adage, a UK minister told
+[10:15] Parliament that 98 to 99% of the
+[10:17] country's civil servants use Microsoft
+[10:19] for their communications, which he
+[10:21] astutely pointed out is incredibly high.
+[10:24] Now, as for what caused this global
+[10:25] little whoopsie-daisy, the official word
+[10:27] from the company itself was that their
+[10:29] internal testing didn't account for the
+[10:30] slight differences in the multi-core
+[10:32] CPUs their live servers use.
+[10:34] Now, there are certainly far more
+[10:35] qualified people than me to talk about
+[10:37] the exact technicalities, and I will
+[10:39] leave a link to them in the description
+[10:41] if you are interested. But from the
+[10:42] business side though, this has put them
+[10:44] into a bit of an awkward position.
+[10:47] When their code red internal memo got
+[10:49] leaked, the obvious follow-up question
+[10:50] was what the company would actually be
+[10:52] doing to achieve the new targets it had
+[10:54] set out for its staff. Would there be
+[10:56] better infrastructure in place so that
+[10:58] crisis response isn't handled through a
+[11:00] disconnected web of separate chat
+[11:01] channels? Would there be more staff
+[11:03] hired to fill in the gaps left by
+[11:04] attrition and layoffs? Would the company
+[11:06] give existing staff more time to roll
+[11:08] out new features given the redistributed
+[11:10] headcount? The official answer was
+[11:12] mostly corporate buzzwords because the
+[11:14] real answer was, of course, no.
+[11:16] None of that would be happening. In
+[11:18] fact, it would basically be the
+[11:20] opposite. One of the most severely
+[11:22] impacted and underappreciated areas of
+[11:24] the business that had been hit by these
+[11:26] layoffs is the account managers that
+[11:27] typically handle the back and forth
+[11:29] between a business using Microsoft's
+[11:30] business products and Microsoft itself.
+[11:33] It's basically exactly like how bigger
+[11:35] channels here on YouTube will have a
+[11:36] dedicated partner manager to handle
+[11:38] their concerns and communications while
+[11:40] most of the rest of us get a chatbot or
+[11:41] the Team YouTube Twitter account.
+[11:43] Anyway, I'm not going off on that
+[11:45] tangent. The point is that Microsoft has
+[11:47] basically been doing exactly the same
+[11:48] thing. They have also been rethinking
+[11:51] how they handle client relationships.
+[11:52] When the company cut 4,800 jobs earlier
+[11:55] this year, most of them came out of
+[11:56] Xbox, which got a lot of attention
+[11:58] because most of us actually know what
+[12:00] that does, but also its commercial sales
+[12:02] teams. In the past, these were the guys
+[12:04] that did the back and forth on
+[12:05] commercial accounts. Microsoft is
+[12:07] reportedly moving mid-sized businesses
+[12:09] with 2,500 to 10,000 users off its
+[12:12] enterprise agreement and into the
+[12:14] Microsoft customer agreement bought
+[12:15] through a cloud solution provider. In
+[12:17] plain English, everyone but the biggest
+[12:19] businesses in the world will now have
+[12:21] their customer service handled by a
+[12:22] third party and a chatbot.
+[12:25] According to the licensing analysts at
+[12:26] Directions on Microsoft, the company
+[12:28] sees these customers as too small for
+[12:30] direct account management, so many
+[12:32] likely have no sales rep to contact.
+[12:34] In their place, they are also rolling
+[12:35] out a new team called Frontier Company,
+[12:37] which is supposed to cut out the
+[12:39] middleman and let Microsoft engineers
+[12:41] work directly with their clients. Now,
+[12:42] in theory, this sounds great. But as
+[12:45] anybody who has watched the 1999
+[12:47] documentary Office Space will know, you
+[12:49] don't let the engineers talk directly to
+[12:51] the clients. You need a people person.
+[12:53] In all seriousness though, this is
+[12:55] pretty transparently a cost-cutting
+[12:57] exercise.
+[12:58] Talking to a chatbot or an outsourced
+[13:00] solutions rep is bad enough when it's a
+[13:02] personal product issue, but a lot of
+[13:04] these businesses have highly complex
+[13:06] systems in place with Microsoft, which,
+[13:08] as we just saw, can be responsible for
+[13:10] millions of dollars in operations or a
+[13:11] lot of functions even more important
+[13:13] than that.
+[13:14] Thomas Randall from the Info-Tech
+[13:15] Research Group said that they expect
+[13:17] customers to get slower responses on
+[13:19] lower priority requests as accounts are
+[13:21] merged under fewer reps. He also expects
+[13:24] more customers to be handed off to
+[13:25] partners in Microsoft's 2027 fiscal
+[13:27] year, which started back in July.
+[13:29] He told customers to reflect and
+[13:31] document their Microsoft account and
+[13:32] support teams so that a new rep can pick
+[13:34] up where the old team left off, which is
+[13:37] uh again, not a great sign.
+[13:39] Now, the frustrating part for a lot of
+[13:41] these businesses is that on the other
+[13:43] hand, the price they are paying for
+[13:44] these services keeps increasing. This
+[13:46] July, at the same time that all of this
+[13:48] cost cutting was happening, the list
+[13:50] price of the standard Office 365 plan
+[13:52] for big companies went from $23 per user
+[13:54] per month to 26.
+[13:56] And more technical solutions have seen
+[13:57] similar consistent price bumps, which
+[13:59] does raise the question, what are they
+[14:01] actually paying for? Except, of course,
+[14:03] they know what they are paying for. They
+[14:05] are paying for the increased spending
+[14:07] Microsoft has committed itself to in the
+[14:09] AI space.
+[14:10] Now, I know, I know, y'all don't want to
+[14:12] hear me rant about the uh idiosyncrasies
+[14:14] and the finances of the AI industry yet
+[14:16] again, so I'll keep things specific.
+[14:19] While the major players on the extreme
+[14:20] end of the jerkle tend to get the most
+[14:22] attention in these discussions,
+[14:24] Microsoft is in a really interesting
+[14:26] position in this particular market
+[14:28] because it is kind of simultaneously
+[14:30] both the gold digger and shovel seller
+[14:31] at the same time.
+[14:33] On one hand, it has its own range of AI
+[14:35] products targeted primarily at
+[14:36] professionals already using its software
+[14:38] products through their various copilot
+[14:40] integrations, and it's training and
+[14:41] running these programs on its own
+[14:43] servers.
+[14:44] Servers that it's spending around $170
+[14:46] billion this year in CAPEX on building.
+[14:48] On the other hand, it's also a major
+[14:50] investor in both Anthropic and
+[14:52] particularly OpenAI, who it also rents
+[14:54] out server infrastructure to alongside
+[14:56] its other clients. And to service all of
+[14:58] these clients, it has turned to the
+[14:59] neo-cloud providers to pick up the load
+[15:01] it can't deliver itself, signing
+[15:03] contracts worth up to $70 billion with
+[15:05] the big three. Oh yeah, and OpenAI
+[15:07] models also underpin a lot of the
+[15:09] copilot models that it is selling itself
+[15:11] in the first place. To make matters more
+[15:13] confusing, it bundles a lot of these AI
+[15:15] services with its normal software
+[15:17] services, and it also bundles a lot of
+[15:19] AI data center revenue up with its
+[15:21] normal cloud computing revenue because
+[15:22] it's important to remember that most of
+[15:24] these data centers are still being used
+[15:26] for standard run-of-the-mill business
+[15:27] applications like delivering emails or
+[15:29] secure internal files.
+[15:31] Collectively, as of about 3 months ago,
+[15:33] the company has just started blending up
+[15:35] this revenue smoothie into what it is
+[15:37] now calling agents and infra. Again,
+[15:39] corporate word salad alert. But
+[15:41] according to the company, the division
+[15:43] pairs AI apps and agents with cloud
+[15:45] infrastructure and our multi-model
+[15:46] system grounded in rich enterprise
+[15:48] context. In plain English, it's the
+[15:51] whole side of the business that deals
+[15:52] with the big serious business stuff with
+[15:54] a pinch of AI thrown in. And then the
+[15:57] other half of the business, devices and
+[15:58] consumers, gets its own financial
+[16:00] reporting, which should, in theory, make
+[16:02] it easier to see how each side of the
+[16:04] business is doing, right? The problem is
+[16:06] that it's mixing up the whole AI thing
+[16:08] with its already very profitable
+[16:10] business services, which is making it
+[16:11] much more ambiguous how much the AI is
+[16:14] actually adding. On one hand, hiring a
+[16:16] bunch of neo-cloud capacity, throwing an
+[16:18] Azure wrapper on it, and then subletting
+[16:20] those servers out to other AI companies
+[16:21] that they may or may not be major
+[16:23] investors in, is a great way of making
+[16:25] revenue look really good, even if it's
+[16:27] not necessarily a sustainable business
+[16:28] model. On the other hand, it lets the
+[16:30] growth of a whole collective business
+[16:32] act as a signal that their AI tools are
+[16:34] becoming really popular with lucrative
+[16:36] commercial users because this is the
+[16:37] side of the business that has AI stuff
+[16:39] in it. And that side of the business is
+[16:41] growing at 25% a year. It's kind of put
+[16:44] the whole AI thing into a corporate
+[16:46] services financial reporting box that
+[16:48] allows it to be in a super position of
+[16:50] both being a driver of massive business
+[16:51] growth and also not at all inflating
+[16:53] revenue statistics somehow at the same
+[16:55] time.
+[16:56] Now, beyond the usual concerns about
+[16:57] circular financing, Microsoft is in a
+[17:00] uniquely difficult position here because
+[17:02] slapping their AI onto boring reliable
+[17:04] services again has the potential to
+[17:05] alienate the boring paying customers
+[17:07] that made this side of the business so
+[17:09] profitable in the first place.
+[17:11] In many ways, Microsoft is just doing
+[17:13] what a lot of major tech companies have
+[17:14] done and focus on the next big thing,
+[17:17] potentially at the expense of what they
+[17:18] have now. The old team at Micro, not of
+[17:21] any relation to the soft, did a great
+[17:23] deep dive on the inevitability of
+[17:24] enshittification earlier this month. And
+[17:26] one of the points of the research they
+[17:28] highlighted is that big tech companies
+[17:29] generally know that their existing
+[17:31] businesses have a life cycle, so they
+[17:33] intentionally squeeze as much as they
+[17:34] can out of them to finance their next
+[17:36] big jump.
+[17:37] It's like Facebook seeing that they have
+[17:39] effectively cornered the global market
+[17:40] for boomer memes and made the jump to
+[17:42] the dystopian world of Snow Crash with
+[17:44] fewer limbs. In much the same way,
+[17:46] whether they would like to admit it or
+[17:48] not, Microsoft has used its ubiquity in
+[17:50] personal computing to move into the more
+[17:51] lucrative field of business to business
+[17:53] software and infrastructure.
+[17:55] And now, once again, it's trying to
+[17:56] parlay its dominance in business
+[17:58] services into becoming the AI provider
+[18:00] for that same pool of customers. Now, as
+[18:03] far as the shareholders are concerned,
+[18:04] there is absolutely nothing wrong with
+[18:06] this strategy. It's basically business
+[18:08] 101. Every business has a life cycle,
+[18:11] and at the end of it, you can die or
+[18:13] reinvest into the next thing. But even
+[18:15] if it is eventually essential, it is
+[18:17] still a risky step, especially if the
+[18:19] leap over the next big thing comes at
+[18:21] the expense of neglecting or
+[18:22] enshittifying the foundation they are
+[18:24] building a bridge on. Because again,
+[18:26] what has worked for them for a very long
+[18:28] time can easily work against them.
+[18:31] Part of the reason why so many companies
+[18:33] use Azure is because logins and
+[18:35] management are already handled by
+[18:36] Microsoft, and most companies still use
+[18:38] Windows machines for their rank and file
+[18:40] Excel jockeys because that's what most
+[18:42] people grew up using.
+[18:43] And yes, of course, some parts of their
+[18:45] business are better at locking people in
+[18:47] than others, often to the point of
+[18:49] attracting the ire of regulators. But
+[18:51] relying endlessly on customers sticking
+[18:53] around because they are just the default
+[18:55] choice is a great business model up
+[18:57] until it's not.
+[18:58] Especially when they are giving people
+[18:59] more and more reason to reconsider. But
+[19:02] again, of course, actions only have
+[19:03] consequences if we allow consequences to
+[19:06] exist. So on a completely unrelated
+[19:08] note, go and watch this video next to
+[19:09] find out why the market was actually so
+[19:11] happy about Jensen's return late last
+[19:13] month. And don't forget to like and
+[19:15] subscribe to keep on learning how money
+[19:16] works.

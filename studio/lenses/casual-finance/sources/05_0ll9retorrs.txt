@@ -1,0 +1,478 @@
+[00:01] The bond market has been the biggest
+[00:01] story in finance for the past 2 weeks.
+[00:03] Everybody's talking about America's
+[00:05] national debt crossing $40 trillion and
+[00:08] the Treasury doubling its bond buyback
+[00:10] program. But those two stories have
+[00:12] something in common. They're both
+[00:13] American stories. And what happened in
+[00:15] the bond market last week wasn't. In the
+[00:18] same few days, we saw America's 30-year
+[00:20] rate hit its highest level since 2007,
+[00:23] Germany's since 2011, the United
+[00:25] Kingdom's since 1998, France's since
+[00:28] 2008, Canada's since 2010, while Japan's
+[00:31] hit an all-time high. That's six
+[00:34] different countries, all feeling the
+[00:35] same pain in the same week. So, what's
+[00:37] being reported and what's actually
+[00:39] happening doesn't quite line up. At some
+[00:41] point, the coincidence stops being a
+[00:43] coincidence. The obvious answer everyone
+[00:45] reaches for is debt. Governments
+[00:47] borrowed too much, lenders got nervous,
+[00:49] and now lenders want more to keep
+[00:50] lending. But that explanation only gets
+[00:52] you so far. Germany is the fiscal
+[00:55] conservative of the group. They carry
+[00:56] the lightest debt load among the G7
+[00:58] economies by a pretty wide margin. But
+[01:01] Germany's long rates still hit a 15-year
+[01:03] high anyway, which means there's clearly
+[01:05] more to the story. It's not something
+[01:07] happening to just one economy. It's
+[01:08] happening to everyone. And it starts
+[01:10] somewhere nobody was looking with one
+[01:12] very particular buyer. one that sat
+[01:14] underneath every major bond market in
+[01:16] the world. In order to find out exactly
+[01:18] who that is, we have to go back to the
+[01:20] 80s. Let's pretend you own Mund Difflin,
+[01:23] the biggest paper mill in town. You've
+[01:25] got a star employee. His name's Dwight.
+[01:27] 20 years on the job, never missed a
+[01:29] shift, and a beet farmer on the weekend.
+[01:31] Solid guy. The deal at your mill is the
+[01:34] standard for this time period. Work here
+[01:36] long enough, and when you retire, the
+[01:38] company pays you $2,000 a month, every
+[01:41] month, for the rest of your life. It's
+[01:43] called a pension. For Dwight, it's a
+[01:45] great deal. He never has to think about
+[01:47] running out of money again. For you, the
+[01:49] owner of the paper mill, it's a new bill
+[01:51] and not a bill you pay once. A bill that
+[01:53] starts the day Dwight retires and
+[01:55] doesn't stop until the day he dies.
+[01:57] Might be 15 years, might be 35. Nobody
+[02:00] knows. That's the part that makes this
+[02:02] hard. If you knew Dwight needed exactly
+[02:05] 20 years of checks, you could set aside
+[02:07] exactly 20 years of money and be done
+[02:09] with it. But you don't know how long the
+[02:10] beats are going to keep him going. So,
+[02:12] your pension problem has a very specific
+[02:14] shape. You owe a fixed amount on a fixed
+[02:16] schedule, stretching decades out, which
+[02:19] means whatever you buy to cover it needs
+[02:21] that same shape. That rules out almost
+[02:23] everything. You can't put Dwight's
+[02:25] retirement in stocks. Stocks build
+[02:27] wealth over time. Dwight needs $2,000 in
+[02:30] cash on the first of the month,
+[02:32] guaranteed. And you can't take much risk
+[02:34] with it because it isn't your money. You
+[02:36] already promised it. If the market has a
+[02:38] bad year, Dwight's check size doesn't
+[02:40] get any smaller. So, you end up buying
+[02:42] the most boring instrument in existence,
+[02:44] something that pays a set amount on a
+[02:46] set date and has no option to stop
+[02:48] paying, a 30-year government bond. You
+[02:50] line its payments up against Dwight's
+[02:52] payments, and the two schedules cancel
+[02:54] each other out. You couldn't care less
+[02:56] about what the bond you bought is worth
+[02:57] tomorrow. You didn't buy that bond as an
+[02:59] investment. You bought it to cover
+[03:01] Dwight's pension. So, while everyone
+[03:03] argues about term premiums, whether it's
+[03:05] a good time to be buying, and whether
+[03:06] the Fed chair sounded slightly more
+[03:08] worried than he did last month, you're
+[03:10] not even listening to these
+[03:11] conversations because the price only
+[03:13] matters to somebody who wants to sell
+[03:15] and you aren't selling. That bond could
+[03:17] get cut in half and nothing about your
+[03:19] situation changes. The coupons will
+[03:21] still show up on time and the principal
+[03:23] will still come back at maturity, which
+[03:25] makes you a very unique buyer. That's
+[03:27] the defined benefit pension fund. They
+[03:29] were patient, had deep pockets, were
+[03:31] legally required to show up, and
+[03:33] completely unbothered by price. For 50
+[03:36] years, traditional pension funds were
+[03:37] the best customers of the long end of
+[03:39] the bond market. But they're the last of
+[03:41] a dying breed, and I'll show you how the
+[03:43] secret force that held up the bond
+[03:45] market for 50 years has now disappeared.
+[03:48] But first, a quick pause for today's
+[03:50] sponsor. Almost everything you do for
+[03:52] work happens on a screen, and typing is
+[03:54] the interface, which makes your typing
+[03:56] speed the bottleneck for everything you
+[03:58] produce. So, if you want to get more
+[03:59] done, you can either spend hours on
+[04:01] typing games, clawing your way from 40
+[04:03] words a minute to 50, or you can skip
+[04:05] the keyboard entirely and hit 220
+[04:08] without lifting a finger. Which brings
+[04:09] us to the sponsor of today's video,
+[04:11] Whisper Flow. Whisper Flow is a
+[04:13] voicetoext tool that actually works. You
+[04:16] talk and clean writing comes out. Here's
+[04:18] an email that had normally cost me 2 or
+[04:20] 3 minutes to type. With Whisper Flow, it
+[04:23] took 30 seconds, and there's nothing to
+[04:25] fix because a voicetoext tool that needs
+[04:27] fixing hasn't saved you any time. Here's
+[04:29] the same word spoken using two different
+[04:31] tools. Whisper Flow on the left,
+[04:33] built-in voice on the right. One of
+[04:35] these I can send, the other I get to
+[04:37] spend the next 5 minutes fixing. Whisper
+[04:39] Flow turns your speech into clear,
+[04:40] polished writing across any app and any
+[04:43] device. If you're interested, Whisper
+[04:45] Flow is free to use and you can get one
+[04:47] month of Whisperflow Pro with unlimited
+[04:49] words for free using the link below,
+[04:51] promo code casual. Thank you to Whisper
+[04:53] Flow for sponsoring this video. Now,
+[04:55] back to what happened to that secret
+[04:57] force holding up the bond market. In
+[04:59] 1985, the Bureau of Labor Statistics
+[05:02] found that 80% of full-time workers at
+[05:04] medium and large American companies were
+[05:06] in a defined benefit plan or a pension.
+[05:08] By 2000, that number was 36. Today, that
+[05:12] number sits around 14%. They weren't
+[05:15] wiped out by a crash. They just weren't
+[05:16] offered anymore. They got replaced with
+[05:18] the 401k, one human resources memo at a
+[05:22] time, which may just sound like a small
+[05:24] paperwork change, but it isn't. Under a
+[05:26] pension, the company owes a fixed amount
+[05:28] on a fixed schedule. So, it has to go
+[05:30] buy something to match that shape. But
+[05:32] under a 401k, the company owes nothing
+[05:34] past payday. The money lands in an
+[05:36] account with Dwight's name on it, and he
+[05:38] gets to decide where the money goes. and
+[05:39] Dwight doesn't want to buy 30-year
+[05:41] government bonds. According to the
+[05:43] numbers from EBRI and the Investment
+[05:45] Company Institute, more than 70% of all
+[05:48] 401k assets sit in stocks, while
+[05:50] standalone bond funds get about 5%.
+[05:53] Which means the biggest change in
+[05:55] structural demand in the bond market in
+[05:56] 50 years was caused by someone in HR
+[05:59] named Susan. The Organization for
+[06:01] Economic Cooperation and Development is
+[06:03] an international organization of 38
+[06:05] developed countries. You can think of it
+[06:07] as the Avengers, but for economics.
+[06:09] Across its member countries, pension
+[06:11] funds domestic bond holdings have been
+[06:13] cut in half from 8% in 2007 down to 4%
+[06:17] last year. America's own central bank
+[06:19] said the same thing. The desk that runs
+[06:21] the Federal Reserve's bond portfolio
+[06:23] told the committee that ownership of
+[06:24] Treasury securities had shifted from
+[06:26] relatively price insensitive official
+[06:28] sector holders to more price sensitive
+[06:30] private investors and that this could
+[06:32] have implications for the term premium.
+[06:34] Translated out of central bank speak,
+[06:36] the buyers who didn't ask the price are
+[06:38] being replaced by buyers who do, and the
+[06:40] term premium is just the new buyer's
+[06:43] extra charge on top for tying their
+[06:45] money up for 30 years instead of 30
+[06:47] days. The United Kingdom's Office for
+[06:49] Budget Responsibility also found a
+[06:51] similar thing happening to their
+[06:52] government bonds, known as guilts.
+[06:55] Today, British defined benefit pension
+[06:57] funds hold guilts worth about 27% of the
+[07:00] entire British economy. They estimate
+[07:02] that falls to under 6% over the long
+[07:05] term and shifts this size cause damage.
+[07:07] It's estimated that weaker pension
+[07:09] demand could push the interest rate on
+[07:11] British government debt up by around 80
+[07:13] basis points which would cost the
+[07:15] British government about 22 billion
+[07:17] pounds per year. But it's not just the
+[07:19] United States or the bean eating
+[07:21] veneerswearing lads across the pond. The
+[07:23] Netherlands, home to the largest pension
+[07:25] system in the entire European Union,
+[07:27] just finished rolling out the first wave
+[07:29] of a historic overhaul across nearly€2
+[07:32] trillion in assets under management. The
+[07:34] first wave was completed on January 1st
+[07:36] this year. It included 30 Dutch pension
+[07:38] funds and 10 million members. All were
+[07:41] moved from the old collective defined
+[07:42] benefit model to an individual defined
+[07:44] contribution model. Under the old rules,
+[07:47] those Dutch pension funds had to match
+[07:49] every promise with an asset like the
+[07:51] Dwight example. So, they bought
+[07:52] ultra-long German bonds, French bonds,
+[07:55] and longdated swaps. And they bought
+[07:57] them regardless of the yield. They
+[07:58] bought them because a regulator told
+[08:00] them they had to, which is how Dutch
+[08:02] pension funds came to own an estimated
+[08:03] 10% of the entire German sovereign bond
+[08:06] market. But under the new rules, they
+[08:08] don't have to be a buyer anymore. The
+[08:10] Dutch Central Bank estimates these funds
+[08:12] could unwind 100 to€150 billion in
+[08:16] longdated bonds and swaps. And the
+[08:18] biggest wave hasn't even hit yet. One
+[08:20] fund, ABP, the largest, holds about a
+[08:23] third of the entire Dutch pension system
+[08:25] on its own, more than 500 billion euros.
+[08:28] It converts next January with almost€1
+[08:30] trillion of Dutch pension assets
+[08:32] scheduled to transition next year. This
+[08:35] matters because on the exact same move
+[08:36] in interest rates, a 50-year bond swings
+[08:39] much harder than a 5-year bond. That
+[08:41] price sensitivity is called duration.
+[08:43] So, somebody has to be willing to hold
+[08:45] Europe's long-term debt and absorb those
+[08:47] swings. That job was being done in
+[08:49] enormous size by those pension funds who
+[08:52] were forced buyers. PIMIMCO measured the
+[08:54] impact of this and their base case
+[08:56] estimate is the equivalent of 115
+[08:58] billion euros of 30-year bond demand
+[09:01] simply vanishing from the long end.
+[09:03] Every year, Europe's governments issue
+[09:05] new debt and pay off old debt. The gap
+[09:07] between the two is the new money they
+[09:09] actually have to find buyers for, and it
+[09:11] carries a certain amount of that swing
+[09:13] risk. The Dutch withdrawal is about half
+[09:15] of it. one country's pension funds, half
+[09:18] of what all of Europe needs someone to
+[09:19] absorb every year. So, this is a global
+[09:22] trend we're seeing that ripples through
+[09:24] every major economy. It's not that
+[09:26] investors refuse to lend governments
+[09:28] money anymore. We're still seeing
+[09:30] auctions clear. It's that the buyers
+[09:31] governments once knew and loved got
+[09:33] replaced by buyers who care about the
+[09:35] price they pay, and they want a better
+[09:36] price. Which leaves every debt office in
+[09:39] the world staring at the same question.
+[09:41] If the buyers who had to show up at debt
+[09:43] auctions are gone, what do you bring to
+[09:44] the auction? which leaves debt offices
+[09:46] with a brutal choice. Keep selling
+[09:48] 30-year bonds at punishing rates or
+[09:51] start looking somewhere else. And they
+[09:52] started looking somewhere else. Britain
+[09:54] went first. A decade ago, long
+[09:57] conventional guilts were nearly 30% of
+[09:59] the issuance program. This year's plan
+[10:01] has them under 10%. The debt office even
+[10:03] said it on the record. Market feedback
+[10:05] noted continued declining demand for
+[10:07] long-dated conventional guilts, in
+[10:09] particular from the domestic pension
+[10:11] fund sector, which is the polite way of
+[10:13] saying we asked around and nobody wants
+[10:15] them. Japan cut its issuance of super
+[10:18] long government bonds for the coming
+[10:19] year to about 17 trillion yen, the
+[10:22] lowest in 17 years, with the Japanese
+[10:25] Ministry of Finance now considering
+[10:27] reducing issuance even further in the
+[10:28] coming months. America's making the move
+[10:30] to the short end as well. Short-term
+[10:32] Treasury bills now run around 22% of the
+[10:35] debt, above the 15 to 20% range the
+[10:37] Treasury's own advisory committee
+[10:39] recommends. Across the OECD, Treasury
+[10:42] bills now out issue fixed rate bonds
+[10:44] entirely. The ratio of 30-year plus debt
+[10:47] sold against 1 to 5year debt is now the
+[10:49] lowest since 2008. The OECD's phrase for
+[10:53] all of this is that it's costefficient X
+[10:55] and T, which is Latin for beforehand.
+[10:57] So, what they're saying is it's cheaper
+[10:59] for now because shortening doesn't
+[11:01] reduce what you owe. It just changes how
+[11:04] often you have to ask. When government
+[11:06] debt comes due, the government doesn't
+[11:07] pay it off with tax revenue or a
+[11:09] surplus. That would be too fiscally
+[11:11] responsible. Instead, it just borrows
+[11:14] the money again. Same debt, new bond at
+[11:16] today's rate. We pay the old debt by
+[11:18] issuing new debt. So, the debt never
+[11:20] really gets repaid. It just gets
+[11:22] renewed. And every renewal happens at
+[11:24] whatever the market is charging that
+[11:26] morning. This is what's known as
+[11:27] rollover risk. And shortening the debt
+[11:30] is a machine for producing more of it.
+[11:32] Because the shorter the bond, the sooner
+[11:33] you're back at the window asking for
+[11:35] more debt. And here's where it comes
+[11:37] into today. The average interest rate
+[11:38] across everything America owes is
+[11:40] sitting around 3 1/2%. That's low. And
+[11:44] it's low because most of it was borrowed
+[11:46] back when money was cheap, but nothing
+[11:48] being sold today costs 3 1/2%.
+[11:50] Short-term bills are around 4% while
+[11:53] 30-year money runs around 5.2. And
+[11:55] roughly a third of America's tradable
+[11:57] debt comes due over the next 12 months,
+[11:59] more than $10 trillion. Which means
+[12:02] every dollar of that cheap debt gets
+[12:04] replaced at the new price investors are
+[12:06] charging today. So every time we roll
+[12:08] the debt forward, the average creeps up
+[12:10] with it one maturity at a time, and the
+[12:12] interest bill grows. It doesn't take an
+[12:14] auction to fail or everybody to panic
+[12:16] sell. It just takes time. It's
+[12:18] inevitable. Interest on the federal debt
+[12:20] already runs more than a trillion
+[12:21] dollars a year. That's more than the
+[12:23] country spends on defense or veterans
+[12:25] benefits. And by the Congressional
+[12:27] Budget Office's own numbers, it passes
+[12:29] Medicare by 2028. It's the fastest
+[12:32] growing thing the United States buys.
+[12:34] And it buys nothing. But like everything
+[12:36] else we've covered, this isn't just an
+[12:38] American problem. Every year, the OECD
+[12:40] publishes a report on exactly this. It's
+[12:43] 200 pages of reading that's so data
+[12:45] heavy it makes you question all the life
+[12:48] choices that brought you to reading it
+[12:49] on a Saturday morning. In the report,
+[12:51] there are some big takeaways. Nearly 80%
+[12:53] of everything its member governments
+[12:55] borrow this year doesn't pay for
+[12:57] anything. It goes to refinancing the
+[12:58] debt they already have, not paying for
+[13:00] roads or schools, just moving the old
+[13:02] pile of debt forward. Last year, the
+[13:05] borrowing cost to refinance existing
+[13:07] debt was about $13.5 trillion. This
+[13:10] year, it's expected to grow to closer to
+[13:12] 14.5, and it doesn't arrive evenly. A
+[13:15] third of all the fixed rate debt those
+[13:17] governments owe comes due by 2027, which
+[13:19] matters because of when it was borrowed.
+[13:21] Similar to the United States situation
+[13:23] we just covered, 60% of the fixed rate
+[13:26] debt in the OECD that matures by 2027
+[13:29] was issued in 2021 or earlier, back when
+[13:32] money was nearly free. Since 2023, the
+[13:35] rate on new government debt has run
+[13:37] about 2 percentage points higher than
+[13:39] the maturing debt it's replacing. So, a
+[13:41] third of the developed world's debt is
+[13:43] about to get swapped out. one maturity
+[13:45] at a time for the same debt at a much
+[13:47] higher price. And we're already seeing
+[13:49] it happen. 1/5if of the fixed rate bonds
+[13:51] outstanding in 2025 have been issued at
+[13:54] a yield of more than 4%, the highest
+[13:56] rate since 2015. And the private sector
+[13:58] is only adding fuel to the fire. The
+[14:01] major tech companies issued a record
+[14:03] $122 billion of bonds last year to help
+[14:06] pay for the artificial intelligence
+[14:07] buildout. If tech firms financed just
+[14:10] half of their AI buildout with debt,
+[14:12] nine companies would take about 15% of
+[14:14] all corporate bonds issued on Earth.
+[14:16] Across the tech industry, total AI
+[14:18] infrastructure spend is projected to
+[14:20] have crossed $4 trillion by 2030.
+[14:23] Governments and companies put together
+[14:25] are on track to borrow about $29
+[14:27] trillion in 2026, $4 trillion more than
+[14:30] they borrowed just 2 years ago, with the
+[14:32] share of longerterm issuance in that
+[14:34] pile of debt reaching the lowest point
+[14:36] since 2009. Which means every government
+[14:38] on Earth, the entire investment grade
+[14:41] corporate market and the largest capital
+[14:43] buildout in history are all about to
+[14:45] walk into the same room looking for the
+[14:47] same cheap capital. So there's only one
+[14:50] question left to ask. Where does this
+[14:52] leave us? If you've taken an economics
+[14:54] 101 class, you know how this ends. The
+[14:57] supply of paper is exploding while
+[14:58] demand for it thins at the long end,
+[15:01] which results in the cost of borrowing
+[15:03] going up for everyone at the same time.
+[15:05] And while the long end continues to get
+[15:06] more expensive, as the demand doesn't
+[15:08] match the supply, everyone moves short.
+[15:10] There's more than $8 trillion sitting in
+[15:13] American money market funds, an all-time
+[15:15] record. So, this was never a story about
+[15:17] the world running out of money. The
+[15:19] world has plenty of money. What it ran
+[15:21] out of is money that will sit still. We
+[15:23] already tried the workaround. That was
+[15:25] the whole point of shortening. Stop
+[15:26] selling the 30-year bond nobody is
+[15:28] forced to buy and sell the short stuff
+[15:30] people actually want. Except short debt
+[15:32] doesn't go away. It comes back and it
+[15:34] comes back more expensive than it was
+[15:36] before. That's a third of the developed
+[15:38] world's fixed rate debt maturing by
+[15:40] 2027. Not a forecast, a slow renewal
+[15:44] from cheap debt to expensive debt at
+[15:46] about 2 percentage points higher.
+[15:48] Nothing has to go wrong for that to
+[15:50] happen. The bonds just have to reach
+[15:51] their maturity date. We've been trained
+[15:53] to expect financial risk to arrive as a
+[15:55] single event, like a bubble popping or a
+[15:58] headline. Traditional media finds
+[16:00] whatever gets the most clicks and runs
+[16:01] it into the ground until a new story
+[16:03] they can sell comes along. But that's
+[16:05] not how things actually work. Global
+[16:07] trends that reshape the world don't
+[16:09] happen overnight. They take years to
+[16:11] unfold. And none of what's happening is
+[16:13] hidden. The data is sitting right in
+[16:15] front of our eyes. You just have to know
+[16:16] where to look. Nobody takes the time to
+[16:18] connect the dots and dig deeper anymore,
+[16:20] which is why I made this channel. These
+[16:23] videos take a lot of hours to make, but
+[16:24] I like to think they're worth it. So, if
+[16:26] you found any of this useful, it would
+[16:28] mean the world if you hit subscribe
+[16:30] because six governments had the same
+[16:32] week. And it wasn't for six different
+[16:34] reasons. Markets don't do coincidences.
+[16:36] When the same thing happens everywhere
+[16:38] at once, the story being reported is
+[16:40] usually not the story that's actually
+[16:42] happening.

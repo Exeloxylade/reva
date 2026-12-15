@@ -1,0 +1,800 @@
+[
+  {
+    "orig_slug": "casual-finance",
+    "lens_slug": "casual-finance",
+    "label": "Casual Finance",
+    "uploader_id": "@CasuallyFinance",
+    "channel_url": "https://www.youtube.com/@CasuallyFinance",
+    "total_longform": 41,
+    "latest2": [
+      {
+        "id": "03PcE1IwK9w",
+        "title": "They're Sacrificing Everything for the AI Bubble",
+        "views": 891000,
+        "duration": 856,
+        "bucket": "latest",
+        "rank": 1,
+        "url": "https://www.youtube.com/watch?v=03PcE1IwK9w"
+      },
+      {
+        "id": "rnjuc5WUnRU",
+        "title": "The World Just Lost Its Safe Place for Money",
+        "views": 732000,
+        "duration": 829,
+        "bucket": "latest",
+        "rank": 2,
+        "url": "https://www.youtube.com/watch?v=rnjuc5WUnRU"
+      }
+    ],
+    "top3_raw": [
+      {
+        "id": "Uumnx2Fo6cE",
+        "title": "The New American Housing Crisis Has Landed",
+        "views": 2400000,
+        "duration": 921,
+        "bucket": "most_viewed",
+        "rank": 1,
+        "url": "https://www.youtube.com/watch?v=Uumnx2Fo6cE"
+      },
+      {
+        "id": "5umJ63d3rzQ",
+        "title": "Brace For Impact.",
+        "views": 2000000,
+        "duration": 753,
+        "bucket": "most_viewed",
+        "rank": 2,
+        "url": "https://www.youtube.com/watch?v=5umJ63d3rzQ"
+      },
+      {
+        "id": "0ll9rEtoRrs",
+        "title": "The World's Safest Market Is Breaking",
+        "views": 1800000,
+        "duration": 1013,
+        "bucket": "most_viewed",
+        "rank": 3,
+        "url": "https://www.youtube.com/watch?v=0ll9rEtoRrs"
+      }
+    ],
+    "top3_unique": [
+      {
+        "id": "Uumnx2Fo6cE",
+        "title": "The New American Housing Crisis Has Landed",
+        "views": 2400000,
+        "duration": 921,
+        "bucket": "most_viewed",
+        "rank": 1,
+        "url": "https://www.youtube.com/watch?v=Uumnx2Fo6cE"
+      },
+      {
+        "id": "5umJ63d3rzQ",
+        "title": "Brace For Impact.",
+        "views": 2000000,
+        "duration": 753,
+        "bucket": "most_viewed",
+        "rank": 2,
+        "url": "https://www.youtube.com/watch?v=5umJ63d3rzQ"
+      },
+      {
+        "id": "0ll9rEtoRrs",
+        "title": "The World's Safest Market Is Breaking",
+        "views": 1800000,
+        "duration": 1013,
+        "bucket": "most_viewed",
+        "rank": 3,
+        "url": "https://www.youtube.com/watch?v=0ll9rEtoRrs"
+      }
+    ],
+    "selected_5": [
+      {
+        "id": "03PcE1IwK9w",
+        "title": "They're Sacrificing Everything for the AI Bubble",
+        "views": 891000,
+        "duration": 856,
+        "bucket": "latest",
+        "rank": 1,
+        "url": "https://www.youtube.com/watch?v=03PcE1IwK9w"
+      },
+      {
+        "id": "rnjuc5WUnRU",
+        "title": "The World Just Lost Its Safe Place for Money",
+        "views": 732000,
+        "duration": 829,
+        "bucket": "latest",
+        "rank": 2,
+        "url": "https://www.youtube.com/watch?v=rnjuc5WUnRU"
+      },
+      {
+        "id": "Uumnx2Fo6cE",
+        "title": "The New American Housing Crisis Has Landed",
+        "views": 2400000,
+        "duration": 921,
+        "bucket": "most_viewed",
+        "rank": 1,
+        "url": "https://www.youtube.com/watch?v=Uumnx2Fo6cE"
+      },
+      {
+        "id": "5umJ63d3rzQ",
+        "title": "Brace For Impact.",
+        "views": 2000000,
+        "duration": 753,
+        "bucket": "most_viewed",
+        "rank": 2,
+        "url": "https://www.youtube.com/watch?v=5umJ63d3rzQ"
+      },
+      {
+        "id": "0ll9rEtoRrs",
+        "title": "The World's Safest Market Is Breaking",
+        "views": 1800000,
+        "duration": 1013,
+        "bucket": "most_viewed",
+        "rank": 3,
+        "url": "https://www.youtube.com/watch?v=0ll9rEtoRrs"
+      }
+    ]
+  },
+  {
+    "orig_slug": "tscs",
+    "lens_slug": "tscs",
+    "label": "TSCS",
+    "uploader_id": "@TSCS-Research",
+    "channel_url": "https://www.youtube.com/@TSCS-Research",
+    "total_longform": 9,
+    "latest2": [
+      {
+        "id": "hFtZcAfAJNc",
+        "title": "Is This The End Of Malaysia's Economic Miracle?",
+        "views": 52000,
+        "duration": 977,
+        "bucket": "latest",
+        "rank": 1,
+        "url": "https://www.youtube.com/watch?v=hFtZcAfAJNc"
+      },
+      {
+        "id": "lE50XcUDEOM",
+        "title": "AI Just BROKE Encryption (What Now??)",
+        "views": 8000,
+        "duration": 1810,
+        "bucket": "latest",
+        "rank": 2,
+        "url": "https://www.youtube.com/watch?v=lE50XcUDEOM"
+      }
+    ],
+    "top3_raw": [
+      {
+        "id": "21-G0C_bXYI",
+        "title": "WTF Just Happened to Indonesia? (Worst Crash Since 1998)",
+        "views": 1400000,
+        "duration": 1095,
+        "bucket": "most_viewed",
+        "rank": 1,
+        "url": "https://www.youtube.com/watch?v=21-G0C_bXYI"
+      },
+      {
+        "id": "qvKS7YUBDAs",
+        "title": "WTF Just Happened to Gold? (China? India? Or...)",
+        "views": 999000,
+        "duration": 1461,
+        "bucket": "most_viewed",
+        "rank": 2,
+        "url": "https://www.youtube.com/watch?v=qvKS7YUBDAs"
+      },
+      {
+        "id": "ZRF_ZSxxwxY",
+        "title": "Indonesia Just Made a Huge Mistake (Indonesia vs Singapore?)",
+        "views": 308000,
+        "duration": 1221,
+        "bucket": "most_viewed",
+        "rank": 3,
+        "url": "https://www.youtube.com/watch?v=ZRF_ZSxxwxY"
+      }
+    ],
+    "top3_unique": [
+      {
+        "id": "21-G0C_bXYI",
+        "title": "WTF Just Happened to Indonesia? (Worst Crash Since 1998)",
+        "views": 1400000,
+        "duration": 1095,
+        "bucket": "most_viewed",
+        "rank": 1,
+        "url": "https://www.youtube.com/watch?v=21-G0C_bXYI"
+      },
+      {
+        "id": "qvKS7YUBDAs",
+        "title": "WTF Just Happened to Gold? (China? India? Or...)",
+        "views": 999000,
+        "duration": 1461,
+        "bucket": "most_viewed",
+        "rank": 2,
+        "url": "https://www.youtube.com/watch?v=qvKS7YUBDAs"
+      },
+      {
+        "id": "ZRF_ZSxxwxY",
+        "title": "Indonesia Just Made a Huge Mistake (Indonesia vs Singapore?)",
+        "views": 308000,
+        "duration": 1221,
+        "bucket": "most_viewed",
+        "rank": 3,
+        "url": "https://www.youtube.com/watch?v=ZRF_ZSxxwxY"
+      }
+    ],
+    "selected_5": [
+      {
+        "id": "hFtZcAfAJNc",
+        "title": "Is This The End Of Malaysia's Economic Miracle?",
+        "views": 52000,
+        "duration": 977,
+        "bucket": "latest",
+        "rank": 1,
+        "url": "https://www.youtube.com/watch?v=hFtZcAfAJNc"
+      },
+      {
+        "id": "lE50XcUDEOM",
+        "title": "AI Just BROKE Encryption (What Now??)",
+        "views": 8000,
+        "duration": 1810,
+        "bucket": "latest",
+        "rank": 2,
+        "url": "https://www.youtube.com/watch?v=lE50XcUDEOM"
+      },
+      {
+        "id": "21-G0C_bXYI",
+        "title": "WTF Just Happened to Indonesia? (Worst Crash Since 1998)",
+        "views": 1400000,
+        "duration": 1095,
+        "bucket": "most_viewed",
+        "rank": 1,
+        "url": "https://www.youtube.com/watch?v=21-G0C_bXYI"
+      },
+      {
+        "id": "qvKS7YUBDAs",
+        "title": "WTF Just Happened to Gold? (China? India? Or...)",
+        "views": 999000,
+        "duration": 1461,
+        "bucket": "most_viewed",
+        "rank": 2,
+        "url": "https://www.youtube.com/watch?v=qvKS7YUBDAs"
+      },
+      {
+        "id": "ZRF_ZSxxwxY",
+        "title": "Indonesia Just Made a Huge Mistake (Indonesia vs Singapore?)",
+        "views": 308000,
+        "duration": 1221,
+        "bucket": "most_viewed",
+        "rank": 3,
+        "url": "https://www.youtube.com/watch?v=ZRF_ZSxxwxY"
+      }
+    ]
+  },
+  {
+    "orig_slug": "coldfusion",
+    "lens_slug": "coldfusion",
+    "label": "ColdFusion",
+    "uploader_id": "@ColdFusion",
+    "channel_url": "https://www.youtube.com/@ColdFusion",
+    "total_longform": 577,
+    "latest2": [
+      {
+        "id": "HogW-SBsYE4",
+        "title": "Volkswagen is in Serious Crisis",
+        "views": 1400000,
+        "duration": 1387,
+        "bucket": "latest",
+        "rank": 1,
+        "url": "https://www.youtube.com/watch?v=HogW-SBsYE4"
+      },
+      {
+        "id": "qV-JDd4V41k",
+        "title": "Why Xbox is Dying",
+        "views": 1300000,
+        "duration": 1471,
+        "bucket": "latest",
+        "rank": 2,
+        "url": "https://www.youtube.com/watch?v=qV-JDd4V41k"
+      }
+    ],
+    "top3_raw": [
+      {
+        "id": "5OLtteIwwNs",
+        "title": "Three Men Lost in Space – The Apollo 13 Disaster",
+        "views": 17000000,
+        "duration": 1414,
+        "bucket": "most_viewed",
+        "rank": 1,
+        "url": "https://www.youtube.com/watch?v=5OLtteIwwNs"
+      },
+      {
+        "id": "3CccfnRpPtM",
+        "title": "Theranos – Silicon Valley’s Greatest Disaster",
+        "views": 12000000,
+        "duration": 1478,
+        "bucket": "most_viewed",
+        "rank": 2,
+        "url": "https://www.youtube.com/watch?v=3CccfnRpPtM"
+      },
+      {
+        "id": "20BEJouWBgY",
+        "title": "The FTX Disaster is Deeper Than you Think",
+        "views": 8800000,
+        "duration": 1780,
+        "bucket": "most_viewed",
+        "rank": 3,
+        "url": "https://www.youtube.com/watch?v=20BEJouWBgY"
+      }
+    ],
+    "top3_unique": [
+      {
+        "id": "5OLtteIwwNs",
+        "title": "Three Men Lost in Space – The Apollo 13 Disaster",
+        "views": 17000000,
+        "duration": 1414,
+        "bucket": "most_viewed",
+        "rank": 1,
+        "url": "https://www.youtube.com/watch?v=5OLtteIwwNs"
+      },
+      {
+        "id": "3CccfnRpPtM",
+        "title": "Theranos – Silicon Valley’s Greatest Disaster",
+        "views": 12000000,
+        "duration": 1478,
+        "bucket": "most_viewed",
+        "rank": 2,
+        "url": "https://www.youtube.com/watch?v=3CccfnRpPtM"
+      },
+      {
+        "id": "20BEJouWBgY",
+        "title": "The FTX Disaster is Deeper Than you Think",
+        "views": 8800000,
+        "duration": 1780,
+        "bucket": "most_viewed",
+        "rank": 3,
+        "url": "https://www.youtube.com/watch?v=20BEJouWBgY"
+      }
+    ],
+    "selected_5": [
+      {
+        "id": "HogW-SBsYE4",
+        "title": "Volkswagen is in Serious Crisis",
+        "views": 1400000,
+        "duration": 1387,
+        "bucket": "latest",
+        "rank": 1,
+        "url": "https://www.youtube.com/watch?v=HogW-SBsYE4"
+      },
+      {
+        "id": "qV-JDd4V41k",
+        "title": "Why Xbox is Dying",
+        "views": 1300000,
+        "duration": 1471,
+        "bucket": "latest",
+        "rank": 2,
+        "url": "https://www.youtube.com/watch?v=qV-JDd4V41k"
+      },
+      {
+        "id": "5OLtteIwwNs",
+        "title": "Three Men Lost in Space – The Apollo 13 Disaster",
+        "views": 17000000,
+        "duration": 1414,
+        "bucket": "most_viewed",
+        "rank": 1,
+        "url": "https://www.youtube.com/watch?v=5OLtteIwwNs"
+      },
+      {
+        "id": "3CccfnRpPtM",
+        "title": "Theranos – Silicon Valley’s Greatest Disaster",
+        "views": 12000000,
+        "duration": 1478,
+        "bucket": "most_viewed",
+        "rank": 2,
+        "url": "https://www.youtube.com/watch?v=3CccfnRpPtM"
+      },
+      {
+        "id": "20BEJouWBgY",
+        "title": "The FTX Disaster is Deeper Than you Think",
+        "views": 8800000,
+        "duration": 1780,
+        "bucket": "most_viewed",
+        "rank": 3,
+        "url": "https://www.youtube.com/watch?v=20BEJouWBgY"
+      }
+    ]
+  },
+  {
+    "orig_slug": "hmw",
+    "lens_slug": "how-money-works",
+    "label": "How Money Works",
+    "uploader_id": "@HowMoneyWorks",
+    "channel_url": "https://www.youtube.com/@HowMoneyWorks",
+    "total_longform": 285,
+    "latest2": [
+      {
+        "id": "2zsPXbWKMwE",
+        "title": "WTF Is Microsoft Doing?",
+        "views": 2200000,
+        "duration": 1159,
+        "bucket": "latest",
+        "rank": 1,
+        "url": "https://www.youtube.com/watch?v=2zsPXbWKMwE"
+      },
+      {
+        "id": "-3FrLOvXHY8",
+        "title": "The Only Economic Variable That Matters (to most people)",
+        "views": 533000,
+        "duration": 815,
+        "bucket": "latest",
+        "rank": 2,
+        "url": "https://www.youtube.com/watch?v=-3FrLOvXHY8"
+      }
+    ],
+    "top3_raw": [
+      {
+        "id": "uK3OBAxCi6k",
+        "title": "Your Job Achieves Nothing... (probably)",
+        "views": 6100000,
+        "duration": 611,
+        "bucket": "most_viewed",
+        "rank": 1,
+        "url": "https://www.youtube.com/watch?v=uK3OBAxCi6k"
+      },
+      {
+        "id": "bVM76YxNPjQ",
+        "title": "How The Wolf of Wall Street Scam Actually Worked",
+        "views": 4800000,
+        "duration": 610,
+        "bucket": "most_viewed",
+        "rank": 2,
+        "url": "https://www.youtube.com/watch?v=bVM76YxNPjQ"
+      },
+      {
+        "id": "1zjcZ661ups",
+        "title": "If Nobody Can Afford A Home... Who's Going To Buy Them?",
+        "views": 4000000,
+        "duration": 696,
+        "bucket": "most_viewed",
+        "rank": 3,
+        "url": "https://www.youtube.com/watch?v=1zjcZ661ups"
+      }
+    ],
+    "top3_unique": [
+      {
+        "id": "uK3OBAxCi6k",
+        "title": "Your Job Achieves Nothing... (probably)",
+        "views": 6100000,
+        "duration": 611,
+        "bucket": "most_viewed",
+        "rank": 1,
+        "url": "https://www.youtube.com/watch?v=uK3OBAxCi6k"
+      },
+      {
+        "id": "bVM76YxNPjQ",
+        "title": "How The Wolf of Wall Street Scam Actually Worked",
+        "views": 4800000,
+        "duration": 610,
+        "bucket": "most_viewed",
+        "rank": 2,
+        "url": "https://www.youtube.com/watch?v=bVM76YxNPjQ"
+      },
+      {
+        "id": "1zjcZ661ups",
+        "title": "If Nobody Can Afford A Home... Who's Going To Buy Them?",
+        "views": 4000000,
+        "duration": 696,
+        "bucket": "most_viewed",
+        "rank": 3,
+        "url": "https://www.youtube.com/watch?v=1zjcZ661ups"
+      }
+    ],
+    "selected_5": [
+      {
+        "id": "2zsPXbWKMwE",
+        "title": "WTF Is Microsoft Doing?",
+        "views": 2200000,
+        "duration": 1159,
+        "bucket": "latest",
+        "rank": 1,
+        "url": "https://www.youtube.com/watch?v=2zsPXbWKMwE"
+      },
+      {
+        "id": "-3FrLOvXHY8",
+        "title": "The Only Economic Variable That Matters (to most people)",
+        "views": 533000,
+        "duration": 815,
+        "bucket": "latest",
+        "rank": 2,
+        "url": "https://www.youtube.com/watch?v=-3FrLOvXHY8"
+      },
+      {
+        "id": "uK3OBAxCi6k",
+        "title": "Your Job Achieves Nothing... (probably)",
+        "views": 6100000,
+        "duration": 611,
+        "bucket": "most_viewed",
+        "rank": 1,
+        "url": "https://www.youtube.com/watch?v=uK3OBAxCi6k"
+      },
+      {
+        "id": "bVM76YxNPjQ",
+        "title": "How The Wolf of Wall Street Scam Actually Worked",
+        "views": 4800000,
+        "duration": 610,
+        "bucket": "most_viewed",
+        "rank": 2,
+        "url": "https://www.youtube.com/watch?v=bVM76YxNPjQ"
+      },
+      {
+        "id": "1zjcZ661ups",
+        "title": "If Nobody Can Afford A Home... Who's Going To Buy Them?",
+        "views": 4000000,
+        "duration": 696,
+        "bucket": "most_viewed",
+        "rank": 3,
+        "url": "https://www.youtube.com/watch?v=1zjcZ661ups"
+      }
+    ]
+  },
+  {
+    "orig_slug": "primate",
+    "lens_slug": "primate-economics",
+    "label": "Primate Economics",
+    "uploader_id": "@Primateeconomics",
+    "channel_url": "https://www.youtube.com/@Primateeconomics",
+    "total_longform": 18,
+    "latest2": [
+      {
+        "id": "TanTBwYA0co",
+        "title": "The AI Bubble Explained with Bananas",
+        "views": 324000,
+        "duration": 576,
+        "bucket": "latest",
+        "rank": 1,
+        "url": "https://www.youtube.com/watch?v=TanTBwYA0co"
+      },
+      {
+        "id": "Fd2jzWdcOHY",
+        "title": "401k Explained with Bananas",
+        "views": 143000,
+        "duration": 605,
+        "bucket": "latest",
+        "rank": 2,
+        "url": "https://www.youtube.com/watch?v=Fd2jzWdcOHY"
+      }
+    ],
+    "top3_raw": [
+      {
+        "id": "MAvHgmewRDM",
+        "title": "Inflation Explained with Bananas",
+        "views": 1800000,
+        "duration": 151,
+        "bucket": "most_viewed",
+        "rank": 1,
+        "url": "https://www.youtube.com/watch?v=MAvHgmewRDM"
+      },
+      {
+        "id": "LYsqkGRpv_k",
+        "title": "Tax Explained with Bananas",
+        "views": 1600000,
+        "duration": 562,
+        "bucket": "most_viewed",
+        "rank": 2,
+        "url": "https://www.youtube.com/watch?v=LYsqkGRpv_k"
+      },
+      {
+        "id": "lRV6U82vgjI",
+        "title": "Tariffs Explained with Bananas",
+        "views": 1500000,
+        "duration": 332,
+        "bucket": "most_viewed",
+        "rank": 3,
+        "url": "https://www.youtube.com/watch?v=lRV6U82vgjI"
+      }
+    ],
+    "top3_unique": [
+      {
+        "id": "MAvHgmewRDM",
+        "title": "Inflation Explained with Bananas",
+        "views": 1800000,
+        "duration": 151,
+        "bucket": "most_viewed",
+        "rank": 1,
+        "url": "https://www.youtube.com/watch?v=MAvHgmewRDM"
+      },
+      {
+        "id": "LYsqkGRpv_k",
+        "title": "Tax Explained with Bananas",
+        "views": 1600000,
+        "duration": 562,
+        "bucket": "most_viewed",
+        "rank": 2,
+        "url": "https://www.youtube.com/watch?v=LYsqkGRpv_k"
+      },
+      {
+        "id": "lRV6U82vgjI",
+        "title": "Tariffs Explained with Bananas",
+        "views": 1500000,
+        "duration": 332,
+        "bucket": "most_viewed",
+        "rank": 3,
+        "url": "https://www.youtube.com/watch?v=lRV6U82vgjI"
+      }
+    ],
+    "selected_5": [
+      {
+        "id": "TanTBwYA0co",
+        "title": "The AI Bubble Explained with Bananas",
+        "views": 324000,
+        "duration": 576,
+        "bucket": "latest",
+        "rank": 1,
+        "url": "https://www.youtube.com/watch?v=TanTBwYA0co"
+      },
+      {
+        "id": "Fd2jzWdcOHY",
+        "title": "401k Explained with Bananas",
+        "views": 143000,
+        "duration": 605,
+        "bucket": "latest",
+        "rank": 2,
+        "url": "https://www.youtube.com/watch?v=Fd2jzWdcOHY"
+      },
+      {
+        "id": "MAvHgmewRDM",
+        "title": "Inflation Explained with Bananas",
+        "views": 1800000,
+        "duration": 151,
+        "bucket": "most_viewed",
+        "rank": 1,
+        "url": "https://www.youtube.com/watch?v=MAvHgmewRDM"
+      },
+      {
+        "id": "LYsqkGRpv_k",
+        "title": "Tax Explained with Bananas",
+        "views": 1600000,
+        "duration": 562,
+        "bucket": "most_viewed",
+        "rank": 2,
+        "url": "https://www.youtube.com/watch?v=LYsqkGRpv_k"
+      },
+      {
+        "id": "lRV6U82vgjI",
+        "title": "Tariffs Explained with Bananas",
+        "views": 1500000,
+        "duration": 332,
+        "bucket": "most_viewed",
+        "rank": 3,
+        "url": "https://www.youtube.com/watch?v=lRV6U82vgjI"
+      }
+    ]
+  },
+  {
+    "orig_slug": "monkey",
+    "lens_slug": "monkey-explains",
+    "label": "Monkey Explains",
+    "uploader_id": "@MonkeyExplains1999",
+    "channel_url": "https://www.youtube.com/@MonkeyExplains1999",
+    "total_longform": 122,
+    "latest2": [
+      {
+        "id": "-7SP3cyGwgM",
+        "title": "How will boomers sell their homes if gen-z can't buy them?",
+        "views": 402000,
+        "duration": 918,
+        "bucket": "latest",
+        "rank": 1,
+        "url": "https://www.youtube.com/watch?v=-7SP3cyGwgM"
+      },
+      {
+        "id": "ZmgnJbHHW7Y",
+        "title": "Which AI Company Goes Bankrupt First?",
+        "views": 803000,
+        "duration": 914,
+        "bucket": "latest",
+        "rank": 2,
+        "url": "https://www.youtube.com/watch?v=ZmgnJbHHW7Y"
+      }
+    ],
+    "top3_raw": [
+      {
+        "id": "7rtn4doHIuY",
+        "title": "Why Hasn't The AI Bubble Popped (Yet)?",
+        "views": 2700000,
+        "duration": 837,
+        "bucket": "most_viewed",
+        "rank": 1,
+        "url": "https://www.youtube.com/watch?v=7rtn4doHIuY"
+      },
+      {
+        "id": "bz0OGtrkjv0",
+        "title": "The US National Debt Crisis Explained with Bananas",
+        "views": 1900000,
+        "duration": 417,
+        "bucket": "most_viewed",
+        "rank": 2,
+        "url": "https://www.youtube.com/watch?v=bz0OGtrkjv0"
+      },
+      {
+        "id": "LfQIJgU_W2w",
+        "title": "The OpenAI Bubble is Worse Than You Think",
+        "views": 1300000,
+        "duration": 837,
+        "bucket": "most_viewed",
+        "rank": 3,
+        "url": "https://www.youtube.com/watch?v=LfQIJgU_W2w"
+      }
+    ],
+    "top3_unique": [
+      {
+        "id": "7rtn4doHIuY",
+        "title": "Why Hasn't The AI Bubble Popped (Yet)?",
+        "views": 2700000,
+        "duration": 837,
+        "bucket": "most_viewed",
+        "rank": 1,
+        "url": "https://www.youtube.com/watch?v=7rtn4doHIuY"
+      },
+      {
+        "id": "bz0OGtrkjv0",
+        "title": "The US National Debt Crisis Explained with Bananas",
+        "views": 1900000,
+        "duration": 417,
+        "bucket": "most_viewed",
+        "rank": 2,
+        "url": "https://www.youtube.com/watch?v=bz0OGtrkjv0"
+      },
+      {
+        "id": "LfQIJgU_W2w",
+        "title": "The OpenAI Bubble is Worse Than You Think",
+        "views": 1300000,
+        "duration": 837,
+        "bucket": "most_viewed",
+        "rank": 3,
+        "url": "https://www.youtube.com/watch?v=LfQIJgU_W2w"
+      }
+    ],
+    "selected_5": [
+      {
+        "id": "-7SP3cyGwgM",
+        "title": "How will boomers sell their homes if gen-z can't buy them?",
+        "views": 402000,
+        "duration": 918,
+        "bucket": "latest",
+        "rank": 1,
+        "url": "https://www.youtube.com/watch?v=-7SP3cyGwgM"
+      },
+      {
+        "id": "ZmgnJbHHW7Y",
+        "title": "Which AI Company Goes Bankrupt First?",
+        "views": 803000,
+        "duration": 914,
+        "bucket": "latest",
+        "rank": 2,
+        "url": "https://www.youtube.com/watch?v=ZmgnJbHHW7Y"
+      },
+      {
+        "id": "7rtn4doHIuY",
+        "title": "Why Hasn't The AI Bubble Popped (Yet)?",
+        "views": 2700000,
+        "duration": 837,
+        "bucket": "most_viewed",
+        "rank": 1,
+        "url": "https://www.youtube.com/watch?v=7rtn4doHIuY"
+      },
+      {
+        "id": "bz0OGtrkjv0",
+        "title": "The US National Debt Crisis Explained with Bananas",
+        "views": 1900000,
+        "duration": 417,
+        "bucket": "most_viewed",
+        "rank": 2,
+        "url": "https://www.youtube.com/watch?v=bz0OGtrkjv0"
+      },
+      {
+        "id": "LfQIJgU_W2w",
+        "title": "The OpenAI Bubble is Worse Than You Think",
+        "views": 1300000,
+        "duration": 837,
+        "bucket": "most_viewed",
+        "rank": 3,
+        "url": "https://www.youtube.com/watch?v=LfQIJgU_W2w"
+      }
+    ]
+  }
+]

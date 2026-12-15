@@ -1,0 +1,689 @@
+[00:01] Take a look at this advertisement by
+[00:01] Xbox.
+[00:02] It features an alligator swallowing an
+[00:04] Xbox Series X, and the press release
+[00:06] says, this November, Xbox is heading to
+[00:09] Florida. Notice how it doesn't say
+[00:11] anything about Grand Theft Auto or
+[00:13] Rockstar. That's because it legally
+[00:15] can't.
+[00:16] During the release of GTA VI, the
+[00:18] biggest game launch in history, this is
+[00:21] as close as Microsoft can come to
+[00:23] advertising the game for its console.
+[00:25] GTA VI came out on both the Xbox and
+[00:27] PlayStation on the same day, but every
+[00:30] trailer, every ad, and every billboard
+[00:34] belongs to PlayStation because Sony
+[00:36] bought the exclusive marketing rights to
+[00:38] it.
+[00:39] So in the end, the closest Microsoft can
+[00:42] get to marketing [music] the biggest
+[00:43] game of the decade on its own console is
+[00:45] a weird alligator and vague implications
+[00:48] of Florida. That, in a nutshell, is a
+[00:50] reflection of where the once mighty Xbox
+[00:52] is in the current day. Xbox sales have
+[00:55] slowed. The list of compelling games is
+[00:57] thin, and it's just been through the
+[00:59] most chaotic restructuring in its
+[01:00] history. A new CEO has been ushered in,
+[01:03] while 3,200 jobs are on the way out.
+[01:06] Four studios have been handed off, and
+[01:08] the first COO the company ever appointed
+[01:11] was gone within 3 months with no
+[01:13] explanation. Even just in the middle of
+[01:16] this year, it seemed like Xbox had risen
+[01:18] to the occasion to fix its brand, but
+[01:20] statements put out by the CEO in July
+[01:22] put an end to that. She stunned fans by
+[01:25] admitting Xbox was in the red by 64
+[01:28] cents on every dollar it put into its
+[01:30] studios.
+[01:31] In the last 13 years, Xbox has gone from
+[01:34] PlayStation's worthy competitor to being
+[01:36] the goofy uncle at the Christmas party
+[01:38] that no one takes seriously anymore,
+[01:39] even stooping as low as to have a patent
+[01:42] that shows you advertisements during
+[01:43] natural pauses in gameplay. In this
+[01:45] episode, we take a look at the mighty
+[01:47] rise and slow decline of Xbox.
+[01:55] &gt;&gt; You are watching Told in Fusion TV.
+[01:55] &gt;&gt; We'll get straight into the fascinating
+[01:57] destructive arc that Xbox has taken over
+[01:59] the past decades. But first, a quick
+[02:01] word from our sponsor. As we see with
+[02:03] Xbox in recent years, the subscription
+[02:06] economy has fundamentally changed how we
+[02:08] consume content, and it's the same for
+[02:09] software, and now increasingly for
+[02:11] artificial intelligence. Not to mention
+[02:13] how quickly these subscriptions can add
+[02:15] up. That's where Mamooth comes in. If
+[02:17] you're one of those people who utilize
+[02:19] multiple different services for
+[02:20] productivity and use AI for your
+[02:23] business or work, this one might be for
+[02:25] you. Instead of paying for a bunch of
+[02:27] different AI services, Mamooth gives you
+[02:29] access to all the leading models in one
+[02:31] place. That includes Claude, ChatGPT,
+[02:34] Gemini, DeepSeek, Perplexity, Flux, Nano
+[02:38] Banana, and more.
+[02:40] With plans starting from just $10 a
+[02:41] month when billed annually, one
+[02:43] interesting feature is that you can
+[02:45] compare different models on the same
+[02:46] task. For example, something to touch up
+[02:49] a report or working through more
+[02:51] ambitious projects, you can ask one
+[02:53] model a question and then compare the
+[02:54] response with another without constantly
+[02:56] switching between platforms. You can
+[02:58] create custom Mamooths with your own
+[03:00] instructions for different projects,
+[03:02] analyze documents and images, and use
+[03:04] Perplexity's deep research for more
+[03:06] involved research tasks.
+[03:08] They've also introduced an agentic mode,
+[03:10] which can help with more complex work
+[03:12] like producing or editing documents or
+[03:13] carrying out research across multiple
+[03:15] steps. And another thing worth
+[03:17] mentioning is privacy. Mamooth is a
+[03:19] European company based in Paris with
+[03:21] service hosted in Germany. Its AI
+[03:23] partners don't retain your prompts or
+[03:25] use your conversations to train their
+[03:26] models. You can delete your history
+[03:28] whenever you like. So if you're already
+[03:30] using multiple tools for work, research,
+[03:32] or productivity, or you're just simply
+[03:34] tired of juggling different
+[03:35] subscriptions, Mamooth is worth checking
+[03:37] out. Head to mamooth.ai using the link
+[03:40] in the description to learn more. Thanks
+[03:42] to Mamooth for supporting Cold Fusion.
+[03:44] Okay, so on to the rest of the episode.
+[03:47] [music]
+[03:54] It's March 1st, 1999, and Bill Gates,
+[03:54] who may or may not have been on an
+[03:55] island, is watching the announcement of
+[03:57] Sony's upcoming PlayStation 2, the
+[03:59] much-anticipated follow-up to the
+[04:01] PlayStation 1.
+[04:03] The PlayStation 2 was advertised as an
+[04:05] all-in-one entertainment system for the
+[04:06] living room, furthering Sony's lead over
+[04:08] console giants, Nintendo. Microsoft
+[04:11] executives, however, simply see it as a
+[04:13] threat to their beloved PC.
+[04:16] Initially, Gates had very little
+[04:18] interest in making a console of his own.
+[04:20] He just wanted to pay someone to make
+[04:22] it, slap a Microsoft sticker on it, and
+[04:24] call it a day. [music] According to
+[04:25] some, he even explored partnerships with
+[04:28] Sony to make a superior device. Sony
+[04:30] would say no because they wanted to
+[04:32] control both the hardware and the
+[04:34] software. Plus, [music] the Japanese
+[04:35] firm didn't really trust Microsoft. So,
+[04:38] what could Gates do?
+[04:40] Try and buy Nintendo, of course.
+[04:42] However, according to Microsoft's
+[04:44] director of third-party negotiations,
+[04:46] Kevin Bachus, quote, they just laughed
+[04:48] their asses off. Like, imagine an hour
+[04:51] of someone just laughing at you. That
+[04:52] was kind of how that meeting went, end
+[04:54] quote.
+[04:55] That could have been the end of
+[04:57] Microsoft's involvement in gaming, but
+[04:58] luckily, four engineers, the
+[05:00] aforementioned Kevin Bachus, Seamus
+[05:02] Blackley, Ted Hase, and Otto Berkes, had
+[05:05] gone rogue and were working on a
+[05:07] prototype called the Direct Xbox.
+[05:10] If you know what DirectX is, you'd
+[05:12] recognize that that's not the most
+[05:13] inspired name of all time. They just
+[05:15] needed to consistently remind Gates that
+[05:17] they were running out of time.
+[05:18] Eventually, they would shorten the name
+[05:20] DirectX Xbox to just Xbox, and it would
+[05:23] represent the power of Windows 2000
+[05:25] software without the blandness of a
+[05:27] corporate spreadsheet. [music] It was
+[05:28] the cool version of Windows.
+[05:30] [clears throat]
+[05:30] Released in 2001, it was a hit, selling
+[05:34] 1.5 million units in a single year.
+[05:37] There was only one problem, though. Xbox
+[05:40] was losing $100 per console.
+[05:42] But that was okay. Microsoft could
+[05:44] absorb the loss and try to make it back
+[05:46] by taking a cut of game [clears throat]
+[05:47] sales.
+[05:48] &gt;&gt; PC technology. Intel's a partner here
+[05:51] [music] uh with the the CPU, uh people
+[05:53] uh NVIDIA's providing a very key chip
+[05:56] there, NVIDIA chip.
+[05:57] &gt;&gt; Now, there were three key decisions that
+[05:59] would separate Xbox from any other
+[06:00] console. They were incredibly important
+[06:02] to its early success. The first was the
+[06:05] hardware.
+[06:06] Xbox was the first of its kind to have
+[06:08] an internal hard drive. Before [music]
+[06:10] that, consoles relied on clunky add-ons
+[06:12] like memory cards to save games.
+[06:14] Getting online was made simpler, too.
+[06:16] The Xbox had a built-in Ethernet port.
+[06:18] Every other console of the era needed a
+[06:20] separate adapter.
+[06:22] The ill-fated Dreamcast came close. It
+[06:24] had a dial-up modem built in, but that
+[06:26] just tells you how early this was.
+[06:28] The second was Xbox Live. It launched a
+[06:31] year after the console in November 2022.
+[06:33] It gave each player one identity, a
+[06:36] single gamer tag which followed you
+[06:37] across every game plus a friends list.
+[06:40] It also had voice chat. Game score,
+[06:42] achievements, and party chat came later
+[06:44] with the 360.
+[06:46] There was a hardware problem with the
+[06:47] early Xbox, though. The massive
+[06:49] controller. It was promptly corrected
+[06:51] when Japanese consumers complained about
+[06:52] its unreasonable size.
+[06:54] The most important business decision
+[06:56] Microsoft made was buying the game
+[06:58] studio [music]
+[06:59] Bungie in June of 2000.
+[07:01] Now Bungie had made its name developing
+[07:03] games for the Mac, and Halo was first
+[07:05] revealed to the world by Steve Jobs
+[07:07] himself on stage at Macworld in July
+[07:09] 1999. It was a game that was coming to
+[07:12] both Mac and PC. A year later, Bill
+[07:15] Gates would swoop in. [music] Microsoft
+[07:17] bought the studio and turned Halo into
+[07:19] an Xbox exclusive. Jobs was furious, and
+[07:22] Mac owners wouldn't get to play Halo
+[07:23] until 2003.
+[07:25] Halo Combat Evolved launched alongside
+[07:27] Xbox in 2001.
+[07:30] By April 2002, it had become the fastest
+[07:33] million unit seller at the time. [music]
+[07:35] The graphics and immersion were so
+[07:37] spectacular for the time that people
+[07:39] were buying the $299 console just to
+[07:42] play it.
+[07:43] Microsoft [music] also saw success with
+[07:45] other games such as Ninja Gaiden in
+[07:46] 2004, Fable in 2004, and Forza
+[07:50] Motorsport in 2005. But things were
+[07:53] about to get rocky.
+[08:00] The Xbox 360 was released one year
+[08:00] earlier than its competitors in 2005.
+[08:03] Xbox Live was now fully integrated.
+[08:05] This, of course, would have its own
+[08:07] unique effect on early internet culture
+[08:08] in the 360 era.
+[08:11] &gt;&gt; Honestly, I have no idea who you are,
+[08:13] Faze.
+[08:15] Why the follow shield on the map?
+[08:26] &gt;&gt; Checking out some of the 360 prototypes,
+[08:26] I'm glad they went with the design they
+[08:28] did.
+[08:29] While the Sony PlayStation 3 had an
+[08:31] insanely impressive proprietary cell
+[08:33] processor, it was notoriously hard to
+[08:35] develop for. The Xbox 360 had an edge
+[08:38] with more developer-friendly
+[08:39] architecture. This allowed for third
+[08:40] parties and indie game developers to
+[08:42] create more experimental content, but
+[08:44] not everything about the new console was
+[08:46] perfect.
+[08:48] Even if you didn't own an Xbox 360 but
+[08:50] were on the internet at the time, you
+[08:52] knew about this disaster. It was
+[08:54] affectionately called the Red Ring of
+[08:56] Death.
+[08:57] A hardware issue where ring lights would
+[08:59] appear around the main power button. The
+[09:01] error rendered the console unusable.
+[09:05] Now Microsoft executives had to sit down
+[09:07] and have a sobering conversation about
+[09:09] whether they were going to solve it or
+[09:11] ignore the problem. One recalled, quote,
+[09:14] at the end of a long, difficult
+[09:15] conversation, we took a deep breath and
+[09:18] decided to extend our warranty to 3
+[09:20] years and repair or replace every
+[09:22] console affected, end quote. Ultimately,
+[09:25] they spent $1 billion on the repairs.
+[09:28] While this was an embarrassing loss, it
+[09:30] was the right thing to do for consumers.
+[09:33] In the end, the issue ended up being
+[09:35] caused by when the console overheated
+[09:37] that made faulty solder joints that
+[09:39] connected the graphics and processor
+[09:40] chips to the motherboard to slightly
+[09:42] detach.
+[09:44] By the time Halo 3 was released in 2007,
+[09:46] it was one of the biggest gaming events
+[09:48] in history with over 1 million people
+[09:51] hopping onto Xbox Live to play in the
+[09:53] next 20 hours and sales of $300 million
+[09:56] in the first week.
+[09:58] On the surface, it looked like the
+[09:59] momentum of the Xbox was about to reach
+[10:01] new heights and Sony was going to be its
+[10:03] only rival. But while the games were
+[10:05] getting better, not all was well. Faith
+[10:09] would begin to be lost in Xbox.
+[10:17] Between 2010 and 2013, the Xbox entered
+[10:17] a stall of sorts. There was the 360 Slim
+[10:20] and 360 E with improved storage and the
+[10:23] elimination of the red ring defect.
+[10:25] Although welcome, beyond these small
+[10:27] modifications, everything else largely
+[10:30] remained the same. The only other
+[10:32] notable change, however, was the
+[10:33] inclusion of the motion Kinect
+[10:35] attachment.
+[10:36] At its most charitable description, the
+[10:38] Kinect was a more involved version of
+[10:40] Nintendo's Wii, removing controllers
+[10:42] entirely.
+[10:44] The problem was the Kinect wasn't
+[10:46] something people were asking for. It
+[10:48] felt like Microsoft saw what Nintendo
+[10:50] was doing and wanted to play catch up.
+[10:52] The man to thank for this decision was
+[10:53] Don Mattrick. He ran EA's Game Studios
+[10:56] before taking over the Xbox division.
+[10:59] &gt;&gt; We became number one selling console
+[11:01] globally,
+[11:02] which which is a real achievement. And
+[11:04] what we're trying to do is create the
+[11:06] best experience, all classes of content,
+[11:09] make our device the center of fun.
+[11:13] &gt;&gt; While Mattrick seemed optimistic about
+[11:14] the future of Xbox, it wasn't for the
+[11:16] same reason Xbox had done so well in the
+[11:18] past.
+[11:19] He wanted the next console, the Xbox
+[11:21] One, to be less focused on games and
+[11:24] more of an all-in-one player that
+[11:25] replaced every other entertainment
+[11:27] device on the market.
+[11:29] Quote, it's exciting to think about what
+[11:31] a single-purpose dedicated entertainment
+[11:33] console could be. So we picked that path
+[11:35] with Xbox One.
+[11:36] We wanted a broad device that touched
+[11:38] all parts of gaming and entertainment,
+[11:40] end quote. But when it came to the
+[11:42] reveal of the Xbox One in 2013, people
+[11:44] didn't walk away from the presentation
+[11:46] excited for the future. They walked away
+[11:48] confused and upset because it felt like
+[11:50] gamers were merely a footnote in a
+[11:52] speech about how a television could be
+[11:54] better without a remote.
+[11:56] &gt;&gt; Buy a movie,
+[11:57] I grab [music]
+[11:58] and I'm back to the movie.
+[12:00] And again,
+[12:01] [cheering and applause] this is not only
+[12:02] now simple, but it makes it instant to
+[12:04] get what you want.
+[12:06] Now, have you ever wanted to do more
+[12:07] than one thing at a time when you're
+[12:08] watching TV?
+[12:10] Of course you have.
+[12:11] On Xbox One, the ability to do multiple
+[12:13] things at once on your TV is now a
+[12:15] reality.
+[12:17] Introducing Snap Mode for the Xbox.
+[12:20] Xbox, Snap Internet Explorer.
+[12:24] With Snap Mode, I can run multiple
+[12:25] programs alongside one another and
+[12:27] easily interact between them without
+[12:29] having to shut one down and start up
+[12:31] another.
+[12:32] Xbox favorites.
+[12:36] Star Trek.
+[12:38] &gt;&gt; It went further, though. For starters,
+[12:40] [music] the new Xbox One would require
+[12:43] always on connectivity, meaning that you
+[12:45] wouldn't be able to use your device if
+[12:47] you didn't remain connected to the
+[12:48] internet. And instead of connect being
+[12:50] an option, it was now mandatory to use,
+[12:53] highlighting a heart rate detector as an
+[12:55] enhancement.
+[12:57] But the worst possible decision Xbox had
+[12:58] made was to do with the games
+[13:00] themselves. Not only would the Xbox One
+[13:03] prohibit the use of past console games,
+[13:05] but they chose to remove the ability to
+[13:07] trade games or resell them.
+[13:10] Basically, Microsoft's new model
+[13:12] promised to devalue the gaming
+[13:13] experience, prohibit offline gaming, spy
+[13:16] on you, monitor your vitals, and upset
+[13:18] retailers like GameStop, all at the same
+[13:20] time. Now, we're used to consumer
+[13:22] products being like this today, but in
+[13:24] 2013, this was a huge shock.
+[13:27] And this was all while being $100 more
+[13:30] than the PS4. When laid out for what it
+[13:33] was,
+[13:34] [clears throat] it wasn't a great deal.
+[13:35] But the final nail in the coffin came
+[13:38] when Don Mattrick's response to
+[13:39] criticism was just don't buy one.
+[13:42] &gt;&gt; Fortunately, we have a product for
+[13:43] people who aren't able to get some form
+[13:45] of connectivity. It's called Xbox 360.
+[13:47] &gt;&gt; Right. So stick with 360, that's your
+[13:49] message if you don't if you don't like
+[13:50] it?
+[13:50] &gt;&gt; if if you have zero access to the
+[13:53] internet, that is an offline device.
+[13:55] &gt;&gt; The response came off as tone-deaf, and
+[13:57] it allowed for Sony to easily create
+[13:59] possibly the greatest troll in gaming
+[14:02] history.
+[14:03] &gt;&gt; This is how you share your games on PS4.
+[14:06] [music]
+[14:16] &gt;&gt; Thanks.
+[14:16] &gt;&gt; PlayStation.
+[14:18] &gt;&gt; While Microsoft attempted damage control
+[14:20] by backpedaling on these demands and
+[14:23] eventually scrapping the Connect, the
+[14:24] damage was already done. Sony [music]
+[14:27] simply had to do nothing and they would
+[14:29] come out on top.
+[14:30] And for the next seven [music] years,
+[14:32] Sony not only continued to dominate the
+[14:34] Xbox and sales, but they surpassed it by
+[14:37] tens of millions of units. After the
+[14:39] disaster, [music] Mattrick was replaced
+[14:41] with the much more appreciated Phil
+[14:43] Spencer. He tried to restore some lost
+[14:45] faith. Microsoft even bought Bethesda in
+[14:48] 2020 [music]
+[14:48] and then went for Activision and
+[14:50] Blizzard for $69 billion in 2022, making
+[14:54] them the largest publisher in the space
+[14:56] in 2023.
+[14:58] But according to Phil Spencer, no amount
+[15:00] of content was going to win back the
+[15:01] public. He knew that Microsoft was in a
+[15:04] tough spot in the gaming industry.
+[15:05] [music] Quote, we lost the worst
+[15:08] generation to lose in the Xbox One
+[15:10] generation when everybody [music] built
+[15:11] their digital library of games, end
+[15:13] quote.
+[15:14] It all seemed dire, [music] but in 2026,
+[15:17] a ray of hope would come in an unlikely
+[15:19] form.
+[15:26] It's February of 2026 and a massive
+[15:26] leadership shakeup occurs in Microsoft's
+[15:28] gaming division.
+[15:30] Longtime CEO Phil Spencer [music] and
+[15:32] President Sarah Bond abruptly depart
+[15:34] Microsoft Gaming. Asha Sharma steps in
+[15:37] as the new CEO alongside Chief Content
+[15:39] Officer Matt Booty. So just who was
+[15:42] Asha?
+[15:43] Well, many gamers wanted to find out, so
+[15:45] they did some digging and the initial
+[15:47] [music] science, well, they pointed to
+[15:49] impending disaster. Her previous
+[15:51] position was in Core AI. Observers
+[15:54] widely thought that this meant that
+[15:55] Microsoft was gearing up to push AI into
+[15:57] gaming as much as they could. Some even
+[16:00] speculated that she wasn't a real person
+[16:02] and that her profile picture was AI. In
+[16:04] her defense, Asha would state that she
+[16:06] loved gaming and the culture around it.
+[16:08] However, skeptics wanted to fact-check
+[16:10] that and suspicions [music]
+[16:11] would grow.
+[16:13] For starters, her low gamer score wasn't
+[16:15] indicative of someone who loved gaming.
+[16:17] It only got worse when Sharma's score
+[16:19] came from a list of 29 games that were
+[16:21] all played in the span [music] of the
+[16:22] last month, suggesting that this was
+[16:24] more of just a corporate campaign to
+[16:26] make her look invested.
+[16:28] On March 4th, 2026, Xbox co-creator
+[16:32] Seamus Blackley publicly warned in an
+[16:34] interview that the console ecosystem is
+[16:36] actively being sunsetted. Microsoft was
+[16:39] diverting data center infrastructure,
+[16:41] money, and server capabilities to power
+[16:44] the AI boom.
+[16:45] On March 27, 2026, she would scrap the
+[16:49] this is Xbox campaign. [music] That
+[16:50] campaign was an effort to redefine what
+[16:52] an Xbox was,
+[16:54] no longer a single console, but instead
+[16:57] any platform that could play Xbox games,
+[16:59] even a Samsung phone. The community
+[17:02] hated it.
+[17:03] &gt;&gt; Oh brother, this guy stinks!
+[17:06] &gt;&gt; So she listened and called for a reset
+[17:08] in how Xbox presented itself. [music] In
+[17:10] the previous month, Asher stated that
+[17:12] gamers come first. Quote, I feel two
+[17:15] things at once, humility and urgency.
+[17:18] Humility because this team has built
+[17:20] something extraordinary over decades.
+[17:22] Urgency because gaming is in a period of
+[17:24] rapid change and we need to move with
+[17:26] clarity and conviction. That starts with
+[17:28] three commitments. First, great [music]
+[17:30] games. Second, the return of Xbox. And
+[17:34] third, future of play. [music] End
+[17:36] quote.
+[17:37] And oddly, Asher appeared to be actively
+[17:39] following these promises, [music] which
+[17:41] seriously surprised some people who
+[17:42] originally doubted.
+[17:45] The most significant change for
+[17:46] customers came in May of 2026. She
+[17:49] officially scrapped the AI Copilot
+[17:51] sidekick on Xbox, believing it to be
+[17:53] unnecessary. [music] But the most
+[17:55] shocking thing of all came in April when
+[17:57] Sharma cut the price of Game Pass
+[17:58] [music] Ultimate from $29.99 back to
+[18:01] $22.99, undoing a hike from the previous
+[18:04] management which had cost the service
+[18:06] millions of subscribers. For those of
+[18:08] you who don't know, Game Pass is
+[18:09] essentially like Netflix for gaming.
+[18:11] [music] You pay a subscription and get
+[18:13] access to all the games in the library
+[18:15] on any compatible device. So the cheaper
+[18:17] price was welcome, but Asher signaled a
+[18:19] warning. She admitted that the
+[18:21] overextension under the management of
+[18:23] the previous decade simply isn't
+[18:25] sustainable if they want to survive. But
+[18:27] regardless, fans, well, they were happy.
+[18:31] &gt;&gt; Asha Sharma, [screaming]
+[18:32] you beautiful soul. You have done
+[18:34] everything from lower the past game
+[18:37] pass. Axe that This is an Xbox
+[18:40] campaign. And completely remove any AI
+[18:43] advertising from Xbox. You are
+[18:46] amazing. You are amazing. I love India.
+[18:50] I love India.
+[18:51] &gt;&gt; But the joy was short-lived.
+[18:54] Reports from Bloomberg reveal that
+[18:55] despite spending $20 billion over 5
+[18:58] years, excluding the purchase of
+[19:00] Activision and Blizzard, annual hardware
+[19:02] revenue fell by nearly $500 million,
+[19:05] making further layoffs unavoidable.
+[19:07] While this wasn't the best news for the
+[19:09] studio employees, it looked like Sharma
+[19:11] was more committed to listening to
+[19:12] gamers' concerns than her predecessors.
+[19:15] It seemed like she was doing what was
+[19:16] necessary to keep Xbox alive after bad
+[19:18] management.
+[19:19] &gt;&gt; to pay off, it's going to have to be
+[19:20] pretty expensive for all of the reasons
+[19:22] that you just mentioned. Do gamers still
+[19:23] care enough to shell out that money?
+[19:25] &gt;&gt; if we do not innovate. And uh I came to
+[19:29] to help that problem. I think that um
+[19:32] look, it is natural that prices go up.
+[19:35] Um every generation around us is raising
+[19:37] prices. But I don't think you can raise
+[19:40] prices through the hardware crisis that
+[19:42] we're seeing. And so it will require a
+[19:43] fundamental change in terms of how we
+[19:45] innovate and how we think about the
+[19:47] business models and how we go bring this
+[19:49] to market. And we're working on that.
+[19:51] &gt;&gt; Do you think Xbox is still selling
+[19:53] consoles mainly in 2030?
+[19:55] &gt;&gt; So look, the console market is stable
+[19:57] and it's core to who we are. But at the
+[19:59] same time, there's a lot of other
+[20:01] growing markets. And so we're certainly
+[20:02] going to continue to put out great
+[20:04] reference experiences, but we're also
+[20:05] going to push into new spaces. Microsoft
+[20:07] owns Windows. Windows is one of the
+[20:09] largest gaming platforms in the world.
+[20:10] It has long had more players and more
+[20:12] hours than any other platform. And uh I
+[20:16] think it's going to have a lot of
+[20:17] dollars associated with that in the
+[20:18] future, too.
+[20:19] &gt;&gt; But then came the inevitable gauntlet.
+[20:21] On July 6th, 2026, Sharma issues an
+[20:25] official memo titled resetting Xbox,
+[20:28] announcing a 20% workforce reduction.
+[20:30] 3,200 roles over fiscal year 2027 and
+[20:34] 1,600 employees would be axed
+[20:37] immediately.
+[20:39] At the same time, Microsoft would divest
+[20:41] four major first-party studios to
+[20:43] independent management, Ninja Theory,
+[20:46] Double Fine Productions, Compulsion
+[20:48] Games, and Undead Labs. Compounding the
+[20:51] issue was Microsoft's relentless AI
+[20:53] spending at the time, leaving less money
+[20:55] available for the gaming division.
+[20:57] As the year of 2026 ground on, other
+[21:00] aspects of Xbox went downhill pretty
+[21:02] fast.
+[21:04] On September 3rd, because of AI compute
+[21:06] restrictions, Microsoft would announce
+[21:08] monthly caps on cloud gaming. 15 hours
+[21:11] for Ultimate, 10 for Premium, five for
+[21:14] Essential, all starting in November,
+[21:16] ending years of unlimited streaming.
+[21:18] Xbox said that it expected the caps to
+[21:20] affect around 4% of subscribers. For
+[21:23] some perspective of what 15 hours buys
+[21:25] you, GTA VI takes around 60 to 80 hours,
+[21:28] and 100% completion can take around 200
+[21:31] hours. And for anyone still on the Xbox
+[21:33] One, streaming is the only way to play
+[21:35] it at all. This decision sparks a
+[21:37] worldwide cancel Xbox Game Pass trending
+[21:40] movement all over social media, but it
+[21:42] just got worse. On the exact same day, a
+[21:45] highly controversial patent application
+[21:47] is published. It details technology to
+[21:49] pause live gameplay to serve
+[21:51] advertisements during natural breaks,
+[21:52] like loading screens or post boss
+[21:54] fights.
+[21:55] On October 6th, 2026, an internal memo
+[21:59] obtained by Windows Central reveals that
+[22:01] Sharma, blindly admitting to staff that
+[22:03] the previous management of Game Pass had
+[22:05] sent Microsoft's gaming balance sheet to
+[22:07] an all-time low, describing it as,
+[22:10] quote, freefall.
+[22:12] In late October, things only got worse.
+[22:14] Newly promoted Xbox COO Helen Chiang was
+[22:17] abruptly forced out after only three
+[22:19] months in her role. Rumors began
+[22:21] circulating of embezzlement, insider
+[22:23] trading, and fraud. She denies this, and
+[22:25] in fact, she was concerned over how
+[22:27] Microsoft's management kicked her out.
+[22:29] Either way, it's extremely messy, and it
+[22:31] doesn't look good for the Xbox gaming
+[22:34] division, which seems like it could
+[22:35] implode at [music] any time.
+[22:45] Throughout its life, Xbox went from a
+[22:45] household name in the console industry
+[22:47] [music] to a chaotic mess of cloud
+[22:48] gaming and subscriptions, so much so
+[22:51] that the company couldn't even define
+[22:52] what an Xbox was anymore. Was it the
+[22:54] Xbox game console, [music]
+[22:56] or was it any device that had Game Pass?
+[22:59] In a way, I do feel sorry for Asher. She
+[23:01] was kind of the fall guy for a bad
+[23:03] decade of management. In fact, [music]
+[23:05] employees say that she's listening to
+[23:06] people on social media too much.
+[23:08] Insiders have anonymously leaked claims
+[23:11] that she's letting loud online discourse
+[23:13] dictate major company decisions rather
+[23:15] than listening to the actual game
+[23:16] developers.
+[23:18] So consoles declining is one thing, and
+[23:20] theoretically, Game Pass and game
+[23:22] development should help stem the
+[23:23] bleeding of cash.
+[23:25] But one of the major problems for Xbox
+[23:27] is that financially, Microsoft has been
+[23:29] all in on AI, so there's very little
+[23:32] money left over for the gaming
+[23:33] department. In fact, Microsoft is
+[23:35] looking to shed 60,000 jobs. [music]
+[23:38] Asher has no control over that. Even if
+[23:40] she wants to cut costs, remove AI from
+[23:43] the gaming experience, and bring back
+[23:44] qualities of the Xbox that drew in fans,
+[23:47] there's a chance that it could just be
+[23:49] too little, too late. But ultimately, we
+[23:52] have to see what happens with this once
+[23:53] legendary brand. [music] Fans still
+[23:56] think that she's doing a good job, but
+[23:57] can she turn it around? Let me know what
+[23:59] you think in the comment section below.
+[24:03] Anyways, that's about it from me. I just
+[24:05] want to say thanks so much for watching
+[24:06] all the way through till the end. It
+[24:08] really means a lot. Okay, so my name is
+[24:10] Degobah, and you've been watching Cold
+[24:12] Fusion, and I'll catch you again soon
+[24:14] [music] for the next episode.
+[24:15] Cheers, guys. Have a good one.
+[24:28] &gt;&gt; Cold Fusion, [music]
+[24:28] it's new thinking.

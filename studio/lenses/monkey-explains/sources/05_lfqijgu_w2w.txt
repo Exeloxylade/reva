@@ -1,0 +1,384 @@
+[00:02] This is Sam and he's got a huge problem.
+[00:02] See, Sam's the boss of the biggest AI
+[00:04] company in the jungle. Together, they've
+[00:06] put out the software that's
+[00:07] revolutionized everything from cheating
+[00:09] on college essays [music] to writing
+[00:10] pointless pitch decks by consulting
+[00:12] firms. And nowadays, AI is everywhere
+[00:15] you go. Sam's seen the headlines, his
+[00:18] face plastered across countless
+[00:19] magazines. But behind that smile lies a
+[00:22] deep unease. Sam's also seen the balance
+[00:25] sheets, and they're painting a far less
+[00:27] optimistic picture. Even his own
+[00:30] company, the darling of Bilicon Valley,
+[00:32] is running at a massive loss.
+[00:34] Multi-billion bananas burn just to keep
+[00:37] the lights on every day. But Sam knows
+[00:39] that he's got no choice. He has to
+[00:42] double down. If the numbers already look
+[00:44] so grim with widespread AI adoption and
+[00:47] billions in investment worldwide, God
+[00:49] only knows how bad things will be when
+[00:51] the hype dies down. Because of the
+[00:53] existential threat, Sam orders full
+[00:55] steam ahead. He tells his team to
+[00:58] innovate, to push out new features, new
+[01:00] products, anything to keep the
+[01:01] excitement going. A chat GPT browser
+[01:04] here, a tweaked chatbot there. Each
+[01:06] launch is touted as the next revolution
+[01:08] by influencers, news outlets, and even
+[01:10] some jungle governments. But under the
+[01:12] hood, it's all starting to look the
+[01:14] same. Chat GPT 4 and 5, for example.
+[01:18] Despite the marketing spin, they're
+[01:20] performing the same function, except
+[01:21] that one's just a little more depressed
+[01:23] than the other. But with every new
+[01:25] launch, the market's getting crowded and
+[01:27] products are blurring together. And
+[01:30] slowly, the monkeys are starting to
+[01:32] notice. Sam knows the hype can't last
+[01:34] forever. And when it fades, will AI have
+[01:37] built anything real enough to justify
+[01:39] the hundreds of billions invested? Or is
+[01:41] this all just another bubble waiting to
+[01:43] burst? This is the AI bubble explained.
+[01:46] So, let's take a look at the state of
+[01:48] the AI market. Hey, looking good, right?
+[01:50] Actually, no. There's a lot of monkey
+[01:52] business going on under the hood. And
+[01:54] fortunately, these problems are starting
+[01:56] to come to light. Copyright lawsuits, AI
+[01:59] product failures, and mass AI layoffs
+[02:01] are becoming more and more common. And
+[02:03] the pressure is mounting on Sam. See, he
+[02:05] knows he's going to have his work cut
+[02:06] out for him. But Sam has a secret
+[02:08] weapon. Mountains and mountains of data.
+[02:10] Your data. Our data. Data that countless
+[02:14] monkeys like you and I have provided him
+[02:16] with our questions, our requests, and
+[02:18] the jungle's growing use of chat GPT.
+[02:21] Everything from asking it to plan out a
+[02:22] holiday itinerary or accidentally
+[02:24] leaking IT trade secrets. The truth is
+[02:27] that Sam and Open AI know a frightening
+[02:29] amount of things that they likely
+[02:30] shouldn't. And when they use these data
+[02:32] points to generate responses, the
+[02:34] question is who owns it. But here's the
+[02:37] thing. Nobody really knows. That's the
+[02:40] literal billion banana question that
+[02:42] monkeys have been trying to figure out
+[02:44] ever since Sam debuted Chat GPT to the
+[02:46] jungle. And now things have reached a
+[02:48] boiling point. If you've ever been on
+[02:50] the hell hole, that's LinkedIn, you know
+[02:52] exactly what I mean. LinkedIn gurus
+[02:54] [music] copy pasting each other's posts
+[02:56] word for word, all using the same Studio
+[02:59] Gibli aesthetic. Even their comments
+[03:01] sound like they're written by AI. But
+[03:03] this is just a small [music] ecosystem
+[03:05] that perfectly represents the bigger
+[03:06] problems with AI. Because if everything
+[03:09] is AI generated, isn't AI just being
+[03:11] trained on its own output? And more
+[03:13] importantly, who actually owns it? Is it
+[03:17] the [music] user Sam? Open AI, the AI
+[03:20] itself. No one knows, but a lot of
+[03:23] monkeys care a lot about their original
+[03:26] works. [music] Because recently, a wave
+[03:28] of lawsuits has hit the AI industry over
+[03:31] copyright infringement. The most
+[03:33] high-profile is the New York Times
+[03:35] versus OpenAI and Microsoft, where the
+[03:37] Times alleges its articles were used
+[03:39] without permission to train chat GPT.
+[03:42] And it's not just the news space.
+[03:45] Authors are suing OpenAI and Meta for
+[03:47] using their books as training data. And
+[03:49] music publishers are suing Anthropic for
+[03:51] scraping lyrics to train its clawed
+[03:53] chatbot. And here's where things get
+[03:56] even messier. Most monkeys have no idea
+[03:58] how much of their own work is being
+[04:00] swept up into these AI models. If you're
+[04:02] a creator, a student, or a professional,
+[04:05] it's worth actually reading the terms of
+[04:07] service for these popular AI tools.
+[04:09] Spoiler alert, a lot of them reserve the
+[04:11] right to use your uploads and prompts to
+[04:13] improve their models, which means your
+[04:15] work could end up as someone else's
+[04:16] training data without you ever knowing.
+[04:18] So, if you've ever uploaded a resume, a
+[04:20] rough draft of an assignment, [music] or
+[04:21] a PowerPoint pitch deck for your boss,
+[04:24] chances are that an AI is out there
+[04:25] feasting on your work for their next
+[04:27] update. And if monkeys care about
+[04:30] protecting your intellectual [music]
+[04:31] property and more importantly, your
+[04:33] privacy, you need to be picky about
+[04:35] which programs you use. The team has
+[04:37] been using Proton Drive because it
+[04:38] offers endto-end encryption, meaning
+[04:40] only you and monkeys that you deem
+[04:42] trustworthy can access your files. And
+[04:45] it's not just your file contents. Proton
+[04:47] Drive also encrypts metadata [music]
+[04:48] like file names, folder names, previews,
+[04:51] so your files are well and truly your
+[04:53] own. All this protection also comes in
+[04:55] an easy to use package, functioning
+[04:57] exactly like our favorite productivity
+[04:59] tools like Google Docs. And look, here's
+[05:01] our team reviewing our next video right
+[05:03] now, just without the risk of Google
+[05:04] flagging it and reporting us to the
+[05:06] feds. Plus, using Proton Drive means no
+[05:09] data brokers, advertisers, or Mega Corp
+[05:11] can use, sell, or train AI using your
+[05:14] data. So whether you're a small business
+[05:16] looking to protect their IP, or just a
+[05:18] monkey looking to keep their personal
+[05:19] files away from SAM and the Next Chat
+[05:21] GPT model, Proton Drive has your back.
+[05:24] And hey, they're kind enough to sponsor
+[05:26] this video, so you know for a fact they
+[05:28] [music] take privacy seriously. If you
+[05:30] want cloud storage that actually gives a
+[05:31] damn about your right to privacy, go
+[05:33] check them [music] out at
+[05:34] proton.me/drive/monkey
+[05:37] explains for a massive 60% discount on
+[05:39] the house. Thank you Proton for
+[05:41] sponsoring this video. But while these
+[05:43] lawsuits are ongoing, Sam is desperately
+[05:46] trying to convince everyone that AI can
+[05:48] stand on its own and that these are just
+[05:50] the growing pains of a new and highly
+[05:51] disruptive product. However, the reality
+[05:54] on the ground is very, very different.
+[05:57] Despite billions in investment from
+[05:58] hedge funds, accelerator programs, and
+[06:00] mega corores, many AI startups are
+[06:03] struggling to become profitable. Worse,
+[06:05] even the AI initiatives at the world's
+[06:07] biggest companies are failing to
+[06:08] generate a real return on investment.
+[06:11] Sam knows this better than anyone. Even
+[06:14] Open AI, his own company, is operating
+[06:16] at a massive loss. But he's got to
+[06:18] double down. He's got no other choice.
+[06:21] Because of this, Sam orders more. More
+[06:23] launches, more [music] updates, more
+[06:25] models. No matter how trivial, no matter
+[06:28] how pointless, no matter how similar the
+[06:30] next release is to the last, just keep
+[06:32] launching new models as fast as
+[06:34] possible. Keep the hype flowing. Keep
+[06:36] propagating the illusion that this is
+[06:38] all built on something profitable
+[06:39] long-term despite what the numbers say.
+[06:42] And so every week it's a new
+[06:44] revolutionary feature. But here's the
+[06:46] dirty secret. Most of these products
+[06:49] flop. According to a recent MIT report,
+[06:52] only one in 20 generative AI pilot
+[06:54] projects at companies succeed. That's
+[06:56] right, a 95% failure rate. Hell, growing
+[07:00] up in an Asian household, even a 95%
+[07:02] success rate wasn't enough for
+[07:03] Monkeykey's parents. And you're telling
+[07:05] me that 95% failure rate is what we're
+[07:07] betting billions of bananas on. And
+[07:10] we've seen it before, too. Take Devon
+[07:13] for example, the AI software engineer
+[07:15] that was supposed to automate coding and
+[07:17] revolutionize the industry. The demos
+[07:20] [music] looked magical, but when real
+[07:21] developers put it to the test, it
+[07:23] couldn't deliver. The hype fizzled, and
+[07:26] Devon quietly joined the growing
+[07:27] graveyard of AI products that promised
+[07:29] the world and delivered well, not much.
+[07:32] The worst part is that Sam's relentless
+[07:34] push to hype up AI seems to have rubbed
+[07:36] off on other founders as well, with some
+[07:38] claiming that these failure signals are
+[07:40] just business as usual. But the most
+[07:42] egregious example of this is one of the
+[07:44] CEOs of these AI startups likening the
+[07:46] AI industry to riding a bike for the
+[07:48] first time. Sorry, but Monkey never
+[07:50] owned a billion dollar bike that would
+[07:52] collapse the economy if I fell off while
+[07:53] practicing. Please excuse [music] me,
+[07:56] but if we're to believe these founders
+[07:57] and CEOs, if AI truly is the next best
+[08:00] thing since sliced bananas, [music] why
+[08:03] do so many companies keep firing AI
+[08:05] workers? First, it was Meta, then it was
+[08:07] Amazon, followed by another, and it
+[08:10] doesn't seem to end. Every couple of
+[08:12] weeks, a new headline breaks that yet
+[08:14] again, AI workers are being let go as if
+[08:16] they have the plague.
+[08:18] The numbers are horrifying. In 2025
+[08:22] alone, over 112,000 tech workers have
+[08:25] lost their jobs across 218 companies
+[08:28] with at least 80,000 jobs directly
+[08:30] impacted due to AIEL restructuring at
+[08:32] giants like Amazon, Meta, Microsoft, and
+[08:35] Google. It's happening everywhere.
+[08:38] Intel, TCS, Salesforce, and if the big
+[08:41] companies are feeling the pinch, Monkey
+[08:43] can only imagine the layoffs that aren't
+[08:45] high-profile enough to make it to the
+[08:47] news cycle. Sam's getting paranoid.
+[08:49] [music] All of this signals that things
+[08:51] are bad in the AI industry. And yet,
+[08:54] investors seem to keep throwing bananas
+[08:56] at anything that uses AI. Sam's faced
+[08:58] with an impossible dilemma. come out and
+[09:01] call for the world to reel back the
+[09:02] hype, potentially popping the bubble
+[09:04] early, or keep the hype train chugging
+[09:06] along till it hits a brick wall. It's a
+[09:08] lose-lose situation. And yet, despite
+[09:11] all the warning signs, mass layoffs,
+[09:13] failed products, lawsuits piling up,
+[09:16] there's still a chorus of voices
+[09:18] insisting that the AI revolution is only
+[09:20] just beginning. See those CEOs, those
+[09:23] founders we were talking about earlier?
+[09:25] If you believe their LinkedIn posts,
+[09:26] their press releases, or their keynotes
+[09:28] at conferences, you'll hear the same
+[09:30] message over and over [music] again.
+[09:33] They all word it slightly differently,
+[09:34] but the message is clear. They believe
+[09:37] AI is the real deal and that all this
+[09:39] haphazard investment is just par for the
+[09:41] course. First, they'll tell you every
+[09:44] revolution looks like chaos at first.
+[09:47] Remember the dot boom? The early days of
+[09:49] the internet were a mess. But out of
+[09:51] that chaos came Amazon, Google, and the
+[09:53] entire digital economy. as we know it
+[09:55] today. Or they'll point to the sheer
+[09:57] scale [music] of investment. Look at the
+[10:00] bananas pouring in, they say. Would all
+[10:02] these VCs, wealth funds, and Fortune
+[10:04] [music] 500s really be this wrong? While
+[10:07] conveniently forgetting the numerous
+[10:08] financial disasters facilitated by these
+[10:10] same mega corporations. Just because
+[10:12] they're wealthy doesn't mean they're
+[10:14] right. Don't get Monkey wrong here. I'm
+[10:16] not saying we should stop developing AI
+[10:18] altogether. No, no. Monkey just thinks
+[10:20] the kitchen is getting a little too hot
+[10:21] for its own good. So, what's really
+[10:23] going on?
+[10:24] If you want to see just how shady things
+[10:26] have gotten, look no further than the
+[10:28] circular financing at the heart of the
+[10:29] AI boom. The numbers are astronomical.
+[10:33] Billions of bananas are being pumped
+[10:35] between the same handful of companies,
+[10:37] inflating each other's numbers and
+[10:38] making the whole market look way more
+[10:40] robust than it really is. Here's how it
+[10:43] goes. Nvidia invests billions of bananas
+[10:46] into Open AI. Sam then takes these
+[10:49] bananas and buys Nvidia's GPUs. And like
+[10:52] a rotten onion, there's layers to this,
+[10:54] too. [music]
+[10:55] Nvidia also owns part of Coreweave, a
+[10:57] cloud service provider that buys a lot
+[10:59] of NVIDIA's GPUs. And can you guess who
+[11:02] are Core [music] Weeb's biggest
+[11:03] customers? None other than SAM, OpenAI,
+[11:07] and other AI startups. Oh, and don't
+[11:09] forget that Nvidia also buys cloud
+[11:11] capacity from Core Weeave. See the
+[11:13] pattern here? Monkey is tired of this
+[11:15] But it doesn't stop there.
+[11:18] We're not even halfway through Dystopia
+[11:19] Town yet. Oracle, AMD, and even XAI are
+[11:23] all tangled up in similar deals,
+[11:26] investing in each other, buying each
+[11:27] other's chips, and propping up demand
+[11:29] that looks a lot like the revenue
+[11:31] roundtpping that fueled the 2008
+[11:33] financial crash and the dot bubble
+[11:35] before it. The parallels are hard to
+[11:38] ignore. Back in 2008, banks were [music]
+[11:41] trading the same toxic assets back and
+[11:43] forth, inflating their books until the
+[11:45] whole system collapsed. Now, it's AI
+[11:48] companies [music] and their suppliers
+[11:50] all betting on each other's success with
+[11:52] very little actual customer demand to
+[11:54] back it up. So, when Monkey hears about
+[11:56] record-breaking investments and
+[11:58] explosive growth in AI, Monkey can't
+[12:00] help but wonder if this is just a
+[12:01] trillion banana Ponzi scheme just
+[12:03] waiting to collapse. Thankfully, many
+[12:05] jungle governments have begun to see
+[12:07] through the industry's smoke and mirrors
+[12:09] and are calling for increased
+[12:10] regulations. Experts are calling for
+[12:12] reduced investment and a slowdown in
+[12:14] model development, [music] warning that
+[12:16] the AI arms race is moving faster than
+[12:18] our ability to control it. From the EU
+[12:21] forest's [music] sweeping AI act to
+[12:24] rumblings of federal regulation of AI in
+[12:26] the US [music] jungle, the message is
+[12:28] clear. Maybe it's time to put the brakes
+[12:30] on before the whole jungle goes up in
+[12:32] flames. Even some of the loudest voices
+[12:35] in tech are now urging caution, at least
+[12:38] when the cameras are rolling. At the
+[12:40] very least, [music] it seems that the
+[12:42] Kool-Aid is wearing off. But on the
+[12:44] other side, big tech is feeling the
+[12:46] pressure. Sam's feeling the heat more
+[12:48] than ever. If only these damn reporters
+[12:50] would stop asking questions about
+[12:52] OpenAI's revenue numbers. [music] But
+[12:54] that's the thing about bubbles. The
+[12:55] closer you get to the truth, the more
+[12:57] uncomfortable it gets for the monkeys at
+[12:59] the top. When the story was [music] all
+[13:01] about limitless growth, Sam was happy to
+[13:03] talk. Now with the spotlight on the
+[13:05] actual numbers, the answers are getting
+[13:07] shorter, the smiles more forced. And
+[13:10] before we know it, [music] Sam's off to
+[13:12] the races once more to showboat for more
+[13:13] hype for AI. The question is, how long
+[13:16] more before the masquerade finally ends?
+[13:18] And if consumer demand can't sustain AI
+[13:21] at the peak of its hype, how can they
+[13:23] hope to survive when the hype dies out?
+[13:25] So the next time you see Sam or any of
+[13:28] these other CEOs and startups pedaling
+[13:30] AI as a product that can do no wrong,
+[13:32] [music] you know what's going on behind
+[13:33] the scenes. If any monkeys are confused,
+[13:36] just remember that this is a simple
+[13:38] satirical explainer about the AI
+[13:40] industry. Please do not sue Monkey. And
+[13:43] [music] many thanks to the Banana
+[13:44] Republic for generously bankrolling and
+[13:46] funding these videos. Have a good one
+[13:48] and we'll see you in the next one.

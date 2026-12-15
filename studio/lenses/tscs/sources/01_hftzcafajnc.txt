@@ -1,0 +1,442 @@
+[00:02] Malaysia just spent a massive portion of
+[00:02] its economy on AI. And in November,
+[00:05] America slapped a license on the very
+[00:07] chips this bet relies on. This is
+[00:09] because Washington named Malaysia as one
+[00:11] of the five countries where American AI
+[00:14] chips face an unacceptable [music] risk
+[00:16] of diversion, which in non-BS English
+[00:19] means that there's a real risk that
+[00:20] these [music] chips end up in China. And
+[00:22] Washington is desperate to prevent this.
+[00:25] In fact, in one month, Malaysia's data
+[00:27] center stocks lost a whopping 17.5
+[00:30] billion ringit. That's roughly4 billion
+[00:32] US gone. And on the day after this
+[00:35] announcement, two of these stocks had
+[00:37] their worst day in their entire history.
+[00:40] Five data center stocks crashed so hard
+[00:43] that the stock exchange had to suspend
+[00:45] shortselling on all of them. 10 days
+[00:47] later, a server packed with 72 of
+[00:50] Nvidia's most advanced AI chips. chips
+[00:52] that America of course don't allow into
+[00:54] China turned up in a data center in
+[00:57] Shanghai. The company that built it
+[00:59] traced all the way back to Malaysia. And
+[01:01] on the 1st of December, Nvidia's CEO,
+[01:04] Jensen Huang, spent more than 11 hours
+[01:06] answering questions from the US Congress
+[01:08] behind closed doors. Apparently, he
+[01:11] didn't even plead the fifth once. One
+[01:13] congressman came out says Huang now
+[01:15] agrees some Nvidia chips were diverted
+[01:18] to China. Jensen's own prepared
+[01:20] statement says Mega Speed did not divert
+[01:22] chips to China to the best of his
+[01:24] knowledge. So, is Malaysia's AI boom
+[01:26] about to crash and burn? Well, most of
+[01:29] the mainstream coverage explains it like
+[01:31] this. Jor in the south rents its data
+[01:33] centers to Chinese tech companies. So,
+[01:36] it will take a big hit here. And Panang
+[01:38] in the north packages chips for American
+[01:40] companies like Intel. So, Penang is safe
+[01:42] from this license. But that's not how
+[01:44] the rule works. So, we decided to read
+[01:46] the full legislation. Washington's own
+[01:48] question sheet, the company filings, and
+[01:51] the prices of every company involved. In
+[01:53] this video, we follow the story of these
+[01:55] oh so precious chips. How they get from
+[01:58] American factories to Chinese users,
+[02:00] which of those routes Washington just
+[02:02] shut down, which Malaysian companies are
+[02:04] caught in the middle, and what happens
+[02:06] on the 17th of February. Quick thing
+[02:08] before we get into it, 99.9% of you guys
+[02:11] watching are not subscribed. So, we
+[02:13] would really appreciate it if you could
+[02:15] subscribe to the channel and like this
+[02:16] video. It takes a few seconds and the
+[02:18] growth of this channel will help us put
+[02:20] more resources into making even better
+[02:22] videos. So, please hit that subscribe
+[02:24] button and let's get into it. Firstly,
+[02:26] why does any of this matter so much to
+[02:28] Malaysia? Well, simply because AI is
+[02:30] literally carrying Malaysia's economy on
+[02:32] its back right now. In October, the
+[02:34] World Bank said AI related goods drove
+[02:36] more than 70% of Malaysia's export
+[02:39] growth early this year. In September,
+[02:41] Malaysia's exports to the US were up
+[02:43] almost 90% from 2025. In the first 9
+[02:46] months of this year alone, data centers
+[02:48] and cloud gobbled up 123 billion ringit
+[02:52] of approved investment. In fact, data
+[02:54] centers used 7.3 terowatt hours of
+[02:57] electricity from TNB, the national power
+[03:00] company, in those 9 months. That's more
+[03:02] than double a year earlier and almost 7%
+[03:05] of everything TNB sold. And the money is
+[03:08] getting injected from both sides of the
+[03:10] story. Gamunda is building a hyperscale
+[03:12] data center in Port Dixon for an
+[03:14] American tech company, while Bite Dance,
+[03:16] the owner of Tik Tok and Alibaba, both
+[03:19] rent data center space in Jahore. And
+[03:21] it's no surprise that Malaysia has been
+[03:23] more than happy to take money from both
+[03:25] Washington's tech giants and Beijing at
+[03:27] the same time. But the World Bank warned
+[03:30] in October that an AI slowdown could hit
+[03:32] Malaysia really hard. And this US ruling
+[03:35] aimed at AI chips just makes things
+[03:37] worse. So, how do American AI chips get
+[03:40] to Chinese users? Well, there are two
+[03:42] main ways. And Malaysia is in the middle
+[03:44] of both of them. And on top of that, the
+[03:46] paperwork makes it hard to see where the
+[03:48] chips end up. So, let's look at the
+[03:50] routes. The first route is fairly
+[03:52] obvious. Someone buys the chips and then
+[03:54] ships them there. Very simple. And
+[03:57] Malaysian Customs had reported five AI
+[03:59] chip smuggling cases this year by the
+[04:01] end of October worth more than $24
+[04:03] million. Then there's another case, the
+[04:06] Gigabyte Server. The first question you
+[04:08] should be asking yourself, how did it
+[04:10] get from a Malaysian customer to a data
+[04:12] center in Shanghai? And nobody has
+[04:14] explained this yet. Well, some of this
+[04:16] information might help us figure this
+[04:18] out. On the 23rd of November, the US
+[04:20] added seven companies in Malaysia,
+[04:22] Singapore, and Thailand to its
+[04:23] blacklist, and three of them are linked
+[04:25] to a company called Mega Speed. Now, any
+[04:27] license request from those seven is now
+[04:29] presumed to be a big no. And in fact,
+[04:32] Congress was drilling Jensen exactly
+[04:34] about this. Gregory Meeks, the top
+[04:36] Democrat for the House of Foreign
+[04:38] Affairs Committee, says Huang admitted
+[04:40] under oath that he now agrees that some
+[04:42] Nvidia chips had been diverted to China.
+[04:45] And Jensen's prepared remarks says
+[04:47] Nvidia has complied with all applicable
+[04:49] export control and national security
+[04:51] laws. On the 13th of November, Prime
+[04:53] Minister Anoa was then asked whether the
+[04:56] chips in the Mega Speed case had been
+[04:58] shipped out of Malaysia. And his answer
+[04:59] was no indication of that so far. But a
+[05:02] day earlier, the trade minister said,
+[05:04] "We don't have a specific law to stop
+[05:06] any chip movement." And he said the
+[05:08] government wants to make sure that
+[05:10] whatever chip arrives in Malaysia is
+[05:12] meant for Malaysia's own data centers.
+[05:14] In fact, they've tried to close this
+[05:15] route before. In July last year,
+[05:18] Malaysia started requiring a permit to
+[05:20] export or ship American AI chips
+[05:22] onwards. The reason behind this is quite
+[05:24] fair. The research group Epoch AI
+[05:27] compared the two countries trade
+[05:29] records. Between April 2024 and June
+[05:32] 2025, China recorded about $3.8 billion
+[05:35] of server imports from Malaysia.
+[05:38] Malaysia recorded only about $600
+[05:40] million of server exports to China. And
+[05:42] after the permit came in, China's own
+[05:44] customs data shows service imports from
+[05:47] Malaysia falling from about $1.1 billion
+[05:49] a quarter to under 100 million according
+[05:51] to Epoch AI. But server imports have
+[05:54] picked up again since to about $270
+[05:57] million, but on much cheaper servers. So
+[06:00] it looks like the pattern is consistent
+[06:01] with smuggling, but that doesn't exactly
+[06:03] prove it. It's crazy how we went from
+[06:06] smuggling cocaine to smuggling chips in
+[06:08] just this decade. What a world, man.
+[06:10] Then you might be asking yourself, if
+[06:12] shipping the chips gets harder, what do
+[06:14] you think the alternative is going to be
+[06:16] for them? Well, the second route is
+[06:17] renting. This means the chips never
+[06:19] leave Malaysia. They sit in a data
+[06:21] center in Jor and a company in Beijing
+[06:24] uses them over the internet. Until
+[06:26] November, the US rules mostly covered
+[06:28] who could buy the chips, and earlier
+[06:30] rules already blocked some Chinese
+[06:32] buyers, so renting them is a way easier
+[06:34] option. Then the third problem is the
+[06:36] paperwork. Even Nvidia's own accounts
+[06:38] don't make it easy to tell where the
+[06:40] chips end up. In its annual report for
+[06:42] the year end of 2025, Nvidia said
+[06:44] Singapore made up about 18% of its
+[06:46] revenue. That's about $24 billion, but
+[06:49] less than 2% of its revenue was shipped
+[06:51] to Singapore. Nvidia says customers use
+[06:54] Singapore to handle their invoicing and
+[06:56] the chips almost always went somewhere
+[06:57] else. And then since late November 2025,
+[07:01] Nvidia stopped reporting Singapore at
+[07:03] all. It now reports sales by where each
+[07:05] customer is headquartered. So the real
+[07:08] question is how is Washington closing
+[07:09] these routes? Well, the new rule came
+[07:12] out on the 16th of November and took
+[07:14] effect on the 19th. It goes straight
+[07:16] after those first two routes of getting
+[07:17] AI chips to China. For the first route,
+[07:20] advanced AI chips going into Malaysia,
+[07:22] Singapore, Thailand, Indonesia, or
+[07:23] Brazil now need a US license. And
+[07:26] Washington looks at every application
+[07:28] case by case. However, there's one
+[07:30] exception. If the company receiving
+[07:32] chips or its parent company is
+[07:33] headquartered in America, it doesn't
+[07:35] need a license as long as it reports
+[07:37] every shipment to Washington each month.
+[07:39] So, a Microsoft building or a Google
+[07:41] building in Malaysia mostly just get
+[07:43] extra paperwork. But a Malaysian company
+[07:46] like YTL Power buying more Nvidia chips
+[07:48] for its own supercomput needs a license
+[07:51] even if every one of its customers is
+[07:52] Malaysian. YTL says its business of
+[07:55] renting out space and power isn't
+[07:57] affected. Then for the second route,
+[07:59] which is renting, there's now a size
+[08:00] limit. Any data center anywhere in the
+[08:03] world that provides Chinese
+[08:04] headquartered companies with more than
+[08:06] 12 million TPP of computing now needs
+[08:09] permission. For those who don't know,
+[08:11] TPP is a measure of how much raw
+[08:13] processing power the chips have.
+[08:14] However, that doesn't mean Tik Tok is
+[08:16] screwed. Computing used only to run
+[08:18] recommendation feeds, basically the for
+[08:20] you page in your Tik Tok, is excluded as
+[08:22] long as it's reported. But anything
+[08:25] generative, like a chatbot, is not. Data
+[08:27] centers that were now already doing this
+[08:29] on the 19th of November have until the
+[08:31] 17th of February to get approval from
+[08:33] Washington. But applying doesn't mean
+[08:35] it's over. They also need to get an
+[08:36] answer before then. As well as anything
+[08:38] new needs permission before it starts.
+[08:41] The legislation also tightens checks on
+[08:44] the factories that package advanced
+[08:45] chips which matters for Pinang. And
+[08:48] don't be fooled, the paperwork route is
+[08:50] also getting closely watched. Nvidia
+[08:52] said it's applying the new rules
+[08:54] worldwide and that cloud companies
+[08:56] outside America will have to run its
+[08:57] software that checks where each chip
+[08:59] physically sits. And Malaysia seems to
+[09:01] be complying with this. So far, its
+[09:03] deputy trade minister says Malaysia will
+[09:05] support and comply with US regulations
+[09:08] and data centers have been told not to
+[09:10] host the seven blacklisted companies. So
+[09:13] then the real question is who's going to
+[09:14] get caught? Well, let's begin with
+[09:16] Pinang. Is it really the safe side? The
+[09:19] state of Pinang shipped almost half of
+[09:21] Malaysia's exports in June. Ma says
+[09:24] Malaysia handles about 13% of the
+[09:26] world's chip assembly, testing, and
+[09:28] packaging. And Intel runs its own
+[09:30] factories there. But the customer list
+[09:32] is more mixed than the story suggests.
+[09:34] Inari, one of the biggest listed chip
+[09:36] packages in Pinang, get about 86 and a
+[09:38] half% of its revenue from one customer
+[09:40] it doesn't name. In fact, from the end
+[09:43] of October to the 2nd of December, the
+[09:45] listed packages fell about 13%. However,
+[09:48] the real risk for Pinang is not exactly
+[09:50] this legislation. It's the AI cycle. If
+[09:53] spending slows, Pinang suffers along
+[09:55] with everyone else. Next, the data
+[09:57] centers renting to Chinese companies.
+[09:59] Nightfrank counts about 1100 megawatt of
+[10:02] data centers running in Jahore with
+[10:04] about 8,500 more planned. The space
+[10:07] that's running is almost full with
+[10:08] vacancy under a measly 1%. So who rents
+[10:12] it? Well, Bite Dance was the anchor
+[10:14] tenant when one large Jaho campus opened
+[10:16] in 2022. Bite Plus Bite Dance Cloud
+[10:19] Business is the customer for the first
+[10:21] 60 megawatt of Epoch Digitals campus and
+[10:24] Alibaba opened its third Jor data center
+[10:27] in November. OCBC estimates that about
+[10:30] 34% of the capacity it tracks is run by
+[10:32] China linked operators. CGS estimates AI
+[10:36] data centers are under 10% of the
+[10:38] capacity its covered stocks are exposed
+[10:40] to. And that matters because the rental
+[10:42] legislation only applies to large-scale
+[10:44] AI computing for Chinese companies. My
+[10:47] guess is that they've managed to make it
+[10:49] look like the Chinese renting in Jor is
+[10:51] ordinary cloud or recommendation feeds
+[10:53] which may not need a license at all. But
+[10:56] it doesn't end there. This legislation
+[10:58] has been a terrible hit to the bank
+[10:59] loans that these projects need. Epoch
+[11:02] Digital borrowed to build a data center
+[11:04] campus in Jahore and his $488 million
+[11:06] loan was delayed, but that delay started
+[11:08] on the 2nd of November. Then Aani,
+[11:11] another company, had a $480 million
+[11:13] loan. They were meant to buy Nvidia
+[11:15] chips for Bite Dance with Singapore's
+[11:17] DBS leading the banks. However,
+[11:20] Bloomberg reported that work on it was
+[11:22] frozen after the legislation was
+[11:23] implemented while lenders checked
+[11:25] whether it conflicts. So for this group
+[11:27] of companies, the risk really sits with
+[11:30] the Nvidia chips doing the AI work for
+[11:32] Chinese companies much more than with
+[11:34] the buildings. Then we have the
+[11:35] Malaysian companies that own the chips
+[11:37] themselves. YTL Power owns Nvidia
+[11:40] hardware and it's Malaysian. So any new
+[11:42] chip needs a license, whoever the
+[11:44] customers are. It's also had to deny an
+[11:46] allegation. The New York Times reported
+[11:48] that a mega speed company ran chips at
+[11:51] YTL's Jaho site for Alibaba. YTL says
+[11:54] that it's completely untrue. However,
+[11:57] its shares have been sliding. On the
+[11:59] 10th of November, YTL fell 6.4% in a day
+[12:02] with wider AI worries and its Singapore
+[12:05] power business weighing on it. By the
+[12:07] 2nd of December, it was down about 26%
+[12:10] from the end of October. In my opinion,
+[12:12] this is the group with the most direct
+[12:14] risk from this rule, and the headlines
+[12:16] have been making it worse. Once you
+[12:18] strip out the swings in global chip
+[12:20] stocks, the fivepoint gap between the
+[12:21] packages and the data center stocks is
+[12:23] too small to really mean much. And the
+[12:26] logical conclusion is that these stocks
+[12:28] sold off because of the greater AI
+[12:30] sell-off. Some of the big names have
+[12:32] been holding up, though. Tanaga, a power
+[12:34] company, fell about 2%, which is
+[12:37] reasonable because every AI data center
+[12:39] needs electricity, whether the tenant is
+[12:41] Chinese or American. So, this barely
+[12:43] changes Tanaga's business model. In
+[12:45] September, data centers were using about
+[12:47] 1,500 megawatt of its power. So, with
+[12:50] all of this sell-off, the real question
+[12:51] is, has the market been overreacting?
+[12:53] And there's a strong argument that it
+[12:55] did. Malaysia's main stock index is down
+[12:58] less than 1% since the end of October.
+[13:00] Outside this one theme, investors barely
+[13:02] reacted. Licenses are case by case and
+[13:04] there's no blanket ban. American
+[13:07] companies with the right setup are
+[13:08] excluded. And CGS calls this rule a
+[13:11] speed bump. Kinanga says American cloud
+[13:14] companies should cushion the impact.
+[13:16] Then MBSB says ordinary cloud and
+[13:19] collocation demand is less exposed. It
+[13:22] does seem like Malaysia is indeed
+[13:23] cooperating with Washington and I agree
+[13:25] with most of this. But what I find hard
+[13:27] to believe is the companies that own the
+[13:29] chips because case by case can still
+[13:32] mean no. And these frozen bank loans can
+[13:34] of course stole a project without anyone
+[13:36] necessarily announcing it. So if you're
+[13:39] an investor in Malaysia, what does this
+[13:40] mean? Well, mostly it's a question of
+[13:43] jobs. The government's data center task
+[13:46] force has approved 27 projects worth
+[13:49] about 226 billion ringit. They're
+[13:52] expected to create about 4,000 jobs. and
+[13:55] only one of those data centers is
+[13:56] running so far. That's more than 50
+[13:59] million ringgit of investment for every
+[14:00] job. The government expects about 9 and
+[14:02] 10 of these highskilled roles to go to
+[14:04] Malaysians. When you compare that to
+[14:06] Malaysia's computer and electronics
+[14:08] factories, which employ about 440,000
+[14:11] people, there's a clear difference. So,
+[14:13] most of these paychecks are still in the
+[14:15] factories. Data center to money reaches
+[14:17] households mainly through construction
+[14:19] workers, electricians, and suppliers.
+[14:21] And those jobs aren't in any of these
+[14:22] numbers. We could be facing some
+[14:24] employment pressure in the near term. So
+[14:27] my take is that Malaysia's AI boom is
+[14:29] still going, and we know Washington is
+[14:31] checking where every advanced chip is
+[14:33] going and who rents it. The risk is
+[14:36] clearly concentrated in Malaysian
+[14:38] companies that own chips and projects
+[14:40] built around Chinese AI. the big
+[14:43] builders with American customers and the
+[14:45] power company carrying much less of the
+[14:47] risk. Our call is that by the 17th of
+[14:49] February, the projects with American
+[14:51] customers keep building while the money
+[14:53] tied to Chinese AI remains frozen. And
+[14:56] that's about a 7 in 10. So why not
+[14:59] higher, you ask? Approvals are decided
+[15:01] case by case and nobody outside
+[15:04] Washington knows exactly how much is
+[15:06] coming. and more info could come from
+[15:09] Congress around where the chips went.
+[15:12] Here are the four things that would
+[15:13] clearly show how and where we're wrong.
+[15:16] Firstly, if Washington publicly approves
+[15:18] the existing Chinese rental deals across
+[15:20] the board or pushes back the February
+[15:23] deadline, then we've been a little too
+[15:25] harsh in our judgment regarding these
+[15:26] projects tied to Chinese AI. Secondly,
+[15:29] if a data center in Malaysia that's
+[15:31] being built for an American tech company
+[15:33] gets cancelled or delayed before even
+[15:35] then, we're wrong about the large
+[15:37] builders being safe. [snorts]
+[15:39] Thirdly, if Malaysia's exports to the US
+[15:42] start falling year on year in the
+[15:44] December or January numbers, the AI
+[15:46] cycle is the bigger risk as a whole and
+[15:48] Panang is vulnerably exposed too. Then
+[15:52] lastly, if the banks restart Alani's
+[15:54] loan on its original terms, lenders see
+[15:56] less risk than we do. If you want to see
+[15:58] how we track stories like this as it
+[16:00] moves, you can check out our website
+[16:01] with a bunch of different products and
+[16:03] our sign up to our free newsletter every
+[16:06] week. [music]
+[16:06] We may own what we talk about and
+[16:08] nothing here is advice to buy or sell
+[16:10] anything. [music] Thanks for watching.
+[16:12] Till next time.

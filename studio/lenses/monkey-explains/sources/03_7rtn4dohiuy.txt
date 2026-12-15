@@ -1,0 +1,398 @@
+[00:01] This is Sam, and he's got a huge
+[00:02] problem. See, Sam and his friends in the
+[00:04] Silicon Valley Mafia are on a
+[00:05] generational run, each leading what
+[00:08] might be the most valuable companies in
+[00:10] US jungle history. There's just one
+[00:12] problem. Their industry looks like a
+[00:14] giant bubble, and a growing number of
+[00:16] monkeys think it's all one big game of
+[00:18] musical chairs. Except this time, when
+[00:20] the music stops, the whole global
+[00:22] economy could go down with it. Because a
+[00:24] scary amount of the world's bananas are
+[00:26] now tied up in AI. And if history's
+[00:28] taught monkey kind anything, it's that
+[00:30] only a handful companies make it out the
+[00:32] other side, especially with disruptive
+[00:34] technologies, just like AI. Hell, even
+[00:37] Steve and Michael are sounding the
+[00:38] alarm, the same monkeys who called the
+[00:40] 2008 housing crash before hit the
+[00:42] fan.
+[00:43] But Sam, Elon, and Huang aren't taking
+[00:46] this lying down. More deals, more
+[00:48] partnerships, more spending commitments,
+[00:50] anything to keep the AI hype train
+[00:52] chugging. Uncle Huang even says the
+[00:54] bubble fears are, quote, "overdone."
+[00:57] Strong words from the monkey selling
+[00:59] shovels in a gold rush. But like it or
+[01:01] not, he's got a point. [music] In one
+[01:03] corner, the economists say big tech is
+[01:05] hiding the cracks. In the other, the
+[01:08] tech bros point to record stock prices,
+[01:10] massive compute deals, and demand they
+[01:12] can't keep up with. And while all this
+[01:14] is playing out, some of the biggest
+[01:16] names in this story are also lining up
+[01:18] for IPO, aiming for some of the highest
+[01:20] valuations monkey kind has ever seen.
+[01:23] But how is this trillion banana industry
+[01:26] both a bubble and not at the same time?
+[01:29] Someone get Uncle Schrodinger on this
+[01:30] right now.
+[01:32] So, what's actually going on here? If
+[01:34] the smartest monkeys in the jungle can
+[01:36] see a bubble, why hasn't it popped? And
+[01:38] more importantly, when it does, who's
+[01:41] paying for it? Because when all the dust
+[01:43] settles, it might just be you and me.
+[01:45] That's what we'll find out on this
+[01:46] episode of Financial Bullshittery. Why
+[01:49] hasn't the AI bubble popped yet? But
+[01:51] first, let's take a look at the Mafia's
+[01:52] camp. Inside, you'll find Uncle Huang,
+[01:55] Elon, Sam, and weirdly enough, Uncle
+[01:58] Don. All firm believers AI investment
+[02:01] will pay off, no matter the cost. And
+[02:03] judging by the numbers, plus the fact
+[02:05] that the bubble hasn't burst yet, they
+[02:07] might just be on to something. Firstly,
+[02:09] the honestly staggering amount being
+[02:11] poured into AI. See, this year,
+[02:14] Alphabet, Amazon, Microsoft, and Meta
+[02:17] plan to spend about 725 billion bananas
+[02:20] on AI,
+[02:21] which doesn't sound like all that much
+[02:23] when you consider the trillions in
+[02:24] spending commitments, IPO valuations,
+[02:27] and so on, right?
+[02:29] Until you remember that this sum rivals
+[02:31] the GDP of Sweden, all spent in a single
+[02:33] year between just four companies, all on
+[02:36] AI infrastructure like chips, servers,
+[02:39] data centers. So, it's fair to say that
+[02:41] there is a lot of enterprise AI demand,
+[02:44] and this demand [music] is only
+[02:45] bolstered by none other than the US
+[02:47] jungle government,
+[02:48] which leads us nicely to Uncle Don's
+[02:50] cameo.
+[02:51] Because remember when he stood at the
+[02:52] white treehouse alongside Sam and
+[02:54] announced Stargate, a plan to pour up to
+[02:56] 500 billion bananas into AI
+[02:58] infrastructure across the US jungle? But
+[03:00] that's not all, because just last month,
+[03:03] he hosted a White House lunch with Elon,
+[03:05] Uncle Huang, and Marcus, and doubled
+[03:07] down. More data centers, basically.
+[03:11] But when towns complained about the
+[03:12] power bills, his answer was that the
+[03:14] tech companies would make communities
+[03:15] happy. Hell, Uncle Don has even called
+[03:18] data centers potentially bigger than
+[03:20] oil. There's plenty more examples, but
+[03:22] when the US jungle's head honcho is
+[03:24] selling tickets for the AI hype train,
+[03:26] it likely pays to be a train conductor.
+[03:28] And those trains are getting more and
+[03:30] more expensive by the minute. So, either
+[03:32] the mafia knows something that everyone
+[03:34] else doesn't, or something is propping
+[03:36] this whole thing up. But to figure out
+[03:38] what's going on, we need to zoom out.
+[03:40] Because the believers have some pretty
+[03:41] convincing numbers of their own. And
+[03:43] where better to start than the shovel
+[03:45] sales monkey himself, Uncle Huang. See,
+[03:48] he sells the chips this whole AI boom
+[03:50] runs on. But Uncle Huang's running into
+[03:52] a bit of a problem. He's making [music]
+[03:54] far too many bananas. Because in just 3
+[03:56] months, from May to July, Nvidia brought
+[03:59] in 96.2 billion bananas, more than
+[04:02] double the year before. That's over a
+[04:04] billion bananas every day. And about 89
+[04:07] billion of it came from one place,
+[04:09] selling chips to data centers.
+[04:11] What's actually insane is that out of
+[04:13] every banana Nvidia earns, it keeps
+[04:15] about 75 cents after the cost of making
+[04:18] the chips. Imagine a lemonade stand
+[04:20] where each cup costs one banana to make,
+[04:22] but sells for four. [music] Those three
+[04:24] bananas go straight into your pocket.
+[04:26] Multiply that by a few hundred billion
+[04:28] and you start to see why Nvidia is so
+[04:30] damn profitable. And Uncle Huang expects
+[04:32] the next three months to be even bigger.
+[04:35] A year ago, he says, one AI lab was
+[04:37] driving the whole hype train. Now it's
+[04:40] multiple labs, open-source models, and
+[04:42] robotics companies all clamoring for his
+[04:44] shovels at once. [music] In other words,
+[04:46] Uncle Huang is basically suffering from
+[04:48] success. He's the biggest supplier in
+[04:50] the industry and he still can't keep up
+[04:52] with demand. And all that hardware is
+[04:54] being put to work. Hell, ChatGPT alone
+[04:57] has around 900 million weekly users,
+[05:00] roughly one in 10 monkeys across the
+[05:01] globe. Microsoft's AI business is
+[05:04] already bringing in 37 billion bananas a
+[05:06] year, up 123%. And Google is sitting on
+[05:10] 467.6 billion bananas worth of signed
+[05:13] contracts, mostly customers renting its
+[05:15] computing power over the next few years.
+[05:17] And the ones footing the bill?
+[05:19] They're practically the richest
+[05:20] companies in the jungle, paying with
+[05:22] bananas they already have.
+[05:24] Meaning they probably won't be canceling
+[05:26] their orders with Uncle Huang anytime
+[05:27] soon.
+[05:29] So that's the mafia's case for why this
+[05:30] isn't a bubble. Demand keeps getting
+[05:32] bigger and the buyers aren't running out
+[05:34] of bananas.
+[05:35] Great. So, why are Steve and Michael
+[05:37] still so worried? Because like any good
+[05:39] investigator, they've read the fine
+[05:41] print. And it paints, let's just say a
+[05:44] pretty different picture. So, what's
+[05:46] [music] got them so riled up? Oh, okay.
+[05:49] Yeah, that's pretty bad. Basically, in
+[05:51] 2025, for every banana OpenAI made, it
+[05:55] lost about 1.6 bananas just running the
+[05:57] business. That's what accountants call
+[05:59] an operating loss. Now, to be fair,
+[06:02] that's still an improvement. The year
+[06:04] before, it was losing 2.37 on every
+[06:07] banana it earned. But zoom out and the
+[06:09] hole got deeper. OpenAI's operating loss
+[06:12] more than doubled from about 8.8 billion
+[06:15] bananas to nearly 21 billion. Wait,
+[06:18] what?
+[06:19] To put that into context, remember Uncle
+[06:21] Huang's lemonade stand? Sam's lemonade
+[06:24] stand is a different story. Because
+[06:26] unlike Uncle Huang, Sam loses bananas
+[06:28] every time he sells a cup of OpenAI
+[06:30] branded lemonade. Basically, he sells a
+[06:33] cup for one banana but ends up spending
+[06:35] more than two bananas on ingredients,
+[06:37] rent, and so on. The math is not
+[06:40] mathing. But how? Roughly one in 10
+[06:43] monkeys around the globe use ChatGPT
+[06:45] every week.
+[06:46] True. But of those 900 million users,
+[06:49] only about 5%actually pay. Everyone else
+[06:52] is on the free version. So going back to
+[06:54] our lemonade stand, that's like Sam
+[06:56] giving away 19 out of every 20 cups for
+[06:58] free.
+[06:59] But to be fair, OpenAI isn't the only
+[07:02] one bleeding. Anthropic reportedly lost
+[07:04] about 8 billion bananas running its
+[07:06] business in 2025 on 4.6 billion in
+[07:09] revenue.
+[07:10] Which raises the question, if these
+[07:12] companies are losing this much, who's
+[07:14] funding them in the first place?
+[07:15] And this is where Steve, Michael, and so
+[07:18] many others are getting concerned.
+[07:20] Because a lot of the money flowing into
+[07:22] these AI companies comes from, well,
+[07:25] other AI companies. Here's how it works.
+[07:27] Uncle Huang invests in OpenAI, OpenAI
+[07:30] then buys Uncle Huang's chips, and signs
+[07:32] a 300 billion cloud deal with Oracle.
+[07:35] Oracle uses those funds to buy Uncle
+[07:38] Huang's chips.
+[07:39] Bananas from Nvidia go one big lap and
+[07:41] walk right back through Nvidia's front
+[07:43] door, just wearing a different company's
+[07:45] logo. So when you zoom out, it's most
+[07:48] definitely a circle. Despite Uncle Huang
+[07:51] calling the idea ridiculous. So
+[07:53] ridiculous, in fact, that Nvidia has
+[07:55] announced more than 540 [music]
+[07:57] billion bananas worth of deals like
+[07:59] these this year alone and is in talks to
+[08:01] guarantee 250 billion bananas of loans
+[08:04] for Sam's data [music] centers. Not his
+[08:06] own.
+[08:07] Gee, that sounds eerily similar to a
+[08:09] drug dealer slipping his clients some
+[08:11] dosh so they can keep buying, right? But
+[08:13] what happens when the clients can't
+[08:15] afford to pay anymore? Because we've
+[08:16] seen this movie before.
+[08:19] See, in the early 2000s, a telecom giant
+[08:21] called Nortel [music] lent its customers
+[08:23] bananas to buy its equipment. When those
+[08:25] customers went bust, Nortel's business
+[08:28] imploded right along with them.
+[08:30] But to be fair, that hasn't happened
+[08:31] here, yet. Although, the cracks are
+[08:34] starting to show as there's been reports
+[08:36] that some of the data centers Oracle is
+[08:38] building for Sam are running a year
+[08:39] behind. Naturally, Oracle denied it, but
+[08:42] the price of insuring Oracle's debt
+[08:44] against default shot to its highest
+[08:46] since 2009.
+[08:48] In other words, monkeys are not buying
+[08:50] Oracle's it's all fine routine. And
+[08:52] remember Stargate? In March, reports
+[08:55] also came out that plans to expand its
+[08:56] flagship campus in Texas [music] were
+[08:58] suddenly scrapped after financing talks
+[09:00] hit a deadlock. Oracle, again, says that
+[09:03] report is false. Okay, buddy.
+[09:05] But all this aside, there's plenty more
+[09:07] examples of the industry's bubble-like
+[09:09] tendencies, but none of them come quite
+[09:11] close to this. Every single AI-first
+[09:14] company, like OpenAI, Anthropic, and
+[09:17] xAI, are all unprofitable by tens of
+[09:20] [music] billions. And yet, all of them
+[09:22] look like they're about to IPO for
+[09:23] trillions.
+[09:25] But this brings us back to the big
+[09:26] question. If the finances of some of the
+[09:28] industry's biggest players are so shaky
+[09:30] to begin with, why hasn't this popped
+[09:32] yet? Because a bubble like this only
+[09:34] keeps going as long as fresh bananas
+[09:36] keep coming in. And so far, those
+[09:38] bananas have come from a small, albeit
+[09:40] wealthy, club of private investors, big
+[09:43] tech partners, and the chip makers
+[09:44] themselves. But even their pockets
+[09:46] aren't bottomless.
+[09:47] And if Monkey were a betting primate,
+[09:49] this is probably why the bubble hasn't
+[09:51] burst yet. Because private funding has
+[09:53] been quietly pumping air into it, far
+[09:55] away from the public eye. So, what
+[09:57] happens when this pool of funding starts
+[09:59] to dry? The mafia starts to look
+[10:01] elsewhere. And it just so happens that
+[10:03] they're looking straight at the retail
+[10:04] investors, like me and you. And
+[10:06] remember, SpaceX, which includes xAI,
+[10:09] managed to raise 75 billion bananas
+[10:12] using their IPO. So, is it really a
+[10:14] surprise that both Sam and Dario are
+[10:16] heading down that exact same path? But,
+[10:18] going public changes the game. Because
+[10:20] for the first time, the whole market
+[10:22] gets to see the real numbers and decide
+[10:24] what these companies are actually worth,
+[10:26] not just a select club of private equity
+[10:28] firms or government backers.
+[10:31] And that goes both ways, because if the
+[10:33] numbers hold up, great. Everyone gets
+[10:35] rich together.
+[10:36] But, if they don't,
+[10:37] someone ends up holding a very [music]
+[10:39] expensive bag. And history says that
+[10:41] someone is rarely the private investors
+[10:43] who got in early. And don't take it from
+[10:45] Monkey. The Bank of America has
+[10:47] described this wave of IPOs as a massive
+[10:50] handoff of risk from the early investors
+[10:52] who got in cheap to everyone [music]
+[10:53] else, just like what we saw with SpaceX
+[10:55] a few months back. So, when the monkeys
+[10:57] who got in early start selling,
+[10:59] who's buying? None other than the common
+[11:01] retail investor, [music] who buys into
+[11:03] the mafia's claims that this AI bull run
+[11:05] will never end, until it does.
+[11:08] Because we've already seen this before.
+[11:10] See, earlier this year, South Korea's
+[11:12] stock market became one giant bet on AI,
+[11:15] mainly because two chip makers, [music]
+[11:16] Samsung and SK Hynix, made up about half
+[11:19] of the whole market. And riding the AI
+[11:21] hype train, these stocks [music] shot to
+[11:22] the moon and everyday investors piled
+[11:24] in, many with borrowed bananas.
+[11:27] Then in July, SK Hynix reported profits
+[11:30] up sixfold, but somehow still missed
+[11:31] targets, and the market crashed, causing
+[11:34] millions of South Koreans to lose their
+[11:36] life [music] savings.
+[11:37] For the full story, check out our
+[11:38] breakdown.
+[11:40] But, the lesson is simple. When a market
+[11:42] leans on a couple of AI giants and
+[11:44] everyone's betting that [music] the good
+[11:45] times keep rolling, it only takes one
+[11:48] disappointment to send the whole thing
+[11:49] tumbling. And this, quote,
+[11:51] disappointment was still a sixfold
+[11:53] increase in profit. Basically, the Asian
+[11:56] parent equivalent of B plus is not good
+[11:58] enough. Now, you might be thinking
+[11:59] [music], that's South Korea, small
+[12:02] market, two big companies, couldn't
+[12:04] happen here.
+[12:05] Or could it? Because Korea's entire
+[12:07] stock market is worth about 4 trillion
+[12:09] bananas. America's is worth about 75
+[12:11] trillion, more than the next nine
+[12:13] biggest markets combined. And just seven
+[12:16] American tech companies are worth nearly
+[12:17] 24 [music] trillion bananas on their
+[12:19] own, six times the size of Korea's
+[12:21] entire stock market, before we even
+[12:24] count OpenAI and Anthropic's IPOs. The
+[12:26] worrying part of this is that roughly
+[12:28] 58%of American households own stocks,
+[12:31] mostly through retirement accounts like
+[12:33] your 401k or Roth IRA.
+[12:35] In other [music] words, if you own a
+[12:37] basic S&amp;P 500 fund, about a third of
+[12:39] your bananas are sitting in those same
+[12:41] seven companies,
+[12:42] whether you meant to or not.
+[12:44] Now, to be fair, America's market is far
+[12:47] deeper than Korea's, and those seven
+[12:49] companies make real, enormous amounts of
+[12:52] revenue.
+[12:53] But that's the scary part about size.
+[12:55] When Korea fell, Asia wobbled. So, if
+[12:58] America's market falls, the whole world
+[13:00] will [music] feel the damage. And if
+[13:02] history is any guide, we already know
+[13:04] how this kind of story tends to end. But
+[13:06] Monkey's got to be honest, I'm no
+[13:07] economist, nor have access to OpenAI's
+[13:10] financials. However,
+[13:12] in this primate's humble opinion, things
+[13:14] do not look too good for the AI
+[13:16] companies. While AI itself is likely
+[13:18] here to stay,
+[13:19] because I can't help shake the feeling
+[13:21] that this might just be a repeat of the
+[13:22] dot-com crash,
+[13:24] where most companies were wiped out, and
+[13:26] yet, the internet stayed on, which ends
+[13:28] this story with poetic irony of sorts.
+[13:31] As the very companies who claim to be
+[13:32] leading monkey kind into the future
+[13:34] through AI, might not be around long
+[13:36] enough to see their creations reach
+[13:38] their full potential.
+[13:39] Monkey can only hope that if a crash
+[13:41] does happen, that the fallout won't be
+[13:43] another repeat of 2008, or worse.
+[13:46] But for now, thank you all so much for
+[13:48] watching. Please like and subscribe if
+[13:50] you liked this episode, and we'll see
+[13:51] you again in our next video.

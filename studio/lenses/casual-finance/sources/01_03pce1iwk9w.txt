@@ -1,0 +1,424 @@
+[00:01] This week, the Federal Reserve meets to
+[00:01] decide what they're going to do with
+[00:03] interest rates, and just about everyone
+[00:05] is expecting the Fed to raise them. If
+[00:07] you want to know what's on the Federal
+[00:08] Reserve's mind going into this week, you
+[00:10] just have to look at the official
+[00:11] summary from their last meeting. The
+[00:13] word AI shows up 35 times. Meanwhile,
+[00:16] the word housing shows up just once.
+[00:18] Many of the officials in that room said
+[00:19] the AI build out was a material source
+[00:22] of inflation risk, and inflation isn't
+[00:24] exactly backing down. The Fed's
+[00:26] preferred way to measure inflation is
+[00:28] something called the PCE price index,
+[00:31] and the Fed wants it at 2%. But the
+[00:33] latest reading just came in at 3.8%.
+[00:36] That's nearly double the target, and
+[00:37] it's still climbing. So this week, at
+[00:39] the upcoming meeting, the Fed is
+[00:41] expected to do what it usually does when
+[00:43] prices won't cool off, raise interest
+[00:45] rates. That's been their playbook for
+[00:46] decades. Pull the brakes hard enough,
+[00:48] and hopefully everything in the economy
+[00:50] slows down as a result. But Michelle
+[00:52] Bowman, one of the 12 people who'll vote
+[00:54] this week on what to do with interest
+[00:56] rates, said this in a speech last month.
+[00:58] Monetary policy also has limited
+[01:01] influence on AI related price pressures,
+[01:03] and she's not the only one who thinks
+[01:05] this way. In October, Cleveland Fed
+[01:07] President Beth Hammack told a room full
+[01:09] of economists, I'm under no illusion
+[01:11] that raising interest rates will reopen
+[01:13] the Strait of Hormuz, lower energy
+[01:15] prices, or materially stop data center
+[01:17] demand. Four of the biggest tech
+[01:19] companies are on pace to spend about $2
+[01:21] billion a day this year, mostly on data
+[01:24] centers and the chips that go inside
+[01:25] them. So a teeny tiny quarter point hike
+[01:28] isn't what's going to make them stop
+[01:29] spending. That's the battle America's
+[01:31] economy is currently fighting with
+[01:33] itself. An AI boom the Fed can't slow
+[01:35] down, and a break that's going to make
+[01:37] borrowing more expensive for everyone
+[01:38] else anyway. And the people with money
+[01:40] on the line are sure it's coming.
+[01:42] Traders betting on interest rates say a
+[01:44] hike this week is all but guaranteed. So
+[01:46] why would the Fed pull the brake when
+[01:48] its own people say it barely reaches the
+[01:50] root of the problem? The answer starts
+[01:52] with why the Fed is worried in the first
+[01:53] place, because the AI boom was supposed
+[01:55] to bring prices down. About a year ago,
+[01:58] Kevin Warsh, the man who now the Fed,
+[02:00] wrote in the Wall Street Journal that AI
+[02:02] will be a significant disinflationary
+[02:04] force, increasing productivity and
+[02:07] bolstering American competitiveness. The
+[02:09] idea was that AI would make workers more
+[02:12] productive, which makes things cheaper
+[02:13] to produce, which brings prices down and
+[02:16] gives the Fed room to cut rates. The
+[02:18] problem is the order this all happens
+[02:20] in. Last month, Kevin Warsh stood up at
+[02:22] a conference and said that AI is
+[02:24] obviously hitting the demand side of the
+[02:26] economy before it's hitting the supply
+[02:27] side of the economy. Basically, the
+[02:29] spending is showing up before all the
+[02:31] benefits are. The spending is happening
+[02:32] right now. Every new data center means
+[02:34] chips, servers, steel, concrete,
+[02:37] electricians, and power, all paid for
+[02:39] today. The benefits, all the extra stuff
+[02:42] AI should eventually help the economy
+[02:44] make, are supposedly coming later. You
+[02:46] know those buy now, pay later apps like
+[02:48] Klarna and Affirm? Well, this is the
+[02:49] opposite. It's pay now, get it later.
+[02:52] And the pay now part is enormous. Last
+[02:54] quarter, businesses were spending at a
+[02:56] pace of about $1.8 trillion a year on
+[02:59] computers, tech equipment, and software.
+[03:02] Everything the country spends building
+[03:04] and renovating homes comes to only about
+[03:05] $1.2 trillion. So every single day,
+[03:08] nearly $5 billion goes into tech and
+[03:11] about $3 billion goes into housing, and
+[03:13] that gap is only getting wider. But
+[03:15] before we get into that, let's take a
+[03:17] quick pause to talk about something
+[03:18] else. We've all heard that time is your
+[03:20] most valuable asset and the one thing
+[03:22] you can never get back, but there's one
+[03:24] place where it always gets taken for
+[03:26] granted, a doctor's waiting room. The
+[03:28] last time it happened to me was at the
+[03:30] eye doctor. I booked the first
+[03:31] appointment of the day so I wouldn't
+[03:33] miss any work. It started with, the
+[03:35] doctor will be right with you. 45
+[03:37] minutes later, still no doctor, and I
+[03:39] was rescheduling an important work
+[03:41] meeting from the waiting room. That's
+[03:42] how I started using the sponsor of
+[03:44] today's video, Zocdoc. Zocdoc is a free
+[03:47] marketplace that makes it simple to find
+[03:48] and book a doctor. You can search and
+[03:51] compare local, in-network doctors, see
+[03:53] their actual appointment openings, and
+[03:55] book in just a few clicks. What I love
+[03:57] about Zocdoc is that they have detailed
+[03:59] doctor profiles that show you what real
+[04:01] patients are saying about each doctor,
+[04:03] including how long they waited. And
+[04:05] after rescheduling a work meeting from a
+[04:06] waiting room, that's the first thing I
+[04:08] look at now before I choose a doctor.
+[04:10] With more than 150,000 providers across
+[04:13] 200 plus specialties in all 50 states,
+[04:16] you don't have to wait weeks to get in.
+[04:18] Appointments usually happen within 24 to
+[04:20] 72 hours and some are even the same day.
+[04:23] If you're interested, you can learn more
+[04:24] by going to zocdoc.com/casualfinance
+[04:28] or by clicking the link in the
+[04:29] description. Thank you to Zocdoc for
+[04:31] sponsoring this video. Now, back to
+[04:33] where the money in America's economy is
+[04:35] actually going. Spending on tech
+[04:37] hardware alone is up more than 40% in a
+[04:39] year while spending on homes declined.
+[04:42] When that much money shows up all at
+[04:43] once, chasing things nobody can make any
+[04:45] faster, there's only one thing left that
+[04:47] can move, the price. Michelle Bowman
+[04:50] says prices of memory chips,
+[04:52] semiconductors, computers, and other
+[04:54] electronic products have increased
+[04:55] sharply this year in a few categories by
+[04:58] double digits as data centers have
+[04:59] outpaced supply. New York Fed President
+[05:02] John Williams says the AI boom has
+[05:04] resulted in a race between available
+[05:06] supply and surging demand in certain
+[05:08] categories of goods. And in his words,
+[05:10] so far demand is winning. It isn't
+[05:13] staying inside the data centers either.
+[05:15] Several Fed officials said price
+[05:16] pressures were increasingly extending
+[05:18] beyond industries directly affected by
+[05:20] data center construction. Right now,
+[05:22] there are basically three things pushing
+[05:24] prices up and causing inflation.
+[05:26] Tariffs, energy, and AI related price
+[05:28] pressures each account for roughly 1/4
+[05:31] of the inflation above the Fed's target.
+[05:33] The rest is a hangover from the past few
+[05:35] years. The one they're most worried
+[05:37] about is AI. That's the one they're
+[05:38] saying is more likely to be the
+[05:40] persistent factor. And the thing the Fed
+[05:43] was counting on to let them off the
+[05:44] hook, the productivity boom? Well, it's
+[05:47] already started to show up. Productivity
+[05:49] is how much workers produce for every
+[05:51] hour they work. Last quarter, it grew at
+[05:53] a 3.6% pace and the labor cost of making
+[05:56] each thing actually went down, which
+[05:59] means we're getting more done for less.
+[06:01] Each thing a company makes costs a
+[06:02] little less in labor than it used to.
+[06:04] And when something's cheaper to make,
+[06:06] there's less reason to raise the price.
+[06:08] That's a big part of the benefits from
+[06:10] AI the Fed was counting on. It's the
+[06:12] supply side finally joining the race.
+[06:14] But the problem is it showed up to the
+[06:16] party late and demand is still way out
+[06:18] in front. Kevin Warsh admitted it in
+[06:20] October. The path from where we are to
+[06:22] there, he said, is likely to be a very
+[06:25] bumpy one. So the Fed's job is to get
+[06:27] the economy from now to then without
+[06:29] letting inflation settle in for good.
+[06:31] And the main tool the Fed's using is a
+[06:33] break that its own people say barely
+[06:35] touches the thing causing the problem.
+[06:37] When the Fed listed what they were still
+[06:38] unsure about, one item was the interest
+[06:41] sensitivity of AI related demand. In
+[06:43] plain English, that just means they
+[06:45] don't actually know if the AI build out
+[06:47] cares what interest rates are. And
+[06:49] according to Chicago Fed President
+[06:50] Austin Goolsbee, the AI build out
+[06:52] doesn't have to. A few days after the
+[06:54] September hike, he told reporters, it
+[06:56] doesn't have to be that the AI is
+[06:58] interest rate sensitive. What has to
+[07:00] happen is aggregate output needs to be
+[07:02] brought into balance. And by changing
+[07:03] interest rates, where you're going to
+[07:05] see that is business investment,
+[07:07] construction/housing,
+[07:08] and consumer durables. The translation
+[07:11] for that, the hike doesn't need to slow
+[07:12] down AI. It just needs to slow down
+[07:14] everything else, like business
+[07:16] investment, housing, and big purchases
+[07:18] like cars and appliances. That works
+[07:21] because the economy can only build so
+[07:22] much at once. There's only so many
+[07:24] electricians, so much steel, and so much
+[07:26] power that can go around. So even if a
+[07:28] rate hike can't stop the data centers,
+[07:30] it can still slow down everyone who
+[07:32] needs a loan to build something. Their
+[07:33] projects get halted, which frees up the
+[07:35] workers and materials they would have
+[07:37] used. And that takes some of the
+[07:38] pressure off prices. Meaning if the Fed
+[07:41] can't slow down AI, they slow down
+[07:43] everything else instead. And AI is
+[07:45] already doing some of this on its own.
+[07:47] Austin Goolsbee described the data
+[07:49] center boom as very hot, but largely
+[07:51] shoving other parts of the economy down.
+[07:53] He says, the rise has been stepping on
+[07:55] others. They're competing for the
+[07:57] resources. And the people he's talked to
+[07:59] across the Midwest are already feeling
+[08:01] it. We're having to scale back our plans
+[08:03] because getting construction workers is
+[08:05] too expensive. You can't get HVAC.
+[08:07] Lennar, the second biggest home builder
+[08:09] in America, told investors in their most
+[08:11] recent earnings call that enthusiastic
+[08:14] data center construction was making
+[08:15] workers hard to find in parts of the
+[08:17] country. When the Home Builders
+[08:19] Association surveyed builders that same
+[08:21] month, labor shortages were worse than
+[08:23] at any point during the housing boom of
+[08:25] 2004 to 2006. Their explanation was that
+[08:29] home building competes for labor with
+[08:30] other segments of the construction
+[08:32] industry, particularly data centers. But
+[08:34] it really just comes down to something
+[08:36] much simpler to explain. The data
+[08:38] centers pay better, so the crews, the
+[08:40] equipment, and the electricians all go
+[08:42] there first. And honestly, who can blame
+[08:45] them? If someone offered me more money
+[08:46] to do the same job, I'd take it too. But
+[08:49] unfortunately for me, my skill set
+[08:51] includes hiding behind my desk, reading
+[08:53] economic papers, and making YouTube
+[08:55] videos for a small group of people who
+[08:56] find this stuff interesting. So if
+[08:58] that's you, hit subscribe and let me
+[09:00] know what you think of this video in the
+[09:02] comments, whether it's good or bad.
+[09:04] Reading through your comments is
+[09:05] genuinely what motivates me to keep
+[09:07] making these. And before you tell me
+[09:09] nobody cares, I'll get off my soapbox
+[09:11] and continue with the video. Because if
+[09:13] you zoom out, the fight for resources
+[09:15] between AI and everyone else shows up in
+[09:17] the national numbers as well. The
+[09:18] Minneapolis Fed found that America's
+[09:20] private investment as a share of the
+[09:22] economy has barely moved since 2018,
+[09:25] which means AI isn't actually growing
+[09:27] the overall size of the pie. It's eating
+[09:29] everyone else's slice. What actually
+[09:31] happened is the AI slice got bigger and
+[09:33] the housing slice got smaller.
+[09:35] Researchers called the net result
+[09:37] something of a wash from a macroeconomic
+[09:39] perspective. A group of Fed officials
+[09:41] even said the AI investment surge could
+[09:43] be excessive and could be crowding out
+[09:45] other types of investment. So the AI
+[09:47] bubble isn't being built on top of the
+[09:49] rest of the economy. It's being built in
+[09:51] its place. And when the Fed raises
+[09:53] rates, it doesn't break up that fight.
+[09:55] It hands a pair of brass knuckles to
+[09:56] whoever is less affected by higher
+[09:58] interest rates, which right now is the
+[10:01] hyperscalers. Beth Hammack, the
+[10:03] Cleveland Fed president from earlier in
+[10:04] the video, actually laid out exactly
+[10:06] this. She said she wants to cool the
+[10:08] economy at the margins. Her argument is
+[10:11] that higher rates probably wouldn't stop
+[10:13] an AI hyper-scaler from building a new
+[10:15] data center. But what higher borrowing
+[10:17] costs might do is convince an aviation
+[10:19] company to delay expansion plans for a
+[10:21] year or two. Michelle Bowman warned that
+[10:23] higher rates could further strain
+[10:24] interest rate sensitive sectors of the
+[10:26] economy like housing and small business
+[10:28] investment. All this means is that the
+[10:31] ones who will feel this rate hike the
+[10:32] hardest aren't the AI hyper-scalers.
+[10:35] It's the people who need to borrow
+[10:36] money, like someone trying to buy a home
+[10:38] or grow a small business. And according
+[10:40] to the Federal Open Market Committee,
+[10:42] that's where the pressure has already
+[10:43] been landing since the September hike.
+[10:46] Fed officials observed that higher
+[10:47] borrowing cost and more selective
+[10:49] lending had weighed somewhat on
+[10:50] residential investment, commercial real
+[10:52] estate, and small business borrowing.
+[10:54] And the numbers show the same thing.
+[10:56] Spending on housing fell nearly 3.5%
+[10:59] from last quarter, and it's fallen in
+[11:01] six of the last seven quarters. In the
+[11:03] Fed's survey of bank loan officers,
+[11:05] banks made it harder for small
+[11:07] businesses to borrow and saw weaker loan
+[11:09] demand from businesses of every size.
+[11:11] Over that same quarter, business
+[11:13] spending on equipment grew at a pace of
+[11:15] more than 20%. So the AI boom kept
+[11:17] moving forward while everyone who
+[11:19] depends on a bank loan pulled back. And
+[11:21] if this all sounds somewhat familiar,
+[11:23] it's because the Fed has been here
+[11:25] before. Back in the late '90s and early
+[11:27] 2000s, the dot com bubble was in full
+[11:29] effect and the Fed was in the middle of
+[11:31] a hiking streak. The Fed hiked rates six
+[11:33] times in less than a year for a total
+[11:35] increase of 1 and 3/4 percentage points.
+[11:38] The official reason they gave was
+[11:40] increases in demand have remained in
+[11:42] excess of even the rapid pace of
+[11:44] productivity driven gains in potential
+[11:46] supply, exerting continued pressure on
+[11:49] resources. The Federal Open Market
+[11:51] Committee was concerned that this
+[11:52] disparity in the growth of demand and
+[11:54] potential supply will continue, which
+[11:56] could foster inflationary imbalances
+[11:58] that would undermine the economy's
+[12:00] outstanding performance, which is the
+[12:02] same problem we're seeing now, just 26
+[12:04] years earlier. And the Fed staff during
+[12:06] the dot com bubble knew exactly where
+[12:08] the rate hikes would land. Their
+[12:10] forecast said the growth of spending on
+[12:12] consumer durables and houses was
+[12:14] expected to slow. In contrast, however,
+[12:16] overall business investment in equipment
+[12:18] and software was projected to remain
+[12:20] robust. And that's exactly what
+[12:22] happened. Housing investment fell at a
+[12:24] pace of 2% that spring, then 6% that
+[12:27] summer. Meanwhile, spending on tech
+[12:29] equipment kept growing at double-digit
+[12:31] rates for the rest of the year at 12%
+[12:33] for the third quarter and just over 14%
+[12:36] for the fourth quarter. So after six
+[12:38] rate hikes, the tech boom was still
+[12:39] buying and the thing that actually
+[12:41] slowed down was housing. Except this
+[12:43] time around with AI is different.
+[12:45] There's a catch. The Minneapolis Fed
+[12:47] laid out exactly what happens if housing
+[12:49] tries to bounce back while the AI bubble
+[12:51] is still running. Spiking aggregate
+[12:53] investment would mean strong demand and
+[12:56] even more upward pressure on rates. In
+[12:58] other words, a big reason all the AI
+[12:59] spending isn't pushing rates even higher
+[13:02] is that housing is shrinking to make
+[13:03] room for it. So the moment housing tries
+[13:05] to come back, it adds to the exact
+[13:07] pressure the Fed is trying to cool,
+[13:09] which means as long as the data centers
+[13:11] keep going up, housing is the part of
+[13:13] the economy that has to wait its turn.
+[13:16] And nobody's going to get to ask the
+[13:17] Federal Reserve about any of this before
+[13:19] they vote on what to do with interest
+[13:21] rates. The Fed's currently in what's
+[13:23] called a blackout period. It lasts until
+[13:25] the day after the decision and until
+[13:27] then, officials don't give speeches or
+[13:29] interviews. It's the Federal Reserve's
+[13:31] version of putting your phone on do not
+[13:33] disturb. So when the hike lands this
+[13:35] week, all the headlines will be about
+[13:37] the size of the hike. Everybody's going
+[13:39] to be talking about whether it was a
+[13:40] quarter point or a half point, but
+[13:42] nobody will be talking about the part
+[13:43] where the Fed's own officials admit the
+[13:45] tool barely reaches the thing they're
+[13:47] worried about. The Fed already knows
+[13:49] where the pressure is coming from. The
+[13:50] problem is a rate hike barely touches
+[13:52] companies sitting on mountains of cash.
+[13:54] A rate hike lands on whoever needs a
+[13:56] loan, the small business that's trying
+[13:58] to expand, the family waiting for
+[14:00] mortgage rates to come down, and anyone
+[14:02] caring a balance on a credit card. So
+[14:04] the AI bubble got 35 mentions and
+[14:07] everyone else got stuck with the bill.

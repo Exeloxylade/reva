@@ -1,0 +1,711 @@
+[00:02] today's episode is brought to you by
+[00:02] skillshare
+[00:04] hi welcome to another episode of cold
+[00:06] fusion
+[00:08] what do lasik surgeries and gps have in
+[00:10] common how is cloud computing connected
+[00:13] to invisible braces
+[00:14] did you know that scratch resistant
+[00:16] lenses were related to dust busters
+[00:18] actually all of these things have nasa
+[00:20] to credit for their existence
+[00:22] yes from the scratch resistant lenses in
+[00:24] your glasses to lasik surgery that rids
+[00:26] you of those very glasses
+[00:28] all are products of technologies
+[00:30] developed by the national aeronautics
+[00:32] and space administration
+[00:33] or nasa as we call it contrary to
+[00:36] popular belief
+[00:37] that nasa is all about sending rovers to
+[00:39] other planets and getting beautiful
+[00:40] pictures
+[00:41] in reality the space agency is a part of
+[00:43] our daily lives and we don't even
+[00:45] realize it
+[00:47] still the primary job of nasa is the
+[00:49] exploration of the universe
+[00:51] a lot of you have probably seen the
+[00:52] recent images of the mars rover landing
+[00:54] getting the craft to land on mars was
+[00:56] hard but it's exponentially more
+[00:58] difficult
+[00:58] to send humans into space and getting
+[01:00] them back is even more difficult
+[01:02] radiation and absence of oxygen and
+[01:05] water escaping the earth's gravity
+[01:07] and re-entering the earth's atmosphere
+[01:09] are all factors that make space travel
+[01:11] extremely perilous now
+[01:14] imagine the scale of a disaster if an
+[01:16] accident takes place in the void of
+[01:18] space
+[01:18] human lives will be lost in the vast
+[01:20] emptiness forever
+[01:22] this almost happened half a century ago
+[01:24] in april of 1970 on apollo 13.
+[01:28] what followed though is a marvelous
+[01:30] story of human grit
+[01:32] undeterred resolve on the spot
+[01:34] innovation and
+[01:35] unshakable perseverance a true story
+[01:38] that is comparable to any edge of your
+[01:40] seat
+[01:41] sci-fi thriller you are watching cold
+[01:44] fusion tv
+[01:45] [Music]
+[01:50] in the early 1960s when the soviets
+[01:52] seemed to be winning the space race by
+[01:54] first sending a dog
+[01:55] and later a man by the name of yuri
+[01:57] gagarin to space
+[01:58] the then u.s president john f kennedy
+[02:01] challenged america to the ultimate goal
+[02:03] to put a man on the moon by the end of
+[02:05] the decade
+[02:06] the dream was fulfilled when neil
+[02:08] armstrong stepped on the moon on july
+[02:10] 20th
+[02:10] 1969 for the apollo 11 mission earlier
+[02:14] the apollo 7 8 9 and 10 missions had
+[02:17] been sent to the moon
+[02:18] but none of them involved a human
+[02:19] landing on the lunar surface
+[02:23] with apollo 13 nasa wanted to land
+[02:26] astronauts in the framaro area of the
+[02:28] moon
+[02:29] this is a geologically tougher landing
+[02:31] site and is supposed to have been formed
+[02:33] by asteroid impact
+[02:36] the apollo 13 mission the mission setup
+[02:38] of the craft was in three parts
+[02:40] the cone-shaped command module where the
+[02:42] three men would be for most of the trip
+[02:44] the spider-like lunar module that would
+[02:46] carry two of the three astronauts to the
+[02:48] moon
+[02:49] and lastly the service module it was a
+[02:52] large cylindrical craft
+[02:53] with the main engines and oxygen tanks
+[02:56] during the mission the service module
+[02:58] would orbit the moon
+[02:59] and rejoin with a jettisoned capsule
+[03:01] that blasted off from the lunar module
+[03:03] after the moonwalk was complete
+[03:06] this all had to be perfectly timed a
+[03:09] feed done by two on-board guidance
+[03:11] computers
+[03:12] one in the orbiting command module and
+[03:13] the other in the lunar module
+[03:19] like the previous two apollo missions
+[03:19] the crew consisted of three men
+[03:21] mission commander james lovell father of
+[03:23] four and highly experienced
+[03:26] command module pilot john swiggett a
+[03:28] last minute step in for another
+[03:29] astronaut who had been exposed to the
+[03:31] measles
+[03:32] and lastly lunar module pilot fred hayes
+[03:35] a rookie who left his wife and three
+[03:37] kids on earth
+[03:40] for a mission being so interesting no
+[03:41] one showed much interest when apollo 13
+[03:44] took flight
+[03:44] at 2 37 p.m eastern standard time on
+[03:47] april 11th
+[03:48] 1970. in three and a half days the trio
+[03:51] would be walking on the moon
+[03:53] perhaps by now the last two apollo
+[03:55] missions made a walk on the moon
+[03:56] seem more like a walk in the park even
+[04:00] the live telecast of the crew flying
+[04:01] through space all the way to the moon
+[04:03] wasn't broadcast by major networks but
+[04:06] little did anyone know
+[04:08] that within 10 minutes of the completion
+[04:09] of the broadcast something would happen
+[04:12] that would peak the interest of the
+[04:13] entire world but for now
+[04:15] things were going well
+[04:20] while traveling at about 40 000
+[04:20] kilometers per hour the crew would
+[04:22] perform an 180 degree turn
+[04:24] to dock the lunar module and leave the
+[04:26] spent main rocket behind
+[04:28] they were now on their way to the moon
+[04:29] [Music]
+[04:31] everything was going smoothly quote
+[04:33] we're bored to tears down here
+[04:35] said joe the capsule communicator at 46
+[04:38] hours and 43 minutes
+[04:40] but unbeknownst to the crew just a few
+[04:42] meters below where they sat
+[04:43] there were some cracked wires next to a
+[04:45] highly flammable oxygen tank
+[04:48] at 55 hours and 46 minutes the crew
+[04:50] finished the tv broadcast
+[04:52] in which the rookie fred hayes pulled a
+[04:54] few practical jokes on his crew
+[04:56] his favorite was to push the
+[04:58] repressurization valve which produces a
+[05:00] large banging noise
+[05:02] they were now 322 000 kilometers away
+[05:05] from earth
+[05:06] four-fifths of the way to the moon
+[05:10] at around this time jack turned on the
+[05:12] fans to stare oxygen tanks one and two
+[05:14] in the service module
+[05:16] unfortunately for all on board the
+[05:18] cracked wires were now exposed
+[05:20] tank number two exploded with a bang
+[05:25] they all looked at each other thinking
+[05:26] fred hayes was playing another prank
+[05:28] but this time fred was just as stunned
+[05:31] as the other two
+[05:33] at this moment the master alarm light
+[05:35] and an electrical power failure warning
+[05:37] was
+[05:37] triggered
+[05:43] houston we have a problem here these
+[05:43] were the famous words that mission
+[05:45] commander james lovell
+[05:46] reported to mission control
+[05:52] meanwhile down on earth mission control
+[05:52] couldn't believe what they were seeing
+[05:54] the warning lights indicated the loss of
+[05:56] two of three fuel cells
+[05:58] they were the spacecraft's primary
+[06:00] source of electricity
+[06:01] they realized that one oxygen tank was
+[06:04] completely empty and the oxygen in the
+[06:06] second tank was depleting
+[06:08] the engineers at mission control were
+[06:09] scrambling to figure out what was wrong
+[06:11] there couldn't possibly be this many
+[06:13] failures at once or the crew would be
+[06:15] dead
+[06:17] this is you fall back upon your
+[06:19] simulation training
+[06:20] and you start working the problem and
+[06:22] you work at the best you can
+[06:24] i was thinking that it was solvable
+[06:28] and then i was coming to conclusion that
+[06:30] i couldn't solve it
+[06:33] and that wasn't a good feeling but to
+[06:35] the dismay of the engineers monitoring
+[06:36] on earth the catastrophic failures were
+[06:38] confirmed within a few minutes
+[06:40] and quite horrifyingly so
+[06:43] when james lovell happened to glance out
+[06:45] the left window he could see a gas
+[06:46] leaking it was the oxygen from the
+[06:49] second
+[06:49] and the only remaining tank at this
+[06:52] moment
+[06:53] the crew knew that they were in big
+[06:55] trouble
+[06:57] amazingly they didn't panic as they knew
+[06:59] that that would solve nothing we never
+[07:02] panicked and and people often ask me why
+[07:04] we never panicked and
+[07:05] the fact is we could have bounced off
+[07:07] the walls for about 10 minutes
+[07:08] and when we finished we'd be back where
+[07:10] we started from as the crew
+[07:12] watched their precious oxygen leak out
+[07:14] they realized that they would lose all
+[07:16] oxygen
+[07:17] and soon subsequently their last fuel
+[07:19] cell
+[07:20] they were now without electricity light
+[07:23] and water
+[07:24] 200 000 miles away from earth and still
+[07:26] traveling
+[07:27] rapidly in the wrong direction landing
+[07:30] on the moon was out of the question now
+[07:33] the first thing they had to do was
+[07:34] correct their trajectory
+[07:36] the explosion had shifted them off
+[07:37] course and if they didn't correct
+[07:39] they would still swing around the moon
+[07:41] but upon their return
+[07:42] they would miss the earth completely as
+[07:45] the disaster unfolded the news media
+[07:47] began picking up the story
+[07:49] from abc news space headquarters
+[07:52] there has been an emergency flight of
+[07:54] apollo 13
+[07:56] some kind of explosion occurred in the
+[07:58] spacecraft's main engine
+[08:00] the explosion affected the spacecraft's
+[08:02] main power system supplied by fuel cells
+[08:04] and that means that their oxygen supply
+[08:06] is in jeopardy and their water supply is
+[08:08] officially turned
+[08:09] critical the whole earth was now
+[08:12] watching including the families of those
+[08:14] in space
+[08:15] i thought to myself something's wrong
+[08:19] you know my dad's never coming back i'm
+[08:20] never going to see my dad again
+[08:22] and you know he's basically you know i
+[08:26] basically felt at that point that he was
+[08:28] dead
+[08:33] with no propulsion possible from the
+[08:33] damaged service module
+[08:34] at one hour and 29 seconds after the
+[08:37] explosion the decision was made from the
+[08:38] monitoring engineers on the ground that
+[08:40] the crew should use the lunar module as
+[08:42] a lifeboat
+[08:43] it wasn't going to be easy though how
+[08:45] would the oxygen supply be maintained
+[08:48] what would happen when power runs out
+[08:50] was there enough food on the lunar
+[08:51] module
+[08:52] what about water how was the crew going
+[08:54] to navigate back to earth
+[08:56] all systems in the command module except
+[08:58] the critical ones had to be shut down in
+[09:00] order to conserve power
+[09:02] this would drop the temperature inside
+[09:03] the craft to below freezing
+[09:05] and they didn't know if the guidance
+[09:06] instruments could take that cold
+[09:08] temperature
+[09:09] the guidance system is like your eyes
+[09:13] and your foot on the throttle and your
+[09:15] hands on the steering wheel
+[09:17] it's the information that gives you the
+[09:19] ability
+[09:20] to if you will steer from one point to
+[09:24] another
+[09:25] and so the question was would be
+[09:26] instruments you'll be able to take the
+[09:28] cold temperature
+[09:30] with only 15 minutes of power and oxygen
+[09:33] left in the damaged service module
+[09:34] they all made their way to the lunar
+[09:36] module thankfully in all of this
+[09:39] there was one bright spot surplus oxygen
+[09:41] in the lunar module
+[09:42] but only for a while it wasn't an ideal
+[09:45] situation
+[09:45] but it was going to have to do the lamb
+[09:48] was a
+[09:49] flimsy looking spidery type vehicle
+[09:53] the crew compartment had no amenities
+[09:56] whatsoever it didn't even have seats
+[09:58] the skin of the crew compartment was
+[10:00] about 12
+[10:01] thousandths of an inch thick aluminum
+[10:04] that would be like
+[10:05] three layers of reynolds wrap put
+[10:08] together
+[10:08] you could easily if you were careless
+[10:10] put your your boot or your foot
+[10:13] right through that wall
+[10:16] yes that's right if someone moved their
+[10:18] foot the wrong way
+[10:19] it could puncture the craft and their
+[10:21] oxygen could escape and they'd all die
+[10:25] meanwhile on the ground the
+[10:26] manufacturers of the lunar module
+[10:28] were hard at work calculating how long
+[10:30] it could support the life of three
+[10:31] people instead of two
+[10:32] as it had originally been designed they
+[10:35] calculated
+[10:36] two days but how long would it take for
+[10:38] them to get home
+[10:39] nobody knew yet so the main question
+[10:42] still remained
+[10:43] how do you bring the three men back home
+[10:45] [Music]
+[10:47] they had two options the crew could use
+[10:49] the main engine to try and get back to
+[10:51] earth as quickly as possible
+[10:52] but run the risk of engine failure or
+[10:55] they could take an extra one to two days
+[10:57] to use the moon's gravity
+[10:58] and fling them back towards earth they
+[11:00] decided to go for the second option
+[11:02] they were going to go around the moon
+[11:04] this involved using the lunar modules
+[11:06] rocket which was never designed for this
+[11:08] purpose but even less so
+[11:10] with the command module still attached
+[11:12] the center of gravity was now
+[11:14] completely off so the controls no longer
+[11:16] corresponded to the inputs given
+[11:18] if you tried to turn left it would pitch
+[11:20] up or if you tried pitching down
+[11:22] it would go to the right it was like
+[11:24] flying a fighter jet but with all the
+[11:26] control labels switched
+[11:27] they had no choice but to try
+[11:30] a 35 second rocket burn was carried out
+[11:33] to speed up the craft
+[11:35] but the calculations made back on earth
+[11:37] said that they would run out of power
+[11:38] and water before coming home
+[11:40] they needed more speed but how were they
+[11:43] going to figure out how to get up to
+[11:44] speed
+[11:46] the onboard computer was very primitive
+[11:48] for context
+[11:49] this was a year before intel had
+[11:51] invented the cpu microprocessor
+[11:53] the apollo computer could only store a
+[11:56] few thousand numbers in ram
+[11:57] and its power was orders of magnitude
+[11:59] less than even a basic nokia phone from
+[12:01] decades ago
+[12:03] because of this reason all the
+[12:05] calculations had to be done on the
+[12:06] ground
+[12:06] and the instructions radioed back about
+[12:09] when to fire the rocket at exactly what
+[12:11] power level
+[12:11] and for how long the crew had to copy
+[12:14] the instructions precisely
+[12:16] before they lost radio contact when they
+[12:18] traveled behind the moon
+[12:19] the calculations suggested that a burn
+[12:22] of 5 minutes would cut 24 hours off the
+[12:24] travel time
+[12:25] but it might not have been enough after
+[12:28] the first hour or so as we began to
+[12:30] gather the data
+[12:32] and we saw those data points you know
+[12:35] heading down
+[12:36] it became obvious that within you know
+[12:38] an
+[12:39] hour so that we weren't going to make it
+[12:40] at that rate the biggest power consumer
+[12:43] on the learner module is the guidance
+[12:44] system
+[12:46] merit feels it's essential to turn it
+[12:48] off but lonnie and krantz fuel just as
+[12:50] strongly it has to stay
+[12:51] up and running so the crew can position
+[12:54] the ship glenn
+[12:55] if we don't get this thing powered down
+[12:57] uh we're not going to make it
+[12:59] and of course glenn uh was receptive and
+[13:02] i said well let's see your data you know
+[13:04] once you looked at the data
+[13:05] and and the data was coming in you know
+[13:07] it was obvious we weren't going to make
+[13:08] it
+[13:08] they decided to leave the guidance
+[13:10] computer on for now and then turn
+[13:12] everything off and float to earth
+[13:14] in below freezing temperatures for three
+[13:16] days
+[13:18] to conserve water the crew had to cut
+[13:20] down their intake to about a fifth of
+[13:22] normal
+[13:23] worse they were requested to not eject
+[13:25] urine into space so they wouldn't
+[13:27] disturb the flight's trajectory
+[13:29] this meant that the crew had to store
+[13:31] their waste in bags and practically
+[13:33] stopped drinking water
+[13:34] they became dehydrated cold sleep
+[13:37] deprived
+[13:38] and fred hayes developed a bladder
+[13:40] infection and then a fever
+[13:42] the other two crew members would wrap
+[13:43] their bodies around him to keep him warm
+[13:45] they were miserable
+[13:49] by now the entire world was following
+[13:51] the updates of apollo 13.
+[13:54] if i may be serious for one moment and
+[13:57] ask
+[13:58] the entire audience for a moment
+[14:03] of prayer for the crew men
+[14:07] of the apollo 13 we'll hold silence for
+[14:11] a moment please
+[14:13] countries offered help and people across
+[14:15] the globe prayed
+[14:17] the world watched as a dangerous
+[14:18] adventure unfolded
+[14:20] an adventure that wouldn't be paralleled
+[14:22] by any other in years to come
+[14:24] but even so there were even more
+[14:26] problems
+[14:28] the three men were creating excess
+[14:29] carbon dioxide that needed to be
+[14:31] expelled or they'd suffocate
+[14:33] the lunar module was running out of
+[14:34] carbon dioxide filters but the command
+[14:36] module had plenty of spares
+[14:38] the only issue was that the openings of
+[14:40] the two filters were not compatible
+[14:42] so everyone had to get creative the
+[14:44] problem was that we had these
+[14:46] square canisters and in the lunar module
+[14:48] the receptacle in which you put the co2
+[14:50] filters was round
+[14:52] because the lunar module uses used round
+[14:55] canisters or filters instead of square
+[14:56] ones so our problem was how do we
+[14:59] connect this square canister
+[15:03] to a system that will only accept round
+[15:06] filters with at least two more days of
+[15:09] the journey still left the challenge
+[15:11] however was that mission control could
+[15:13] only build prototypes and the actual
+[15:15] method had to be built by the crew
+[15:16] as per the instructions from the ground
+[15:19] even just describing the contraption was
+[15:21] hard
+[15:21] thankfully the crew managed to do so
+[15:23] using plastic bags
+[15:25] cardboard and duct tape
+[15:28] even after solving the problems of power
+[15:30] water
+[15:31] food and excess carbon dioxide the
+[15:33] biggest challenge
+[15:34] still remained getting back to earth
+[15:39] the touchdown was planned for the
+[15:40] pacific but the craft could land in an
+[15:43] unspecified range of hundreds of miles
+[15:45] re-entry itself was a gamble coming home
+[15:49] from the moon you had to come in and hit
+[15:51] the atmosphere
+[15:53] in a reentry quarter that was only two
+[15:55] degrees
+[15:56] wide a pie shaped wedge not any less
+[15:59] than five and a half degrees
+[16:01] not any greater than seven and a half
+[16:03] degrees you had to come down that two
+[16:05] degree wedge
+[16:06] if you came in too shallow you'd skip
+[16:08] out like skipping a stone on water
+[16:11] if you came in too steep all that sudden
+[16:13] deceleration would make you a
+[16:15] fiery meteor over the sky for a few
+[16:17] brief seconds
+[16:19] because they were coming in too shallow
+[16:21] and the guidance computer was still
+[16:22] powered off
+[16:23] the crew needed to course correct by
+[16:25] hand they had to line up the earth in
+[16:27] the center of their window
+[16:28] and hope for the best i know that when
+[16:30] that engine goes on
+[16:32] that i'll never be able to keep the
+[16:34] earth in the window
+[16:36] by myself because these are what we call
+[16:38] three attitude
+[16:39] attitude controllers and pitch and roll
+[16:42] and y'all
+[16:42] i said you take your attitude controller
+[16:45] and keep the area from going back and
+[16:46] forth too much
+[16:47] i'll keep i'll take my attitude
+[16:49] controller and keep the earth from going
+[16:50] up and down too much
+[16:52] he said fine and then over on the side i
+[16:54] had a couple of buttons
+[16:56] uh one said start and one said stop
+[16:59] these were buttons that directly
+[17:02] connected the battery
+[17:03] to the decent engine the one and only
+[17:06] time they were ever used
+[17:07] in the apollo program at the proper time
+[17:10] jack said start
+[17:12] i hit the start button the engine went
+[17:14] on
+[17:15] 14 seconds later jack said stop i hit
+[17:18] the stop button
+[17:19] and in between that time we juggled the
+[17:20] earth you know up and down and sideways
+[17:23] and then of course we waited
+[17:28] the last challenge was to move back to
+[17:28] the frozen command module and power up
+[17:30] its controls before the final flight to
+[17:32] earth
+[17:33] this required the creation of new
+[17:35] methods these methods would usually take
+[17:37] months to be created but they were
+[17:38] devised in three straight days by flight
+[17:40] controllers under the guidance of flight
+[17:42] director gene krantz
+[17:44] the team on the ground were doing some
+[17:45] of the most consequential engineering
+[17:47] under a lot of pressure every
+[17:49] calculation had to be just right
+[17:51] [Music]
+[17:53] with nine hours to go before re-entry
+[17:56] they were traveling at thirty-two
+[17:57] thousand kilometres an hour
+[17:58] or twenty 000 miles per hour the crew
+[18:01] wrote the instructions on whatever scrap
+[18:03] pieces of paper that they could find on
+[18:04] board
+[18:05] this takes over two hours we knew early
+[18:08] in the
+[18:09] game that the power down levels would
+[18:12] approach survival
+[18:14] of the crew and the survival of the
+[18:15] system the systems would get so cold
+[18:18] that we were worried that possibly the
+[18:20] batteries might freeze the propellant
+[18:23] and the command and service module lines
+[18:25] would freeze
+[18:25] there was a good chance we would get the
+[18:28] combined spacecraft home but when we
+[18:30] brought up the
+[18:30] command and service module it would be
+[18:32] non-functional it was the end of the
+[18:34] road
+[18:35] but to everyone's relief as the crew
+[18:37] threw the switches to power up the
+[18:38] command module
+[18:39] everything booted up the components had
+[18:41] withstood the cold temperatures
+[18:43] far beyond their design limits the crew
+[18:46] jettisoned the service module
+[18:52] as the service module drifted away for
+[18:52] the first time
+[18:53] they could see the true extent of the
+[18:54] disaster the whole side had been blown
+[18:57] off in the explosion
+[18:58] but now there was another risk there was
+[19:00] a possibility that their heat shield
+[19:02] could have been affected by the
+[19:03] explosion
+[19:04] if it was damaged in any way it was
+[19:06] likely that they would burn up in the
+[19:07] atmosphere
+[19:09] but the crew couldn't think about that
+[19:10] right now as they had to jettison their
+[19:12] lunar module lifeboat
+[19:14] it was time for re-entry the flight
+[19:18] finally entered the earth's atmosphere
+[19:20] a communications blackout was supposed
+[19:21] to last for three minutes as they turned
+[19:23] into a glowing orb in the sky
+[19:29] when the blackout didn't end after that
+[19:29] everybody monitoring on earth became
+[19:32] extremely anxious
+[19:33] it was looking like the crew had
+[19:34] perished upon re-entry
+[19:38] then suddenly the words ok joe were
+[19:40] heard
+[19:45] after they crossed through the
+[19:45] atmosphere the crew deployed their
+[19:47] parachutes successfully
+[19:49] they had done it a huge sigh of relief
+[19:52] could be felt by all
+[19:57] finally they splashed down in the
+[19:57] pacific ocean on april 17th
+[19:59] after 142 hours 54 minutes
+[20:02] and 41 seconds of a perilous journey all
+[20:06] three flight members got home safe and a
+[20:08] million prayers from around the globe
+[20:10] had been answered
+[20:18] the apollo 13 accident review board
+[20:18] investigated the disaster
+[20:20] and later identified the reason being a
+[20:22] short circuit it was discovered that
+[20:24] when fuel tank number one was modified
+[20:25] to be fitted in the apollo 13
+[20:27] spaceflight
+[20:28] the voltage to the heaters in the oxygen
+[20:30] tanks were raised from 28 volts to 65
+[20:32] volts dc unfortunately
+[20:34] the thermostatic switches on the heaters
+[20:36] weren't modified to suit the change
+[20:39] the final test on the launch pad damaged
+[20:41] the teflon insulation on the tank
+[20:42] leading to the risk of a short circuit
+[20:44] which in turn caused the explosion
+[20:47] the command module is now kept in the
+[20:48] kansas cosmosphere and space center in
+[20:51] kansas
+[20:52] while the lunar module is believed to
+[20:53] have burned up in the earth's atmosphere
+[20:55] the three crew members didn't get a
+[20:57] chance to land on the moon again
+[20:58] but mission commander james lovell
+[21:00] became the first person to travel to the
+[21:02] moon twice
+[21:04] even though apollo 13 couldn't complete
+[21:06] its mission of landing on the moon
+[21:08] it's called a successful failure a
+[21:10] successful failure
+[21:11] because nasa managed to bring the entire
+[21:13] crew safely back to earth on a damaged
+[21:15] spacecraft
+[21:17] the mission gave several lessons to the
+[21:19] space agency in terms of engineering and
+[21:21] spacecraft design this ensured
+[21:23] future successes of polar missions the
+[21:26] story of apollo 13
+[21:28] showcases the best of engineering and
+[21:30] thinking on one's feet
+[21:32] bringing three men back home from 200
+[21:34] 000 miles out in space
+[21:35] is a story for all time
+[21:41] if you do enjoy this channel then i'm
+[21:41] sure you enjoy learning
+[21:43] and a great way to do that is skillshare
+[21:46] skillshare is an online learning
+[21:48] community with thousands of inspiring
+[21:50] classes
+[21:51] it's a place where you can learn new
+[21:52] skills or develop existing interests
+[21:55] i'm currently enjoying the course
+[21:56] productivity for creatives
+[21:58] build a system that brings out your best
+[22:00] by thomas frank
+[22:02] one thing that stuck out to me was the
+[22:04] importance of having a professional
+[22:05] mindset
+[22:06] in creative work this simply means
+[22:08] putting systems in place
+[22:09] to get the work done in the course
+[22:11] thomas references an interesting quote
+[22:13] by the author james clear
+[22:15] quote you do not rise to the level of
+[22:17] your goals you fall to the level of your
+[22:19] systems
+[22:20] so whether it's launching men into outer
+[22:21] space or doing creative work at home
+[22:24] yeah it turns out that systems are
+[22:26] important
+[22:27] whether you're looking to fend off
+[22:28] boredom or focus on self-care through
+[22:30] creativity or just want to get more work
+[22:32] done
+[22:33] skillshare has you covered the first
+[22:35] 1000 people to use the link in my
+[22:37] description
+[22:37] will get a free trial of skillshare
+[22:39] premium membership and after that
+[22:41] it's only around 10 a month so thank you
+[22:44] so much for watching
+[22:45] and also thanks for all the comments
+[22:46] from my podcast appearance that i linked
+[22:48] in the bottom of the last episode they
+[22:50] all really mean a lot
+[22:52] so next on the channel i have some
+[22:53] interesting stuff coming up such as the
+[22:55] origins of bitcoin
+[22:56] and also what all the fuss is between
+[22:58] the australian government and big tech
+[23:00] so stay tuned for that anyways my name
+[23:03] is de gogo
+[23:04] and you've been watching cold fusion
+[23:05] feel free to follow me on instagram and
+[23:07] twitter
+[23:08] and i'll see you again soon for the next
+[23:09] episode cheers guys
+[23:11] have a good one cold fusion
+[23:15] it's me thinking
+[23:22] [Music]
+[23:33] you

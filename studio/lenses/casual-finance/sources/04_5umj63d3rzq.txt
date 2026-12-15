@@ -1,0 +1,361 @@
+[00:01] The biggest risk to the United States
+[00:01] economy was never the AI bubble. It was
+[00:04] never China, and it was never the orange
+[00:06] man in the Oval Office. It's something
+[00:08] much more boring, and it's something
+[00:10] you've likely never heard about unless
+[00:12] you've gone deep down the finance rabbit
+[00:14] hole, and that's exactly why nobody's
+[00:16] paying attention to it. Because if
+[00:18] you've been wondering why mortgage rates
+[00:20] refuse to fall, why stocks randomly
+[00:22] freak out every few months, and why the
+[00:24] Federal Reserve can talk about cutting
+[00:26] rates, but financial conditions still
+[00:28] feel tight, the answer doesn't start in
+[00:30] Washington. It starts in Tokyo, and more
+[00:32] specifically, in the most boring asset
+[00:34] on Earth, Japanese government bonds.
+[00:37] Because the country best known for
+[00:39] attracting American weebs has also been
+[00:41] the duct tape quietly holding the global
+[00:43] financial system together for the past
+[00:45] 30 years, and that duct tape is starting
+[00:47] to peel. But to understand why Japan is
+[00:49] so important, you first have to rewind
+[00:51] to the early '90s. Because 30 years ago,
+[00:54] in 1992, Japan's asset bubble burst,
+[00:57] real estate collapsed, equities
+[00:59] collapsed, and Japan entered what became
+[01:01] known as the lost decades. It was a
+[01:03] three-decade-long period of being
+[01:05] financially There was no real
+[01:07] growth, no inflation, and no wage
+[01:10] expansion. It was like the economy hit
+[01:12] pause, and nobody could find the remote.
+[01:15] So, the Bank of Japan did what central
+[01:16] banks do when they're out of options.
+[01:18] They cut rates to zero, and then they
+[01:20] cut rates below zero, and then, when
+[01:22] that wasn't enough, they introduced
+[01:24] something called yield curve control,
+[01:26] which sounds like a Marvel villain, but
+[01:28] actually just means "We're going to cap
+[01:30] long-term bond yields, whether the
+[01:31] market likes it or not." Basically, the
+[01:34] Japanese government superglued interest
+[01:36] rates to the floor. So, for decades,
+[01:38] Japanese government bonds yielded pretty
+[01:40] much nothing, and that created massive
+[01:42] problems for Japanese investors. Because
+[01:44] imagine you're a Japanese life insurer,
+[01:46] pension fund, or even a bank. You have a
+[01:49] billion-dollar investment portfolio, and
+[01:51] your domestic government bonds are
+[01:52] paying you 0%. This pretty pretty leaves
+[01:55] you with two choices. One, accept no
+[01:57] return on your cash, or two, go shopping
+[02:00] overseas. And they chose option two. So,
+[02:03] Japan entered a multi-decade-long global
+[02:05] shopping spree that led them to become
+[02:07] the largest foreign holder of US
+[02:08] Treasuries, one of the largest buyers of
+[02:10] US mortgage-backed securities, and the
+[02:12] world's largest net creditor nation,
+[02:15] which is just the formal way of saying
+[02:16] Japan became the world's ATM. And it's
+[02:19] not because Japan just loves sending
+[02:20] capital to America, but it's because the
+[02:23] math made sense. And here's how it
+[02:25] worked. Meet Bob. Bob wants to start
+[02:27] making some money through investing. So,
+[02:29] Bob goes to the Japanese markets and
+[02:31] borrows money in yen at near zero
+[02:33] interest rates. Then Bob converts that
+[02:35] yen into dollars and buys US Treasuries
+[02:38] that yield 4%. And after hedging costs
+[02:40] and fees, he pockets the spread. And
+[02:42] that's what became known as the yen
+[02:44] carry trade. Investors would borrow in
+[02:46] yen at near zero interest rates and then
+[02:48] invest in foreign assets that yielded
+[02:50] higher returns. And when investors'
+[02:52] borrowing costs are near zero, they
+[02:54] don't just buy Treasuries. They buy tech
+[02:56] stocks, they buy real estate, and they
+[02:58] buy into emerging markets. Basically, if
+[03:00] it's got a pulse and it yields more than
+[03:02] 0%, they'll buy it. And that's why for
+[03:04] years this trade became one of the
+[03:06] largest sources of global liquidity. At
+[03:08] its peak, the yen carry trade was
+[03:10] estimated by some banks to be in the
+[03:12] trillions. It was like the global
+[03:14] markets were running on Japanese Wi-Fi.
+[03:16] But the problem was that the entire
+[03:18] trade relied on one assumption that held
+[03:20] everything together, that Japanese
+[03:22] yields would stay near zero forever. But
+[03:24] in 2024, that assumption broke when the
+[03:27] Bank of Japan ended its yield curve
+[03:29] control policy. And Japan raised
+[03:31] interest rates for the first time in 17
+[03:33] years. And then they raised them again.
+[03:35] And immediately following that second
+[03:36] rate hike decision, the S&amp;P 500 dropped
+[03:39] 6%, and Japan's index, the Nikkei 225,
+[03:43] plummeted over 12% in a single day,
+[03:45] marking its worst drop since 1987. It
+[03:48] was a clear signal that markets were
+[03:50] officially spooked. Because when
+[03:51] Japanese yields rise, two things happen.
+[03:54] One, borrowing in yen becomes more
+[03:56] expensive. And two, hedging currency
+[03:58] risk becomes more expensive, too. And
+[04:00] suddenly, the free money trade isn't so
+[04:02] free anymore. And that 4% US Treasury
+[04:05] Bob was looking at doesn't look so good
+[04:07] anymore. And this was the beginning of
+[04:08] the end for the yen carry trade. Because
+[04:11] now the math had flipped, and the trade
+[04:12] was no longer a no-brainer. And when the
+[04:14] math flips, the capital flows flip, too.
+[04:17] And the money that flowed out of Japan
+[04:18] for decades was starting to return home.
+[04:21] And this is what's called repatriation,
+[04:23] and it's one of the biggest threats in
+[04:24] global markets today. Because investors
+[04:27] are starting to realize the
+[04:28] uncomfortable truth. The cheapest source
+[04:30] of global liquidity for the past 30
+[04:32] years is no longer cheap. But here's why
+[04:34] it actually matters. Because for
+[04:36] decades, Japan wasn't just some random
+[04:38] buyer of US debt. They were one of the
+[04:40] most consistent price insensitive buyers
+[04:42] of long-term Treasuries. And the yields
+[04:45] on those long-term Treasuries? Well,
+[04:47] they aren't set by Jerome Powell. The
+[04:48] Federal Reserve controls short-term
+[04:50] rates. But the 10-year, 20-year, and
+[04:53] 30-year? Well, those yields are largely
+[04:55] determined by supply and demand. And the
+[04:57] problem is, everyone's staring at the
+[05:00] wrong lever. And here's legendary
+[05:01] investor and founder of the world's
+[05:03] largest hedge fund, Ray Dalio, to
+[05:06] explain it. Watch the bond market. The
+[05:08] bond market
+[05:10] is the basis. It's the backbone
+[05:14] of all markets. It is
+[05:18] the risk-free, meaning default-free,
+[05:23] probably default-free,
+[05:25] um
+[05:26] interest rate that determines
+[05:29] what all
+[05:31] asset returns are going to be. And when
+[05:35] there is a breakdown of the
+[05:37] supply-demand picture for the bond
+[05:39] market, you see a certain type of market
+[05:42] action.
+[05:43] You see long rates rising relative to
+[05:46] short rates.
+[05:48] You see the currency go down.
+[05:51] You see gold go up
+[05:53] because there's a movement out of that
+[05:56] bond market because there's a supply and
+[05:59] demand imbalance.
+[06:02] When that happens,
+[06:03] that raises interest rates.
+[06:06] And it puts the Federal Reserve and
+[06:08] other central banks in a bind. So, while
+[06:11] everyone is hyper-analyzing Jerome
+[06:12] Powell's press conferences like it's a
+[06:14] new GTA 6 trailer, they're looking at
+[06:16] the wrong end of the yield curve.
+[06:18] Because while the Fed has some indirect
+[06:19] influence on long-term rates, what they
+[06:21] really control is short-term rates, the
+[06:24] overnight rate. But the long end of the
+[06:25] yield curve is driven more by supply and
+[06:28] demand. And when you add in the fact
+[06:30] that the United States is running
+[06:31] trillion-dollar deficits annually, even
+[06:34] a slight reduction in demand matters
+[06:36] because the Treasury has to issue
+[06:38] massive amounts of new debt every year
+[06:40] just to keep the lights on in the
+[06:41] economy. And as this debt issuance keeps
+[06:44] growing, someone has to absorb it. And
+[06:46] for the last few decades, Japan was a
+[06:48] key part of that absorption machine. But
+[06:50] before I explain why if Japan backs out,
+[06:53] we are totally a quick pause
+[06:55] because this video is sponsored by
+[06:57] Gamma. I personally use Gamma because
+[06:59] the hardest part about creating finance
+[07:01] videos isn't the research. It's turning
+[07:03] scattered ideas into a clear structure.
+[07:06] Because when I'm breaking down complex
+[07:07] topics like the cross-currency carry
+[07:09] trade, the thinking is messy at first.
+[07:11] It's notes everywhere, half-formed
+[07:13] arguments and connections that make
+[07:15] sense in my head. And if the structuring
+[07:16] isn't clear, the whole thing falls
+[07:18] apart. And that's where Gamma comes in.
+[07:20] Gamma isn't just a presentation tool,
+[07:22] it's the bridge between your raw ideas
+[07:24] and real polished output. Here's how
+[07:26] I've been using it. First, I'll start
+[07:28] inside Claude and upload whatever data,
+[07:30] research reports, and any other
+[07:32] scattered notes I have. From there, I go
+[07:34] into Claude's settings and enable the
+[07:36] new Gamma connector. Now, here's where
+[07:38] the magic really happens. All I I to do
+[07:40] here is ask Gamma to create me a
+[07:41] presentation based on everything I've
+[07:43] uploaded, and in seconds it builds a
+[07:45] clean structured deck that turns my
+[07:47] scattered notes into a coherent
+[07:48] presentation. And the best part, if I
+[07:51] find new information or add new context
+[07:53] in Claude, it'll simply update the Gamma
+[07:55] deck as my thinking evolves without
+[07:57] rebuilding it from scratch. Gamma allows
+[07:59] you to go from brainstorming to a
+[08:01] finished deck without losing any
+[08:02] momentum, and it's not just limited to
+[08:04] Claude. Gamma can connect to your
+[08:06] GitHub, Notion, and even your Gmail.
+[08:08] Gamma makes sure your ideas don't stay
+[08:10] trapped as notes. If you're interested
+[08:12] in checking out Gamma, you can head to
+[08:14] gamma.app, or you can find it directly
+[08:16] inside Claude connectors. Thank you
+[08:18] again to Gamma for sponsoring this
+[08:19] video. Now, back to how Japan might
+[08:22] our economy, because if one of the
+[08:23] largest historical buyers of United
+[08:25] States Treasury stops buying, then
+[08:27] yields have to rise to attract new
+[08:29] buyers, and that's how supply and demand
+[08:31] shape long-term bond yields. But, that's
+[08:33] also how you can get a situation where
+[08:35] the Fed cuts the federal funds rate,
+[08:37] short-term yields fall, but long-term
+[08:39] yields stay elevated, and that's how you
+[08:41] get what's called a steepening yield
+[08:43] curve. And if this happens and long-term
+[08:46] rates stop cooperating, then it stops
+[08:48] being just a bond market story, and then
+[08:50] becomes an everything story. Because
+[08:52] when analysts build models to value
+[08:54] stocks, they discount cash flows using
+[08:56] long-term yields as a baseline, and when
+[08:59] long-term yields remain elevated, the
+[09:01] present value of future cash flows in
+[09:03] these models decreases, which means
+[09:04] valuations compress and stocks trade at
+[09:07] lower multiples. So, even if earnings
+[09:09] are fine, the price investors are
+[09:10] willing to pay for those earnings
+[09:12] changes, and that's why markets can
+[09:13] suddenly feel unstable even when the
+[09:15] headlines look calm. But, it doesn't
+[09:17] just stop at the stock market, because
+[09:19] the 10-year Treasury yield isn't just
+[09:21] some nerdy number on Bloomberg. It sets
+[09:23] the price of money and is the foundation
+[09:25] of nearly every asset valuation, and
+[09:27] mortgage rates are another example of
+[09:28] this, because like stock valuations,
+[09:31] mortgage rates are largely anchored to
+[09:33] long-term Treasury yields. So, if the
+[09:35] 10-year yield doesn't meaningfully fall,
+[09:38] mortgage rates don't magically drift
+[09:39] back to 3%. So, the Fed can cut the
+[09:42] federal funds rate all they want, but if
+[09:44] global demand for Treasuries weakens,
+[09:46] then the long end of the yield curve
+[09:48] stays pinned. And when that happens,
+[09:50] mortgage rates stay high, housing
+[09:52] affordability stays strained,
+[09:54] refinancing activity stays muted, and
+[09:57] home transactions slow. But, it's not
+[09:59] just mortgage rates and equity
+[10:01] valuations. Because if you zoom out even
+[10:03] further to corporate credit, it's the
+[10:05] same story. If you remember back when
+[10:06] capital was cheap in 2020 and 2021, when
+[10:10] rates were suppressed, companies were
+[10:11] issuing debt like it was Black Friday,
+[10:13] and interest rates were 90% off. And
+[10:16] when companies have access to cheap
+[10:17] financing, we see increased deal flow,
+[10:20] higher valuations, and more activity.
+[10:22] And that's because credit is the
+[10:24] bloodstream of the corporate world. But,
+[10:25] if borrowing costs stay elevated, we see
+[10:28] the opposite. We see risk appetite fall,
+[10:30] growth slow, and capital tighten. And
+[10:32] this is the main point of the video,
+[10:34] because for 30 years, the United States
+[10:36] benefited substantially from being on
+[10:38] the receiving end of the world's largest
+[10:40] carry trade, and now that trade is
+[10:42] unwinding. And as Ray Dalio said, the
+[10:44] bond market is the backbone of all
+[10:45] markets, and the interest rate that
+[10:47] determines what all asset returns are
+[10:49] going to be. And what we are currently
+[10:51] seeing is a tangible catalyst reshaping
+[10:53] the foundation of the bond markets. And
+[10:55] there's a reason why traditional
+[10:56] financial media is ignoring this. It's
+[10:59] because it's not clickable, and because
+[11:00] it wouldn't trend on Twitter. Nobody
+[11:02] wants to hear, "Let's discuss the
+[11:03] cross-currency carry trade and how
+[11:05] Japanese institutions are reallocating
+[11:07] capital." Because that requires patience
+[11:10] and nuance, and more brain cells than
+[11:12] doom-scrolling allows for. Instead,
+[11:15] people want inflation, they want AI, and
+[11:17] they want whatever Nvidia did last week.
+[11:19] They want the topics that are visible,
+[11:21] loud, and create headlines. So, instead,
+[11:24] the narratives become dramatically
+[11:26] oversimplified to, "If the Fed cuts
+[11:28] rates, financial conditions will ease."
+[11:31] And that's not necessarily true. And
+[11:32] that's the lie we're being sold, that
+[11:34] one rate cut fixes everything, that
+[11:36] liquidity is automatic, and that
+[11:38] someone, somewhere, will always show up
+[11:40] to buy our debt. But what if they don't?
+[11:43] And what if the largest foreign holder
+[11:44] of US Treasuries decides to take a step
+[11:46] back? Well, then you see global
+[11:48] liquidity tighten, and liquidity is the
+[11:50] oxygen in markets. And when it tightens,
+[11:53] well, that's the cost of money changing
+[11:54] everywhere. And like I covered, it
+[11:56] affects everything, from stock
+[11:58] valuations to mortgage rates to
+[12:00] corporate credit. And that's why I made
+[12:02] this channel, because I want to shine a
+[12:03] light on the issues that actually
+[12:05] matter, the issues that traditional
+[12:07] financial media won't touch, because
+[12:09] they don't get clicks. So, if you're
+[12:10] interested in knowing about what's
+[12:12] actually happening in financial markets,
+[12:14] hit subscribe and turn notifications on,
+[12:16] because I'll be covering the stuff that
+[12:17] traditional financial media won't,
+[12:19] because the real threats in markets
+[12:21] aren't the loud ones. Those are usually
+[12:23] priced in. The real threats are the ones
+[12:25] hiding in plain sight.

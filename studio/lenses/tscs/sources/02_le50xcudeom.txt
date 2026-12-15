@@ -1,0 +1,864 @@
+[00:02] The entire financial world has just been
+[00:02] lit on fire.
+[00:03] Bitcoin lost 28% in three days, and the
+[00:06] thing people are scared about is also
+[00:08] protecting your bank [music] account,
+[00:10] whether you've ever bought crypto or
+[00:11] not. Now, you might be thinking, crypto
+[00:14] crashes all the time, so who cares?
+[00:17] Well, this one started with America's
+[00:18] spies.
+[00:20] On Wednesday, the NSA, that's America's
+[00:22] code breakers, told everyone running the
+[00:24] country's military and intelligence
+[00:26] networks to start replacing their
+[00:28] encryption. [music] Encryption is just
+[00:29] the math that scrambles your data so
+[00:31] nobody else can read it. And the
+[00:33] deadline they gave? [music]
+[00:34] Immediately. So why did the NSA suddenly
+[00:37] panic? Well, it's because the Frontier
+[00:39] AI companies came forward with something
+[00:41] very frightening. They found holes in
+[00:43] some of the math that keeps the internet
+[00:45] safe, and those holes have been there
+[00:47] [music] the entire time. That same
+[00:49] night, it got worse. There's a company
+[00:51] called Cloudflare that sits in front of
+[00:53] a huge chunk of the websites you use and
+[00:55] keeps them running, and its CEO posted
+[00:57] this. [music] Do not ignore this. Do not
+[01:00] underestimate it. And when someone asked
+[01:02] him what's actually at risk, [music] he
+[01:03] said, assume anything that uses RSA or
+[01:06] elliptic curve cryptography. Now, those
+[01:09] names mean nothing to most people, so
+[01:11] let me translate. [music] Those are the
+[01:13] two types of encryption the whole
+[01:15] internet runs on. So guys, that's
+[01:17] basically every website you ever logged
+[01:19] into, your bank, [music] your email, and
+[01:21] your Netflix account, and more severely,
+[01:23] every single Bitcoin.
+[01:25] Then on Saturday, it became official,
+[01:27] [music] and Thropic and OpenAI, the
+[01:29] rival companies behind Claude and
+[01:30] ChatGPT, put in writing in a joint
+[01:32] statement that sent shivers down the
+[01:34] spines of everyone on the internet. So
+[01:37] where did all of this leave Bitcoin?
+[01:39] Well, Bitcoin has tanked to under
+[01:40] $43,000.
+[01:42] That's the lowest since January 2024. So
+[01:44] if you bought Bitcoin at almost any
+[01:46] point in the last two years, on Friday,
+[01:49] you were underwater, meaning it was
+[01:50] worth less than you paid for it. And it
+[01:53] gets worse. There's one company sitting
+[01:55] underneath all of this that has spent
+[01:57] years borrowing money and selling its
+[01:58] shares to buy Bitcoin. It owns more of
+[02:01] it than any other company on the planet.
+[02:04] And on Friday, it was sitting close to
+[02:06] $28 billion of paper losses. That
+[02:09] company is called Strategy with a guy
+[02:11] called Michael Saylor behind it. And all
+[02:13] week Twitter was asking one question. Is
+[02:15] Saylor about to get margin called? And
+[02:18] here's the crazy part. Nobody will tell
+[02:20] you what actually broke. Google,
+[02:22] Cloudflare, the people who make Firefox,
+[02:24] the NSA, they're all racing to replace
+[02:27] encryption right now. And not one of
+[02:28] them will say which part failed. So what
+[02:31] the hell is going on?
+[02:33] Well, my team and I spent the last few
+[02:34] days going through all of it. And the
+[02:36] short answer is this. Most of the
+[02:38] internet will get fixed [music] for you,
+[02:40] mostly for free. But Bitcoin is the
+[02:42] exception. With Bitcoin, there is no
+[02:45] bank, no helpline, and no reset button.
+[02:47] So if you hold your own, nobody can fix
+[02:49] it for you. And sitting inside Bitcoin
+[02:51] is the biggest prize in all of crypto
+[02:53] with nobody guarding it. Close to $50
+[02:56] billion.
+[02:57] It's about 1.1 million Bitcoin thought
+[02:59] to belong to Satoshi Nakamoto, the
+[03:02] infamous individual who invented Bitcoin
+[03:04] and then disappeared. With coins being
+[03:06] that old, its public key is visible to
+[03:08] hackers and it's the first one in risk.
+[03:10] But keep that in mind because we'll come
+[03:11] back to it. So in this video, we are
+[03:13] going to answer the four biggest
+[03:15] questions of the internet right now.
+[03:17] What actually broke? Who gets robbed
+[03:19] first? And is your money safe? Can
+[03:21] Bitcoin fix itself before somebody
+[03:23] breaks in? And is Saylor about to get
+[03:25] margin called? Quick one before we get
+[03:27] into it. 99.9% of you guys watching are
+[03:30] not subscribed. If you're enjoying these
+[03:32] videos, hitting subscribe really
+[03:33] supports us. We want to invest a lot
+[03:35] more into YouTube and keep making these
+[03:37] videos better for you. And your support
+[03:39] is what lets us do that. And to everyone
+[03:41] who already has, thank you so much. We
+[03:43] massively appreciate it. Now stick
+[03:45] around to the end because you'll get
+[03:46] first dibs on the basket of stocks we
+[03:48] believe will outperform the market due
+[03:50] to this cryptography sell-off. So how
+[03:52] did we get here? Well, the scary part is
+[03:54] about how fast it came. It took about a
+[03:57] week. And through all of it, nobody told
+[03:59] us what the floor actually was. So let's
+[04:01] go back to the end of November.
+[04:03] Basically, Anthropic released four
+[04:05] extensive papers on lattice maths.
+[04:07] That's the maths behind the new
+[04:08] encryption built to survive quantum
+[04:10] computers and a machine that barely
+[04:12] exists yet, but is expected to break
+[04:14] today's encryption once it's powerful
+[04:16] enough. Then they found a faster attack
+[04:18] on it, but right now only on paper and
+[04:20] only at sizes way bigger than anything
+[04:22] anyone uses. Twitter, of course, lost
+[04:25] its mind anyway and said encryption had
+[04:27] been cracked. Just classic.
+[04:30] And those papers turned out to be
+[04:31] separate for what comes next. Then on
+[04:33] Wednesday, the 2nd of December, the NSA
+[04:36] told everyone to move to post-quantum
+[04:38] cryptography, which is the new
+[04:39] encryption that I just mentioned. And
+[04:42] the reason it gave was that frontier air
+[04:43] companies had told it about discoveries
+[04:46] that affected some of the encryption we
+[04:48] use today. And then that very same day,
+[04:50] the government seemed to argue with
+[04:52] itself. The NSA, the White House's cyber
+[04:54] office, and the CISA, America's Cyber
+[04:57] Defense Agency, put out a second
+[04:59] statement saying this does not present
+[05:01] an immediate widespread threat. So
+[05:03] basically, hurry up, but don't panic.
+[05:05] Very reassuring. That night, Cloudflare
+[05:08] CEO Matthew Prince posted the warning
+[05:10] from the start. Then somebody asked him
+[05:12] straight up if AI cracked RSA, which is
+[05:14] one of those two types of encryption,
+[05:16] and he replied that there are things
+[05:17] much worse than that.
+[05:19] A few hours later, he deleted his reply
+[05:21] and he's posting that we're not doomed.
+[05:23] Something is getting increasingly scary
+[05:25] and suspicious. But by then, the money
+[05:28] had already started setting off. By
+[05:30] Thursday morning, Bitcoin was under
+[05:32] 51,000 and more than $2 billion of
+[05:34] leverage crypto bets had been liquidated
+[05:36] in 24 [music] hours. So a lot of money
+[05:38] gone. And then on Thursday, the doom and
+[05:40] gloom continues. And now it's coming for
+[05:43] the companies that actually build the
+[05:44] internet. Cloudflare drags its own
+[05:46] deadline for switching to the new
+[05:48] encryption forward from 2029 to 2027.
+[05:52] Google's Chrome browser sets a date
+[05:54] where it will stop trusting one of the
+[05:55] most common security keys on the web,
+[05:57] which I'll explain in a second because
+[05:58] it's massive. And Firefox writes that it
+[06:00] understands that there's been a quote
+[06:02] substantial advance in classic
+[06:04] cryptanalysis of at least one widely
+[06:06] deployed public key crypto system. And
+[06:08] now you're probably thinking that this
+[06:10] is a mouthful to understand. So let me
+[06:12] translate it for you. Cryptanalysis
+[06:14] means code breaking and classical means
+[06:16] normal computers. So no quantum computer
+[06:19] is needed and this works on the machines
+[06:21] we already have. So remember classical
+[06:23] because it's going to be very relevant
+[06:25] from now on. Then on Saturday comes that
+[06:27] joint statement from Anthropic and
+[06:28] OpenAI. Their researchers found these
+[06:31] weaknesses separately while testing
+[06:33] models they haven't released yet.
+[06:35] So two rival companies each found
+[06:36] weaknesses on their own. The weaknesses
+[06:39] are in the math itself. The new post
+[06:41] quantum standards aren't affected and
+[06:43] both companies dragged their own upgrade
+[06:45] deadlines from quote several years out
+[06:47] to the first half of next year. So the
+[06:49] real question is why is nobody telling
+[06:52] us what is actually happening? Well this
+[06:54] part is quite normal. When you find the
+[06:55] floor you tell the companies affected
+[06:57] first. You give them time to patch it
+[06:59] and then only do you go public. That's
+[07:01] because if you publish the floor before
+[07:03] the fix you've just handed every
+[07:05] criminal the instructions. It's called
+[07:07] responsible disclosure. And the NSA gave
+[07:10] a second darker reason. Adversaries
+[07:12] meaning hostile governments are already
+[07:14] collecting encrypted data today so they
+[07:16] can decrypt it later. That's literally
+[07:18] called harvest now decrypt later. Record
+[07:21] everything now and then read it the day
+[07:23] you can.
+[07:24] Now there's a completely different way
+[07:26] to read this entire week and to be frank
+[07:28] the skeptics have a real point. What if
+[07:30] all of this was simply a sales pitch?
+[07:32] One reply on Twitter put it better than
+[07:35] most analysts did creating a problem and
+[07:37] then selling a solution. Basically
+[07:39] Cloudflare then announced that it can
+[07:41] help companies move to post quantum
+[07:43] cryptography. And it doesn't stop there.
+[07:45] The timing was also very convenient for
+[07:47] Anthropic as it only went public two
+[07:49] weeks earlier. On Thursday its stock hit
+[07:51] a record high about 50% above where it
+[07:54] listed. That same week it told the world
+[07:57] it had found flaws nobody else had. New
+[07:59] rules on what encryption America's
+[08:01] national security systems are allowed to
+[08:03] buy kick in on the 1st of January. And
+[08:05] Cloudflare's blog the next morning
+[08:07] literally had the whole section on which
+[08:09] Cloudflare products you should be using,
+[08:11] which begs the question, who is this all
+[08:13] orchestrated? But here's the issue with
+[08:15] that theory. Firefox has no upgrade to
+[08:17] sell you. Google just set a date to stop
+[08:20] trusting a type of key behind a quarter
+[08:22] of November's new website certificates,
+[08:24] and Anthropic and OpenAI pulled their
+[08:26] own deadlines forward by years. That's a
+[08:29] lot of money to burn on a marketing
+[08:30] stunt. So in my opinion, they must have
+[08:33] found something really wrong, yet nobody
+[08:35] is saying what. So of course we won't
+[08:37] end things here. We went looking for it
+[08:39] ourselves. So which part of internet's
+[08:42] encryption got hit? I will try to make
+[08:44] this as unnerdy and as little
+[08:45] mathematically complicated as possible.
+[08:48] The good news is that there are only two
+[08:49] suspects because basically almost the
+[08:52] whole internet runs on two families of
+[08:53] encryption. The first is RSA from 1977.
+[08:57] It works because it's insanely hard to
+[08:59] take a massive number and split it back
+[09:02] into the two prime numbers that made it.
+[09:04] The second is elliptic curves from 1985.
+[09:06] [snorts] These are smaller, faster, and
+[09:08] these days they're everywhere. They come
+[09:10] in different sizes, and one of the most
+[09:12] common on the web is called P256.
+[09:15] The number is just its size in bits, and
+[09:17] all you need to know is that bigger
+[09:19] means harder to crack.
+[09:21] Now Bitcoin uses a different curve with
+[09:23] the lovely name of SECP256K1,
+[09:27] but it's the same size. Remember that
+[09:29] because it will matter in a second. So
+[09:31] which of the two got hit? Well, as I
+[09:33] said, no one is saying anything, but
+[09:35] everyone who reacted left a little clue
+[09:37] each time. So we went through them one
+[09:39] by one. Clue one, Firefox said
+[09:42] classical, so normal computers. Clue
+[09:44] two, the AI labs, they said the floor
+[09:46] was always in the maths and that
+[09:48] post-quantum standards aren't affected.
+[09:50] So that means something old that we're
+[09:52] already using. Clue three is Firefox
+[09:54] again, and this is the one that narrows
+[09:56] it down. It's now moving away from the
+[09:58] two most common curves on the web. One
+[10:00] of them is P256, which is the US
+[10:02] government's own standard, and the other
+[10:04] one is called X25519.
+[10:07] It was built by an independent academic
+[10:09] and the government had nothing to do
+[10:10] with it. And all the things that these
+[10:12] two curves have in common is their size.
+[10:15] So whatever broke is simply referring to
+[10:16] the size of the matrix.
+[10:18] Clue four is Google. Every website has a
+[10:20] certificate, essentially its own ID
+[10:22] card, and it's issued by a company that
+[10:24] vouches the site is real. That's how
+[10:26] your browser knows that it's talking to
+[10:28] an actual bank and not some scammers
+[10:30] company that gets blocked. Now some of
+[10:32] these companies sign with P256 keys, and
+[10:35] from the 15th of March, Chrome plans to
+[10:37] stop trusting them. How many websites is
+[10:39] that, you may ask? Well, one study found
+[10:42] it's roughly one in four of the new
+[10:43] certificates issued in November.
+[10:45] And Google's explanation is that the
+[10:47] urgency has grown. And then somebody
+[10:49] called Filippo Valsorda, which is the
+[10:51] cryptographer who looks after the
+[10:53] encryption code in Go, which is Google's
+[10:55] programming language, said the
+[10:56] following. 256-bit curves are likely
+[11:00] broken or significantly weaker than we
+[11:02] thought. Two days later, somebody asked
+[11:04] him if he still stood by it, and he
+[11:06] said, yes, completely.
+[11:08] Then there's the rumors. And guys,
+[11:10] there's a lot of rumors. So we had to
+[11:12] fact-check the four biggest ones. Rumor
+[11:14] one comes from Martin Schrely. He's one
+[11:16] of the more famous investors on X. He
+[11:19] said that OpenAI had proved that a
+[11:20] normal computer can do anything a
+[11:22] quantum computer can do just as
+[11:24] efficiently. And that [music] would be
+[11:25] massive because every code a quantum
+[11:28] computer could break, a normal computer
+[11:29] could break too. But an OpenAI
+[11:31] scientist, Dan Roberts, says they don't
+[11:33] have that. And Schrely has since
+[11:35] admitted that his source doesn't
+[11:37] actually open at OpenAI. Rumor two is
+[11:39] also from Schrely. He says that the US
+[11:41] government's curve P256 can now actually
+[11:44] be cracked on real machines in the real
+[11:46] world. Nobody has confirmed that though,
+[11:48] but it does fit every clue we went
+[11:50] through. So it's very possible, but
+[11:52] unproven. Then rumor three is that
+[11:54] apparently a security chief at the NSA
+[11:56] meeting said that one elliptic curve key
+[11:58] can be broken for as little as $25
+[12:00] million of computing. However, the
+[12:03] source here is from a guy who knows a
+[12:05] guy, which is quite impossible to check.
+[12:07] Then rumor four is the one that we would
+[12:09] probably take more seriously. Charles
+[12:11] Guillaime, the Chief Technology Officer
+[12:13] at Ledger, which is the company that
+[12:15] makes the little devices people store
+[12:17] their crypto on, which basically means
+[12:18] that keeping crypto safe is his entire
+[12:20] job, says that the rumor came from two
+[12:23] serious names in the field, the
+[12:24] cryptographer Alfred Menezes and Justin
+[12:27] Drake, a researcher at Ethereum, the
+[12:29] other big crypto network. The rumor is
+[12:31] that AI has taken a much faster way of
+[12:34] cracking elliptic curves, one that's
+[12:36] only ever worked on paper since 2013 and
+[12:39] made it work for real this time. So
+[12:41] putting it all together, my best guess
+[12:43] of what broke this thing is the 256-bit
+[12:46] elliptic curves and probably every curve
+[12:48] that size, not just the unlucky one. And
+[12:51] do you remember what else that size is?
+[12:53] Well, Bitcoin's curved. So what does
+[12:55] broken actually mean and how worried
+[12:57] should you be? Well, to answer that, you
+[13:00] need to know how this stuff works and I
+[13:02] promise it's simpler than it sounds. We
+[13:04] have to go back to 1976 with two
+[13:07] researchers, Whitfield Diffie and Martin
+[13:09] Hellman published an idea that sounded
+[13:11] impossible at the time and basically
+[13:13] what all of online security has been
+[13:15] built on ever since. Basically, you can
+[13:17] publish one key to the entire world and
+[13:19] keep its partner secret. A key here is
+[13:22] just a very long number. The public keys
+[13:24] let anyone send you an encrypted message
+[13:26] or check your signature, which is the
+[13:28] proof that something really came from
+[13:30] you, but only the private key can read
+[13:31] that message. So that's the one you have
+[13:34] to guard with your life and it rests on
+[13:36] something called a one-way function.
+[13:37] Going from your private key to your
+[13:39] public key takes your phone a fraction
+[13:41] of a second. Going backwards from the
+[13:43] public key to the private one should
+[13:45] take longer than the age of the
+[13:46] universe, so it's quite an extreme
+[13:48] difference. Then in 2008, someone
+[13:51] calling himself Satoshi Nakamoto built
+[13:53] an entire currency on top of that and
+[13:55] page two of the Bitcoin white paper,
+[13:57] which is the original paper that
+[13:58] launched Bitcoin, describes it quite
+[14:01] bluntly. We define an electronic coin as
+[14:03] the chain of digital signatures. So in
+[14:06] Bitcoin, owning coins basically means
+[14:08] being able to sign for them. Whoever
+[14:10] holds the private key controls the coins
+[14:12] and there's no bank call to reverse it.
+[14:14] So if someone can work backwards from
+[14:16] your public key to your private key,
+[14:18] your coins are theirs. But the thing is
+[14:20] is that nobody has actually ever proved
+[14:22] that going backwards is hard. So for 50
+[14:25] years, the entire internet has basically
+[14:27] been running on this bet. The smartest
+[14:29] people in the world tried to break these
+[14:31] systems out in the open and they still
+[14:33] failed. And that's essentially the
+[14:34] guarantee that Bitcoin's on. So the
+[14:37] problem this week is that their systems
+[14:39] earn their trust in public. However, the
+[14:41] fix is being worked on behind closed
+[14:43] doors away from public eyes. So you
+[14:45] might be putting two and two together
+[14:47] here and realizing that they are
+[14:49] destroying confidence, but they're not
+[14:50] giving something to the people to bring
+[14:52] it back. So the question you need to be
+[14:55] asking yourself is how close is anyone
+[14:57] to actually breaking in? Well, Firefox
+[14:59] made it clear that this works on normal
+[15:01] computers today. So forget waiting years
+[15:03] for quantum computer. But here's what
+[15:05] most of the panic on Twitter missed.
+[15:07] When cryptographers say something is
+[15:08] broken, they really mean it just got
+[15:10] cheaper to crack.
+[15:11] So the question that matters is how much
+[15:13] cheaper? Right now, cracking one key on
+[15:16] a 256-bit curve takes about 2 to the
+[15:20] power of 128 steps. That's a number
+[15:23] which is 39 digits long.
+[15:25] Even if you used every computer in the
+[15:27] world, the sun would die before you
+[15:29] finished.
+[15:30] That means if rumor four is right, the
+[15:32] time drops to about 2 in the power of
+[15:34] 85. That's almost 9 trillion times less
+[15:37] work. The catch is is that the old
+[15:39] version of this attack just needed a
+[15:41] massive setup before you could crack
+[15:43] anything.
+[15:44] And the setup alone costs more than just
+[15:46] doing it the normal way. So the thing
+[15:48] people have been warning about is that
+[15:50] AI has found a way around the setup and
+[15:52] sped up the process.
+[15:53] Although we still don't know a clear
+[15:55] indication of how much it costs. So what
+[15:58] are we estimated to be in actual
+[16:00] dollars? Well, Guillermo said using
+[16:02] rented graphics chips, which is the same
+[16:04] AI runs on, it will cost about $860
+[16:06] billion for one key. Then using custom
+[16:09] chips built just for this job would be
+[16:11] somewhere between 1 and 1/2 to 15
+[16:13] billion. And that 's per key before
+[16:15] you've even paid to build the chips. And
+[16:17] then Martin Schkreli's guy who knows a
+[16:19] guy says 25 million. So, depending on
+[16:21] who you believe, cracking one key costs
+[16:23] between 25 million and 860 billion
+[16:26] dollars. That's way out of reach for a
+[16:28] hacker in his bedroom, but for a
+[16:29] government or for a big enough prize,
+[16:31] the bottom of that range starts to make
+[16:33] sense. So, the real question becomes,
+[16:36] who is actually worth robbing at that
+[16:37] price? So now we'll get to figuring out
+[16:40] whether your own money is safe. To work
+[16:42] out who gets robbed first, we have to
+[16:44] ask three simple questions about
+[16:46] everything that runs on encryption. One,
+[16:48] can an attacker see your public key?
+[16:50] Two, if something goes wrong, can
+[16:52] someone else fix it for you or reverse
+[16:54] the theft? And three, is the price big
+[16:57] enough to be worth the cost of cracking
+[16:59] the key? And so we ran six targets
+[17:01] through those three questions, starting
+[17:04] with the safest and ending with the one
+[17:05] that should worry people most. First,
+[17:07] your bank account. One of the most viral
+[17:10] replies this week it came from a guy
+[17:11] adding an extra exclamation mark to his
+[17:13] bank password [music]
+[17:15] to keep himself safe from all of this.
+[17:17] And funnily enough, he's right [music]
+[17:19] that there's nothing for him to do. The
+[17:21] encryption that matters is between your
+[17:22] browser and your bank, and your bank
+[17:25] upgrades that for you. The real risk is
+[17:27] someone faking your bank's website with
+[17:29] a forged certificate, the ID card from
+[17:31] earlier, and that's exactly the hole
+[17:33] that Chrome is aiming to remove in
+[17:35] March. And if money leaves your account
+[17:37] without you saying so, your bank can
+[17:39] usually freeze it and reverse it. So
+[17:41] someone else fixes it for you. This is
+[17:43] quite low risk. Second is the websites
+[17:45] you use. Cloudflare says about 73% of
+[17:49] browser connections to its network
+[17:51] already use something called hybrid
+[17:53] post-quantum encryption. That's the old
+[17:55] method and the new one running together.
+[17:57] So an attacker has to break both. And
+[18:00] it's kindly giving away the upgrade for
+[18:01] free.
+[18:02] The one weak spot is left in the
+[18:04] website's ID card, and Google and
+[18:06] Cloudflare are already replacing those
+[18:08] with deadlines from March. So you don't
+[18:10] really have to do anything.
+[18:12] Someone else is fixing it for you. Low
+[18:13] risk again.
+[18:15] Third is where it gets a little more
+[18:16] interesting. Your own Bitcoin held in a
+[18:18] wallet, which is just the app or device
+[18:20] that stores your private key. If it's a
+[18:23] modern wallet and you've never reused an
+[18:25] address, which works like an account
+[18:26] number, the public key is actually
+[18:28] hidden.
+[18:29] The blockchain, Bitcoin's public record
+[18:31] of every payment, only shows a scrabbled
+[18:33] fingerprint of it until the moment you
+[18:35] spend. The one exception is Taproot,
+[18:37] Bitcoin's 2021 upgrade. Those addresses
+[18:40] started with BC1P and they show the key
+[18:43] by design. And what's quite ironic is
+[18:45] that hiding the key was literally
+[18:46] Satoshi Nakamoto's own advice. The white
+[18:49] paper says use a new key for every
+[18:51] transaction. He meant it for privacy and
+[18:54] it turns out to be Bitcoin's main
+[18:56] defense. So how much Bitcoin is hidden
+[18:58] like this? Well, Glassnode, a firm that
+[19:01] analyzes Bitcoin's public record,
+[19:03] estimated in May that about 70% of all
+[19:06] Bitcoin has never had its public key
+[19:08] shown. And against an attack that takes
+[19:10] months per key, a key that's only
+[19:12] visible for a few minutes it takes to
+[19:14] spend is pretty safe. So hidden for now.
+[19:17] Now number four, and this is where it
+[19:19] starts getting a little risky. The big
+[19:20] exchanges, companies like Binance and
+[19:23] Coinbase where a lot of people buy their
+[19:24] crypto and leave it for sitting.
+[19:27] Exchanges send coins from the same
+[19:28] addresses over and over again. And every
+[19:31] time they do the key goes public. So how
+[19:33] bad is it? Well, back in May Glassnode
+[19:36] checked it out. At Binance about 85% of
+[19:39] its Bitcoin had its key out in the open.
+[19:42] At Bitfinex nearly all of it. At
+[19:44] Coinbase only about 5%. So depending on
+[19:47] where you keep your coins the risk
+[19:48] profile is different.
+[19:50] And it looks even worse when you zoom in
+[19:51] on a single wallet. Guilherme points out
+[19:54] that one Binance cold wallet, which is
+[19:56] the offline storage where exchanges keep
+[19:58] most of their coins, held about 248,000
+[20:01] Bitcoin. That's about $11 billion under
+[20:04] one key. If one key controls it, so at
+[20:07] $25 million a key or even 1 and 1/2
+[20:10] billion, that's a pretty good return for
+[20:12] an attacker. But fortunately the
+[20:14] exchanges have a way out. They can move
+[20:16] their coins to new addresses within days
+[20:19] and the key is hidden again until they
+[20:21] spend from them. So the question is
+[20:23] whether they actually do it. Now number
+[20:25] five, this is who is first in line and
+[20:28] the most risky secrets that got recorded
+[20:30] years ago. Remember harvest now and
+[20:32] decrypt later. Things like diplomatic
+[20:34] cables, military traffic, corporate
+[20:36] deals, that data has already been
+[20:38] captured. It's sitting on someone else's
+[20:40] servers right now and no upgrade can be
+[20:42] done today to protect a copy that
+[20:44] someone already has for a government
+[20:47] that's going to be worth a ton and
+[20:49] it's exactly why the NSA said
+[20:50] immediately. Now number six is Satoshi's
+[20:53] coins. About 1.1 million Bitcoin mined
+[20:57] in 2009 and 2010. That's the oldest
+[21:00] format there is where the public key
+[21:02] just sits there in plain view and
+[21:04] nobody's moving them because Satoshi
+[21:06] went completely radio silent in 2011.
+[21:10] Now the thing is those coins aren't in
+[21:12] one pile. They're spread across tens of
+[21:14] thousands of addresses, mostly piles of
+[21:16] 50 Bitcoin, about $2 million each and
+[21:19] every pile has its own key. So, would a
+[21:22] thief have to pay full price for every
+[21:24] pile? Well, nobody knows yet. Obviously,
+[21:27] if cracking gets cheaper, you'll do more
+[21:28] keys, but also it would be difficult to
+[21:30] think whether it matters at all because
+[21:33] the second Satoshi even sells one coin,
+[21:35] most of Bitcoin will likely crash. But
+[21:38] here's what makes Satoshi different from
+[21:40] everything else on the list. Your bank
+[21:42] fixes itself. The exchanges can move
+[21:44] their coins in days. Satoshi's coins
+[21:46] can't go anywhere unless he comes back
+[21:48] and for all we know, he could be
+[21:50] chilling on an island in the middle of
+[21:52] nowhere.
+[21:53] So, as cracking keys get cheaper and
+[21:55] cheaper, everyone else can run away, but
+[21:57] Satoshi's coins just sits there and that
+[21:59] makes them the easiest target in all of
+[22:01] crypto, which brings us to Bitcoin's
+[22:04] real problem. So, can Bitcoin fix
+[22:06] itself? Well, here's something that
+[22:08] surprised me. Satoshi actually saw this
+[22:10] coming. Back in July 2010, somebody on
+[22:13] the Bitcoin forum asked him what happens
+[22:15] if the signatures ever get broken. They
+[22:17] even mentioned quantum computers and
+[22:20] Satoshi said if it happens gradually, we
+[22:22] can move to something stronger.
+[22:23] Basically, everyone sends their coins to
+[22:25] themselves under a new stronger
+[22:27] signature, but he also admitted that if
+[22:29] the break came suddenly, the plan would
+[22:31] not be enough. So I think you can put
+[22:33] two and two together to understand the
+[22:35] issue here. Every single owner basically
+[22:38] has to move their own coins and nobody
+[22:40] can do it for you, [music] and almost
+[22:42] nobody can do it for Satoshi. The thing
+[22:44] is Bitcoin has no company behind it, so
+[22:47] to change its rules, the people running
+[22:49] its software all over the world have to
+[22:50] agree. [music] For now, there's a draft
+[22:53] fix on the table, a new type of address
+[22:55] built to survive this, but it isn't
+[22:56] switched on yet. Point's last upgrade
+[22:58] took about four years from idea to
+[23:00] switch on. Chaincode Labs, a Bitcoin
+[23:03] research group, reckons that this could
+[23:05] take about seven years or about two if
+[23:07] they rushed it. Meanwhile, the rest of
+[23:09] the internet's deadlines are March and
+[23:11] 2027.
+[23:12] And even if everyone agrees on the fix,
+[23:14] there's a fight no one wants to have.
+[23:16] What happens to the coins that never
+[23:18] move, like Satoshi's? One group of
+[23:20] developers want to give everyone about
+[23:22] five years to move it and then freeze
+[23:24] whatever's left so no thief can ever
+[23:26] take it. The other group calls it
+[23:28] confiscation, and in Bitcoin, guys,
+[23:31] that's like the dirtiest thing you can
+[23:32] say because the whole point of Bitcoin
+[23:34] is that nobody can take your coins. So
+[23:36] for Bitcoin, the maths is only half of
+[23:38] the problem. The other half is that the
+[23:40] same network has to agree on how to
+[23:42] upgrade and what to do with $50 billion
+[23:44] of coins that no owner may ever come
+[23:47] back to. And it has to do both of these
+[23:49] before cracking can get cheap. Bitcoin's
+[23:51] value rests on enough people believing
+[23:53] it holds. If you knock out that belief,
+[23:55] the natural effect is that you'll knock
+[23:57] out the value, which brings another
+[23:59] problem on the table. Do you remember
+[24:01] that company from the start, the one
+[24:02] that's holding more Bitcoin than any
+[24:04] other company? Well, on Thursday,
+[24:06] Michael Saylor, who is behind the
+[24:08] company, went on CNBC and said there's
+[24:10] no credible cryptographic threat and not
+[24:13] one even alleged one. Two days later,
+[24:15] Anthropic and OpenAI alleged one with
+[24:18] their joint statement, which can turn
+[24:19] Bitcoin even lower. The thing is many of
+[24:22] you might not understand how big his bet
+[24:24] actually is. His company Strategy, which
+[24:27] used to be called MicroStrategy, owns
+[24:29] about 852,000
+[24:31] Bitcoin. That's roughly 4% of all of
+[24:33] Bitcoin that will ever exist, bought at
+[24:35] an average of $75,000
+[24:38] each. And with Bitcoin under $42,000,
+[24:42] they're underwater almost $30 billion.
+[24:45] So, will Sailor get margin called? Well,
+[24:47] a margin call can only happen on a loan
+[24:49] that's secured against your assets. If
+[24:51] those assets fall far enough, the lender
+[24:53] demands more cash or it sells them for
+[24:56] you. And Strategy's debt works
+[24:58] differently. It's unsecured convertible
+[25:00] notes, which are basically loans that
+[25:02] turn into shares if the stock goes high
+[25:03] enough. And none of its Bitcoin is
+[25:06] pledged against them. So, no, the margin
+[25:08] call reported this week was actually at
+[25:10] Trump Media, Donald Trump's company, on
+[25:12] a loan backed on Bitcoin. But Sailor is
+[25:14] still under serious pressure, and it
+[25:16] comes from somewhere else. And guys, we
+[25:18] called this one 17 months ago, back in
+[25:21] July 2025. Bitcoin had just hit a new
+[25:23] record, and Strategy shares were at
+[25:25] $434.
+[25:27] And that's when we put a post on our
+[25:29] newsletter that went down very badly in
+[25:31] crypto at the time. It was called, Don't
+[25:34] Buy MicroStrategy because it's
+[25:35] mathematically going to zero.
+[25:37] And now we're actually about to release
+[25:39] our next one. It's a basket of
+[25:41] cryptography and cybersecurity stocks
+[25:43] that we believe will outperform the
+[25:44] market. Only our newsletter subscribers
+[25:47] will be able to see it. So, subscribe
+[25:48] before it's released and you'll see it
+[25:50] first. It's free to sign up. Link in the
+[25:52] description. Basically, since that post,
+[25:54] Strategy shares are down 85% while
+[25:56] Bitcoin is down 59%.
+[25:59] And in that time, it bought another
+[26:00] 255,000
+[26:02] Bitcoin, every single one above today's
+[26:05] price. The premium they have is gone.
+[26:08] The shares on their own are now worth
+[26:09] less than the Bitcoin that the company
+[26:11] owns. So, every new share it sells
+[26:14] leaves existing shareholders with a
+[26:15] smaller slice of that Bitcoin. And MSCI,
+[26:18] the index company who benchmarks the big
+[26:20] funds track, kicked it out of its main
+[26:22] indexes at the start of this month. That
+[26:24] means the funds that copy those indexes
+[26:26] have to sell it. And this isn't
+[26:28] something new. You can read it in
+[26:30] Strategy's own filings. In the last week
+[26:32] of August, it sold four and a half
+[26:34] million new shares and used that part of
+[26:36] the money to pay its dividends on its
+[26:38] preferred stock, which is exactly what
+[26:40] we said would happen. It has sold
+[26:42] Bitcoin more than once this year. Its
+[26:45] cash pile has gone from about 6.7
+[26:47] billion in August to 4.5 billion now.
+[26:50] And the yearly bill for dividends and
+[26:51] interest, which we put in the hundreds
+[26:53] of millions back then, is now about 1.4
+[26:56] billion dollars. And then from September
+[26:58] 2027, the people who lent Strategy money
+[27:01] can ask for it back. And they'll have to
+[27:03] hand back about 5.9 billion dollars of
+[27:06] those convertible notes where they are
+[27:08] entitled to ask for cash. The thing is
+[27:10] in this contract, the only way these
+[27:12] notes can turn into shares is if the
+[27:13] price is above 183 dollars. For
+[27:16] transparency, right now the stock is at
+[27:18] 64 dollars 40. That's its first close
+[27:22] under 70 since February 2024. So at this
+[27:25] price, why would anybody even take the
+[27:27] shares? Well, the real question is why
+[27:29] hasn't it gone to zero? Even at Friday's
+[27:32] low, Strategy still owns about 36
+[27:34] billion dollars of Bitcoin.
+[27:36] And it has enough money to cover about
+[27:37] three years of its dividend and interest
+[27:39] bills as long as it doesn't spend cash
+[27:41] on anything else. So we were right about
+[27:43] where this was heading. We just don't
+[27:45] know yet how long it takes to get there.
+[27:47] The simple thing is for Strategy to get
+[27:49] past intact, it needs Bitcoin's price to
+[27:52] recover before September 2027. And that
+[27:55] comes back to the same question in the
+[27:56] last chapter. Can Bitcoin fix itself in
+[27:59] time? Well, in our judgment, not by the
+[28:01] end of 2027. And that's what makes the
+[28:03] next year so dangerous because the rest
+[28:06] of the internet is moving on without it.
+[28:08] Chrome's cut off lands in March and the
+[28:10] AI labs say they'll have finished
+[28:12] upgrading themselves. Remember how
+[28:14] responsible disclosure works? Once the
+[28:17] fixes are in, the floor will go public.
+[28:19] And nobody has put a date on that. But
+[28:21] every deadline we've seen this week
+[28:22] points at next year. So what's locked
+[28:24] behind closed doors today could be in a
+[28:26] paper anyone can download while Bitcoin
+[28:29] is still arguing over what to do with
+[28:31] Satoshi's coins. And the AI models that
+[28:34] these weaknesses are still locked inside
+[28:35] labs unreleased. So, what happens when
+[28:38] AI that strong is something anyone can
+[28:40] rent or if it escapes just like the
+[28:42] hugging face incident earlier this year.
+[28:44] So, do I think someone will drain
+[28:46] Bitcoin in public next year? Well, no,
+[28:48] because the reason is worse than a yes.
+[28:51] At today's prices only a government
+[28:53] could afford to crack a key and a
+[28:55] government that can read everyone else's
+[28:56] secrets is never going to give it away
+[28:58] by stealing coins in front of the entire
+[29:00] world. So, if somebody already has this,
+[29:02] they'll use it secretly and you won't
+[29:04] hear a word about it. Then September
+[29:06] arrives and sailors lenders can start
+[29:08] asking for their money back and all the
+[29:10] while $50 billion of Satoshi's coins sit
+[29:13] there unable to run.
+[29:15] So, if one of those coins ever moves,
+[29:16] ask yourself one question. Is that
+[29:19] Satoshi coming back or did someone just
+[29:20] crack his key? Because on the blockchain
+[29:23] those two look exactly the same. Now
+[29:25] everything in this video came from our
+[29:27] own research this week and this includes
+[29:29] tracking how 90 stocks and funds move
+[29:31] through all of it. From Wednesday to
+[29:32] Friday, everyone of the 22 cybersecurity
+[29:35] stocks we follow went up while strategy
+[29:37] fell 23%.
+[29:39] So, which companies get paid for this
+[29:41] upgrade when so much of it is being
+[29:43] given away for free? That's [music] the
+[29:45] basket I told you about and it's about
+[29:46] to go to our Substack subscribers. So,
+[29:49] sign up before it does. The link is in
+[29:51] the description. And if you want to
+[29:52] update the day someone finally names
+[29:54] what broke, [music] subscribe to the
+[29:55] channel and hit the bell. Please note
+[29:57] this is our research shared for
+[29:59] educational purposes only. We are not
+[30:01] licensed advisors and we may own what we
+[30:03] talk about. So, nothing here is advice
+[30:05] to buy or [music] sell anything. Thank
+[30:07] you all for watching and until next
+[30:08] time.

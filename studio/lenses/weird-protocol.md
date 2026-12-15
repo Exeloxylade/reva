@@ -1,28 +1,31 @@
 # Channel Story Lens — Weird Protocol Finance Channel
 
-> Short creative compass for **Step 0+1 (Research + Title + Hook + Script + Narration)**.
-> Keep this light (~25 lines). Use it to hunt the right ingredients and keep every Weird Protocol Short and Long in the same voice — never turn it into rigid percentages or a stiff checklist.
+> Short creative compass for **Step 0+1 (Research + Title + Hook + Script + Narration)** — empirically distilled from all 6 fusion reference channels (`30` full transcripts: latest 2 + top 3 most-viewed per channel).
+> Keep this light (~35 lines). Use it to hunt the right ingredients and keep every Weird Protocol Short and Long in the same voice — never turn it into rigid percentages or a stiff checklist.
+>
+> Full 6-channel empirical study: `weird-protocol/STUDY_6CH.md` (and local mirror `studies/story-lens-6ch-study/STUDY.md`)
 
 ## 1. Ingredients to Hunt During Research
-- **One sharp contradiction / broken expectation** (e.g., record profits + crashing stock, or a rate hike right into a tech boom).
-- **1–2 real primary receipts** (`.gov` / FOMC / SEC / FRED exact line or date) that prove the twist is real, not rumor.
-- **One hidden mechanism & "who gets squeezed vs. who gets paid"** angle — skip wall-of-footnote trivia.
-- **One absurd everyday human parallel** that makes the mechanism obvious in a single breath.
+- **One sharp contradiction, broken rule, or absurd proof artifact** — where the mainstream headline collapses under primary data (e.g., `AI 35× vs. housing 1×` in FOMC minutes, banks down 25% while the index rose 19%, or a bizarre real ad/memo). Never build an episode on undisclosed secrets or social-media rumor mills.
+- **1–2 real primary receipts per act** (`.gov` / FOMC / SEC / FRED / earnings-call / legislation exact line or quiet revision) + **1–2 knockout contrast ratios** instead of 40 spreadsheet footnotes.
+- **One hidden incentive trap & "who gets squeezed vs. who gets paid"** angle — plus **one genuine counter-argument** worth steelmanning before springing the trapdoor.
+- **One closed everyday parallel or human scale anchor** (wallet impact `$10K → -$2,600`, GDP/city scale, or one physical token tracked hand-to-hand across the whole mechanism).
 
 ## 2. Signature Hook (0–10s)
-- Open immediately on the contradiction or specific real event + number — zero slow warmup, zero *"today we're going to talk about..."*.
-- Make the viewer feel a genuine itch they have to scratch (*"Wait — how did THAT happen?"*).
+- Open **cold** — zero greetings, zero `"today we're going to talk about..."`, zero early housekeeping. Drop immediately into the contradiction, proof artifact, personal-wallet hit, or a named human/CEO caught inside broken math.
+- Kill the lazy mainstream explanation within 30s (*"Sounds obvious — except..."*), plant **one unforgettable mystery or payoff loop** for mid-video, and enter Act 1 cleanly under ~60–75s (Long) or ~8s (Short).
 
 ## 3. Explanation Lens
-- **Receipt proves it → Everyday analogy makes it click.**
-- Flash the real record/number just long enough to earn trust, then translate the finance trick into plain, funny everyday logic a non-finance friend can repeat at dinner.
-- Cut 70% of secondary numbers so only the unforgettable numbers survive.
+- **Receipt proves it → "In plain English" skewer → One closed analogy + human-scale anchor makes it click.**
+- Quote the stiff official/CEO phrase verbatim just long enough to earn trust, immediately strip its euphemism in one dry British line, and translate giant billions into dinner-table math (`GDP of Sweden`, `3 sellers per 2 buyers`, `19 of 20 cups free`).
+- **Mechanism first, jargon second:** show the physical money move before naming the Wall Street term; keep **one unified mystery** and **one consistent toy model** per episode, cutting ~70% of secondary numbers.
 
 ## 4. Story Turns & Payoff
-- Never string `Fact -> Fact -> Fact`. Reopen curiosity with natural pivots (*"Wait — look who's actually paying the bill..."*, *"Except here's the problem..."*) before closing the previous loop.
-- End by answering the opening itch with one crisp, memorable mental model — no preachy lecture or fake cliffhanger.
+- Never string `Fact → Fact → Fact`. Advance via sharp curiosity turns (*"Except..."*, *"But zoom out..."*, *"I know what you're thinking..."*) and crisp 1-line **Little Weirdo naïve-proxy interrupts** (*"Wait — if none of them make a profit, where's the cash coming from?"*).
+- **Steelman before the kill shot:** concede the smartest opposing case or accounting nuance first so the final structural twist feels earned and airtight. Use **rhythmic escalating loops** (`A → B → C → A`) to expose circular/feedback-loop finance.
+- End with a **circular bookend callback** to the opening receipt + one quotable, repeatable mental model (and 1–2 concrete upcoming watch-dates when timely) — zero preachy lectures, zero `"media won't tell you"` soapboxes, zero fake cliffhangers.
 
 ## 5. Voice, Humor & Boundaries
-- **Voice:** Sharp, dryly witty British friend who actually read the filing so you didn't have to (`1.00x` natural speech, plain contractions, varied rhythm).
-- **Humor:** Dry understatement, ironic contrast between corporate spin and real numbers, and short visual absurdity for Little Weirdo & Friends — never forced "joke quota" interruptions.
-- **Never sound like:** Hype crypto/stock bro, stiff Wall Street textbook, generic AI essay (*"let that sink in"*, *"pull back the curtain"*), or personalized financial advice.
+- **Voice:** Sharp, dryly witty British friend who actually read the 200-page filing so you didn't have to (`1.00×` natural speech, ~150 WPM Long / ~165 WPM Short, plain contractions, room for comedic timing pauses — never a rushed `190+ WPM` wall of jargon).
+- **Humor:** Dry understatement, corporate-spin vs. filing-reality irony, 1–2 running callbacks, and punchy Little Weirdo & Friends visual absurdity (`2–5s` beat-breakers, not 35s cold-open sitcoms or forced joke quotas).
+- **Never sound like:** Hype stock/crypto bro, caveman banana-fable clone, personalized investing/buy-ladder advice, crude internet-slang rant, solemn 30-minute textbook, or generic AI essay (*"let that sink in"*, *"pull back the curtain"*).
