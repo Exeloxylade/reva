@@ -242,6 +242,14 @@ def main(argv=None):
                 results[name] = {"status": gates[name]}
         if final and gates["final_mp4"] != "READY":
             results["master"] = {"status": "ERROR", "reason": "Missing finished MP4"}
+        if final and proj.parent == ROOT / "projects" and (ROOT / "studio/handoffs" / proj.name).is_dir():
+            if str(ROOT) not in sys.path:
+                sys.path.insert(0, str(ROOT))
+            from scripts import production
+            try:
+                production.check_delivery(proj, payload.get("master_mp4"))
+            except (OSError, ValueError, KeyError) as exc:
+                results["approval"] = {"status": "ERROR", "reason": str(exc)}
         if args.no_memory:
             results["memory"] = {"status": "SKIPPED", "reason": "Channel comparison disabled"}
 

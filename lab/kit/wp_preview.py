@@ -133,7 +133,7 @@ def discover_audio_tracks(proj_dir: Path) -> list[dict]:
     return tracks
 
 
-def build_preview(proj_dir: Path, chapters_arg: str = "") -> Path:
+def preview_html(proj_dir: Path, chapters_arg: str = "", *, desk=None) -> str:
     chapters = discover_chapters(proj_dir, chapters_arg)
     tracks = discover_audio_tracks(proj_dir)
     total_dur = round(sum(c["dur"] for c in chapters), 3)
@@ -150,6 +150,12 @@ def build_preview(proj_dir: Path, chapters_arg: str = "") -> Path:
         "tracks": tracks,
     }
 
+    if desk:
+        cfg["desk"] = desk
+        stage_w, stage_h = map(int, desk["size"].split("x"))
+        cfg["stageW"], cfg["stageH"] = stage_w, stage_h
+    desk_script = (ROOT / "scripts/review_desk.js").read_text(encoding="utf-8") if desk else ""
+    config = json.dumps(cfg).replace("<", "\\u003c")
     page = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -289,7 +295,7 @@ def build_preview(proj_dir: Path, chapters_arg: str = "") -> Path:
     </div>
   </div>
 
-  <div class="hud-strip"><span id="hud">Loading…</span><span style="color:#64748b;">1920×1080 live DOM canvas · zero render lag</span></div>
+  <div class="hud-strip"><span id="hud">Loading…</span><span style="color:#64748b;">{cfg["stageW"]}×{cfg["stageH"]} live preview</span></div>
   <div class="viewport-wrap" id="vp-wrap">
     <div class="stage-shell" id="stage-shell">
       <div class="stage-scaler" id="stage-scaler"></div>
@@ -325,7 +331,8 @@ def build_preview(proj_dir: Path, chapters_arg: str = "") -> Path:
   <audio id="aud" preload="auto"></audio>
 
 <script>
-const CFG = {json.dumps(cfg)};
+{desk_script}
+const CFG = {config};
 (function() {{
   const scaler = document.getElementById("stage-scaler");
   const shell = document.getElementById("stage-shell");
@@ -566,8 +573,8 @@ const CFG = {json.dumps(cfg)};
   btnPlay.addEventListener("click", () => setPlaying(!playing));
   document.getElementById("btn-back").addEventListener("click", () => seekTo(globalT - 5));
   document.getElementById("btn-fwd").addEventListener("click", () => seekTo(globalT + 5));
-  document.getElementById("btn-prevf").addEventListener("click", () => {{ setPlaying(false); seekTo(globalT - 1 / 24); }});
-  document.getElementById("btn-nextf").addEventListener("click", () => {{ setPlaying(false); seekTo(globalT + 1 / 24); }});
+  document.getElementById("btn-prevf").addEventListener("click", () => {{ setPlaying(false); seekTo(globalT - 1 / (CFG.desk?.fps || 24)); }});
+  document.getElementById("btn-nextf").addEventListener("click", () => {{ setPlaying(false); seekTo(globalT + 1 / (CFG.desk?.fps || 24)); }});
   document.getElementById("btn-reload").addEventListener("click", () => {{
     const idx = chapterFor(globalT);
     ensureFrame(idx, true);
@@ -592,12 +599,12 @@ const CFG = {json.dumps(cfg)};
   }});
 
   window.addEventListener("keydown", (e) => {{
-    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT")) return;
+    if (e.target && (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT" || e.target.tagName === "SELECT")) return;
     if (e.code === "Space") {{ e.preventDefault(); setPlaying(!playing); }}
     else if (e.key === "j" || e.key === "J" || e.key === "ArrowLeft") seekTo(globalT - 5);
     else if (e.key === "l" || e.key === "L" || e.key === "ArrowRight") seekTo(globalT + 5);
-    else if (e.key === ",") {{ setPlaying(false); seekTo(globalT - 1 / 24); }}
-    else if (e.key === ".") {{ setPlaying(false); seekTo(globalT + 1 / 24); }}
+    else if (e.key === ",") {{ setPlaying(false); seekTo(globalT - 1 / (CFG.desk?.fps || 24)); }}
+    else if (e.key === ".") {{ setPlaying(false); seekTo(globalT + 1 / (CFG.desk?.fps || 24)); }}
     else if (e.key === "r" || e.key === "R") document.getElementById("btn-reload").click();
     else if (e.key === "f" || e.key === "F") document.getElementById("btn-fs").click();
     else if (/^[1-9]$/.test(e.key)) {{
@@ -624,6 +631,11 @@ const CFG = {json.dumps(cfg)};
     requestAnimationFrame(tick);
   }}
 
+  if (CFG.desk) {{
+    window.reviewDesk({{state: CFG.desk, seekTo, setPlaying, now: () => globalT,
+      ready: () => CFG.chapters.every((_, i) => frames.get(i)?.ready), audio: aud}});
+  }}
+
   // Support URL hash or ?t=123.4 deep-linking
   const qs = new URLSearchParams(location.search);
   const initT = qs.has("t") ? parseFloat(qs.get("t")) : 0;
@@ -635,6 +647,11 @@ const CFG = {json.dumps(cfg)};
 </body>
 </html>
 """
+    return page
+
+
+def build_preview(proj_dir: Path, chapters_arg: str = "") -> Path:
+    page = preview_html(proj_dir, chapters_arg)
     out_path = proj_dir / "preview.html"
     out_path.write_text(page, encoding="utf-8")
     return out_path

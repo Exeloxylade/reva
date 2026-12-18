@@ -193,6 +193,17 @@ def _canonical_style_json_bytes(style_json_path: Path) -> bytes:
     return json.dumps(cleaned, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
 
 
+def _locked_digest(path: Path, expected: str | None) -> str:
+    """Preserve historic locks across Git CRLF/LF conversions without relocking content."""
+    data = path.read_bytes()
+    digest = _sha256_bytes(data)
+    if expected and expected != digest and path.suffix.lower() in LOCKED_KIT_EXTS:
+        lf = data.replace(b"\r\n", b"\n")
+        if expected in (_sha256_bytes(lf), _sha256_bytes(lf.replace(b"\n", b"\r\n"))):
+            return expected
+    return digest
+
+
 def compute_style_hashes(style_dir: str | Path, *, workspace_root: str | Path | None = None) -> dict[str, Any]:
     """Compute deterministic per-file and composite SHA-256 hashes for a style pack (including `locked_kit_files`)."""
     sdir = Path(style_dir).resolve()
@@ -203,9 +214,10 @@ def compute_style_hashes(style_dir: str | Path, *, workspace_root: str | Path | 
     if style_json.is_file():
         files["style.json"] = _sha256_bytes(_canonical_style_json_bytes(style_json))
         prof_obj = _read_json(style_json) or {}
+    approved = (prof_obj.get("lock") or {}).get("files", {})
     style_md = sdir / "STYLE.md"
     if style_md.is_file():
-        files["STYLE.md"] = _sha256_bytes(style_md.read_bytes())
+        files["STYLE.md"] = _locked_digest(style_md, approved.get("STYLE.md"))
     kit_dir = sdir / "kit"
     if kit_dir.is_dir():
         for p in sorted(kit_dir.rglob("*")):
@@ -213,14 +225,15 @@ def compute_style_hashes(style_dir: str | Path, *, workspace_root: str | Path | 
                 continue
             if p.suffix.lower() in LOCKED_KIT_EXTS:
                 rel = p.relative_to(sdir).as_posix()
-                files[rel] = _sha256_bytes(p.read_bytes())
+                files[rel] = _locked_digest(p, approved.get(rel))
     for rel_kit in prof_obj.get("locked_kit_files") or []:
         rel_norm = str(rel_kit).replace("\\", "/").lstrip("/")
         if not rel_norm:
             continue
         kpath = (wroot / rel_norm).resolve()
         if kpath.is_file():
-            files[f"@root/{rel_norm}"] = _sha256_bytes(kpath.read_bytes())
+            key = f"@root/{rel_norm}"
+            files[key] = _locked_digest(kpath, approved.get(key))
         else:
             files[f"@root/{rel_norm}"] = "MISSING"
     composite_payload = json.dumps(files, sort_keys=True, separators=(",", ":")).encode("utf-8")

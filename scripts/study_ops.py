@@ -90,6 +90,14 @@ def run_doctor(root, check_app=True, title="REVA DOCTOR"):
             print(f"  {label:10} FAIL  {exc}")
             missing_core.append(label)
 
+    try:
+        from lab.kit import reva_render
+        print(f"  browser    OK    {reva_render.find_browser()}")
+        if reva_render.websockets is None:
+            print("  renderer   WARN  Install requirements.txt for browser captures (websockets)")
+    except (ImportError, SystemExit) as exc:
+        print(f"  browser    WARN  {exc}")
+
     if check_app:
         node_bin = shutil.which("node")
         if node_bin:

@@ -1,4 +1,24 @@
-# REVA - Reverse Engineering Video Anything (Branch 2)
+# REVA 2.0 Alpha 1 — Reverse Engineering Video Anything
+
+Open **REVA Studio.cmd** on Windows to review episodes. From a terminal on any supported host run `python reva.py studio open --browser`. Keep the terminal open while reviewing. Ctrl+C stops the local server.
+
+## Production workflow
+
+1. Read [REVA.md](REVA.md) for the shared production rules. Codex, Gemini and Claude have short entry files in the repository. Other agents with file and terminal access can start at REVA.md. Use `python reva.py skills find "task" --json` to locate the appropriate guide.
+2. Use `python reva.py studio list` to check episode status and missing assets. Run `python reva.py studio resume <slug> --json` to see the pinned style, timing, cut revision, review history and recent lessons from the same style. To start a new project, use `python reva.py project lock projects/<slug> --style <style-id> --format long` and the style's existing starter.
+3. Save progress with `python reva.py studio next <slug> "next task"`. Record decisions with `studio note <slug> "text" --at 12.5` and explicit reusable feedback with `studio lesson <slug> "text"`. Include the JSON events under `studio/handoffs/` when transferring work between machines. Relevant user feedback should guide future drafts. Style edits still require a sandbox fork.
+4. Choose **Review** in the player. A saved note links to the exact chapter and time. **Request changes** revokes approval. Refresh the page after editing. To approve an active episode, load all chapters and select the lossless master mix. The user confirms **Approve this cut**. Finished projects support playback and notes.
+5. Run `python reva.py studio render <slug> --workers 2` to produce a review MP4 in the project's `out/`. The current Studio renderer supports self-contained HTML chapters with the existing render and readiness callbacks, a locked style, and `audio/master_mix.wav`. Keep dependencies inside the project. It reuses verified chapter clips in `.reva/render/`, rebuilds on shared visual changes, and remuxes audio-only edits after fresh approval. External URLs and dynamically loaded assets outside the project are outside the cache checks.
+6. Run `python reva.py gate projects/<slug> --stage final` before delivery. For Studio decisions this also checks the export hash against the approved cut. Existing low-level render commands are available for legacy work and fixtures.
+
+## Recovery and compatibility
+
+- Run `python reva.py vault verify` to verify the production baseline, including approved style files, the saved cast, showcase assets, sound library and reference frames. Use `--frames` to render five times each from a long episode and a Short. The test checks the largest RGB channel RMS difference against 3 on a 0–255 scale. Differences go to `.reva/diffs/`. Compare on the same browser and fonts. These samples cover two earlier 2D cuts.
+- A clean clone omits duplicated sprites and project audio. Use `python reva.py studio hydrate <slug>` to copy missing Weird Protocol sprite PNGs. Recover project mixes from a production bundle or the original machine.
+- Use `python reva.py vault pack backups/episode-release.zip` for a local snapshot. Use a fresh filename each time. The ZIP includes the engine, supported project files, local media and exports, handoffs, tests, styles, skills and shared assets. Add the --studies flag to include local research media. The bundle excludes local environments, dependencies, Git history, caches, QC directories and previous backups. Treat the bundle as private project data.
+- Verify with `python reva.py vault check backups/episode-release.zip`. Restore with `python reva.py vault restore backups/episode-release.zip --to ../reva-recovered`. Use a new destination and reinstall dependencies there. Recovery validates checksums before publishing the restored directory.
+
+## Existing workflows
 
 For narrated production, start with [the script guide](studio/SCRIPTING.md). The writing agent runs `python reva.py brief projects/<slug>`, prepares the story and evidence, and drafts before `python reva.py gate projects/<slug> --stage script`. Manual review stays outside scoring.
 
@@ -119,11 +139,12 @@ python reva_style.py deliver my-study --promote
 
 ## Setup & Configuration (New Computer Quick Start)
 
+Use Python 3.11 or later with FFmpeg, FFprobe and Chrome, Chromium or Edge. Create a virtual environment with `python -m venv .venv` and activate it. The Windows launcher uses the local environment when available. Use the 2.0 branch or a restored 2.0 bundle for Studio.
+
 ```powershell
-git clone https://github.com/Exeloxylade/reva.git
-cd reva
 python -m pip install -r requirements.txt
-python reva.py sync-plugin          # syncs all 18 canonical skills into ~/.gemini/config/plugins/reva/skills/
+python reva.py doctor               # check local tools and optional integrations
+python reva.py vault verify         # check saved production assets
 python reva.py styles verify        # verifies SHA-256 locks on all APPROVED styles
 python reva.py skills list          # confirms map-video, vector-world-map, finance-charts, etc.
 
@@ -145,6 +166,6 @@ python reva.py flow batch projects/<slug>/assets/props/batch.json --project proj
 
 - **Study folders:** Stored in `./studies/<study>/` (gitignored). Override with `REVA_WORKSPACE` or `--root <dir>`.
 - **Engineering Lab:** Stored in `./lab/`. Override with `REVA_LAB_DIR` or `--lab-dir <dir>`.
-- **Canonical Skills:** All 18 skills live in `./skills/` and sync to `~/.gemini/config/plugins/reva/skills/` via `python reva.py sync-plugin` (zero Kiro Crew dependency).
+- **Canonical Skills:** All 18 skills live in `./skills/`. Optional Gemini plugin installations can sync to `~/.gemini/config/plugins/reva/skills/` via `python reva.py sync-plugin` (zero Kiro Crew dependency).
 - **Target app (`reva-style` & `flow2api`):** Auto-detects sibling `Automated-Lunch-Free` (or `Automated Lunch Free`). Override with `REVA_APP` or `--app <dir>`.
 - **Binaries:** Uses `ffmpeg` / `ffprobe` on `PATH` (or `C:\ffmpeg\bin\`, or `REVA_FFMPEG` / `REVA_FFPROBE`), plus `node` / `electron` for rendering and `flow2api`.

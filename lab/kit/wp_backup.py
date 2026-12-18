@@ -114,6 +114,10 @@ def collect_governance_files() -> list[tuple[str, Path]]:
     items: list[tuple[str, Path]] = []
     singles = [
         ROOT / "GEMINI.md",
+        ROOT / "AGENTS.md",
+        ROOT / "CLAUDE.md",
+        ROOT / "REVA.md",
+        ROOT / ".agents" / "skills" / "reva" / "SKILL.md",
         ROOT / "SKILL.md",
         ROOT / ".agents" / "hooks.json",
         ROOT / "scripts" / "style_registry.py",

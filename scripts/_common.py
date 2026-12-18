@@ -107,8 +107,19 @@ def find_app(override=None):
     candidates = [
         os.path.join(parent, "Automated-Lunch-Free"),
         os.path.join(parent, "Automated Lunch Free"),
-        _LEGACY_APP,
     ]
+    # Linked worktrees live away from the original checkout and its optional sibling apps.
+    dotgit = os.path.join(REPO_ROOT, ".git")
+    if os.path.isfile(dotgit):
+        with open(dotgit, encoding="utf-8") as f:
+            pointer = f.readline().strip().removeprefix("gitdir: ")
+        common = os.path.join(REPO_ROOT, pointer, "commondir")
+        if os.path.isfile(common):
+            with open(common, encoding="utf-8") as f:
+                gitdir = os.path.realpath(os.path.join(os.path.dirname(common), f.read().strip()))
+            sibling = os.path.dirname(os.path.dirname(gitdir))
+            candidates.extend(os.path.join(sibling, name) for name in ("Automated-Lunch-Free", "Automated Lunch Free"))
+    candidates.append(_LEGACY_APP)
     for cand in candidates:
         if is_app_dir(cand):
             return os.path.abspath(cand)

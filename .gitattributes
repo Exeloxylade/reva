@@ -1,0 +1,4 @@
+# Preserve the historical working-tree fingerprints of the two unlocked showcase projects.
+studio/styles/2d/crayon-capital/STYLE.md text eol=lf
+studio/styles/2d/stickman-finance-2d/STYLE.md text eol=crlf
+studio/styles/2d/stickman-finance-2d/kit/** text eol=lf

@@ -148,24 +148,32 @@ def extract_urls_from_text(text, base_url=""):
     return out
 
 
-def find_browser():
-    """Locate Edge/Chrome binary on this machine (or REVA_BROWSER override)."""
+def _browsers():
+    """A valid explicit override always wins, even if it cannot dump the DOM."""
+    override = os.environ.get("REVA_BROWSER")
+    if override and os.path.isfile(override):
+        yield os.path.abspath(override)
+        return
     cands = [
-        os.environ.get("REVA_BROWSER"),
-        shutil.which("msedge"),
-        shutil.which("msedge.exe"),
         shutil.which("chrome"),
         shutil.which("chrome.exe"),
         shutil.which("google-chrome"),
-        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
-        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+        shutil.which("chromium"),
+        shutil.which("chromium-browser"),
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
         r"C:\Program Files\Google\Chrome\Application\chrome.exe",
         os.path.expandvars(r"%LOCALAPPDATA%\Google\Chrome\Application\chrome.exe"),
+        shutil.which("msedge"),
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
     ]
-    for c in cands:
-        if c and os.path.exists(c):
-            return os.path.abspath(c)
-    return None
+    for candidate in dict.fromkeys(cands):
+        if candidate and os.path.isfile(candidate):
+            yield os.path.abspath(candidate)
+
+
+def find_browser():
+    return next(_browsers(), None)
 
 
 def detect_captcha_or_gate(html_text):
@@ -272,10 +280,17 @@ def browse_url(
     target = (url or "").strip()
     if not target:
         raise ValueError("browse_url requires non-empty URL")
-    browser = find_browser()
-    if not browser:
-        raise RuntimeError("no Edge/Chrome browser executable found for headless browse")
+    result = None
+    for browser in _browsers():
+        result = _capture(browser, target, out_dir, screenshot, width, height, wait_ms, slug)
+        # Some Edge builds return success without producing any DOM at all.
+        # Only retry that specific case. Respect a real page or a gate immediately.
+        if result is not None:
+            return result
+    raise RuntimeError("No browser returned a DOM. Set REVA_BROWSER to a working Chrome or Edge executable.")
 
+
+def _capture(browser, target, out_dir, screenshot, width, height, wait_ms, slug):
     safe_slug = re.sub(r"[^a-zA-Z0-9_-]+", "-", slug or "page").strip("-").lower()[:48] or "page"
     prof = tempfile.mkdtemp(prefix="reva_browse_")
     common_flags = [
@@ -308,6 +323,8 @@ def browse_url(
             }
 
         dom_html = r_dom.stdout or ""
+        if not dom_html.strip():
+            return None
         gate = detect_captcha_or_gate(dom_html)
         if gate:
             return {

@@ -537,9 +537,15 @@ def generate_http(
 # ---- Headless Automated-Lunch-Free Code Bridge (Zero UI) ----
 
 def _find_app_dir(app_dir=None):
+    try:
+        from scripts._common import find_app
+        sibling = find_app()
+    except ImportError:
+        sibling = None
     cands = [
         app_dir,
         os.environ.get("REVA_APP"),
+        sibling,
         os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "Automated Lunch Free"),
         r"C:\Users\Ahmad\OneDrive\Documents\A AGENTIC AI WORKS\Agentic AI\Automated Lunch Free",
     ]

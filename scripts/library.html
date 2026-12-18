@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Episodes · REVA Studio</title>
+<style>
+  * {box-sizing:border-box}
+  body {background:#101216;color:#e9eff8;font:15px "Segoe UI",system-ui,sans-serif;margin:0;color-scheme:dark}
+  main {width:min(1120px,92%);margin:auto;padding:36px 0}
+  header,section,nav {display:flex;align-items:center;gap:12px}
+  header {font-weight:600;color:#b9c4d2}
+  header strong {font-size:22px;letter-spacing:3px;color:#a1e7d5}
+  header span {margin-left:auto;font:12px monospace}
+  section {justify-content:space-between;flex-wrap:wrap;margin:44px 0 26px}
+  h1 {font-size:34px;letter-spacing:-1px;margin:0}
+  input,button {font:inherit;color:inherit;border:1px solid #373f4a;border-radius:8px;background:#1a1e24;padding:9px 15px}
+  input {width:min(230px,90vw)}
+  button {cursor:pointer}
+  button[aria-pressed=true] {color:#17231e;background:#a1e7d5;border-color:#a1e7d5}
+  nav {gap:6px;flex-wrap:wrap}
+  .episode,.head {display:grid;grid-template-columns:minmax(240px,1fr) 125px 85px 148px 98px 16px;
+    gap:14px;align-items:center;padding:17px 20px}
+  .head {font-size:13px;color:#96a2b5;padding-block:10px}
+  .episode {background:#191d24;color:#b6c2d1;text-decoration:none;font-size:14px;border:1px solid #292f39;
+    border-radius:12px;margin:6px 0;font-variant-numeric:tabular-nums}
+  .episode[href]:hover,.episode:focus-visible {border-color:#76d7bf;background:#202930}
+  .episode b {color:#a1e7d5;font-size:22px}
+  .episode strong {font-size:16px;color:#f3f6fa;font-weight:600}
+  .episode small {display:block;color:#9cacc1;margin-top:5px;font-size:13px}
+  .ok {color:#a1e7d5}
+  .missing {color:#edc68b}
+  [hidden] {display:none!important}
+  @media(max-width:900px) {
+    .head {display:none}
+    .episode {grid-template-columns:1fr auto;gap:8px}
+    .episode span:first-child {grid-column:1 / -1}
+    .episode b {display:none}
+    section {margin:26px 0 18px}
+  }
+</style>
+</head>
+<body>
+<main>
+<header><strong>REVA</strong> Studio <span>2.0 Alpha</span></header>
+<section>
+<h1>Episodes</h1>
+<nav aria-label="Filter episodes">
+  <input type="search" placeholder="Search episodes or styles" aria-label="Search episodes or styles">
+  <button aria-pressed="true" data-filter="">All</button>
+  <button aria-pressed="false" data-filter="active">Active</button>
+  <button aria-pressed="false" data-filter="finished">Finished</button>
+</nav>
+</section>
+<div class="head"><span>Episode and style</span><span>Timeline</span><span>Length</span><span>Audio</span><span>Status</span></div>
+<!-- episodes -->
+<p hidden role="status">No matching episodes</p>
+</main>
+<script>
+const search = document.querySelector("input");
+const filters = document.querySelectorAll("button");
+const rows = document.querySelectorAll(".episode");
+function filter() {
+  const status = document.querySelector("[aria-pressed=true]").dataset.filter;
+  const term = search.value.trim().toLowerCase().replaceAll("-", " ");
+  let count = 0;
+  for (const row of rows) {
+    const name = row.firstElementChild.textContent.toLowerCase().replaceAll("-", " ");
+    row.hidden = (status && row.dataset.status !== status) || !name.includes(term);
+    if (!row.hidden) count++;
+  }
+  document.querySelector("p").hidden = count > 0;
+}
+filters.forEach(button => button.onclick = () => {
+  filters.forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+  filter();
+});
+search.oninput = filter;
+filter();
+</script>
+</body>
+</html>
