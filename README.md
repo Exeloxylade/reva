@@ -1,6 +1,9 @@
-# REVA 2.0 Alpha 1 — Reverse Engineering Video Anything
+# REVA 2.0 RC 1 — Reverse Engineering Video Anything
 
 Open **REVA Studio.cmd** on Windows to review episodes. From a terminal on any supported host run `python reva.py studio open --browser`. Keep the terminal open while reviewing. Ctrl+C stops the local server.
+
+Read the [production guide](PRODUCTION.md), [upgrade roadmap](ROADMAP.md) and [validation results](VALIDATION.md).
+Use **Motion library** for editable storyboard layouts. **Review** includes frame annotations, scene decisions and version comparison.
 
 ## Production workflow
 
@@ -8,7 +11,7 @@ Open **REVA Studio.cmd** on Windows to review episodes. From a terminal on any s
 2. Use `python reva.py studio list` to check episode status and missing assets. Run `python reva.py studio resume <slug> --json` to see the pinned style, timing, cut revision, review history and recent lessons from the same style. To start a new project, use `python reva.py project lock projects/<slug> --style <style-id> --format long` and the style's existing starter.
 3. Save progress with `python reva.py studio next <slug> "next task"`. Record decisions with `studio note <slug> "text" --at 12.5` and explicit reusable feedback with `studio lesson <slug> "text"`. Include the JSON events under `studio/handoffs/` when transferring work between machines. Relevant user feedback should guide future drafts. Style edits still require a sandbox fork.
 4. Choose **Review** in the player. A saved note links to the exact chapter and time. **Request changes** revokes approval. Refresh the page after editing. To approve an active episode, load all chapters and select the lossless master mix. The user confirms **Approve this cut**. Finished projects support playback and notes.
-5. Run `python reva.py studio render <slug> --workers 2` to produce a review MP4 in the project's `out/`. The current Studio renderer supports self-contained HTML chapters with the existing render and readiness callbacks, a locked style, and `audio/master_mix.wav`. Keep dependencies inside the project. It reuses verified chapter clips in `.reva/render/`, rebuilds on shared visual changes, and remuxes audio-only edits after fresh approval. External URLs and dynamically loaded assets outside the project are outside the cache checks.
+5. Run `python reva.py studio render <slug> --workers 2` to produce a review MP4 in the project's `out/`. The current Studio renderer supports independent HTML scenes or legacy HTML chapters with the existing render and readiness callbacks, a locked style, and `audio/master_mix.wav`. Keep dependencies inside the project. It reuses verified scene and chapter clips in `.reva/render/`, rebuilds on shared visual changes, and remuxes audio-only edits after fresh approval. External URLs and dynamically loaded assets outside the project are outside the cache checks.
 6. Run `python reva.py gate projects/<slug> --stage final` before delivery. For Studio decisions this also checks the export hash against the approved cut. Existing low-level render commands are available for legacy work and fixtures.
 
 ## Recovery and compatibility

@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+import wave
 from unittest.mock import patch
 from zipfile import ZipFile
 
@@ -35,7 +36,9 @@ class StudioTest(unittest.TestCase):
             (self.project / chapter).write_text("<script>const DUR = 2;</script>")
         audio = self.project / "audio"
         audio.mkdir()
-        (audio / "master_mix.wav").write_bytes(b"mix")
+        with wave.open(str(audio / "master_mix.wav"), "wb") as stream:
+            stream.setparams((1, 2, 8000, 0, "NONE", ""))
+            stream.writeframes(bytes(4 * 2 * 8000))
         context = patch.multiple(studio, HISTORY=self.root / "events", CACHE=self.root / "cache")
         context.start()
         self.addCleanup(context.stop)

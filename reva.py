@@ -2,6 +2,7 @@
 """reva - Unified dispatcher for REVA (Reverse Engineering Video Anything).
 
 Three specialized tools share one measurement engine and Engineering Lab:
+  reva produce <cmd>      Plan shots, build drafts, inspect video, seek advice and recover cuts
   reva studio <cmd>       Project readiness, cross-agent handoffs, preview review and cached rendering
   reva vault <cmd>        Verify saved styles and frames, pack/check/restore a production snapshot
   reva lab <cmd> ...      (or reva_lab.py / reva-lab.cmd)     Engine registry, test bench & reusable library
@@ -88,8 +89,11 @@ def main(argv=None):
 
     cmd = rest[0]
     if cmd in ("-V", "--version"):
-        print("REVA 2.0.0-alpha.1")
+        print("REVA 2.0.0-rc.1")
         return
+    if cmd == "produce":
+        from scripts import workbench
+        return workbench.main(rest[1:])
     if cmd == "studio":
         from scripts import production
         return production.main(rest[1:])

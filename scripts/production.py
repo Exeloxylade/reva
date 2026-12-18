@@ -86,6 +86,21 @@ def project_files(project):
         yield rel.as_posix(), path
 
 
+def mix_seconds(path):
+    import wave
+    try:
+        with wave.open(str(path), "rb") as stream:
+            return stream.getnframes() / stream.getframerate()
+    except (EOFError, wave.Error):
+        # Float WAV and some WAVE_FORMAT_EXTENSIBLE files need FFprobe.
+        from scripts._common import find_ffprobe
+        probe = subprocess.run([find_ffprobe(), "-v", "error", "-select_streams", "a:0",
+                                "-show_entries", "stream=duration", "-of", "csv=p=0", str(path)], capture_output=True)
+        if probe.returncode:
+            raise ValueError("Invalid mix")
+        return float(probe.stdout.strip())
+
+
 def inspect(project):
     lock, profile, _ = registry.resolve_project_style(project, studio_root=ROOT / "studio")
     style = registry.verify_style_lock(profile["_dir"], workspace_root=ROOT)
@@ -111,8 +126,18 @@ def inspect(project):
     master = "audio/master_mix.wav"
     if master not in inputs:
         warnings.append(f"Missing {master}")
+    elif chapters:
+        try:
+            duration = mix_seconds(project / master)
+            expected = round(chapters[-1]["end"] * fps) / fps
+            if not math.isfinite(duration) or duration <= 0:
+                raise ValueError("Invalid mix duration")
+            if abs(duration - expected) > max(.1, 2 / fps):
+                warnings.append(f"Mix {duration:.3f}s vs picture {expected:.3f}s. Review the ending before approval.")
+        except (ValueError, OSError):
+            warnings.append("Cannot decode audio/master_mix.wav")
     chapter_names = {c["file"] for c in chapters}
-    common = {k: v for k, v in inputs.items() if k not in chapter_names and not k.startswith("audio/")}
+    common = {k: v for k, v in inputs.items() if k not in chapter_names and k not in ("scenes.json", "cut.json") and not k.startswith("audio/")}
     # Audio timing data may drive visuals. Only pure sound files can be remuxed independently.
     common.update({key: value for key, value in inputs.items() if key.startswith("audio/")
                    and Path(key).suffix.lower() not in {".wav", ".m4a", ".mp3", ".flac", ".ogg"}})
@@ -123,6 +148,8 @@ def inspect(project):
     shared_hash = vault.fingerprint(common)
     for c in chapters:
         html = (project / c["file"]).read_text(encoding="utf-8")
+        if "scenes.json" in inputs and re.search(r"scene-[a-z0-9_-]+\.html", html, re.I):
+            warnings.append(f"Scene pages must be independent: {c['file']}")
         if "shared/sprites" in html and not (project / "shared/sprites").is_dir():
             warnings.append("Missing project sprites. Run reva studio hydrate " + project.name)
         refs = re.findall(r"""["']((?:shared|assets)/[^"'?#\r\n]+\.(?:png|webp|jpg|css|js|svg|mp4))["']""", html, re.I)
@@ -137,6 +164,10 @@ def inspect(project):
     history = read_history(project)
     decisions = [e for e in history if e["kind"] in ("approve", "revise")]
     approved = bool(decisions and decisions[-1]["kind"] == "approve" and decisions[-1]["revision"] == revision)
+    for c in chapters:
+        votes = [e for e in history if e["kind"] in ("scene", "revise") and
+                 (e["kind"] == "revise" or e.get("scene_key") == c["key"])]
+        c["reviewed"] = bool(votes and votes[-1]["kind"] == "scene")
     guidance = Path(profile["_dir"]).relative_to(ROOT).as_posix()
     return {"project": project.name, "status": lock["status"], "style": profile["id"],
             "style_path": guidance, "style_lock": style["status"], "format": lock["format"],
@@ -146,26 +177,47 @@ def inspect(project):
             "events": history}
 
 
-def review(project, kind, text, revision, seconds=None):
+def review(project, kind, text, revision, seconds=None, mark=None):
     state = inspect(project)
     if revision != state["revision"]:
         raise ValueError("This cut changed. Reload the preview and review the new revision.")
-    if kind not in ("note", "next", "lesson", "revise", "approve"):
+    if kind not in ("note", "next", "lesson", "revise", "approve", "scene"):
         raise ValueError("Unknown review action")
     if kind == "revise" and state["status"] == "finished":
         raise ValueError("Finished projects accept notes. Reopen the project before requesting a revision.")
+    if kind == "scene":
+        if state["status"] != "active" or seconds is None or state["style_lock"] != "LOCKED_OK":
+            raise ValueError("Choose a scene on an active locked project")
+        text = "Scene approved"
     if kind == "approve":
         require_ready(state)
         text = "Preview approved for this cut"
     if not isinstance(text, str) or not text.strip() or len(text) > 4000:
         raise ValueError("Enter 1 to 4000 characters")
     details = {"style": state["style"]}
+    if kind == "lesson":
+        # Only explicit lessons travel across projects. Keep the latest critique and revision pair.
+        prior = next((e for e in reversed(state["events"]) if e["kind"] == "revise"), None)
+        if prior:
+            details["example"] = {"before":prior["revision"], "after":revision, "approved":state["approved"],
+                                  "feedback":prior["text"], "source":project.name,
+                                  "seconds":prior.get("seconds"), "mark":prior.get("mark")}
     if seconds is not None:
         if not isinstance(seconds, (float, int)) or not 0 <= seconds <= state["duration"] or not state["chapters"]:
             raise ValueError("Timestamp outside the episode")
         chapters = state["chapters"]
         chapter = next((c for c in chapters if seconds < c["end"]), chapters[-1])
         details.update(seconds=round(seconds, 3), file=chapter["file"], local=round(seconds - chapter["start"], 3))
+        details["scene_key"] = chapter["key"]
+    if mark is not None:
+        if seconds is None or kind not in ("note", "revise", "lesson") or not isinstance(mark, dict):
+            raise ValueError("A mark needs a timed note")
+        rect = mark.get("rect")
+        if (not isinstance(rect, list) or len(rect) != 4
+                or not all(type(n) in (int, float) and 0 <= n <= 1 for n in rect)
+                or rect[0] > rect[2] or rect[1] > rect[3]):
+            raise ValueError("Invalid selection")
+        details["mark"] = {"rect": rect, "target": str(mark.get("target", ""))[:120]}
     return record(project, kind, text.strip(), revision, **details)
 
 
@@ -199,6 +251,8 @@ def check_export(path, state):
     expected = sum(chapter["frames"] for chapter in state["chapters"])
     if int(video["nb_frames"]) != expected:
         raise ValueError("Export frame count differs from the chapter timeline")
+    if abs(float(video["duration"]) - expected / state["fps"]) > max(.04, 1 / state["fps"]):
+        raise ValueError("Video duration differs from the approved frame rate")
     if abs(float(streams["audio"]["duration"]) - expected / state["fps"]) > max(0.1, 2 / state["fps"]):
         raise ValueError("Audio and picture durations differ. Check the master mix and chapter timings.")
 
@@ -263,14 +317,23 @@ def render(project, state, workers):
                         "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac",
                         "-b:a", "192k", "-movflags", "+faststart", str(result)], check=True)
         check_export(result, state)
+        from scripts.vision import analyze
+        analysis = analyze(result, staging / "inspection")
         current = inspect(project)
         if not current["approved"] or current["revision"] != state["revision"]:
             raise ValueError("Approval changed during render. Output withheld.")
         require_ready(current)
         target = output / ("reva-" + state["revision"][:16] + ".mp4")
         checksum = vault.digest(result)
+        if checksum != analysis["sha256"]:
+            raise ValueError("Export changed during inspection")
+        audit = project / "qc" / "inspections" / (checksum + "-" + uuid.uuid4().hex[:8])
+        audit.parent.mkdir(parents=True, exist_ok=True)
+        (staging / "inspection").rename(audit)
         os.replace(result, target)
-        record(project, "render", target.name, state["revision"], file=target.name, sha256=checksum)
+        record(project, "render", target.name, state["revision"], file=target.name, sha256=checksum,
+               inspection=audit.relative_to(project).as_posix(), warnings=analysis["warnings"])
+        print(f"Inspection: {audit} ({len(analysis['warnings'])} warnings)")
         print(f"Review master: {target}\nRun reva gate {project} --stage final before delivery.")
 
 
@@ -281,6 +344,13 @@ def handoff(state):
             previous.extend(e for e in read_history(directory)
                             if e.get("kind") == "lesson" and e.get("style") == state["style"])
     state["style_lessons"] = sorted(previous, key=lambda e: e["time"])[-10:]
+    state["next"] = next((e for e in reversed(state["events"]) if e["kind"] == "next"), None)
+    state["open_changes"] = []
+    for e in state["events"]:
+        if e["kind"] == "approve":
+            state["open_changes"].clear()
+        elif e["kind"] == "revise":
+            state["open_changes"].append(e)
     return state
 
 

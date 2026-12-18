@@ -1,4 +1,4 @@
-"""Loopback studio and review server. Only review events can be written."""
+"""Loopback studio for review events and source checkpoints."""
 from html import escape
 from http.server import ThreadingHTTPServer
 import json
@@ -7,25 +7,40 @@ from urllib.parse import quote, unquote, urlsplit
 import webbrowser
 
 from lab.kit import reva_serve, wp_preview
-from scripts import production
+from scripts import production, direction, takes
+
+
+def gallery():
+    data = {"layouts": direction.catalog(), "patterns": json.loads((production.ROOT / "lab/library.json").read_bytes())["patterns"]}
+    page = Path(__file__).with_name("gallery.html").read_text(encoding="utf-8")
+    renderer = (production.ROOT / "studio/components/sketch.js").read_text(encoding="utf-8")
+    return page.replace("/* renderer */", renderer).replace("/* data */", json.dumps(data).replace("<", "\\u003c"))
 
 
 def library():
     rows = []
     for path in sorted(production.PROJECTS.glob("*/project.json")):
-        project = production.project_path(path.parent)
-        lock = json.loads(path.read_bytes())
         try:
-            chapters = wp_preview.discover_chapters(project)
-        except FileNotFoundError:
-            chapters = []
+            project = production.project_path(path.parent)
+            lock = json.loads(path.read_bytes())
+            if lock["status"] not in ("finished", "active") or not isinstance(lock["style_id"], str):
+                raise ValueError("Invalid project lock")
+            try:
+                chapters = wp_preview.discover_chapters(project)
+            except FileNotFoundError:
+                chapters = []
+        except (KeyError, OSError, ValueError, TypeError) as exc:
+            rows.append(("error", f'<div class="episode" data-status="error"><span>{escape(path.parent.name)} · {escape(str(exc))}</span></div>'))
+            continue
         tracks = wp_preview.discover_audio_tracks(project)
         status = lock["status"]
         length = round(sum(c["dur"] for c in chapters))
         audio = "Master mix" if any(t["src"].endswith("master_mix.wav") for t in tracks) else (
             "Preview audio" if tracks else "Audio missing")
         label = project.name.replace("-", " ").title()
-        unit = "chapter" if len(chapters) == 1 else "chapters"
+        unit = "scene" if (project / "scenes.json").exists() else "chapter"
+        if len(chapters) != 1:
+            unit += "s"
         action = f'href="./{quote(project.name)}/"' if chapters else 'aria-disabled="true"'
         rows.append((status, f"""
           <a class="episode" {action} data-status="{escape(status)}">
@@ -56,7 +71,7 @@ class DeskHandler(reva_serve.RangeHTTPRequestHandler):
             return False
         self.project = self.server.project
         path = urlsplit(self.path).path
-        if not self.project and path != "/":
+        if not self.project and path not in ("/", "/components"):
             slug, sep, rest = path.lstrip("/").partition("/")
             slug = unquote(slug)
             if not sep or "/" in slug or "\\" in slug or ":" in slug or slug in ("", ".", ".."):
@@ -71,6 +86,15 @@ class DeskHandler(reva_serve.RangeHTTPRequestHandler):
         self.path = path
         if self.project:
             self.directory = str(self.project)
+            if self.command in ("GET", "HEAD") and path.startswith("/__take__/"):
+                try:
+                    rev, remaining = path[len("/__take__/"):].split("/", 1)
+                    source, _ = takes.load(self.project, rev, verify=False)
+                    self.directory = str(source)
+                    self.path = "/" + remaining
+                except (ValueError, OSError):
+                    self.send_error(404)
+                    return False
         return True
 
     def do_HEAD(self):
@@ -81,10 +105,13 @@ class DeskHandler(reva_serve.RangeHTTPRequestHandler):
             return
         try:
             if self.project is None:
-                return self.send_data(library(), "text/html")
+                return self.send_data(gallery() if self.path == "/components" else library(), "text/html")
             if self.path == "/":
                 state = production.inspect(self.project)
                 state["library"] = self.server.project is None
+                state["comparisons"] = takes.comparisons(self.project, state)
+                state["shots"] = direction.direct(self.project)["shots"]
+                state["style_lessons"] = production.handoff(state)["style_lessons"]
                 body = wp_preview.preview_html(self.project, desk=state)
                 self.send_data(body, "text/html")
                 return
@@ -100,7 +127,7 @@ class DeskHandler(reva_serve.RangeHTTPRequestHandler):
 
     def send_head(self):
         path = Path(self.translate_path(self.path)).resolve()
-        if not path.is_relative_to(self.project) or not path.is_file():
+        if not path.is_relative_to(Path(self.directory).resolve()) or not path.is_file():
             self.send_error(404)
             return None
         return super().send_head()
@@ -117,10 +144,17 @@ class DeskHandler(reva_serve.RangeHTTPRequestHandler):
             if not 0 < length <= 32768:
                 raise ValueError("Invalid review size")
             data = json.loads(self.rfile.read(length))
-            if not isinstance(data, dict) or data.get("kind") not in ("note", "revise", "approve"):
+            if not isinstance(data, dict) or data.get("kind") not in ("note", "revise", "approve", "scene", "lesson", "checkpoint"):
                 raise ValueError("Invalid review action")
-            event = production.review(self.project, data["kind"], data.get("text", ""),
-                                      data["revision"], data.get("seconds"))
+            if data["kind"] == "checkpoint":
+                state = production.inspect(self.project)
+                if state["revision"] != data["revision"]:
+                    raise ValueError("Cut changed, reload before saving")
+                rev = takes.save(self.project, state)
+                event = production.record(self.project, "checkpoint", "Saved source checkpoint", rev)
+            else:
+                event = production.review(self.project, data["kind"], data.get("text", ""),
+                                          data["revision"], data.get("seconds"), data.get("mark"))
             self.send_data(json.dumps(event), "application/json")
         except (ValueError, KeyError, OSError) as exc:
             self.send_data(json.dumps({"error": str(exc)}), "application/json", 409)

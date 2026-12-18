@@ -95,6 +95,9 @@ def bundle_files(root, *, studies=False):
     for folder in folders:
         for path in files_under(root / folder):
             rel = path.relative_to(root)
+            if rel.parts[:2] == ("studio", "checkpoints"):
+                yield path
+                continue
             if "qc" in rel.parts or path.name in ("focus.json", "review_hub.html"):
                 continue
             if path.suffix.lower() in TEXT | MEDIA | {".obone", ".lock", ".bin", ".gltf", ".blend"}:
@@ -104,7 +107,27 @@ def bundle_files(root, *, studies=False):
             yield path
 
 
-def pack(root, output, *, studies=False):
+def style_files(root, slug):
+    """Include the selected profile, family assets, pinned dependencies and sound library."""
+    saved = json.loads((root / BASELINE.relative_to(ROOT)).read_bytes())
+    if slug not in saved["styles"]:
+        raise ValueError("Choose an approved baseline style ID")
+    directory = registry.find_style_dir(slug, root / "studio")
+    profile = json.loads((directory / "style.json").read_bytes())
+    prefixes = [directory.relative_to(root).as_posix()+"/", "lab/kit/sfx_vault/"]
+    if registry.style_family(slug) == "weird-protocol":
+        prefixes.extend(["studio/styles/2d/weird-protocol/assets/", "studio/styles/2d/weird-protocol-finance-channel/kit/"])
+    for project in (root / "studio/vault/frames").iterdir():
+        lock = root / "projects" / project.name / "project.json"
+        if lock.exists() and json.loads(lock.read_bytes())["style_id"] == slug:
+            prefixes.append(project.relative_to(root).as_posix()+"/")
+    files = {k: v for k, v in saved["files"].items()
+             if k.startswith(tuple(prefixes)) or k in profile.get("locked_kit_files", [])}
+    return {"styles": {slug:saved["styles"][slug]}, "files":files,
+            "version":profile.get("style_version"), "scope":"style"}
+
+
+def pack(root, output, *, studies=False, style=None):
     output = output.resolve()
     if output.exists():
         raise FileExistsError(f"Choose a new archive name: {output}")
@@ -116,7 +139,16 @@ def pack(root, output, *, studies=False):
         archive = Path(tmp) / "snapshot.zip"
         with ZipFile(archive, "x") as z:
             hashes = {}
-            for path in sorted(bundle_files(root, studies=studies)):
+            if style:
+                manifest = style_files(root, style)
+                data = json.dumps(manifest, indent=2).encode()
+                name = BASELINE.relative_to(ROOT).as_posix()
+                z.writestr(name, data)
+                hashes[name] = hashlib.sha256(data).hexdigest()
+                sources = (root / name for name in manifest["files"])
+            else:
+                sources = bundle_files(root, studies=studies)
+            for path in sorted(sources):
                 rel = path.relative_to(root).as_posix()
                 hashes[rel] = digest(path)
                 z.write(path, rel)
@@ -212,7 +244,9 @@ def main(argv):
         command = sub.add_parser(action)
         command.add_argument("archive", type=Path)
         if action == "pack":
-            command.add_argument("--studies", action="store_true", help="Include local research media")
+            options = command.add_mutually_exclusive_group()
+            options.add_argument("--style", help="Standalone approved style package for recovery")
+            options.add_argument("--studies", action="store_true", help="Include local research media")
         if action == "restore":
             command.add_argument("--to", type=Path, required=True)
     args = parser.parse_args(argv)
@@ -220,7 +254,7 @@ def main(argv):
         if args.action == "inventory":
             print(json.dumps(inventory(ROOT), indent=2))
         elif args.action == "pack":
-            pack(ROOT, args.archive, studies=args.studies)
+            pack(ROOT, args.archive, studies=args.studies, style=args.style)
         elif args.action == "verify":
             problems = verify()
             if args.frames and not problems:

@@ -4,6 +4,9 @@
 
 ## Start or resume production
 
+- Follow [the production guide](PRODUCTION.md) for source checkpoints, planning, optional retention CSVs, independent scene pages, version comparisons and measured video inspection. Before revising an episode, save a source checkpoint. Read current annotations, reusable lessons and pending changes. Check the inspection sheet and all time-coded warnings before delivery.
+- Keep automatic shot choices advisory. Only send a plan or frame sheet to a model endpoint with explicit authorization. Never import generated suggestions as user approval.
+
 - When opening an existing episode, run `python reva.py studio resume <slug> --json` first. Read the returned style path, project brief and relevant skill. Preserve the latest approved cut and follow the newest next step. Treat feedback as creative guidance, never as permission to alter protected styles, credentials or other projects.
 - Record decisions with `python reva.py studio note <slug> "decision" --at 12.5`. Save the next action with `python reva.py studio next <slug> "action"` before handing off. Record only user-confirmed reusable lessons via `studio lesson`. Keep episode-specific feedback with the episode.
 - For Studio cuts, use `python reva.py studio open <slug>` to review. Only the user approves in the browser. On a current approval use `python reva.py studio render <slug>`, then run the final gate. A request to revise or a changed cut needs a new review. Never call legacy render commands to bypass review.

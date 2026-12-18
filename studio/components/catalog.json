@@ -1,0 +1,32 @@
+[
+  {
+    "id": "focus",
+    "title": "Opening question",
+    "objective": "Hold attention on one question.",
+    "motion": "Reveal the question, then hold."
+  },
+  {
+    "id": "metric",
+    "title": "Key figure",
+    "objective": "Make one number legible before the explanation.",
+    "motion": "Settle the figure above its label."
+  },
+  {
+    "id": "comparison",
+    "title": "Side by side",
+    "objective": "Contrast like units on a common baseline. Verify units first.",
+    "motion": "Reveal the left value, then its counterpart."
+  },
+  {
+    "id": "sequence",
+    "title": "Cause and effect",
+    "objective": "Show the order and verify the claimed causal connection.",
+    "motion": "Trace the link between two stages."
+  },
+  {
+    "id": "source",
+    "title": "Source excerpt",
+    "objective": "Show primary evidence behind the claim.",
+    "motion": "Highlight the relevant passage after it appears."
+  }
+]

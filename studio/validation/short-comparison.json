@@ -1,0 +1,11 @@
+{
+  "schema": "reva-compare/1",
+  "reference": "9c29c63091c9fe0f697f317d1e4c3b6c57bf1a4117e3109f3d6d7295184b493b",
+  "candidate": "9c29c63091c9fe0f697f317d1e4c3b6c57bf1a4117e3109f3d6d7295184b493b",
+  "frames": 1304,
+  "fps": 24.0,
+  "changed_frames": 0,
+  "mean_abs_channel_delta": 0.0,
+  "audio_match": true,
+  "largest_differences": []
+}

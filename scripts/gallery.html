@@ -1,0 +1,44 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REVA · Motion library</title>
+<style>
+*{box-sizing:border-box}body{background:#101216;color:#eef4fa;font:16px system-ui;max-width:1150px;margin:40px auto;padding:0 4%;color-scheme:dark}
+a{color:#91e0ce;text-decoration:none}header,form{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+header{justify-content:space-between}input,button{padding:10px 14px;border-radius:8px;border:1px solid #394453;background:#191d24;font:inherit;max-width:100%}button{cursor:pointer}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:16px;margin:28px 0}
+article{background:#191d24;border-radius:12px;overflow:hidden}article div{padding:0 18px 16px}
+canvas{width:100%;display:block}p{color:#b9c7d9;line-height:1.5}small{color:#90e8cf}h3{margin:16px 0 8px}
+</style>
+<header><a href="/">‹ Episodes</a><small>REVA / LAYOUT STUDIES</small></header>
+<h1>Motion library</h1><p>Try two labels and choose a layout for a storyboard. Use the component ID in the shot plan. Final art follows the pinned style.</p>
+<form onsubmit="return false"><input type="search" placeholder="Find a layout or pattern" aria-label="Search">
+<input placeholder="First label" aria-label="First label"><input placeholder="Second label" aria-label="Second label">
+<button type="button">Pause</button></form><main></main>
+<h2>Engineering Lab</h2><section></section>
+<script>
+/* renderer */
+const data=/* data */;
+const [query,a,b]=document.querySelectorAll('input'), examples={focus:['What changed?','THE TURNING POINT'],source:['Quarterly filing','Operating income'],metric:['42%','Share of total'],comparison:['2025','2026'],sequence:['Cost','Price']};
+function node(tag,parent,text){const el=document.createElement(tag);if(text)el.textContent=text;parent.append(el);return el}
+for(const c of data.layouts){
+  const card=node('article',document.querySelector('main'));
+  const canvas=node('canvas',card);canvas.width=640;canvas.height=360;canvas.dataset.id=c.id;
+  const info=node('div',card);node('h3',info,c.title);node('small',info,c.id);node('p',info,c.objective+' '+c.motion);
+}
+for (const p of data.patterns){
+  const item=node('details',document.querySelector('section'));node('summary',item,p.id+' · '+p.category);
+  node('p',item,p.summary);node('small',item,[p.target_skill,p.template,...(p.used_in||[])].filter(Boolean).join(' / '));
+}
+query.oninput=()=>document.querySelectorAll('article,details').forEach(el=>el.hidden=!el.textContent.toLowerCase().includes(query.value.toLowerCase()));
+let paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const toggle=document.querySelector('button');
+toggle.onclick=()=>{paused=!paused;toggle.textContent=paused?'Play':'Pause'};
+if(paused) toggle.textContent='Play';
+function draw(time){
+  for(const c of document.querySelectorAll('article:not([hidden]) canvas')){
+    const id=c.dataset.id, [x,y]=examples[id];
+    sketch(c,id,[a.value||x,b.value||y],paused?2:time/1000%3.5);
+  }
+}
+draw(2000);setInterval(()=>{if(!paused) draw(performance.now())},50);
+a.oninput=b.oninput=()=>draw(2000);
+</script>

@@ -76,6 +76,21 @@ def discover_chapters(proj_dir: Path, chapters_arg: str = "") -> list[dict]:
             cand = proj_dir / (tok if tok.endswith(".html") else f"ch{tok}.html")
             if cand.is_file():
                 files.append(cand)
+    elif (proj_dir / "scenes.json").is_file():
+        # Each standalone scene owns a page and a local clock. Never execute arbitrary manifest paths.
+        names = json.loads((proj_dir / "scenes.json").read_bytes())
+        if not isinstance(names, list) or not names or any(
+                not isinstance(n, str) or not re.fullmatch(r"scene-[a-z0-9_-]{1,80}\.html", n) for n in names):
+            raise ValueError("scenes.json needs an ordered list of scene-<id>.html files")
+        if len(set(names)) != len(names):
+            raise ValueError("Duplicate scene in scenes.json")
+        files = [proj_dir / n for n in names]
+        for page in files:
+            if not page.is_file() or page.is_symlink():
+                raise ValueError(f"Missing scene page: {page.name}")
+            duration = _DUR_RE.search(page.read_text(encoding="utf-8"))
+            if not duration or not 0 < float(duration.group(1)) < float("inf"):
+                raise ValueError(f"Set an explicit positive DUR in {page.name}")
     else:
         ch_files = sorted(
             [p for p in proj_dir.glob("ch*.html") if re.match(r"^ch\d+\.html$", p.name)],
@@ -115,6 +130,16 @@ def discover_chapters(proj_dir: Path, chapters_arg: str = "") -> list[dict]:
             "h": 1920 if is_short else 1080,
         })
         cursor += dur
+    cut = proj_dir / "cut.json"
+    if cut.exists() and not chapters_arg:
+        spec = json.loads(cut.read_bytes())
+        if not isinstance(spec, dict) or set(spec) != {"end"} or type(spec["end"]) not in (int, float):
+            raise ValueError('cut.json needs a single numeric "end" in seconds')
+        last = out[-1]
+        if not last["start"] < spec["end"] <= last["end"]:
+            raise ValueError("Cut end must be inside the final scene")
+        last["end"] = round(spec["end"], 3)
+        last["dur"] = round(last["end"] - last["start"], 3)
     return out
 
 
@@ -139,6 +164,10 @@ def preview_html(proj_dir: Path, chapters_arg: str = "", *, desk=None) -> str:
     total_dur = round(sum(c["dur"] for c in chapters), 3)
     stage_w = chapters[0]["w"]
     stage_h = chapters[0]["h"]
+    if (proj_dir / "scenes.json").exists():
+        dims = re.search(r'<canvas width="(\d+)" height="(\d+)"', (proj_dir / chapters[0]["file"]).read_text(encoding="utf-8"))
+        if dims:
+            stage_w, stage_h = map(int, dims.groups())
     slug = proj_dir.name
 
     cfg = {
@@ -413,7 +442,7 @@ const CFG = {config};
       const checkReady = () => {{
         try {{
           const w = ifr.contentWindow;
-          if (w && typeof w.render === "function") {{
+          if (w && typeof w.render === "function" && w.READY !== false) {{
             rec.ready = true;
             if (idx === activeIdx) renderCurrent();
             return;
@@ -456,7 +485,7 @@ const CFG = {config};
     scrubFill.style.width = pct.toFixed(3) + "%";
     scrubThumb.style.left = pct.toFixed(3) + "%";
     timecode.textContent = `${{fmt(globalT)}} / ${{fmt(CFG.totalDur)}}`;
-    hud.innerHTML = `<b>${{c.label}}</b> · local ${{fmt(localT)}} / ${{fmt(c.dur)}} · ${{c.title}}`;
+    hud.textContent = `${{c.label}} · local ${{fmt(localT)}} / ${{fmt(c.dur)}} · ${{c.title}}`;
   }}
 
   function hasAudio() {{
