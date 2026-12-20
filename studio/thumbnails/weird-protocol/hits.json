@@ -1,0 +1,169 @@
+{
+  "channel": "Weird Protocol Finance Channel",
+  "style_id": "weird-protocol",
+  "approved_at": "2026-12-16",
+  "approved_count": 15,
+  "approved_families": [
+    "Group A \u2014 Clear White (#01-#08)",
+    "Group B \u2014 Hybrid Proof, 3D & Editorial Paper (#09-#13)",
+    "Group C \u2014 Plain Bold Solid/Grid Color (#15, #16 \u2014 excludes #14)"
+  ],
+  "excluded": [
+    {
+      "id": "s14",
+      "reason": "Dark cobalt ocean iceberg photo-composite \u2014 excluded by user"
+    },
+    {
+      "id": "s17-s20",
+      "reason": "Group D dark/noir moody cinematic plates \u2014 not the channel default"
+    }
+  ],
+  "core_preferences": {
+    "zero_real_human_faces": true,
+    "text_style": "Descriptive, self-explanatory, appealing, scannable at 340px width. Do NOT force a question mark (?) on every thumbnail \u2014 use ?, ., quotes, or direct comparisons naturally.",
+    "visual_elements": "Official SVG brand logos, real-data charts, real highlighted SEC filings, transparent Little Weirdo sprites, and clean 2K illustrations/plates.",
+    "creativity_rule": "Treat the 15 hits as a taste baseline, NOT rigid templates. Vary composition, layout, and fresh clean plain-color palettes across uploads.",
+    "safe_zone_bottom_right": "Keep key text and chart x-axis labels clear of x>=1080, y>=625 on 1280x720 (YouTube duration pill).",
+    "thumbnail_only_note": "#12 warm newsprint (#f4efe2) is for thumbnails only; never use #F3EDE1 or warm parchment inside video stages."
+  },
+  "fonts_dir": "fonts/",
+  "source_study": "studies/thumbnail-title-mastery-6ch/",
+  "feed_simulator": "studies/thumbnail-title-mastery-6ch/yt_feed_sim.html",
+  "hits": [
+    {
+      "id": "s01",
+      "number": 1,
+      "file": "hits/s01_white_serif_barchart.png",
+      "group": "A \u00b7 Clear White",
+      "name": "Editorial Serif + Profit vs. Interest Bar",
+      "fonts": "Playfair Display, Inter, Montserrat",
+      "size": "1280x720"
+    },
+    {
+      "id": "s02",
+      "number": 2,
+      "file": "hits/s02_white_google_finance_crash.png",
+      "group": "A \u00b7 Clear White",
+      "name": "Google Finance Crash Card + Top Banner",
+      "fonts": "Anton, Plus Jakarta Sans, Inter, JetBrains",
+      "size": "1280x720"
+    },
+    {
+      "id": "s03",
+      "number": 3,
+      "file": "hits/s03_white_highlighter_jenga.png",
+      "group": "A \u00b7 Clear White",
+      "name": "Yellow Highlighter + 3D GPU Jenga",
+      "fonts": "Barlow Condensed, Montserrat, Inter",
+      "size": "1280x720"
+    },
+    {
+      "id": "s04",
+      "number": 4,
+      "file": "hits/s04_white_swiss_texas_bars.png",
+      "group": "A \u00b7 Clear White",
+      "name": "Swiss Clean Data-Story (Bars)",
+      "fonts": "Bricolage Grotesque, Montserrat, Inter",
+      "size": "1280x720"
+    },
+    {
+      "id": "s05",
+      "number": 5,
+      "file": "hits/s05_white_money_loop_logos.png",
+      "group": "A \u00b7 Clear White",
+      "name": "Visual Money-Loop Diagram + Logos",
+      "fonts": "Anton, Space Grotesk, Montserrat, Inter",
+      "size": "1280x720"
+    },
+    {
+      "id": "s06",
+      "number": 6,
+      "file": "hits/s06_white_tall_debt_spike.png",
+      "group": "A \u00b7 Clear White",
+      "name": "Ultra-Tall Debt Spike (2-Bar Jump)",
+      "fonts": "Big Shoulders Display, Montserrat, Inter",
+      "size": "1280x720"
+    },
+    {
+      "id": "s07",
+      "number": 7,
+      "file": "hits/s07_white_doodle_bubble_notes.png",
+      "group": "A \u00b7 Clear White",
+      "name": "Dot-Grid Whiteboard Serif + Marker + Bubble",
+      "fonts": "DM Serif Display, Caveat, Inter",
+      "size": "1280x720"
+    },
+    {
+      "id": "s08",
+      "number": 8,
+      "file": "hits/s08_white_sticker_warehouse.png",
+      "group": "A \u00b7 Clear White",
+      "name": "Bold Outlined Stickers + Cartoon Scene",
+      "fonts": "Barlow Condensed, Rubik, Montserrat",
+      "size": "1280x720"
+    },
+    {
+      "id": "s09",
+      "number": 9,
+      "file": "hits/s09_hybrid_sec_filing_zoom.png",
+      "group": "B \u00b7 Proof & Paper",
+      "name": "Real SEC 10-Q Filing + Highlighter Zoom",
+      "fonts": "Montserrat, Anton, Inter, JetBrains Mono",
+      "size": "1280x720"
+    },
+    {
+      "id": "s10",
+      "number": 10,
+      "file": "hits/s10_hybrid_studio_gpu_explainer.png",
+      "group": "B \u00b7 Proof & Paper",
+      "name": "Studio-White 3D Explosion + Dual Logos",
+      "fonts": "Barlow Condensed, Montserrat, Inter",
+      "size": "1280x720"
+    },
+    {
+      "id": "s11",
+      "number": 11,
+      "file": "hits/s11_hybrid_photo_tower_collage.png",
+      "group": "B \u00b7 Proof & Paper",
+      "name": "Quirky Serif + Real Photo Collage",
+      "fonts": "Fraunces, Plus Jakarta Sans, Montserrat",
+      "size": "1280x720"
+    },
+    {
+      "id": "s12",
+      "number": 12,
+      "file": "hits/s12_paper_economist_frontpage.png",
+      "group": "B \u00b7 Proof & Paper",
+      "name": "Warm Newsprint Broadsheet + Blended Ink",
+      "fonts": "DM Serif Display, Newsreader, Inter",
+      "size": "1280x720"
+    },
+    {
+      "id": "s13",
+      "number": 13,
+      "file": "hits/s13_paper_checklist_polaroid.png",
+      "group": "B \u00b7 Proof & Paper",
+      "name": "Light Dossier Checklist + Pinned Polaroid",
+      "fonts": "Oswald, Inter, Caveat, JetBrains Mono",
+      "size": "1280x720"
+    },
+    {
+      "id": "s15",
+      "number": 15,
+      "file": "hits/s15_color_signal_yellow_poster.png",
+      "group": "C \u00b7 Plain Color",
+      "name": "Signal Yellow Poster + Bold 4x Chart",
+      "fonts": "Anton, Space Grotesk, Montserrat",
+      "size": "1280x720"
+    },
+    {
+      "id": "s16",
+      "number": 16,
+      "file": "hits/s16_color_analyst_grid_gauge.png",
+      "group": "C \u00b7 Plain Color",
+      "name": "Ice-Blue Grid Notebook + Threshold Gauge",
+      "fonts": "Unbounded, Montserrat, Inter, JetBrains",
+      "size": "1280x720"
+    }
+  ]
+}
